@@ -1296,14 +1296,6 @@
 "kind": "line"
 },
 {
-"en": "English",
-"fr": "Français",
-"where": [
-"core.js"
-],
-"kind": "line"
-},
-{
 "en": "Erase everything on this device",
 "fr": "Tout effacer sur cet appareil",
 "where": [
