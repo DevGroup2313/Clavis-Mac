@@ -66,7 +66,7 @@ def catalogue():
             e["where"].append(where)
 
     for f in FILES:
-        src = open(os.path.join(SRC, f), encoding="utf-8").read()
+        src = re.sub(r"/\*[\s\S]*?\*/", "", open(os.path.join(SRC, f), encoding="utf-8").read())   # not the comments
         for m in T_CALL.finditer(src):
             add(js(m.group(1)), js(m.group(2)), f, "line", js(m.group(3)) if m.group(3) else None)
         for m in PLURAL.finditer(src):
