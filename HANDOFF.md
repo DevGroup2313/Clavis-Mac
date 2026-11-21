@@ -13,9 +13,9 @@ REPOSITORIES (clone all four side by side in one folder, as clavis (or Clavis-Ma
 - DevGroup2313/Clavis-IOS-Android: "Fire tablet project/" and "iphone-ipad/" (written by make_apps.py too).
 - DevGroup2313/Offline-project-forest: the website; clavis/ is the web copy (written by make_apps.py, which skips it
   when that repository is not cloned beside the others).
-- BRANCHES: build 102 (this stage) is on branch claude/festive-einstein-sjyhuk in the three Clavis repositories. The
+- BRANCHES: builds 102 and 103 are on branch claude/festive-einstein-sjyhuk in the three Clavis repositories. The
   default branch, claude/offline-search-engine-scholarly-32qvhe, still holds build 101 until I approve bringing it
-  forward (a fast-forward: build 102 sits directly on top of it). Ship in verifiable stages: after each stage, commit,
+  forward (a fast-forward: the new builds sit directly on top of it). Ship in verifiable stages: after each stage, commit,
   push, and give me a short release note plus an updated handoff prompt in the chat (and update HANDOFF.md here).
 - Reference (clone read-only): DevGroup2313/Ingenium-Mac-Mini (source/build/thoughts = the shared thoughts panel and
   quiet screen; source/build/jewels = the family's cut-stone keys; source/offline_project/french = the family's French
@@ -60,24 +60,37 @@ STATE
   key's lip, the Dress tip in English and French); figures in Cormorant are lining (the version, the library count).
   Smoke test 78/78. Build 102 publishes from claude/festive-einstein-sjyhuk to each repository's Releases page
   (clavis-mac, clavis-windows, clavis-apk, clavis-ios).
+- Stage 3 shipped (build 103): Clavis speaks English, French and Haitian Creole. The English is at each call site with
+  its French beside it; the Kreyòl is one dictionary keyed by the English line (src/i18n/ht.js, 598 lines), the shared
+  panels' words another (src/i18n/panels.js: the quiet screen in French and Kreyòl, the thoughts panel in Kreyòl, its
+  French being its own), shown by src/panels_lang.js without changing the panels (Carpe Diem's fr_engine way). Kreyòl
+  dates are written by Clavis (samdi 21 novanm 2026); counted words take no plural (5 rezilta); numbers as Haiti writes
+  them (1 234,5). The language is chosen in the bar (a list: English, Français, Kreyòl), the menu and Display. In
+  Kreyòl the encyclopaedia (Auto) opens in French, which holds far more; Kreyòl is a choice under Search. One glossary:
+  Kenbe (Keep), Pita (Later), Li isit la (Read here), Akademik (Scholarly), Chak jou (Everyday), san koneksyon
+  (offline), evalyasyon pa lòt espesyalis (peer review), Bwat la (the Inbox), Limyè (Dress), Labrin (Dusk).
+  tools/i18n.py lists every line (677) and writes i18n/review.html, every line in the three languages for my parents to
+  check, with a column for corrections. tests/t_lang.js walks every room in French and Kreyòl and fails on any English
+  left behind (all passed); the smoke test is 80/80 (its "with no connection" step timed out once in five runs: a wait
+  in the test to harden, not a fault seen in the app).
+- WAITING ON ME: my parents' corrections to i18n/review.html (the Kreyòl was written by Claude, not a native speaker).
+  Bring each correction into src/i18n/ht.js (or the French at its call site) and run both tests.
 - The website's copy (Offline-project-forest/clavis) still holds build 101: that repository was not attached in this
-  session. Attach it beside the others and run tools/make_apps.py again to bring it to 102.
+  session. Attach it beside the others and run tools/make_apps.py again to bring it to the current build.
 - Open questions for me: bring the default branch forward to build 102? The three Clavis repositories are public
   (Carpe Diem's are private), so the Android signing key kept in them (the family's recipe) is readable; if I make
   them private, swap in a fresh key (platforms/android/app.keystore, alias clavis) before I rely on the tablet app.
   The four old Lucerna releases on Offline-project-forest can be deleted if I say so.
-- Next: Stage 3 (French + Haitian Creole, Carpe Diem's way: English at the call site, dictionaries keyed by the
-  English line (fr, ht), number/plural patterns, a translation layer for the shared English-only panels (thoughts,
-  quiet screen), a 3-language picker (English, Français, Kreyòl), a Playwright harvest that fails on any English
-  left in FR/HT, a review sheet for native speakers, Kreyòl dates). Then Stage 5 (devices, polish, a link from the
-  website's hall).
+- Next: my parents' corrections (above); then Stage 5 (devices, polish, a link from the website's hall).
 
 HOW IT IS BUILT AND TESTED (in the clavis folder)
 - python3 -I tools/seal_art.py   -> art/seal (the four layers, the 1024 icon seal, the 128 mark)
 - python3 -I tools/build.py      -> clavis.html (the whole app in one file), sw.js, icons/
 - python3 -I tools/make_apps.py  -> Mac project/ here, the other repos' projects, their workflows, the web copy
+- python3 -I tools/i18n.py       -> i18n/catalogue.json and i18n/review.html; lists any line without its Kreyòl
 - python3 -m http.server 8151, then node tests/t_smoke.js http://127.0.0.1:8151/clavis.html OUT_DIR
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 102.
+  and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 103.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
@@ -102,5 +115,5 @@ THE FAMILY'S CONVENTIONS (keep them)
 | 2b | Real installable apps: Mac, Windows, Fire tablet, iPhone/iPad | shipped; all four built on GitHub |
 | 4 | Clavis: the layered seal, onyx and gold, its own repositories | shipped (build 101) |
 | 4b | The refined seal (the Key and the Star), Inkwell's capsule keys, no scroll bars | shipped (build 102) |
-| 3 | French and Haitian Creole, verified | next |
+| 3 | French and Haitian Creole, every line, tested; awaiting native review | shipped (build 103) |
 | 5 | Devices, polish, the website's hall | to do |

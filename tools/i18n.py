@@ -36,8 +36,10 @@ def js(s):
 
 def worth(en, fr):
     """A pair from a table is a line to translate when its English reads as words and its French is not a sign."""
-    if en == fr or not re.search(r"[A-Za-z]{2}", en) or not re.search(r"[A-Za-zÀ-ÿ]{2}", fr):
+    if not re.search(r"[A-Za-z]", en) or not re.search(r"[A-Za-zÀ-ÿ]", fr):
         return False
+    if en == fr:                              # spelled alike in English and French: a label still to say in Kreyòl
+        return bool(re.fullmatch(r"[A-Z][\w&’' -]{0,30}", en))
     if re.fullmatch(r"[a-z0-9-]+", en):      # an id beside its label (a citation style, a tab), not a line to translate
         return False
     return bool(re.search(r"\s|^[A-Z]", en)) or len(en) > 3
@@ -83,11 +85,16 @@ def catalogue():
     return lines
 
 
+PLACE = {"core.js": "Everywhere", "app.js": "Everywhere", "answers.js": "Answers worked out on the device", "web.js": "Sources, labels and facts",
+         "scholar.js": "Scholarly", "offline.js": "Offline", "search.js": "Tabs", "ui.js": "Welcome card, search and results",
+         "ui2.js": "Library, history, Display and About", "support.js": "Tour, Clepsydra and side buttons", "shared panels": "Thoughts panel and quiet screen"}
+
+
 def review(lines, ht, panels):
     rows = []
-    for e in sorted(lines.values(), key=lambda e: (e["where"][0], e["en"].lower())):
+    for e in sorted(lines.values(), key=lambda e: (list(PLACE).index(e["where"][0]) if e["where"][0] in PLACE else 99, e["en"].lower())):
         k = e.get("ht") or (ht.get(e["en"]) if e["kind"] != "panel" else panels.get(e["en"], {}).get("ht"))
-        rows.append(f'<tr><td>{html.escape(", ".join(e["where"]))}</td><td>{html.escape(e["en"])}</td>'
+        rows.append(f'<tr><td>{html.escape(", ".join(dict.fromkeys(PLACE.get(w, w) for w in e["where"])))}</td><td>{html.escape(e["en"])}</td>'
                     f'<td lang="fr">{html.escape(e["fr"] or "")}</td><td lang="ht">{html.escape(k or "")}</td><td></td></tr>')
     return f"""<!doctype html>
 <!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. -->

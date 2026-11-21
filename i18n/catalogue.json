@@ -73,6 +73,14 @@
 "kind": "line"
 },
 {
+"en": " in the Inbox",
+"fr": " dans la Boîte",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": " in your library match",
 "fr": " de votre bibliothèque correspondent",
 "where": [
@@ -105,6 +113,14 @@
 "kind": "line"
 },
 {
+"en": " waiting",
+"fr": " en attente",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": " · about ",
 "fr": " · environ ",
 "where": [
@@ -127,6 +143,14 @@
 "ui.js"
 ],
 "kind": "line"
+},
+{
+"en": "+ Catch another",
+"fr": "+ En saisir une autre",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": ", of about ",
@@ -159,6 +183,22 @@
 "support.js"
 ],
 "kind": "line"
+},
+{
+"en": ". Send each one where it belongs, or let it go.",
+"fr": ". Envoyez chacune à sa place, ou laissez-la partir.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "1 put away",
+"fr": "1 mise de côté",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": ": not a research article",
@@ -257,6 +297,14 @@
 "kind": "line"
 },
 {
+"en": "A thought, a task, a worry: let it go",
+"fr": "Une pensée, une tâche, un souci : laissez-la aller",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "A topic, for example: Roman roads",
 "fr": "Un sujet, par exemple : voies romaines",
 "where": [
@@ -305,6 +353,14 @@
 "kind": "line"
 },
 {
+"en": "Academic",
+"fr": "Académique",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "accepted manuscript",
 "fr": "manuscrit accepté",
 "where": [
@@ -351,6 +407,14 @@
 "ui2.js"
 ],
 "kind": "line"
+},
+{
+"en": "All · ",
+"fr": "Toutes · ",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "an answer was accepted",
@@ -473,6 +537,14 @@
 "kind": "line"
 },
 {
+"en": "Articles",
+"fr": "Articles",
+"where": [
+"search.js"
+],
+"kind": "table"
+},
+{
 "en": "Articles to read",
 "fr": "Articles à lire",
 "where": [
@@ -520,6 +592,14 @@
 "ui2.js"
 ],
 "kind": "line"
+},
+{
+"en": "Back",
+"fr": "Retour",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Back online.",
@@ -604,6 +684,30 @@
 "kind": "table"
 },
 {
+"en": "Breathe in as the circle grows, and out as it shrinks. Stay as long as you like.",
+"fr": "Inspirez quand le cercle grandit, expirez quand il rétrécit. Restez aussi longtemps que vous le voulez.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Bring back your thought",
+"fr": "Rouvrir votre pensée",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Bring it back",
+"fr": "La reprendre",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Browsers may clear a site’s storage when space is short, unless asked not to.",
 "fr": "Les navigateurs peuvent vider le stockage d’un site quand l’espace manque, sauf si on le leur demande.",
 "where": [
@@ -659,6 +763,14 @@
 "ui2.js"
 ],
 "kind": "line"
+},
+{
+"en": "Catch a thought",
+"fr": "Saisir une pensée",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Catch a thought (Ctrl and full stop)",
@@ -874,15 +986,33 @@
 "en": "Close",
 "fr": "Fermer",
 "where": [
-"ui.js"
+"ui.js",
+"shared panels"
 ],
 "kind": "line"
+},
+{
+"en": "Close the Inbox",
+"fr": "Fermer la Boîte",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Close the reminder",
+"fr": "Fermer le rappel",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Code",
 "fr": "Code",
 "where": [
-"web.js"
+"web.js",
+"search.js"
 ],
 "kind": "line"
 },
@@ -952,12 +1082,28 @@
 "kind": "line"
 },
 {
+"en": "Correction",
+"fr": "Correction",
+"where": [
+"scholar.js"
+],
+"kind": "table"
+},
+{
 "en": "Country",
 "fr": "Pays",
 "where": [
 "web.js"
 ],
 "kind": "table"
+},
+{
+"en": "Creative",
+"fr": "Créatif",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Dataset",
@@ -1133,6 +1279,14 @@
 "kind": "line"
 },
 {
+"en": "Do it",
+"fr": "Le faire",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "DOI registered",
 "fr": "DOI enregistré",
 "where": [
@@ -1145,9 +1299,42 @@
 "fr": "Fait",
 "where": [
 "ui.js",
-"ui2.js"
+"ui2.js",
+"shared panels"
 ],
 "kind": "line"
+},
+{
+"en": "done",
+"fr": "fait",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Done. One less thing to hold.",
+"fr": "Fait. Une chose de moins à porter.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Drag any edge or corner to resize; double-click for the usual size",
+"fr": "Tirez un bord ou un coin pour changer la taille ; double-cliquez pour la taille habituelle",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Drag me anywhere",
+"fr": "Déplacez-moi où vous voulez",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Dress",
@@ -1310,6 +1497,14 @@
 "ui2.js"
 ],
 "kind": "line"
+},
+{
+"en": "Erratum",
+"fr": "Erratum",
+"where": [
+"scholar.js"
+],
+"kind": "table"
 },
 {
 "en": "Every result is labelled",
@@ -1616,6 +1811,14 @@
 "kind": "line"
 },
 {
+"en": "Frequent reminders",
+"fr": "Rappels fréquents",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "from",
 "fr": "de",
 "where": [
@@ -1662,6 +1865,22 @@
 "ui2.js"
 ],
 "kind": "line"
+},
+{
+"en": "Gentle reminders",
+"fr": "Rappels doux",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Gentle: every few hours",
+"fr": "Doux : toutes les quelques heures",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Government or international body",
@@ -1769,6 +1988,14 @@
 "kind": "line"
 },
 {
+"en": "How often the 💭 reminds you of what waits",
+"fr": "À quelle fréquence le 💭 vous rappelle ce qui attend",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "How you got here",
 "fr": "Comment vous êtes arrivé ici",
 "where": [
@@ -1794,6 +2021,14 @@
 "kind": "line"
 },
 {
+"en": "I am ready to come back",
+"fr": "Je reviens",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "If the app glitches or stops answering. Your library, settings and history are kept.",
 "fr": "Si l’app se fige ou ne répond plus. Votre bibliothèque, vos réglages et votre historique sont gardés.",
 "where": [
@@ -1802,12 +2037,28 @@
 "kind": "line"
 },
 {
+"en": "Images",
+"fr": "Images",
+"where": [
+"search.js"
+],
+"kind": "table"
+},
+{
 "en": "Import a library file",
 "fr": "Importer un fichier de bibliothèque",
 "where": [
 "ui2.js"
 ],
 "kind": "line"
+},
+{
+"en": "In an hour",
+"fr": "Dans une heure",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "In Scholarly, Cite gives the reference in APA, MLA, Chicago, Harvard, IEEE and more, made by the same engine and styles as Inkwell, and exports BibTeX and RIS for Fontes.",
@@ -1834,6 +2085,14 @@
 "kind": "line"
 },
 {
+"en": "In three days",
+"fr": "Dans trois jours",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "in your library",
 "fr": "dans votre bibliothèque",
 "where": [
@@ -1848,6 +2107,14 @@
 "ui.js"
 ],
 "kind": "line"
+},
+{
+"en": "Inbox",
+"fr": "Boîte",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Instance of",
@@ -1882,6 +2149,22 @@
 "kind": "line"
 },
 {
+"en": "It will come back ",
+"fr": "Elle reviendra ",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "It will come back to you ",
+"fr": "Elle vous reviendra ",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Journal article",
 "fr": "Article de revue",
 "where": [
@@ -1901,7 +2184,8 @@
 "en": "just now",
 "fr": "à l’instant",
 "where": [
-"ui.js"
+"ui.js",
+"shared panels"
 ],
 "kind": "line"
 },
@@ -1910,7 +2194,8 @@
 "fr": "Garder",
 "where": [
 "ui.js",
-"ui2.js"
+"ui2.js",
+"shared panels"
 ],
 "kind": "line"
 },
@@ -1921,6 +2206,22 @@
 "ui2.js"
 ],
 "kind": "line"
+},
+{
+"en": "Keep it in the Inbox",
+"fr": "La garder dans la Boîte",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Keep it in the Inbox (Ctrl and Enter)",
+"fr": "La garder dans la Boîte (Ctrl et Entrée)",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Keep puts a result in your library, searchable with no connection; a Wikipedia article is kept whole. Later puts it aside on the home page. Read here opens an article inside Clavis, calm and without adverts.",
@@ -1937,6 +2238,22 @@
 "ui2.js"
 ],
 "kind": "line"
+},
+{
+"en": "Keep them",
+"fr": "Les garder",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Keep these words in the Inbox?",
+"fr": "Garder ces mots dans la Boîte ?",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Keep to read offline",
@@ -2010,6 +2327,22 @@
 "ui.js"
 ],
 "kind": "line"
+},
+{
+"en": "Kept in the Inbox.",
+"fr": "Gardée dans la Boîte.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Kept in the Inbox. Back to what you were doing.",
+"fr": "Gardée dans la Boîte. Retour à ce que vous faisiez.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Kept in your library, searchable offline.",
@@ -2121,7 +2454,8 @@
 "en": "Later",
 "fr": "Plus tard",
 "where": [
-"ui.js"
+"ui.js",
+"shared panels"
 ],
 "kind": "line"
 },
@@ -2132,6 +2466,30 @@
 "ui2.js"
 ],
 "kind": "line"
+},
+{
+"en": "less than an hour",
+"fr": "moins d’une heure",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Let them all go",
+"fr": "Tout laisser partir",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Let them go",
+"fr": "Les laisser partir",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Letter",
@@ -2347,6 +2705,14 @@
 "kind": "line"
 },
 {
+"en": "Next week",
+"fr": "La semaine prochaine",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Next ›",
 "fr": "Suivante ›",
 "where": [
@@ -2455,6 +2821,14 @@
 "kind": "line"
 },
 {
+"en": "No reminder",
+"fr": "Pas de rappel",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "No retraction listed",
 "fr": "Aucune rétractation signalée",
 "where": [
@@ -2519,6 +2893,14 @@
 "kind": "line"
 },
 {
+"en": "Not now",
+"fr": "Pas maintenant",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Note",
 "fr": "Note",
 "where": [
@@ -2567,6 +2949,14 @@
 "kind": "line"
 },
 {
+"en": "Nothing here in this part of your life.",
+"fr": "Rien ici dans cette part de votre vie.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Nothing here matches.",
 "fr": "Rien ici ne correspond.",
 "where": [
@@ -2583,6 +2973,14 @@
 "kind": "line"
 },
 {
+"en": "Nothing is waiting.",
+"fr": "Rien n’attend.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Nothing kept on this device matches this yet. When the connection returns, the search will run again.",
 "fr": "Rien de ce qui est gardé sur cet appareil ne correspond encore. Quand la connexion reviendra, la recherche reprendra.",
 "where": [
@@ -2591,12 +2989,28 @@
 "kind": "line"
 },
 {
+"en": "Nothing needs doing right now.",
+"fr": "Rien n’est à faire pour l’instant.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Nothing put aside. Press Later on a result, or send a thought to “Search it later”.",
 "fr": "Rien de côté. Appuyez sur Plus tard sur un résultat, ou envoyez une pensée vers « À chercher plus tard ».",
 "where": [
 "ui2.js"
 ],
 "kind": "line"
+},
+{
+"en": "Nothing waits in the Inbox. A clear head.",
+"fr": "Rien n’attend dans la Boîte. Une tête dégagée.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Nothing yet.",
@@ -2640,12 +3054,28 @@
 "kind": "line"
 },
 {
+"en": "Off: only the number on the 💭",
+"fr": "Désactivés : seulement le nombre sur le 💭",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Offline",
 "fr": "Hors ligne",
 "where": [
 "ui.js"
 ],
 "kind": "line"
+},
+{
+"en": "Often: about every hour",
+"fr": "Souvent : environ toutes les heures",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Old copy",
@@ -2662,6 +3092,14 @@
 "ui.js"
 ],
 "kind": "line"
+},
+{
+"en": "One thought is waiting in the Inbox.",
+"fr": "Une pensée attend dans la Boîte.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Online",
@@ -2713,12 +3151,28 @@
 "kind": "line"
 },
 {
+"en": "Open it",
+"fr": "L’ouvrir",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Open straight to the search from now on",
 "fr": "Ouvrir directement la recherche désormais",
 "where": [
 "ui.js"
 ],
 "kind": "line"
+},
+{
+"en": "Open the Inbox",
+"fr": "Ouvrir la Boîte",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Open the library",
@@ -2931,6 +3385,14 @@
 "kind": "line"
 },
 {
+"en": "Personal",
+"fr": "Personnel",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Pick up where you left off",
 "fr": "Reprendre où vous en étiez",
 "where": [
@@ -2995,6 +3457,14 @@
 "kind": "word"
 },
 {
+"en": "Population",
+"fr": "Population",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
 "en": "Preprint",
 "fr": "Prépublication",
 "where": [
@@ -3051,6 +3521,14 @@
 "kind": "line"
 },
 {
+"en": "Professional",
+"fr": "Professionnel",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Public code on GitHub (ten searches a minute without an account).",
 "fr": "Le code public de GitHub (dix recherches par minute sans compte).",
 "where": [
@@ -3091,12 +3569,44 @@
 "kind": "line"
 },
 {
+"en": "Put away. The 💭 keeps your words and will remind you.",
+"fr": "Mise de côté. Le 💭 garde vos mots et vous la rappellera.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Put it away for now: the 💭 keeps your words and reminds you",
+"fr": "La mettre de côté : le 💭 garde vos mots et vous la rappelle",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Put the rest aside",
 "fr": "Mettre le reste de côté",
 "where": [
 "support.js"
 ],
 "kind": "line"
+},
+{
+"en": "Put the thought away for now",
+"fr": "Mettre la pensée de côté",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Q&A",
+"fr": "Q&R",
+"where": [
+"search.js"
+],
+"kind": "table"
 },
 {
 "en": "Questions and answers (community)",
@@ -3126,7 +3636,8 @@
 "en": "Quiet screen",
 "fr": "Écran calme",
 "where": [
-"support.js"
+"support.js",
+"shared panels"
 ],
 "kind": "line"
 },
@@ -3226,6 +3737,14 @@
 "ui2.js"
 ],
 "kind": "line"
+},
+{
+"en": "Reminders off",
+"fr": "Rappels désactivés",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Remove",
@@ -3566,6 +4085,15 @@
 "kind": "line"
 },
 {
+"en": "Skip to the page",
+"fr": "Aller au contenu",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Ale nan paj la"
+},
+{
 "en": "Smaller",
 "fr": "Plus petit",
 "where": [
@@ -3646,6 +4174,14 @@
 "kind": "line"
 },
 {
+"en": "Stay as long as you like.",
+"fr": "Restez aussi longtemps que vous le voulez.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Still",
 "fr": "Immobile",
 "where": [
@@ -3676,6 +4212,14 @@
 "ui2.js"
 ],
 "kind": "line"
+},
+{
+"en": "Suggested: ",
+"fr": "Suggestion : ",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Tabs on the results",
@@ -3838,6 +4382,22 @@
 "support.js"
 ],
 "kind": "table"
+},
+{
+"en": "The Inbox",
+"fr": "La Boîte",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "The Inbox is empty. A clear head.",
+"fr": "La Boîte est vide. Une tête dégagée.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "The Internet Archive’s catalogue of books, with free copies to borrow where there are any.",
@@ -4048,6 +4608,14 @@
 "kind": "word"
 },
 {
+"en": "Thinking…",
+"fr": "Un instant…",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "This browser decides for itself; installing Clavis as an app usually helps.",
 "fr": "Ce navigateur décide lui-même ; installer Clavis comme app aide en général.",
 "where": [
@@ -4086,6 +4654,14 @@
 "offline.js"
 ],
 "kind": "line"
+},
+{
+"en": "This evening",
+"fr": "Ce soir",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "This is not in your library any more.",
@@ -4152,6 +4728,30 @@
 "answers.js"
 ],
 "kind": "line"
+},
+{
+"en": "today, ",
+"fr": "aujourd’hui, ",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Tomorrow morning",
+"fr": "Demain matin",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "tomorrow, ",
+"fr": "demain, ",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Topic",
@@ -4291,6 +4891,14 @@
 "kind": "line"
 },
 {
+"en": "Web",
+"fr": "Web",
+"where": [
+"search.js"
+],
+"kind": "table"
+},
+{
 "en": "web only, no AI",
 "fr": "web seul, sans IA",
 "where": [
@@ -4348,6 +4956,14 @@
 "kind": "table"
 },
 {
+"en": "When should this come back to you?",
+"fr": "Quand doit-elle vous revenir ?",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Where it can be read",
 "fr": "Où le lire",
 "where": [
@@ -4362,6 +4978,14 @@
 "ui.js"
 ],
 "kind": "line"
+},
+{
+"en": "Which part of your life this belongs to",
+"fr": "À quelle part de votre vie elle appartient",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Which sources are asked, and in what language.",
@@ -4509,6 +5133,22 @@
 "kind": "line"
 },
 {
+"en": "Yes, let them go",
+"fr": "Oui, les laisser partir",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "yesterday",
+"fr": "hier",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "You came for:",
 "fr": "Vous cherchiez :",
 "where": [
@@ -4576,6 +5216,14 @@
 "kind": "line"
 },
 {
+"en": "Your model on this device suggests a place for each; nothing moves until you press Do it",
+"fr": "Une place suggérée pour chacune ; rien ne bouge avant que vous appuyiez sur Le faire",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Your note",
 "fr": "Votre note",
 "where": [
@@ -4606,6 +5254,14 @@
 "ui2.js"
 ],
 "kind": "line"
+},
+{
+"en": "Your thought",
+"fr": "Votre pensée",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Your words go only to the sources you leave switched on, at the moment you search. What you keep, your history and your notes stay on this device.",
@@ -4682,6 +5338,14 @@
 "kind": "table"
 },
 {
+"en": "⏰ Remind me",
+"fr": "⏰ Me la rappeler",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "◖ Dusk",
 "fr": "◖ Crépuscule",
 "where": [
@@ -4704,6 +5368,14 @@
 "ui2.js"
 ],
 "kind": "line"
+},
+{
+"en": "✓ Done",
+"fr": "✓ Fait",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "✓ Found it",
@@ -4731,6 +5403,14 @@
 "kind": "line"
 },
 {
+"en": "✨ Suggest where each goes",
+"fr": "✨ Suggérer une place pour chacune",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "🌿 Quiet screen",
 "fr": "🌿 Écran calme",
 "where": [
@@ -4745,6 +5425,14 @@
 "ui.js"
 ],
 "kind": "line"
+},
+{
+"en": "💭 A thought came in",
+"fr": "💭 Une pensée est arrivée",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "💭 Catch a thought",

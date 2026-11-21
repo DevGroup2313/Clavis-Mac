@@ -197,7 +197,7 @@ class Api:
         return open_url(url)
 
     def app_info(self):
-        return {"app": "Clavis", "build": "102", "shell": "desktop", "platform": sys.platform}
+        return {"app": "Clavis", "build": "103", "shell": "desktop", "platform": sys.platform}
 
 
 def skip_server_name_lookup():

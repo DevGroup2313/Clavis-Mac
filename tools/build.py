@@ -21,7 +21,7 @@ SHARED = os.path.join(HERE, "shared")
 VENDOR = os.path.join(HERE, "vendor")
 CARRIED = ["wordnet-lex.txt", "scowl-words.txt", "citeproc.js", "pdf.min.js", "pdf.worker.min.js", "csl.json"]
 
-SCRIPTS = ["i18n/ht.js", "core.js", "answers.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "seal3d.js", "support.js", "app.js"]
+SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "seal3d.js", "support.js", "panels_lang.js", "app.js"]
 FACES = [  # family, file, weight, style
     ("Clavis Cormorant", "cormorant-500.woff2", 500, "normal"),
     ("Clavis Cormorant", "cormorant-500i.woff2", 500, "italic"),

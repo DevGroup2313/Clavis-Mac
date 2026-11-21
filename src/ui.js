@@ -34,7 +34,7 @@ UI.sheet=function(o){if(openSheet)openSheet.close(true,true);var from=document.a
 UI.closeSheet=function(nav){if(openSheet)openSheet.close(!!nav,!!nav);};
 
 /* ---------- the bar ---------- */
-UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode;
+UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip");if(sk)sk.textContent=T("Skip to the page","Aller au contenu","Ale nan paj la");
   var brand=h("a.brand",{href:"#/home","aria-label":T("Clavis, home","Clavis, accueil")},[UI.seal("seal-mini"),h("span",null,[h("b",{text:"Clavis"}),h("small",{text:"v"+LV.VERSION})])]);
   var seg=h("div.seg.mode",{role:"group","aria-label":T("Kind of search","Type de recherche")});
   [["everyday",T("Everyday","Au quotidien")],["scholarly",T("Scholarly","Savant")]].forEach(function(m){seg.appendChild(UI.key(m[1],function(){UI.setMode(m[0]);},"small",{"aria-pressed":mode===m[0]?"true":"false",id:"mode-"+m[0]}));});

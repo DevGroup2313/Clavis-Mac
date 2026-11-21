@@ -24,6 +24,9 @@ is ever drawn anywhere in it.
   keeps the first Wikipedia articles on a subject. With no connection, the same search comes back from the answers kept,
   and anything else is found in the library by a full-text index on the device (BM25). Sums, conversions, dates, the
   dictionary and spelling are worked out on the device.
+- **In three languages**: English, French and Haitian Creole, chosen in the bar, the menu or Display. Every line is
+  translated, the thoughts panel and the quiet screen included, dates are written in Kreyòl (samdi 21 novanm 2026), and a
+  test walks every room in French and in Kreyòl and fails on any English left behind.
 - **For an AuDHD mind**: ten results to a page with numbered pages (never an endless scroll); the question you came
   with kept in view, with "Found it"; the Clepsydra counting a search's minutes and a gentle time check that offers to
   put the rest aside; the family's 💭 thoughts panel (with "Search it later") and Ingenium's quiet screen, carried
@@ -35,7 +38,7 @@ is ever drawn anywhere in it.
 | Device | Repository | What to download from its Releases page |
 | --- | --- | --- |
 | Mac (Intel and Apple silicon) | DevGroup2313/Clavis-Mac (this one) | `Clavis-Mac.zip`: unzip, drag Clavis to Applications. Uninstall: drag it to the Bin. |
-| Windows | DevGroup2313/Clavis-Window | `Clavis-102-Windows-Setup.exe` (the number is the build): installs for you alone, no administrator password; uninstall in Settings, Apps. `Clavis-Windows.zip` runs without installing. |
+| Windows | DevGroup2313/Clavis-Window | `Clavis-103-Windows-Setup.exe` (the number is the build): installs for you alone, no administrator password; uninstall in Settings, Apps. `Clavis-Windows.zip` runs without installing. |
 | Fire tablet, Android | DevGroup2313/Clavis-IOS-Android | `clavis.apk`: open it on the tablet and allow the install. Uninstall: hold its icon, Uninstall. |
 | iPhone, iPad | DevGroup2313/Clavis-IOS-Android | `Clavis.ipa`: install with Sideloadly, as the family's apps are. Uninstall: hold its icon, Remove App. |
 | Any browser | DevGroup2313/Offline-project-forest, `clavis/` | the website's copy; installs from the browser and opens with no connection. |
@@ -55,10 +58,19 @@ Every app keeps its library on the device it runs on (on a Mac in `~/Library/App
   `platforms/`: `Mac project/` here, `Windows project/` in Clavis-Window, `Fire tablet project/` and `iphone-ipad/` in
   Clavis-IOS-Android, each repository's `.github/workflows/`, and the website's copy. The three repositories sit side
   by side in one folder (`clavis`, `clavis-window`, `clavis-ios-android`, next to `Offline-project-forest`).
-- `shared/` holds the thoughts panel and the quiet screen exactly as Ingenium's `source/build/thoughts/` has them.
+- `shared/` holds the thoughts panel and the quiet screen exactly as Ingenium's `source/build/thoughts/` has them;
+  `src/panels_lang.js` shows their English lines in French and Kreyòl without changing them.
+- The words: the English is written at each call site with its French beside it; the Kreyòl is in `src/i18n/ht.js`
+  and the shared panels' words in `src/i18n/panels.js`, both keyed by the English line. `python3 -I tools/i18n.py`
+  lists every line Clavis can show (and any without its Kreyòl), and writes `i18n/review.html`, every line in the three
+  languages side by side, with a column for a native speaker's corrections. `tools/ht_merge.py` adds a batch of Kreyòl.
 
 ## Its test
 
 `python3 -m http.server 8151` in this folder, then `node tests/t_smoke.js http://127.0.0.1:8151/clavis.html OUT_DIR`
 walks every room in Chromium, with every outside answer given by `tests/mock.js` (recorded from the real services in
 `tests/fixtures/`), so a test sends nothing anywhere. It also opens the page from disk, as a double-click does.
+
+`node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR` is the language harvest: in French and in Kreyòl it walks
+every room, gathers every line on the screen and every field's label, and fails on any English left behind, on any line
+asked for in Kreyòl without its Kreyòl, and if the shared panels do not return to English when English is chosen again.

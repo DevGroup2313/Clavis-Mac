@@ -2,7 +2,7 @@
 <!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. No copying, adaptation,
      redistribution, reverse engineering or commercial use without the author's written permission. The parts carried
      inside under their own licences (WordNet, SCOWL, citeproc-js, the CSL styles, PDF.js and the fonts) keep them; see
-     the vendor and fonts folders. Build a55bcd0c37. -->
+     the vendor and fonts folders. Build 12d84f4311. -->
 <html lang="en" data-dress="day">
 <head>
 <meta charset="utf-8">
@@ -1561,6 +1561,7 @@ window.LV_HT={
 "Archive":"Achiv",
 "Area":"Sifas",
 "Around this work":"Otou travay sa a",
+"Articles":"Atik",
 "Articles to read":"Atik pou li",
 "Ask to keep it safe":"Mande pou pwoteje l",
 "Asking…":"M ap mande…",
@@ -1620,6 +1621,7 @@ window.LV_HT={
 "Contents":"Sa ki ladan l",
 "Copied.":"Kopye.",
 "Copy":"Kopye",
+"Correction":"Koreksyon",
 "Country":"Peyi",
 "Dataset":"Ansanm done",
 "Datasets":"Ansanm done",
@@ -1663,6 +1665,7 @@ window.LV_HT={
 "End":"Fini",
 "Erase everything on this device":"Efase tout bagay sou aparèy sa a",
 "Erase everything? Press again":"Efase tout bagay? Peze ankò",
+"Erratum":"Koreksyon erè",
 "Every result is labelled":"Chak rezilta gen etikèt li",
 "Every result says where it came from and what kind of source that is.":"Chak rezilta di ki kote li soti ak ki kalite sous li ye.",
 "Every setting at once":"Tout reglaj yo ansanm",
@@ -1724,6 +1727,7 @@ window.LV_HT={
 "Hyperlegible":"Hyperlegible",
 "Hyperlegible is Atkinson Hyperlegible, drawn so that letters like I, l and 1 never look alike. Book is a serif for long reading.":"Hyperlegible se Atkinson Hyperlegible, yo desine l pou lèt tankou I, l ak 1 pa janm sanble. Liv se yon karaktè ak pye pou lekti ki long.",
 "If the app glitches or stops answering. Your library, settings and history are kept.":"Si app la bloke oswa li pa reponn ankò. Bibliyotèk ou, reglaj ou ak istorik ou rete.",
+"Images":"Imaj",
 "Import a library file":"Enpòte yon fichye bibliyotèk",
 "In Scholarly, Cite gives the reference in APA, MLA, Chicago, Harvard, IEEE and more, made by the same engine and styles as Inkwell, and exports BibTeX and RIS for Fontes.":"Nan Akademik, Site bay referans lan an APA, MLA, Chicago, Harvard, IEEE ak lòt ankò, ak menm motè ak menm stil ak Inkwell, epi li ekspòte BibTeX ak RIS pou Fontes.",
 "In the reader only. It moves with the pointer.":"Nan lektè a sèlman. Li deplase ak kirsè a.",
@@ -1871,6 +1875,7 @@ window.LV_HT={
 "Plain":"Senp",
 "point":"pwen",
 "points":"pwen",
+"Population":"Popilasyon",
 "Preprint":"Prepiblikasyon",
 "Preprint or repository (not peer-reviewed)":"Prepiblikasyon oswa depo (lòt espesyalis pa evalye l)",
 "Preprint: not peer-reviewed":"Prepiblikasyon: lòt espesyalis poko evalye l",
@@ -1884,6 +1889,7 @@ window.LV_HT={
 "Put aside for later. It waits on the home page.":"Mete sou kote pou pita. Li ap tann sou paj akèy la.",
 "Put aside. It waits for you on the home page.":"Mete sou kote. Li ap tann ou sou paj akèy la.",
 "Put the rest aside":"Mete rès la sou kote",
+"Q&A":"Kesyon-repons",
 "Questions and answers (community)":"Kesyon ak repons (kominote)",
 "Questions and answers from":"Kesyon ak repons ki soti nan",
 "Questions answered by people, with the answers voted up or down (choose the community in Settings).":"Kesyon moun reponn, ak repons yo moun vote pou oswa kont (chwazi kominote a nan Reglaj).",
@@ -1942,6 +1948,7 @@ window.LV_HT={
 "Show a small picture where a source gives one":"Montre yon ti imaj lè yon sous bay youn",
 "Show on the map":"Montre sou kat la",
 "Show the side buttons":"Montre bouton akote yo",
+"Skip to the page":"Ale nan paj la",
 "Smaller":"Pi piti",
 "Snippets":"Ekstrè",
 "Social or personal (opinion)":"Rezo sosyal oswa paj pèsonèl (opinyon)",
@@ -2032,6 +2039,7 @@ window.LV_HT={
 "vote":"vòt",
 "votes":"vòt",
 "Waiting for you":"K ap tann ou",
+"Web":"Web",
 "web only, no AI":"web sèlman, san IA",
 "Website":"Sit web",
 "Website (unvetted)":"Sit web (pa verifye)",
@@ -2093,6 +2101,95 @@ window.LV_HT={
 "🕘 History":"🕘 Istorik",
 "🕘 Search it later":"🕘 Chèche l pita",
 "🧭 Guided tour":"🧭 Vizit gide"
+};
+
+/* ---- i18n/panels.js ---- */
+/* CLAVIS · THE SHARED PANELS' WORDS. The thoughts panel and the quiet screen are carried whole from Ingenium in English
+   (the thoughts panel has its own French); src/panels_lang.js shows these lines in Clavis's language. "in" names the panel. */
+window.LV_PANELS={
+" in the Inbox":{"fr": " dans la Boîte", "ht": " nan Bwat la", "in": "thoughts"},
+" waiting":{"fr": " en attente", "ht": " k ap tann", "in": "thoughts"},
+"+ Catch another":{"fr": "+ En saisir une autre", "ht": "+ Note yon lòt", "in": "thoughts"},
+". Send each one where it belongs, or let it go.":{"fr": ". Envoyez chacune à sa place, ou laissez-la partir.", "ht": ". Voye chak youn kote li dwe ale, oswa kite l ale.", "in": "thoughts"},
+"1 put away":{"fr": "1 mise de côté", "ht": "1 mete sou kote", "in": "thoughts"},
+"A thought, a task, a worry: let it go":{"fr": "Une pensée, une tâche, un souci : laissez-la aller", "ht": "Yon panse, yon travay, yon tèt chaje: kite l ale", "in": "thoughts"},
+"Academic":{"fr": "Académique", "ht": "Akademik", "in": "thoughts"},
+"All · ":{"fr": "Toutes · ", "ht": "Tout · ", "in": "thoughts"},
+"Back":{"fr": "Retour", "ht": "Retounen", "in": "thoughts"},
+"Breathe in as the circle grows, and out as it shrinks. Stay as long as you like.":{"fr": "Inspirez quand le cercle grandit, expirez quand il rétrécit. Restez aussi longtemps que vous le voulez.", "ht": "Respire antre pandan sèk la ap grandi, respire soti pandan l ap rapetise. Rete osi lontan ou vle.", "in": "quiet"},
+"Bring back your thought":{"fr": "Rouvrir votre pensée", "ht": "Rouvri panse ou a", "in": "thoughts"},
+"Bring it back":{"fr": "La reprendre", "ht": "Rouvri l", "in": "thoughts"},
+"Catch a thought":{"fr": "Saisir une pensée", "ht": "Note yon panse", "in": "thoughts"},
+"Close":{"fr": "Fermer", "ht": "Fèmen", "in": "thoughts"},
+"Close the Inbox":{"fr": "Fermer la Boîte", "ht": "Fèmen Bwat la", "in": "thoughts"},
+"Close the reminder":{"fr": "Fermer le rappel", "ht": "Fèmen rapèl la", "in": "thoughts"},
+"Creative":{"fr": "Créatif", "ht": "Kreyatif", "in": "thoughts"},
+"Do it":{"fr": "Le faire", "ht": "Fè l", "in": "thoughts"},
+"done":{"fr": "fait", "ht": "fini", "in": "thoughts"},
+"Done":{"fr": "Fait", "ht": "Fini", "in": "thoughts"},
+"Done. One less thing to hold.":{"fr": "Fait. Une chose de moins à porter.", "ht": "Fini. Yon bagay mwens pou pote.", "in": "thoughts"},
+"Drag any edge or corner to resize; double-click for the usual size":{"fr": "Tirez un bord ou un coin pour changer la taille ; double-cliquez pour la taille habituelle", "ht": "Trennen nenpòt bò oswa kwen pou chanje gwosè a; klike de fwa pou gwosè abityèl la", "in": "thoughts"},
+"Drag me anywhere":{"fr": "Déplacez-moi où vous voulez", "ht": "Trennen m nenpòt kote", "in": "thoughts"},
+"Frequent reminders":{"fr": "Rappels fréquents", "ht": "Rapèl souvan", "in": "thoughts"},
+"Gentle reminders":{"fr": "Rappels doux", "ht": "Rapèl dous", "in": "thoughts"},
+"Gentle: every few hours":{"fr": "Doux : toutes les quelques heures", "ht": "Dous: chak kèk èdtan", "in": "thoughts"},
+"How often the 💭 reminds you of what waits":{"fr": "À quelle fréquence le 💭 vous rappelle ce qui attend", "ht": "Konbyen fwa 💭 a fè w sonje sa k ap tann", "in": "thoughts"},
+"I am ready to come back":{"fr": "Je reviens", "ht": "Mwen pare pou m tounen", "in": "quiet"},
+"In an hour":{"fr": "Dans une heure", "ht": "Nan inèdtan", "in": "thoughts"},
+"In three days":{"fr": "Dans trois jours", "ht": "Nan twa jou", "in": "thoughts"},
+"Inbox":{"fr": "Boîte", "ht": "Bwat", "in": "thoughts"},
+"It will come back ":{"fr": "Elle reviendra ", "ht": "L ap tounen ", "in": "thoughts"},
+"It will come back to you ":{"fr": "Elle vous reviendra ", "ht": "L ap tounen jwenn ou ", "in": "thoughts"},
+"just now":{"fr": "à l’instant", "ht": "kounye a menm", "in": "thoughts"},
+"Keep":{"fr": "Garder", "ht": "Kenbe", "in": "thoughts"},
+"Keep it in the Inbox":{"fr": "La garder dans la Boîte", "ht": "Kenbe l nan Bwat la", "in": "thoughts"},
+"Keep it in the Inbox (Ctrl and Enter)":{"fr": "La garder dans la Boîte (Ctrl et Entrée)", "ht": "Kenbe l nan Bwat la (Ctrl ak Enter)", "in": "thoughts"},
+"Keep them":{"fr": "Les garder", "ht": "Kenbe yo", "in": "thoughts"},
+"Keep these words in the Inbox?":{"fr": "Garder ces mots dans la Boîte ?", "ht": "Kenbe mo sa yo nan Bwat la?", "in": "thoughts"},
+"Kept in the Inbox.":{"fr": "Gardée dans la Boîte.", "ht": "Kenbe nan Bwat la.", "in": "thoughts"},
+"Kept in the Inbox. Back to what you were doing.":{"fr": "Gardée dans la Boîte. Retour à ce que vous faisiez.", "ht": "Kenbe nan Bwat la. Tounen nan sa ou t ap fè a.", "in": "thoughts"},
+"Later":{"fr": "Plus tard", "ht": "Pita", "in": "thoughts"},
+"less than an hour":{"fr": "moins d’une heure", "ht": "mwens pase inèdtan", "in": "thoughts"},
+"Let them all go":{"fr": "Tout laisser partir", "ht": "Kite yo tout ale", "in": "thoughts"},
+"Let them go":{"fr": "Les laisser partir", "ht": "Kite yo ale", "in": "thoughts"},
+"Next week":{"fr": "La semaine prochaine", "ht": "Semenn pwochèn", "in": "thoughts"},
+"No reminder":{"fr": "Pas de rappel", "ht": "Pa gen rapèl", "in": "thoughts"},
+"Not now":{"fr": "Pas maintenant", "ht": "Pa kounye a", "in": "thoughts"},
+"Nothing here in this part of your life.":{"fr": "Rien ici dans cette part de votre vie.", "ht": "Pa gen anyen isit la nan pati sa a nan lavi ou.", "in": "thoughts"},
+"Nothing is waiting.":{"fr": "Rien n’attend.", "ht": "Pa gen anyen k ap tann.", "in": "thoughts"},
+"Nothing needs doing right now.":{"fr": "Rien n’est à faire pour l’instant.", "ht": "Pa gen anyen pou fè kounye a.", "in": "quiet"},
+"Nothing waits in the Inbox. A clear head.":{"fr": "Rien n’attend dans la Boîte. Une tête dégagée.", "ht": "Pa gen anyen k ap tann nan Bwat la. Tèt ou klè.", "in": "thoughts"},
+"Off: only the number on the 💭":{"fr": "Désactivés : seulement le nombre sur le 💭", "ht": "Etenn: sèlman nimewo a sou 💭 a", "in": "thoughts"},
+"Often: about every hour":{"fr": "Souvent : environ toutes les heures", "ht": "Souvan: anviwon chak èdtan", "in": "thoughts"},
+"One thought is waiting in the Inbox.":{"fr": "Une pensée attend dans la Boîte.", "ht": "Yon panse ap tann nan Bwat la.", "in": "thoughts"},
+"Open it":{"fr": "L’ouvrir", "ht": "Louvri l", "in": "thoughts"},
+"Open the Inbox":{"fr": "Ouvrir la Boîte", "ht": "Louvri Bwat la", "in": "thoughts"},
+"Personal":{"fr": "Personnel", "ht": "Pèsonèl", "in": "thoughts"},
+"Professional":{"fr": "Professionnel", "ht": "Pwofesyonèl", "in": "thoughts"},
+"Put away. The 💭 keeps your words and will remind you.":{"fr": "Mise de côté. Le 💭 garde vos mots et vous la rappellera.", "ht": "Mete sou kote. 💭 a kenbe mo ou yo e l ap fè w sonje.", "in": "thoughts"},
+"Put it away for now: the 💭 keeps your words and reminds you":{"fr": "La mettre de côté : le 💭 garde vos mots et vous la rappelle", "ht": "Mete l sou kote pou kounye a: 💭 a kenbe mo ou yo e l ap fè w sonje", "in": "thoughts"},
+"Put the thought away for now":{"fr": "Mettre la pensée de côté", "ht": "Mete panse a sou kote pou kounye a", "in": "thoughts"},
+"Quiet screen":{"fr": "Écran calme", "ht": "Ekran trankil", "in": "quiet"},
+"Reminders off":{"fr": "Rappels désactivés", "ht": "Rapèl etenn", "in": "thoughts"},
+"Stay as long as you like.":{"fr": "Restez aussi longtemps que vous le voulez.", "ht": "Rete osi lontan ou vle.", "in": "quiet"},
+"Suggested: ":{"fr": "Suggestion : ", "ht": "Sijesyon: ", "in": "thoughts"},
+"The Inbox":{"fr": "La Boîte", "ht": "Bwat la", "in": "thoughts"},
+"The Inbox is empty. A clear head.":{"fr": "La Boîte est vide. Une tête dégagée.", "ht": "Bwat la vid. Tèt ou klè.", "in": "thoughts"},
+"Thinking…":{"fr": "Un instant…", "ht": "M ap reflechi…", "in": "thoughts"},
+"This evening":{"fr": "Ce soir", "ht": "Aswè a", "in": "thoughts"},
+"today, ":{"fr": "aujourd’hui, ", "ht": "jodi a, ", "in": "thoughts"},
+"Tomorrow morning":{"fr": "Demain matin", "ht": "Demen maten", "in": "thoughts"},
+"tomorrow, ":{"fr": "demain, ", "ht": "demen, ", "in": "thoughts"},
+"When should this come back to you?":{"fr": "Quand doit-elle vous revenir ?", "ht": "Ki lè pou sa a tounen jwenn ou?", "in": "thoughts"},
+"Which part of your life this belongs to":{"fr": "À quelle part de votre vie elle appartient", "ht": "Nan ki pati nan lavi ou sa a ye", "in": "thoughts"},
+"Yes, let them go":{"fr": "Oui, les laisser partir", "ht": "Wi, kite yo ale", "in": "thoughts"},
+"yesterday":{"fr": "hier", "ht": "yè", "in": "thoughts"},
+"Your model on this device suggests a place for each; nothing moves until you press Do it":{"fr": "Une place suggérée pour chacune ; rien ne bouge avant que vous appuyiez sur Le faire", "ht": "Modèl ou sou aparèy sa a sijere yon plas pou chak; anyen pa bouje jiskaske ou peze Fè l", "in": "thoughts"},
+"Your thought":{"fr": "Votre pensée", "ht": "Panse ou", "in": "thoughts"},
+"⏰ Remind me":{"fr": "⏰ Me la rappeler", "ht": "⏰ Fè m sonje", "in": "thoughts"},
+"✓ Done":{"fr": "✓ Fait", "ht": "✓ Fini", "in": "thoughts"},
+"✨ Suggest where each goes":{"fr": "✨ Suggérer une place pour chacune", "ht": "✨ Sijere kote chak ale", "in": "thoughts"},
+"💭 A thought came in":{"fr": "💭 Une pensée est arrivée", "ht": "💭 Yon panse vini", "in": "quiet"}
 };
 
 /* ---- core.js ---- */
@@ -3240,7 +3337,7 @@ UI.sheet=function(o){if(openSheet)openSheet.close(true,true);var from=document.a
 UI.closeSheet=function(nav){if(openSheet)openSheet.close(!!nav,!!nav);};
 
 /* ---------- the bar ---------- */
-UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode;
+UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip");if(sk)sk.textContent=T("Skip to the page","Aller au contenu","Ale nan paj la");
   var brand=h("a.brand",{href:"#/home","aria-label":T("Clavis, home","Clavis, accueil")},[UI.seal("seal-mini"),h("span",null,[h("b",{text:"Clavis"}),h("small",{text:"v"+LV.VERSION})])]);
   var seg=h("div.seg.mode",{role:"group","aria-label":T("Kind of search","Type de recherche")});
   [["everyday",T("Everyday","Au quotidien")],["scholarly",T("Scholarly","Savant")]].forEach(function(m){seg.appendChild(UI.key(m[1],function(){UI.setMode(m[0]);},"small",{"aria-pressed":mode===m[0]?"true":"false",id:"mode-"+m[0]}));});
@@ -3980,6 +4077,68 @@ LV.tour={start:function(i){UI.closeSheet();var d=$("door");if(d)d.remove();if(LV
     if(target&&target.scrollIntoView)target.scrollIntoView({block:"nearest"});place();setTimeout(function(){$("tour-next").focus();},40);LV.tour.place=place;},
   end:function(done){if(card)card.remove();if(ring)ring.remove();card=ring=null;tourAt=-1;try{localStorage.setItem("clavis_tour",done?"done":"seen");}catch(e){}var q=$("q");if(q)q.focus();}};
 window.addEventListener("resize",function(){if(tourAt>=0&&LV.tour.place)LV.tour.place();});
+})();
+
+/* ---- panels_lang.js ---- */
+/* CLAVIS · THE SHARED PANELS IN FRENCH AND KREYÒL. The thoughts panel and the quiet screen are carried whole from
+   Ingenium, as the family's are: the thoughts panel speaks English and French by itself, the quiet screen English. While
+   Clavis is in French or Kreyòl, this layer shows their English lines in Clavis's language, the family's way (Carpe
+   Diem's fr_engine): it changes only what is drawn (a line of text, and a field's placeholder, title and spoken label),
+   never what is typed or kept (a thought's own words), and puts every line back the moment Clavis returns to English.
+   Its words are in src/i18n/panels.js, keyed by the English line; lines built from a number or a time are read by the
+   rules below. */
+(function(){
+"use strict";
+var LV=window.LV,D=window.LV_PANELS||{},ATTR=["placeholder","title","aria-label"];
+var NOT=".tc-item-t,.tc-nudge-t,textarea,input,select,[contenteditable]";      /* a thought's own words, and fields */
+var DAY={Monday:"lendi",Tuesday:"madi",Wednesday:"mèkredi",Thursday:"jedi",Friday:"vandredi",Saturday:"samdi",Sunday:"dimanch",
+  Mon:"len",Tue:"mad",Wed:"mèk",Thu:"jed",Fri:"van",Sat:"sam",Sun:"dim"};
+var MON={January:"janvye",February:"fevriye",March:"mas",April:"avril",May:"me",June:"jen",July:"jiyè",August:"out",September:"septanm",
+  October:"oktòb",November:"novanm",December:"desanm",Jan:"jan",Feb:"fev",Mar:"mas",Apr:"avr",Jun:"jen",Jul:"jiy",Aug:"out",Sep:"sep",Oct:"okt",Nov:"nov",Dec:"des"};
+function word(k,l){var e=D[k];return e&&e[l]!=null?e[l]:null;}
+/* a time the thoughts panel wrote in English (its own French it writes itself) */
+function when(s,l){if(l!=="ht")return s;var w=word(s.trim(),l);if(w!=null)return w;
+  return s.replace(/\b(today|tomorrow), /g,function(m,d){return word(d+", ",l)||m;})
+    .replace(/\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/g,function(d){return DAY[d];})
+    .replace(/\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g,function(m){return MON[m];});}
+var RULES=[
+  [/^(\d+) waiting\. Send each one where it belongs, or let it go\.$/,function(m,l){return m[1]+word(" waiting",l)+word(". Send each one where it belongs, or let it go.",l);}],
+  [/^(\d+) in the Inbox$/,function(m,l){return m[1]+word(" in the Inbox",l);}],
+  [/^(\d+) put away$/,function(m,l){return word("1 put away",l).replace(/^1/,m[1]);}],
+  [/^All · (\d+)$/,function(m,l){return word("All · ",l)+m[1];}],
+  [/^Suggested: (.+)$/,function(m,l){return word("Suggested: ",l)+(word(m[1],l)||m[1]);}],
+  [/^It will come back to you (.+)$/,function(m,l){return word("It will come back to you ",l)+when(m[1],l);}],
+  [/^It will come back (.+)$/,function(m,l){return word("It will come back ",l)+when(m[1],l);}],
+  [/^(today|tomorrow), (.+)$/,function(m,l){return when(m[0],l);}],
+  [/^(\S+) (Academic|Professional|Creative|Personal)$/,function(m,l){var w=word(m[2],l);return w?m[1]+" "+w:null;}]];
+function say(s,l){var k=s.replace(/\s+/g," ").trim();if(!k)return null;var w=word(k,l);
+  if(w==null)for(var i=0;i<RULES.length&&w==null;i++){var m=RULES[i][0].exec(k);if(m){try{w=RULES[i][1](m,l);}catch(e){w=null;}}}
+  return w==null?null:s.replace(k,w);}
+/* which language a panel should be shown in: the quiet screen in French and Kreyòl, the thoughts panel in Kreyòl */
+function lang(root){var l=LV.lang();if(l==="en")return null;return root.id==="lvQuiet"?l:(l==="ht"?"ht":null);}
+function text(n,l){if(n.__lvOut!=null&&n.nodeValue===n.__lvOut)return;var src=n.nodeValue,o=l?say(src,l):null;
+  if(o!=null&&o!==src){n.__lvIn=src;n.__lvOut=o;n.nodeValue=o;}}
+function undo(n){if(n.__lvOut!=null&&n.nodeValue===n.__lvOut)n.nodeValue=n.__lvIn;n.__lvIn=n.__lvOut=null;}
+function attrs(el,l){var m=el.__lvA||(el.__lvA={});ATTR.forEach(function(a){if(!el.hasAttribute(a))return;var v=el.getAttribute(a),r=m[a];
+  if(!l){if(r&&v===r.o)el.setAttribute(a,r.i);delete m[a];return;}
+  if(r&&v===r.o)return;var o=say(v,l);if(o!=null&&o!==v){m[a]={i:v,o:o};el.setAttribute(a,o);}});}
+function scan(root){var l=lang(root),w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT),n=root;
+  do{if(n.nodeType===3){var p=n.parentElement;if(p&&p.closest(NOT))continue;if(l)text(n,l);else undo(n);}
+    else if(n.nodeType===1)attrs(n,l);}while((n=w.nextNode()));}
+var roots=[],busy=false;
+function isRoot(el){return el&&el.nodeType===1&&(el.id==="lvQuiet"||el.id==="fab-thought"||el.classList.contains("tc-el"));}
+function watch(root){if(roots.indexOf(root)>=0)return;roots.push(root);
+  new MutationObserver(function(){if(busy)return;busy=true;try{scan(root);}finally{busy=false;}})
+    .observe(root,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+  busy=true;try{scan(root);}finally{busy=false;}}
+function outer(r){return !r.parentElement||!r.parentElement.closest("#lvQuiet,.tc-el");}     /* a panel's own outermost part */
+function find(){LV.qsa("#lvQuiet,#fab-thought,.tc-el").forEach(function(r){if(outer(r))watch(r);});}
+function all(){busy=true;try{roots.forEach(function(r){if(r.isConnected)scan(r);});}finally{busy=false;}}
+function start(){find();new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType!==1)return;if(isRoot(n)&&outer(n))watch(n);else if(!n.closest("#lvQuiet,.tc-el"))[].forEach.call(n.querySelectorAll("#lvQuiet,#fab-thought,.tc-el"),function(r){if(outer(r))watch(r);});});});})
+  .observe(document.body,{childList:true,subtree:true});
+  LV.on("settings",function(k){if(k==="lang")all();});}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+LV.panelsLang={scan:all};
 })();
 
 /* ---- app.js ---- */
