@@ -105,6 +105,20 @@ const say = (ok, what) => { if (!ok) fails++; console.log((ok ? '  ✓ ' : '  �
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     await step('the quiet screen', async () => { await p.click('#fab-quiet'); await p.waitForSelector('.qsc-screen:not([hidden])'); await p.waitForTimeout(300); });
     await p.keyboard.press('Escape');
+    /* build 104: the reminders, Schedae and a note, the right-press menu, Clavis's own lists */
+    await step('notifications and reminders', async () => { await p.click('#fab-bell'); await p.waitForSelector('.sheet .bell'); });
+    await p.keyboard.press('Escape');
+    await step('Schedae, the notes list (empty)', async () => { await p.evaluate(() => { try { localStorage.removeItem('clavis_schedae'); } catch (e) {} }); await p.click('#fab-notes'); await p.waitForSelector('.sn-panel'); });
+    await step('a sticky note', async () => { await p.click('#sn-new'); await p.waitForSelector('.sticky-note .sn-body'); await p.keyboard.type('Une note'); await p.waitForTimeout(200); });
+    await step('a note’s menu', async () => { await p.click('.sticky-note .sn-iconbtn >> nth=3'); await p.waitForSelector('.sn-menu'); });
+    await p.keyboard.press('Escape');
+    await step('Schedae, the notes list', async () => { await p.click('#fab-notes'); await p.waitForSelector('.sn-row'); });
+    await p.keyboard.press('Escape');
+    await step('the right-press menu on a field', async () => { const b = await (await p.$('.sticky-note .sn-body')).boundingBox(); await p.mouse.click(b.x + 20, b.y + 10, { button: 'right' }); await p.waitForSelector('#cd-em-menu'); });
+    await p.keyboard.press('Escape');
+    await p.evaluate(() => { document.querySelectorAll('.sticky-note').forEach(n => n.remove()); try { localStorage.removeItem('clavis_schedae'); } catch (e) {} });
+    await step('a list of Clavis’s own', async () => { await p.click('#bar-lang-dd'); await p.waitForSelector('.dd-menu'); });
+    await p.keyboard.press('Escape');
     await p.screenshot({ path: path.join(OUT, lang + '-last.png') });
 
     /* back to English: every line the layer changed in the shared panels comes back exactly */

@@ -5,7 +5,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": " added.",
@@ -13,7 +14,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": " and ",
@@ -21,7 +23,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": " and others",
@@ -29,7 +32,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": " and Wikidata",
@@ -37,7 +41,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": " BC",
@@ -54,7 +59,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": " in ",
@@ -62,7 +68,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": " in all",
@@ -70,7 +77,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": " in the Inbox",
@@ -86,7 +94,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": " it allows.",
@@ -94,7 +103,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": " of searching",
@@ -102,7 +112,8 @@
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": " times",
@@ -110,7 +121,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": " waiting",
@@ -126,7 +138,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": " · background, not evidence",
@@ -134,7 +147,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": " · from your thoughts",
@@ -142,7 +156,17 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "(empty note)",
+"fr": "(note vide)",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "(nòt vid)"
 },
 {
 "en": "+ Catch another",
@@ -158,7 +182,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": ". All rights reserved.",
@@ -166,7 +191,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": ". All rights reserved. Build ",
@@ -174,7 +200,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": ". Did you find it?",
@@ -182,7 +209,8 @@
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": ". Send each one where it belongs, or let it go.",
@@ -206,7 +234,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "; peer review not independently confirmed",
@@ -214,7 +243,17 @@
 "where": [
 "scholar.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "A focus clock, as Carpe Diem has it: sprints of focus with short and long breaks, and a guard that offers a rest after a long stretch. It also counts the minutes of a search, and can ask after a while whether you found what you came for.",
+"fr": "Un minuteur de concentration, comme celui de Carpe Diem : des séances de concentration avec de courtes et de longues pauses, et une garde qui propose un repos après un long moment. Elle compte aussi les minutes d’une recherche, et peut demander au bout d’un moment si vous avez trouvé.",
+"where": [
+"support.js"
+],
+"kind": "table",
+"bare": true
 },
 {
 "en": "A gentle card after this long of searching, asking whether you found it, with a way to put the rest aside.",
@@ -222,15 +261,26 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "A gentle card after this long, asking whether you found it.",
 "fr": "Une carte douce après ce temps, pour demander si vous avez trouvé.",
 "where": [
-"support.js"
+"side.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "A one-off summary when reminders wait, shown while the app is open.",
+"fr": "Un résumé unique quand des rappels attendent, montré tant que l’app est ouverte.",
+"where": [
+"side.js"
+],
+"kind": "line",
+"bare": true
 },
 {
 "en": "A quiet minute",
@@ -238,7 +288,8 @@
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "a search",
@@ -246,7 +297,8 @@
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "A shared copy (check the published version)",
@@ -254,7 +306,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "A shelf, for example: Thesis chapter 2",
@@ -262,7 +315,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "A soft band follows the line you are reading",
@@ -270,7 +324,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "A source switched off is never asked. Each is a public index that answers your browser directly.",
@@ -278,7 +333,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "A thought arrives mid-search? Catch it here (or press Ctrl and the full stop) and carry on. Later, send it to “Search it now” or “Search it later”.",
@@ -286,7 +342,8 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "A thought, a tangent, something to look up later: let it go",
@@ -294,7 +351,8 @@
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "A thought, a task, a worry: let it go",
@@ -310,15 +368,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
-},
-{
-"en": "A water clock: it counts the minutes of a search while Clavis is in front of you, so time does not slip away unseen.",
-"fr": "Une horloge à eau : elle compte les minutes d’une recherche tant que Clavis est devant vous, pour que le temps ne file pas sans être vu.",
-"where": [
-"support.js"
-],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "About",
@@ -326,7 +377,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "About Clavis",
@@ -334,7 +386,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "About this search",
@@ -342,7 +395,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Abstract",
@@ -350,7 +404,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Academic",
@@ -366,7 +421,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Add files to your library",
@@ -374,7 +430,17 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Added to Fontes, the well of sources.",
+"fr": "Ajoutée à Fontes, le puits des sources.",
+"where": [
+"fontes.js"
+],
+"kind": "line",
+"ht": "Ajoute nan Fontes, pi sous yo."
 },
 {
 "en": "adult explicit",
@@ -382,7 +448,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "All",
@@ -390,7 +457,8 @@
 "where": [
 "search.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "All of it",
@@ -398,7 +466,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "All you keep, newest first.",
@@ -406,7 +475,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "All · ",
@@ -422,7 +492,8 @@
 "where": [
 "web.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "An e-mail for the scholarly indexes’ polite queue (optional)",
@@ -430,7 +501,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "An independent, non-commercial index of the open web, without ads and without AI. Its shared key is busy; a free key of your own (by e-mail) makes it steady.",
@@ -438,7 +510,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "An offline search engine",
@@ -446,7 +519,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "An open catalogue of over 250 million scholarly works, with who cites whom. A free key (openalex.org) raises its daily allowance.",
@@ -454,7 +528,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "An open index of news articles from around the world (it asks for one search every few seconds).",
@@ -462,7 +537,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "answer",
@@ -470,7 +546,8 @@
 "where": [
 "web.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "Answered",
@@ -478,7 +555,8 @@
 "where": [
 "web.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "answers",
@@ -486,7 +564,8 @@
 "where": [
 "web.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "Answers kept from searches",
@@ -494,7 +573,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Any kind",
@@ -502,7 +582,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Apply",
@@ -510,7 +591,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Archive",
@@ -518,7 +600,8 @@
 "where": [
 "search.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Area",
@@ -526,7 +609,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Around this work",
@@ -534,7 +618,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Articles",
@@ -542,7 +627,8 @@
 "where": [
 "search.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Articles to read",
@@ -550,15 +636,27 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Ask it to keep Clavis’s library safe. Installing Clavis as an app also helps.",
+"fr": "Demandez-lui de protéger la bibliothèque de Clavis. Installer Clavis comme app aide aussi.",
+"where": [
+"side.js"
+],
+"kind": "line",
+"bare": true
 },
 {
 "en": "Ask to keep it safe",
 "fr": "Demander de le protéger",
 "where": [
-"ui2.js"
+"ui2.js",
+"side.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Asking…",
@@ -566,7 +664,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Author",
@@ -575,7 +674,8 @@
 "web.js",
 "ui2.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Authors",
@@ -583,7 +683,8 @@
 "where": [
 "search.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Auto",
@@ -591,7 +692,17 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Auto-start next",
+"fr": "Enchaîner la suivante",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Kòmanse pwochen an otomatikman"
 },
 {
 "en": "Back",
@@ -607,7 +718,8 @@
 "where": [
 "app.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Back to the search",
@@ -615,7 +727,17 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Bold",
+"fr": "Gras",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Gra"
 },
 {
 "en": "Book",
@@ -624,7 +746,8 @@
 "scholar.js",
 "ui2.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Book (library catalogue)",
@@ -632,7 +755,8 @@
 "where": [
 "web.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Book chapter",
@@ -640,7 +764,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Book or chapter",
@@ -648,7 +773,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Books",
@@ -657,7 +783,8 @@
 "search.js",
 "ui2.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Books from library catalogues.",
@@ -665,7 +792,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Books, films, sound and old web pages kept by the Internet Archive.",
@@ -673,7 +801,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Born",
@@ -681,7 +810,26 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
+},
+{
+"en": "Break over: back to focus.",
+"fr": "Pause terminée : retour à la concentration.",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Poz la fini: tounen nan konsantrasyon."
+},
+{
+"en": "Break prompt after (minutes of focus)",
+"fr": "Proposer une pause après (minutes de concentration)",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Pwopoze yon poz apre (minit konsantrasyon)"
 },
 {
 "en": "Breathe in as the circle grows, and out as it shrinks. Stay as long as you like.",
@@ -713,7 +861,17 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Bulleted list",
+"fr": "Liste à puces",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Lis ak pwen"
 },
 {
 "en": "Calm",
@@ -722,7 +880,8 @@
 "ui2.js",
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Calm and focus",
@@ -730,7 +889,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Calm results",
@@ -738,7 +898,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Calm slows every movement; Still stops it altogether. This device’s own “reduce motion” is always followed.",
@@ -746,7 +907,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Capital",
@@ -754,7 +916,17 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
+},
+{
+"en": "Carpe Diem’s sticky notes: a note floats over every page until you unpin it, in six papers by day and by night. Keep its words in your library, or copy them anywhere.",
+"fr": "Les notes autocollantes de Carpe Diem : une note flotte sur chaque page jusqu’à ce que vous la détachiez, en six papiers de jour comme de nuit. Gardez ses mots dans votre bibliothèque, ou copiez-les n’importe où.",
+"where": [
+"support.js"
+],
+"kind": "table",
+"bare": true
 },
 {
 "en": "Carried inside",
@@ -762,7 +934,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Catch a thought",
@@ -778,7 +951,8 @@
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Catch a thought · Ctrl+.",
@@ -786,7 +960,8 @@
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Chapters",
@@ -794,7 +969,17 @@
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Chime",
+"fr": "Carillon",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Ti son"
 },
 {
 "en": "Choose a topic…",
@@ -802,7 +987,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Citation style",
@@ -810,7 +996,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "citations",
@@ -818,7 +1005,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Citations",
@@ -826,7 +1014,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Cite",
@@ -835,7 +1024,8 @@
 "ui.js",
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Cite every paper",
@@ -843,7 +1033,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Cite it",
@@ -852,7 +1043,8 @@
 "ui2.js",
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Cited ",
@@ -860,7 +1052,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "cited ",
@@ -868,7 +1061,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Cited by",
@@ -876,7 +1070,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Cited by ",
@@ -884,7 +1079,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Citizenship",
@@ -892,7 +1088,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Clavis is a key to what you are looking for: the open web and the scholarly record when you are online, and everything you have kept when you are not. No AI writes your answers, no advertiser sees your questions, and what you keep stays on this device.",
@@ -900,7 +1097,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Clavis is the Offline Project’s search engine: the open web and the scholarly record when you are online, and everything you keep when you are not.",
@@ -908,7 +1106,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Clavis keeps the first articles Wikipedia finds for your topic, whole, with their pictures, so they can be read and searched with no connection.",
@@ -916,7 +1115,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Clavis, home",
@@ -924,7 +1124,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Clavis’s own words. The encyclopaedia’s language is chosen under Search; in Kreyòl it opens in French, which holds far more.",
@@ -932,7 +1133,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Clear",
@@ -940,7 +1142,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Clear all history",
@@ -948,7 +1151,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Clear all? Press again",
@@ -956,7 +1160,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Clear filters",
@@ -964,7 +1169,17 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Clear the field",
+"fr": "Vider le champ",
+"where": [
+"edit.js"
+],
+"kind": "line",
+"ht": "Efase jaden an"
 },
 {
 "en": "Clear them",
@@ -972,7 +1187,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Cleared. Your library is untouched.",
@@ -980,7 +1196,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Close",
@@ -989,7 +1206,26 @@
 "ui.js",
 "shared panels"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Close (unpin)",
+"fr": "Fermer (détacher)",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Fèmen (detache)"
+},
+{
+"en": "Close Fontes",
+"fr": "Fermer Fontes",
+"where": [
+"fontes.js"
+],
+"kind": "line",
+"ht": "Fèmen Fontes"
 },
 {
 "en": "Close the Inbox",
@@ -1014,7 +1250,8 @@
 "web.js",
 "search.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Come back any time",
@@ -1022,7 +1259,8 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "comment",
@@ -1030,7 +1268,8 @@
 "where": [
 "web.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "Comment",
@@ -1038,7 +1277,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "comments",
@@ -1046,7 +1286,8 @@
 "where": [
 "web.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "Conference paper",
@@ -1054,7 +1295,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Contents",
@@ -1062,7 +1304,17 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Copied ✓",
+"fr": "Copié ✓",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Kopye ✓"
 },
 {
 "en": "Copied.",
@@ -1070,16 +1322,39 @@
 "where": [
 "core.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Copy",
 "fr": "Copier",
 "where": [
 "ui.js",
-"ui2.js"
+"ui2.js",
+"schedae.js",
+"edit.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true,
+"ht": "Kopye"
+},
+{
+"en": "Copy the note",
+"fr": "Copier la note",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Kopye nòt la"
+},
+{
+"en": "Copy the whole field",
+"fr": "Copier tout le champ",
+"where": [
+"edit.js"
+],
+"kind": "line",
+"ht": "Kopye tout jaden an"
 },
 {
 "en": "Correction",
@@ -1087,7 +1362,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Country",
@@ -1095,7 +1371,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Creative",
@@ -1106,12 +1383,31 @@
 "kind": "panel"
 },
 {
+"en": "Custodia · break guard",
+"fr": "Custodia · garde des pauses",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Custodia · gad poz"
+},
+{
+"en": "Cut",
+"fr": "Couper",
+"where": [
+"edit.js"
+],
+"kind": "line",
+"ht": "Koupe"
+},
+{
 "en": "Dataset",
 "fr": "Jeu de données",
 "where": [
 "scholar.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Datasets",
@@ -1119,7 +1415,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "day",
@@ -1127,7 +1424,8 @@
 "where": [
 "answers.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "Day",
@@ -1136,7 +1434,8 @@
 "ui.js",
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Day is ivory paper and onyx ink. Dusk dims the paper for the evening. Night is deep onyx with gold and light ink. Auto follows this device.",
@@ -1144,7 +1443,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Day, dusk or night",
@@ -1152,7 +1452,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Day, Dusk or Night; text size and spacing; the Hyperlegible letters; calm results, less motion, a reading ruler. Each choice has a tip beneath it, and a box finds any setting by its words.",
@@ -1160,7 +1461,8 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "days",
@@ -1168,7 +1470,8 @@
 "where": [
 "answers.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "Days until ",
@@ -1180,12 +1483,31 @@
 "ht": "Jou ki rete jiska "
 },
 {
+"en": "Delete",
+"fr": "Supprimer",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Efase"
+},
+{
+"en": "Delete note",
+"fr": "Supprimer la note",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Efase nòt la"
+},
+{
 "en": "Depth",
 "fr": "Relief",
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Designed and built by ",
@@ -1194,7 +1516,17 @@
 "ui.js",
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Desktop alerts",
+"fr": "Alertes du bureau",
+"where": [
+"side.js"
+],
+"kind": "line",
+"bare": true
 },
 {
 "en": "Dictionary",
@@ -1203,7 +1535,8 @@
 "web.js",
 "search.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Dictionary · on this device",
@@ -1211,7 +1544,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "did not answer: ",
@@ -1219,7 +1553,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Did you mean ",
@@ -1227,7 +1562,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Died",
@@ -1235,7 +1571,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Discovered",
@@ -1243,7 +1580,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Discovered or invented by",
@@ -1251,7 +1589,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Discussion",
@@ -1259,7 +1598,8 @@
 "where": [
 "web.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Display",
@@ -1268,7 +1608,8 @@
 "ui.js",
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Display and settings",
@@ -1276,7 +1617,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Do it",
@@ -1292,7 +1634,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Done",
@@ -1302,7 +1645,8 @@
 "ui2.js",
 "shared panels"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "done",
@@ -1337,12 +1681,22 @@
 "kind": "panel"
 },
 {
+"en": "Drag to move",
+"fr": "Glisser pour déplacer",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Trennen pou deplase"
+},
+{
 "en": "Dress",
 "fr": "Ambiance",
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Drop files here, or press to choose",
@@ -1350,7 +1704,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "DuckDuckGo’s instant answers: a short abstract, a definition or a fact, from its own sources.",
@@ -1358,7 +1713,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Dusk",
@@ -1366,7 +1722,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Each opens in its own tab with your words. Where an engine lets its AI be left out, Clavis leaves it out.",
@@ -1374,7 +1731,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Each result says where it came from and what kind of source it is: “Encyclopaedia (background, not evidence)”, “Preprint: not peer-reviewed”, “peer review confirmed”. Ten to a page, with numbered pages: nothing scrolls on without end.",
@@ -1382,7 +1740,8 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Each search and each page you opened, in order, so a long search can be retraced. It never leaves this device.",
@@ -1390,7 +1749,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Each source was asked with your words and filters. Records of the same work were joined into one (by DOI, or by title and year). Retracted works were left out. The order follows your choice; for Most relevant, a work found high by several sources, with your words in its title, comes first. Nothing was ranked by a model, and no one paid to be here.",
@@ -1398,7 +1758,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Each source was asked with your words. The lists were joined by their rank in each source: a page found high by two sources counts for both, and a Wikipedia article whose title is exactly your words comes first. Nothing was ranked by a model, and no one paid to be here.",
@@ -1406,7 +1767,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Each stays on this device and is sent only to its own source. Crossref, OpenAlex and PubMed answer faster when they know an e-mail to write to.",
@@ -1414,7 +1776,17 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Edit",
+"fr": "Édition",
+"where": [
+"edit.js"
+],
+"kind": "line",
+"ht": "Edisyon"
 },
 {
 "en": "edition",
@@ -1422,7 +1794,8 @@
 "where": [
 "web.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "editions",
@@ -1430,7 +1803,8 @@
 "where": [
 "web.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "Editorial",
@@ -1438,7 +1812,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Encyclopaedia",
@@ -1446,7 +1821,8 @@
 "where": [
 "search.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Encyclopaedia (background, not evidence)",
@@ -1456,7 +1832,8 @@
 "offline.js",
 "ui2.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Encyclopaedia (peer-reviewed)",
@@ -1464,7 +1841,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Encyclopaedia language",
@@ -1472,7 +1850,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "End",
@@ -1480,7 +1859,8 @@
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Erase everything on this device",
@@ -1488,7 +1868,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Erase everything? Press again",
@@ -1496,7 +1877,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Erratum",
@@ -1504,7 +1886,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Every result is labelled",
@@ -1512,7 +1895,8 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Every result says where it came from and what kind of source that is.",
@@ -1520,7 +1904,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Every setting at once",
@@ -1528,7 +1913,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Every setting, room by room.",
@@ -1536,7 +1922,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Every source for this tab is switched off in Display.",
@@ -1544,7 +1931,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Everyday",
@@ -1552,7 +1940,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Everyday or Scholarly",
@@ -1560,7 +1949,8 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Everyday searches the open web, the encyclopaedia, pictures, books, places and more. Scholarly searches the journals and the scholarly record, with filters and citations.",
@@ -1568,7 +1958,8 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Everyday sources",
@@ -1576,7 +1967,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Everything",
@@ -1584,7 +1976,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Everything grows or shrinks together, the keys too.",
@@ -1592,7 +1985,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Everything here can be read and searched with no connection. It stays on this device unless you export it.",
@@ -1600,7 +1994,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Everything you keep, on shelves you name, with your notes. Add your own files (text, PDF, BibTeX), or take a whole topic offline in one press.",
@@ -1608,7 +2003,8 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Export",
@@ -1616,15 +2012,27 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Export it to one file, to keep safe or to carry to another device.",
+"fr": "Exportez-la en un fichier, pour la garder ou l’emporter sur un autre appareil.",
+"where": [
+"side.js"
+],
+"kind": "line",
+"bare": true
 },
 {
 "en": "Export the library",
 "fr": "Exporter la bibliothèque",
 "where": [
-"ui2.js"
+"ui2.js",
+"side.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Family",
@@ -1632,7 +2040,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Fewer things at once, less movement, and help keeping hold of what you came for.",
@@ -1640,7 +2049,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "file",
@@ -1648,7 +2058,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "files",
@@ -1656,7 +2067,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "Filters",
@@ -1664,7 +2076,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Find a setting",
@@ -1672,7 +2085,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Find a setting…",
@@ -1680,7 +2094,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Find in your library",
@@ -1688,7 +2103,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Find in your library…",
@@ -1696,7 +2112,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Finish",
@@ -1704,7 +2121,8 @@
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Five results to a page, two lines each, no pictures",
@@ -1712,7 +2130,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Flat",
@@ -1720,7 +2139,53 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Focus",
+"fr": "Concentration",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Konsantrasyon"
+},
+{
+"en": "Fontes already holds it.",
+"fr": "Fontes l’a déjà.",
+"where": [
+"fontes.js"
+],
+"kind": "line",
+"ht": "Fontes gen li deja."
+},
+{
+"en": "Fontes · the well of sources",
+"fr": "Fontes · le puits des sources",
+"where": [
+"fontes.js"
+],
+"kind": "line",
+"ht": "Fontes · pi sous yo"
+},
+{
+"en": "Fontes, the well of sources",
+"fr": "Fontes, le puits des sources",
+"where": [
+"support.js"
+],
+"kind": "table",
+"bare": true
+},
+{
+"en": "Fontes: the well of sources",
+"fr": "Fontes : le puits des sources",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Fontes: pi sous yo"
 },
 {
 "en": "For later",
@@ -1728,7 +2193,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "For the days when a full page is too much.",
@@ -1736,7 +2202,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Forget this",
@@ -1744,7 +2211,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Found in ",
@@ -1752,15 +2220,17 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Found it",
 "fr": "Trouvé",
 "where": [
-"support.js"
+"side.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Found. Well searched.",
@@ -1768,7 +2238,8 @@
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Founded",
@@ -1776,7 +2247,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Founded by",
@@ -1784,7 +2256,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Free to read",
@@ -1792,7 +2265,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "free to read",
@@ -1800,7 +2274,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Free to read only",
@@ -1808,7 +2283,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Frequent reminders",
@@ -1824,7 +2300,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "From Wikipedia",
@@ -1832,7 +2309,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "From Wikipedia, the free encyclopaedia",
@@ -1840,7 +2318,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "From year",
@@ -1848,7 +2327,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "From your library",
@@ -1856,7 +2336,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Full",
@@ -1864,7 +2345,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Gentle reminders",
@@ -1888,7 +2370,17 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
+},
+{
+"en": "Guard my focus stretches",
+"fr": "Veiller sur mes longues séances",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Veye lè m travay twò lontan"
 },
 {
 "en": "Guide",
@@ -1896,7 +2388,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Guided tour · ",
@@ -1904,7 +2397,8 @@
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "h-index (h of their works are each cited at least h times)",
@@ -1912,7 +2406,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Headquarters",
@@ -1920,7 +2415,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "History",
@@ -1929,7 +2425,8 @@
 "ui.js",
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "History is paused: nothing new is written down.",
@@ -1937,7 +2434,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "History is what lets you retrace a long search. Paused, nothing new is written.",
@@ -1945,7 +2443,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "History keeps the trail of a search, step by step, only on this device. It can be paused or cleared at any time.",
@@ -1953,7 +2452,8 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "hour",
@@ -1961,7 +2461,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "hours",
@@ -1969,7 +2470,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "How Clavis looks: day or night, raised or flat, and its language.",
@@ -1977,7 +2479,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "How many articles",
@@ -1985,7 +2488,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "How often the 💭 reminds you of what waits",
@@ -2002,7 +2506,8 @@
 "ui2.js",
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Hyperlegible",
@@ -2010,7 +2515,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Hyperlegible is Atkinson Hyperlegible, drawn so that letters like I, l and 1 never look alike. Book is a serif for long reading.",
@@ -2018,7 +2524,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "I am ready to come back",
@@ -2034,7 +2541,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Images",
@@ -2042,7 +2550,8 @@
 "where": [
 "search.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Import a library file",
@@ -2050,7 +2559,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "In an hour",
@@ -2066,7 +2576,8 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "In the reader only. It moves with the pointer.",
@@ -2074,7 +2585,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "In the text: ",
@@ -2082,7 +2594,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "In three days",
@@ -2098,7 +2611,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "In your library",
@@ -2106,7 +2620,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Inbox",
@@ -2122,7 +2637,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Instant answer from DuckDuckGo",
@@ -2130,15 +2646,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
-},
-{
-"en": "It counts the minutes of a search. If you like, a gentle card asks after a while whether you found what you came for, and offers to put the rest aside.",
-"fr": "Elle compte les minutes d’une recherche. Si vous le voulez, une carte douce demande au bout d’un moment si vous avez trouvé, et propose de mettre le reste de côté.",
-"where": [
-"support.js"
-],
-"kind": "table"
+"kind": "line",
+"bare": true
 },
 {
 "en": "It waits on the home page, for later.",
@@ -2146,7 +2655,8 @@
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "It will come back ",
@@ -2165,12 +2675,22 @@
 "kind": "panel"
 },
 {
+"en": "Italic",
+"fr": "Italique",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Italik"
+},
+{
 "en": "Journal article",
 "fr": "Article de revue",
 "where": [
 "scholar.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Journal article; peer review confirmed (journal listed in DOAJ)",
@@ -2178,7 +2698,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "just now",
@@ -2187,7 +2708,8 @@
 "ui.js",
 "shared panels"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Keep",
@@ -2197,7 +2719,8 @@
 "ui2.js",
 "shared panels"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Keep history again",
@@ -2205,7 +2728,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Keep it in the Inbox",
@@ -2229,7 +2753,8 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Keep the question you started with in view",
@@ -2237,7 +2762,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Keep them",
@@ -2261,7 +2787,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Keep, Later, Read here",
@@ -2269,7 +2796,8 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Keeping",
@@ -2277,7 +2805,8 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Keeping…",
@@ -2285,7 +2814,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Keeps the first articles Wikipedia has on a subject, whole, so you can read and search them with no connection.",
@@ -2293,7 +2823,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "kept ",
@@ -2302,7 +2833,8 @@
 "ui.js",
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Kept ",
@@ -2310,7 +2842,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Kept answer from ",
@@ -2318,7 +2851,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "kept answer, ",
@@ -2326,7 +2860,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Kept in the Inbox.",
@@ -2345,12 +2880,22 @@
 "kind": "panel"
 },
 {
+"en": "Kept in your library, on the Schedae shelf.",
+"fr": "Gardée dans votre bibliothèque, sur l’étagère Schedae.",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Kenbe nan bibliyotèk ou, sou etajè Schedae a."
+},
+{
 "en": "Kept in your library, searchable offline.",
 "fr": "Gardé dans votre bibliothèque, cherchable hors ligne.",
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Kept in your library, with its citation.",
@@ -2358,7 +2903,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Kept on this device",
@@ -2367,7 +2913,8 @@
 "ui.js",
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Kept to read offline: ",
@@ -2375,7 +2922,17 @@
 "where": [
 "offline.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Kept ✓",
+"fr": "Gardée ✓",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Kenbe ✓"
 },
 {
 "en": "Keys of your own (optional)",
@@ -2383,7 +2940,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Kind",
@@ -2391,7 +2949,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Kind of search",
@@ -2399,7 +2958,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Kind of work",
@@ -2407,7 +2967,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Kinds of result",
@@ -2415,7 +2976,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Language",
@@ -2424,7 +2986,8 @@
 "ui.js",
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Larger",
@@ -2432,7 +2995,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "larger than 60 MB",
@@ -2440,7 +3004,8 @@
 "where": [
 "offline.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Largest",
@@ -2448,7 +3013,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Later",
@@ -2457,7 +3023,8 @@
 "ui.js",
 "shared panels"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Leave out explicit pictures and pages where a source allows it",
@@ -2465,7 +3032,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "less than an hour",
@@ -2497,7 +3065,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Library and archive",
@@ -2505,7 +3074,8 @@
 "where": [
 "web.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Life sciences and medicine: PubMed, PubMed Central, preprints and more, with free full texts.",
@@ -2513,7 +3083,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Line spacing",
@@ -2521,7 +3092,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Link shared on Hacker News",
@@ -2529,7 +3101,8 @@
 "where": [
 "web.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Links",
@@ -2537,7 +3110,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Links and discussions about technology and science, gathered by Hacker News.",
@@ -2545,7 +3119,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Links and pictures",
@@ -2553,7 +3128,26 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Live countdown",
+"fr": "Décompte en direct",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Kont a rebou an dirèk"
+},
+{
+"en": "Long break",
+"fr": "Longue pause",
+"where": [
+"side.js"
+],
+"kind": "line",
+"bare": true
 },
 {
 "en": "Look",
@@ -2561,7 +3155,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Map",
@@ -2570,7 +3165,8 @@
 "web.js",
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Map data © ",
@@ -2578,7 +3174,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Marginalia key (free by e-mail; “public” is used without one)",
@@ -2586,7 +3183,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "may need a subscription",
@@ -2594,31 +3192,48 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Menu",
 "fr": "Menu",
 "where": [
-"ui.js"
+"ui.js",
+"schedae.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true,
+"ht": "Meni"
+},
+{
+"en": "Minimise note",
+"fr": "Réduire la note",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Pliye nòt la"
 },
 {
 "en": "minute",
 "fr": "minute",
 "where": [
-"support.js"
+"support.js",
+"side.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "minutes",
 "fr": "minutes",
 "where": [
-"support.js"
+"support.js",
+"side.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "More kinds of result",
@@ -2626,7 +3241,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "More pictures",
@@ -2634,7 +3250,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "More…",
@@ -2642,7 +3259,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Most cited",
@@ -2651,7 +3269,8 @@
 "ui.js",
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Most relevant",
@@ -2659,7 +3278,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Most trustworthy first",
@@ -2667,7 +3287,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Motion",
@@ -2675,7 +3296,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "New here? ",
@@ -2683,7 +3305,17 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "New note",
+"fr": "Nouvelle note",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Nouvo nòt"
 },
 {
 "en": "Newest",
@@ -2692,7 +3324,8 @@
 "ui.js",
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "News",
@@ -2702,7 +3335,8 @@
 "scholar.js",
 "search.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Next week",
@@ -2720,7 +3354,8 @@
 "ui2.js",
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Night",
@@ -2729,7 +3364,8 @@
 "ui.js",
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "No abstract in the open records.",
@@ -2737,7 +3373,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "No abstract in the open records. The publisher’s page may have one.",
@@ -2745,7 +3382,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "No advertising and no tracking: no account, no cookies of Clavis’s own, nothing counted.",
@@ -2753,7 +3391,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "no AI",
@@ -2761,7 +3400,8 @@
 "where": [
 "web.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "No AI: nothing is summarised, rewritten or ranked by a model.",
@@ -2769,7 +3409,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "No author by that name in OpenAlex.",
@@ -2777,7 +3418,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "no connection",
@@ -2785,7 +3427,8 @@
 "where": [
 "search.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "No connection",
@@ -2793,7 +3436,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "No connection: Clavis searches what this device keeps.",
@@ -2802,7 +3446,8 @@
 "ui.js",
 "app.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "No connection: these come from what this device keeps.",
@@ -2810,7 +3455,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "No DOI",
@@ -2818,7 +3464,17 @@
 "where": [
 "scholar.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "No notes yet. A new note floats on every page until you unpin it, and its words can be kept in your library or copied anywhere.",
+"fr": "Aucune note pour l’instant. Une nouvelle note flotte sur chaque page jusqu’à ce que vous la détachiez, et ses mots peuvent être gardés dans votre bibliothèque ou copiés n’importe où.",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Poko gen nòt. Yon nouvo nòt rete sou chak paj jiskaske ou detache l, epi mo li yo ka kenbe nan bibliyotèk ou oswa kopye nenpòt kote."
 },
 {
 "en": "No reminder",
@@ -2834,15 +3490,17 @@
 "where": [
 "scholar.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "No search under way. The clock starts with your next search.",
 "fr": "Aucune recherche en cours. L’horloge démarre à votre prochaine recherche.",
 "where": [
-"support.js"
+"side.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "No setting has those words.",
@@ -2850,7 +3508,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "None in the open records.",
@@ -2858,7 +3517,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Not answered yet",
@@ -2866,7 +3526,8 @@
 "where": [
 "web.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Not found",
@@ -2874,7 +3535,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Not kept on this device, and there is no connection.",
@@ -2882,7 +3544,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Not kept on this device.",
@@ -2890,15 +3553,18 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Not now",
 "fr": "Pas maintenant",
 "where": [
+"side.js",
 "shared panels"
 ],
-"kind": "panel"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Note",
@@ -2906,7 +3572,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Note and shelf",
@@ -2914,7 +3581,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Note: ",
@@ -2922,7 +3590,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Notes and shelves are searched too, with or without a connection.",
@@ -2930,7 +3599,17 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Notes list",
+"fr": "Liste des notes",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Lis nòt yo"
 },
 {
 "en": "nothing",
@@ -2938,7 +3617,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Nothing came back for this.",
@@ -2946,7 +3626,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Nothing here in this part of your life.",
@@ -2962,7 +3643,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Nothing here yet.",
@@ -2970,7 +3652,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Nothing is waiting.",
@@ -2986,7 +3669,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Nothing needs doing right now.",
@@ -2997,12 +3681,22 @@
 "kind": "panel"
 },
 {
+"en": "Nothing pending. You are clear.",
+"fr": "Rien en attente. Vous êtes à jour.",
+"where": [
+"side.js"
+],
+"kind": "line",
+"bare": true
+},
+{
 "en": "Nothing put aside. Press Later on a result, or send a thought to “Search it later”.",
 "fr": "Rien de côté. Appuyez sur Plus tard sur un résultat, ou envoyez une pensée vers « À chercher plus tard ».",
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Nothing waits in the Inbox. A clear head.",
@@ -3018,7 +3712,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Nothing you keep matches this yet.",
@@ -3026,7 +3721,18 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Notifications & reminders",
+"fr": "Notifications et rappels",
+"where": [
+"support.js",
+"side.js"
+],
+"kind": "line",
+"bare": true
 },
 {
 "en": "Occupation",
@@ -3034,16 +3740,18 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Off",
 "fr": "Non",
 "where": [
 "ui2.js",
-"support.js"
+"side.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Off opens straight to the search.",
@@ -3051,7 +3759,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Off: only the number on the 💭",
@@ -3067,7 +3776,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Often: about every hour",
@@ -3083,7 +3793,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Oldest",
@@ -3091,7 +3802,17 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "On",
+"fr": "Oui",
+"where": [
+"side.js"
+],
+"kind": "line",
+"bare": true
 },
 {
 "en": "One thought is waiting in the Inbox.",
@@ -3107,7 +3828,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Online and offline",
@@ -3115,7 +3837,8 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Online, Clavis asks public sources, none of them run by AI. Offline, it searches what this device keeps: your library, and the results you have already seen.",
@@ -3123,7 +3846,8 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Only on this device",
@@ -3131,7 +3855,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Open",
@@ -3140,7 +3865,8 @@
 "ui.js",
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Open access",
@@ -3148,7 +3874,17 @@
 "where": [
 "scholar.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Open Fontes",
+"fr": "Ouvrir Fontes",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Louvri Fontes"
 },
 {
 "en": "Open it",
@@ -3164,15 +3900,18 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Open the Inbox",
 "fr": "Ouvrir la Boîte",
 "where": [
+"side.js",
 "shared panels"
 ],
-"kind": "panel"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Open the library",
@@ -3181,7 +3920,8 @@
 "ui.js",
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Open the page ↗",
@@ -3189,7 +3929,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Open the search",
@@ -3197,7 +3938,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Open with the welcome card",
@@ -3205,7 +3947,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Open ↗",
@@ -3213,7 +3956,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "OpenAlex did not answer.",
@@ -3221,7 +3965,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "OpenAlex key (free at openalex.org)",
@@ -3229,7 +3974,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Opening…",
@@ -3237,7 +3983,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Openly licensed picture",
@@ -3245,7 +3992,8 @@
 "where": [
 "web.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Openly licensed pictures from museums, libraries and photographers, with the licence named on each.",
@@ -3253,7 +4001,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "OpenStreetMap contributors",
@@ -3261,7 +4010,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Order",
@@ -3269,7 +4019,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Original ↗",
@@ -3277,7 +4028,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "other",
@@ -3285,7 +4037,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "others",
@@ -3293,7 +4046,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "Page ",
@@ -3302,7 +4056,8 @@
 "ui.js",
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Pages",
@@ -3310,7 +4065,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Pages are numbered and never scroll on without end.",
@@ -3318,7 +4074,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Pages on other sites: their titles and words are kept, and the link to the page.",
@@ -3326,7 +4083,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "pages, papers, books and files you can search with no connection",
@@ -3334,7 +4092,17 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Paper colour",
+"fr": "Couleur du papier",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Koulè papye a"
 },
 {
 "en": "Papers",
@@ -3342,7 +4110,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Paratext",
@@ -3350,7 +4119,26 @@
 "where": [
 "scholar.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
+},
+{
+"en": "Paste",
+"fr": "Coller",
+"where": [
+"edit.js"
+],
+"kind": "line",
+"ht": "Kole"
+},
+{
+"en": "Paste as plain text",
+"fr": "Coller en texte simple",
+"where": [
+"edit.js"
+],
+"kind": "line",
+"ht": "Kole kòm tèks senp"
 },
 {
 "en": "Patent",
@@ -3358,7 +4146,17 @@
 "where": [
 "scholar.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
+},
+{
+"en": "Pause",
+"fr": "Pause",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Poz"
 },
 {
 "en": "Pause history",
@@ -3366,7 +4164,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "PDF (free to read)",
@@ -3374,7 +4173,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Peer-reviewed journals only",
@@ -3382,7 +4182,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Personal",
@@ -3398,7 +4199,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Pictures",
@@ -3406,7 +4208,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Pictures beside results",
@@ -3414,7 +4217,17 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Pin",
+"fr": "Épingler",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Tache"
 },
 {
 "en": "Place of birth",
@@ -3422,7 +4235,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Places",
@@ -3430,7 +4244,8 @@
 "where": [
 "search.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Plain",
@@ -3438,7 +4253,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "point",
@@ -3446,7 +4262,8 @@
 "where": [
 "web.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "points",
@@ -3454,7 +4271,8 @@
 "where": [
 "web.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "Population",
@@ -3462,7 +4280,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Preprint",
@@ -3470,7 +4289,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Preprint or repository (not peer-reviewed)",
@@ -3478,7 +4298,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Preprint: not peer-reviewed",
@@ -3486,7 +4307,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Preprints",
@@ -3494,7 +4316,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Press / to search from anywhere. Nothing you keep leaves this device.",
@@ -3502,7 +4325,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Press Keep on a result and it will be found here, with or without a connection.",
@@ -3510,7 +4334,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Press Keep on any result and it stays here, searchable offline.",
@@ -3518,7 +4343,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Professional",
@@ -3534,7 +4360,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Published",
@@ -3542,7 +4369,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "published version",
@@ -3550,7 +4378,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Put aside for later. It waits on the home page.",
@@ -3558,7 +4387,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Put aside. It waits for you on the home page.",
@@ -3566,7 +4396,8 @@
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Put away. The 💭 keeps your words and will remind you.",
@@ -3588,9 +4419,11 @@
 "en": "Put the rest aside",
 "fr": "Mettre le reste de côté",
 "where": [
-"support.js"
+"support.js",
+"side.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Put the thought away for now",
@@ -3606,7 +4439,8 @@
 "where": [
 "search.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Questions and answers (community)",
@@ -3614,7 +4448,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Questions and answers from",
@@ -3622,7 +4457,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Questions answered by people, with the answers voted up or down (choose the community in Settings).",
@@ -3630,7 +4466,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Quiet screen",
@@ -3639,7 +4476,8 @@
 "support.js",
 "shared panels"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Raised",
@@ -3647,7 +4485,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Raised gives every key and card its small shadow, so the page has depth to hold onto. Flat lays them down with a fine line.",
@@ -3655,7 +4494,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Read here",
@@ -3663,7 +4503,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Read it free",
@@ -3672,7 +4513,17 @@
 "ui.js",
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Read it in Kreyòl",
+"fr": "Le lire en kreyòl",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Li l an kreyòl"
 },
 {
 "en": "read live",
@@ -3680,7 +4531,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Reading",
@@ -3688,7 +4540,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Reading ",
@@ -3696,7 +4549,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Reading letters",
@@ -3704,7 +4558,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Reading ruler",
@@ -3712,7 +4567,18 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Redo",
+"fr": "Rétablir",
+"where": [
+"schedae.js",
+"edit.js"
+],
+"kind": "line",
+"ht": "Refè"
 },
 {
 "en": "Refresh",
@@ -3720,7 +4586,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Refresh the app",
@@ -3728,7 +4595,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Related",
@@ -3736,7 +4604,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Reminders off",
@@ -3752,7 +4621,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Remove? Press again",
@@ -3760,7 +4630,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Research articles",
@@ -3768,7 +4639,35 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Reset",
+"fr": "Réinitialiser",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Rekòmanse"
+},
+{
+"en": "Resize",
+"fr": "Redimensionner",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Chanje gwosè"
+},
+{
+"en": "Rest your eyes for five minutes? Your place will be here when you come back.",
+"fr": "Reposer vos yeux cinq minutes ? Tout restera là à votre retour.",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Repoze je ou senk minit? Tout ap la lè ou tounen."
 },
 {
 "en": "result",
@@ -3776,7 +4675,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "results",
@@ -3784,7 +4684,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "Results",
@@ -3792,7 +4693,8 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Results to a page",
@@ -3800,7 +4702,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Retraction notice",
@@ -3808,7 +4711,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Review",
@@ -3816,7 +4720,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Reviews",
@@ -3824,7 +4729,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Roomy",
@@ -3832,7 +4738,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Roomy opens the lines and the letters a little, which many find easier to follow.",
@@ -3840,7 +4747,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Safe search",
@@ -3848,7 +4756,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Same as Clavis",
@@ -3856,7 +4765,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Save",
@@ -3864,7 +4774,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Saved.",
@@ -3872,7 +4783,27 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Schedae",
+"fr": "Schedae",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Schedae"
+},
+{
+"en": "Schedae: sticky notes",
+"fr": "Schedae : notes autocollantes",
+"where": [
+"support.js",
+"schedae.js"
+],
+"kind": "line",
+"ht": "Schedae: ti nòt"
 },
 {
 "en": "Scholarly",
@@ -3880,7 +4811,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Scholarly books",
@@ -3888,7 +4820,8 @@
 "where": [
 "search.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Scholarly publisher (check the journal: quality varies)",
@@ -3896,7 +4829,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Scholarly publisher or index",
@@ -3904,7 +4838,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Scholarly record",
@@ -3912,7 +4847,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Scholarly search",
@@ -3920,7 +4856,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Scholarly sources",
@@ -3928,7 +4865,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Scholarly works with their citations. Export them all for Fontes or Inkwell.",
@@ -3936,7 +4874,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Search",
@@ -3945,7 +4884,8 @@
 "ui.js",
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Search articles, books and authors…",
@@ -3953,7 +4893,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Search elsewhere",
@@ -3961,7 +4902,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Search it now",
@@ -3970,7 +4912,17 @@
 "ui.js",
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Search notes…",
+"fr": "Rechercher des notes…",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Chèche nan nòt yo…"
 },
 {
 "en": "Search the web, or what you keep…",
@@ -3978,7 +4930,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "searched before",
@@ -3986,7 +4939,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Searches and pages put aside, from a result or from your thoughts.",
@@ -3994,7 +4948,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Searching",
@@ -4002,7 +4957,8 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "seen ",
@@ -4010,7 +4966,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Seen before · ",
@@ -4018,7 +4975,44 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Select all",
+"fr": "Tout sélectionner",
+"where": [
+"edit.js"
+],
+"kind": "line",
+"ht": "Chwazi tout"
+},
+{
+"en": "Send each one where it belongs, or let it go.",
+"fr": "Envoyez chacune à sa place, ou laissez-la partir.",
+"where": [
+"side.js"
+],
+"kind": "line",
+"bare": true
+},
+{
+"en": "Sessions before a long break",
+"fr": "Séances avant une longue pause",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Seyans anvan yon gwo poz"
+},
+{
+"en": "Settings",
+"fr": "Réglages",
+"where": [
+"side.js"
+],
+"kind": "line",
+"bare": true
 },
 {
 "en": "Settings that match.",
@@ -4026,7 +5020,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Shaping the citation…",
@@ -4034,7 +5029,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Shelf",
@@ -4042,7 +5038,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Shelf: ",
@@ -4050,7 +5047,17 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Short break",
+"fr": "Courte pause",
+"where": [
+"side.js"
+],
+"kind": "line",
+"bare": true
 },
 {
 "en": "Shorter",
@@ -4058,7 +5065,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Show a small picture where a source gives one",
@@ -4066,7 +5074,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Show on the map",
@@ -4074,7 +5083,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Show the side buttons",
@@ -4082,7 +5092,26 @@
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"ht": "Montre bouton yo"
+},
+{
+"en": "Show them",
+"fr": "Les voir",
+"where": [
+"side.js"
+],
+"kind": "line",
+"bare": true
+},
+{
+"en": "Skip",
+"fr": "Passer",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Sote"
 },
 {
 "en": "Skip to the page",
@@ -4099,7 +5128,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Snippets",
@@ -4107,7 +5137,26 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Snooze 1w",
+"fr": "Reporter 1 sem.",
+"where": [
+"side.js"
+],
+"kind": "line",
+"bare": true
+},
+{
+"en": "Snooze 3d",
+"fr": "Reporter 3 j",
+"where": [
+"side.js"
+],
+"kind": "line",
+"bare": true
 },
 {
 "en": "Social or personal (opinion)",
@@ -4115,7 +5164,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "some answers kept from ",
@@ -4123,7 +5173,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Something did not open.",
@@ -4131,7 +5182,26 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "source",
+"fr": "source",
+"where": [
+"fontes.js"
+],
+"kind": "word",
+"bare": true
+},
+{
+"en": "sources",
+"fr": "sources",
+"where": [
+"fontes.js"
+],
+"kind": "word",
+"bare": true
 },
 {
 "en": "Sources asked",
@@ -4139,7 +5209,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "sources openalex crossref pubmed doaj",
@@ -4147,7 +5218,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Standard",
@@ -4155,15 +5227,26 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Start",
+"fr": "Démarrer",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Kòmanse"
 },
 {
 "en": "Start afresh",
 "fr": "Recommencer",
 "where": [
-"support.js"
+"side.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Start again",
@@ -4171,7 +5254,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Stay as long as you like.",
@@ -4182,12 +5266,22 @@
 "kind": "panel"
 },
 {
+"en": "Sticky note",
+"fr": "Note",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Ti nòt"
+},
+{
 "en": "Still",
 "fr": "Immobile",
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Still looking",
@@ -4195,7 +5289,8 @@
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Storage",
@@ -4203,7 +5298,17 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Strikethrough",
+"fr": "Barré",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Bare"
 },
 {
 "en": "submitted (preprint)",
@@ -4211,7 +5316,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Suggested: ",
@@ -4227,7 +5333,17 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Take a short break",
+"fr": "Faire une courte pause",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Fè yon ti poz"
 },
 {
 "en": "Take a topic offline",
@@ -4236,7 +5352,8 @@
 "ui.js",
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Take it offline",
@@ -4244,7 +5361,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Take the guided tour",
@@ -4252,7 +5370,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Taken out of your library.",
@@ -4261,7 +5380,8 @@
 "ui.js",
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Text size",
@@ -4269,7 +5389,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Text, Markdown, web pages and PDF are read into the index. BibTeX and RIS become papers.",
@@ -4277,7 +5398,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "The Allen Institute’s scholarly index. Clavis asks it only for its records, never for its machine-written summaries.",
@@ -4285,7 +5407,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "The citation engine could not be opened.",
@@ -4293,23 +5416,35 @@
 "where": [
 "scholar.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "The Clepsydra",
 "fr": "La Clepsydre",
 "where": [
-"support.js"
+"side.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
-"en": "The Clepsydra: minutes of this search",
-"fr": "La Clepsydre : minutes de cette recherche",
+"en": "The Clepsydra: focus clock and the minutes of this search",
+"fr": "La Clepsydre : minuteur de concentration et minutes de cette recherche",
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "The clipboard is empty.",
+"fr": "Le presse-papiers est vide.",
+"where": [
+"edit.js"
+],
+"kind": "line",
+"ht": "Pa gen anyen nan klipbòd la."
 },
 {
 "en": "The Directory of Open Access Journals: free-to-read articles from journals whose peer review DOAJ has checked.",
@@ -4317,7 +5452,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "The export is one file holding everything you keep, with notes and shelves. Import it on another device from the library.",
@@ -4325,7 +5461,17 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "The family’s well of sources, inside Clavis. Add to Fontes (in Cite) puts a paper or a book in it; Fontes formats, sorts, tags and exports them.",
+"fr": "Le puits des sources de la famille, dans Clavis. Ajouter à Fontes (dans Citer) y met un article ou un livre ; Fontes les met en forme, les trie, les étiquette et les exporte.",
+"where": [
+"support.js"
+],
+"kind": "table",
+"bare": true
 },
 {
 "en": "The file could not be made.",
@@ -4333,7 +5479,8 @@
 "where": [
 "core.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "The first 300 are shown; find narrows them.",
@@ -4341,7 +5488,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "The free dictionary, with every sense, in many languages.",
@@ -4349,7 +5497,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "The free encyclopaedia: background to begin from, not evidence to end on.",
@@ -4357,7 +5506,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "The free map of the world, drawn by the people who live in it (searched by Nominatim).",
@@ -4365,7 +5515,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "The free picture library behind Wikipedia.",
@@ -4373,7 +5524,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "The Guide opens this tour again. That is all: the door is open.",
@@ -4381,7 +5533,8 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "The Inbox",
@@ -4405,7 +5558,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "the list for later",
@@ -4413,7 +5567,26 @@
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "The note could not be copied. Select its words and press Ctrl+C (⌘C on a Mac).",
+"fr": "La note n’a pas pu être copiée. Sélectionnez ses mots et appuyez sur Ctrl+C (⌘C sur un Mac).",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Nòt la pa t ka kopye. Chwazi mo li yo epi peze Ctrl+C (⌘C sou yon Mac)."
+},
+{
+"en": "The note’s words are copied.",
+"fr": "Les mots de la note sont copiés.",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Mo nòt la kopye."
 },
 {
 "en": "The Offline Project · v",
@@ -4421,7 +5594,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "The PDF reader could not be opened.",
@@ -4429,7 +5603,8 @@
 "where": [
 "offline.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "The records did not answer: ",
@@ -4437,7 +5612,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "The registry of DOIs: every work a publisher has registered, with its exact citation details.",
@@ -4445,7 +5621,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "The rest stay under More…, one press away.",
@@ -4453,15 +5630,17 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
-"en": "The same styles as Inkwell, made by the same engine. BibTeX and RIS open in Fontes, in Inkwell and in any reference manager.",
-"fr": "Les mêmes styles qu’Inkwell, produits par le même moteur. BibTeX et RIS s’ouvrent dans Fontes, dans Inkwell et dans tout gestionnaire de références.",
+"en": "The same styles as Inkwell, made by the same engine. Add to Fontes puts it in Clavis’s well of sources; BibTeX and RIS open in Inkwell and in any reference manager.",
+"fr": "Les mêmes styles qu’Inkwell, produits par le même moteur. Ajouter à Fontes la met dans le puits des sources de Clavis ; BibTeX et RIS s’ouvrent dans Inkwell et dans tout gestionnaire de références.",
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"ht": "Menm estil ak Inkwell, fèt ak menm motè a. Mete nan Fontes mete l nan pi sous Clavis la; BibTeX ak RIS louvri nan Inkwell ak nan nenpòt jesyonè referans."
 },
 {
 "en": "The search box",
@@ -4469,7 +5648,8 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "The size, spacing and letters of everything you read here.",
@@ -4477,7 +5657,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "The sources did not answer just now (they may be busy). Try again in a moment, or search elsewhere below.",
@@ -4485,7 +5666,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "The Stack Exchange community the Q&A tab asks.",
@@ -4493,7 +5675,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "The time on this device",
@@ -4501,7 +5684,8 @@
 "where": [
 "answers.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "The United States National Library of Medicine’s index of biomedical literature.",
@@ -4509,7 +5693,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "The welcome card",
@@ -4517,7 +5702,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "The whole entry on Wiktionary ↗",
@@ -4525,7 +5711,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Their works",
@@ -4533,7 +5720,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "There is no connection right now.",
@@ -4541,7 +5729,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "These come from what this device keeps: things in your library first, then results you have seen before.",
@@ -4549,7 +5738,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "These let a search come back with no connection. Clearing them leaves your library as it is.",
@@ -4557,7 +5747,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Theses",
@@ -4565,7 +5756,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Thesis",
@@ -4573,7 +5765,17 @@
 "where": [
 "scholar.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
+},
+{
+"en": "They wait on the home page. Search them now, or let them go.",
+"fr": "Elles attendent sur la page d’accueil. Cherchez-les maintenant, ou laissez-les partir.",
+"where": [
+"side.js"
+],
+"kind": "line",
+"bare": true
 },
 {
 "en": "thing",
@@ -4581,7 +5783,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "thing kept",
@@ -4589,7 +5792,8 @@
 "where": [
 "app.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "things",
@@ -4597,7 +5801,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "things kept",
@@ -4605,7 +5810,8 @@
 "where": [
 "app.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "Thinking…",
@@ -4619,9 +5825,11 @@
 "en": "This browser decides for itself; installing Clavis as an app usually helps.",
 "fr": "Ce navigateur décide lui-même ; installer Clavis comme app aide en général.",
 "where": [
-"ui2.js"
+"ui2.js",
+"side.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "This browser keeps nothing between visits (a private window?).",
@@ -4629,15 +5837,27 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "This browser may clear your library when space runs low",
+"fr": "Ce navigateur peut vider votre bibliothèque quand l’espace manque",
+"where": [
+"side.js"
+],
+"kind": "line",
+"bare": true
 },
 {
 "en": "This browser will keep Clavis’s library even when space runs low.",
 "fr": "Ce navigateur gardera la bibliothèque de Clavis même quand l’espace manque.",
 "where": [
-"ui2.js"
+"ui2.js",
+"side.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "This device holds ",
@@ -4645,15 +5865,27 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "This device would not keep it (its storage may be full).",
 "fr": "Cet appareil n’a pas pu le garder (son stockage est peut-être plein).",
 "where": [
-"offline.js"
+"offline.js",
+"fontes.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "This device would not keep the note (its storage may be full).",
+"fr": "Cet appareil n’a pas pu garder la note (son stockage est peut-être plein).",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Aparèy sa a pa t ka kenbe nòt la (espas li ka plen)."
 },
 {
 "en": "This evening",
@@ -4669,16 +5901,27 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "This note is empty: there is nothing to keep yet.",
+"fr": "Cette note est vide : rien à garder pour l’instant.",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Nòt sa a vid: poko gen anyen pou kenbe."
 },
 {
 "en": "This search",
 "fr": "Cette recherche",
 "where": [
 "ui2.js",
-"support.js"
+"side.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "time",
@@ -4686,16 +5929,18 @@
 "where": [
 "scholar.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "Time check",
 "fr": "Point sur le temps",
 "where": [
 "ui2.js",
-"support.js"
+"side.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "times",
@@ -4703,7 +5948,8 @@
 "where": [
 "scholar.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "to",
@@ -4711,7 +5957,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "To year",
@@ -4719,7 +5966,17 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "To your library",
+"fr": "Vers votre bibliothèque",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Nan bibliyotèk ou"
 },
 {
 "en": "Today",
@@ -4727,7 +5984,8 @@
 "where": [
 "answers.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "today, ",
@@ -4759,7 +6017,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Topics: ",
@@ -4767,7 +6026,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Try again",
@@ -4775,7 +6035,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Try fewer words, other words, or another tab.",
@@ -4783,7 +6044,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Tuck the side buttons away",
@@ -4791,7 +6053,8 @@
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"ht": "Sere bouton yo"
 },
 {
 "en": "Turning them off makes the results page quieter.",
@@ -4799,7 +6062,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Two lines",
@@ -4807,7 +6071,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Two lines keeps each result short, so a page of results is quicker to take in.",
@@ -4815,7 +6080,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Type what you are looking for and press Search. Press / from anywhere to come back here. Suggestions come only from your own earlier searches and your library.",
@@ -4823,7 +6089,17 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
+},
+{
+"en": "Underline",
+"fr": "Souligné",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Souliye"
 },
 {
 "en": "Underlined",
@@ -4831,7 +6107,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Underlined makes every link stand out from the words around it.",
@@ -4839,7 +6116,27 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Undo",
+"fr": "Annuler",
+"where": [
+"schedae.js",
+"edit.js"
+],
+"kind": "line",
+"ht": "Defèt"
+},
+{
+"en": "Unfold note",
+"fr": "Déplier la note",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Depliye nòt la"
 },
 {
 "en": "University",
@@ -4847,7 +6144,26 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
+},
+{
+"en": "Unpin",
+"fr": "Détacher",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Detache"
+},
+{
+"en": "Unpin note",
+"fr": "Détacher la note",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Detache nòt la"
 },
 {
 "en": "Untitled",
@@ -4856,7 +6172,8 @@
 "web.js",
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "via ",
@@ -4864,7 +6181,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "vote",
@@ -4872,7 +6190,8 @@
 "where": [
 "web.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "votes",
@@ -4880,7 +6199,8 @@
 "where": [
 "web.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "Waiting for you",
@@ -4888,7 +6208,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Web",
@@ -4896,7 +6217,8 @@
 "where": [
 "search.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "web only, no AI",
@@ -4904,7 +6226,8 @@
 "where": [
 "web.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Website",
@@ -4912,7 +6235,8 @@
 "where": [
 "web.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Website (unvetted)",
@@ -4920,7 +6244,8 @@
 "where": [
 "web.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "What it cites",
@@ -4928,7 +6253,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "What this device keeps, and how to take it with you or let it go.",
@@ -4936,7 +6262,17 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "What waits for you in Clavis: searches put aside for later, thoughts in the Inbox, a library with no recent copy. Clear each one, or snooze it for three days or a week.",
+"fr": "Ce qui vous attend dans Clavis : les recherches mises de côté, les pensées dans la Boîte, une bibliothèque sans copie récente. Effacez chacun, ou reportez-le de trois jours ou d’une semaine.",
+"where": [
+"support.js"
+],
+"kind": "table",
+"bare": true
 },
 {
 "en": "What you came for",
@@ -4945,7 +6281,8 @@
 "ui2.js",
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "When it is all too much: one still screen, a slow breathing circle, and one way back.",
@@ -4953,7 +6290,8 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "When should this come back to you?",
@@ -4969,7 +6307,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Whether this device has a connection",
@@ -4977,7 +6316,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Which part of your life this belongs to",
@@ -4993,7 +6333,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Who cites it",
@@ -5001,7 +6342,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Whole abstract",
@@ -5009,7 +6351,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Whole articles, kept to read here with no connection.",
@@ -5017,7 +6360,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Why these results?",
@@ -5025,7 +6369,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Wikipedia has no article by that name.",
@@ -5033,7 +6378,8 @@
 "where": [
 "web.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Wikipedia, its pictures and its facts come in this language.",
@@ -5041,7 +6387,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "With a connection it opens here; press Keep and it will open with none.",
@@ -5049,7 +6396,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "With a connection, the works around this one appear here.",
@@ -5057,7 +6405,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "WordNet 3.0 (Princeton University) for the dictionary; SCOWL (Kevin Atkinson) for spelling; citeproc-js (Frank Bennett) and the Citation Style Language styles for citations; PDF.js (Mozilla) for reading PDF files; the fonts Cormorant, Cinzel, Inter and Atkinson Hyperlegible (SIL Open Font Licence). Their licences are in the vendor and fonts folders.",
@@ -5065,7 +6414,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "work",
@@ -5073,7 +6423,17 @@
 "where": [
 "ui.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
+},
+{
+"en": "Work in focused sprints, with breaks between.",
+"fr": "Travaillez par séances concentrées, avec des pauses entre elles.",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Travay pa ti moman konsantrasyon, ak poz ant yo."
 },
 {
 "en": "Worked out on this device",
@@ -5081,7 +6441,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Worked out on this device, with no connection.",
@@ -5089,7 +6450,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "works",
@@ -5098,7 +6460,8 @@
 "ui.js",
 "ui2.js"
 ],
-"kind": "word"
+"kind": "word",
+"bare": true
 },
 {
 "en": "Works a year: ",
@@ -5106,7 +6469,17 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "Write a note…",
+"fr": "Écrire une note…",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Ekri yon nòt…"
 },
 {
 "en": "Write down each search and page, on this device only",
@@ -5114,7 +6487,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Years",
@@ -5122,7 +6496,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Yes, found it",
@@ -5130,7 +6505,8 @@
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Yes, let them go",
@@ -5154,16 +6530,19 @@
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "You came for: ",
 "fr": "Vous étiez venu pour : ",
 "where": [
 "ui2.js",
-"support.js"
+"support.js",
+"side.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Your data",
@@ -5171,7 +6550,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Your file: ",
@@ -5179,7 +6559,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Your files",
@@ -5187,7 +6568,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Your first search becomes the question at the top of the results; change it, or mark it found.",
@@ -5195,7 +6577,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Your library",
@@ -5205,7 +6588,8 @@
 "ui2.js",
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "Your library, history and settings are erased. Export first if you want to keep anything.",
@@ -5213,7 +6597,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Your model on this device suggests a place for each; nothing moves until you press Do it",
@@ -5229,7 +6614,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Your own documents, read into the index: text, Markdown, web pages and PDF.",
@@ -5237,7 +6623,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Your recent searches appear here (History can be paused in Display).",
@@ -5245,7 +6632,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Your shelf “",
@@ -5253,7 +6641,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "Your thought",
@@ -5269,7 +6658,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "”.",
@@ -5277,7 +6667,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "‹ Back",
@@ -5286,7 +6677,8 @@
 "ui2.js",
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "‹ Back to the results",
@@ -5294,7 +6686,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "‹ Previous",
@@ -5303,7 +6696,8 @@
 "ui.js",
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "ℹ About Clavis",
@@ -5311,15 +6705,19 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "⌂ Library",
 "fr": "⌂ Bibliothèque",
 "where": [
-"ui.js"
+"ui.js",
+"schedae.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true,
+"ht": "⌂ Bibliyotèk"
 },
 {
 "en": "⌂ Your library",
@@ -5327,15 +6725,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
-},
-{
-"en": "⌛ The Clepsydra",
-"fr": "⌛ La Clepsydre",
-"where": [
-"support.js"
-],
-"kind": "table"
+"kind": "line",
+"bare": true
 },
 {
 "en": "⏰ Remind me",
@@ -5346,12 +6737,22 @@
 "kind": "panel"
 },
 {
+"en": "⏳ The Clepsydra",
+"fr": "⏳ La Clepsydre",
+"where": [
+"support.js"
+],
+"kind": "table",
+"bare": true
+},
+{
 "en": "◖ Dusk",
 "fr": "◖ Crépuscule",
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "☀ Day",
@@ -5359,7 +6760,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "☾ Night",
@@ -5367,7 +6769,26 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "⛲ Add to Fontes",
+"fr": "⛲ Ajouter à Fontes",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "⛲ Mete nan Fontes"
+},
+{
+"en": "⛲ Fontes, the well of sources",
+"fr": "⛲ Fontes, le puits des sources",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "⛲ Fontes, pi sous yo"
 },
 {
 "en": "✓ Done",
@@ -5378,12 +6799,22 @@
 "kind": "panel"
 },
 {
+"en": "✓ Done, clear it",
+"fr": "✓ Fait, l’effacer",
+"where": [
+"side.js"
+],
+"kind": "line",
+"bare": true
+},
+{
 "en": "✓ Found it",
 "fr": "✓ Trouvé",
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "✓ Kept",
@@ -5392,7 +6823,8 @@
 "ui.js",
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "✓ Kept to read offline",
@@ -5400,7 +6832,8 @@
 "where": [
 "ui2.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "✨ Suggest where each goes",
@@ -5416,7 +6849,8 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "🎛 Display and settings",
@@ -5424,7 +6858,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "💭 A thought came in",
@@ -5440,7 +6875,8 @@
 "where": [
 "support.js"
 ],
-"kind": "table"
+"kind": "table",
+"bare": true
 },
 {
 "en": "🔎 Search it now",
@@ -5448,7 +6884,17 @@
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "🔔 Notifications and reminders",
+"fr": "🔔 Notifications et rappels",
+"where": [
+"support.js"
+],
+"kind": "table",
+"bare": true
 },
 {
 "en": "🕘 History",
@@ -5456,7 +6902,8 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 },
 {
 "en": "🕘 Search it later",
@@ -5464,7 +6911,17 @@
 "where": [
 "support.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
+},
+{
+"en": "🗒️ Schedae, sticky notes",
+"fr": "🗒️ Schedae, les notes autocollantes",
+"where": [
+"support.js"
+],
+"kind": "table",
+"bare": true
 },
 {
 "en": "🧭 Guided tour",
@@ -5472,6 +6929,7 @@
 "where": [
 "ui.js"
 ],
-"kind": "line"
+"kind": "line",
+"bare": true
 }
 ]

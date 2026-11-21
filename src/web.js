@@ -138,8 +138,13 @@ W.panel=function(title){var lang=LV.wikiLang();
   return LV.fetch("https://"+lang+".wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(title.replace(/ /g,"_"))+"?redirect=true",{name:"Wikipedia",headers:UA}).then(function(s){
     if(!s||s.type==="disambiguation"||!s.extract)return null;
     var p={title:s.title,desc:s.description||"",extract:s.extract,image:s.thumbnail&&s.thumbnail.source,url:s.content_urls&&s.content_urls.desktop&&s.content_urls.desktop.page,wikidata:s.wikibase_item,lang:lang,facts:[]};
-    if(!p.wikidata||!LV.S.src.wikidata)return p;
-    return W.facts(p.wikidata).then(function(f){p.facts=f;return p;},function(){return p;});});};
+    var facts=(!p.wikidata||!LV.S.src.wikidata)?Promise.resolve(p):W.facts(p.wikidata).then(function(f){p.facts=f;return p;},function(){return p;});
+    /* in Kreyòl the encyclopaedia opens in French, which holds far more; where Wikipedia also has the subject in Kreyòl,
+       the panel offers it too */
+    return facts.then(function(p){if(LV.lang()!=="ht"||lang==="ht")return p;return W.kreyol(p.title,lang).then(function(t){if(t)p.ht=t;return p;},function(){return p;});});});};
+/* the same subject's article in Kreyòl, if Wikipedia has one (its language links) */
+W.kreyol=function(title,lang){return LV.fetch("https://"+lang+".wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&prop=langlinks&lllang=ht&titles="+encodeURIComponent(title),{name:"Wikipedia",headers:UA,timeout:8000})
+  .then(function(d){var pg=d&&d.query&&d.query.pages&&d.query.pages[0],l=pg&&pg.langlinks&&pg.langlinks[0];return l&&(l.title||l["*"])||null;});};
 W.facts=function(qid){var lang=LV.lang(),alt=lang==="ht"?"fr":"en";
   return LV.fetch("https://www.wikidata.org/w/api.php?action=wbgetentities&ids="+qid+"&props=claims&format=json&origin=*",{name:"Wikidata",headers:UA}).then(function(d){
     var c=(d&&d.entities&&d.entities[qid]&&d.entities[qid].claims)||{},rows=[],need={};

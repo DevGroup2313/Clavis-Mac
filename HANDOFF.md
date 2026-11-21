@@ -13,15 +13,17 @@ REPOSITORIES (clone all four side by side in one folder, as clavis (or Clavis-Ma
 - DevGroup2313/Clavis-IOS-Android: "Fire tablet project/" and "iphone-ipad/" (written by make_apps.py too).
 - DevGroup2313/Offline-project-forest: the website; clavis/ is the web copy (written by make_apps.py, which skips it
   when that repository is not cloned beside the others).
-- BRANCHES: builds 102 and 103 are on branch claude/festive-einstein-sjyhuk in the three Clavis repositories. The
-  default branch, claude/offline-search-engine-scholarly-32qvhe, still holds build 101 until I approve bringing it
-  forward (a fast-forward: the new builds sit directly on top of it). Ship in verifiable stages: after each stage, commit,
-  push, and give me a short release note plus an updated handoff prompt in the chat (and update HANDOFF.md here).
+- BRANCHES: builds 102 to 104 are on branch claude/festive-einstein-sjyhuk in the three Clavis repositories and in the
+  website's repository. The default branch, claude/offline-search-engine-scholarly-32qvhe, holds build 103 (I approved
+  bringing it to 103); bring it to a later build only when I say so (a fast-forward: the new builds sit directly on top).
+  Ship in verifiable stages: after each stage, commit, push, and give me a short release note plus an updated handoff
+  prompt in the chat (and update HANDOFF.md here).
 - Reference (clone read-only): DevGroup2313/Ingenium-Mac-Mini (source/build/thoughts = the shared thoughts panel and
   quiet screen; source/build/jewels = the family's cut-stone keys; source/offline_project/french = the family's French
   toolkit), DevGroup2313/Carpe-Diem-Gift (its French: tr(key, english) + UI_FR, fr_engine.js, the harvest test),
-  DevGroup2313/Inkwell-Mac-Mini (web/Inkwell.html: the door and keys Clavis's now follow), DevGroup2313/Forge-Mac,
-  DevGroup2313/The-forge-IOS.
+  DevGroup2313/Inkwell-Mac-Mini (web/Inkwell.html: the door and keys Clavis's now follow; fontes_v729.html: Fontes),
+  DevGroup2313/Forge-Mac, DevGroup2313/The-forge-IOS, DevGroup2313/Lakay-Mac (app/Lakay.html: the family's right-press
+  edit menu and Schedae, with their Kreyòl).
 
 WHAT I WANT
 - My own alternative to Google with no AI at all, in the same family as Carpe Diem, The Forge, Ingenium and Inkwell
@@ -73,11 +75,48 @@ STATE
   check, with a column for corrections. tests/t_lang.js walks every room in French and Kreyòl and fails on any English
   left behind (all passed); the smoke test is 80/80 (its "with no connection" step timed out once in five runs: a wait
   in the test to harden, not a fault seen in the app).
-- WAITING ON ME: my parents' corrections to i18n/review.html (the Kreyòl was written by Claude, not a native speaker).
-  Bring each correction into src/i18n/ht.js (or the French at its call site) and run both tests.
-- The website's copy (Offline-project-forest/clavis) still holds build 101: that repository was not attached in this
-  session. Attach it beside the others and run tools/make_apps.py again to bring it to the current build.
-- Open questions for me: bring the default branch forward to build 102? The three Clavis repositories are public
+- Stage 4c shipped (build 104), at my request ("full and absolute parity" with Carpe Diem and the family):
+  THE SIDE COLUMN is Carpe Diem's, measured from Carpe Diem itself: bare glyphs with no circle, halo, filter or blur;
+  48 px keys, 36 px glyphs, the lowest 52 px above the foot and 56 px apart, 44 px in from the right on a wide screen; on
+  hover the glyph rises 2 px and grows by a twentieth (the button never moves); a red count on a key that holds
+  something; the bell rings while reminders wait, the hourglass and the notepad turn now and then; the chevron above
+  lays the keys away to the right, remembered. Order: 🔔 notifications and reminders, 🌿 quiet screen, 💭 thoughts, 🌙/☀️
+  dress, ⏳ the Clepsydra, 🗒️ Schedae (src/support.js, src/side.js).
+  🔔 lists what waits (searches for later, thoughts in the Inbox, a library a browser may clear, a library with no
+  recent copy) with Done, Snooze 3d and Snooze 1w, and Desktop alerts. ⏳ is Carpe Diem's focus clock (Focus 25, Short 5,
+  Long 15, four sessions, chime, auto-start, live countdown under the key) with Custodia's break guard (50 minutes), and
+  the search's own minutes and time check.
+  SCHEDAE is Carpe Diem's sticky notes (src/schedae.js), measured: the six papers (Foolscap, Primrose, Inkwell, Claret,
+  Laurel, Vespers) flat by day with lit and shaded edges, and their night stock (graphite, olive bronze, midnight blue,
+  burgundy, moss, plum) with the night ink #e8dcc0; tilt, lift, born and torn animations; the ⋯ menu (paper, minimise,
+  unpin, notes list, To your library, copy, delete) and the notes list (search, pin, To your library, copy, delete).
+  Kept on the device as a model of allowed marks (Lakay's way). Laurel is green: kept for parity with Carpe Diem
+  despite Clavis's "no green" rule; say if it should go.
+  THE RIGHT-PRESS MENU is the family's (src/edit.js, Lakay's and Ingenium's): Undo, Redo, Cut, Copy, Paste, Paste as
+  plain text, Select all, Copy the whole field, Clear the field on any field; Copy and Select all on chosen text;
+  nothing of Clavis's on the plain page; a long press on a tablet. Copy and Paste reach the device's clipboard through
+  each app (read_clipboard and write_clipboard in the desktop app, clipboardRead and clipboardWrite on Android, the
+  shellClipboard handler on iPhone and iPad) and the browser's clipboard on the website. It works inside Fontes too.
+  CLAVIS'S OWN LISTS (src/dropdown.js): every select opens as Clavis's own menu (paper, gilt hairline, the chosen line in
+  gold), never the system's blue popup; the select stays in the page, unseen, for the code and the tests.
+  FONTES (src/fontes.js, vendor/fontes.html, carried whole from Inkwell) opens in a room over the search, dressed in
+  Clavis's colours by day and by night, with Clavis's lists and right-press menu and no scroll bar; "Add to Fontes" in
+  Cite puts a work into its well (fontes_sources). Fontes speaks English and French; in Kreyòl it opens in French.
+  THE ENCYCLOPAEDIA in Kreyòl (my recommendation, taken): it opens in French (French Wikipedia holds far more articles;
+  the size of each is approximate and changes), and the panel offers "Li l an kreyòl" when Wikipedia has the subject in
+  Kreyòl (its language links).
+  DEPTH: the seal's engraving (double ring, rays, stars) very faint behind the home page, turning slowly at Motion Full;
+  the desk lit in the middle and deeper at the edges; the bar floats on frosted glass with a gilt hairline; the home
+  cards carry the seal's inner gilt ring. The About page now shows the build from app.json (it had shown 100).
+  Smoke test 105/105, language harvest all passed (it now walks the reminders, Schedae, a note's menu, the right-press
+  menu and a list in French and Kreyòl).
+- WAITING ON ME: (1) the seal: I was shown four seals side by side (tools/seal_concepts.py draws them): A the Lens Key
+  (recommended: the key's bow a lens with the star seen through it, over an open book), B the Keyhole of Light, C the
+  Key and the Quill, or keep today's. The bar's emblem follows the chosen seal (its mark). (2) Bring the default branch
+  to build 104? (3) My parents' corrections to i18n/review.html (the Kreyòl was written by Claude, not a native
+  speaker): bring each into src/i18n/ht.js (or the French at its call site) and run both tests.
+- The website's copy (Offline-project-forest/clavis) is written by tools/make_apps.py at every build.
+- Open questions for me: the three Clavis repositories are public
   (Carpe Diem's are private), so the Android signing key kept in them (the family's recipe) is readable; if I make
   them private, swap in a fresh key (platforms/android/app.keystore, alias clavis) before I rely on the tablet app.
   The four old Lucerna releases on Offline-project-forest can be deleted if I say so.
@@ -88,9 +127,10 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
 - python3 -I tools/build.py      -> clavis.html (the whole app in one file), sw.js, icons/
 - python3 -I tools/make_apps.py  -> Mac project/ here, the other repos' projects, their workflows, the web copy
 - python3 -I tools/i18n.py       -> i18n/catalogue.json and i18n/review.html; lists any line without its Kreyòl
+- python3 -I tools/seal_concepts.py OUT -> the seal options (A, B, C and today's), each with its small mark
 - python3 -m http.server 8151, then node tests/t_smoke.js http://127.0.0.1:8151/clavis.html OUT_DIR
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 103.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 104.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
@@ -103,6 +143,8 @@ THE FAMILY'S CONVENTIONS (keep them)
   keys (Depth: Raised/Flat); Day/Dusk/Night/Auto; Motion Full/Calm/Still; the 💭 thoughts panel and the quiet screen
   carried whole. Nothing that moves under a reaching hand: only glyphs and layers move, never the button itself.
 - No scroll bar is ever drawn in any app; scrolling is always kept.
+- No system popup: every list opens as the app's own menu; the right press opens the family's edit menu.
+- The side column is Carpe Diem's, to the pixel (see Stage 4c); only glyphs move, never the button.
 - Sleek and refined, never bulky: Inkwell's capsule keys and Ingenium's restraint are the measure.
 ```
 
@@ -116,4 +158,5 @@ THE FAMILY'S CONVENTIONS (keep them)
 | 4 | Clavis: the layered seal, onyx and gold, its own repositories | shipped (build 101) |
 | 4b | The refined seal (the Key and the Star), Inkwell's capsule keys, no scroll bars | shipped (build 102) |
 | 3 | French and Haitian Creole, every line, tested; awaiting native review | shipped (build 103) |
+| 4c | Carpe Diem's side column, Schedae, the right-press menu, Clavis's own lists, Fontes, depth | shipped (build 104); seal choice awaited |
 | 5 | Devices, polish, the website's hall | to do |

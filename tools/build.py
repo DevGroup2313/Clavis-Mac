@@ -19,9 +19,9 @@ SRC = os.path.join(HERE, "src")
 FONTS = os.path.join(HERE, "fonts")
 SHARED = os.path.join(HERE, "shared")
 VENDOR = os.path.join(HERE, "vendor")
-CARRIED = ["wordnet-lex.txt", "scowl-words.txt", "citeproc.js", "pdf.min.js", "pdf.worker.min.js", "csl.json"]
+CARRIED = ["wordnet-lex.txt", "scowl-words.txt", "citeproc.js", "pdf.min.js", "pdf.worker.min.js", "csl.json", "fontes.html"]
 
-SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "seal3d.js", "support.js", "panels_lang.js", "app.js"]
+SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "seal3d.js", "support.js", "side.js", "schedae.js", "edit.js", "dropdown.js", "fontes.js", "panels_lang.js", "app.js"]
 FACES = [  # family, file, weight, style
     ("Clavis Cormorant", "cormorant-500.woff2", 500, "normal"),
     ("Clavis Cormorant", "cormorant-500i.woff2", 500, "italic"),
@@ -93,6 +93,9 @@ def build():
     thoughts = read(os.path.join(SHARED, "thought_cloud.html"))
     quiet = read(os.path.join(SHARED, "quiet_screen.html"))
     scripts = "\n".join(f"/* ---- {n} ---- */\n" + read(os.path.join(SRC, n)) for n in SCRIPTS)
+    # the build number the app shows (About) is the one in app.json, never a number left in the source
+    build_no = str(json.load(open(os.path.join(HERE, "app.json"), encoding="utf-8"))["pass"])
+    scripts = re.sub(r'BUILD:"\d+"', f'BUILD:"{build_no}"', scripts, count=1)
     icons()
     art = os.path.join(HERE, "art", "seal")
     def uri(path, mime):

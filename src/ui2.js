@@ -114,8 +114,10 @@ UI.citeInto=function(box,works){LV.clear(box);var style=UI.citeStyle(),out=h("di
   box.appendChild(out);box.appendChild(inText);
   box.appendChild(h("div",{style:{display:"flex",gap:".4rem","flex-wrap":"wrap"}},[UI.key(T("Copy","Copier"),function(){LV.copy(text);},"small primary"),
     UI.key("BibTeX",function(){LV.download("clavis.bib",LV.scholar.bibtex(works),"application/x-bibtex");},"small"),UI.key("RIS",function(){LV.download("clavis.ris",LV.scholar.ris(works),"application/x-research-info-systems");},"small"),
-    UI.key("CSL-JSON",function(){LV.download("clavis.json",LV.scholar.cslJSON(works),"application/json");},"small")]));
-  box.appendChild(h("p.tip",{text:T("The same styles as Inkwell, made by the same engine. BibTeX and RIS open in Fontes, in Inkwell and in any reference manager.","Les mêmes styles qu’Inkwell, produits par le même moteur. BibTeX et RIS s’ouvrent dans Fontes, dans Inkwell et dans tout gestionnaire de références.")}));
+    UI.key("CSL-JSON",function(){LV.download("clavis.json",LV.scholar.cslJSON(works),"application/json");},"small"),
+    UI.key(T("⛲ Add to Fontes","⛲ Ajouter à Fontes","⛲ Mete nan Fontes"),function(){LV.fontes&&LV.fontes.add(works);},"small gold",{id:"cite-fontes"}),
+    UI.key(T("Open Fontes","Ouvrir Fontes","Louvri Fontes"),function(){UI.closeSheet();LV.fontes&&LV.fontes.open();},"small ghost")]));
+  box.appendChild(h("p.tip",{text:T("The same styles as Inkwell, made by the same engine. Add to Fontes puts it in Clavis’s well of sources; BibTeX and RIS open in Inkwell and in any reference manager.","Les mêmes styles qu’Inkwell, produits par le même moteur. Ajouter à Fontes la met dans le puits des sources de Clavis ; BibTeX et RIS s’ouvrent dans Inkwell et dans tout gestionnaire de références.","Menm estil ak Inkwell, fèt ak menm motè a. Mete nan Fontes mete l nan pi sous Clavis la; BibTeX ak RIS louvri nan Inkwell ak nan nenpòt jesyonè referans.")}));
   run();};
 UI.cite=function(works){var box=h("div");UI.sheet({title:T("Cite","Citer"),center:true,body:box});UI.citeInto(box,works);};
 

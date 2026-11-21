@@ -103,6 +103,7 @@ const nominatim = () => ([{ place_id: 1, osm_type: 'relation', osm_id: 307829, l
 const PNG1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
 const ROUTES = [
   [/wikipedia\.org\/w\/api\.php.*action=parse/, u => wikiParse(u)],
+  [/wikipedia\.org\/w\/api\.php.*prop=langlinks/, () => ({ query: { pages: [{ pageid: 1, ns: 0, title: 'Lanterne', langlinks: [{ lang: 'ht', title: 'Lantèn' }] }] } })],
   [/wikipedia\.org\/w\/api\.php/, u => wikiSearch(u)],
   [/wikipedia\.org\/api\/rest_v1\/page\/summary\//, u => wikiSummary(u)],
   [/wikidata\.org\/w\/api\.php/, u => wikidata(u)],

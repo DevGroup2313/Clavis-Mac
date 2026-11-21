@@ -28,17 +28,24 @@ is ever drawn anywhere in it.
   translated, the thoughts panel and the quiet screen included, dates are written in Kreyòl (samdi 21 novanm 2026), and a
   test walks every room in French and in Kreyòl and fails on any English left behind.
 - **For an AuDHD mind**: ten results to a page with numbered pages (never an endless scroll); the question you came
-  with kept in view, with "Found it"; the Clepsydra counting a search's minutes and a gentle time check that offers to
-  put the rest aside; the family's 💭 thoughts panel (with "Search it later") and Ingenium's quiet screen, carried
-  whole; Day, Dusk and Night; text size, roomy spacing, Atkinson Hyperlegible letters, a reading ruler, calm results,
-  Motion at Full, Calm or Still; Display laid out in rooms with a tip under every choice and a box that finds any setting.
+  with kept in view, with "Found it"; the family's side column, exactly as Carpe Diem has it (🔔 notifications and
+  reminders, 🌿 Ingenium's quiet screen, 💭 the thoughts panel with "Search it later", 🌙 day or night, ⏳ the Clepsydra,
+  🗒️ Schedae); the Clepsydra is Carpe Diem's focus clock (sprints, short and long breaks, a chime, Custodia's break guard)
+  and counts a search's minutes with a gentle time check that offers to put the rest aside; Day, Dusk and Night; text
+  size, roomy spacing, Atkinson Hyperlegible letters, a reading ruler, calm results, Motion at Full, Calm or Still;
+  Display laid out in rooms with a tip under every choice and a box that finds any setting.
+- **The family's tools, built in**: Schedae, Carpe Diem's sticky notes (six papers by day and by night, a note floats
+  over every page until unpinned, and its words go to the library); Fontes, the family's well of sources, in a room of
+  its own dressed in Clavis's colours ("Add to Fontes" in Cite); the family's right-press edit menu on every field and on
+  chosen text (Copy and Paste reach the device's clipboard through each app, so words move freely to and from every
+  other program); and Clavis's own lists in place of the system's popups.
 
 ## Where each app lives
 
 | Device | Repository | What to download from its Releases page |
 | --- | --- | --- |
 | Mac (Intel and Apple silicon) | DevGroup2313/Clavis-Mac (this one) | `Clavis-Mac.zip`: unzip, drag Clavis to Applications. Uninstall: drag it to the Bin. |
-| Windows | DevGroup2313/Clavis-Window | `Clavis-103-Windows-Setup.exe` (the number is the build): installs for you alone, no administrator password; uninstall in Settings, Apps. `Clavis-Windows.zip` runs without installing. |
+| Windows | DevGroup2313/Clavis-Window | `Clavis-104-Windows-Setup.exe` (the number is the build): installs for you alone, no administrator password; uninstall in Settings, Apps. `Clavis-Windows.zip` runs without installing. |
 | Fire tablet, Android | DevGroup2313/Clavis-IOS-Android | `clavis.apk`: open it on the tablet and allow the install. Uninstall: hold its icon, Uninstall. |
 | iPhone, iPad | DevGroup2313/Clavis-IOS-Android | `Clavis.ipa`: install with Sideloadly, as the family's apps are. Uninstall: hold its icon, Remove App. |
 | Any browser | DevGroup2313/Offline-project-forest, `clavis/` | the website's copy; installs from the browser and opens with no connection. |
@@ -58,6 +65,9 @@ Every app keeps its library on the device it runs on (on a Mac in `~/Library/App
   `platforms/`: `Mac project/` here, `Windows project/` in Clavis-Window, `Fire tablet project/` and `iphone-ipad/` in
   Clavis-IOS-Android, each repository's `.github/workflows/`, and the website's copy. The three repositories sit side
   by side in one folder (`clavis`, `clavis-window`, `clavis-ios-android`, next to `Offline-project-forest`).
+- `src/side.js` (the reminders and the Clepsydra), `src/schedae.js` (Schedae), `src/edit.js` (the right-press menu and
+  the clipboard bridge to the apps), `src/dropdown.js` (Clavis's own lists) and `src/fontes.js` (Fontes, carried whole
+  in `vendor/fontes.html`) hold the family's tools. `tools/seal_concepts.py` draws the seal options offered in build 104.
 - `shared/` holds the thoughts panel and the quiet screen exactly as Ingenium's `source/build/thoughts/` has them;
   `src/panels_lang.js` shows their English lines in French and Kreyòl without changing them.
 - The words: the English is written at each call site with its French beside it; the Kreyòl is in `src/i18n/ht.js`

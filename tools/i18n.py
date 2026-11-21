@@ -21,7 +21,8 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(HERE, "src")
 OUT = os.path.join(HERE, "i18n")
-FILES = ["core.js", "answers.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "support.js", "app.js"]
+FILES = ["core.js", "answers.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "support.js", "side.js", "schedae.js", "edit.js",
+         "dropdown.js", "fontes.js", "app.js"]
 LIT = r'"(?:[^"\\]|\\.)*"'
 CAT = LIT + r'(?:\s*\+\s*' + LIT + r')*'          # a line written in pieces: "…"+"…"
 T_CALL = re.compile(r'(?<![\w.])T\(\s*(' + CAT + r')\s*,\s*(' + CAT + r')\s*(?:,\s*(' + CAT + r')\s*)?[,)]')
@@ -37,6 +38,8 @@ def js(s):
 def worth(en, fr):
     """A pair from a table is a line to translate when its English reads as words and its French is not a sign."""
     if not re.search(r"[A-Za-z]", en) or not re.search(r"[A-Za-zÀ-ÿ]", fr):
+        return False
+    if re.search(r"!important|var\(--|^[\w-]+:[^ ]", fr) or re.match(r"^[.#:*\[]", en):   # a style rule (a selector and its CSS), not words
         return False
     if en == fr:                              # spelled alike in English and French: a label still to say in Kreyòl
         return bool(re.fullmatch(r"[A-Z][\w&’' -]{0,30}", en))
@@ -62,6 +65,8 @@ def catalogue():
         e = lines.setdefault(en, {"en": en, "fr": fr, "where": [], "kind": kind})
         if ht:
             e["ht"] = ht
+        elif kind != "panel":
+            e["bare"] = True                  # a call site with no Kreyòl of its own: the dictionary must hold it
         if fr and not e["fr"]:
             e["fr"] = fr
         if where not in e["where"]:
@@ -87,7 +92,9 @@ def catalogue():
 
 PLACE = {"core.js": "Everywhere", "app.js": "Everywhere", "answers.js": "Answers worked out on the device", "web.js": "Sources, labels and facts",
          "scholar.js": "Scholarly", "offline.js": "Offline", "search.js": "Tabs", "ui.js": "Welcome card, search and results",
-         "ui2.js": "Library, history, Display and About", "support.js": "Tour, Clepsydra and side buttons", "shared panels": "Thoughts panel and quiet screen"}
+         "ui2.js": "Library, history, Display and About", "support.js": "Tour, Clepsydra and side buttons",
+         "side.js": "Reminders and the Clepsydra", "schedae.js": "Schedae (sticky notes)", "edit.js": "The right-press menu", "dropdown.js": "Lists",
+         "fontes.js": "Fontes", "shared panels": "Thoughts panel and quiet screen"}
 
 
 def review(lines, ht, panels):
@@ -128,7 +135,8 @@ def main():
     with open(os.path.join(OUT, "review.html"), "w", encoding="utf-8") as f:
         f.write(review(lines, ht, panels))
     no_fr = [e["en"] for e in lines.values() if not e["fr"]]
-    no_ht = [e["en"] for e in lines.values() if not (e.get("ht") or (panels.get(e["en"], {}).get("ht") if e["kind"] == "panel" else ht.get(e["en"])))]
+    no_ht = [e["en"] for e in lines.values() if not (e.get("ht") or (panels.get(e["en"], {}).get("ht") if e["kind"] == "panel" else ht.get(e["en"])))
+             or (e.get("bare") and e["kind"] != "panel" and not ht.get(e["en"]))]
     stale = [k for k in ht if k not in lines]
     print(f"{len(lines)} lines: {sum(e['kind'] == 'line' for e in lines.values())} lines, "
           f"{sum(e['kind'] == 'word' for e in lines.values())} counted words, {sum(e['kind'] == 'table' for e in lines.values())} from tables, "

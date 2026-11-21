@@ -131,6 +131,68 @@ public class MainActivity extends Activity {
             return true;
         }
 
+        /* The right-press menu's Paste reads the tablet's clipboard through the app, so words copied in any other app
+           paste into Clavis without a keyboard (Carpe Diem build 1048). Read only when Paste is pressed; nothing is
+           kept or sent anywhere. Returns {"text","html"}. */
+        @JavascriptInterface
+        public String clipboardRead() {
+            final String[] out = { "{}" };
+            final java.util.concurrent.CountDownLatch done = new java.util.concurrent.CountDownLatch(1);
+            runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    try {
+                        android.content.ClipboardManager cm = (android.content.ClipboardManager)
+                                getSystemService(android.content.Context.CLIPBOARD_SERVICE);
+                        String text = "", html = "";
+                        if (cm != null && cm.hasPrimaryClip()) {
+                            android.content.ClipData clip = cm.getPrimaryClip();
+                            if (clip != null && clip.getItemCount() > 0) {
+                                android.content.ClipData.Item it = clip.getItemAt(0);
+                                CharSequence t = it.coerceToText(MainActivity.this);
+                                if (t != null) text = t.toString();
+                                String h = it.getHtmlText();
+                                if (h != null) html = h;
+                            }
+                        }
+                        org.json.JSONObject o = new org.json.JSONObject();
+                        o.put("text", text);
+                        o.put("html", html);
+                        out[0] = o.toString();
+                    } catch (Exception e) {
+                        out[0] = "{}";
+                    } finally {
+                        done.countDown();
+                    }
+                }
+            });
+            try { done.await(2, java.util.concurrent.TimeUnit.SECONDS); } catch (InterruptedException ignored) { }
+            return out[0];
+        }
+
+        /* The menu's Copy and Cut put the words on the tablet's clipboard, so they paste into any other app. */
+        @JavascriptInterface
+        public boolean clipboardWrite(final String text) {
+            final boolean[] ok = { false };
+            final java.util.concurrent.CountDownLatch done = new java.util.concurrent.CountDownLatch(1);
+            runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    try {
+                        android.content.ClipboardManager cm = (android.content.ClipboardManager)
+                                getSystemService(android.content.Context.CLIPBOARD_SERVICE);
+                        if (cm != null) {
+                            cm.setPrimaryClip(android.content.ClipData.newPlainText("@@NAME@@", text == null ? "" : text));
+                            ok[0] = true;
+                        }
+                    } catch (Exception ignored) {
+                    } finally {
+                        done.countDown();
+                    }
+                }
+            });
+            try { done.await(2, java.util.concurrent.TimeUnit.SECONDS); } catch (InterruptedException ignored) { }
+            return ok[0];
+        }
+
         @JavascriptInterface
         public String appInfo() {
             return "{\"app\":\"@@NAME@@\",\"build\":\"@@PASS@@\",\"shell\":\"android\"}";

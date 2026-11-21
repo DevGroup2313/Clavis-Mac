@@ -41,6 +41,7 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
   var net=h("span.net",{id:"net","data-on":LV.online()?"1":"0",role:"status",title:T("Whether this device has a connection","Si cet appareil est connecté")},h("span",{text:LV.online()?T("Online","En ligne"):T("Offline","Hors ligne")}));
   var pills=h("div.pills",null,[net,
     UI.key(T("⌂ Library","⌂ Bibliothèque"),function(){LV.go("library");},"small wide",{id:"bar-library"}),
+    UI.key("Fontes",function(){LV.fontes&&LV.fontes.open();},"small wide",{id:"bar-fontes",title:T("Fontes: the well of sources","Fontes : le puits des sources","Fontes: pi sous yo")}),
     UI.key(T("History","Historique"),function(){LV.go("history");},"small wide",{id:"bar-history"}),
     UI.key(T("Display","Affichage"),function(){UI.settings();},"small wide",{id:"bar-display"}),
     UI.key(T("Guide","Guide"),function(){LV.tour&&LV.tour.start();},"small wide",{id:"bar-guide"}),
@@ -49,7 +50,7 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
     UI.key("☰ "+T("Menu","Menu"),function(){UI.menu();},"small menu-key",{id:"bar-menu"})]);
   b.appendChild(brand);b.appendChild(seg);b.appendChild(h("div.spacer"));b.appendChild(pills);};
 UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
-  var list=h("div.list",null,[[T("⌂ Your library","⌂ Votre bibliothèque"),go(function(){LV.go("library");})],[T("🕘 History","🕘 Historique"),go(function(){LV.go("history");})],
+  var list=h("div.list",null,[[T("⌂ Your library","⌂ Votre bibliothèque"),go(function(){LV.go("library");})],[T("⛲ Fontes, the well of sources","⛲ Fontes, le puits des sources","⛲ Fontes, pi sous yo"),go(function(){LV.fontes&&LV.fontes.open();})],[T("🕘 History","🕘 Historique"),go(function(){LV.go("history");})],
     [T("🎛 Display and settings","🎛 Affichage et réglages"),go(function(){UI.settings();})],[T("🧭 Guided tour","🧭 Visite guidée"),go(function(){LV.tour&&LV.tour.start();})],
     [T("ℹ About Clavis","ℹ À propos de Clavis"),go(function(){UI.about();})]]
     .map(function(r){return UI.key(r[0],r[1],"",{style:{"justify-content":"flex-start",width:"100%"}});}));
@@ -280,7 +281,8 @@ UI.dictionary=function(slot,q,g){LV.answers.define(q).then(function(a){if(UI.sta
     c.appendChild(h("p.small",{style:{margin:".6rem 0 0"}},h("a",{href:d.url,target:"_blank",rel:"noopener noreferrer",text:T("The whole entry on Wiktionary ↗","Toute l’entrée sur le Wiktionnaire ↗")})));slot.appendChild(c);});};
 UI.panel=function(p){var dl=h("dl");(p.facts||[]).forEach(function(f){dl.appendChild(h("dt",{text:f.label}));dl.appendChild(h("dd",null,f.vals.map(function(v,i){return [i?", ":"",v.url?h("a",{href:LV.safeUrl(v.url),target:"_blank",rel:"noopener noreferrer",text:LV.host(v.url)||v.txt}):v.txt];}).flat()));});
   return h("section.panel",null,[p.image?h("img.hero",{src:p.image,alt:"",loading:"lazy",referrerpolicy:"no-referrer"}):null,h("div.in",null,[h("h2",{text:p.title}),p.desc?h("div.desc",{text:p.desc}):null,h("p",{text:p.extract}),
-    dl.childNodes.length?dl:null,h("div",{style:{display:"flex",gap:".4rem","flex-wrap":"wrap","margin-bottom":".6rem"}},[UI.key(T("Read here","Lire ici"),function(){LV.go("read",{wiki:p.title,lang:p.lang});},"tiny primary"),p.url?UI.link("Wikipedia ↗",p.url,"tiny"):null]),
+    dl.childNodes.length?dl:null,h("div",{style:{display:"flex",gap:".4rem","flex-wrap":"wrap","margin-bottom":".6rem"}},[UI.key(T("Read here","Lire ici"),function(){LV.go("read",{wiki:p.title,lang:p.lang});},"tiny primary"),
+      p.ht?UI.key(T("Read it in Kreyòl","Le lire en kreyòl","Li l an kreyòl"),function(){LV.go("read",{wiki:p.ht,lang:"ht"});},"tiny gold",{id:"panel-ht",title:p.ht}):null,p.url?UI.link("Wikipedia ↗",p.url,"tiny"):null]),
     h("div.from",{text:T("From Wikipedia","D’après Wikipédia")+(p.facts&&p.facts.length?T(" and Wikidata"," et Wikidata"):"")+T(" · background, not evidence"," · un contexte, pas une preuve")})])]);};
 UI.ddgPanel=function(d){return h("section.panel",null,[d.image?h("img.hero",{src:d.image,alt:"",loading:"lazy",referrerpolicy:"no-referrer"}):null,h("div.in",null,[d.heading?h("h2",{text:d.heading}):null,h("p",{text:d.abstract}),
   d.infobox&&d.infobox.length?h("dl",null,d.infobox.map(function(r){return [h("dt",{text:r[0]}),h("dd",{text:r[1]})];}).flat()):null,d.url?h("p.small",null,h("a",{href:LV.safeUrl(d.url),target:"_blank",rel:"noopener noreferrer",text:(d.source||LV.host(d.url))+" ↗"})):null,

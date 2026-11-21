@@ -30,7 +30,9 @@ SP.aside=function(){var q=(LV.session&&LV.session.intent)||(LV.route().p.q)||"";
 var TICK=30000;
 setInterval(function(){var s=LV.session;if(!s||s.found||document.hidden)return;if(Date.now()-s.lastAt>30*6e4)return;s.active=(s.active||0)+TICK;saveS();clock();check();},TICK);
 function mins(){return LV.session&&!LV.session.found?Math.floor((LV.session.active||0)/6e4):0;}
-function clock(){var c=$("fab-clock-n");if(c)c.textContent=LV.session&&!LV.session.found&&mins()>0?mins()+"′":"";}
+function clock(){var c=$("fab-clock-n");if(!c)return;var f=SP.timerText?SP.timerText():"";c.textContent=f||(LV.session&&!LV.session.found&&mins()>0?mins()+"′":"");c.classList.toggle("focus",!!f);}
+SP.mins=mins;SP.clockRefresh=clock;
+SP.restart=function(){LV.session=null;try{localStorage.removeItem(SK);}catch(e){}clock();};
 function check(){var every=+LV.S.timeCheck||0,s=LV.session;if(!every||!s||s.found)return;var m=mins();if(m>=every*((s.checks||0)+1)&&!$("nudge")&&!(QS&&QS.isOpen())){s.checks=(s.checks||0)+1;saveS();nudge(m);}}
 function hideNudge(){var n=$("nudge");if(n)n.remove();}
 function nudge(m){var s=LV.session,n=h("section.nudge#nudge",{role:"dialog","aria-labelledby":"nudge-t","aria-describedby":"nudge-d"},[
@@ -39,14 +41,7 @@ function nudge(m){var s=LV.session,n=h("section.nudge#nudge",{role:"dialog","ari
   h("div.acts",null,[UI.key(T("Yes, found it","Oui, trouvé"),function(){SP.found();},"small primary"),UI.key(T("Still looking","Je cherche encore"),function(){hideNudge();},"small"),
     UI.key(T("Put the rest aside","Mettre le reste de côté"),function(){SP.aside();},"small gold"),UI.key(T("A quiet minute","Une minute au calme"),function(){hideNudge();QS&&QS.open();},"small ghost")])]);
   n.addEventListener("keydown",function(e){if(e.key==="Escape")hideNudge();});document.body.appendChild(n);}
-SP.clockSheet=function(){var s=LV.session,on=s&&!s.found;
-  UI.sheet({title:T("The Clepsydra","La Clepsydre"),center:true,body:[h("p.muted",{text:T("A water clock: it counts the minutes of a search while Clavis is in front of you, so time does not slip away unseen.","Une horloge à eau : elle compte les minutes d’une recherche tant que Clavis est devant vous, pour que le temps ne file pas sans être vu.")}),
-    on?h("div.answer",null,[h("div.q",{text:T("This search","Cette recherche")}),h("div.big",{text:LV.plural(mins(),"minute","minutes","minute","minutes")}),h("p",{style:{margin:".4rem 0 0"}},[T("You came for: ","Vous cherchiez : "),h("b",{text:s.intent||"…"})])])
-      :h("p",{text:T("No search under way. The clock starts with your next search.","Aucune recherche en cours. L’horloge démarre à votre prochaine recherche.")}),
-    h("div.opt",null,[h("div.ol",null,[h("span.e",{text:"⌛"}),T("Time check","Point sur le temps")]),UI.seg([[0,T("Off","Non")],[15,"15 min"],[25,"25 min"],[45,"45 min"]],LV.S.timeCheck,function(v){LV.set("timeCheck",+v);}),
-      h("p.tip",{text:T("A gentle card after this long, asking whether you found it.","Une carte douce après ce temps, pour demander si vous avez trouvé.")})])],
-    foot:on?[UI.key(T("Found it","Trouvé"),function(){UI.closeSheet();SP.found();},"primary"),UI.key(T("Put the rest aside","Mettre le reste de côté"),function(){UI.closeSheet();SP.aside();},"gold"),
-      UI.key(T("Start afresh","Recommencer"),function(){LV.session=null;try{localStorage.removeItem(SK);}catch(e){}clock();UI.closeSheet();LV.go("home");})]:null});};
+/* the Clepsydra's sheet (the focus clock, Custodia and this search's minutes) is drawn in side.js */
 
 /* ---------- the thoughts panel (shared), in Clavis's onyx and gold ---------- */
 var TCK="clavis_thoughts",box=(function(){try{var a=JSON.parse(localStorage.getItem(TCK)||"[]");return Array.isArray(a)?a:[];}catch(e){return [];}})();
@@ -66,19 +61,30 @@ SP.init=function(){
   LV.tc=TC;LV.qs_=QS;fabs();clock();};
 SP.quiet=function(){if(QS)QS.open();};
 
-/* ---------- the side buttons ---------- */
-/* the glyph is a layer of its own: it breathes and lifts inside a button that stays where it is, as Carpe Diem's do,
-   so a hand (or a test) reaching for a button never finds it moving */
+/* ---------- the side buttons, as Carpe Diem has them ---------- */
+/* Bare glyphs down the right edge, with no ring, no circle and no blur: 🔔 notifications and reminders, 🌿 the quiet
+   screen, 💭 the thoughts panel, 🌙 day or night, ⏳ the Clepsydra (the focus clock, and the minutes of this search),
+   🗒️ Schedae (the sticky notes). Carpe Diem's measures: 48 px keys, 36 px glyphs, the lowest 52 px above the foot of
+   the window and each 56 px above the last; the bell rings when something waits, the hourglass and the notepad turn
+   now and then, and a red count sits on a key that has something for you. The small chevron above them lays them away
+   to the right and brings them back, remembered. Only the glyphs move: a button never moves under a reaching hand. */
 function glyph(t){return h("span.fg",{"aria-hidden":"true",text:t});}
+function fab(id,g,label,fn,extra){var b=h("button.fab#"+id,{type:"button","aria-label":label,title:label,on:fn?{click:fn}:null},[glyph(g)].concat(extra||[]));return b;}
 function fabs(){var f=$("fabs");LV.clear(f);var tucked=false;try{tucked=localStorage.getItem("clavis_tuck")==="1";}catch(e){}
-  var tuck=h("button.fab.tuck",{type:"button","aria-label":tucked?T("Show the side buttons","Montrer les boutons"):T("Tuck the side buttons away","Ranger les boutons"),"aria-expanded":tucked?"false":"true",on:{click:function(){tucked=!tucked;try{localStorage.setItem("clavis_tuck",tucked?"1":"0");}catch(e){}fabs();}}},tucked?"‹":"›");
-  f.appendChild(tuck);f.classList.toggle("tucked",tucked);
-  f.appendChild(h("button.fab#fab-quiet",{type:"button","aria-label":T("Quiet screen","Écran calme"),title:T("Quiet screen","Écran calme"),on:{click:SP.quiet}},[glyph("🌿")]));
-  f.appendChild(h("button.fab#fab-thought",{type:"button","aria-label":T("Catch a thought (Ctrl and full stop)","Noter une pensée (Ctrl et point)"),title:T("Catch a thought · Ctrl+.","Noter une pensée · Ctrl+.")},[glyph("💭")]));
-  f.appendChild(h("button.fab#fab-dress",{type:"button","aria-label":LV.night()?T("Day","Jour"):T("Night","Nuit"),title:LV.night()?T("Day","Jour"):T("Night","Nuit"),on:{click:function(){LV.set("dress",LV.night()?"day":"night");}}},[glyph(LV.night()?"☀️":"🌙")]));
-  f.appendChild(h("button.fab#fab-clock",{type:"button","aria-label":T("The Clepsydra: minutes of this search","La Clepsydre : minutes de cette recherche"),title:T("The Clepsydra","La Clepsydre"),on:{click:SP.clockSheet}},[glyph("⌛"),h("span.clock#fab-clock-n")]));
-  if(TC)try{TC.wireFab();TC.badge();}catch(e){}clock();}
-LV.on("dress",function(){var d=$("fab-dress");if(d){var g=d.querySelector(".fg");if(g)g.textContent=LV.night()?"☀️":"🌙";d.setAttribute("aria-label",LV.night()?T("Day","Jour"):T("Night","Nuit"));}});
+  f.classList.toggle("tucked",tucked);
+  f.appendChild(h("button.fab-tuck#fab-tuck",{type:"button","aria-label":tucked?T("Show the side buttons","Montrer les boutons","Montre bouton yo"):T("Tuck the side buttons away","Ranger les boutons","Sere bouton yo"),
+    title:tucked?T("Show the side buttons","Montrer les boutons","Montre bouton yo"):T("Tuck the side buttons away","Ranger les boutons","Sere bouton yo"),"aria-expanded":tucked?"false":"true",
+    on:{click:function(){tucked=!tucked;try{localStorage.setItem("clavis_tuck",tucked?"1":"0");}catch(e){}fabs();var t=$("fab-tuck");if(t)t.focus();}}},tucked?"‹":"›"));
+  var col=h("div.fab-col",{"aria-hidden":tucked?"true":null});if(tucked)col.inert=true;f.appendChild(col);
+  col.appendChild(fab("fab-bell","🔔",T("Notifications & reminders","Notifications et rappels"),function(){SP.bell&&SP.bell();},[h("span.fab-n#fab-bell-n",{"aria-hidden":"true"})]));
+  col.appendChild(fab("fab-quiet","🌿",T("Quiet screen","Écran calme"),SP.quiet));
+  col.appendChild(fab("fab-thought","💭",T("Catch a thought (Ctrl and full stop)","Noter une pensée (Ctrl et point)")));
+  col.appendChild(fab("fab-dress",LV.night()?"☀️":"🌙",LV.night()?T("Day","Jour"):T("Night","Nuit"),function(){LV.set("dress",LV.night()?"day":"night");}));
+  col.appendChild(fab("fab-clock","⏳",T("The Clepsydra: focus clock and the minutes of this search","La Clepsydre : minuteur de concentration et minutes de cette recherche"),function(){SP.clockSheet();},[h("span.clock#fab-clock-n")]));
+  col.appendChild(fab("fab-notes","🗒️",T("Schedae: sticky notes","Schedae : notes autocollantes","Schedae: ti nòt"),function(){LV.schedae&&LV.schedae.toggle();},[h("span.fab-n#fab-notes-n",{"aria-hidden":"true"})]));
+  var th=$("fab-thought");if(th)th.title=T("Catch a thought · Ctrl+.","Noter une pensée · Ctrl+.");
+  if(TC)try{TC.wireFab();TC.badge();}catch(e){}clock();SP.bellBadge&&SP.bellBadge();LV.schedae&&LV.schedae.badge&&LV.schedae.badge();}
+LV.on("dress",function(){var d=$("fab-dress");if(d){var g=d.querySelector(".fg");if(g)g.textContent=LV.night()?"☀️":"🌙";var l=LV.night()?T("Day","Jour"):T("Night","Nuit");d.setAttribute("aria-label",l);d.title=l;}});
 LV.on("settings",function(k){if(k==="lang"&&$("fabs"))fabs();});
 
 /* ---------- the guided tour, in chapters ---------- */
@@ -90,9 +96,12 @@ var TOUR=[
   {ch:["Results","Résultats"],sel:null,t:["Keep, Later, Read here","Garder, Plus tard, Lire ici"],b:["Keep puts a result in your library, searchable with no connection; a Wikipedia article is kept whole. Later puts it aside on the home page. Read here opens an article inside Clavis, calm and without adverts.","Garder met un résultat dans votre bibliothèque, cherchable sans connexion ; un article de Wikipédia est gardé entier. Plus tard le met de côté sur l’accueil. Lire ici ouvre un article dans Clavis, au calme et sans publicité."]},
   {ch:["Results","Résultats"],sel:null,t:["Cite it","Le citer"],b:["In Scholarly, Cite gives the reference in APA, MLA, Chicago, Harvard, IEEE and more, made by the same engine and styles as Inkwell, and exports BibTeX and RIS for Fontes.","En mode Savant, Citer donne la référence en APA, MLA, Chicago, Harvard, IEEE et d’autres, faite par le même moteur et les mêmes styles qu’Inkwell, et exporte BibTeX et RIS pour Fontes."]},
   {ch:["Keeping","Garder"],sel:"#bar-library, #bar-menu",t:["Your library","Votre bibliothèque"],b:["Everything you keep, on shelves you name, with your notes. Add your own files (text, PDF, BibTeX), or take a whole topic offline in one press.","Tout ce que vous gardez, sur des étagères que vous nommez, avec vos notes. Ajoutez vos fichiers (texte, PDF, BibTeX), ou emportez tout un sujet hors ligne en une pression."]},
+  {ch:["Keeping","Garder"],sel:"#bar-fontes, #bar-menu",t:["Fontes, the well of sources","Fontes, le puits des sources"],b:["The family’s well of sources, inside Clavis. Add to Fontes (in Cite) puts a paper or a book in it; Fontes formats, sorts, tags and exports them.","Le puits des sources de la famille, dans Clavis. Ajouter à Fontes (dans Citer) y met un article ou un livre ; Fontes les met en forme, les trie, les étiquette et les exporte."]},
   {ch:["Keeping","Garder"],sel:"#bar-history, #bar-menu",t:["How you got here","Comment vous êtes arrivé ici"],b:["History keeps the trail of a search, step by step, only on this device. It can be paused or cleared at any time.","L’historique garde la piste d’une recherche, pas à pas, seulement sur cet appareil. Il se met en pause ou s’efface à tout moment."]},
   {ch:["Calm","Calme"],sel:"#fab-thought",t:["💭 Catch a thought","💭 Noter une pensée"],b:["A thought arrives mid-search? Catch it here (or press Ctrl and the full stop) and carry on. Later, send it to “Search it now” or “Search it later”.","Une pensée arrive en pleine recherche ? Notez-la ici (ou Ctrl et point) et continuez. Ensuite, envoyez-la vers « Le chercher maintenant » ou « À chercher plus tard »."]},
-  {ch:["Calm","Calme"],sel:"#fab-clock",t:["⌛ The Clepsydra","⌛ La Clepsydre"],b:["It counts the minutes of a search. If you like, a gentle card asks after a while whether you found what you came for, and offers to put the rest aside.","Elle compte les minutes d’une recherche. Si vous le voulez, une carte douce demande au bout d’un moment si vous avez trouvé, et propose de mettre le reste de côté."]},
+  {ch:["Calm","Calme"],sel:"#fab-clock",t:["⏳ The Clepsydra","⏳ La Clepsydre"],b:["A focus clock, as Carpe Diem has it: sprints of focus with short and long breaks, and a guard that offers a rest after a long stretch. It also counts the minutes of a search, and can ask after a while whether you found what you came for.","Un minuteur de concentration, comme celui de Carpe Diem : des séances de concentration avec de courtes et de longues pauses, et une garde qui propose un repos après un long moment. Elle compte aussi les minutes d’une recherche, et peut demander au bout d’un moment si vous avez trouvé."]},
+  {ch:["Calm","Calme"],sel:"#fab-bell",t:["🔔 Notifications and reminders","🔔 Notifications et rappels"],b:["What waits for you in Clavis: searches put aside for later, thoughts in the Inbox, a library with no recent copy. Clear each one, or snooze it for three days or a week.","Ce qui vous attend dans Clavis : les recherches mises de côté, les pensées dans la Boîte, une bibliothèque sans copie récente. Effacez chacun, ou reportez-le de trois jours ou d’une semaine."]},
+  {ch:["Calm","Calme"],sel:"#fab-notes",t:["🗒️ Schedae, sticky notes","🗒️ Schedae, les notes autocollantes"],b:["Carpe Diem’s sticky notes: a note floats over every page until you unpin it, in six papers by day and by night. Keep its words in your library, or copy them anywhere.","Les notes autocollantes de Carpe Diem : une note flotte sur chaque page jusqu’à ce que vous la détachiez, en six papiers de jour comme de nuit. Gardez ses mots dans votre bibliothèque, ou copiez-les n’importe où."]},
   {ch:["Calm","Calme"],sel:"#fab-quiet",t:["🌿 Quiet screen","🌿 Écran calme"],b:["When it is all too much: one still screen, a slow breathing circle, and one way back.","Quand tout est de trop : un écran immobile, un cercle qui respire lentement, et un seul chemin de retour."]},
   {ch:["Calm","Calme"],sel:"#bar-display, #bar-menu",t:["Display","Affichage"],b:["Day, Dusk or Night; text size and spacing; the Hyperlegible letters; calm results, less motion, a reading ruler. Each choice has a tip beneath it, and a box finds any setting by its words.","Jour, Crépuscule ou Nuit ; taille et espacement du texte ; les lettres Hyperlisibles ; résultats calmes, moins de mouvement, une règle de lecture. Chaque choix a un conseil, et une boîte trouve tout réglage par ses mots."]},
   {ch:["Calm","Calme"],sel:"#bar-guide, #bar-menu",t:["Come back any time","Revenez quand vous voulez"],b:["The Guide opens this tour again. That is all: the door is open.","Le Guide rouvre cette visite. C’est tout : la porte est ouverte."]}];

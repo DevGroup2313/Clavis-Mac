@@ -184,6 +184,170 @@ def open_url(url):
         return False
 
 
+# ---------------------------------------------------------------- the clipboard, for the page's right-press menu
+# The family's own helpers (Carpe Diem build 1048, Ingenium R78, Lakay): a web view will not hand the clipboard to the
+# page unless the keyboard is used, so the edit menu asks the app instead. Read only when Paste is pressed, written
+# only when Copy or Cut is pressed; nothing is kept or sent anywhere.
+def _html_fragment(raw):
+    """The fragment inside Windows' "HTML Format" (a header of byte offsets, then the page)."""
+    import re
+    if not raw:
+        return ""
+    raw = raw.split(b"\0", 1)[0]
+    m0 = re.search(rb"StartFragment:\s*(\d+)", raw)
+    m1 = re.search(rb"EndFragment:\s*(\d+)", raw)
+    if m0 and m1:
+        a, b = int(m0.group(1)), int(m1.group(1))
+        if 0 <= a < b <= len(raw):
+            return raw[a:b].decode("utf-8", "replace")
+    k = raw.find(b"<")
+    return raw[k:].decode("utf-8", "replace") if k >= 0 else ""
+
+
+def _win_clipboard():
+    import ctypes
+    from ctypes import wintypes
+    u = ctypes.WinDLL("user32", use_last_error=True)
+    k = ctypes.WinDLL("kernel32", use_last_error=True)
+    u.OpenClipboard.argtypes = [wintypes.HWND]
+    u.OpenClipboard.restype = wintypes.BOOL
+    u.CloseClipboard.restype = wintypes.BOOL
+    u.EmptyClipboard.restype = wintypes.BOOL
+    u.IsClipboardFormatAvailable.argtypes = [wintypes.UINT]
+    u.IsClipboardFormatAvailable.restype = wintypes.BOOL
+    u.GetClipboardData.argtypes = [wintypes.UINT]
+    u.GetClipboardData.restype = wintypes.HANDLE
+    u.SetClipboardData.argtypes = [wintypes.UINT, wintypes.HANDLE]
+    u.SetClipboardData.restype = wintypes.HANDLE
+    u.RegisterClipboardFormatW.argtypes = [wintypes.LPCWSTR]
+    u.RegisterClipboardFormatW.restype = wintypes.UINT
+    k.GlobalLock.argtypes = [wintypes.HGLOBAL]
+    k.GlobalLock.restype = wintypes.LPVOID
+    k.GlobalUnlock.argtypes = [wintypes.HGLOBAL]
+    k.GlobalUnlock.restype = wintypes.BOOL
+    k.GlobalSize.argtypes = [wintypes.HGLOBAL]
+    k.GlobalSize.restype = ctypes.c_size_t
+    k.GlobalAlloc.argtypes = [wintypes.UINT, ctypes.c_size_t]
+    k.GlobalAlloc.restype = wintypes.HGLOBAL
+    k.GlobalFree.argtypes = [wintypes.HGLOBAL]
+    k.GlobalFree.restype = wintypes.HGLOBAL
+    return ctypes, u, k
+
+
+def _win_open(u):
+    import time
+    for _ in range(20):  # another program may hold the clipboard for a moment; try for about a second
+        if u.OpenClipboard(None):
+            return True
+        time.sleep(0.05)
+    return False
+
+
+def read_clipboard():
+    """The words on the computer's clipboard (and their HTML, where there is some), for the page's own Paste."""
+    out = {"ok": True, "text": "", "html": ""}
+    try:
+        if sys.platform == "darwin":
+            try:
+                from AppKit import NSPasteboard  # part of pywebview's own Mac backend
+                pb = NSPasteboard.generalPasteboard()
+                out["text"] = str(pb.stringForType_("public.utf8-plain-text") or "")
+                out["html"] = str(pb.stringForType_("public.html") or "")
+            except Exception:
+                import subprocess
+                env = dict(os.environ, LANG="en_US.UTF-8", LC_ALL="en_US.UTF-8")
+                r = subprocess.run(["/usr/bin/pbpaste", "-Prefer", "txt"], capture_output=True, timeout=5, env=env)
+                out["text"] = r.stdout.decode("utf-8", "replace")
+        elif sys.platform.startswith("win"):
+            ctypes, u, k = _win_clipboard()
+            if not _win_open(u):
+                return {"ok": False, "error": "the clipboard is busy in another program"}
+            try:
+                if u.IsClipboardFormatAvailable(13):  # CF_UNICODETEXT
+                    h = u.GetClipboardData(13)
+                    p = k.GlobalLock(h) if h else None
+                    if p:
+                        try:
+                            out["text"] = ctypes.wstring_at(p)
+                        finally:
+                            k.GlobalUnlock(h)
+                fmt = u.RegisterClipboardFormatW("HTML Format")
+                if fmt and u.IsClipboardFormatAvailable(fmt):
+                    h = u.GetClipboardData(fmt)
+                    p = k.GlobalLock(h) if h else None
+                    if p:
+                        try:
+                            raw = ctypes.string_at(p, k.GlobalSize(h))
+                        finally:
+                            k.GlobalUnlock(h)
+                        out["html"] = _html_fragment(raw)
+            finally:
+                u.CloseClipboard()
+        else:
+            import shutil
+            import subprocess
+            for cmd in (["wl-paste", "--no-newline"], ["xclip", "-selection", "clipboard", "-o"], ["xsel", "--clipboard", "--output"]):
+                if shutil.which(cmd[0]):
+                    r = subprocess.run(cmd, capture_output=True, timeout=5)
+                    out["text"] = r.stdout.decode("utf-8", "replace")
+                    return out
+            return {"ok": False, "error": "no clipboard tool on this computer"}
+    except Exception as exc:
+        log_problem("read_clipboard", sys.exc_info())
+        return {"ok": False, "error": str(exc)}
+    return out
+
+
+def write_clipboard(text):
+    """Puts words on the computer's clipboard (the menu's Copy and Cut), so they paste into any other program."""
+    text = "" if text is None else str(text)
+    try:
+        if sys.platform == "darwin":
+            try:
+                from AppKit import NSPasteboard, NSPasteboardTypeString
+                pb = NSPasteboard.generalPasteboard()
+                pb.clearContents()
+                return {"ok": bool(pb.setString_forType_(text, NSPasteboardTypeString))}
+            except Exception:
+                import subprocess
+                env = dict(os.environ, LANG="en_US.UTF-8", LC_ALL="en_US.UTF-8")
+                subprocess.run(["/usr/bin/pbcopy"], input=text.encode("utf-8"), timeout=5, env=env, check=True)
+                return {"ok": True}
+        if sys.platform.startswith("win"):
+            ctypes, u, k = _win_clipboard()
+            data = ctypes.create_unicode_buffer(text)
+            size = ctypes.sizeof(data)
+            if not _win_open(u):
+                return {"ok": False, "error": "the clipboard is busy in another program"}
+            try:
+                u.EmptyClipboard()
+                h = k.GlobalAlloc(0x0002, size)  # GMEM_MOVEABLE
+                if not h:
+                    return {"ok": False, "error": "no memory for the clipboard"}
+                p = k.GlobalLock(h)
+                if not p:
+                    k.GlobalFree(h)
+                    return {"ok": False, "error": "the clipboard memory could not be locked"}
+                ctypes.memmove(p, data, size)
+                k.GlobalUnlock(h)
+                if not u.SetClipboardData(13, h):
+                    k.GlobalFree(h)
+                    return {"ok": False, "error": "the clipboard refused the words"}
+            finally:
+                u.CloseClipboard()
+            return {"ok": True}
+        import shutil
+        import subprocess
+        for cmd in (["wl-copy"], ["xclip", "-selection", "clipboard"], ["xsel", "--clipboard", "--input"]):
+            if shutil.which(cmd[0]):
+                subprocess.run(cmd, input=text.encode("utf-8"), timeout=5, check=True)
+                return {"ok": True}
+        return {"ok": False, "error": "no clipboard tool on this computer"}
+    except Exception as exc:
+        log_problem("write_clipboard", sys.exc_info())
+        return {"ok": False, "error": str(exc)}
+
+
 class Api:
     """What the page may ask of the app (window.pywebview.api)."""
 
@@ -195,6 +359,14 @@ class Api:
 
     def open_url(self, url):
         return open_url(url)
+
+    def read_clipboard(self):
+        """The right-press menu's Paste reads the computer's clipboard through the app."""
+        return read_clipboard()
+
+    def write_clipboard(self, text):
+        """The right-press menu's Copy and Cut put words on the computer's clipboard through the app."""
+        return write_clipboard(text)
 
     def app_info(self):
         return {"app": "@@NAME@@", "build": "@@PASS@@", "shell": "desktop", "platform": sys.platform}

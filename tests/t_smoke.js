@@ -9,7 +9,11 @@ const OUT = process.argv[3] || path.join(__dirname, 'out');
 fs.mkdirSync(OUT, { recursive: true });
 let pass = 0, fail = 0; const errors = [];
 function ok(cond, what) { if (cond) { pass++; console.log('  ✓ ' + what); } else { fail++; console.log('  ✗ ' + what); } }
-async function step(name, fn) { console.log('• ' + name); try { await fn(); } catch (e) { fail++; console.log('  ✗ ' + name + ' threw: ' + (e && e.message || e).split('\n')[0]); } }
+let PAGE = null;
+async function step(name, fn) { console.log('• ' + name); try { await fn(); } catch (e) { fail++; console.log('  ✗ ' + name + ' threw: ' + (e && e.message || e).split('\n')[0]);
+  /* what stood on the page when the step failed, to find the cause quickly */
+  try { if (PAGE) console.log('      state: ' + JSON.stringify(await PAGE.evaluate(() => ({ mode: LV.S.mode, hash: location.hash, q: !!document.querySelector('.home #q'), online: LV.online(),
+    open: ['.sheet', '.veil', '#door', '.fontes-room', '.sticky-panel-back', '.sticky-card-menu-back', '#cd-em-menu', '.dd-menu', '.tour-card', '#nudge', '#clep-guard'].filter(s => document.querySelector(s)) })))); } catch (x) {} } }
 
 (async () => {
   /* scroll bars are drawn, as on a real screen (headless Chromium hides them unless told not to), so the check that
@@ -17,7 +21,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
   const b = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
   await mock.install(ctx);
-  const p = await ctx.newPage();
+  const p = await ctx.newPage(); PAGE = p;
   p.on('pageerror', e => errors.push('pageerror: ' + e.message));
   p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::ERR|404/.test(m.text())) errors.push('console: ' + m.text().slice(0, 200)); });
   const shot = n => p.screenshot({ path: path.join(OUT, n + '.png') });
@@ -189,8 +193,71 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await shot('13-quiet'); await p.keyboard.press('Escape'); await p.waitForSelector('.qsc-screen[hidden]', { state: 'attached' }); ok(true, 'Esc brings you back');
     await p.click('#fab-clock'); await p.waitForSelector('.sheet'); ok(await p.$eval('.sheet', e => /Clepsydra/.test(e.textContent)), 'the Clepsydra opens'); await p.keyboard.press('Escape');
     await p.click('#bar-guide'); await p.waitForSelector('.tour-card'); for (let i = 0; i < 3; i++) await p.click('#tour-next');
-    ok(await p.$eval('.tour-card', e => /4 \/ 13/.test(e.textContent)), 'the tour moves card by card'); await shot('14-tour');
+    ok(await p.$eval('.tour-card', e => /4 \/ 16/.test(e.textContent)), 'the tour moves card by card'); await shot('14-tour');
     await p.keyboard.press('Escape'); ok(!(await p.$('.tour-card')), 'Esc ends the tour');
+  });
+
+  await step('build 104: the side column, Schedae, the right-press menu, Clavis’s own lists, Fontes', async () => {
+    await p.goto(URL0 + '#/home', { waitUntil: 'load' }); await p.waitForSelector('#fab-notes');
+    /* the side column, as Carpe Diem measures it: crisp glyphs with nothing round them, the lowest 52 px above the foot */
+    const col = await p.evaluate(() => { const ids = ['fab-bell', 'fab-quiet', 'fab-thought', 'fab-dress', 'fab-clock', 'fab-notes'];
+      return ids.map(id => { const e = document.getElementById(id), r = e.getBoundingClientRect(), cs = getComputedStyle(e), g = getComputedStyle(e.querySelector('.fg'));
+        return { id, w: Math.round(r.width), bottom: Math.round(innerHeight - r.bottom), bg: cs.backgroundImage + cs.backgroundColor, sh: cs.boxShadow, filt: g.filter, wc: g.willChange, fs: g.fontSize }; }); });
+    ok(col.every(c => c.w === 48 && c.fs === '36px'), 'six side keys, 48 px with 36 px glyphs');
+    ok(col[col.length - 1].bottom === 52 && col.every((c, i) => i === 0 || col[i - 1].bottom - c.bottom === 56), 'the lowest 52 px above the foot, 56 px apart (' + col.map(c => c.bottom).join(', ') + ')');
+    ok(col.every(c => c.filt === 'none' && c.wc === 'auto' && c.sh === 'none' && /none/.test(c.bg)), 'no circle, no halo and no blur on any glyph');
+    await p.hover('#fab-bell'); await p.waitForTimeout(250);
+    ok(await p.$eval('#fab-bell', e => getComputedStyle(e).backgroundImage === 'none' && getComputedStyle(e).boxShadow === 'none'), 'no circle under the hand either');
+    await p.click('#fab-tuck'); await p.waitForTimeout(400);
+    ok(await p.evaluate(() => document.querySelector('.fabs').classList.contains('tucked') && localStorage.getItem('clavis_tuck') === '1'), 'the chevron lays the keys away, remembered');
+    await p.click('#fab-tuck'); await p.waitForTimeout(400);
+    await p.click('#fab-bell'); await p.waitForSelector('.sheet .bell'); ok(await p.$eval('.sheet', e => /Notifications/.test(e.textContent)), 'the bell opens Notifications & reminders'); await p.keyboard.press('Escape');
+    await p.click('#fab-clock'); await p.waitForSelector('.clep-ring');
+    await p.click('#clep-go'); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => JSON.parse(localStorage.getItem('clavis_clep') || '{}').running === true), 'the focus clock starts');
+    await p.click('#clep-go'); await p.keyboard.press('Escape');
+    /* Schedae */
+    await p.evaluate(() => { try { localStorage.removeItem('clavis_schedae'); } catch (e) {} });
+    await p.click('#fab-notes'); await p.waitForSelector('.sn-panel'); ok(true, 'the 🗒️ key opens Schedae');
+    await p.click('#sn-new'); await p.waitForSelector('.sticky-note .sn-body'); await p.keyboard.type('Check the DOI of the Schultz paper');
+    await p.waitForTimeout(400); await shot('15-note');
+    ok(await p.evaluate(() => { const a = JSON.parse(localStorage.getItem('clavis_schedae') || '[]'); return a.length === 1 && JSON.stringify(a[0].doc).indexOf('Schultz') > 0; }), 'a note keeps its words on this device');
+    const day = await p.$eval('.sticky-note', e => getComputedStyle(e).backgroundColor);
+    await p.evaluate(() => LV.set('dress', 'night')); await p.waitForTimeout(400);
+    const night = await p.$eval('.sticky-note', e => [getComputedStyle(e).backgroundColor, getComputedStyle(e.querySelector('.sn-body')).color]);
+    ok(day === 'rgb(253, 250, 240)' && night[0] === 'rgb(51, 54, 58)' && night[1] === 'rgb(232, 220, 192)', 'Carpe Diem’s papers: Foolscap by day, graphite by night, with the night ink');
+    await shot('16-note-night'); await p.evaluate(() => LV.set('dress', 'day')); await p.waitForTimeout(300);
+    /* the right-press menu, and a paste that reaches the page through the menu */
+    const b = await (await p.$('.sticky-note .sn-body')).boundingBox();
+    await p.mouse.click(b.x + 20, b.y + 10, { button: 'right' }); await p.waitForSelector('#cd-em-menu');
+    ok(await p.$$eval('#cd-em-menu .cd-em-row', rs => rs.map(r => r.firstChild.textContent).join('|') === 'Undo|Redo|Cut|Copy|Paste|Paste as plain text|Select all|Copy the whole field|Clear the field'), 'the family’s edit menu opens on a field, in the family’s order');
+    await shot('17-editmenu'); await p.keyboard.press('Escape'); ok(!(await p.$('#cd-em-menu')), 'Esc closes it');
+    await p.evaluate(() => { const q = document.querySelector('#q'); if (q) q.focus(); });
+    const qb = await (await p.$('#q')).boundingBox(); await p.mouse.click(qb.x + 40, qb.y + qb.height / 2, { button: 'right' }); await p.waitForSelector('#cd-em-menu');
+    ok(true, 'the same menu opens on the search box'); await p.keyboard.press('Escape');
+    await p.mouse.click(640, 820, { button: 'right' }); await p.waitForTimeout(200); ok(!(await p.$('#cd-em-menu')), 'and nothing of Clavis’s opens on the plain page');
+    await p.click('.sticky-note .sn-iconbtn >> nth=3'); await p.waitForSelector('.sn-menu');
+    await p.click('.sn-menu .sn-dot >> nth=2'); await p.waitForTimeout(200);
+    ok(await p.$eval('.sticky-note', e => e.getAttribute('data-sn-col') === 'sky' && getComputedStyle(e).backgroundColor === 'rgb(220, 239, 255)'), 'a note changes its paper (Inkwell)');
+    await p.keyboard.press('Escape');
+    await p.click('.sticky-note .sn-iconbtn >> nth=4'); await p.waitForTimeout(200); ok(!(await p.$('.sticky-note')), '✕ unpins the note');
+    await p.click('#fab-notes'); await p.waitForSelector('.sn-row'); ok(await p.$eval('.sn-row', e => /Schultz/.test(e.textContent)), 'the notes list still holds it'); await p.keyboard.press('Escape');
+    /* Clavis's own lists */
+    await p.click('#bar-lang-dd'); await p.waitForSelector('.dd-menu'); await shot('18-list');
+    ok(await p.$$eval('.dd-menu .dd-opt', os => os.map(o => o.textContent.replace('✓', '').trim()).join('|') === 'English|Français|Kreyòl'), 'the language list opens as Clavis’s own menu');
+    await p.click('.dd-menu .dd-opt >> nth=1'); await p.waitForTimeout(400);
+    ok(await p.evaluate(() => LV.lang() === 'fr' && document.querySelector('#bar-lang').value === 'fr'), 'choosing in it sets the list and the language');
+    await p.selectOption('#bar-lang', 'en'); await p.waitForTimeout(400);
+    ok(await p.$eval('#bar-lang-dd', e => /English/.test(e.textContent)), 'and the key follows the list when it is set from elsewhere');
+    /* Fontes */
+    await p.evaluate(() => { try { localStorage.removeItem('fontes_sources'); } catch (e) {} });
+    const n = await p.evaluate(() => LV.fontes.add([{ kind: 'paper', type: 'article', title: 'A Neural Substrate of Prediction and Reward', authors: [{ family: 'Schultz', given: 'W.' }], year: 1997, venue: 'Science', volume: 275, issue: 5306, pages: '1593-1599', doi: '10.1126/science.275.5306.1593' }]));
+    ok(n === 1 && await p.evaluate(() => { const a = JSON.parse(localStorage.getItem('fontes_sources') || '[]'); return a.length === 1 && a[0].author === 'Schultz, W.' && a[0].type === 'article' && a[0].container === 'Science'; }), 'a paper goes into Fontes’s well, in Fontes’s own form');
+    await p.click('#bar-fontes'); await p.waitForSelector('.fontes-frame');
+    const fr = await (await p.$('.fontes-frame')).contentFrame(); await fr.waitForSelector('#list', { timeout: 10000 }); await p.waitForTimeout(800);
+    ok(await fr.evaluate(() => /Schultz/.test(document.getElementById('list').textContent)), 'Fontes opens inside Clavis and shows the source');
+    ok(await fr.evaluate(() => !!document.querySelector('.dd-btn') && getComputedStyle(document.body).scrollbarWidth === 'none'), 'Fontes wears Clavis’s lists and draws no scroll bar');
+    await shot('19-fontes'); await p.keyboard.press('Escape'); await p.waitForTimeout(300); ok(!(await p.$('.fontes-room')), 'Esc closes Fontes');
   });
 
   await step('French and Kreyòl', async () => {
@@ -199,6 +266,9 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await p.selectOption('#bar-lang', 'ht'); await p.waitForFunction(() => document.documentElement.lang === 'ht');
     ok(await p.$eval('#bar-library', e => /Bibliyotèk/.test(e.textContent)), 'the bar speaks Kreyòl'); await shot('15-kreyol');
     ok(await p.evaluate(() => LV.date(new Date(2026, 10, 21), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) === 'samdi 21 novanm 2026'), 'dates are written in Kreyòl (samdi 21 novanm 2026)');
+    await p.goto(URL0 + '#/search?q=lantern&m=everyday&t=all', { waitUntil: 'load' }); await p.waitForSelector('#rlist .res');
+    await p.waitForSelector('#panel-ht', { timeout: 15000 }).catch(() => {});
+    ok(await p.evaluate(() => { const k = document.getElementById('panel-ht'); return !!k && /kreyòl/i.test(k.textContent); }), 'in Kreyòl the encyclopaedia opens in French and offers the Kreyòl article (Li l an kreyòl)');
     await p.selectOption('#bar-lang', 'en'); await p.waitForFunction(() => document.documentElement.lang === 'en');
   });
 
