@@ -193,10 +193,13 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await p.keyboard.press('Escape'); ok(!(await p.$('.tour-card')), 'Esc ends the tour');
   });
 
-  await step('French', async () => {
-    await p.click('#bar-lang'); await p.waitForFunction(() => document.documentElement.lang === 'fr');
+  await step('French and Kreyòl', async () => {
+    await p.selectOption('#bar-lang', 'fr'); await p.waitForFunction(() => document.documentElement.lang === 'fr');
     ok(await p.$eval('#bar-library', e => /Bibliothèque/.test(e.textContent)), 'the bar speaks French'); await shot('15-french');
-    await p.click('#bar-lang');
+    await p.selectOption('#bar-lang', 'ht'); await p.waitForFunction(() => document.documentElement.lang === 'ht');
+    ok(await p.$eval('#bar-library', e => /Bibliyotèk/.test(e.textContent)), 'the bar speaks Kreyòl'); await shot('15-kreyol');
+    ok(await p.evaluate(() => LV.date(new Date(2026, 10, 21), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) === 'samdi 21 novanm 2026'), 'dates are written in Kreyòl (samdi 21 novanm 2026)');
+    await p.selectOption('#bar-lang', 'en'); await p.waitForFunction(() => document.documentElement.lang === 'en');
   });
 
   await step('a phone', async () => {

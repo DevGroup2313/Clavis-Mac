@@ -33,7 +33,7 @@ function parse(tk){var i=0;function peek(){return tk[i];}function next(){return 
   var r=add();if(i!==tk.length)throw 0;return r;}
 function fact(n){if(n<0||n!==Math.floor(n)||n>170)return NaN;var r=1;for(var k=2;k<=n;k++)r*=k;return r;}
 function fmt(v){if(!isFinite(v))return null;if(Math.abs(v)>=1e15||(Math.abs(v)<1e-6&&v!==0))return v.toExponential(8).replace(/\.?0+e/,"e");
-  var s=(Math.round(v*1e10)/1e10).toString();try{var p=s.split(".");return Number(p[0]).toLocaleString(LV.loc())+(p[1]?(LV.lang()==="fr"?",":".")+p[1]:"");}catch(e){return s;}}
+  var s=(Math.round(v*1e10)/1e10).toString();try{var p=s.split(".");return Number(p[0]).toLocaleString(LV.loc())+(p[1]?(LV.lang()==="en"?".":",")+p[1]:"");}catch(e){return s;}}
 A.calc=function(q){var s=String(q||"").trim().replace(/^(calc(ulate)?|what\s+is|what's|combien\s+font|calcule[rz]?)\s+/i,"").replace(/[=?]\s*$/,"");
   if(!/\d/.test(s)||!/[-+*/^%×÷!()]|sqrt|sin|cos|tan|log|ln|pi|π/i.test(s))return null;if(/^\d{4}-\d{2}-\d{2}$/.test(s))return null;
   if(/^[\d\s()+-]+$/.test(s)&&/^\+?\d[\d\s()-]{6,}$/.test(s))return null;  /* a telephone number, not a sum */
@@ -84,14 +84,14 @@ function readDate(s){s=String(s||"").trim().toLowerCase().replace(/(\d)(st|nd|rd
   function next(mo,d){var y=now.getFullYear(),t=new Date(y,mo,d);if(t<new Date(now.getFullYear(),now.getMonth(),now.getDate()))t=new Date(y+1,mo,d);return t;}}
 A.dates=function(q){var s=String(q||"").trim().toLowerCase().replace(/\?$/,""),m,now=new Date(),dl=LV.loc();
   if(/^(what('s| is) )?(the )?(time|current time)( now)?$|^quelle heure( est-il)?$|^heure$/.test(s))
-    return {kind:"date",q:T("The time on this device","L’heure sur cet appareil"),value:now.toLocaleTimeString(dl,{hour:"numeric",minute:"2-digit"}),sub:now.toLocaleDateString(dl,{weekday:"long",day:"numeric",month:"long",year:"numeric"})};
+    return {kind:"date",q:T("The time on this device","L’heure sur cet appareil"),value:LV.time(now),sub:LV.date(now,{weekday:"long",day:"numeric",month:"long",year:"numeric"})};
   if(/^(what('s| is) )?(the )?(date|today'?s date|day)( today)?$|^(quelle est la )?date( d'aujourd'hui)?$|^quel jour( sommes-nous)?$/.test(s))
-    return {kind:"date",q:T("Today","Aujourd’hui"),value:now.toLocaleDateString(dl,{weekday:"long",day:"numeric",month:"long",year:"numeric"})};
+    return {kind:"date",q:T("Today","Aujourd’hui"),value:LV.date(now,{weekday:"long",day:"numeric",month:"long",year:"numeric"})};
   if((m=/^(?:how many )?days?\s+(?:until|till|to|before)\s+(.+)$|^(?:combien de )?jours?\s+(?:avant|jusqu'à|jusqu’à)\s+(.+)$/.exec(s))){var d=readDate(m[1]||m[2]);if(!d)return null;
     var today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),n=Math.round((d-today)/864e5);
-    return {kind:"date",q:T("Days until ","Jours avant le ")+d.toLocaleDateString(dl,{weekday:"long",day:"numeric",month:"long",year:"numeric"}),value:LV.plural(n,"day","days","jour","jours")};}
+    return {kind:"date",q:T("Days until ","Jours avant le ","Jou ki rete jiska ")+LV.date(d,{weekday:"long",day:"numeric",month:"long",year:"numeric"}),value:LV.plural(n,"day","days","jour","jours")};}
   if((m=/^(?:what day (?:is|was|will be)|quel jour (?:est|était|sera))\s+(.+)$/.exec(s))){var d2=readDate(m[1]);if(!d2)return null;
-    return {kind:"date",q:d2.toLocaleDateString(dl,{day:"numeric",month:"long",year:"numeric"}),value:d2.toLocaleDateString(dl,{weekday:"long"})};}
+    return {kind:"date",q:LV.date(d2,{day:"numeric",month:"long",year:"numeric"}),value:LV.date(d2,{weekday:"long"})};}
   return null;};
 
 /* ---------- the dictionary (WordNet, as Inkwell's lexicon holds it) ----------
@@ -137,7 +137,7 @@ function best(w,set){if(set.has(w))return w;var c=null,cl=99;edits1(w).forEach(f
   if(c&&cl<=50)return c;if(w.length>=5&&w.length<=12){var seen={};edits1(w).forEach(function(x){if(seen[x])return;seen[x]=1;edits1(x).forEach(function(y){var l=set.get(y);if(l!=null&&l<cl&&l<=35){cl=l;c=y;}});});}
   return c;}
 /* only plain lower-case English words are checked; names, numbers and words in capitals are left as typed */
-A.spell=function(q){if(LV.lang()==="fr"&&LV.wikiLang()==="fr")return Promise.resolve(null);
+A.spell=function(q){if(LV.lang()!=="en"&&LV.wikiLang()!=="en")return Promise.resolve(null);
   var raw=String(q||"").trim();if(!raw||raw.length>80||/["\d:/@#]/.test(raw))return Promise.resolve(null);
   return A.loadWords().then(function(set){var changed=false,out=raw.split(/(\s+)/).map(function(tok){
       if(/^\s+$/.test(tok)||!/^[a-z]+$/.test(tok)||tok.length<3||set.has(tok))return tok;var b=best(tok,set);if(b&&b!==tok){changed=true;return b;}return tok;}).join("");

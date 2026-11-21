@@ -87,7 +87,7 @@ def("commons",{name:"Wikimedia Commons",about:["The free picture library behind 
           snippet:[LV.text(m.Artist&&m.Artist.value),m.LicenseShortName&&m.LicenseShortName.value].filter(Boolean).join(" · "),vet:{label:T("Openly licensed picture","Image sous licence libre"),trust:"medium"}});})};});}});
 
 def("osm",{name:"OpenStreetMap",about:["The free map of the world, drawn by the people who live in it (searched by Nominatim).","La carte libre du monde, dessinée par ceux qui y vivent (cherchée par Nominatim)."],
-  tabs:["places"],run:function(q,o){return LV.fetch("https://nominatim.openstreetmap.org/search?q="+encodeURIComponent(q)+"&format=jsonv2&limit="+(o.n||8)+"&addressdetails=0&extratags=1&accept-language="+LV.lang(),{name:"OpenStreetMap"})
+  tabs:["places"],run:function(q,o){return LV.fetch("https://nominatim.openstreetmap.org/search?q="+encodeURIComponent(q)+"&format=jsonv2&limit="+(o.n||8)+"&addressdetails=0&extratags=1&accept-language="+(LV.lang()==="ht"?"ht,fr":LV.lang()),{name:"OpenStreetMap"})
     .then(function(d){return {items:(d||[]).map(function(p){var lat=+p.lat,lon=+p.lon;
       return res({src:"osm",kind:"place",title:p.name||p.display_name.split(",")[0],url:"https://www.openstreetmap.org/"+p.osm_type+"/"+p.osm_id,snippet:p.display_name,
         place:{lat:lat,lon:lon,bbox:p.boundingbox,type:(p.type||"").replace(/_/g," "),cat:p.category,web:p.extratags&&p.extratags.website,wiki:p.extratags&&p.extratags.wikipedia},
@@ -126,7 +126,7 @@ def("wiktionary",{name:"Wiktionary",about:["The free dictionary, with every sens
   tabs:["dictionary"],run:function(q){var w=String(q).trim().replace(/^(define|definition of|définir|définition de)\s+/i,"").trim();
     return LV.fetch("https://en.wiktionary.org/api/rest_v1/page/definition/"+encodeURIComponent(w.replace(/ /g,"_")),{name:"Wiktionary",headers:UA}).then(function(d){
       var out=[];Object.keys(d||{}).forEach(function(lang){(d[lang]||[]).forEach(function(e){out.push({lang:e.language,pos:e.partOfSpeech,defs:(e.definitions||[]).map(function(x){return LV.text(x.definition);}).filter(Boolean).slice(0,6)});});});
-      var mine=LV.lang()==="fr"?"French":"English";out.sort(function(a,b){return (b.lang===mine)-(a.lang===mine)||(b.lang==="English")-(a.lang==="English");});
+      var mine=LV.lang()==="en"?"English":"French";out.sort(function(a,b){return (b.lang===mine)-(a.lang===mine)||(b.lang==="English")-(a.lang==="English");});
       return {dict:{word:w,url:"https://en.wiktionary.org/wiki/"+encodeURIComponent(w.replace(/ /g,"_")),entries:out.slice(0,8)},items:[]};});}});
 
 /* ---------- the panel at the side: Wikipedia's summary, with a few facts from Wikidata ---------- */
@@ -140,7 +140,7 @@ W.panel=function(title){var lang=LV.wikiLang();
     var p={title:s.title,desc:s.description||"",extract:s.extract,image:s.thumbnail&&s.thumbnail.source,url:s.content_urls&&s.content_urls.desktop&&s.content_urls.desktop.page,wikidata:s.wikibase_item,lang:lang,facts:[]};
     if(!p.wikidata||!LV.S.src.wikidata)return p;
     return W.facts(p.wikidata).then(function(f){p.facts=f;return p;},function(){return p;});});};
-W.facts=function(qid){var lang=LV.lang();
+W.facts=function(qid){var lang=LV.lang(),alt=lang==="ht"?"fr":"en";
   return LV.fetch("https://www.wikidata.org/w/api.php?action=wbgetentities&ids="+qid+"&props=claims&format=json&origin=*",{name:"Wikidata",headers:UA}).then(function(d){
     var c=(d&&d.entities&&d.entities[qid]&&d.entities[qid].claims)||{},rows=[],need={};
     FACTS.forEach(function(f){var cl=(c[f[0]]||[]).filter(function(x){return x.rank!=="deprecated";});if(!cl.length)return;
@@ -148,14 +148,14 @@ W.facts=function(qid){var lang=LV.lang();
       var vals=cl.slice(0,f[0]==="P106"||f[0]==="P31"?3:1).map(function(x){var v=x.mainsnak&&x.mainsnak.datavalue;if(!v)return null;
         if(v.type==="wikibase-entityid"){need[v.value.id]=1;return {ent:v.value.id};}
         if(v.type==="time"){var t=v.value.time,m=/^([+-])0*(\d+)-(\d\d)-(\d\d)/.exec(t);if(!m)return null;var y=(m[1]==="-"?"-":"")+m[2];
-          var pr=v.value.precision;if(pr>=11&&m[3]!=="00")try{return {txt:new Date(Date.UTC(+y,+m[3]-1,+m[4])).toLocaleDateString(LV.loc(),{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})};}catch(e){}
-          return {txt:m[1]==="-"?m[2]+T(" BC"," av. J.-C."):m[2]};}
+          var pr=v.value.precision;if(pr>=11&&m[3]!=="00")try{return {txt:LV.date(new Date(Date.UTC(+y,+m[3]-1,+m[4])),{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})};}catch(e){}
+          return {txt:m[1]==="-"?m[2]+T(" BC"," av. J.-C."," anvan Jezikri"):m[2]};}
         if(v.type==="quantity"){var a=+v.value.amount;return {txt:LV.num(a)+(f[0]==="P2046"?" km²":"")};}
         if(v.type==="string")return {txt:v.value,url:f[0]==="P856"?v.value:null};return null;}).filter(Boolean);
       if(vals.length)rows.push({label:T(f[1][0],f[1][1]),vals:vals});});
     var ids=Object.keys(need).slice(0,40);if(!ids.length)return rows;
-    return LV.fetch("https://www.wikidata.org/w/api.php?action=wbgetentities&ids="+ids.join("%7C")+"&props=labels&languages="+lang+"%7Cen&format=json&origin=*",{name:"Wikidata",headers:UA}).then(function(l){
-      var ents=(l&&l.entities)||{};rows.forEach(function(r){r.vals.forEach(function(v){if(v.ent){var e=ents[v.ent],lb=e&&e.labels&&(e.labels[lang]||e.labels.en);v.txt=lb?lb.value:"";}});
+    return LV.fetch("https://www.wikidata.org/w/api.php?action=wbgetentities&ids="+ids.join("%7C")+"&props=labels&languages="+lang+"%7C"+alt+"%7Cen&format=json&origin=*",{name:"Wikidata",headers:UA}).then(function(l){
+      var ents=(l&&l.entities)||{};rows.forEach(function(r){r.vals.forEach(function(v){if(v.ent){var e=ents[v.ent],lb=e&&e.labels&&(e.labels[lang]||e.labels[alt]||e.labels.en);v.txt=lb?lb.value:"";}});
         r.vals=r.vals.filter(function(v){return v.txt;});});return rows.filter(function(r){return r.vals.length;});},function(){return rows.filter(function(r){return r.vals.every(function(v){return v.txt;});});});});};
 
 /* ---------- reading a Wikipedia article here, kept clean ---------- */

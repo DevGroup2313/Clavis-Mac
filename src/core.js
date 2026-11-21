@@ -1,4 +1,4 @@
-/* CLAVIS · CORE. The parts every room leans on: words in English and French, the settings and how they dress the page,
+/* CLAVIS · CORE. The parts every room leans on: words in English, French and Haitian Creole, the settings and how they dress the page,
    the keep on this device (IndexedDB, with a memory keep when the browser refuses one), fetching with a time limit, the
    result cache that lets a search come back with no connection, small helpers for safe text, and the router, so the
    browser's own Back key always goes back one step. Nothing here sends anything anywhere by itself. */
@@ -7,12 +7,33 @@
 var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"100",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
 LV.SEAL_DAY=(window.LV_SEALS||{}).day||"";LV.SEAL_NIGHT=(window.LV_SEALS||{}).night||"";
 
-/* ---------- words ---------- */
-LV.lang=function(){return LV.S&&LV.S.lang==="fr"?"fr":"en";};
-var T=LV.T=function(en,fr){return LV.lang()==="fr"&&fr!=null?fr:en;};
-LV.loc=function(){return LV.lang()==="fr"?"fr-FR":"en-GB";};
+/* ---------- words: English, French and Haitian Creole ----------
+   The English is written at the call site with its French beside it, T("English","Français"); the Kreyòl is kept in
+   one dictionary keyed by the English line (src/i18n/ht.js), as the family keeps its French, so a native speaker can
+   read it all in one place. A line built from numbers carries its Kreyòl as a third word. A line with no Kreyòl yet
+   shows its English and is noted in LV.missing, which the language test reads; tools/i18n.py lists any before a build. */
+LV.LANGS=[["en","English"],["fr","Français"],["ht","Kreyòl"]];
+LV.lang=function(){var l=LV.S&&LV.S.lang;return l==="fr"||l==="ht"?l:"en";};
+LV.HT=window.LV_HT||{};LV.missing={};
+var T=LV.T=function(en,fr,ht){var l=LV.lang();if(l==="en")return en;if(l==="fr")return fr!=null?fr:en;
+  if(ht!=null)return ht;var k=LV.HT[en];if(k!=null)return k;LV.missing[en]=1;return en;};
+/* numbers as each language writes them: Haiti writes them as France does (1 234,5) */
+LV.loc=function(){var l=LV.lang();return l==="fr"?"fr-FR":l==="ht"?"fr-HT":"en-GB";};
 LV.num=function(n){try{return Number(n).toLocaleString(LV.loc());}catch(e){return String(n);}};
-LV.plural=function(n,en1,enN,fr1,frN){return LV.num(n)+" "+(LV.lang()==="fr"?(n<2?fr1:frN):(n===1?en1:enN));};
+/* a counted word: English and French take a plural; Kreyòl does not (1 rezilta, 5 rezilta) */
+LV.plural=function(n,en1,enN,fr1,frN){var l=LV.lang();
+  return LV.num(n)+" "+(l==="fr"?(n<2?fr1:frN):l==="ht"?T(en1,fr1):(n===1?en1:enN));};
+/* dates: a browser may not know Kreyòl's names for the days and months, so Clavis writes them itself, day first, as
+   Haiti does (samdi 21 novanm 2026); English and French are written by the browser. Times are the same in French and
+   in Kreyòl (18:05). */
+var HT_DAY=["dimanch","lendi","madi","mèkredi","jedi","vandredi","samdi"],
+    HT_MONTH=["janvye","fevriye","mas","avril","me","jen","jiyè","out","septanm","oktòb","novanm","desanm"];
+LV.date=function(d,o){d=d instanceof Date?d:new Date(d);o=o||{};if(isNaN(d))return "";
+  if(LV.lang()!=="ht")try{return d.toLocaleDateString(LV.loc(),o);}catch(e){return d.toDateString();}
+  var utc=o.timeZone==="UTC",g=function(k){return utc?d["getUTC"+k]():d["get"+k]();},out=[];
+  if(o.weekday)out.push(HT_DAY[g("Day")]);if(o.day)out.push(String(g("Date")));if(o.month)out.push(HT_MONTH[g("Month")]);if(o.year)out.push(String(g("FullYear")));
+  return out.join(" ");};
+LV.time=function(d){d=d instanceof Date?d:new Date(d);if(isNaN(d))return "";try{return d.toLocaleTimeString(LV.loc(),{hour:"numeric",minute:"2-digit"});}catch(e){return d.toTimeString().slice(0,5);}};
 
 /* ---------- small helpers ---------- */
 var $=LV.$=function(id){return document.getElementById(id);};
@@ -86,7 +107,7 @@ LV.hl=function(text,words,max){text=String(text||"");if(max)text=LV.trunc(text,m
 
 /* ---------- the settings ---------- */
 var SKEY="clavis_settings";
-LV.DEFAULTS={lang:(navigator.language||"en").slice(0,2)==="fr"?"fr":"en",dress:"auto",depth:"raised",text:"m",gap:"normal",font:"family",motion:"full",
+LV.DEFAULTS={lang:(function(l){l=(l||"en").slice(0,2);return l==="fr"||l==="ht"?l:"en";})(navigator.language),dress:"auto",depth:"raised",text:"m",gap:"normal",font:"family",motion:"full",
   links:"plain",snippets:"full",thumbs:true,calmResults:false,perPage:10,ruler:false,
   pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",
   wikiLang:"auto",safe:true,seSite:"stackoverflow",marginaliaKey:"",openalexKey:"",mailto:"",
@@ -98,7 +119,9 @@ LV.S=(function(){var s={};try{s=JSON.parse(localStorage.getItem(SKEY)||"{}")||{}
   return o;})();
 LV.save=function(){try{localStorage.setItem(SKEY,JSON.stringify(LV.S));}catch(e){}};
 LV.set=function(k,v){LV.S[k]=v;LV.save();LV.dress();LV.emit("settings",k);};
-LV.wikiLang=function(){var w=LV.S.wikiLang;return w&&w!=="auto"?w:LV.lang();};
+/* the encyclopaedia follows Clavis, except that a Kreyòl reader is given the French Wikipedia, which holds far more;
+   the Kreyòl one is a choice under Search */
+LV.wikiLang=function(){var w=LV.S.wikiLang;return w&&w!=="auto"?w:LV.lang()==="ht"?"fr":LV.lang();};
 
 /* events, kept small */
 var subs={};LV.on=function(ev,f){(subs[ev]=subs[ev]||[]).push(f);};

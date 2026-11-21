@@ -428,6 +428,13 @@ html[data-dress="night"] select option{background:#18181c;color:#efe9dc}
 .citebox{font-family:var(--read);font-size:.95rem;line-height:1.6;padding:.8rem 1rem;border-radius:var(--r);background:var(--paper-2);box-shadow:0 0 0 1px var(--hair);margin:.5rem 0;user-select:text;overflow-wrap:anywhere}
 .citebox .csl-entry{padding-left:2em;text-indent:-2em}
 
+/* a choice from a list: the same capsule and small chevron on every system (Safari and the Mac and iPhone web views
+   would otherwise draw their own) */
+select.field,.filters select,.langsel{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMiA4Jz48cGF0aCBkPSdNMS4yIDEuNmw0LjggNC44IDQuOC00LjgnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzQ1NDM0Yicgc3Ryb2tlLXdpZHRoPScxLjcnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgc3Ryb2tlLWxpbmVqb2luPSdyb3VuZCcvPjwvc3ZnPg==");background-repeat:no-repeat;background-position:right .72rem center;background-size:.62rem;padding-right:1.95rem}
+html[data-dress="night"] select.field,html[data-dress="night"] .filters select,html[data-dress="night"] .langsel{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMiA4Jz48cGF0aCBkPSdNMS4yIDEuNmw0LjggNC44IDQuOC00LjgnIGZpbGw9J25vbmUnIHN0cm9rZT0nI2NiYzRiNCcgc3Ryb2tlLXdpZHRoPScxLjcnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgc3Ryb2tlLWxpbmVqb2luPSdyb3VuZCcvPjwvc3ZnPg==")}
+.langsel{min-height:1.875rem;padding:.2rem 1.95rem .2rem .85rem;border-radius:999px;font-family:var(--sans);font-size:.78rem;font-weight:600;color:var(--ink);cursor:pointer;
+  border:1px solid var(--key-line);background-color:var(--paper);box-shadow:0 1.5px 0 var(--key-lip),var(--key-drop),var(--key-in)}
+
 /* ---------- library and history ---------- */
 .rooms{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0 .4rem}
 .roomline{font-size:.85rem;color:var(--ink-3);margin:.2rem 0 1rem}

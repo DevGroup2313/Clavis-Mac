@@ -1,0 +1,4797 @@
+[
+{
+"en": " (some did not open)",
+"fr": " (certains ne se sont pas ouverts)",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": " added.",
+"fr": " ajoutés.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": " and ",
+"fr": " et ",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": " and others",
+"fr": " et d’autres",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": " and Wikidata",
+"fr": " et Wikidata",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": " BC",
+"fr": " av. J.-C.",
+"where": [
+"web.js"
+],
+"kind": "line",
+"ht": " anvan Jezikri"
+},
+{
+"en": " for Clavis",
+"fr": " pour Clavis",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": " in ",
+"fr": " dans ",
+"where": [
+"scholar.js"
+],
+"kind": "line"
+},
+{
+"en": " in all",
+"fr": " en tout",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": " in your library match",
+"fr": " de votre bibliothèque correspondent",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": " it allows.",
+"fr": " autorisés.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": " of searching",
+"fr": " de recherche",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": " times",
+"fr": " fois",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": " · about ",
+"fr": " · environ ",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": " · background, not evidence",
+"fr": " · un contexte, pas une preuve",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": " · from your thoughts",
+"fr": " · de vos pensées",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": ", of about ",
+"fr": ", sur environ ",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": ". All rights reserved.",
+"fr": ". Tous droits réservés.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": ". All rights reserved. Build ",
+"fr": ". Tous droits réservés. Version ",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": ". Did you find it?",
+"fr": ". L’avez-vous trouvé ?",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": ": not a research article",
+"fr": " : pas un article de recherche",
+"where": [
+"scholar.js"
+],
+"kind": "line"
+},
+{
+"en": "; peer review not independently confirmed",
+"fr": "; évaluation par les pairs non confirmée de façon indépendante",
+"where": [
+"scholar.js"
+],
+"kind": "line"
+},
+{
+"en": "A gentle card after this long of searching, asking whether you found it, with a way to put the rest aside.",
+"fr": "Une carte douce après ce temps de recherche, pour demander si vous avez trouvé, avec un moyen de mettre le reste de côté.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "A gentle card after this long, asking whether you found it.",
+"fr": "Une carte douce après ce temps, pour demander si vous avez trouvé.",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "A quiet minute",
+"fr": "Une minute au calme",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "a search",
+"fr": "une recherche",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "A shared copy (check the published version)",
+"fr": "Une copie partagée (vérifiez la version publiée)",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "A shelf, for example: Thesis chapter 2",
+"fr": "Une étagère, par exemple : Thèse chapitre 2",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "A soft band follows the line you are reading",
+"fr": "Une bande douce suit la ligne que vous lisez",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "A source switched off is never asked. Each is a public index that answers your browser directly.",
+"fr": "Une source désactivée n’est jamais interrogée. Chacune est un index public qui répond directement à votre navigateur.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "A thought arrives mid-search? Catch it here (or press Ctrl and the full stop) and carry on. Later, send it to “Search it now” or “Search it later”.",
+"fr": "Une pensée arrive en pleine recherche ? Notez-la ici (ou Ctrl et point) et continuez. Ensuite, envoyez-la vers « Le chercher maintenant » ou « À chercher plus tard ».",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "A thought, a tangent, something to look up later: let it go",
+"fr": "Une pensée, une digression, quelque chose à chercher plus tard : laissez-la aller",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "A topic, for example: Roman roads",
+"fr": "Un sujet, par exemple : voies romaines",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "A water clock: it counts the minutes of a search while Clavis is in front of you, so time does not slip away unseen.",
+"fr": "Une horloge à eau : elle compte les minutes d’une recherche tant que Clavis est devant vous, pour que le temps ne file pas sans être vu.",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "About",
+"fr": "À propos",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "About Clavis",
+"fr": "À propos de Clavis",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "About this search",
+"fr": "À propos de cette recherche",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Abstract",
+"fr": "Résumé",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "accepted manuscript",
+"fr": "manuscrit accepté",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Add files to your library",
+"fr": "Ajouter des fichiers à votre bibliothèque",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "adult explicit",
+"fr": "adulte explicite",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "All",
+"fr": "Tout",
+"where": [
+"search.js"
+],
+"kind": "table"
+},
+{
+"en": "All of it",
+"fr": "Tout",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "All you keep, newest first.",
+"fr": "Tout ce que vous gardez, le plus récent d’abord.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "an answer was accepted",
+"fr": "une réponse a été acceptée",
+"where": [
+"web.js"
+],
+"kind": "line"
+},
+{
+"en": "An e-mail for the scholarly indexes’ polite queue (optional)",
+"fr": "Un e-mail pour la file prioritaire des index savants (facultatif)",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "An independent, non-commercial index of the open web, without ads and without AI. Its shared key is busy; a free key of your own (by e-mail) makes it steady.",
+"fr": "Un index indépendant et non commercial du web ouvert, sans publicité et sans IA. Sa clé partagée est très demandée ; une clé gratuite à votre nom (par e-mail) la rend régulière.",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "An offline search engine",
+"fr": "Un moteur de recherche hors ligne",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "An open catalogue of over 250 million scholarly works, with who cites whom. A free key (openalex.org) raises its daily allowance.",
+"fr": "Un catalogue ouvert de plus de 250 millions de travaux savants, avec qui cite qui. Une clé gratuite (openalex.org) augmente son quota quotidien.",
+"where": [
+"scholar.js"
+],
+"kind": "table"
+},
+{
+"en": "An open index of news articles from around the world (it asks for one search every few seconds).",
+"fr": "Un index ouvert d’articles de presse du monde entier (il demande une recherche toutes les quelques secondes).",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "answer",
+"fr": "réponse",
+"where": [
+"web.js"
+],
+"kind": "word"
+},
+{
+"en": "Answered",
+"fr": "Résolue",
+"where": [
+"web.js"
+],
+"kind": "line"
+},
+{
+"en": "answers",
+"fr": "réponses",
+"where": [
+"web.js"
+],
+"kind": "word"
+},
+{
+"en": "Answers kept from searches",
+"fr": "Réponses gardées des recherches",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Any kind",
+"fr": "Tous types",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Apply",
+"fr": "Appliquer",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Archive",
+"fr": "Archives",
+"where": [
+"search.js"
+],
+"kind": "table"
+},
+{
+"en": "Area",
+"fr": "Superficie",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Around this work",
+"fr": "Autour de ce travail",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Articles to read",
+"fr": "Articles à lire",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Ask to keep it safe",
+"fr": "Demander de le protéger",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Asking…",
+"fr": "Je demande…",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Author",
+"fr": "Auteur",
+"where": [
+"web.js",
+"ui2.js"
+],
+"kind": "table"
+},
+{
+"en": "Authors",
+"fr": "Auteurs",
+"where": [
+"search.js"
+],
+"kind": "table"
+},
+{
+"en": "Auto",
+"fr": "Auto",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Back online.",
+"fr": "De nouveau en ligne.",
+"where": [
+"app.js"
+],
+"kind": "line"
+},
+{
+"en": "Back to the search",
+"fr": "Retour à la recherche",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Book",
+"fr": "Livre",
+"where": [
+"scholar.js",
+"ui2.js"
+],
+"kind": "table"
+},
+{
+"en": "Book (library catalogue)",
+"fr": "Livre (catalogue de bibliothèque)",
+"where": [
+"web.js"
+],
+"kind": "line"
+},
+{
+"en": "Book chapter",
+"fr": "Chapitre",
+"where": [
+"scholar.js"
+],
+"kind": "table"
+},
+{
+"en": "Book or chapter",
+"fr": "Livre ou chapitre",
+"where": [
+"scholar.js"
+],
+"kind": "line"
+},
+{
+"en": "Books",
+"fr": "Livres",
+"where": [
+"search.js",
+"ui2.js"
+],
+"kind": "table"
+},
+{
+"en": "Books from library catalogues.",
+"fr": "Des livres de catalogues de bibliothèques.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Books, films, sound and old web pages kept by the Internet Archive.",
+"fr": "Livres, films, sons et anciennes pages web conservés par l’Internet Archive.",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Born",
+"fr": "Naissance",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Browsers may clear a site’s storage when space is short, unless asked not to.",
+"fr": "Les navigateurs peuvent vider le stockage d’un site quand l’espace manque, sauf si on le leur demande.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Calm",
+"fr": "Calme",
+"where": [
+"ui2.js",
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "Calm and focus",
+"fr": "Calme et concentration",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Calm results",
+"fr": "Résultats calmes",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Calm slows every movement; Still stops it altogether. This device’s own “reduce motion” is always followed.",
+"fr": "Calme ralentit chaque mouvement ; Immobile l’arrête. Le réglage « réduire les animations » de cet appareil est toujours suivi.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Capital",
+"fr": "Capitale",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Carried inside",
+"fr": "Embarqué",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Catch a thought (Ctrl and full stop)",
+"fr": "Noter une pensée (Ctrl et point)",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "Catch a thought · Ctrl+.",
+"fr": "Noter une pensée · Ctrl+.",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "Chapters",
+"fr": "Chapitres",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "Choose a topic…",
+"fr": "Choisir un sujet…",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Citation style",
+"fr": "Style de citation",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "citations",
+"fr": "citations",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Citations",
+"fr": "Citations",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Cite",
+"fr": "Citer",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Cite every paper",
+"fr": "Citer tous les travaux",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Cite it",
+"fr": "Le citer",
+"where": [
+"ui2.js",
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "Cited ",
+"fr": "Cité ",
+"where": [
+"scholar.js"
+],
+"kind": "line"
+},
+{
+"en": "cited ",
+"fr": "cité ",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Cited by",
+"fr": "Cité par",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Cited by ",
+"fr": "Cité par ",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Citizenship",
+"fr": "Nationalité",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Clavis is a key to what you are looking for: the open web and the scholarly record when you are online, and everything you have kept when you are not. No AI writes your answers, no advertiser sees your questions, and what you keep stays on this device.",
+"fr": "Clavis est une clé pour ce que vous cherchez : le web ouvert et les travaux savants quand vous êtes en ligne, et tout ce que vous avez gardé quand vous ne l’êtes pas. Aucune IA n’écrit vos réponses, aucun annonceur ne voit vos questions, et ce que vous gardez reste sur cet appareil.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Clavis is the Offline Project’s search engine: the open web and the scholarly record when you are online, and everything you keep when you are not.",
+"fr": "Clavis est le moteur de recherche de l’Offline Project : le web ouvert et les travaux savants quand vous êtes en ligne, et tout ce que vous gardez quand vous ne l’êtes pas.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Clavis keeps the first articles Wikipedia finds for your topic, whole, with their pictures, so they can be read and searched with no connection.",
+"fr": "Clavis garde les premiers articles que Wikipédia trouve pour votre sujet, entiers, avec leurs images, pour les lire et les chercher sans connexion.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Clavis, home",
+"fr": "Clavis, accueil",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Clavis’s own words. The encyclopaedia’s language is chosen under Search; in Kreyòl it opens in French, which holds far more.",
+"fr": "Les mots de Clavis. La langue de l’encyclopédie se choisit sous Recherche ; en kreyòl, elle s’ouvre en français, bien plus fourni.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Clear",
+"fr": "Effacer",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Clear all history",
+"fr": "Effacer tout l’historique",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Clear all? Press again",
+"fr": "Tout effacer ? Appuyez encore",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Clear filters",
+"fr": "Effacer les filtres",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Clear them",
+"fr": "Les effacer",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Cleared. Your library is untouched.",
+"fr": "Effacées. Votre bibliothèque est intacte.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Close",
+"fr": "Fermer",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Code",
+"fr": "Code",
+"where": [
+"web.js"
+],
+"kind": "line"
+},
+{
+"en": "Come back any time",
+"fr": "Revenez quand vous voulez",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "comment",
+"fr": "commentaire",
+"where": [
+"web.js"
+],
+"kind": "word"
+},
+{
+"en": "Comment",
+"fr": "Commentaire",
+"where": [
+"scholar.js"
+],
+"kind": "table"
+},
+{
+"en": "comments",
+"fr": "commentaires",
+"where": [
+"web.js"
+],
+"kind": "word"
+},
+{
+"en": "Conference paper",
+"fr": "Communication",
+"where": [
+"scholar.js"
+],
+"kind": "table"
+},
+{
+"en": "Contents",
+"fr": "Sommaire",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Copied.",
+"fr": "Copié.",
+"where": [
+"core.js"
+],
+"kind": "line"
+},
+{
+"en": "Copy",
+"fr": "Copier",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Country",
+"fr": "Pays",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Dataset",
+"fr": "Jeu de données",
+"where": [
+"scholar.js"
+],
+"kind": "table"
+},
+{
+"en": "Datasets",
+"fr": "Jeux de données",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "day",
+"fr": "jour",
+"where": [
+"answers.js"
+],
+"kind": "word"
+},
+{
+"en": "Day",
+"fr": "Jour",
+"where": [
+"ui.js",
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "Day is ivory paper and onyx ink. Dusk dims the paper for the evening. Night is deep onyx with gold and light ink. Auto follows this device.",
+"fr": "Jour : papier ivoire et encre noire. Crépuscule : le papier s’assombrit pour le soir. Nuit : onyx profond, or et encre claire. Auto suit cet appareil.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Day, dusk or night",
+"fr": "Jour, crépuscule ou nuit",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Day, Dusk or Night; text size and spacing; the Hyperlegible letters; calm results, less motion, a reading ruler. Each choice has a tip beneath it, and a box finds any setting by its words.",
+"fr": "Jour, Crépuscule ou Nuit ; taille et espacement du texte ; les lettres Hyperlisibles ; résultats calmes, moins de mouvement, une règle de lecture. Chaque choix a un conseil, et une boîte trouve tout réglage par ses mots.",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "days",
+"fr": "jours",
+"where": [
+"answers.js"
+],
+"kind": "word"
+},
+{
+"en": "Days until ",
+"fr": "Jours avant le ",
+"where": [
+"answers.js"
+],
+"kind": "line",
+"ht": "Jou ki rete jiska "
+},
+{
+"en": "Depth",
+"fr": "Relief",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Designed and built by ",
+"fr": "Conçu et réalisé par ",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Dictionary",
+"fr": "Dictionnaire",
+"where": [
+"web.js",
+"search.js"
+],
+"kind": "table"
+},
+{
+"en": "Dictionary · on this device",
+"fr": "Dictionnaire · sur cet appareil",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "did not answer: ",
+"fr": "n’a pas répondu : ",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Did you mean ",
+"fr": "Vouliez-vous dire ",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Died",
+"fr": "Décès",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Discovered",
+"fr": "Découverte",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Discovered or invented by",
+"fr": "Découverte ou invention",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Discussion",
+"fr": "Discussion",
+"where": [
+"web.js"
+],
+"kind": "line"
+},
+{
+"en": "Display",
+"fr": "Affichage",
+"where": [
+"ui.js",
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "Display and settings",
+"fr": "Affichage et réglages",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "DOI registered",
+"fr": "DOI enregistré",
+"where": [
+"scholar.js"
+],
+"kind": "line"
+},
+{
+"en": "Done",
+"fr": "Fait",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Dress",
+"fr": "Ambiance",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Drop files here, or press to choose",
+"fr": "Déposez des fichiers ici, ou appuyez pour choisir",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "DuckDuckGo’s instant answers: a short abstract, a definition or a fact, from its own sources.",
+"fr": "Les réponses instantanées de DuckDuckGo : un résumé, une définition ou un fait, de ses propres sources.",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Dusk",
+"fr": "Crépuscule",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Each opens in its own tab with your words. Where an engine lets its AI be left out, Clavis leaves it out.",
+"fr": "Chacun s’ouvre dans son propre onglet avec vos mots. Quand un moteur permet de laisser son IA de côté, Clavis la laisse de côté.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Each result says where it came from and what kind of source it is: “Encyclopaedia (background, not evidence)”, “Preprint: not peer-reviewed”, “peer review confirmed”. Ten to a page, with numbered pages: nothing scrolls on without end.",
+"fr": "Chaque résultat dit d’où il vient et de quel type de source il s’agit : « Encyclopédie (contexte, pas une preuve) », « Prépublication : non évaluée », « évaluation confirmée ». Dix par page, numérotées : rien ne défile sans fin.",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "Each search and each page you opened, in order, so a long search can be retraced. It never leaves this device.",
+"fr": "Chaque recherche et chaque page ouverte, dans l’ordre, pour retracer une longue recherche. Cela ne quitte jamais cet appareil.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Each source was asked with your words and filters. Records of the same work were joined into one (by DOI, or by title and year). Retracted works were left out. The order follows your choice; for Most relevant, a work found high by several sources, with your words in its title, comes first. Nothing was ranked by a model, and no one paid to be here.",
+"fr": "Chaque source a été interrogée avec vos mots et vos filtres. Les notices d’un même travail ont été réunies (par DOI, ou par titre et année). Les travaux rétractés ont été écartés. L’ordre suit votre choix ; pour « Les plus pertinents », un travail trouvé haut par plusieurs sources, avec vos mots dans son titre, vient d’abord. Aucun modèle n’a classé, et personne n’a payé pour être ici.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Each source was asked with your words. The lists were joined by their rank in each source: a page found high by two sources counts for both, and a Wikipedia article whose title is exactly your words comes first. Nothing was ranked by a model, and no one paid to be here.",
+"fr": "Chaque source a été interrogée avec vos mots. Les listes ont été réunies selon leur rang dans chaque source : une page trouvée haut par deux sources compte pour les deux, et un article de Wikipédia dont le titre est exactement vos mots vient d’abord. Aucun modèle n’a classé, et personne n’a payé pour être ici.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Each stays on this device and is sent only to its own source. Crossref, OpenAlex and PubMed answer faster when they know an e-mail to write to.",
+"fr": "Chacune reste sur cet appareil et n’est envoyée qu’à sa propre source. Crossref, OpenAlex et PubMed répondent plus vite quand ils ont un e-mail.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "edition",
+"fr": "édition",
+"where": [
+"web.js"
+],
+"kind": "word"
+},
+{
+"en": "editions",
+"fr": "éditions",
+"where": [
+"web.js"
+],
+"kind": "word"
+},
+{
+"en": "Editorial",
+"fr": "Éditorial",
+"where": [
+"scholar.js"
+],
+"kind": "table"
+},
+{
+"en": "Encyclopaedia",
+"fr": "Encyclopédie",
+"where": [
+"search.js"
+],
+"kind": "table"
+},
+{
+"en": "Encyclopaedia (background, not evidence)",
+"fr": "Encyclopédie (contexte, pas une preuve)",
+"where": [
+"web.js",
+"offline.js",
+"ui2.js"
+],
+"kind": "table"
+},
+{
+"en": "Encyclopaedia (peer-reviewed)",
+"fr": "Encyclopédie (évaluée par les pairs)",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Encyclopaedia language",
+"fr": "Langue de l’encyclopédie",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "End",
+"fr": "Terminer",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "English",
+"fr": "Français",
+"where": [
+"core.js"
+],
+"kind": "line"
+},
+{
+"en": "Erase everything on this device",
+"fr": "Tout effacer sur cet appareil",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Erase everything? Press again",
+"fr": "Tout effacer ? Appuyez encore",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Every result is labelled",
+"fr": "Chaque résultat est étiqueté",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "Every result says where it came from and what kind of source that is.",
+"fr": "Chaque résultat dit d’où il vient et de quel type de source il s’agit.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Every setting at once",
+"fr": "Tous les réglages",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Every setting, room by room.",
+"fr": "Tous les réglages, salle par salle.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Every source for this tab is switched off in Display.",
+"fr": "Toutes les sources de cet onglet sont désactivées dans Affichage.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Everyday",
+"fr": "Au quotidien",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Everyday or Scholarly",
+"fr": "Au quotidien ou Savant",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "Everyday searches the open web, the encyclopaedia, pictures, books, places and more. Scholarly searches the journals and the scholarly record, with filters and citations.",
+"fr": "Au quotidien cherche le web ouvert, l’encyclopédie, les images, les livres, les lieux et plus. Savant cherche dans les revues et les travaux savants, avec filtres et citations.",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "Everyday sources",
+"fr": "Sources du quotidien",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Everything",
+"fr": "Tout",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Everything grows or shrinks together, the keys too.",
+"fr": "Tout grandit ou rapetisse ensemble, les touches aussi.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Everything here can be read and searched with no connection. It stays on this device unless you export it.",
+"fr": "Tout ce qui est ici se lit et se cherche sans connexion. Cela reste sur cet appareil sauf si vous l’exportez.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Everything you keep, on shelves you name, with your notes. Add your own files (text, PDF, BibTeX), or take a whole topic offline in one press.",
+"fr": "Tout ce que vous gardez, sur des étagères que vous nommez, avec vos notes. Ajoutez vos fichiers (texte, PDF, BibTeX), ou emportez tout un sujet hors ligne en une pression.",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "Export",
+"fr": "Exporter",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Export the library",
+"fr": "Exporter la bibliothèque",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Family",
+"fr": "Famille",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Fewer things at once, less movement, and help keeping hold of what you came for.",
+"fr": "Moins de choses à la fois, moins de mouvement, et de l’aide pour garder ce que vous cherchiez.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "file",
+"fr": "fichier",
+"where": [
+"ui2.js"
+],
+"kind": "word"
+},
+{
+"en": "files",
+"fr": "fichiers",
+"where": [
+"ui2.js"
+],
+"kind": "word"
+},
+{
+"en": "Filters",
+"fr": "Filtres",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Find a setting",
+"fr": "Trouver un réglage",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Find a setting…",
+"fr": "Trouver un réglage…",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Find in your library",
+"fr": "Chercher dans votre bibliothèque",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Find in your library…",
+"fr": "Chercher dans votre bibliothèque…",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Finish",
+"fr": "Terminer",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "Five results to a page, two lines each, no pictures",
+"fr": "Cinq résultats par page, deux lignes chacun, sans images",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Flat",
+"fr": "À plat",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "For later",
+"fr": "Pour plus tard",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "For the days when a full page is too much.",
+"fr": "Pour les jours où une page pleine est de trop.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Forget this",
+"fr": "Oublier ceci",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Found in ",
+"fr": "Trouvé dans ",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Found it",
+"fr": "Trouvé",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "Found. Well searched.",
+"fr": "Trouvé. Bien cherché.",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "Founded",
+"fr": "Fondation",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Founded by",
+"fr": "Fondateur",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Free to read",
+"fr": "Libre accès",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "free to read",
+"fr": "libre accès",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Free to read only",
+"fr": "Libre accès seulement",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "from",
+"fr": "de",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "From Wikipedia",
+"fr": "D’après Wikipédia",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "From Wikipedia, the free encyclopaedia",
+"fr": "De Wikipédia, l’encyclopédie libre",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "From year",
+"fr": "Depuis l’année",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "From your library",
+"fr": "De votre bibliothèque",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Full",
+"fr": "Complets",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Government or international body",
+"fr": "Administration ou organisme international",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Guide",
+"fr": "Guide",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Guided tour · ",
+"fr": "Visite guidée · ",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "h-index (h of their works are each cited at least h times)",
+"fr": "indice h (h de ses travaux sont chacun cités au moins h fois)",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Headquarters",
+"fr": "Siège",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "History",
+"fr": "Historique",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "History is paused: nothing new is written down.",
+"fr": "L’historique est en pause : rien de nouveau n’est noté.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "History is what lets you retrace a long search. Paused, nothing new is written.",
+"fr": "L’historique permet de retracer une longue recherche. En pause, rien de nouveau n’est noté.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "History keeps the trail of a search, step by step, only on this device. It can be paused or cleared at any time.",
+"fr": "L’historique garde la piste d’une recherche, pas à pas, seulement sur cet appareil. Il se met en pause ou s’efface à tout moment.",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "hour",
+"fr": "heure",
+"where": [
+"ui.js"
+],
+"kind": "word"
+},
+{
+"en": "hours",
+"fr": "heures",
+"where": [
+"ui.js"
+],
+"kind": "word"
+},
+{
+"en": "How Clavis looks: day or night, raised or flat, and its language.",
+"fr": "L’apparence de Clavis : jour ou nuit, en relief ou à plat, et sa langue.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "How many articles",
+"fr": "Combien d’articles",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "How you got here",
+"fr": "Comment vous êtes arrivé ici",
+"where": [
+"ui2.js",
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "Hyperlegible",
+"fr": "Hyperlisible",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Hyperlegible is Atkinson Hyperlegible, drawn so that letters like I, l and 1 never look alike. Book is a serif for long reading.",
+"fr": "Hyperlisible est l’Atkinson Hyperlegible, dessinée pour que des lettres comme I, l et 1 ne se ressemblent jamais. Livre est un empattement pour les longues lectures.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "If the app glitches or stops answering. Your library, settings and history are kept.",
+"fr": "Si l’app se fige ou ne répond plus. Votre bibliothèque, vos réglages et votre historique sont gardés.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Import a library file",
+"fr": "Importer un fichier de bibliothèque",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "In Scholarly, Cite gives the reference in APA, MLA, Chicago, Harvard, IEEE and more, made by the same engine and styles as Inkwell, and exports BibTeX and RIS for Fontes.",
+"fr": "En mode Savant, Citer donne la référence en APA, MLA, Chicago, Harvard, IEEE et d’autres, faite par le même moteur et les mêmes styles qu’Inkwell, et exporte BibTeX et RIS pour Fontes.",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "In the reader only. It moves with the pointer.",
+"fr": "Dans le lecteur seulement. Elle suit le pointeur.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "In the text: ",
+"fr": "Dans le texte : ",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "in your library",
+"fr": "dans votre bibliothèque",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "In your library",
+"fr": "Dans votre bibliothèque",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Instance of",
+"fr": "Nature",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Instant answer from DuckDuckGo",
+"fr": "Réponse instantanée de DuckDuckGo",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "It counts the minutes of a search. If you like, a gentle card asks after a while whether you found what you came for, and offers to put the rest aside.",
+"fr": "Elle compte les minutes d’une recherche. Si vous le voulez, une carte douce demande au bout d’un moment si vous avez trouvé, et propose de mettre le reste de côté.",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "It waits on the home page, for later.",
+"fr": "Elle attend sur la page d’accueil, pour plus tard.",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "Journal article",
+"fr": "Article de revue",
+"where": [
+"scholar.js"
+],
+"kind": "line"
+},
+{
+"en": "Journal article; peer review confirmed (journal listed in DOAJ)",
+"fr": "Article de revue ; évaluation par les pairs confirmée (revue listée dans le DOAJ)",
+"where": [
+"scholar.js"
+],
+"kind": "line"
+},
+{
+"en": "just now",
+"fr": "à l’instant",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Keep",
+"fr": "Garder",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Keep history again",
+"fr": "Reprendre l’historique",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Keep puts a result in your library, searchable with no connection; a Wikipedia article is kept whole. Later puts it aside on the home page. Read here opens an article inside Clavis, calm and without adverts.",
+"fr": "Garder met un résultat dans votre bibliothèque, cherchable sans connexion ; un article de Wikipédia est gardé entier. Plus tard le met de côté sur l’accueil. Lire ici ouvre un article dans Clavis, au calme et sans publicité.",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "Keep the question you started with in view",
+"fr": "Garder en vue la question de départ",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Keep to read offline",
+"fr": "Garder pour lire hors ligne",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Keep, Later, Read here",
+"fr": "Garder, Plus tard, Lire ici",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "Keeping",
+"fr": "Garder",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "Keeping…",
+"fr": "Je garde…",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Keeps the first articles Wikipedia has on a subject, whole, so you can read and search them with no connection.",
+"fr": "Garde les premiers articles de Wikipédia sur un sujet, entiers, pour les lire et les chercher sans connexion.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "kept ",
+"fr": "gardé ",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Kept ",
+"fr": "Gardés : ",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Kept answer from ",
+"fr": "Réponse gardée de ",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "kept answer, ",
+"fr": "réponse gardée, ",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Kept in your library, searchable offline.",
+"fr": "Gardé dans votre bibliothèque, cherchable hors ligne.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Kept in your library, with its citation.",
+"fr": "Gardé dans votre bibliothèque, avec sa citation.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Kept on this device",
+"fr": "Gardé sur cet appareil",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Kept to read offline: ",
+"fr": "Gardé pour lire hors ligne : ",
+"where": [
+"offline.js"
+],
+"kind": "line"
+},
+{
+"en": "Keys of your own (optional)",
+"fr": "Vos propres clés (facultatif)",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Kind",
+"fr": "Type",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Kind of search",
+"fr": "Type de recherche",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Kind of work",
+"fr": "Type de travail",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Kinds of result",
+"fr": "Types de résultat",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Language",
+"fr": "Langue",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Larger",
+"fr": "Plus grand",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "larger than 60 MB",
+"fr": "plus de 60 Mo",
+"where": [
+"offline.js"
+],
+"kind": "line"
+},
+{
+"en": "Largest",
+"fr": "Le plus grand",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Later",
+"fr": "Plus tard",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Leave out explicit pictures and pages where a source allows it",
+"fr": "Écarter les images et pages explicites quand une source le permet",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Letter",
+"fr": "Lettre",
+"where": [
+"scholar.js"
+],
+"kind": "table"
+},
+{
+"en": "Library and archive",
+"fr": "Bibliothèque et archives",
+"where": [
+"web.js"
+],
+"kind": "line"
+},
+{
+"en": "Life sciences and medicine: PubMed, PubMed Central, preprints and more, with free full texts.",
+"fr": "Sciences de la vie et médecine : PubMed, PubMed Central, des prépublications et plus, avec des textes intégraux gratuits.",
+"where": [
+"scholar.js"
+],
+"kind": "table"
+},
+{
+"en": "Line spacing",
+"fr": "Interligne",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Link shared on Hacker News",
+"fr": "Lien partagé sur Hacker News",
+"where": [
+"web.js"
+],
+"kind": "line"
+},
+{
+"en": "Links",
+"fr": "Liens",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Links and discussions about technology and science, gathered by Hacker News.",
+"fr": "Liens et discussions sur la technologie et les sciences, réunis par Hacker News.",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Links and pictures",
+"fr": "Liens et images",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Look",
+"fr": "Apparence",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Map",
+"fr": "Carte",
+"where": [
+"web.js",
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Map data © ",
+"fr": "Données cartographiques © ",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Marginalia key (free by e-mail; “public” is used without one)",
+"fr": "Clé Marginalia (gratuite par e-mail ; « public » sinon)",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "may need a subscription",
+"fr": "peut demander un abonnement",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Menu",
+"fr": "Menu",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "minute",
+"fr": "minute",
+"where": [
+"support.js"
+],
+"kind": "word"
+},
+{
+"en": "minutes",
+"fr": "minutes",
+"where": [
+"support.js"
+],
+"kind": "word"
+},
+{
+"en": "More kinds of result",
+"fr": "Plus de types de résultat",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "More pictures",
+"fr": "Plus d’images",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "More…",
+"fr": "Plus…",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Most cited",
+"fr": "Les plus cités",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Most relevant",
+"fr": "Les plus pertinents",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Most trustworthy first",
+"fr": "Les plus fiables d’abord",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Motion",
+"fr": "Mouvement",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "New here? ",
+"fr": "Nouveau ici ? ",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Newest",
+"fr": "Les plus récents",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "News",
+"fr": "Presse",
+"where": [
+"web.js",
+"scholar.js",
+"search.js"
+],
+"kind": "line"
+},
+{
+"en": "Next ›",
+"fr": "Suivante ›",
+"where": [
+"ui.js",
+"ui2.js",
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "Night",
+"fr": "Nuit",
+"where": [
+"ui.js",
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "No abstract in the open records.",
+"fr": "Pas de résumé dans les notices ouvertes.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "No abstract in the open records. The publisher’s page may have one.",
+"fr": "Pas de résumé dans les notices ouvertes. La page de l’éditeur en a peut-être un.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "No advertising and no tracking: no account, no cookies of Clavis’s own, nothing counted.",
+"fr": "Ni publicité ni pistage : pas de compte, pas de cookies propres à Clavis, rien n’est compté.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "no AI",
+"fr": "sans IA",
+"where": [
+"web.js"
+],
+"kind": "line"
+},
+{
+"en": "No AI: nothing is summarised, rewritten or ranked by a model.",
+"fr": "Aucune IA : rien n’est résumé, réécrit ou classé par un modèle.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "No author by that name in OpenAlex.",
+"fr": "Aucun auteur de ce nom dans OpenAlex.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "no connection",
+"fr": "pas de connexion",
+"where": [
+"search.js"
+],
+"kind": "line"
+},
+{
+"en": "No connection",
+"fr": "Pas de connexion",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "No connection: Clavis searches what this device keeps.",
+"fr": "Pas de connexion : Clavis cherche dans ce que cet appareil garde.",
+"where": [
+"ui.js",
+"app.js"
+],
+"kind": "line"
+},
+{
+"en": "No connection: these come from what this device keeps.",
+"fr": "Pas de connexion : ces résultats viennent de ce que cet appareil garde.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "No DOI",
+"fr": "Pas de DOI",
+"where": [
+"scholar.js"
+],
+"kind": "line"
+},
+{
+"en": "No retraction listed",
+"fr": "Aucune rétractation signalée",
+"where": [
+"scholar.js"
+],
+"kind": "line"
+},
+{
+"en": "No search under way. The clock starts with your next search.",
+"fr": "Aucune recherche en cours. L’horloge démarre à votre prochaine recherche.",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "No setting has those words.",
+"fr": "Aucun réglage n’a ces mots.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "None in the open records.",
+"fr": "Aucun dans les notices ouvertes.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Not answered yet",
+"fr": "Pas encore résolue",
+"where": [
+"web.js"
+],
+"kind": "line"
+},
+{
+"en": "Not found",
+"fr": "Introuvable",
+"where": [
+"scholar.js"
+],
+"kind": "line"
+},
+{
+"en": "Not kept on this device, and there is no connection.",
+"fr": "Pas gardé sur cet appareil, et pas de connexion.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Not kept on this device.",
+"fr": "Pas gardé sur cet appareil.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Note",
+"fr": "Note",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Note and shelf",
+"fr": "Note et étagère",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Note: ",
+"fr": "Note : ",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Notes and shelves are searched too, with or without a connection.",
+"fr": "Les notes et les étagères sont cherchées aussi, avec ou sans connexion.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "nothing",
+"fr": "rien",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Nothing came back for this.",
+"fr": "Rien n’est revenu pour cela.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Nothing here matches.",
+"fr": "Rien ici ne correspond.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Nothing here yet.",
+"fr": "Rien ici pour l’instant.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Nothing kept on this device matches this yet. When the connection returns, the search will run again.",
+"fr": "Rien de ce qui est gardé sur cet appareil ne correspond encore. Quand la connexion reviendra, la recherche reprendra.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Nothing put aside. Press Later on a result, or send a thought to “Search it later”.",
+"fr": "Rien de côté. Appuyez sur Plus tard sur un résultat, ou envoyez une pensée vers « À chercher plus tard ».",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Nothing yet.",
+"fr": "Rien pour l’instant.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Nothing you keep matches this yet.",
+"fr": "Rien de ce que vous gardez ne correspond encore.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Occupation",
+"fr": "Profession",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Off",
+"fr": "Non",
+"where": [
+"ui2.js",
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "Off opens straight to the search.",
+"fr": "Désactivée, l’app s’ouvre directement sur la recherche.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Offline",
+"fr": "Hors ligne",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Old copy",
+"fr": "Copie ancienne",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Oldest",
+"fr": "Les plus anciens",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Online",
+"fr": "En ligne",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Online and offline",
+"fr": "En ligne et hors ligne",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "Online, Clavis asks public sources, none of them run by AI. Offline, it searches what this device keeps: your library, and the results you have already seen.",
+"fr": "En ligne, Clavis interroge des sources publiques, aucune animée par une IA. Hors ligne, elle cherche dans ce que cet appareil garde : votre bibliothèque, et les résultats déjà vus.",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "Only on this device",
+"fr": "Seulement sur cet appareil",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Open",
+"fr": "Ouvrir",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Open access",
+"fr": "Libre accès",
+"where": [
+"scholar.js"
+],
+"kind": "line"
+},
+{
+"en": "Open straight to the search from now on",
+"fr": "Ouvrir directement la recherche désormais",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Open the library",
+"fr": "Ouvrir la bibliothèque",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Open the page ↗",
+"fr": "Ouvrir la page ↗",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Open the search",
+"fr": "Ouvrir la recherche",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Open with the welcome card",
+"fr": "Ouvrir avec la carte d’accueil",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Open ↗",
+"fr": "Ouvrir ↗",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "OpenAlex did not answer.",
+"fr": "OpenAlex n’a pas répondu.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "OpenAlex key (free at openalex.org)",
+"fr": "Clé OpenAlex (gratuite sur openalex.org)",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Opening…",
+"fr": "Ouverture…",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Openly licensed picture",
+"fr": "Image sous licence libre",
+"where": [
+"web.js"
+],
+"kind": "line"
+},
+{
+"en": "Openly licensed pictures from museums, libraries and photographers, with the licence named on each.",
+"fr": "Des images sous licence libre de musées, bibliothèques et photographes, avec la licence de chacune.",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "OpenStreetMap contributors",
+"fr": "contributeurs d’OpenStreetMap",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Order",
+"fr": "Ordre",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Original ↗",
+"fr": "Original ↗",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "other",
+"fr": "autre",
+"where": [
+"ui.js"
+],
+"kind": "word"
+},
+{
+"en": "others",
+"fr": "autres",
+"where": [
+"ui.js"
+],
+"kind": "word"
+},
+{
+"en": "Page ",
+"fr": "Page ",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Pages",
+"fr": "Pages",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Pages are numbered and never scroll on without end.",
+"fr": "Les pages sont numérotées et ne défilent jamais sans fin.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Pages on other sites: their titles and words are kept, and the link to the page.",
+"fr": "Des pages d’autres sites : leurs titres et leurs mots sont gardés, avec le lien.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "pages, papers, books and files you can search with no connection",
+"fr": "pages, articles, livres et fichiers à chercher sans connexion",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Papers",
+"fr": "Travaux savants",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Paratext",
+"fr": "Paratexte",
+"where": [
+"scholar.js"
+],
+"kind": "table"
+},
+{
+"en": "Patent",
+"fr": "Brevet",
+"where": [
+"scholar.js"
+],
+"kind": "table"
+},
+{
+"en": "Pause history",
+"fr": "Mettre l’historique en pause",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "PDF (free to read)",
+"fr": "PDF (libre accès)",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Peer-reviewed journals only",
+"fr": "Revues à comité de lecture seulement",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Pick up where you left off",
+"fr": "Reprendre où vous en étiez",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Pictures",
+"fr": "Images",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Pictures beside results",
+"fr": "Images à côté des résultats",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Place of birth",
+"fr": "Lieu de naissance",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Places",
+"fr": "Lieux",
+"where": [
+"search.js"
+],
+"kind": "table"
+},
+{
+"en": "Plain",
+"fr": "Simples",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "point",
+"fr": "point",
+"where": [
+"web.js"
+],
+"kind": "word"
+},
+{
+"en": "points",
+"fr": "points",
+"where": [
+"web.js"
+],
+"kind": "word"
+},
+{
+"en": "Preprint",
+"fr": "Prépublication",
+"where": [
+"scholar.js"
+],
+"kind": "table"
+},
+{
+"en": "Preprint or repository (not peer-reviewed)",
+"fr": "Prépublication ou archive (non évaluée par les pairs)",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Preprint: not peer-reviewed",
+"fr": "Prépublication : non évaluée par les pairs",
+"where": [
+"scholar.js"
+],
+"kind": "line"
+},
+{
+"en": "Preprints",
+"fr": "Prépublications",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Press / to search from anywhere. Nothing you keep leaves this device.",
+"fr": "Appuyez sur / pour chercher de partout. Rien de ce que vous gardez ne quitte cet appareil.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Press Keep on a result and it will be found here, with or without a connection.",
+"fr": "Appuyez sur Garder sur un résultat et il sera trouvé ici, avec ou sans connexion.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Press Keep on any result and it stays here, searchable offline.",
+"fr": "Appuyez sur Garder sur un résultat et il reste ici, cherchable hors ligne.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Public code on GitHub (ten searches a minute without an account).",
+"fr": "Le code public de GitHub (dix recherches par minute sans compte).",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Published",
+"fr": "Publication",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "published version",
+"fr": "version publiée",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Put aside for later. It waits on the home page.",
+"fr": "Mis de côté. Il vous attend sur la page d’accueil.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Put aside. It waits for you on the home page.",
+"fr": "Mis de côté. Il vous attend sur la page d’accueil.",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "Put the rest aside",
+"fr": "Mettre le reste de côté",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "Questions and answers (community)",
+"fr": "Questions et réponses (communauté)",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Questions and answers from",
+"fr": "Questions et réponses de",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Questions answered by people, with the answers voted up or down (choose the community in Settings).",
+"fr": "Des questions auxquelles des personnes ont répondu, les réponses notées (choisissez la communauté dans Réglages).",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Quiet screen",
+"fr": "Écran calme",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "Raised",
+"fr": "En relief",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Raised gives every key and card its small shadow, so the page has depth to hold onto. Flat lays them down with a fine line.",
+"fr": "En relief donne à chaque touche et carte sa petite ombre, pour que la page ait de la profondeur. À plat les couche avec un trait fin.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Read here",
+"fr": "Lire ici",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Read it free",
+"fr": "Lire gratuitement",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "read live",
+"fr": "lu en direct",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Reading",
+"fr": "Lecture",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Reading ",
+"fr": "Lecture de ",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Reading letters",
+"fr": "Lettres de lecture",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Reading ruler",
+"fr": "Règle de lecture",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Refresh",
+"fr": "Actualiser",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Refresh the app",
+"fr": "Actualiser l’app",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Related",
+"fr": "Apparentés",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Remove",
+"fr": "Retirer",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Remove? Press again",
+"fr": "Retirer ? Appuyez encore",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Research articles",
+"fr": "Articles de recherche",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "result",
+"fr": "résultat",
+"where": [
+"ui.js"
+],
+"kind": "word"
+},
+{
+"en": "results",
+"fr": "résultats",
+"where": [
+"ui.js"
+],
+"kind": "word"
+},
+{
+"en": "Results",
+"fr": "Résultats",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "Results to a page",
+"fr": "Résultats par page",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Retraction notice",
+"fr": "Avis de rétractation",
+"where": [
+"scholar.js"
+],
+"kind": "table"
+},
+{
+"en": "Review",
+"fr": "Revue de littérature",
+"where": [
+"scholar.js"
+],
+"kind": "table"
+},
+{
+"en": "Reviews",
+"fr": "Revues de littérature",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Roomy",
+"fr": "Aéré",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Roomy opens the lines and the letters a little, which many find easier to follow.",
+"fr": "Aéré ouvre un peu les lignes et les lettres, ce que beaucoup trouvent plus facile à suivre.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Safe search",
+"fr": "Recherche sûre",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Same as Clavis",
+"fr": "Comme Clavis",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Save",
+"fr": "Enregistrer",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Saved.",
+"fr": "Enregistré.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Scholarly",
+"fr": "Savant",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Scholarly books",
+"fr": "Livres savants",
+"where": [
+"search.js"
+],
+"kind": "table"
+},
+{
+"en": "Scholarly publisher (check the journal: quality varies)",
+"fr": "Éditeur scientifique (vérifiez la revue : qualité variable)",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Scholarly publisher or index",
+"fr": "Éditeur ou index scientifique",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Scholarly record",
+"fr": "Notice savante",
+"where": [
+"scholar.js"
+],
+"kind": "line"
+},
+{
+"en": "Scholarly search",
+"fr": "Recherche savante",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Scholarly sources",
+"fr": "Sources savantes",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Scholarly works with their citations. Export them all for Fontes or Inkwell.",
+"fr": "Des travaux savants avec leurs citations. Exportez-les tous pour Fontes ou Inkwell.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Search",
+"fr": "Rechercher",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Search articles, books and authors…",
+"fr": "Cherchez des articles, des livres, des auteurs…",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Search elsewhere",
+"fr": "Chercher ailleurs",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Search it now",
+"fr": "Le chercher maintenant",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Search the web, or what you keep…",
+"fr": "Cherchez sur le web, ou dans ce que vous gardez…",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "searched before",
+"fr": "déjà cherché",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Searches and pages put aside, from a result or from your thoughts.",
+"fr": "Des recherches et des pages mises de côté, depuis un résultat ou vos pensées.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Searching",
+"fr": "Chercher",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "seen ",
+"fr": "vu ",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Seen before · ",
+"fr": "Déjà vu · ",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Settings that match.",
+"fr": "Réglages correspondants.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Shaping the citation…",
+"fr": "Mise en forme de la citation…",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Shelf",
+"fr": "Étagère",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Shelf: ",
+"fr": "Étagère : ",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Shorter",
+"fr": "Plus court",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Show a small picture where a source gives one",
+"fr": "Montrer une petite image quand la source en donne une",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Show on the map",
+"fr": "Voir sur la carte",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Show the side buttons",
+"fr": "Montrer les boutons",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "Smaller",
+"fr": "Plus petit",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Snippets",
+"fr": "Extraits",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Social or personal (opinion)",
+"fr": "Réseau social ou page personnelle (opinion)",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "some answers kept from ",
+"fr": "des réponses gardées de ",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Something did not open.",
+"fr": "Quelque chose ne s’est pas ouvert.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Sources asked",
+"fr": "Sources interrogées",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "sources openalex crossref pubmed doaj",
+"fr": "sources openalex crossref pubmed doaj",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Standard",
+"fr": "Standard",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Start afresh",
+"fr": "Recommencer",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "Start again",
+"fr": "Tout recommencer",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Still",
+"fr": "Immobile",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Still looking",
+"fr": "Je cherche encore",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "Storage",
+"fr": "Stockage",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "submitted (preprint)",
+"fr": "soumis (prépublication)",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Tabs on the results",
+"fr": "Onglets des résultats",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Take a topic offline",
+"fr": "Emporter un sujet hors ligne",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Take it offline",
+"fr": "L’emporter hors ligne",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Take the guided tour",
+"fr": "Faire la visite guidée",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Taken out of your library.",
+"fr": "Retiré de votre bibliothèque.",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Text size",
+"fr": "Taille du texte",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Text, Markdown, web pages and PDF are read into the index. BibTeX and RIS become papers.",
+"fr": "Texte, Markdown, pages web et PDF sont lus dans l’index. BibTeX et RIS deviennent des travaux.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "The Allen Institute’s scholarly index. Clavis asks it only for its records, never for its machine-written summaries.",
+"fr": "L’index savant de l’Allen Institute. Clavis ne lui demande que ses notices, jamais ses résumés écrits par machine.",
+"where": [
+"scholar.js"
+],
+"kind": "table"
+},
+{
+"en": "The citation engine could not be opened.",
+"fr": "Le moteur de citation n’a pas pu s’ouvrir.",
+"where": [
+"scholar.js"
+],
+"kind": "line"
+},
+{
+"en": "The Clepsydra",
+"fr": "La Clepsydre",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "The Clepsydra: minutes of this search",
+"fr": "La Clepsydre : minutes de cette recherche",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "The Directory of Open Access Journals: free-to-read articles from journals whose peer review DOAJ has checked.",
+"fr": "Le répertoire des revues en libre accès : des articles gratuits de revues dont le DOAJ a vérifié l’évaluation par les pairs.",
+"where": [
+"scholar.js"
+],
+"kind": "table"
+},
+{
+"en": "The export is one file holding everything you keep, with notes and shelves. Import it on another device from the library.",
+"fr": "L’export est un seul fichier avec tout ce que vous gardez, notes et étagères comprises. Importez-le sur un autre appareil depuis la bibliothèque.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "The file could not be made.",
+"fr": "Le fichier n’a pas pu être créé.",
+"where": [
+"core.js"
+],
+"kind": "line"
+},
+{
+"en": "The first 300 are shown; find narrows them.",
+"fr": "Les 300 premiers sont montrés ; la recherche les affine.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "The free dictionary, with every sense, in many languages.",
+"fr": "Le dictionnaire libre, avec tous les sens, en de nombreuses langues.",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "The free encyclopaedia: background to begin from, not evidence to end on.",
+"fr": "L’encyclopédie libre : un contexte pour commencer, pas une preuve pour conclure.",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "The free map of the world, drawn by the people who live in it (searched by Nominatim).",
+"fr": "La carte libre du monde, dessinée par ceux qui y vivent (cherchée par Nominatim).",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "The free picture library behind Wikipedia.",
+"fr": "La photothèque libre derrière Wikipédia.",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "The Guide opens this tour again. That is all: the door is open.",
+"fr": "Le Guide rouvre cette visite. C’est tout : la porte est ouverte.",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "The Internet Archive’s catalogue of books, with free copies to borrow where there are any.",
+"fr": "Le catalogue de livres de l’Internet Archive, avec des exemplaires à emprunter quand il y en a.",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "the list for later",
+"fr": "la liste pour plus tard",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "The Offline Project · v",
+"fr": "The Offline Project · v",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "The PDF reader could not be opened.",
+"fr": "Le lecteur PDF n’a pas pu s’ouvrir.",
+"where": [
+"offline.js"
+],
+"kind": "line"
+},
+{
+"en": "The records did not answer: ",
+"fr": "Les notices n’ont pas répondu : ",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "The registry of DOIs: every work a publisher has registered, with its exact citation details.",
+"fr": "Le registre des DOI : chaque travail enregistré par un éditeur, avec ses références exactes.",
+"where": [
+"scholar.js"
+],
+"kind": "table"
+},
+{
+"en": "The rest stay under More…, one press away.",
+"fr": "Les autres restent sous Plus…, à une pression.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "The same styles as Inkwell, made by the same engine. BibTeX and RIS open in Fontes, in Inkwell and in any reference manager.",
+"fr": "Les mêmes styles qu’Inkwell, produits par le même moteur. BibTeX et RIS s’ouvrent dans Fontes, dans Inkwell et dans tout gestionnaire de références.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "The search box",
+"fr": "La boîte de recherche",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "The size, spacing and letters of everything you read here.",
+"fr": "La taille, l’espacement et les lettres de tout ce que vous lisez ici.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "The sources did not answer just now (they may be busy). Try again in a moment, or search elsewhere below.",
+"fr": "Les sources n’ont pas répondu (elles sont peut-être occupées). Réessayez dans un instant, ou cherchez ailleurs ci-dessous.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "The Stack Exchange community the Q&A tab asks.",
+"fr": "La communauté Stack Exchange qu’interroge l’onglet Q&R.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "The time on this device",
+"fr": "L’heure sur cet appareil",
+"where": [
+"answers.js"
+],
+"kind": "line"
+},
+{
+"en": "The United States National Library of Medicine’s index of biomedical literature.",
+"fr": "L’index de la littérature biomédicale de la Bibliothèque nationale de médecine des États-Unis.",
+"where": [
+"scholar.js"
+],
+"kind": "table"
+},
+{
+"en": "The welcome card",
+"fr": "La carte d’accueil",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "The whole entry on Wiktionary ↗",
+"fr": "Toute l’entrée sur le Wiktionnaire ↗",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Their works",
+"fr": "Ses travaux",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "There is no connection right now.",
+"fr": "Il n’y a pas de connexion pour l’instant.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "These come from what this device keeps: things in your library first, then results you have seen before.",
+"fr": "Ces résultats viennent de ce que cet appareil garde : votre bibliothèque d’abord, puis des résultats déjà vus.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "These let a search come back with no connection. Clearing them leaves your library as it is.",
+"fr": "Elles permettent à une recherche de revenir sans connexion. Les effacer laisse votre bibliothèque telle quelle.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Theses",
+"fr": "Thèses",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Thesis",
+"fr": "Thèse",
+"where": [
+"scholar.js"
+],
+"kind": "table"
+},
+{
+"en": "thing",
+"fr": "élément",
+"where": [
+"ui.js"
+],
+"kind": "word"
+},
+{
+"en": "thing kept",
+"fr": "élément gardé",
+"where": [
+"app.js"
+],
+"kind": "word"
+},
+{
+"en": "things",
+"fr": "éléments",
+"where": [
+"ui.js"
+],
+"kind": "word"
+},
+{
+"en": "things kept",
+"fr": "éléments gardés",
+"where": [
+"app.js"
+],
+"kind": "word"
+},
+{
+"en": "This browser decides for itself; installing Clavis as an app usually helps.",
+"fr": "Ce navigateur décide lui-même ; installer Clavis comme app aide en général.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "This browser keeps nothing between visits (a private window?).",
+"fr": "Ce navigateur ne garde rien entre les visites (une fenêtre privée ?)",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "This browser will keep Clavis’s library even when space runs low.",
+"fr": "Ce navigateur gardera la bibliothèque de Clavis même quand l’espace manque.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "This device holds ",
+"fr": "Cet appareil garde ",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "This device would not keep it (its storage may be full).",
+"fr": "Cet appareil n’a pas pu le garder (son stockage est peut-être plein).",
+"where": [
+"offline.js"
+],
+"kind": "line"
+},
+{
+"en": "This is not in your library any more.",
+"fr": "Ceci n’est plus dans votre bibliothèque.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "This search",
+"fr": "Cette recherche",
+"where": [
+"ui2.js",
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "time",
+"fr": "fois",
+"where": [
+"scholar.js"
+],
+"kind": "word"
+},
+{
+"en": "Time check",
+"fr": "Point sur le temps",
+"where": [
+"ui2.js",
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "times",
+"fr": "fois",
+"where": [
+"scholar.js"
+],
+"kind": "word"
+},
+{
+"en": "to",
+"fr": "à",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "To year",
+"fr": "Jusqu’à l’année",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Today",
+"fr": "Aujourd’hui",
+"where": [
+"answers.js"
+],
+"kind": "line"
+},
+{
+"en": "Topic",
+"fr": "Sujet",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Topics: ",
+"fr": "Thèmes : ",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Try again",
+"fr": "Réessayer",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Try fewer words, other words, or another tab.",
+"fr": "Essayez moins de mots, d’autres mots, ou un autre onglet.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Tuck the side buttons away",
+"fr": "Ranger les boutons",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "Turning them off makes the results page quieter.",
+"fr": "Les désactiver rend la page de résultats plus calme.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Two lines",
+"fr": "Deux lignes",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Two lines keeps each result short, so a page of results is quicker to take in.",
+"fr": "Deux lignes garde chaque résultat court, pour qu’une page de résultats se lise plus vite.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Type what you are looking for and press Search. Press / from anywhere to come back here. Suggestions come only from your own earlier searches and your library.",
+"fr": "Tapez ce que vous cherchez et appuyez sur Chercher. Appuyez sur / de partout pour revenir ici. Les suggestions viennent seulement de vos recherches et de votre bibliothèque.",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "Underlined",
+"fr": "Soulignés",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Underlined makes every link stand out from the words around it.",
+"fr": "Soulignés fait ressortir chaque lien des mots qui l’entourent.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "University",
+"fr": "Université",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Untitled",
+"fr": "Sans titre",
+"where": [
+"web.js",
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "via ",
+"fr": "via ",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "vote",
+"fr": "vote",
+"where": [
+"web.js"
+],
+"kind": "word"
+},
+{
+"en": "votes",
+"fr": "votes",
+"where": [
+"web.js"
+],
+"kind": "word"
+},
+{
+"en": "Waiting for you",
+"fr": "Ce qui vous attend",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "web only, no AI",
+"fr": "web seul, sans IA",
+"where": [
+"web.js"
+],
+"kind": "line"
+},
+{
+"en": "Website",
+"fr": "Site web",
+"where": [
+"web.js"
+],
+"kind": "table"
+},
+{
+"en": "Website (unvetted)",
+"fr": "Site web (non vérifié)",
+"where": [
+"web.js"
+],
+"kind": "line"
+},
+{
+"en": "What it cites",
+"fr": "Ce qu’il cite",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "What this device keeps, and how to take it with you or let it go.",
+"fr": "Ce que cet appareil garde, et comment l’emporter ou le laisser partir.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "What you came for",
+"fr": "Ce que vous cherchiez",
+"where": [
+"ui2.js",
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "When it is all too much: one still screen, a slow breathing circle, and one way back.",
+"fr": "Quand tout est de trop : un écran immobile, un cercle qui respire lentement, et un seul chemin de retour.",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "Where it can be read",
+"fr": "Où le lire",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Whether this device has a connection",
+"fr": "Si cet appareil est connecté",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Which sources are asked, and in what language.",
+"fr": "Quelles sources sont interrogées, et en quelle langue.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Who cites it",
+"fr": "Qui le cite",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Whole abstract",
+"fr": "Tout le résumé",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Whole articles, kept to read here with no connection.",
+"fr": "Des articles entiers, gardés pour les lire ici sans connexion.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Why these results?",
+"fr": "Pourquoi ces résultats ?",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Wikipedia has no article by that name.",
+"fr": "Wikipédia n’a pas d’article de ce nom.",
+"where": [
+"web.js"
+],
+"kind": "line"
+},
+{
+"en": "Wikipedia, its pictures and its facts come in this language.",
+"fr": "Wikipédia, ses images et ses faits viennent dans cette langue.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "With a connection it opens here; press Keep and it will open with none.",
+"fr": "Avec une connexion, il s’ouvre ici ; appuyez sur Garder et il s’ouvrira sans.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "With a connection, the works around this one appear here.",
+"fr": "Avec une connexion, les travaux autour de celui-ci apparaissent ici.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "WordNet 3.0 (Princeton University) for the dictionary; SCOWL (Kevin Atkinson) for spelling; citeproc-js (Frank Bennett) and the Citation Style Language styles for citations; PDF.js (Mozilla) for reading PDF files; the fonts Cormorant, Cinzel, Inter and Atkinson Hyperlegible (SIL Open Font Licence). Their licences are in the vendor and fonts folders.",
+"fr": "WordNet 3.0 (Université de Princeton) pour le dictionnaire ; SCOWL (Kevin Atkinson) pour l’orthographe ; citeproc-js (Frank Bennett) et les styles Citation Style Language pour les citations ; PDF.js (Mozilla) pour lire les PDF ; les polices Cormorant, Cinzel, Inter et Atkinson Hyperlegible (licence SIL Open Font). Leurs licences sont dans les dossiers vendor et fonts.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "work",
+"fr": "travail",
+"where": [
+"ui.js"
+],
+"kind": "word"
+},
+{
+"en": "Worked out on this device",
+"fr": "Calculé sur cet appareil",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Worked out on this device, with no connection.",
+"fr": "Calculé sur cet appareil, sans connexion.",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "works",
+"fr": "travaux",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "word"
+},
+{
+"en": "Works a year: ",
+"fr": "Travaux par an : ",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Write down each search and page, on this device only",
+"fr": "Noter chaque recherche et page, sur cet appareil seulement",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Years",
+"fr": "Années",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Yes, found it",
+"fr": "Oui, trouvé",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "You came for:",
+"fr": "Vous cherchiez :",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "You came for: ",
+"fr": "Vous étiez venu pour : ",
+"where": [
+"ui2.js",
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "Your data",
+"fr": "Vos données",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Your file: ",
+"fr": "Votre fichier : ",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Your files",
+"fr": "Vos fichiers",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Your first search becomes the question at the top of the results; change it, or mark it found.",
+"fr": "Votre première recherche devient la question en haut des résultats ; modifiez-la, ou marquez-la trouvée.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Your library",
+"fr": "Votre bibliothèque",
+"where": [
+"search.js",
+"ui2.js",
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "Your library, history and settings are erased. Export first if you want to keep anything.",
+"fr": "Votre bibliothèque, votre historique et vos réglages sont effacés. Exportez d’abord si vous voulez garder quelque chose.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Your note",
+"fr": "Votre note",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Your own documents, read into the index: text, Markdown, web pages and PDF.",
+"fr": "Vos propres documents, lus dans l’index : texte, Markdown, pages web et PDF.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Your recent searches appear here (History can be paused in Display).",
+"fr": "Vos recherches récentes apparaissent ici (l’historique peut être mis en pause dans Affichage).",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "Your shelf “",
+"fr": "Votre étagère « ",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "Your words go only to the sources you leave switched on, at the moment you search. What you keep, your history and your notes stay on this device.",
+"fr": "Vos mots ne vont qu’aux sources que vous laissez activées, au moment où vous cherchez. Ce que vous gardez, votre historique et vos notes restent sur cet appareil.",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "”.",
+"fr": " ».",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "‹ Back",
+"fr": "‹ Retour",
+"where": [
+"ui2.js",
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "‹ Back to the results",
+"fr": "‹ Retour aux résultats",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "‹ Previous",
+"fr": "‹ Précédente",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "ℹ About Clavis",
+"fr": "ℹ À propos de Clavis",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "⌂ Library",
+"fr": "⌂ Bibliothèque",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "⌂ Your library",
+"fr": "⌂ Votre bibliothèque",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "⌛ The Clepsydra",
+"fr": "⌛ La Clepsydre",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "◖ Dusk",
+"fr": "◖ Crépuscule",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "☀ Day",
+"fr": "☀ Jour",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "☾ Night",
+"fr": "☾ Nuit",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "✓ Found it",
+"fr": "✓ Trouvé",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "✓ Kept",
+"fr": "✓ Gardé",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "✓ Kept to read offline",
+"fr": "✓ Gardé pour lire hors ligne",
+"where": [
+"ui2.js"
+],
+"kind": "line"
+},
+{
+"en": "🌿 Quiet screen",
+"fr": "🌿 Écran calme",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "🎛 Display and settings",
+"fr": "🎛 Affichage et réglages",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "💭 Catch a thought",
+"fr": "💭 Noter une pensée",
+"where": [
+"support.js"
+],
+"kind": "table"
+},
+{
+"en": "🔎 Search it now",
+"fr": "🔎 Le chercher maintenant",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "🕘 History",
+"fr": "🕘 Historique",
+"where": [
+"ui.js"
+],
+"kind": "line"
+},
+{
+"en": "🕘 Search it later",
+"fr": "🕘 À chercher plus tard",
+"where": [
+"support.js"
+],
+"kind": "line"
+},
+{
+"en": "🧭 Guided tour",
+"fr": "🧭 Visite guidée",
+"where": [
+"ui.js"
+],
+"kind": "line"
+}
+]
