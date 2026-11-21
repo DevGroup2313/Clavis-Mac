@@ -48,6 +48,9 @@ public class MainActivity extends Activity {
         s.setSupportMultipleWindows(false);
         s.setTextZoom(100);
         web.setBackgroundColor(Color.parseColor("@@BG@@"));
+        // the owner's rule for every app in the family: no scroll bar is ever drawn; everything still scrolls
+        web.setVerticalScrollBarEnabled(false);
+        web.setHorizontalScrollBarEnabled(false);
         web.addJavascriptInterface(new Bridge(), "CarpeNative");
         web.setWebChromeClient(new WebChromeClient() {
             @Override

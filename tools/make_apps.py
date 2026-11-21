@@ -65,16 +65,22 @@ def info(a, tok):
     return (f"{a['name']}\nPass: {a['pass']}\nCopyright (c) 2026 Yannie D. Forest. All rights reserved.\nNO LICENCE IS GRANTED.\n")
 
 
-def icons(seal, out_dir, written):
+def icons(seal, out_dir, written, mark=None):
     """The seal as each system wants it: on nothing for the Mac, Windows and the tablet (as Carpe Diem's), and on a
-    white square where a system insists on filling a square itself (the iPhone's and iPad's home screen)."""
+    white square where a system insists on filling a square itself (the iPhone's and iPad's home screen). Where a
+    system shows the icon very small (Windows at 16 to 64 pixels, the Mac at 32 and 64), it shows the mark instead: the
+    seal without its lettering, its key drawn bold, since letters that small cannot be read."""
     im = Image.open(seal).convert("RGBA")
     big = im.resize((1024, 1024), Image.LANCZOS)
+    small = Image.open(mark).convert("RGBA") if mark and os.path.exists(mark) else big
     res = {}
     p = os.path.join(out_dir, "seal-1024.png"); big.save(p); res["1024"] = p
     p = os.path.join(out_dir, "seal-512.png"); big.resize((512, 512), Image.LANCZOS).save(p); res["512"] = p
-    p = os.path.join(out_dir, "app.icns"); big.save(p, format="ICNS"); res["icns"] = p
-    p = os.path.join(out_dir, "app.ico"); big.save(p, format="ICO", sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)]); res["ico"] = p
+    p = os.path.join(out_dir, "app.icns"); big.save(p, format="ICNS", append_images=[small.resize((px, px), Image.LANCZOS) for px in (32, 64)]); res["icns"] = p
+    ico = [(16, small), (24, small), (32, small), (48, small), (64, small), (128, big), (256, big)]   # every size given exactly
+    p = os.path.join(out_dir, "app.ico")
+    big.resize((256, 256), Image.LANCZOS).save(p, format="ICO", sizes=[(px, px) for px, _ in ico],
+                                               append_images=[src.resize((px, px), Image.LANCZOS) for px, src in ico[:-1]]); res["ico"] = p
     sq = Image.new("RGBA", (1024, 1024), (255, 255, 255, 255))
     inner = big.resize((940, 940), Image.LANCZOS)
     sq.alpha_composite(inner, (42, 42))
@@ -130,6 +136,7 @@ uninstalls it, checks the library folder was untouched, and publishes it.
 def build():
     a, tok = ident()
     seal = os.path.join(HERE, a.get("seal_1024") or "art/seal/1024/seal-day.png")
+    mark = os.path.join(HERE, a.get("mark_128") or "art/seal/128/seal-day.png")
     tg = {k: os.path.normpath(os.path.join(HERE, v)) for k, v in a["targets"].items()}
     gen = os.path.join(T, "generated.json")
     if os.path.exists(gen):  # clear what was written last time, so a new name leaves nothing of the old one
@@ -143,7 +150,7 @@ def build():
     written = []
     tmp = os.path.join(T, ".icons")
     os.makedirs(tmp, exist_ok=True)
-    ic = icons(seal, tmp, written=None or [])
+    ic = icons(seal, tmp, written=None or [], mark=mark)
     page = os.path.join(HERE, a["file_name"] + ".html")
     f = tok["FILE"]
     lic = tpl("LICENCE.txt", tok)
@@ -212,13 +219,17 @@ def build():
     # each app repository says on its front page what it holds and how to install and uninstall it
     write(os.path.join(tg["windows"], "README.md"), tpl("repo/README-windows.md", tok), written)
     write(os.path.join(tg["mobile"], "README.md"), tpl("repo/README-mobile.md", tok), written)
-    # the website's copy: the page, its keeper, its manifest and its icons
+    # the website's copy: the page, its keeper, its manifest and its icons. It is written only when the website's own
+    # repository sits beside this one; otherwise a stray folder would stand where that repository is cloned later.
     web = tg["web"]
-    copy(page, os.path.join(web, "index.html"), written)
-    copy(os.path.join(HERE, "sw.js"), os.path.join(web, "sw.js"), written)
-    write(os.path.join(web, "manifest.webmanifest"), tpl("web/manifest.webmanifest", tok), written)
-    for fn in sorted(os.listdir(os.path.join(HERE, "icons"))):
-        copy(os.path.join(HERE, "icons", fn), os.path.join(web, "icons", fn), written)
+    if os.path.isdir(os.path.join(os.path.dirname(web), ".git")):
+        copy(page, os.path.join(web, "index.html"), written)
+        copy(os.path.join(HERE, "sw.js"), os.path.join(web, "sw.js"), written)
+        write(os.path.join(web, "manifest.webmanifest"), tpl("web/manifest.webmanifest", tok), written)
+        for fn in sorted(os.listdir(os.path.join(HERE, "icons"))):
+            copy(os.path.join(HERE, "icons", fn), os.path.join(web, "icons", fn), written)
+    else:
+        print(f"  web: skipped, the website's repository is not at {os.path.dirname(web)}")
     json.dump(written, open(gen, "w"), indent=1)
     for name, base in tg.items():
         print(f"  {name}: {base}")

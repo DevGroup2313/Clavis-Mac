@@ -48,7 +48,7 @@ SP.clockSheet=function(){var s=LV.session,on=s&&!s.found;
     foot:on?[UI.key(T("Found it","Trouvé"),function(){UI.closeSheet();SP.found();},"primary"),UI.key(T("Put the rest aside","Mettre le reste de côté"),function(){UI.closeSheet();SP.aside();},"gold"),
       UI.key(T("Start afresh","Recommencer"),function(){LV.session=null;try{localStorage.removeItem(SK);}catch(e){}clock();UI.closeSheet();LV.go("home");})]:null});};
 
-/* ---------- the thoughts panel (shared), in Clavis's green ---------- */
+/* ---------- the thoughts panel (shared), in Clavis's onyx and gold ---------- */
 var TCK="clavis_thoughts",box=(function(){try{var a=JSON.parse(localStorage.getItem(TCK)||"[]");return Array.isArray(a)?a:[];}catch(e){return [];}})();
 var TC=null,QS=null;
 function PLACES(){return [

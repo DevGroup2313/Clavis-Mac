@@ -59,6 +59,9 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
         webView.allowsBackForwardNavigationGestures = false
         webView.allowsLinkPreview = true
         webView.scrollView.contentInsetAdjustmentBehavior = .always
+        // the owner's rule for every app in the family: no scroll bar is ever drawn; everything still scrolls
+        webView.scrollView.showsVerticalScrollIndicator = false
+        webView.scrollView.showsHorizontalScrollIndicator = false
         webView.translatesAutoresizingMaskIntoConstraints = false
         if #available(iOS 16.4, *) {
             webView.isInspectable = true   // Safari's Develop menu on a Mac can inspect the page

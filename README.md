@@ -5,8 +5,10 @@ citeproc-js, the CSL styles, PDF.js and the fonts) keep them: see `vendor/` and 
 
 # Clavis: the Offline Project's search engine
 
-A search engine in the family of Carpe Diem, The Forge, Ingenium and Inkwell, with no AI anywhere in it. Its seal is an
-open book between two crossed keys, in onyx and gold, drawn in layers that stand at their own depths and move.
+A search engine in the family of Carpe Diem, The Forge, Ingenium and Inkwell, with no AI anywhere in it. Its seal is a
+gold key whose bow holds the family's four-pointed star, on an ivory face in a slim onyx bezel (onyx and gold by
+night), drawn in layers that stand at their own depths and move. Its keys are Inkwell's slim capsules, and no scroll bar
+is ever drawn anywhere in it.
 
 - **Everyday**: the open web (Marginalia, an independent non-commercial index), Wikipedia with Wikidata's facts,
   pictures (Openverse, Wikimedia Commons), books (Open Library), places (OpenStreetMap), news (GDELT, Hacker News),
@@ -33,7 +35,7 @@ open book between two crossed keys, in onyx and gold, drawn in layers that stand
 | Device | Repository | What to download from its Releases page |
 | --- | --- | --- |
 | Mac (Intel and Apple silicon) | DevGroup2313/Clavis-Mac (this one) | `Clavis-Mac.zip`: unzip, drag Clavis to Applications. Uninstall: drag it to the Bin. |
-| Windows | DevGroup2313/Clavis-Window | `Clavis-101-Windows-Setup.exe` (the number is the build): installs for you alone, no administrator password; uninstall in Settings, Apps. `Clavis-Windows.zip` runs without installing. |
+| Windows | DevGroup2313/Clavis-Window | `Clavis-102-Windows-Setup.exe` (the number is the build): installs for you alone, no administrator password; uninstall in Settings, Apps. `Clavis-Windows.zip` runs without installing. |
 | Fire tablet, Android | DevGroup2313/Clavis-IOS-Android | `clavis.apk`: open it on the tablet and allow the install. Uninstall: hold its icon, Uninstall. |
 | iPhone, iPad | DevGroup2313/Clavis-IOS-Android | `Clavis.ipa`: install with Sideloadly, as the family's apps are. Uninstall: hold its icon, Remove App. |
 | Any browser | DevGroup2313/Offline-project-forest, `clavis/` | the website's copy; installs from the browser and opens with no connection. |
@@ -45,9 +47,10 @@ Every app keeps its library on the device it runs on (on a Mac in `~/Library/App
 
 - `src/` holds the sources. `python3 -I tools/build.py` writes `clavis.html` (the whole app in one file: its fonts,
   dictionary, word list, citation engine and styles, PDF reader and seal are inside it), `sw.js` and `icons/`.
-- `python3 -I tools/seal_art.py` draws the seal from `tools/clavis_seal.py`: its five layers (plate, rays, keys, book,
-  rubies) for the page, and the whole seal at 1024 px for the app icons and at 128 px for the bar.
-- `python3 -I tools/stones.py` cuts the jewelled keys (onyx by day, gold by night) into `src/clavis.css`.
+- `python3 -I tools/seal_art.py` draws the seal from `tools/clavis_seal.py`: its four layers (the plate with its name
+  and date, the rays, the gold key, the star in its bow) for the page, the whole seal at 1024 px for the app icons, and
+  the mark (the seal without its lettering, its key drawn bold) at 128 px for the bar, the browser tab and the smallest
+  app icons.
 - `python3 -I tools/make_apps.py` (after build.py) writes every app from `app.json` and the family's recipes in
   `platforms/`: `Mac project/` here, `Windows project/` in Clavis-Window, `Fire tablet project/` and `iphone-ipad/` in
   Clavis-IOS-Android, each repository's `.github/workflows/`, and the website's copy. The three repositories sit side

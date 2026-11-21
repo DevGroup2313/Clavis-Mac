@@ -12,7 +12,9 @@ function ok(cond, what) { if (cond) { pass++; console.log('  ✓ ' + what); } el
 async function step(name, fn) { console.log('• ' + name); try { await fn(); } catch (e) { fail++; console.log('  ✗ ' + name + ' threw: ' + (e && e.message || e).split('\n')[0]); } }
 
 (async () => {
-  const b = await chromium.launch();
+  /* scroll bars are drawn, as on a real screen (headless Chromium hides them unless told not to), so the check that
+     Clavis draws none means something */
+  const b = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
   await mock.install(ctx);
   const p = await ctx.newPage();
@@ -162,6 +164,21 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     ok(await p.evaluate(() => getComputedStyle(document.documentElement).fontSize === '20.16px'), 'Largest text makes everything larger');
     await p.click('.sheet .key:has-text("Standard") >> nth=0'); await p.keyboard.press('Escape');
     await p.click('#fab-dress'); ok(await p.evaluate(() => document.documentElement.getAttribute('data-dress') === 'day'), 'the moon key returns to day');
+  });
+
+  await step('no scroll bar anywhere, and everything still scrolls (the owner’s rule for every app)', async () => {
+    await p.click('.brand'); await search('lantern'); await p.waitForSelector('#rlist .res', { timeout: 15000 });
+    await p.click('#bar-display'); await p.waitForSelector('.sheet .opt'); await p.click('#set-all');
+    const sheet = await p.$eval('.sheet .sb', e => { const before = e.scrollTop; e.scrollTop = 400; return { gutter: e.offsetWidth - e.clientWidth, tall: e.scrollHeight > e.clientHeight, moved: e.scrollTop > before }; });
+    ok(sheet.tall && sheet.gutter === 0, 'the Display sheet draws no scroll bar (' + sheet.gutter + 'px)');
+    ok(sheet.moved, 'the Display sheet still scrolls');
+    await p.keyboard.press('Escape');
+    const page = await p.evaluate(() => { const s = document.scrollingElement; const before = s.scrollTop; window.scrollTo(0, 300);
+      return { gutter: window.innerWidth - document.documentElement.clientWidth, moved: s.scrollTop > before, rule: getComputedStyle(document.documentElement).scrollbarWidth }; });
+    ok(page.gutter === 0 && page.rule === 'none', 'the page draws no scroll bar (' + page.gutter + 'px, ' + page.rule + ')');
+    ok(page.moved, 'the page still scrolls');
+    ok(await p.evaluate(() => { const el = document.querySelector('.tc-el') || document.body; return getComputedStyle(el).scrollbarWidth === 'none'; }), 'the shared thoughts panel is held to the rule too');
+    await p.evaluate(() => window.scrollTo(0, 0));
   });
 
   await step('the supports: thoughts, quiet screen, the Clepsydra, the tour', async () => {

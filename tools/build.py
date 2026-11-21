@@ -69,14 +69,17 @@ def no_close(js):
 
 
 def icons():
-    """The icons the website and the installed web app use, from the seal at 1024 pixels: on nothing for the tab, the
-    bookmarks and an installed app that keeps its icon's shape, and on a white square where a device fills a square."""
+    """The icons the website and the installed web app use: the mark (the seal without its lettering) for the tab, where
+    letters would be too small to read, and the whole seal at 1024 pixels for the rest, on nothing for the bookmarks and
+    an installed app that keeps its icon's shape, and on a white square where a device fills a square."""
     from PIL import Image
     out = os.path.join(HERE, "icons")
     os.makedirs(out, exist_ok=True)
     day = Image.open(os.path.join(HERE, "art", "seal", "1024", "seal-day.png")).convert("RGBA")
     night = Image.open(os.path.join(HERE, "art", "seal", "1024", "seal-night.png")).convert("RGBA")
-    for name, im, px in (("seal-32.png", day, 32), ("seal-night-32.png", night, 32), ("seal-192.png", day, 192), ("seal-night-192.png", night, 192), ("seal-512.png", day, 512)):
+    mark_day = Image.open(os.path.join(HERE, "art", "seal", "128", "seal-day.png")).convert("RGBA")
+    mark_night = Image.open(os.path.join(HERE, "art", "seal", "128", "seal-night.png")).convert("RGBA")
+    for name, im, px in (("seal-32.png", mark_day, 32), ("seal-night-32.png", mark_night, 32), ("seal-192.png", day, 192), ("seal-night-192.png", night, 192), ("seal-512.png", day, 512)):
         im.resize((px, px), Image.LANCZOS).save(os.path.join(out, name))
     for name, px, pad in (("seal-maskable-512.png", 512, .14), ("apple-touch-icon.png", 180, .06)):
         sq = Image.new("RGBA", (px, px), (255, 255, 255, 255))
@@ -94,9 +97,11 @@ def build():
     art = os.path.join(HERE, "art", "seal")
     def uri(path, mime):
         return "data:%s;base64,%s" % (mime, base64.b64encode(open(path, "rb").read()).decode())
-    seal = {}
+    sys.path.insert(0, os.path.join(HERE, "tools"))
+    import clavis_seal
+    seal = {"layers": list(clavis_seal.LAYERS)}
     for dress in ("day", "night"):
-        seal[dress] = {part: uri(os.path.join(art, f"{part}-{dress}.webp"), "image/webp") for part in ("plate", "rays", "keys", "book", "gem")}
+        seal[dress] = {part: uri(os.path.join(art, f"{part}-{dress}.webp"), "image/webp") for part in clavis_seal.LAYERS}
         seal[dress]["small"] = uri(os.path.join(art, "128", f"seal-{dress}.webp"), "image/webp")
     icon_day = uri(os.path.join(HERE, "icons", "seal-32.png"), "image/png")
     icon_night = uri(os.path.join(HERE, "icons", "seal-night-32.png"), "image/png")

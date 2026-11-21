@@ -150,7 +150,7 @@ UI.results=function(m,p,g){var mode=p.m==="scholarly"?"scholarly":"everyday",q=p
   var tabs=h("div.tabs",{role:"tablist","aria-label":T("Kinds of result","Types de résultat")}),all=LV.search.TABS[mode],shown=mode==="everyday"?all.filter(function(t){return LV.S.tabs.indexOf(t.id)>=0||t.id===tab.id||t.id==="library";}):all;
   shown.forEach(function(t){var a=h("button.tab",{role:"tab",type:"button","aria-selected":t.id===tab.id?"true":"false",id:"tab-"+t.id,on:{click:function(){var np=Object.assign({},p,{t:t.id,p:1});LV.go("search",np);}}},[h("span",{"aria-hidden":"true",text:t.ico}),T(t.name[0],t.name[1])]);tabs.appendChild(a);});
   var rest=all.filter(function(t){return shown.indexOf(t)<0;});
-  if(rest.length){var sel=h("select.field",{"aria-label":T("More kinds of result","Plus de types de résultat"),style:{width:"auto","border-radius":"10px","font-size":".82rem","font-weight":"600",padding:".35rem .7rem"},
+  if(rest.length){var sel=h("select.field",{"aria-label":T("More kinds of result","Plus de types de résultat"),style:{width:"auto"},
     on:{change:function(){if(sel.value)LV.go("search",Object.assign({},p,{t:sel.value,p:1}));}}},[h("option",{value:"",text:T("More…","Plus…")})].concat(rest.map(function(t){return h("option",{value:t.id,text:t.ico+" "+T(t.name[0],t.name[1])});})));tabs.appendChild(sel);}
   head.appendChild(tabs);
   if(mode==="scholarly"&&tab.scholar)head.appendChild(UI.filters(p));
