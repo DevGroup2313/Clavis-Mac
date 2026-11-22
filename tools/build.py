@@ -96,6 +96,9 @@ def build():
     # the build number the app shows (About) is the one in app.json, never a number left in the source
     build_no = str(json.load(open(os.path.join(HERE, "app.json"), encoding="utf-8"))["pass"])
     scripts = re.sub(r'BUILD:"\d+"', f'BUILD:"{build_no}"', scripts, count=1)
+    # build 105: the page also names its build number in its head (<meta name="version">), where Ingenium's Fabrica and its app
+    # library read an app's number, so Fabrica's test says "build 105" and sees each build move forward. Her words (22 November
+    # 2026): "I want you to add the build number to Clavis so that there are no issues with Fabrica's tests."
     icons()
     art = os.path.join(HERE, "art", "seal")
     def uri(path, mime):
@@ -123,6 +126,7 @@ if(d==="auto")d=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").ma
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Clavis</title>
+<meta name="version" content="{build_no}">
 <meta name="description" content="Clavis, the Offline Project's search engine: the open web and the scholarly record online, everything you keep offline. No AI, no adverts, no tracking.">
 <meta name="theme-color" content="#f5f2ea">
 <meta name="color-scheme" content="light dark">

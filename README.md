@@ -57,6 +57,8 @@ Every app keeps its library on the device it runs on (on a Mac in `~/Library/App
 
 - `src/` holds the sources. `python3 -I tools/build.py` writes `clavis.html` (the whole app in one file: its fonts,
   dictionary, word list, citation engine and styles, PDF reader and seal are inside it), `sw.js` and `icons/`.
+- The page names its build number in its head, `<meta name="version" content="105">` (from `app.json`'s `pass`, since
+  build 105), where Ingenium's Fabrica and its app library read an app's number, so Fabrica's test sees each build move forward.
 - `python3 -I tools/seal_art.py` draws the seal from `tools/clavis_seal.py`: its four layers (the plate with its name
   and date, the rays, the gold key, the star in its bow) for the page, the whole seal at 1024 px for the app icons, and
   the mark (the seal without its lettering, its key drawn bold) at 128 px for the bar, the browser tab and the smallest
