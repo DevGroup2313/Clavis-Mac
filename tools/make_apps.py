@@ -81,7 +81,7 @@ def icons(seal, out_dir, written, mark=None):
     p = os.path.join(out_dir, "app.ico")
     big.resize((256, 256), Image.LANCZOS).save(p, format="ICO", sizes=[(px, px) for px, _ in ico],
                                                append_images=[src.resize((px, px), Image.LANCZOS) for px, src in ico[:-1]]); res["ico"] = p
-    sq = Image.new("RGBA", (1024, 1024), (255, 255, 255, 255))
+    sq = Image.new("RGBA", (1024, 1024), (251, 250, 245, 255))  # build 110: on Clavis's Ivory
     inner = big.resize((940, 940), Image.LANCZOS)
     sq.alpha_composite(inner, (42, 42))
     p = os.path.join(out_dir, "ios-1024.png"); sq.convert("RGB").save(p); res["ios"] = p

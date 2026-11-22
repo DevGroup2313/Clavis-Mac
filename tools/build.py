@@ -21,7 +21,7 @@ SHARED = os.path.join(HERE, "shared")
 VENDOR = os.path.join(HERE, "vendor")
 CARRIED = ["wordnet-lex.txt", "scowl-words.txt", "citeproc.js", "pdf.min.js", "pdf.worker.min.js", "csl.json", "fontes.html"]
 
-SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "seal3d.js", "support.js", "side.js", "schedae.js", "edit.js", "dropdown.js", "fontes.js", "panels_lang.js", "app.js"]
+SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "seal3d.js", "seal_options.js", "support.js", "side.js", "schedae.js", "edit.js", "dropdown.js", "fontes.js", "panels_lang.js", "app.js"]
 FACES = [  # family, file, weight, style
     ("Clavis Cormorant", "cormorant-500.woff2", 500, "normal"),
     ("Clavis Cormorant", "cormorant-500i.woff2", 500, "italic"),
@@ -75,14 +75,15 @@ def icons():
     from PIL import Image
     out = os.path.join(HERE, "icons")
     os.makedirs(out, exist_ok=True)
-    day = Image.open(os.path.join(HERE, "art", "seal", "1024", "seal-day.png")).convert("RGBA")
-    night = Image.open(os.path.join(HERE, "art", "seal", "1024", "seal-night.png")).convert("RGBA")
-    mark_day = Image.open(os.path.join(HERE, "art", "seal", "128", "seal-day.png")).convert("RGBA")
-    mark_night = Image.open(os.path.join(HERE, "art", "seal", "128", "seal-night.png")).convert("RGBA")
+    # build 110: Clavis's logo is the astrolabe (her choice, 22 November 2026), drawn by tools/logo_art.js from the app's own layers
+    day = Image.open(os.path.join(HERE, "art", "logo", "1024", "astrolabe-day.png")).convert("RGBA")
+    night = Image.open(os.path.join(HERE, "art", "logo", "1024", "astrolabe-night.png")).convert("RGBA")
+    mark_day = Image.open(os.path.join(HERE, "art", "logo", "128", "astrolabe-day.png")).convert("RGBA")
+    mark_night = Image.open(os.path.join(HERE, "art", "logo", "128", "astrolabe-night.png")).convert("RGBA")
     for name, im, px in (("seal-32.png", mark_day, 32), ("seal-night-32.png", mark_night, 32), ("seal-192.png", day, 192), ("seal-night-192.png", night, 192), ("seal-512.png", day, 512)):
         im.resize((px, px), Image.LANCZOS).save(os.path.join(out, name))
     for name, px, pad in (("seal-maskable-512.png", 512, .14), ("apple-touch-icon.png", 180, .06)):
-        sq = Image.new("RGBA", (px, px), (255, 255, 255, 255))
+        sq = Image.new("RGBA", (px, px), (251, 250, 245, 255))  # build 110: on Clavis's Ivory, where a device fills a square
         inner = round(px * (1 - 2 * pad))
         sq.alpha_composite(day.resize((inner, inner), Image.LANCZOS), ((px - inner) // 2, (px - inner) // 2))
         sq.convert("RGB").save(os.path.join(out, name))

@@ -50,6 +50,8 @@ function glow(P,strong){an(P.glow,[{opacity:0,transform:"scale(.82)"},{opacity:s
 /* the button: it lifts under a mouse, sinks while pressed, knocks and ripples when let go, and each press plays a flourish */
 function wire(w){var busy=false,again=false,last="",count=0;
   function play(){var P=parts(w);if(still()){glow(P,false);return;}busy=true;count++;
+    var O=w.__opt&&LV.sealOpts&&LV.sealOpts[w.__opt];
+    if(O&&O.press){glow(P,true);if(count%7===0)try{FL.hop(P);}catch(e){}O.press(w,function(){busy=false;if(again){again=false;play();}});return;}
     var name=count%7===0?"grand":(function(){var c=ORDER.filter(function(n){return n!==last;});return c[Math.floor(Math.random()*c.length)];})();
     last=name;w.setAttribute("data-flourish",name);try{FL[name](P,Math.random()<.5?-1:1);}catch(e){}
     glow(P,name==="beat"||name==="grand");if(name!=="pulse"&&name!=="grand")ripple(P,0);
@@ -77,6 +79,8 @@ UI.seal=function(cls){cls=cls||"seal-mini";
   function apply(){raf=0;w.style.setProperty("--ry",(tx*8).toFixed(2)+"deg");w.style.setProperty("--rx",(-ty*8).toFixed(2)+"deg");w.classList.add("s3-live");}
   function leave(){w.classList.remove("s3-live");w.style.removeProperty("--rx");w.style.removeProperty("--ry");}
   setTimeout(function(){var zone=w.closest(".door-card,.home,.sheet")||w;zone.addEventListener("pointermove",move);zone.addEventListener("pointerleave",leave);},0);
+  /* build 110 preview: the seal can wear one of the options in src/seal_options.js, chosen in Display */
+  if(LV.S.seal&&LV.S.seal!=="coin"&&LV.dressSeal)LV.dressSeal(w,LV.S.seal);
   wire(w);
   return w;};
 /* build 108: a card leans a little toward the pointer, as the family's cards do (Home's two); clavis.css lifts it */
@@ -88,6 +92,6 @@ UI.lean=function(c){if(!c||c.__lean)return c;c.__lean=1;
   c.addEventListener("pointerleave",function(){c.classList.remove("lean-live");c.style.removeProperty("--tx");c.style.removeProperty("--ty");});
   return c;};
 /* day and night: each picture follows */
-LV.on("dress",function(){LV.qsa('[data-seal="auto"]').forEach(function(s){
+LV.on("dress",function(){LV.qsa('[data-seal="auto"]').forEach(function(s){if(s.__opt)return;
   LV.qsa("img.s3-l",s).forEach(function(im){var m=/\bs3-l s3-([a-z]+)/.exec(im.className);if(m)im.src=src(m[1]);});});});
 })();

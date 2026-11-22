@@ -86,6 +86,19 @@ Every app keeps its library on the device it runs on (on a Mac in `~/Library/App
   welcome door back after its flourish, from any page. The Mac and Windows apps open at the size their window was last closed at
   (`window.json` beside the library; `platforms/desktop/app.py`), and each Mac and Windows build resizes the real window, closes it,
   opens it again and checks it opens at that size. `tests/t_smoke.js` checks Home, the keys' edge, the paper, About and the door.
+- Build 110 (her choices and words, 22 November 2026): Clavis's logo is the astrolabe ("I choose the astrolabe 3D design for the logo of
+  the Clavis app"), the scholar's instrument for finding one's way, drawn as an object and not a plate: hung from its ring by a pierced
+  Gothic throne, the hours in Roman numerals on its gold limb, an engraved plate, an openwork rete, and the slim gold key laid across as
+  its rule. Under the pointer it sways a little on its ring; pressed, it swings, the rete turns a quarter, and the key settles on the
+  present hour. The catalogue cabinet (onyx lacquer and brass, nine drawers A to Z, the middle one labelled CLAVIS) is kept as the second
+  choice ("kept as backup for the logo"), in Display, Look, Logo. `src/seal_options.js` draws both; `node tools/logo_art.js` lays the
+  astrolabe flat at 1024 and 128 pixels by day and by night (`art/logo/`), from which `tools/build.py` makes the browser tab's icon, the
+  home-screen icon and the web app's icons (on Clavis's Ivory where a square is filled) and `tools/make_apps.py` the Mac, Windows, Fire
+  tablet and iPhone icons. The Fontes key is a Clavis key carrying the Fontes fountain in Fontes's teal ("keep the generic design of the
+  Fontes buttons ... but still add the Fontes app symbol"). The search card on Home rises on its edge under the pointer as the keys do
+  ("I also want the search area card to be animated on hover as well to match the buttons"), and the results page's search box too. The
+  header is laid out as Inkwell's: the logo larger, the name beside it and centred on it, and under the name the date in Latin capitals
+  and the version ("I want it to look proper like Inkwell's and Ingenium's headers").
 - `python3 -I tools/seal_art.py` draws the seal from `tools/clavis_seal.py`: its four layers (the plate with its name
   and date, the rays, the gold key, the star in its bow) for the page, the whole seal at 1024 px for the app icons, and
   the mark (the seal without its lettering, its key drawn bold) at 128 px for the bar, the browser tab and the smallest

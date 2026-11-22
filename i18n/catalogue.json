@@ -677,6 +677,15 @@
 "bare": true
 },
 {
+"en": "Astrolabe",
+"fr": "Astrolabe",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Astwolab"
+},
+{
 "en": "Author",
 "fr": "Auteur",
 "where": [
@@ -947,6 +956,15 @@
 "bare": true
 },
 {
+"en": "Catalogue cabinet",
+"fr": "Meuble à fiches",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Kabinè katalòg"
+},
+{
 "en": "Catch a thought",
 "fr": "Saisir une pensée",
 "where": [
@@ -1126,6 +1144,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Clavis's logo is the astrolabe, the scholar's instrument for finding one's way. The catalogue cabinet, a library's first search engine, is kept as a second choice.",
+"fr": "Le logo de Clavis est l’astrolabe, l’instrument du savant pour trouver son chemin. Le meuble à fiches, premier moteur de recherche des bibliothèques, est gardé comme second choix.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Logo Clavis se astwolab la, zouti savan an pou jwenn wout li. Kabinè katalòg la, premye motè rechèch bibliyotèk yo, rete kòm dezyèm chwa."
 },
 {
 "en": "Clavis, home",
@@ -2208,7 +2235,7 @@
 "en": "Fontes: the well of sources",
 "fr": "Fontes : le puits des sources",
 "where": [
-"ui.js"
+"fontes.js"
 ],
 "kind": "line",
 "ht": "Fontes: pi sous yo"
@@ -3183,6 +3210,15 @@
 ],
 "kind": "line",
 "ht": "Kont a rebou an dirèk"
+},
+{
+"en": "Logo",
+"fr": "Logo",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Logo"
 },
 {
 "en": "Long break",

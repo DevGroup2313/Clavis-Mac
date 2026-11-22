@@ -70,6 +70,24 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await p.keyboard.press('Escape'); await p.waitForTimeout(200); ok(!(await p.$('#door')), 'Esc closes it again');
   });
 
+  /* build 110 (her words, 22 November 2026): the astrolabe is Clavis's logo, the catalogue cabinet its second choice; the Fontes key is a
+     Clavis key with Fontes's own symbol; the search card rises on its edge under the pointer */
+  await step('build 110: the astrolabe, the Fontes key, the search card', async () => {
+    ok(await p.$eval('#bar-seal', e => e.classList.contains('sopt-instrument') && !!e.querySelector('.so-rete') && !!e.querySelector('.so-rule')), 'the bar wears the astrolabe, its rete and its rule');
+    ok(await p.$eval('#bar-fontes', e => e.classList.contains('key') && !!e.querySelector('.fontes-mark svg')), 'the Fontes key is a Clavis key carrying Fontes\u2019s symbol');
+    const d = await p.$eval('.drawer', e => e.getBoundingClientRect()); await p.mouse.move(d.x + d.width * .5, d.y + d.height * .8); await p.waitForTimeout(450);
+    ok(await p.$eval('.drawer', e => /matrix\(1, 0, 0, 1, 0, -3\)/.test(getComputedStyle(e).transform)), 'the search card rises on its edge under the pointer');
+    await p.mouse.move(2, 880);
+    const r0 = await p.$eval('#bar-seal .sd-k', e => e.getAttribute('transform'));
+    await p.evaluate(() => { const s = document.getElementById('bar-seal'); s.__noDoor = 1; });
+    await p.click('#bar-seal'); await p.waitForTimeout(2200);
+    ok(await p.$eval('#bar-seal .sd-k', (e, r0) => e.getAttribute('transform') !== r0, r0), 'pressed, the key laid across the astrolabe sweeps to a new hour');
+    if (await p.$('#door')) { await p.keyboard.press('Escape'); await p.waitForTimeout(250); }
+    await p.evaluate(() => { LV.set('seal', 'cabinet'); LV.ui.bar(); });
+    ok(await p.$eval('#bar-seal', e => e.classList.contains('sopt-cabinet') && !!e.querySelector('.cb-d')), 'Display can wear the catalogue cabinet instead');
+    await p.evaluate(() => { LV.set('seal', 'instrument'); LV.ui.bar(); });
+  });
+
   await step('everyday search: All', async () => {
     await search('lantern'); await p.waitForSelector('#rlist .res', { timeout: 15000 });
     const n = await p.$$eval('#rlist .res', l => l.length); ok(n >= 5, 'results are listed (' + n + ')');

@@ -98,6 +98,14 @@ F.toSource=function(x){var type=TYPE[x.type]||(x.kind==="book"?"book":x.kind==="
     publisher:String(x.publisher||(x.book&&x.book.publisher)||""),volume:String(x.volume||""),issue:String(x.issue||""),year:y,pages:String(x.pages||""),url:url,
     accessed:type==="website"?new Date().toISOString().slice(0,10):"",tags:"clavis",notes:""};
   return s;};
+/* build 110: the Fontes key in the bar is one of Clavis's own keys, with Fontes's own symbol (the fountain the family's Fontes button
+   carries, in Fontes's teal) before its name. Her words (22 November 2026): first "I want the Fontes button to be given its proper symbols
+   and design instead of the generic one", then, of the family's ivory jewel in Clavis's bar, "keep the generic design of the Fontes
+   buttons so the button don't look foreign and weird on the top bar but still add the Fontes app symbol so that it still signals the
+   Fontes app and looks like a nice merge of the two looks". */
+F.SYMBOL='<svg class="fontes-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19h14"/><path d="M8.2 19c0-2.9 1.5-4.9 3.8-6.2 2.3 1.3 3.8 3.3 3.8 6.2"/><path d="M12 12.8V5"/><path d="M9.5 7.5C10.1 6.4 11 5.5 12 5c1 .5 1.9 1.4 2.5 2.5"/></svg>';
+F.key=function(cls,attrs){var b=UI.key("Fontes",function(){F.open();},"small fontes-key"+(cls?" "+cls:""),Object.assign({title:T("Fontes: the well of sources","Fontes : le puits des sources","Fontes: pi sous yo")},attrs||{}));
+  var ic=document.createElement("span");ic.className="fontes-mark";ic.innerHTML=F.SYMBOL;b.insertBefore(ic,b.firstChild);return b;};
 function same(a,b){var k=function(s){return LV.fold(String(s.title||"")).replace(/[^a-z0-9]/g,"")+"|"+String(s.year||"");};return k(a)===k(b);}
 F.add=function(works){works=Array.isArray(works)?works:[works];var a=list(),added=0,had=0;
   works.forEach(function(x){var s=F.toSource(x);if(!s.title)return;if(a.some(function(o){return same(o,s);})){had++;return;}a.push(s);added++;});

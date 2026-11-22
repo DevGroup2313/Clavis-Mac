@@ -961,3 +961,51 @@ html[data-dress="night"] .key,html[data-dress="night"] .dd-btn,html[data-dress="
 html[data-dress="night"] .key:hover,html[data-dress="night"] .dd-btn:hover{box-shadow:0 calc(var(--lip) + 2px) 0 var(--key-lip),0 calc(var(--lip) + 2px) 0 1px rgba(227,189,105,.16),var(--key-cast),var(--key-in)}
 html[data-dress="night"] .key.primary,html[data-dress="night"] .seg .key[aria-pressed="true"],html[data-dress="night"] .tab[aria-selected="true"]{box-shadow:0 var(--lip) 0 var(--prim-lip),var(--key-cast),inset 0 0 0 1px var(--prim-gilt),inset 0 1px 0 rgba(255,255,255,.3)}
 html[data-dress="night"] .key:active,html[data-dress="night"] .dd-btn:active{box-shadow:0 0 0 var(--key-lip),0 1px 2px rgba(0,0,0,.6),inset 0 2px 4px rgba(0,0,0,.5)}
+
+/* ============ build 110: the Fontes key, a Clavis key carrying Fontes's own symbol in Fontes's teal (src/fontes.js, F.key) ============ */
+.fontes-key .fontes-mark{display:inline-flex;color:#145671;margin:-1px .05rem 0 -.1rem}
+.fontes-key .fontes-ic{display:block}
+html[data-dress="night"] .fontes-key .fontes-mark{color:#8cc4d8}
+
+/* ============ build 110: the search card on Home rises on its edge under the pointer, as the keys do ============
+   Her words (22 November 2026): "I also want the search area card to be animated on hover as well to match the buttons." The drawer
+   front and its index tabs rise together, its gilt edge growing with them, so it never leaves its base and nothing brightens. */
+.drawer{transform:translateY(0);transition:transform calc(.2s * var(--dur)) cubic-bezier(.3,1.5,.6,1)}
+.dfront{transition:box-shadow calc(.2s * var(--dur)) ease}
+.drawer:hover{transform:translateY(-3px)}
+.drawer:hover .dfront{box-shadow:0 8px 0 var(--key-lip),0 16px 30px -12px rgba(var(--fam),.38),inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 6px var(--paper),inset 0 0 0 7px var(--gold-soft)}
+html[data-dress="night"] .drawer:hover .dfront{box-shadow:0 8px 0 #030304,0 8px 0 1px rgba(227,189,105,.14),0 18px 34px -12px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.05),inset 0 0 0 6px var(--paper),inset 0 0 0 7px var(--gold-soft)}
+html[data-motion="still"] .drawer,html[data-depth="flat"] .drawer{transform:none !important}
+/* the search box on the results page rises on its edge too */
+.rhead .qbox{box-shadow:0 3px 0 var(--key-lip),0 10px 24px -14px rgba(var(--fam),.42);transition:box-shadow calc(.18s * var(--dur)) ease,transform calc(.18s * var(--dur)) cubic-bezier(.3,1.5,.6,1),border-color .2s ease}
+.rhead .qbox:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--key-lip),0 14px 28px -14px rgba(var(--fam),.46)}
+.rhead .qbox:focus-within{border-color:rgba(184,134,47,.78)}
+html[data-dress="night"] .rhead .qbox{box-shadow:0 3px 0 #030304,0 3px 0 1px rgba(227,189,105,.14),0 10px 24px -14px rgba(0,0,0,.8)}
+html[data-dress="night"] .rhead .qbox:hover{box-shadow:0 5px 0 #030304,0 5px 0 1px rgba(227,189,105,.14),0 14px 28px -14px rgba(0,0,0,.85)}
+
+/* ============ build 110: Clavis's logo, the astrolabe, and its second choice, the catalogue cabinet (src/seal_options.js) ============ */
+.seal3d.sopt{--sb1:#5d5d69;--sb2:#2b2b33;--sb3:#0d0d10;--sf1:#fffdf8;--sf2:#f7f1e4;--sf3:#e8dec8;--sink:#1d1d23;--sdate:#8a6424;--sstar:#26262e}
+html[data-dress="night"] .seal3d.sopt{--sb1:#6a6a76;--sb2:#2c2c35;--sb3:#08080a;--sf1:#2c2c33;--sf2:#1f1f25;--sf3:#141418;--sink:#ecc977;--sdate:#d9b25e;--sstar:#fbe9b6}
+.seal3d .so-l{position:absolute;inset:0;display:block;pointer-events:none;transform:translateZ(calc(var(--z) * 1px * var(--dz,1)))}
+.seal3d .so-l svg{display:block;width:100%;height:100%;overflow:visible}
+.seal3d .so-l:not(.so-plate) svg{filter:drop-shadow(0 calc(1px + var(--z) * .06px) calc(1px + var(--z) * .08px) rgba(var(--fam),.28))}
+.seal-mini .so-l:not(.so-plate) svg{filter:drop-shadow(0 .5px .6px rgba(var(--fam),.3))}
+html[data-motion="full"] .seal3d.sopt .so-key,html[data-motion="full"] .seal3d.sopt .so-lens,html[data-motion="full"] .seal3d.sopt .so-rule{animation:s3Float 7s ease-in-out infinite}
+
+/* objects, not plates: no round cast shadow and no round ripple under them */
+.seal3d.sopt-free .s3-cast,.seal3d.sopt-free .s3-stamp{display:none}
+.seal3d.sopt-free .s3-glow{inset:-6%;border-radius:30%}
+.seal3d.sopt-free .so-l:not(.so-plate) svg{filter:drop-shadow(0 calc(1px + var(--z) * .05px) calc(1px + var(--z) * .07px) rgba(var(--fam),.3))}
+
+/* ============ build 110: the header, as Inkwell's and Ingenium's ============
+   Her words (22 November 2026): "I also don't like how high the Clavis title sits on the left side corner of the Home page and so
+   separated from the 3D logo button of the app ... I want it to look proper like Inkwell's and Ingenium's headers". The logo is larger,
+   the name stands right beside it, centred on it, and under the name the day's date in Latin capitals and the version, as Inkwell's. */
+.brandrow{gap:.7rem;align-items:center}
+.brandrow .seal-mini{width:2.75rem;height:2.75rem}
+.brand{padding:0;gap:0;align-items:center}
+.brand > span{display:flex;flex-direction:column;justify-content:center;gap:.28rem}
+.brand b{font-size:1.62rem;line-height:.95;letter-spacing:.012em}
+.brand small{font-family:var(--caps);font-weight:600;font-size:.6rem;letter-spacing:.3em;margin:0;line-height:1;white-space:nowrap}
+.bar{min-height:3.75rem}
+@media (max-width:720px){.brandrow .seal-mini{width:2.2rem;height:2.2rem}.brand b{font-size:1.3rem}}
