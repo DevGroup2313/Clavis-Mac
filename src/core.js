@@ -143,7 +143,7 @@ LV.dress=function(){var r=document.documentElement,S=LV.S,d=S.dress==="auto"?(mq
   r.lang=LV.lang();
   var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",d==="night"?"#0e0e11":d==="dusk"?"#e4dfd3":S.paper==="pearl"?"#f9f9f7":S.paper==="parchment"?"#f5f2ea":"#fbfaf5");
   /* the tab's icon follows the dress, as the family's do */
-  var ic=document.getElementById("lv-icon"),SL=window.LV_SEALS||{};if(ic){var want=d==="night"?SL.iconNight:SL.iconDay;if(want&&ic.getAttribute("href")!==want)ic.setAttribute("href",want);}
+  var ic=document.getElementById("lv-icon"),SL=window.LV_SEALS||{};if(ic){var want=/^https?:$/.test(location.protocol)&&!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?(d==="night"?"icons/seal-night-32.png":"icons/seal-32.png"):(d==="night"?SL.iconNight:SL.iconDay);  /* build 111: on the website, the icon file itself, which every browser (Safari too) reads for its tab */if(want&&ic.getAttribute("href")!==want)ic.setAttribute("href",want);}
   LV.emit("dress",d);};
 if(mqDark){var md=function(){if(LV.S.dress==="auto")LV.dress();};if(mqDark.addEventListener)mqDark.addEventListener("change",md);else if(mqDark.addListener)mqDark.addListener(md);}
 LV.perPage=function(){return LV.S.calmResults?Math.min(5,LV.S.perPage):LV.S.perPage;};

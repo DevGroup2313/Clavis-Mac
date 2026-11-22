@@ -440,7 +440,7 @@ class Api:
         return write_clipboard(text)
 
     def app_info(self):
-        return {"app": "Clavis", "build": "110", "shell": "desktop", "platform": sys.platform}
+        return {"app": "Clavis", "build": "111", "shell": "desktop", "platform": sys.platform}
 
 
 def skip_server_name_lookup():

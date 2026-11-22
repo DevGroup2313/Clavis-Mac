@@ -99,6 +99,13 @@ Every app keeps its library on the device it runs on (on a Mac in `~/Library/App
   ("I also want the search area card to be animated on hover as well to match the buttons"), and the results page's search box too. The
   header is laid out as Inkwell's: the logo larger, the name beside it and centred on it, and under the name the date in Latin capitals
   and the version ("I want it to look proper like Inkwell's and Ingenium's headers").
+- Build 111 (approved on her previews, 22 November 2026): Home's catalogue cards keep their look (the ivory index card, its gilt tab and
+  red ruled line) and stand in a real stack of three; under the pointer the card rises and leans and the two behind fan out; pressed, it
+  settles. Their keys are entries on the card's own ruled lines, as a catalogue card's "see also" lines are, in the serif with a small gilt
+  pointer; a line lifts a little under the pointer and presses into the card (her words: "with the buttons worked into the folders in the
+  design", and of gold plates tried first, "gaudy and overdone"). The drawer's index tabs and the results page's tabs stand on an edge of
+  their own and rise under the pointer. The Fontes key in Schedae carries Fontes's fountain. The website's copy (`Offline-project-forest/
+  clavis/`) is written again, with the astrolabe's icons and the web app's manifest.
 - `python3 -I tools/seal_art.py` draws the seal from `tools/clavis_seal.py`: its four layers (the plate with its name
   and date, the rays, the gold key, the star in its bow) for the page, the whole seal at 1024 px for the app icons, and
   the mark (the seal without its lettering, its key drawn bold) at 128 px for the bar, the browser tab and the smallest

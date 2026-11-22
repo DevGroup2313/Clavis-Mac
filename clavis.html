@@ -2,13 +2,13 @@
 <!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. No copying, adaptation,
      redistribution, reverse engineering or commercial use without the author's written permission. The parts carried
      inside under their own licences (WordNet, SCOWL, citeproc-js, the CSL styles, PDF.js and the fonts) keep them; see
-     the vendor and fonts folders. Build 366c692c40. -->
+     the vendor and fonts folders. Build f25065515e. -->
 <html lang="en" data-dress="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Clavis</title>
-<meta name="version" content="110">
+<meta name="version" content="111">
 <meta name="description" content="Clavis, the Offline Project's search engine: the open web and the scholarly record online, everything you keep offline. No AI, no adverts, no tracking.">
 <meta name="theme-color" content="#f5f2ea">
 <meta name="color-scheme" content="light dark">
@@ -1040,6 +1040,64 @@ html[data-motion="full"] .seal3d.sopt .so-key,html[data-motion="full"] .seal3d.s
 .brand small{font-family:var(--caps);font-weight:600;font-size:.6rem;letter-spacing:.3em;margin:0;line-height:1;white-space:nowrap}
 .bar{min-height:3.75rem}
 @media (max-width:720px){.brandrow .seal-mini{width:2.2rem;height:2.2rem}.brand b{font-size:1.3rem}}
+
+/* ============ build 111: the catalogue's cards deepened, and the tabs standing in depth ============
+   Her words (22 November 2026): "I want Clavis' 3D folders to be animated ... I don't want these surfaces to be flat and rigid with no
+   movement, they look painted on", then, of a folder redesign: "I prefer the way they looked before but with the 3D look deepened and the
+   animations added ... with the buttons worked into the folders in the design because they look odd placed on them as just regular
+   buttons". So each card keeps its look (the ivory index card, its gilt tab, its red ruled line) and stands in a real stack: two more
+   cards behind it, each with its own edge and shadow; under the pointer the card rises and leans toward it and the two behind fan out;
+   pressed, it settles back. Its keys are brass label plates set into a rail at its foot, as the drawer's A to Z plate is. */
+.icard.deep{padding:0;border:0;background:none;box-shadow:none;transform:perspective(1100px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg)) translateY(var(--fr,0px));
+  transition:transform .5s cubic-bezier(.34,1.45,.64,1);transform-style:preserve-3d}
+.icard.deep::before,.icard.deep::after{display:none}
+.icard.deep .ic-back,.icard.deep .ic-face{border-radius:4px 14px 14px 14px}
+.icard.deep .ic-back{position:absolute;inset:0;background:linear-gradient(180deg,var(--paper-2),var(--paper-3));border:1px solid var(--hair-2);
+  box-shadow:0 2px 0 var(--wall),0 8px 16px -10px rgba(var(--fam),.3);transition:transform .5s cubic-bezier(.34,1.45,.64,1)}
+.icard.deep .ic-back.b1{transform:translate(6px,6px) rotate(.6deg)}
+.icard.deep .ic-back.b2{transform:translate(11px,11px) rotate(-.4deg);background:linear-gradient(180deg,var(--paper-3),var(--bg-2))}
+.icard.deep .ic-face{position:relative;z-index:2;min-height:100%;padding:1.35rem 1.2rem 1rem;background:linear-gradient(180deg,var(--paper),var(--paper-2));
+  border:1px solid var(--hair-2);box-shadow:0 3px 0 var(--wall),0 12px 24px -12px rgba(var(--fam),.34),inset 0 1px 0 rgba(255,255,255,.9);
+  display:flex;flex-direction:column;transition:box-shadow .35s ease}
+html[data-dress="night"] .icard.deep .ic-face{box-shadow:0 3px 0 #030304,0 14px 28px -12px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04)}
+html[data-dress="night"] .icard.deep .ic-back{box-shadow:0 2px 0 #030304,0 8px 16px -10px rgba(0,0,0,.7)}
+.icard.deep .itab{background:var(--paper)}
+.icard.deep:hover{--fr:-5px}
+.icard.deep:hover .ic-back.b1{transform:translate(9px,3px) rotate(2.2deg)}
+.icard.deep:hover .ic-back.b2{transform:translate(17px,7px) rotate(4.2deg)}
+.icard.deep:hover .ic-face{box-shadow:0 3px 0 var(--wall),0 22px 34px -14px rgba(var(--fam),.42),inset 0 1px 0 rgba(255,255,255,.9)}
+.icard.deep:active{--fr:-1px;transition-duration:.1s}
+.icard.deep.lean-live{transition:transform .12s ease-out}
+html[data-motion="still"] .icard.deep,html[data-motion="still"] .icard.deep *{transition:none !important}
+/* the card's keys are entries written on its own ruled lines, as a catalogue card's "see also" lines are (her words, 22 November 2026, of
+   gold plates tried first: "gaudy and overdone ... not at all subtle"): in the serif, with a small gilt pointer; under the pointer a line
+   lifts a little off the card on a fine edge and its pointer moves on; pressed, it presses into the card. */
+.icard.deep .acts{margin-top:auto;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border-top:1px solid var(--frule-c,rgba(150,60,40,.18))}
+.icard.deep .acts .key{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;gap:.5rem;cursor:pointer;width:100%;
+  padding:.5rem .55rem .48rem .4rem;font-family:var(--serif);font-size:1.06rem;font-weight:600;letter-spacing:.005em;color:var(--accent-edge);
+  border-bottom:1px solid rgba(70,110,160,.16);border-radius:4px;background:transparent;
+  transition:transform calc(.18s * var(--dur)) cubic-bezier(.3,1.5,.6,1),box-shadow calc(.18s * var(--dur)) ease,background-color .18s ease}
+html[data-dress="night"] .icard.deep .acts .key{color:var(--ink);border-bottom-color:rgba(240,220,170,.1)}
+.icard.deep .acts .key::before{content:"\203A";font-family:var(--serif);font-size:1.25rem;line-height:1;color:var(--gold-ink);width:.7rem;transition:transform calc(.2s * var(--dur)) ease}
+html[data-dress="night"] .icard.deep .acts .key::before{color:var(--gold)}
+.icard.deep .acts .key:hover{transform:translateY(-2px);background:var(--paper);box-shadow:0 2px 0 rgba(150,116,52,.35),0 6px 10px -6px rgba(var(--fam),.35)}
+.icard.deep .acts .key:hover::before{transform:translateX(3px)}
+.icard.deep .acts .key:active{transform:translateY(1px);box-shadow:inset 0 2px 3px rgba(var(--fam),.12);transition-duration:.05s}
+.icard.deep .acts .key:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.icard.deep .acts .key .fontes-mark{color:#145671;margin:0}
+html[data-dress="night"] .icard.deep .acts .key .fontes-mark{color:#8cc4d8}
+.icard.deep .acts .key.gold{color:var(--gold-ink)}
+html[data-dress="night"] .icard.deep .acts .key.gold{color:var(--gold)}
+/* the drawer's index tabs stand on an edge and rise under the pointer */
+.dtab{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 -2px 0 var(--key-lip),0 -4px 10px -6px rgba(var(--fam),.3)}
+.dtab:hover{transform:translateY(-.08rem);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 -3px 0 var(--key-lip),0 -6px 12px -6px rgba(var(--fam),.34)}
+.dtab[aria-pressed="true"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 -2px 0 var(--key-lip),0 -3px 8px -6px rgba(var(--fam),.35)}
+/* the results page's tabs: raised capsules on their own edge, as the keys are */
+.tab{border:1px solid transparent;transform:translateY(0);transition:transform calc(.14s * var(--dur)) cubic-bezier(.3,1.5,.6,1),box-shadow calc(.14s * var(--dur)) ease,background-color .16s ease}
+.tab:not([aria-selected="true"]){background:var(--key-face);border-color:var(--key-line);box-shadow:0 3px 0 var(--key-lip),var(--key-cast),var(--key-in);color:var(--ink-2)}
+.tab:not([aria-selected="true"]):hover{background:var(--key-face);transform:translateY(-2px);box-shadow:0 5px 0 var(--key-lip),var(--key-cast),var(--key-in);color:var(--ink)}
+.tab:active{transform:translateY(3px);box-shadow:0 0 0 var(--key-lip),inset 0 2px 4px rgba(var(--fam),.16)}
+html[data-depth="flat"] .icard.folder .f-paper{display:none}
 </style>
 </head>
 <body>
@@ -2630,7 +2688,7 @@ window.LV_PANELS={
    browser's own Back key always goes back one step. Nothing here sends anything anywhere by itself. */
 (function(){
 "use strict";
-var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"110",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
+var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"111",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
 LV.SEAL_DAY=(window.LV_SEALS||{}).day||"";LV.SEAL_NIGHT=(window.LV_SEALS||{}).night||"";
 
 /* ---------- words: English, French and Haitian Creole ----------
@@ -2769,7 +2827,7 @@ LV.dress=function(){var r=document.documentElement,S=LV.S,d=S.dress==="auto"?(mq
   r.lang=LV.lang();
   var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",d==="night"?"#0e0e11":d==="dusk"?"#e4dfd3":S.paper==="pearl"?"#f9f9f7":S.paper==="parchment"?"#f5f2ea":"#fbfaf5");
   /* the tab's icon follows the dress, as the family's do */
-  var ic=document.getElementById("lv-icon"),SL=window.LV_SEALS||{};if(ic){var want=d==="night"?SL.iconNight:SL.iconDay;if(want&&ic.getAttribute("href")!==want)ic.setAttribute("href",want);}
+  var ic=document.getElementById("lv-icon"),SL=window.LV_SEALS||{};if(ic){var want=/^https?:$/.test(location.protocol)&&!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?(d==="night"?"icons/seal-night-32.png":"icons/seal-32.png"):(d==="night"?SL.iconNight:SL.iconDay);  /* build 111: on the website, the icon file itself, which every browser (Safari too) reads for its tab */if(want&&ic.getAttribute("href")!==want)ic.setAttribute("href",want);}
   LV.emit("dress",d);};
 if(mqDark){var md=function(){if(LV.S.dress==="auto")LV.dress();};if(mqDark.addEventListener)mqDark.addEventListener("change",md);else if(mqDark.addListener)mqDark.addListener(md);}
 LV.perPage=function(){return LV.S.calmResults?Math.min(5,LV.S.perPage):LV.S.perPage;};
@@ -3896,7 +3954,11 @@ UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home.h109");m.appendChild(v
     h("p.qhint",{text:LV.online()?T("Press / to search from anywhere. Nothing you keep leaves this device.","Appuyez sur / pour chercher de partout. Rien de ce que vous gardez ne quitte cet appareil.")
       :T("No connection: Clavis searches what this device keeps.","Pas de connexion : Clavis cherche dans ce que cet appareil garde.")})]);
   v.appendChild(h("div.drawer",null,[tabs,front]));
-  function card(tab,kids,attrs){return h("div.icard",attrs||null,[h("span.itab",{text:tab}),h("div.rl")].concat(kids));}
+  /* build 111: the catalogue's cards as before, deepened (her words, 22 November 2026: "I prefer the way they looked before but with the 3D
+     look deepened and the animations added ... with the buttons worked into the folders in the design"): two more cards stand behind each
+     one and fan out under the pointer as the card rises and leans; its keys are brass label plates set into its foot */
+  function card(tab,kids,attrs){return h("div.icard.deep",attrs||null,[h("span.ic-back.b2",{"aria-hidden":"true"}),h("span.ic-back.b1",{"aria-hidden":"true"}),
+    h("div.ic-face",null,[h("span.itab",{text:tab}),h("div.rl")].concat(kids))]);}
   var kept=LV.lib.items.length,cat=h("div.catalogue");v.appendChild(cat);
   cat.appendChild(card(T("Kept on this device","Gardé sur cet appareil"),[h("div.big",{text:LV.num(kept)}),
     h("p.say",{text:kept?T("pages, papers, books and files you can search with no connection","pages, articles, livres et fichiers à chercher sans connexion"):T("Press Keep on any result and it stays here, searchable offline.","Appuyez sur Garder sur un résultat et il reste ici, cherchable hors ligne.")}),
@@ -5163,7 +5225,9 @@ function openPanel(){closePanel(true);closeMenu();
   box.appendChild(h("div.sn-panel-head",null,[h("h3.sn-panel-title",{text:"Schedae"}),newKey]));
   /* where a note's words go next in Clavis, as Carpe Diem's list leads to Tabula and Imago */
   box.appendChild(h("div.sn-go",null,[UI.key(T("⌂ Library","⌂ Bibliothèque","⌂ Bibliyotèk"),function(){closePanel(true);LV.go("library");},"small"),
-    UI.key("🪶 Fontes",function(){closePanel(true);if(LV.fontes)LV.fontes.open();},"small")]));
+    (function(){/* build 111: Fontes's own fountain, as the bar's Fontes key carries it (her words: "The Fontes button inside of the Schedae panel has the wrong symbol for the Fontes button") */
+      var k=UI.key("Fontes",function(){closePanel(true);if(LV.fontes)LV.fontes.open();},"small fontes-key",{id:"sn-fontes"});
+      if(LV.fontes&&LV.fontes.SYMBOL){var m=document.createElement("span");m.className="fontes-mark";m.innerHTML=LV.fontes.SYMBOL;k.insertBefore(m,k.firstChild);}return k;})()]));
   var rows=h("div.sn-rows"),q=null;
   if(list.length){q=h("input.field.sn-search#sn-search",{type:"search",placeholder:T("Search notes…","Rechercher des notes…","Chèche nan nòt yo…"),"aria-label":T("Search notes…","Rechercher des notes…","Chèche nan nòt yo…"),autocomplete:"off",spellcheck:"false"});
     q.addEventListener("input",function(){var v=q.value.toLowerCase();Array.prototype.forEach.call(rows.children,function(r){r.hidden=(r.__pv||"").indexOf(v)<0;});});

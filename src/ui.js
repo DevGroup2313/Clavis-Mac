@@ -153,7 +153,11 @@ UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home.h109");m.appendChild(v
     h("p.qhint",{text:LV.online()?T("Press / to search from anywhere. Nothing you keep leaves this device.","Appuyez sur / pour chercher de partout. Rien de ce que vous gardez ne quitte cet appareil.")
       :T("No connection: Clavis searches what this device keeps.","Pas de connexion : Clavis cherche dans ce que cet appareil garde.")})]);
   v.appendChild(h("div.drawer",null,[tabs,front]));
-  function card(tab,kids,attrs){return h("div.icard",attrs||null,[h("span.itab",{text:tab}),h("div.rl")].concat(kids));}
+  /* build 111: the catalogue's cards as before, deepened (her words, 22 November 2026: "I prefer the way they looked before but with the 3D
+     look deepened and the animations added ... with the buttons worked into the folders in the design"): two more cards stand behind each
+     one and fan out under the pointer as the card rises and leans; its keys are brass label plates set into its foot */
+  function card(tab,kids,attrs){return h("div.icard.deep",attrs||null,[h("span.ic-back.b2",{"aria-hidden":"true"}),h("span.ic-back.b1",{"aria-hidden":"true"}),
+    h("div.ic-face",null,[h("span.itab",{text:tab}),h("div.rl")].concat(kids))]);}
   var kept=LV.lib.items.length,cat=h("div.catalogue");v.appendChild(cat);
   cat.appendChild(card(T("Kept on this device","Gardé sur cet appareil"),[h("div.big",{text:LV.num(kept)}),
     h("p.say",{text:kept?T("pages, papers, books and files you can search with no connection","pages, articles, livres et fichiers à chercher sans connexion"):T("Press Keep on any result and it stays here, searchable offline.","Appuyez sur Garder sur un résultat et il reste ici, cherchable hors ligne.")}),

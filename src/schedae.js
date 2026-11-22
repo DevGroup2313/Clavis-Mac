@@ -223,7 +223,9 @@ function openPanel(){closePanel(true);closeMenu();
   box.appendChild(h("div.sn-panel-head",null,[h("h3.sn-panel-title",{text:"Schedae"}),newKey]));
   /* where a note's words go next in Clavis, as Carpe Diem's list leads to Tabula and Imago */
   box.appendChild(h("div.sn-go",null,[UI.key(T("⌂ Library","⌂ Bibliothèque","⌂ Bibliyotèk"),function(){closePanel(true);LV.go("library");},"small"),
-    UI.key("🪶 Fontes",function(){closePanel(true);if(LV.fontes)LV.fontes.open();},"small")]));
+    (function(){/* build 111: Fontes's own fountain, as the bar's Fontes key carries it (her words: "The Fontes button inside of the Schedae panel has the wrong symbol for the Fontes button") */
+      var k=UI.key("Fontes",function(){closePanel(true);if(LV.fontes)LV.fontes.open();},"small fontes-key",{id:"sn-fontes"});
+      if(LV.fontes&&LV.fontes.SYMBOL){var m=document.createElement("span");m.className="fontes-mark";m.innerHTML=LV.fontes.SYMBOL;k.insertBefore(m,k.firstChild);}return k;})()]));
   var rows=h("div.sn-rows"),q=null;
   if(list.length){q=h("input.field.sn-search#sn-search",{type:"search",placeholder:T("Search notes…","Rechercher des notes…","Chèche nan nòt yo…"),"aria-label":T("Search notes…","Rechercher des notes…","Chèche nan nòt yo…"),autocomplete:"off",spellcheck:"false"});
     q.addEventListener("input",function(){var v=q.value.toLowerCase();Array.prototype.forEach.call(rows.children,function(r){r.hidden=(r.__pv||"").indexOf(v)<0;});});
