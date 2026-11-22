@@ -62,6 +62,13 @@ Every app keeps its library on the device it runs on (on a Mac in `~/Library/App
   names no file it does not carry: its web manifest and home-screen icon are linked when it is served from the web, where those
   files are, so a copy of the page alone passes Fabrica's test of the files it names; and a window that cannot keep storage refuses
   the question of keeping the library without an error.
+- Since build 107 the Mac and Windows apps end when their window closes. Before, the page server answered each connection on
+  a thread that was not a background thread; the web view can leave a connection open and silent, and after the window
+  closed the app waited on that thread for ever, so it stayed in the Dock with the spinning wheel until it was forced to quit.
+  Now those threads never hold the app open, a silent connection is let go after 30 seconds, and once its window is closed
+  the app ends itself after a one second pause (so the web view finishes writing the library), whatever else is still
+  waiting. `platforms/desktop/app.py` holds it; each Mac and Windows build closes the app's window as the close button does
+  and checks that the app ends, beside the same app without the fix, which hangs.
 - `python3 -I tools/seal_art.py` draws the seal from `tools/clavis_seal.py`: its four layers (the plate with its name
   and date, the rays, the gold key, the star in its bow) for the page, the whole seal at 1024 px for the app icons, and
   the mark (the seal without its lettering, its key drawn bold) at 128 px for the bar, the browser tab and the smallest

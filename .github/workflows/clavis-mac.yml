@@ -104,6 +104,35 @@ jobs:
           done
           rm -f "$LOG"
 
+      - name: Close the window and see the app end
+        # Build 107. Her words (22 November 2026): "it just shows the little rainbow spinning wheel and does not ever close
+        # until I force quit". The test above stops the app with a signal, which never passes where the hang was. Here the
+        # app is opened with CLAVIS_TEST_CLOSE=20: after 20 seconds it leaves a connection waiting on its own page
+        # server, as the Mac's web view does, then closes its own window as the red button does. The app must then end by
+        # itself, as Apple silicon and as Intel. The same app with the fix left out (CLAVIS_TEST_UNFIXED=1) runs
+        # first, to show the hang the fix removes.
+        run: |
+          cd "$PROJ"
+          APP="dist/Clavis.app/Contents/MacOS/Clavis"
+          LOG="dist/Clavis.app/Contents/MacOS/clavis_crash.log"
+          ends() {  # $1 label, $2 arch, $3 "1" for the app without the fix; succeeds when the app ended by itself
+            rm -f "$LOG" "$HOME/clavis_crash.log"
+            CLAVIS_TEST_CLOSE=20 CLAVIS_TEST_UNFIXED="$3" arch -$2 "$APP" > "$RUNNER_TEMP/close-$1.txt" 2>&1 &
+            PID=$!; T=0
+            while [ $T -lt 52 ] && kill -0 $PID 2>/dev/null; do sleep 1; T=$((T+1)); done
+            CLOSED=$(cat "$LOG" "$HOME/clavis_crash.log" 2>/dev/null | grep -c "test close: closing the window" || true)
+            if kill -0 $PID 2>/dev/null; then
+              echo "$1: STILL RUNNING $T seconds after it opened (its window was closed at about 21 seconds: $CLOSED)"; kill -9 $PID; sleep 2; return 1
+            fi
+            if [ "$CLOSED" = "0" ]; then echo "$1: ENDED WITHOUT THE TEST CLOSING ITS WINDOW"; cat "$RUNNER_TEMP/close-$1.txt"; exit 1; fi
+            echo "$1: ended by itself $T seconds after it opened (its window was closed at about 21 seconds)"; return 0
+          }
+          if ends unfixed arm64 1; then echo "note: without the fix the app ended by itself this time"; else echo "without the fix the app hung after its window closed, as on her Mac"; fi
+          ends fixed-arm64 arm64 "" || { echo "BUILD 107'S FIX FAILED: the app did not end after its window closed"; exit 1; }
+          ends fixed-x86_64 x86_64 "" || { echo "BUILD 107'S FIX FAILED (Intel): the app did not end after its window closed"; exit 1; }
+          if grep -q "Traceback" "$LOG" "$HOME/clavis_crash.log" 2>/dev/null; then cat "$LOG" "$HOME/clavis_crash.log" 2>/dev/null; echo "a fault was recorded"; exit 1; fi
+          rm -f "$LOG"
+
       - name: Keep the screenshots with this run
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24

@@ -390,6 +390,60 @@ def skip_server_name_lookup():
         log_problem("could not skip the page server's name lookup")
 
 
+def let_go_of_idle_connections():
+    """Build 107. The page server answers each connection on a thread of its own, and those threads were not
+    background threads. The web view opens connections ahead of need and may leave one open, sending nothing; the
+    thread serving it then waits for ever. When the window closed, Python waited for that thread before ending, so the
+    app stayed in the Dock, answered nothing, showed the spinning wheel and had to be forced to quit (her words,
+    22 November 2026: "it just shows the little rainbow spinning wheel and does not ever close until I force quit").
+    Now no page-server thread can hold the app open, and a connection left idle is let go after 30 seconds."""
+    try:
+        import socketserver
+        socketserver.ThreadingMixIn.daemon_threads = True
+        socketserver.ThreadingMixIn.block_on_close = False
+        from wsgiref.simple_server import WSGIRequestHandler
+        WSGIRequestHandler.timeout = 30
+    except Exception:
+        log_problem("could not let the page server's idle connections go")
+
+
+def end_now(code=0):
+    """Build 107. The window is closed, so the app ends now, whatever is still waiting: on a Mac, a question the page
+    asked the app just before it closed waits for an answer on a main loop that has already stopped, and would wait
+    for ever. A short pause comes first, so the web view's own processes finish writing your library and settings."""
+    import time
+    try:
+        sys.stdout.flush()
+        sys.stderr.flush()
+    except Exception:
+        pass
+    time.sleep(1.0)
+    os._exit(code)
+
+
+def close_for_test(window, after):
+    """For the build's own test on GitHub's machines only (the variable @@NAME_UPPER@@_TEST_CLOSE, never set on your
+    computers): after a while, leave a connection waiting on the page server as the web view does, then close the
+    window as its red button does, so the build can see that the app ends."""
+    import socket
+    import threading
+    import time
+
+    def go():
+        time.sleep(after)
+        try:
+            close_for_test.held = socket.create_connection(("127.0.0.1", APP_PORT), timeout=5)  # kept open, sending nothing
+        except Exception:
+            log_problem("test close: no connection to the page server")
+        time.sleep(1.0)
+        log_problem("test close: closing the window")
+        try:
+            window.destroy()
+        except Exception:
+            log_problem("test close: the window would not close", sys.exc_info())
+    threading.Thread(target=go, daemon=True).start()
+
+
 def show_seal_in_dock(picture):
     """macOS 26 sets an app's own icon in a grey square when it is not Apple's rounded square, so while the app runs
     the Dock is given the round seal at its full size. Anywhere else nothing changes."""
@@ -407,8 +461,15 @@ def show_seal_in_dock(picture):
         log_problem("dock seal", sys.exc_info())
 
 
+def unfixed_for_test():
+    """The build's test runs the app once without build 107's fix, to show the hang it removes (GitHub only)."""
+    return os.environ.get("@@NAME_UPPER@@_TEST_UNFIXED") == "1"
+
+
 def main():
     skip_server_name_lookup()
+    if not unfixed_for_test():
+        let_go_of_idle_connections()
     app_html = find_app_html()
     if not app_html:
         tell_user("Could not find @@FILE@@.html, the page that is the whole app.\n\n"
@@ -454,6 +515,12 @@ def main():
     sys.excepthook = _hook
 
     show_seal_in_dock("@@FILE@@.png")
+    try:
+        after = float(os.environ.get("@@NAME_UPPER@@_TEST_CLOSE") or 0)
+    except ValueError:
+        after = 0
+    if after > 0:
+        close_for_test(window, after)
     store = storage_dir()
     try:
         # private_mode=False and storage_path are what keep your library between openings
@@ -480,3 +547,5 @@ if __name__ == "__main__":
         log_problem("fatal")
         tell_user("@@NAME@@ stopped unexpectedly.\n\nDetails were written to:\n  %s\n\n@@FILE@@.html still opens the whole app." % crash_log_path())
         sys.exit(1)
+    if not unfixed_for_test():
+        end_now(0)  # build 107: the window is closed; nothing left waiting may keep the app open

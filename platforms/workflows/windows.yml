@@ -88,6 +88,35 @@ jobs:
           if ($code -ne 200) { Write-Error "The page server did not answer, so the window would be blank."; exit 1 }
           Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
 
+      - name: Close the window and see the app end
+        # Build 107. The app is opened with @@NAME_UPPER@@_TEST_CLOSE=20: after 20 seconds it leaves a connection waiting
+        # on its own page server, as the web view does, then closes its own window as its close button does. The app
+        # must then end by itself. The same app with the fix left out (@@NAME_UPPER@@_TEST_UNFIXED=1) runs first, to show
+        # the hang the fix removes. A stuck app is ended with its whole process tree, so the next run finds the port free.
+        run: |
+          Set-Location "$env:PROJ\dist"
+          function Ends([string]$label, [string]$unfixed) {
+            Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
+            $env:@@NAME_UPPER@@_TEST_CLOSE = "20"
+            if ($unfixed) { $env:@@NAME_UPPER@@_TEST_UNFIXED = $unfixed } else { Remove-Item Env:\@@NAME_UPPER@@_TEST_UNFIXED -ErrorAction SilentlyContinue }
+            $p = Start-Process -FilePath ".\@@NAME@@.exe" -PassThru
+            $t = 0
+            while ($t -lt 52 -and -not $p.HasExited) { Start-Sleep -Seconds 1; $t++ }
+            Remove-Item Env:\@@NAME_UPPER@@_TEST_CLOSE, Env:\@@NAME_UPPER@@_TEST_UNFIXED -ErrorAction SilentlyContinue
+            $closed = (Test-Path @@FILE@@_crash.log) -and (Select-String -Path @@FILE@@_crash.log -Pattern "test close: closing the window" -Quiet)
+            if (-not $p.HasExited) {
+              Write-Host "$label`: STILL RUNNING $t seconds after it opened (its window was closed at about 21 seconds: $closed)"
+              & taskkill /PID $p.Id /T /F | Out-Null; Start-Sleep -Seconds 3; return $false
+            }
+            if (-not $closed) { Write-Host "$label`: ENDED WITHOUT THE TEST CLOSING ITS WINDOW"; exit 1 }
+            Write-Host "$label`: ended by itself $t seconds after it opened (its window was closed at about 21 seconds)"
+            return $true
+          }
+          if (Ends "unfixed" "1") { "note: without the fix the app ended by itself this time" } else { "without the fix the app hung after its window closed" }
+          if (-not (Ends "fixed" "")) { Write-Error "BUILD 107'S FIX FAILED: the app did not end after its window closed."; exit 1 }
+          if ((Test-Path @@FILE@@_crash.log) -and (Select-String -Path @@FILE@@_crash.log -Pattern "Traceback" -Quiet)) { Get-Content @@FILE@@_crash.log; Write-Error "A fault was recorded."; exit 1 }
+          Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
+
       - name: Keep the screenshot with this run
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24
