@@ -33,13 +33,24 @@ UI.sheet=function(o){if(openSheet)openSheet.close(true,true);var from=document.a
   var api={el:sh,body:body,close:close};openSheet=api;setTimeout(function(){var f=sh.querySelector(o.focus||"input,select,.sb button,.sb a");(f||head.querySelector("button")).focus({preventScroll:true});},30);return api;};
 UI.closeSheet=function(nav){if(openSheet)openSheet.close(!!nav,!!nav);};
 
-/* ---------- the bar ---------- */
+/* ---------- the bar ----------
+   Build 108. The seal is a button of its own, the family's fidget button (src/seal3d.js), the same long slim key as Home's; the name
+   beside it goes home. Every other key sits in her signature top bar, Carpe Diem's cluster, its fold key first: it lays the other keys
+   away and brings them back, and Clavis remembers which (clavis_topbar). Her words (22 November 2026): "give Clavis my signature top
+   bar with the same style, design and animation but remodeled to fit the Clavis app." */
+UI.folded=function(){try{return localStorage.getItem("clavis_topbar")==="shut";}catch(e){return false;}};
+UI.fold=function(shut,quiet){document.documentElement.setAttribute("data-topbar",shut?"shut":"open");
+  if(!quiet)try{localStorage.setItem("clavis_topbar",shut?"shut":"open");}catch(e){}
+  var f=$("bar-fold");if(!f)return;
+  var tip=shut?T("Bring the top bar back","Rouvrir la barre","Montre bouton anlè yo"):T("Fold the top bar away","Replier la barre","Sere bouton anlè yo");
+  f.textContent=shut?"\u2039":"\u203a";f.title=tip;f.setAttribute("aria-label",tip);f.setAttribute("aria-expanded",shut?"false":"true");};
 UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip");if(sk)sk.textContent=T("Skip to the page","Aller au contenu","Ale nan paj la");
-  var brand=h("a.brand",{href:"#/home","aria-label":T("Clavis, home","Clavis, accueil")},[UI.seal("seal-mini"),h("span",null,[h("b",{text:"Clavis"}),h("small",{text:"v"+LV.VERSION})])]);
+  var brand=h("a.brand",{href:"#/home","aria-label":T("Clavis, home","Clavis, accueil")},h("span",null,[h("b",{text:"Clavis"}),h("small",{text:"v"+LV.VERSION})]));
   var seg=h("div.seg.mode",{role:"group","aria-label":T("Kind of search","Type de recherche")});
   [["everyday",T("Everyday","Au quotidien")],["scholarly",T("Scholarly","Savant")]].forEach(function(m){seg.appendChild(UI.key(m[1],function(){UI.setMode(m[0]);},"small",{"aria-pressed":mode===m[0]?"true":"false",id:"mode-"+m[0]}));});
   var net=h("span.net",{id:"net","data-on":LV.online()?"1":"0",role:"status",title:T("Whether this device has a connection","Si cet appareil est connecté")},h("span",{text:LV.online()?T("Online","En ligne"):T("Offline","Hors ligne")}));
-  var pills=h("div.pills",null,[net,
+  var fold=UI.key("\u203a",function(){UI.fold(!UI.folded());},"small bar-fold",{id:"bar-fold"});  /* a Clavis key, in Clavis's colours */
+  var pills=h("div.cluster",null,[fold,h("div.cl-row",null,[net,
     UI.key(T("⌂ Library","⌂ Bibliothèque"),function(){LV.go("library");},"small wide",{id:"bar-library"}),
     UI.key("Fontes",function(){LV.fontes&&LV.fontes.open();},"small wide",{id:"bar-fontes",title:T("Fontes: the well of sources","Fontes : le puits des sources","Fontes: pi sous yo")}),
     UI.key(T("History","Historique"),function(){LV.go("history");},"small wide",{id:"bar-history"}),
@@ -47,8 +58,8 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
     UI.key(T("Guide","Guide"),function(){LV.tour&&LV.tour.start();},"small wide",{id:"bar-guide"}),
     UI.key(T("About","À propos"),function(){UI.about();},"small wide",{id:"bar-about"}),
     UI.langPick("wide"),
-    UI.key("☰ "+T("Menu","Menu"),function(){UI.menu();},"small menu-key",{id:"bar-menu"})]);
-  b.appendChild(brand);b.appendChild(seg);b.appendChild(h("div.spacer"));b.appendChild(pills);};
+    UI.key("☰ "+T("Menu","Menu"),function(){UI.menu();},"small menu-key",{id:"bar-menu"})])]);
+  b.appendChild(h("div.brandrow",null,[UI.seal("seal-mini"),brand]));b.appendChild(seg);b.appendChild(h("div.spacer"));b.appendChild(pills);UI.fold(UI.folded(),true);};
 UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
   var list=h("div.list",null,[[T("⌂ Your library","⌂ Votre bibliothèque"),go(function(){LV.go("library");})],[T("⛲ Fontes, the well of sources","⛲ Fontes, le puits des sources","⛲ Fontes, pi sous yo"),go(function(){LV.fontes&&LV.fontes.open();})],[T("🕘 History","🕘 Historique"),go(function(){LV.go("history");})],
     [T("🎛 Display and settings","🎛 Affichage et réglages"),go(function(){UI.settings();})],[T("🧭 Guided tour","🧭 Visite guidée"),go(function(){LV.tour&&LV.tour.start();})],
@@ -145,6 +156,7 @@ UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home");m.appendChild(v);
   LV.hist.all().then(function(hs){var c=$("home-last");if(!c)return;var qs=[],seen={};hs.forEach(function(e){if(e.kind==="q"&&!seen[e.q]&&qs.length<5){seen[e.q]=1;qs.push(e);}});if(!qs.length)return;
     LV.clear(c);c.appendChild(h("div.eyebrow",{text:T("Pick up where you left off","Reprendre où vous en étiez")}));
     c.appendChild(h("div",{style:{display:"flex","flex-wrap":"wrap",gap:".4rem","margin-top":".6rem"}},qs.map(function(e){return UI.key((e.mode==="scholarly"?"🎓 ":"")+e.q,function(){LV.set("mode",e.mode||"everyday");UI.bar();UI.submit(e.q);},"small");})));});
+  LV.qsa(".card",v).forEach(UI.lean);  /* build 108 */
   setTimeout(function(){var q=$("q");if(q&&!document.getElementById("door")&&window.matchMedia("(min-width:721px)").matches)q.focus({preventScroll:true});},60);};
 
 /* ---------- results ---------- */

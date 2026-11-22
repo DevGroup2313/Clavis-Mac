@@ -69,6 +69,13 @@ Every app keeps its library on the device it runs on (on a Mac in `~/Library/App
   the app ends itself after a one second pause (so the web view finishes writing the library), whatever else is still
   waiting. `platforms/desktop/app.py` holds it; each Mac and Windows build closes the app's window as the close button does
   and checks that the app ends, beside the same app without the fix, which hangs.
+- Build 108 (approved on her previews, 22 November 2026): the bar wears the same layered seal as Home, the long slim key, never the
+  bold mark; every seal is the family's silent fidget button (it lifts, sinks, knocks and plays a flourish on each press, as
+  Ingenium's seal key, with no sound); the seals are smaller (bar 1.75rem, Home 5rem, the welcome card 5.5rem, About 5rem); the bar's
+  keys stand together at the right in Clavis's own capsule, a fold key first that slides them away and back (remembered,
+  `clavis_topbar`); the spark that crossed the onyx keys and the shine that swept the seal are gone (nothing glows at rest); keys
+  lift 2 px under the pointer and Home's cards lean to it; the welcome card is never squeezed on a short window; Home's rosette no
+  longer makes the page scroll sideways (on a phone, or a window under 1180 px).
 - `python3 -I tools/seal_art.py` draws the seal from `tools/clavis_seal.py`: its four layers (the plate with its name
   and date, the rays, the gold key, the star in its bow) for the page, the whole seal at 1024 px for the app icons, and
   the mark (the seal without its lettering, its key drawn bold) at 128 px for the bar, the browser tab and the smallest

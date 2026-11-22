@@ -35,7 +35,8 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await p.goto(URL0, { waitUntil: 'load' }); await p.waitForSelector('#door');
     ok(await p.isVisible('#door-title'), 'the welcome card shows the name');
     const box = await p.$eval('.door-card .seal-big', e => e.getBoundingClientRect().height);
-    ok(box > 100 && box < 200, 'the seal on the welcome card is its proper size (' + Math.round(box) + 'px)');
+    // build 108: the seal is smaller by her wish (5.5rem, 88 px; 7.5rem before), so its proper size is checked round that
+    ok(box > 70 && box < 130, 'the seal on the welcome card is its proper size (' + Math.round(box) + 'px)');
     await shot('01-door');
     await p.click('#door-open'); ok(!(await p.$('#door')), 'Open the search closes the card');
   });

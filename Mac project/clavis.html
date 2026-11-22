@@ -2,13 +2,13 @@
 <!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. No copying, adaptation,
      redistribution, reverse engineering or commercial use without the author's written permission. The parts carried
      inside under their own licences (WordNet, SCOWL, citeproc-js, the CSL styles, PDF.js and the fonts) keep them; see
-     the vendor and fonts folders. Build dc628d63ab. -->
+     the vendor and fonts folders. Build fb681fe5b2. -->
 <html lang="en" data-dress="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Clavis</title>
-<meta name="version" content="107">
+<meta name="version" content="108">
 <meta name="description" content="Clavis, the Offline Project's search engine: the open web and the scholarly record online, everything you keep offline. No AI, no adverts, no tracking.">
 <meta name="theme-color" content="#f5f2ea">
 <meta name="color-scheme" content="light dark">
@@ -151,22 +151,23 @@ a:focus-visible{border-radius:4px}
 ::selection{background:var(--mark)}
 
 /* ---------- the family's keys: Inkwell's capsule, in Clavis's onyx, ivory and gold ----------
-   A key is a slim capsule raised on a thin lip of its own colour, with a gilt hairline round it. It never moves under a
-   reaching hand (the pointer only warms it); pressed, it seats into its lip. The key that matters most in a place is onyx
+   A key is a slim capsule raised on a thin lip of its own colour, with a gilt hairline round it. Build 108: under the pointer it
+   lifts 2 px on a spring, as the family's keys do (her words, 22 November 2026: "I really liked the overall look and animation of
+   the buttons"); pressed, it seats into its lip. The key that matters most in a place is onyx
    by day and gold by night. A choice among several sits in one inset track, the chosen one raised in onyx (or gold). */
 .key{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:.4em;cursor:pointer;position:relative;
   font-family:var(--sans);font-size:.84rem;font-weight:600;line-height:1.2;letter-spacing:.005em;white-space:nowrap;text-decoration:none;
   min-height:2.25rem;padding:.4rem 1.05rem;border-radius:999px;border:1px solid var(--key-line);color:var(--ink);
   background:var(--key-face);box-shadow:0 2px 0 var(--key-lip),var(--key-drop),var(--key-in);
-  transition:box-shadow .16s ease,filter .16s ease,transform calc(.1s * var(--dur)) ease,background-color .16s ease,color .16s ease}
+  transition:box-shadow .16s ease,filter .16s ease,transform calc(.16s * var(--dur)) cubic-bezier(.34,1.35,.64,1),background-color .16s ease,color .16s ease}
 a.key,a.key:visited{color:var(--ink)}
-.key:hover{filter:brightness(1.025);box-shadow:0 2px 0 var(--key-lip),var(--key-drop-hi),var(--key-in)}
+.key:hover{filter:brightness(1.025);transform:translateY(-2px);box-shadow:0 2px 0 var(--key-lip),var(--key-drop-hi),var(--key-in)}
 .key:active{transform:translateY(2px);box-shadow:0 0 0 var(--key-lip),0 1px 2px rgba(var(--fam),.12),var(--key-in);transition-duration:.04s}
 .key:disabled{opacity:.5;cursor:default;transform:none;filter:none}
 .key.small{min-height:1.875rem;padding:.24rem .8rem;font-size:.78rem}
 .key.tiny{min-height:1.625rem;padding:.14rem .62rem;font-size:.72rem}
 .key.small,.key.tiny{box-shadow:0 1.5px 0 var(--key-lip),var(--key-drop),var(--key-in)}
-.key.small:hover,.key.tiny:hover{box-shadow:0 1.5px 0 var(--key-lip),var(--key-drop-hi),var(--key-in)}
+.key.small:hover,.key.tiny:hover{transform:translateY(-1.5px);box-shadow:0 1.5px 0 var(--key-lip),var(--key-drop-hi),var(--key-in)}
 .key.small:active,.key.tiny:active{transform:translateY(1.5px);box-shadow:0 0 0 var(--key-lip),0 1px 2px rgba(var(--fam),.12),var(--key-in)}
 .key.icon{width:2.25rem;padding:0}
 .key.small.icon{width:1.875rem}
@@ -182,10 +183,11 @@ a.key,a.key:visited{color:var(--ink)}
 html[data-dress="dusk"] .key.gold{--key-lip:#d6be86;background:linear-gradient(180deg,#f7efdd,#eee1c4)}
 html[data-dress="night"] .key.gold{--key-lip:#08080a;color:var(--gold);background:linear-gradient(180deg,#2c2818,#221f14);border-color:rgba(227,189,105,.3)}
 html[data-depth="flat"] .key,html[data-depth="flat"] .key:hover{box-shadow:none}
+html[data-depth="flat"] .key:hover{transform:none}
 /* a choice among several: one inset track, the chosen key raised in it */
 .seg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px;padding:3px;border-radius:1.25rem;background:var(--track);box-shadow:var(--track-in)}
 .seg .key{min-height:1.75rem;padding:.2rem .85rem;background:transparent;border-color:transparent;box-shadow:none;color:var(--ink-2);filter:none}
-.seg .key:hover{background:var(--track-hover);color:var(--ink);box-shadow:none}
+.seg .key:hover{background:var(--track-hover);color:var(--ink);box-shadow:none;transform:none}
 .seg .key:active{transform:none;box-shadow:none}
 .seg .key[aria-pressed="true"],.seg .key[aria-selected="true"],.rooms .key[aria-selected="true"],.tab[aria-selected="true"]{color:var(--on-prim);background:var(--prim-face);border-color:var(--prim-line);
   box-shadow:0 1.5px 0 var(--prim-lip),0 3px 8px -2px rgba(var(--fam),.32),inset 0 0 0 1px var(--prim-gilt),inset 0 1px 0 rgba(255,255,255,.14)}
@@ -193,33 +195,54 @@ html[data-depth="flat"] .key,html[data-depth="flat"] .key:hover{box-shadow:none}
 html[data-depth="flat"] .seg .key[aria-pressed="true"],html[data-depth="flat"] .seg .key[aria-selected="true"],html[data-depth="flat"] .rooms .key[aria-selected="true"],html[data-depth="flat"] .tab[aria-selected="true"]{box-shadow:none}
 
 /* ---------- the bar along the top ---------- */
-.bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:.9rem;padding:.45rem 1.25rem;min-height:3.5rem;
+.bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:.9rem;padding:.4rem 1.25rem;min-height:3.25rem;
   background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:saturate(1.2) blur(14px);backdrop-filter:saturate(1.2) blur(14px);
   border-bottom:1px solid var(--hair)}
-.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:inherit;flex:none;border-radius:999px;padding:.1rem .4rem .1rem .1rem}
+.brandrow{display:flex;align-items:center;gap:.55rem;flex:none}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:inherit;flex:none;border-radius:8px;padding:.1rem .3rem;transition:transform .16s cubic-bezier(.34,1.35,.64,1)}
+.brand:hover{transform:translateY(-1px)}
+.brand:active{transform:translateY(1px);transition-duration:.05s}
 .seal-mini,.seal-big,.seal-home{display:block;flex:none}
 .seal-mini svg,.seal-big svg,.seal-home svg{display:block;width:100%;height:100%}
-.brand .seal-mini{width:2.25rem;height:2.25rem;filter:drop-shadow(0 1px 1.5px rgba(var(--fam),.25)) drop-shadow(0 3px 5px rgba(var(--fam),.12))}
-.sheet .seal-big{width:6.5rem;height:6.5rem;margin:0 auto .5rem}
+.brandrow .seal-mini{width:1.75rem;height:1.75rem}  /* build 108: smaller (2.25rem before) */
+.sheet .seal-big{width:5rem;height:5rem;margin:0 auto .5rem}  /* build 108: smaller (6.5rem before) */
 .brand b{display:block;font-family:var(--serif);font-weight:600;font-size:1.45rem;line-height:1;letter-spacing:.01em;color:var(--accent-edge)}
 html[data-dress="night"] .brand b{color:var(--ink)}
 .brand small{display:block;font-family:var(--serif);font-weight:600;font-size:.68rem;letter-spacing:.16em;font-variant-numeric:lining-nums;color:var(--gold-ink);margin-top:.18rem}
 html[data-dress="night"] .brand small{color:var(--gold)}
-.bar .mode{margin-left:.35rem}
 .bar .spacer{flex:1}
-.bar .pills{display:flex;align-items:center;gap:.35rem;flex-wrap:nowrap}
+/* ---------- the top bar's keys, in Clavis's own dress ----------
+   Build 108. Her words (22 November 2026): first "give Clavis my signature top bar with the same style, design and animation but
+   remodeled to fit the Clavis app", then, of a copy of Carpe Diem's white tray: "The top bar looks stupid and foreign to the rest of the
+   app, the collapsible button looks a different colour ... I want Clavis to have its own identity." So the family's way (the keys kept
+   together at the right, a fold key first that lays them away and brings them back, each key lifting under the pointer and sinking
+   when pressed) wears Clavis's own keys: its ivory capsule, gilt hairline and lip, onyx letters (gold by night), in one row on the
+   bar, no tray. The fold key is one of them, in the same colours. The row slides away and back. */
+.cluster{display:flex;align-items:center;gap:6px;flex:none}
+.cl-row{display:flex;align-items:center;gap:6px;max-width:1400px;padding:8px 4px 12px;margin:-8px -4px -12px;overflow:hidden;
+  transition:max-width .42s cubic-bezier(.2,.7,.2,1),opacity .28s ease}
+html[data-topbar="shut"] .cl-row{max-width:0;opacity:0;pointer-events:none}
+.bar .cluster .key,.bar .cluster .net,.bar .cluster .dd-btn{min-height:0;height:1.75rem;padding:0 .72rem;font-size:.76rem}
+.bar .cluster .dd{display:inline-flex}
+.bar .cluster .dd-btn{gap:.35rem}
+.bar .bar-fold{width:1.75rem;padding:0;font-size:1rem;font-weight:700;line-height:1}
+html[data-motion="still"] .cl-row{transition:none}
 .net{display:inline-flex;align-items:center;gap:.4rem;min-height:1.875rem;font-size:.72rem;font-weight:600;color:var(--ink-2);padding:.2rem .75rem;border-radius:999px;white-space:nowrap;
   background:var(--key-face);border:1px solid var(--key-line);box-shadow:0 1.5px 0 var(--key-lip),var(--key-drop),var(--key-in)}
 .net::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--good);box-shadow:0 0 0 2.5px var(--good-soft)}
 .net[data-on="0"]::before{background:var(--gold);box-shadow:0 0 0 2.5px var(--gold-soft)}
 .menu-key{display:none}
-@media (max-width:1100px){.bar .pills .wide{display:none}.menu-key{display:inline-flex}}
+@media (max-width:1100px){.bar .cluster .wide,.bar .cluster .dd-wide,.bar .cluster .dd:has(.dd-wide){display:none}.bar .cluster .menu-key{display:inline-flex}}
+/* Everyday and Scholarly stay beside the name, as Clavis has always had them, a little slimmer */
+.bar .mode{margin-left:.35rem;padding:2px}
+.bar .mode .key{min-height:0;height:1.6rem;padding:0 .78rem;font-size:.76rem}
 @media (max-width:720px){
   .bar{gap:.5rem;row-gap:.3rem;padding:.45rem .75rem;flex-wrap:wrap}
   .bar::before{content:"";order:2;flex-basis:100%;height:0}
-  .brand b{font-size:1.25rem}.brand small{display:none}.brand .seal-mini{width:2rem;height:2rem}
+  .brand b{font-size:1.2rem}.brand small{display:none}.brandrow .seal-mini{width:1.6rem;height:1.6rem}
   .bar .mode{order:3;margin:0 auto}
   .bar .net span{display:none}
+  .bar .cluster .net{padding:0 .5rem}
 }
 
 /* ---------- views ---------- */
@@ -236,7 +259,12 @@ html[data-dress="night"] .eyebrow{color:var(--gold)}
 .small{font-size:.8125rem}
 .tip{display:flex;gap:.45rem;align-items:flex-start;font-size:.8125rem;line-height:1.5;color:var(--ink-3);margin:.45rem 0 0}
 .tip::before{content:"💡";flex:none;font-size:.85em;line-height:1.7}
-.card{background:linear-gradient(180deg,var(--paper),var(--paper-2));border-radius:var(--r-lg);box-shadow:var(--card);padding:1.1rem 1.25rem}
+.card{background:linear-gradient(180deg,var(--paper),var(--paper-2));border-radius:var(--r-lg);box-shadow:var(--card);padding:1.1rem 1.25rem;
+  transform:perspective(1000px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg)) translateY(var(--ly,0px));transition:transform .5s cubic-bezier(.34,1.45,.64,1),box-shadow .3s ease}
+/* build 108: a card lifts under the pointer, and on Home it leans to it (src/seal3d.js, UI.lean) */
+.card:hover{--ly:-3px;box-shadow:var(--card),0 16px 30px -16px rgba(var(--fam),.26)}
+.card.lean-live{transition:transform .12s ease-out,box-shadow .3s ease}
+html[data-motion="still"] .card,html[data-depth="flat"] .card{transform:none !important}
 .rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.5;border:0;margin:1.2rem auto;max-width:420px}
 
 /* ---------- the door (the first card, as Inkwell's) ---------- */
@@ -246,7 +274,7 @@ html[data-dress="night"] .eyebrow{color:var(--gold)}
   background:linear-gradient(180deg,var(--paper),var(--paper-2));box-shadow:var(--sheet),inset 0 0 0 7px var(--paper),inset 0 0 0 8px var(--gold-soft);animation:doorIn calc(.45s * var(--dur)) var(--spring)}
 @keyframes doorIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 #door-title:focus{outline:none}
-.door-card .seal-big{width:7.5rem;height:7.5rem;margin:.15rem auto .85rem}
+.door-card .seal-big{width:5.5rem;height:5.5rem;margin:.15rem auto .85rem}  /* build 108: smaller (7.5rem before) */
 .door-card .seal-big svg{width:100%;height:100%}
 .door-card h1{font-family:var(--serif);font-weight:600;font-size:3rem;line-height:1;margin:.1rem 0 .5rem;color:var(--accent-edge);letter-spacing:.01em}
 html[data-dress="night"] .door-card h1{color:var(--ink)}
@@ -267,9 +295,8 @@ html[data-depth="flat"] .door-card .acts .key{box-shadow:none}
 .door-card .dress3{position:absolute;top:.9rem;right:.9rem}
 .door-card .dress3 .key{min-height:1.55rem;width:2.15rem;font-size:.82rem}
 /* a short window: the card keeps to the window rather than scroll */
-@media (max-height:760px){.door-card{padding:1.35rem 1.6rem 1.05rem}.door-card .seal-big{width:5.25rem;height:5.25rem;margin-bottom:.55rem}
-  .door-card h1{font-size:2.5rem}.door-card .strap{margin-bottom:.7rem}.door-card p.say{font-size:1.06rem;line-height:1.5;margin-bottom:.6rem}
-  .door-card .acts{margin:.8rem 0 .6rem}.door-card .sign{margin-top:.6rem}}
+/* build 108: the welcome card is never squeezed on a short window (her words: "The introduction door is squished in, why is everything
+   compressed together like that?"); it keeps its own spacing and the door scrolls instead */
 .switch{display:inline-flex;align-items:center;gap:.6rem;cursor:pointer;font-size:.9rem;color:var(--ink-2)}
 .switch input{position:absolute;opacity:0;width:1px;height:1px}
 .switch .track{width:2.6rem;height:1.5rem;border-radius:999px;background:var(--bg-2);box-shadow:var(--seat);position:relative;flex:none;transition:background-color .2s}
@@ -279,8 +306,10 @@ html[data-depth="flat"] .door-card .acts .key{box-shadow:none}
 .switch input:focus-visible + .track{outline:2.5px solid var(--focus);outline-offset:2px}
 
 /* ---------- home ---------- */
-.home{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(1rem,7vh,4.5rem)}
-.home .seal-home{width:6.75rem;height:6.75rem}
+.home{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(1rem,7vh,4.5rem);
+  overflow-x:clip}  /* build 108: the rosette behind Home is wider than a phone (and than a window under 1180 px) and made the page
+  scroll sideways; clipped at Home's own edges, it shows exactly what it showed before, and nothing moves sideways */
+.home .seal-home{width:5rem;height:5rem}  /* build 108: smaller (6.75rem before) */
 .home .seal-home svg{width:100%;height:100%}
 .home .title{font-family:var(--serif);font-weight:600;font-size:3.4rem;line-height:1;margin:.6rem 0 .2rem;letter-spacing:.02em;color:var(--accent-edge)}
 html[data-dress="night"] .home .title{color:var(--ink)}
@@ -292,7 +321,9 @@ html[data-dress="night"] .home .strap{color:var(--gold)}
 /* ---------- the search box: one capsule, with a gilt ring round it while it is in use ---------- */
 .qform{width:min(760px,100%);position:relative}
 .qbox{display:flex;align-items:center;gap:.35rem;padding:.3rem .3rem .3rem 1.15rem;border-radius:999px;background:var(--paper);border:1px solid var(--key-line);
-  box-shadow:0 1px 2px rgba(var(--fam),.05),0 10px 28px -16px rgba(var(--fam),.42);transition:box-shadow .2s ease,border-color .2s ease}
+  box-shadow:0 1px 2px rgba(var(--fam),.05),0 10px 28px -16px rgba(var(--fam),.42);transition:box-shadow .2s ease,border-color .2s ease,transform .35s cubic-bezier(.34,1.45,.64,1)}
+.qbox:hover{transform:translateY(-1px);border-color:rgba(184,134,47,.5);box-shadow:0 2px 4px rgba(var(--fam),.07),0 16px 34px -16px rgba(var(--fam),.48)}  /* build 108: the search lifts a little */
+html[data-motion="still"] .qbox:hover{transform:none}
 .qbox:focus-within{border-color:rgba(184,134,47,.78);box-shadow:0 0 0 3.5px rgba(216,176,92,.2),0 10px 28px -16px rgba(var(--fam),.46)}
 html[data-depth="flat"] .qbox{box-shadow:none}
 html[data-depth="flat"] .qbox:focus-within{box-shadow:0 0 0 3px rgba(216,176,92,.2)}
@@ -598,63 +629,53 @@ html[data-dress="night"] .tour-ring{box-shadow:0 0 0 3px var(--gold),0 0 0 9999p
 
 
 /* ============ THE FAMILY'S MOTION ============
-   Only glyphs and layers move, never a key under a reaching hand. The onyx key that matters most in a place catches the
-   light now and then: a small white spark at one corner, later at the other, each key on its own slow clock (the
-   family's spark, from Carpe Diem's stones). The side buttons' glyphs breathe, as Carpe Diem's do, each a little after
-   the one before. Everything here moves only with Motion at Full, slows at Calm, and is still at Still or when this
-   device asks for less motion. */
-.key.primary::before{content:"";position:absolute;inset:-5px;pointer-events:none;z-index:1;background-repeat:no-repeat;
-  background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDAgTDEzLjMgMTAuNyBMMjQgMTIgTDEzLjMgMTMuMyBMMTIgMjQgTDEwLjcgMTMuMyBMMCAxMiBMMTAuNyAxMC43IFoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=),url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDAgTDEzLjMgMTAuNyBMMjQgMTIgTDEzLjMgMTMuMyBMMTIgMjQgTDEwLjcgMTMuMyBMMCAxMiBMMTAuNyAxMC43IFoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=);background-position:5px 2px,calc(100% - 5px) calc(100% - 4px);background-size:0 0,0 0;
-  filter:drop-shadow(0 0 2px rgba(255,255,255,.95)) drop-shadow(0 0 4px rgba(255,236,180,.8))}
-html[data-motion="full"] .key.primary::before{animation:cvGlint 11s linear infinite}
-html[data-motion="full"] .door-card .key.primary::before{animation-delay:1.4s}
-html[data-motion="full"] .qbox .key.primary::before{animation-delay:3.2s;animation-duration:12.5s}
-@keyframes cvGlint{0%,6%{background-size:0 0,0 0}9%{background-size:11px 11px,0 0}12%,57%{background-size:0 0,0 0}60%{background-size:0 0,9px 9px}63%,100%{background-size:0 0,0 0}}
+   Only glyphs and layers move. Everything here moves only with Motion at Full, slows at Calm, and is still at Still or when this
+   device asks for less motion. Build 108: the spark that crossed the onyx key now and then is gone, on every key, with the shine
+   that swept across the seal: her words (22 November 2026), "remove the weird glow that flickers across the button from the
+   Introduction door, it looks odd". Nothing glows or glints at rest; the light comes only under the hand. */
 
-/* ---------- the seal, in layers: the plate, the rays, the key and the star in its bow, each at its own depth ---------- */
-.seal-mini img{display:block;width:100%;height:100%;-webkit-user-drag:none;user-select:none}
-.seal3d{position:relative;display:block;perspective:900px;--rx:0deg;--ry:0deg;cursor:default}
-.seal3d .s3-glow{position:absolute;inset:-8%;border-radius:50%;pointer-events:none;opacity:.34;
-  background:radial-gradient(circle,rgba(248,226,160,.55),rgba(216,176,92,.16) 46%,rgba(216,176,92,0) 70%)}
-html[data-dress="night"] .seal3d .s3-glow{background:radial-gradient(circle,rgba(240,211,145,.34),rgba(227,189,105,.12) 46%,rgba(227,189,105,0) 70%)}
+/* ---------- the seal, in layers: the plate, the rays, the key and the star in its bow, each at its own depth ----------
+   Build 108: every seal is a button, the family's fidget button (src/seal3d.js), and the bar wears it too, the same key as Home.
+   Its parts: the glow behind it; the flourish's own layer (.s3-fx); the tilt; a still cast shadow under the plate (so the shadow
+   never turns with it); the ring (the plate with its name, and the rays); the turn (the key, with the star's heart in its bow). */
+.seal3d{-webkit-appearance:none;appearance:none;border:0;padding:0;margin:0;background:none;font:inherit;color:inherit;
+  position:relative;display:block;flex:none;perspective:900px;--rx:0deg;--ry:0deg;cursor:pointer;border-radius:50%;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;scale:1;transition:scale .42s cubic-bezier(.34,1.45,.64,1)}
+.seal3d:focus-visible{outline:2.5px solid var(--focus);outline-offset:4px}
+.seal3d.s3-hover{scale:1.045}
+.seal3d.s3-down{scale:.93;transition-duration:.09s}
+.seal3d.s3-knock{animation:s3Knock .52s cubic-bezier(.34,1.45,.64,1)}
+@keyframes s3Knock{0%{scale:.93}42%{scale:1.07}72%{scale:.995}100%{scale:1.045}}
+.seal3d .s3-glow{position:absolute;inset:-12%;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .45s ease;
+  background:radial-gradient(circle,rgba(216,176,92,.55),rgba(216,176,92,.18) 46%,rgba(216,176,92,0) 70%)}
+html[data-dress="night"] .seal3d .s3-glow{background:radial-gradient(circle,rgba(240,211,145,.42),rgba(227,189,105,.14) 46%,rgba(227,189,105,0) 70%)}
+.seal3d.s3-hover .s3-glow{opacity:.5}
+.seal3d .s3-fx,.seal3d .s3-ring,.seal3d .s3-turn,.seal3d .s3-heart{position:absolute;inset:0;transform-style:preserve-3d}
+.seal3d .s3-heart{transform-origin:50% 33.1%}
 .seal3d .s3-tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .55s cubic-bezier(.2,.7,.2,1)}
 .seal3d.s3-live .s3-tilt{transition:transform .12s ease-out}
+.seal3d .s3-cast{position:absolute;inset:.6%;border-radius:50%;pointer-events:none;box-shadow:0 4px 8px rgba(var(--fam),.16),0 12px 22px rgba(var(--fam),.12)}
+.seal-mini{--dz:.26}.seal-home{--dz:.74}.seal-big{--dz:.8}  /* the depths follow the size (26 px deep at 108 px wide) */
+.seal-mini .s3-cast{box-shadow:0 1px 1.5px rgba(var(--fam),.28),0 3px 5px rgba(var(--fam),.14)}
 .seal3d .s3-l{position:absolute;inset:0;width:100%;height:100%;-webkit-user-drag:none;user-select:none;pointer-events:none;backface-visibility:hidden}
-.seal3d .s3-plate{filter:drop-shadow(0 4px 8px rgba(var(--fam),.14)) drop-shadow(0 12px 22px rgba(var(--fam),.1))}
-.seal3d .s3-rays{transform:translateZ(6px)}
-.seal3d .s3-key{transform:translateZ(26px);filter:drop-shadow(0 3px 4px rgba(var(--fam),.16))}
-.seal3d .s3-star{transform:translateZ(40px);transform-origin:50% 33.1%}
-.seal3d .s3-shine{position:absolute;inset:2%;border-radius:50%;transform:translateZ(48px);pointer-events:none;mix-blend-mode:soft-light;opacity:.9;
-  background:linear-gradient(105deg,transparent 41%,rgba(255,255,255,1) 50%,transparent 59%);background-size:260% 100%;background-position:130% 0}
-/* the glints: the pearl in the star, the star's two side points, the key's ward, and the gold stars at either side */
-.seal3d .s3-spark{position:absolute;inset:0;transform:translateZ(52px);pointer-events:none;background-repeat:no-repeat;background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDAgTDEzLjMgMTAuNyBMMjQgMTIgTDEzLjMgMTMuMyBMMTIgMjQgTDEwLjcgMTMuMyBMMCAxMiBMMTAuNyAxMC43IFoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=),url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDAgTDEzLjMgMTAuNyBMMjQgMTIgTDEzLjMgMTMuMyBMMTIgMjQgTDEwLjcgMTMuMyBMMCAxMiBMMTAuNyAxMC43IFoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=),url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDAgTDEzLjMgMTAuNyBMMjQgMTIgTDEzLjMgMTMuMyBMMTIgMjQgTDEwLjcgMTMuMyBMMCAxMiBMMTAuNyAxMC43IFoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=),url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDAgTDEzLjMgMTAuNyBMMjQgMTIgTDEzLjMgMTMuMyBMMTIgMjQgTDEwLjcgMTMuMyBMMCAxMiBMMTAuNyAxMC43IFoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=),url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDAgTDEzLjMgMTAuNyBMMjQgMTIgTDEzLjMgMTMuMyBMMTIgMjQgTDEwLjcgMTMuMyBMMCAxMiBMMTAuNyAxMC43IFoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=),url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDAgTDEzLjMgMTAuNyBMMjQgMTIgTDEzLjMgMTMuMyBMMTIgMjQgTDEwLjcgMTMuMyBMMCAxMiBMMTAuNyAxMC43IFoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=);
-  background-position:50% 32.6%,43.6% 33.1%,11.4% 50%,88.6% 50%,56% 73%,56.4% 33.1%;background-size:0 0,0 0,0 0,0 0,0 0,0 0;
-  filter:drop-shadow(0 0 3px rgba(255,255,255,1)) drop-shadow(0 0 8px rgba(255,236,180,.9))}
-.seal3d .s3-stamp{position:absolute;inset:2%;border-radius:50%;border:2px solid var(--gold);opacity:0;pointer-events:none}
-.seal3d.s3-stamped .s3-stamp{animation:s3Stamp .55s ease-out}
-@keyframes s3Stamp{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.4)}}
-html[data-motion="full"] .seal3d{animation:s3In .72s cubic-bezier(.34,1.56,.64,1) both}
+.seal3d .s3-rays{transform:translateZ(calc(6px * var(--dz,1)))}
+.seal3d .s3-key{transform:translateZ(calc(26px * var(--dz,1)));filter:drop-shadow(0 3px 4px rgba(var(--fam),.16))}
+.seal-mini .s3-key{filter:drop-shadow(0 1px 1px rgba(var(--fam),.2))}
+.seal3d .s3-star{transform:translateZ(calc(40px * var(--dz,1)));transform-origin:50% 33.1%}
+.seal3d .s3-stamp{position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);opacity:0;pointer-events:none}
+.seal-mini .s3-stamp{border-width:1.5px}
+html[data-motion="full"] .seal3d .s3-fx{animation:s3In .72s cubic-bezier(.34,1.56,.64,1) both}  /* the arrival lives on its own layer, so a knock never replays it */
 html[data-motion="full"] .seal3d:not(.s3-live) .s3-tilt{animation:s3Sway 11s ease-in-out infinite}
 html[data-motion="full"] .seal3d .s3-rays{animation:s3Turn 150s linear infinite}
 html[data-motion="full"] .seal3d .s3-key{animation:s3Float 7s ease-in-out infinite}
 html[data-motion="full"] .seal3d .s3-star{animation:s3StarFloat 7s ease-in-out infinite}
-html[data-motion="full"] .seal3d .s3-glow,html[data-motion="calm"] .seal3d .s3-glow{animation:s3Breathe 5.5s ease-in-out infinite}
-html[data-motion="full"] .seal3d .s3-shine{animation:s3Shine 8s ease-in-out infinite}
-html[data-motion="calm"] .seal3d .s3-shine{animation:s3Shine 16s ease-in-out infinite}
-html[data-motion="full"] .seal3d .s3-spark{animation:s3Glint 9.2s linear infinite}
-html[data-motion="calm"] .seal3d .s3-glow{animation-duration:9s}
 @keyframes s3In{0%{opacity:0;transform:scale(.86)}60%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
 @keyframes s3Sway{0%,100%{transform:rotateX(5deg) rotateY(-7deg)}50%{transform:rotateX(-4deg) rotateY(7deg)}}
-@keyframes s3Turn{from{transform:translateZ(6px) rotate(0deg)}to{transform:translateZ(6px) rotate(360deg)}}
-@keyframes s3Float{0%,100%{transform:translateZ(26px) translateY(0)}50%{transform:translateZ(32px) translateY(-.8%)}}
-@keyframes s3StarFloat{0%,100%{transform:translateZ(40px) translateY(0) scale(1)}50%{transform:translateZ(48px) translateY(-.8%) scale(1.05)}}
-@keyframes s3Breathe{0%,100%{opacity:.24;transform:scale(.94)}50%{opacity:.6;transform:scale(1.05)}}
-@keyframes s3Shine{0%,55%{background-position:130% 0}85%,100%{background-position:-130% 0}}
-@keyframes s3Glint{0%,4%{background-size:0 0,0 0,0 0,0 0,0 0,0 0}8%{background-size:20px 20px,0 0,0 0,0 0,0 0,0 0}12%,20%{background-size:0 0,0 0,0 0,0 0,0 0,0 0}
-  24%{background-size:0 0,0 0,0 0,0 0,0 0,14px 14px}28%,40%{background-size:0 0,0 0,0 0,0 0,0 0,0 0}44%{background-size:0 0,14px 14px,0 0,0 0,0 0,0 0}48%,58%{background-size:0 0,0 0,0 0,0 0,0 0,0 0}
-  62%{background-size:0 0,0 0,15px 15px,0 0,0 0,0 0}66%,76%{background-size:0 0,0 0,0 0,0 0,0 0,0 0}80%{background-size:0 0,0 0,0 0,15px 15px,0 0,0 0}84%,90%{background-size:0 0,0 0,0 0,0 0,0 0,0 0}
-  93%{background-size:0 0,0 0,0 0,0 0,16px 16px,0 0}97%,100%{background-size:0 0,0 0,0 0,0 0,0 0,0 0}}
-@media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .seal3d *,html:not([data-motion="full"]) .key::before{animation:none !important}}
+@keyframes s3Turn{from{transform:translateZ(calc(6px * var(--dz,1))) rotate(0deg)}to{transform:translateZ(calc(6px * var(--dz,1))) rotate(360deg)}}
+@keyframes s3Float{0%,100%{transform:translateZ(calc(26px * var(--dz,1))) translateY(0)}50%{transform:translateZ(calc(32px * var(--dz,1))) translateY(-.8%)}}
+@keyframes s3StarFloat{0%,100%{transform:translateZ(calc(40px * var(--dz,1))) translateY(0) scale(1)}50%{transform:translateZ(calc(48px * var(--dz,1))) translateY(-.8%) scale(1.05)}}
+html[data-motion="still"] .seal3d,html[data-motion="still"] .seal3d.s3-hover,html[data-motion="still"] .seal3d.s3-down{scale:1}
+@media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .seal3d *{animation:none !important}html:not([data-motion="full"]) .seal3d{scale:1 !important}}
 
 @media print{.bar,.fabs,.rhead,.acts,.pager,.elsewhere,.toast,.nudge{display:none !important}body{background:#fff}.res,.card,.reader article{box-shadow:none}}
 
@@ -2403,7 +2424,7 @@ window.LV_PANELS={
    browser's own Back key always goes back one step. Nothing here sends anything anywhere by itself. */
 (function(){
 "use strict";
-var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"107",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
+var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"108",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
 LV.SEAL_DAY=(window.LV_SEALS||{}).day||"";LV.SEAL_NIGHT=(window.LV_SEALS||{}).night||"";
 
 /* ---------- words: English, French and Haitian Creole ----------
@@ -3545,13 +3566,24 @@ UI.sheet=function(o){if(openSheet)openSheet.close(true,true);var from=document.a
   var api={el:sh,body:body,close:close};openSheet=api;setTimeout(function(){var f=sh.querySelector(o.focus||"input,select,.sb button,.sb a");(f||head.querySelector("button")).focus({preventScroll:true});},30);return api;};
 UI.closeSheet=function(nav){if(openSheet)openSheet.close(!!nav,!!nav);};
 
-/* ---------- the bar ---------- */
+/* ---------- the bar ----------
+   Build 108. The seal is a button of its own, the family's fidget button (src/seal3d.js), the same long slim key as Home's; the name
+   beside it goes home. Every other key sits in her signature top bar, Carpe Diem's cluster, its fold key first: it lays the other keys
+   away and brings them back, and Clavis remembers which (clavis_topbar). Her words (22 November 2026): "give Clavis my signature top
+   bar with the same style, design and animation but remodeled to fit the Clavis app." */
+UI.folded=function(){try{return localStorage.getItem("clavis_topbar")==="shut";}catch(e){return false;}};
+UI.fold=function(shut,quiet){document.documentElement.setAttribute("data-topbar",shut?"shut":"open");
+  if(!quiet)try{localStorage.setItem("clavis_topbar",shut?"shut":"open");}catch(e){}
+  var f=$("bar-fold");if(!f)return;
+  var tip=shut?T("Bring the top bar back","Rouvrir la barre","Montre bouton anlè yo"):T("Fold the top bar away","Replier la barre","Sere bouton anlè yo");
+  f.textContent=shut?"\u2039":"\u203a";f.title=tip;f.setAttribute("aria-label",tip);f.setAttribute("aria-expanded",shut?"false":"true");};
 UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip");if(sk)sk.textContent=T("Skip to the page","Aller au contenu","Ale nan paj la");
-  var brand=h("a.brand",{href:"#/home","aria-label":T("Clavis, home","Clavis, accueil")},[UI.seal("seal-mini"),h("span",null,[h("b",{text:"Clavis"}),h("small",{text:"v"+LV.VERSION})])]);
+  var brand=h("a.brand",{href:"#/home","aria-label":T("Clavis, home","Clavis, accueil")},h("span",null,[h("b",{text:"Clavis"}),h("small",{text:"v"+LV.VERSION})]));
   var seg=h("div.seg.mode",{role:"group","aria-label":T("Kind of search","Type de recherche")});
   [["everyday",T("Everyday","Au quotidien")],["scholarly",T("Scholarly","Savant")]].forEach(function(m){seg.appendChild(UI.key(m[1],function(){UI.setMode(m[0]);},"small",{"aria-pressed":mode===m[0]?"true":"false",id:"mode-"+m[0]}));});
   var net=h("span.net",{id:"net","data-on":LV.online()?"1":"0",role:"status",title:T("Whether this device has a connection","Si cet appareil est connecté")},h("span",{text:LV.online()?T("Online","En ligne"):T("Offline","Hors ligne")}));
-  var pills=h("div.pills",null,[net,
+  var fold=UI.key("\u203a",function(){UI.fold(!UI.folded());},"small bar-fold",{id:"bar-fold"});  /* a Clavis key, in Clavis's colours */
+  var pills=h("div.cluster",null,[fold,h("div.cl-row",null,[net,
     UI.key(T("⌂ Library","⌂ Bibliothèque"),function(){LV.go("library");},"small wide",{id:"bar-library"}),
     UI.key("Fontes",function(){LV.fontes&&LV.fontes.open();},"small wide",{id:"bar-fontes",title:T("Fontes: the well of sources","Fontes : le puits des sources","Fontes: pi sous yo")}),
     UI.key(T("History","Historique"),function(){LV.go("history");},"small wide",{id:"bar-history"}),
@@ -3559,8 +3591,8 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
     UI.key(T("Guide","Guide"),function(){LV.tour&&LV.tour.start();},"small wide",{id:"bar-guide"}),
     UI.key(T("About","À propos"),function(){UI.about();},"small wide",{id:"bar-about"}),
     UI.langPick("wide"),
-    UI.key("☰ "+T("Menu","Menu"),function(){UI.menu();},"small menu-key",{id:"bar-menu"})]);
-  b.appendChild(brand);b.appendChild(seg);b.appendChild(h("div.spacer"));b.appendChild(pills);};
+    UI.key("☰ "+T("Menu","Menu"),function(){UI.menu();},"small menu-key",{id:"bar-menu"})])]);
+  b.appendChild(h("div.brandrow",null,[UI.seal("seal-mini"),brand]));b.appendChild(seg);b.appendChild(h("div.spacer"));b.appendChild(pills);UI.fold(UI.folded(),true);};
 UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
   var list=h("div.list",null,[[T("⌂ Your library","⌂ Votre bibliothèque"),go(function(){LV.go("library");})],[T("⛲ Fontes, the well of sources","⛲ Fontes, le puits des sources","⛲ Fontes, pi sous yo"),go(function(){LV.fontes&&LV.fontes.open();})],[T("🕘 History","🕘 Historique"),go(function(){LV.go("history");})],
     [T("🎛 Display and settings","🎛 Affichage et réglages"),go(function(){UI.settings();})],[T("🧭 Guided tour","🧭 Visite guidée"),go(function(){LV.tour&&LV.tour.start();})],
@@ -3657,6 +3689,7 @@ UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home");m.appendChild(v);
   LV.hist.all().then(function(hs){var c=$("home-last");if(!c)return;var qs=[],seen={};hs.forEach(function(e){if(e.kind==="q"&&!seen[e.q]&&qs.length<5){seen[e.q]=1;qs.push(e);}});if(!qs.length)return;
     LV.clear(c);c.appendChild(h("div.eyebrow",{text:T("Pick up where you left off","Reprendre où vous en étiez")}));
     c.appendChild(h("div",{style:{display:"flex","flex-wrap":"wrap",gap:".4rem","margin-top":".6rem"}},qs.map(function(e){return UI.key((e.mode==="scholarly"?"🎓 ":"")+e.q,function(){LV.set("mode",e.mode||"everyday");UI.bar();UI.submit(e.q);},"small");})));});
+  LV.qsa(".card",v).forEach(UI.lean);  /* build 108 */
   setTimeout(function(){var q=$("q");if(q&&!document.getElementById("door")&&window.matchMedia("(min-width:721px)").matches)q.focus({preventScroll:true});},60);};
 
 /* ---------- results ---------- */
@@ -4136,41 +4169,97 @@ UI.settings=function(room){var S=LV.S,body=h("div"),rooms=h("div.seg",{role:"tab
 
 /* ---- seal3d.js ---- */
 /* CLAVIS · THE SEAL, IN LAYERS. The seal is four pictures stacked in depth (the plate with its name and date, the rays,
-   the gold key, and the star set in the key's bow), drawn by tools/clavis_seal.py and carried inside the page. Small, in
-   the bar, it is the mark: one picture of the seal without its lettering, its key a size up. Large (the welcome card, the
-   home page, About), it is a stage: the layers stand at their own depths, so the seal tilts towards the pointer with the
-   key and its star above the plate; and with Motion at Full it arrives with a spring, sways when left alone, turns its
-   rays slowly, lets the key float, breathes a gold light behind it, sweeps a shine across its gold and lets a spark glint
-   on the star, the ward and the side stars, one at a time. Pressing it stamps a ring outwards, as Carpe Diem's seal does
-   at its door. Calm slows it; Still, and a device that asks for less motion, keep it still. */
+   the gold key, and the star set in the key's bow), drawn by tools/clavis_seal.py and carried inside the page. Its layers stand
+   at their own depths, so the seal tilts towards the pointer with the key and its star above the plate; with Motion at Full it
+   arrives with a spring, sways when left alone, turns its rays slowly and lets the key float. Calm slows it; Still, and a device
+   that asks for less motion, keep it still.
+   Build 108. Her words (22 November 2026): "The logo on the top left corner of Clavis' Home page and the app's main logo do not
+   look the same at all ... please make the logo buttons into real clickable 3D buttons that is animated when I hover and click on
+   them. I want them to basically be digital fidget spinner buttons like all of my other apps animated logo buttons." So:
+   - The bar wears the same layered seal as Home, at its own size, never the bold mark: one long slim key everywhere.
+   - Every seal is the family's fidget button, as Ingenium's seal key is (R175's flourishes, played as r290 plays them): under a
+     mouse it lifts, its light comes up behind it; pressed, it sinks; let go, it knocks and ripples; each press plays one of the
+     flourishes (a spin, a pulse, a hop, a wobble, a twirl or a heartbeat, never the same twice running, and every seventh press
+     the grand one), with its gold light. In a spin the key and its star turn one way and the plate with its name the other.
+   - It makes no sound (her words: "that sound fits exactly nowhere").
+   - No light sweeps across it and nothing glints on it at rest: her words, "remove the weird glow that flickers across the
+     button from the Introduction door". The light comes only when it is touched.
+   The seal in the bar is a button of its own beside the name, so pressing it plays and never leaves the page; the name goes home. */
 (function(){
 "use strict";
 var LV=window.LV,UI=LV.ui,h=LV.h;
 var LAYERS=(window.LV_SEALS&&LV_SEALS.layers)||["plate","rays","key","star"];
 function src(part){var S=window.LV_SEALS||{},d=LV.night()?S.night:S.day;return (d&&d[part])||"";}
+function still(){return LV.S.motion==="still"||(LV.S.motion!=="full"&&window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);}
+function layer(k){return h("img.s3-l.s3-"+k,{src:src(k),alt:"",draggable:"false",decoding:"async"});}
+
+/* the flourishes, as Ingenium's Home seal plays them (R175, r290's SFL): the same frames, the same timings, the same easings; the
+   ring is Clavis's plate with its name and its rays, the star is the key with its star, the heart is the star in the key's bow */
+function an(el,fr,o){if(!el||!el.animate)return null;try{return el.animate(fr,o);}catch(e){return null;}}
+function ripple(P,delay){return an(P.ripple,[{opacity:.6,transform:"scale(.86)"},{opacity:0,transform:"scale(1.55)"}],{duration:950,delay:delay||0,easing:"ease-out"});}
+var FL={
+  spin:function(P,d){return [an(P.turn,[{transform:"rotate(0deg)"},{transform:"rotate("+(d*360)+"deg)"}],{duration:1150,easing:"cubic-bezier(.25,.9,.3,1)"}),
+    an(P.ring,[{transform:"rotate(0deg)"},{transform:"rotate("+(-d*360)+"deg)"}],{duration:1300,easing:"cubic-bezier(.3,.8,.3,1)"}),
+    an(P.heart,[{transform:"scale(1)"},{transform:"scale(1.14)",offset:.35},{transform:"scale(1)"}],{duration:900,easing:"ease-in-out"})];},
+  pulse:function(P){return [an(P.ring,[{transform:"scale(1)"},{transform:"scale(1.13)",offset:.28},{transform:"scale(.97)",offset:.6},{transform:"scale(1.03)",offset:.8},{transform:"scale(1)"}],{duration:950,easing:"ease-out"}),
+    ripple(P,0),ripple(P,220)];},
+  hop:function(P){return [an(P.fx,[{transform:"translateY(0) scale(1,1)"},{transform:"translateY(3%) scale(1.06,.92)",offset:.12},{transform:"translateY(-18%) scale(.97,1.04)",offset:.42},
+      {transform:"translateY(0) scale(1.05,.94)",offset:.7},{transform:"translateY(-3%) scale(1,1)",offset:.85},{transform:"translateY(0) scale(1,1)"}],{duration:900,easing:"ease-in-out"})];},
+  wobble:function(P,d){return [an(P.fx,[{transform:"perspective(260px) rotateY(0deg)"},{transform:"perspective(260px) rotateY("+(d*30)+"deg)",offset:.2},{transform:"perspective(260px) rotateY("+(-d*20)+"deg)",offset:.45},
+      {transform:"perspective(260px) rotateY("+(d*11)+"deg)",offset:.68},{transform:"perspective(260px) rotateY("+(-d*4)+"deg)",offset:.86},{transform:"perspective(260px) rotateY(0deg)"}],{duration:1250,easing:"ease-in-out"})];},
+  twirl:function(P,d){return [an(P.fx,[{transform:"rotate(0deg) scale(1)"},{transform:"rotate("+(d*180)+"deg) scale(.9)",offset:.45},{transform:"rotate("+(d*360)+"deg) scale(1.04)",offset:.8},{transform:"rotate("+(d*360)+"deg) scale(1)"}],{duration:1100,easing:"cubic-bezier(.2,.8,.25,1)"}),
+    an(P.turn,[{transform:"rotate(0deg)"},{transform:"rotate("+(-d*180)+"deg)"}],{duration:1100,easing:"cubic-bezier(.2,.8,.25,1)"})];},
+  beat:function(P){return [an(P.heart,[{transform:"scale(1)"},{transform:"scale(1.3)",offset:.14},{transform:"scale(1.04)",offset:.3},{transform:"scale(1.24)",offset:.46},{transform:"scale(1)",offset:.7},{transform:"scale(1)"}],{duration:1100,easing:"ease-in-out"}),
+    an(P.ring,[{transform:"scale(1)"},{transform:"scale(1.04)",offset:.14},{transform:"scale(1)",offset:.3},{transform:"scale(1.03)",offset:.46},{transform:"scale(1)"}],{duration:1100,easing:"ease-in-out"})];},
+  grand:function(P,d){return FL.spin(P,d).concat(FL.hop(P),[an(P.ripple,[{opacity:.65,transform:"scale(.86)"},{opacity:0,transform:"scale(1.7)"}],{duration:1100,easing:"ease-out"})]);}};
+var ORDER=["spin","pulse","hop","wobble","twirl","beat"];
+function parts(w){return {fx:w.querySelector(".s3-fx"),ring:w.querySelector(".s3-ring"),turn:w.querySelector(".s3-turn"),heart:w.querySelector(".s3-heart"),
+  glow:w.querySelector(".s3-glow"),ripple:w.querySelector(".s3-stamp")};}
+function glow(P,strong){an(P.glow,[{opacity:0,transform:"scale(.82)"},{opacity:strong?1:.85,transform:"scale(1.04)",offset:.3},{opacity:0,transform:"scale(1.12)"}],{duration:still()?700:1000,easing:"ease-out"});}
+
+/* the button: it lifts under a mouse, sinks while pressed, knocks and ripples when let go, and each press plays a flourish */
+function wire(w){var busy=false,again=false,last="",count=0;
+  function play(){var P=parts(w);if(still()){glow(P,false);return;}busy=true;count++;
+    var name=count%7===0?"grand":(function(){var c=ORDER.filter(function(n){return n!==last;});return c[Math.floor(Math.random()*c.length)];})();
+    last=name;w.setAttribute("data-flourish",name);try{FL[name](P,Math.random()<.5?-1:1);}catch(e){}
+    glow(P,name==="beat"||name==="grand");if(name!=="pulse"&&name!=="grand")ripple(P,0);
+    setTimeout(function(){busy=false;if(w.getAttribute("data-flourish")===name)w.removeAttribute("data-flourish");if(again){again=false;play();}},name==="wobble"||name==="grand"?1300:1150);}
+  w.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"&&!still())w.classList.add("s3-hover");});
+  w.addEventListener("pointerleave",function(){w.classList.remove("s3-hover","s3-down");});
+  w.addEventListener("pointerdown",function(e){if(e.button>0)return;if(!still()){w.classList.remove("s3-knock");w.classList.add("s3-down");}});
+  ["pointerup","pointercancel"].forEach(function(t){w.addEventListener(t,function(e){var was=w.classList.contains("s3-down");w.classList.remove("s3-down");
+    if(e.pointerType!=="mouse")w.classList.remove("s3-hover");
+    if(was&&t==="pointerup"&&!still()){void w.offsetWidth;w.classList.add("s3-knock");clearTimeout(w.__kn);w.__kn=setTimeout(function(){w.classList.remove("s3-knock");},600);}});});
+  w.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&!still()){w.classList.add("s3-down");setTimeout(function(){w.classList.remove("s3-down");},140);}});
+  w.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();if(busy){again=true;glow(parts(w),false);return;}play();});}
+
 UI.seal=function(cls){cls=cls||"seal-mini";
-  var w=h("span."+cls,{"data-seal":"auto",role:"img","aria-label":"Clavis"});
-  if(cls==="seal-mini"){w.appendChild(h("img",{src:src("small"),alt:"",draggable:"false"}));return w;}
-  w.classList.add("seal3d");
-  var tilt=h("span.s3-tilt");
-  LAYERS.forEach(function(k){tilt.appendChild(h("img.s3-l.s3-"+k,{src:src(k),alt:"",draggable:"false",decoding:"async"}));});
-  tilt.appendChild(h("span.s3-shine",{"aria-hidden":"true"}));
-  tilt.appendChild(h("span.s3-spark",{"aria-hidden":"true"}));
-  w.appendChild(h("span.s3-glow",{"aria-hidden":"true"}));w.appendChild(tilt);w.appendChild(h("span.s3-stamp",{"aria-hidden":"true"}));
+  var w=h("button.seal3d."+cls,{type:"button","data-seal":"auto","aria-label":"Clavis"});
+  var ring=h("span.s3-ring",null,[layer("plate"),layer("rays")]);
+  var heart=h("span.s3-heart",null,[layer("star")]);
+  var turn=h("span.s3-turn",null,[layer("key"),heart]);
+  var tilt=h("span.s3-tilt",null,[h("span.s3-cast",{"aria-hidden":"true"}),ring,turn]);
+  w.appendChild(h("span.s3-glow",{"aria-hidden":"true"}));w.appendChild(h("span.s3-fx",null,tilt));w.appendChild(h("span.s3-stamp",{"aria-hidden":"true"}));
   /* the tilt follows the pointer anywhere over the card or page the seal stands on, never more than 12 degrees */
   var raf=0,tx=0,ty=0;
-  function still(){return LV.S.motion==="still"||(LV.S.motion!=="full"&&window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);}
   function move(e){if(still()||e.pointerType==="touch")return;var r=w.getBoundingClientRect();if(!r.width)return;
     tx=LV.clamp((e.clientX-(r.left+r.width/2))/(r.width/2),-1.5,1.5);ty=LV.clamp((e.clientY-(r.top+r.height/2))/(r.height/2),-1.5,1.5);if(!raf)raf=requestAnimationFrame(apply);}
   function apply(){raf=0;w.style.setProperty("--ry",(tx*8).toFixed(2)+"deg");w.style.setProperty("--rx",(-ty*8).toFixed(2)+"deg");w.classList.add("s3-live");}
   function leave(){w.classList.remove("s3-live");w.style.removeProperty("--rx");w.style.removeProperty("--ry");}
   setTimeout(function(){var zone=w.closest(".door-card,.home,.sheet")||w;zone.addEventListener("pointermove",move);zone.addEventListener("pointerleave",leave);},0);
-  w.addEventListener("pointerdown",function(){w.classList.remove("s3-stamped");void w.offsetWidth;w.classList.add("s3-stamped");});
+  wire(w);
   return w;};
+/* build 108: a card leans a little toward the pointer, as the family's cards do (Home's two); clavis.css lifts it */
+UI.lean=function(c){if(!c||c.__lean)return c;c.__lean=1;
+  function flat(){return document.documentElement.getAttribute("data-depth")==="flat";}
+  c.addEventListener("pointermove",function(e){if(still()||flat()||e.pointerType==="touch")return;var r=c.getBoundingClientRect();if(!r.width)return;
+    var x=LV.clamp((e.clientX-r.left)/r.width-.5,-.5,.5),y=LV.clamp((e.clientY-r.top)/r.height-.5,-.5,.5);
+    c.classList.add("lean-live");c.style.setProperty("--ty",(x*4).toFixed(2)+"deg");c.style.setProperty("--tx",(-y*4).toFixed(2)+"deg");});
+  c.addEventListener("pointerleave",function(){c.classList.remove("lean-live");c.style.removeProperty("--tx");c.style.removeProperty("--ty");});
+  return c;};
 /* day and night: each picture follows */
 LV.on("dress",function(){LV.qsa('[data-seal="auto"]').forEach(function(s){
-  if(s.classList.contains("seal3d"))LV.qsa("img.s3-l",s).forEach(function(im){var m=/\bs3-l s3-([a-z]+)/.exec(im.className);if(m)im.src=src(m[1]);});
-  else{var im=s.querySelector("img");if(im)im.src=src("small");}});});
+  LV.qsa("img.s3-l",s).forEach(function(im){var m=/\bs3-l s3-([a-z]+)/.exec(im.className);if(m)im.src=src(m[1]);});});});
 })();
 
 /* ---- support.js ---- */
