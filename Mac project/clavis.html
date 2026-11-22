@@ -2,13 +2,13 @@
 <!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. No copying, adaptation,
      redistribution, reverse engineering or commercial use without the author's written permission. The parts carried
      inside under their own licences (WordNet, SCOWL, citeproc-js, the CSL styles, PDF.js and the fonts) keep them; see
-     the vendor and fonts folders. Build fb681fe5b2. -->
+     the vendor and fonts folders. Build daaa40add2. -->
 <html lang="en" data-dress="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Clavis</title>
-<meta name="version" content="108">
+<meta name="version" content="109">
 <meta name="description" content="Clavis, the Offline Project's search engine: the open web and the scholarly record online, everything you keep offline. No AI, no adverts, no tracking.">
 <meta name="theme-color" content="#f5f2ea">
 <meta name="color-scheme" content="light dark">
@@ -834,6 +834,164 @@ html[data-dress="night"] .bar{box-shadow:0 10px 26px -18px rgba(0,0,0,.9);backgr
 .home .below .card{box-shadow:var(--card),inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--gold-soft)}
 html[data-depth="flat"] .home .below .card{box-shadow:var(--card)}
 html[data-motion="still"] .home::before,html[data-motion="calm"] .home::before{animation:none}
+
+/* ============ BUILD 109 (preview) ============
+   Her words (22 November 2026): "I also hate how flat you made the buttons on Clavis look, they are all just flat and light up and lift
+   off when I hover over it"; "I want you to use Inkwell's UI as inspiration for the design of Clavis, I really like its sleek look";
+   "I want to see ... an ivory variation or a lighter tone that is not just tan everywhere but still keeping with the colour palette";
+   "Clavis does not need to mimick Google and have an oversized logo and Title directly above the search bar area".
+   So every key is a real key, as Inkwell's door keys are: a capsule standing on a solid edge of its own colour (gilt under ivory, onyx
+   under onyx). Under the pointer it rises on that edge, which grows with it, so the key never leaves its base and nothing brightens;
+   pressed, it goes all the way down onto the edge. */
+:root{--lip:4px;--key-lip:#c9b07a;--key-line:rgba(150,116,52,.42);
+  --key-face:linear-gradient(180deg,#ffffff 0%,#fbf8f1 52%,#f1e9d8 100%);
+  --key-in:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 3px rgba(120,92,40,.07);
+  --key-cast:0 calc(var(--lip) + 3px) 10px -4px rgba(var(--fam),.30),0 calc(var(--lip) + 9px) 18px -10px rgba(var(--fam),.22);
+  --prim-lip:#050507}
+html[data-dress="dusk"]{--key-lip:#bba06c;--key-face:linear-gradient(180deg,#faf6ee 0%,#f1ebdf 52%,#e7dfcd 100%);--key-in:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 3px rgba(90,70,30,.08)}
+html[data-dress="night"]{--key-lip:#030304;--key-line:rgba(240,220,170,.16);--key-face:linear-gradient(180deg,#2a2a31 0%,#212127 55%,#1a1a1f 100%);
+  --key-in:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 3px rgba(0,0,0,.35);--key-cast:0 calc(var(--lip) + 3px) 10px -4px rgba(0,0,0,.7),0 calc(var(--lip) + 9px) 18px -10px rgba(0,0,0,.55);--prim-lip:#5a4517}
+.key,.dd-btn,.net{--lip:4px}
+.key.small,.dd-btn,.net,.bar .key,.bar .dd-btn{--lip:3px}
+.key.tiny{--lip:2.5px}
+.key,a.key,.dd-btn{background:var(--key-face);border:1px solid var(--key-line);filter:none;transform:translateY(0);
+  box-shadow:0 var(--lip) 0 var(--key-lip),var(--key-cast),var(--key-in);
+  transition:transform calc(.14s * var(--dur)) cubic-bezier(.3,1.5,.6,1),box-shadow calc(.14s * var(--dur)) ease,color .16s ease}
+.key:hover,.key.small:hover,.key.tiny:hover,.dd-btn:hover{filter:none;transform:translateY(-2px);border-color:var(--key-line);
+  box-shadow:0 calc(var(--lip) + 2px) 0 var(--key-lip),var(--key-cast),var(--key-in)}
+.key:active,.key.small:active,.key.tiny:active,.dd-btn:active{transform:translateY(var(--lip));transition-duration:.05s;
+  box-shadow:0 0 0 var(--key-lip),0 1px 2px rgba(var(--fam),.22),inset 0 2px 4px rgba(var(--fam),.16)}
+.key.primary,a.key.primary,.seg .key[aria-pressed="true"],.seg .key[aria-selected="true"],.rooms .key[aria-selected="true"],.tab[aria-selected="true"]{
+  background:var(--prim-face);border-color:var(--prim-line);color:var(--on-prim);
+  box-shadow:0 var(--lip) 0 var(--prim-lip),var(--key-cast),inset 0 0 0 1px var(--prim-gilt),inset 0 1px 0 rgba(255,255,255,.18)}
+.key.primary:hover,.seg .key[aria-pressed="true"]:hover,.seg .key[aria-selected="true"]:hover,.rooms .key[aria-selected="true"]:hover,.tab[aria-selected="true"]:hover{filter:none;
+  background:var(--prim-face);transform:translateY(-2px);box-shadow:0 calc(var(--lip) + 2px) 0 var(--prim-lip),var(--key-cast),inset 0 0 0 1px var(--prim-gilt),inset 0 1px 0 rgba(255,255,255,.18)}
+/* the smaller keys stand on their full edge too (an older rule had laid them on 1.5 px) */
+.key.small,.key.tiny{box-shadow:0 var(--lip) 0 var(--key-lip),var(--key-cast),var(--key-in)}
+.key.primary.small,.key.primary.tiny{box-shadow:0 var(--lip) 0 var(--prim-lip),var(--key-cast),inset 0 0 0 1px var(--prim-gilt),inset 0 1px 0 rgba(255,255,255,.18)}
+.key.primary:active{transform:translateY(var(--lip));box-shadow:0 0 0 var(--prim-lip),0 1px 2px rgba(var(--fam),.3),inset 0 0 0 1px var(--prim-gilt),inset 0 2px 5px rgba(0,0,0,.4)}
+.key.gold{--key-lip:#c4a35c}
+html[data-dress="night"] .key.gold{--key-lip:#030304}
+.door-card .acts .key{--lip:5px;box-shadow:0 var(--lip) 0 var(--key-lip),var(--key-cast),var(--key-in)}
+.door-card .acts .key.primary{box-shadow:0 var(--lip) 0 var(--prim-lip),var(--key-cast),inset 0 0 0 1px var(--prim-gilt),inset 0 1px 0 rgba(255,255,255,.18)}
+.door-card .acts .key:active,.door-card .acts .key.primary:active{transform:translateY(var(--lip))}
+/* a choice among several: the track is sunk into the page, the chosen one stands up out of it on its edge */
+.seg{box-shadow:inset 0 2px 4px rgba(var(--fam),.16),inset 0 0 0 1px rgba(var(--fam),.07),0 1px 0 rgba(255,255,255,.8)}
+.seg .key{--lip:2.5px}
+.seg .key:not([aria-pressed="true"]):not([aria-selected="true"]):hover{background:transparent;color:var(--ink);transform:none;box-shadow:none}
+.tab:hover{background:transparent;color:var(--ink)}
+.tab{--lip:3px}
+/* the language key and the connection light stand on the same edge */
+.net{box-shadow:0 var(--lip) 0 var(--key-lip),var(--key-cast),var(--key-in)}
+.qbox .key.primary{--lip:3px}
+/* nothing lights up: the search's ring only marks where you are typing */
+.qbox:hover{transform:none;border-color:var(--key-line)}
+/* cards: no lift; they lean a little toward the pointer, as Home's always have */
+.card:hover{--ly:0px;box-shadow:var(--card)}
+html[data-depth="flat"] .key,html[data-depth="flat"] .key:hover,html[data-depth="flat"] .dd-btn,html[data-depth="flat"] .net{box-shadow:none;transform:none}
+
+/* ---------- the paper: Parchment (as before), Ivory and Pearl, by day ----------
+   Her words: "a variation ... where Clavis don't have that tan shade on day mode ... perhaps an ivory variation or a lighter tone".
+   Ivory is a near-white warmed with a little cream; Pearl is lighter still and nearly neutral. The onyx, the gold, the seal and the
+   keys' gilt edges stay. Dusk and Night are unchanged. */
+html[data-dress="day"][data-paper="ivory"]{--bg:#fbfaf5;--bg-2:#f2f0e8;--paper:#fffffd;--paper-2:#fdfcf8;--paper-3:#f6f4ed;--wall:#ddd7c8;
+  --hair:rgba(40,30,12,.10);--hair-2:rgba(40,30,12,.17);--track:#efece3;--key-face:linear-gradient(180deg,#ffffff 0%,#fdfcf9 52%,#f4f0e5 100%);--key-lip:#cbb486}
+html[data-dress="day"][data-paper="pearl"]{--bg:#f9f9f7;--bg-2:#f0f0ec;--paper:#ffffff;--paper-2:#fcfcfa;--paper-3:#f4f4f0;--wall:#d9d8d1;
+  --hair:rgba(30,28,24,.10);--hair-2:rgba(30,28,24,.17);--track:#eeeeea;--key-face:linear-gradient(180deg,#ffffff 0%,#fcfcfb 52%,#f2f1ec 100%);--key-lip:#c8b78f}
+html[data-dress="day"][data-paper="ivory"] body{background:radial-gradient(1200px 620px at 50% -120px,#fff,rgba(255,255,255,0) 70%),radial-gradient(140% 120% at 50% 30%,rgba(0,0,0,0) 60%,rgba(120,92,40,.04) 100%),var(--bg)}
+html[data-dress="day"][data-paper="pearl"] body{background:radial-gradient(1200px 620px at 50% -120px,#fff,rgba(255,255,255,0) 70%),radial-gradient(140% 120% at 50% 30%,rgba(0,0,0,0) 60%,rgba(60,56,48,.035) 100%),var(--bg)}
+
+/* ---------- Home, in Clavis's own manner ----------
+   No great seal and no great name over the search: the seal is in the bar, where it opens the welcome door. Home is a reading room's
+   desk: the day's date in Latin capitals, one question in Cormorant, and the search set into a drawer front with its two index tabs
+   (Everyday, Scholarly), the way a library's card catalogue was its search engine. Below it, the catalogue's own cards. */
+.home.h109{align-items:stretch;text-align:left;max-width:1040px;padding-top:clamp(1.4rem,8vh,5rem)}
+.home.h109::before{left:auto;right:-18%;transform:none;top:-260px;width:min(760px,90vw);opacity:.11}
+html[data-motion="full"] .home.h109::before{animation:cvRosette109 300s linear infinite}
+@keyframes cvRosette109{to{transform:rotate(360deg)}}
+.h109 .dateline{font-family:var(--caps);font-size:.72rem;letter-spacing:.34em;color:var(--gold-ink);margin:0 0 .55rem .15rem}
+html[data-dress="night"] .h109 .dateline{color:var(--gold)}
+.h109 .hq{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,4.2vw,3.1rem);line-height:1.05;margin:0 0 1.5rem;color:var(--accent-edge);letter-spacing:.005em}
+html[data-dress="night"] .h109 .hq{color:var(--ink)}
+.h109 .hq i{font-style:italic;color:var(--gold-ink);font-weight:500}
+html[data-dress="night"] .h109 .hq i{color:var(--gold)}
+.drawer{position:relative;margin-top:1.9rem}
+.drawer .dtabs{position:absolute;left:1.6rem;top:-1.95rem;display:flex;gap:.35rem;z-index:2}
+.dtab{-webkit-appearance:none;appearance:none;cursor:pointer;font:650 .8rem/1 var(--sans);letter-spacing:.02em;color:var(--ink-2);padding:.55rem 1.05rem .75rem;
+  border:1px solid var(--key-line);border-bottom:0;border-radius:12px 12px 0 0;background:linear-gradient(180deg,var(--paper-3),var(--bg-2));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7);transform:translateY(.32rem);transition:transform calc(.18s * var(--dur)) cubic-bezier(.3,1.5,.6,1),color .16s}
+.dtab:hover{transform:translateY(.12rem);color:var(--ink)}
+.dtab[aria-pressed="true"]{color:var(--accent-edge);background:linear-gradient(180deg,var(--paper),var(--paper));transform:translateY(1px);z-index:2;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 -3px 8px -6px rgba(var(--fam),.35)}
+html[data-dress="night"] .dtab[aria-pressed="true"]{color:var(--gold)}
+.dtab .ix{font-family:var(--caps);font-size:.66rem;letter-spacing:.14em;color:var(--gold-ink);margin-right:.45rem}
+.dfront{position:relative;z-index:1;padding:1.15rem 1.25rem 1rem;border-radius:18px;background:linear-gradient(180deg,var(--paper),var(--paper-2));
+  border:1px solid var(--key-line);box-shadow:0 5px 0 var(--key-lip),0 12px 26px -12px rgba(var(--fam),.35),inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 6px var(--paper),inset 0 0 0 7px var(--gold-soft)}
+html[data-dress="night"] .dfront{box-shadow:0 5px 0 #030304,0 14px 30px -12px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05),inset 0 0 0 6px var(--paper),inset 0 0 0 7px var(--gold-soft)}
+.dfront .qform{width:100%}
+/* the search is let into the drawer front: a well, sunk, with the Search key standing in it */
+.dfront .qbox{background:var(--paper-3);border:1px solid var(--hair-2);box-shadow:inset 0 2px 5px rgba(var(--fam),.16),inset 0 0 0 1px rgba(var(--fam),.04),0 1px 0 rgba(255,255,255,.9)}
+html[data-dress="night"] .dfront .qbox{background:#111114;box-shadow:inset 0 2px 6px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.04)}
+.dfront .qbox:focus-within{border-color:rgba(184,134,47,.7);box-shadow:inset 0 2px 5px rgba(var(--fam),.16),0 0 0 3px rgba(216,176,92,.2)}
+.dfront .qhint{text-align:left;margin:.65rem 0 0 .4rem}
+.dfront .plate{text-transform:uppercase;position:absolute;right:1.4rem;top:-.72rem;font-family:var(--caps);font-size:.62rem;letter-spacing:.24em;color:var(--gold-ink);padding:.22rem .7rem;border-radius:6px;
+  background:linear-gradient(180deg,#f8edd2,#e8d3a0);border:1px solid rgba(150,116,52,.5);box-shadow:0 2px 0 #b8975a,inset 0 1px 0 rgba(255,255,255,.7)}
+html[data-dress="night"] .dfront .plate{background:linear-gradient(180deg,#3a321d,#2a2414);color:var(--gold);border-color:rgba(227,189,105,.35);box-shadow:0 2px 0 #030304}
+.catalogue{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem;margin-top:2.6rem}
+@media (max-width:900px){.catalogue{grid-template-columns:1fr;row-gap:2.6rem}}
+.icard{position:relative;padding:1.35rem 1.2rem 1.1rem;border-radius:4px 14px 14px 14px;background:linear-gradient(180deg,var(--paper),var(--paper-2));
+  border:1px solid var(--hair-2);box-shadow:0 3px 0 var(--wall),0 10px 22px -12px rgba(var(--fam),.32),inset 0 1px 0 rgba(255,255,255,.9);
+  transform:perspective(1000px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .5s cubic-bezier(.34,1.45,.64,1)}
+.icard.lean-live{transition:transform .12s ease-out}
+/* the catalogue card's own tab, and the ruled line every index card has */
+.icard .itab{text-transform:uppercase;position:absolute;left:-1px;top:-1.45rem;font-family:var(--caps);font-size:.62rem;letter-spacing:.22em;color:var(--gold-ink);padding:.4rem .8rem .35rem;
+  border:1px solid var(--hair-2);border-bottom:0;border-radius:9px 9px 0 0;background:var(--paper)}
+html[data-dress="night"] .icard .itab{color:var(--gold)}
+.icard .rl{height:1px;background:linear-gradient(90deg,rgba(150,60,40,.35),rgba(150,60,40,.12));margin:.1rem 0 .75rem}
+html[data-dress="night"] .icard .rl{background:linear-gradient(90deg,rgba(227,189,105,.3),rgba(227,189,105,.08))}
+.icard .big{font-variant-numeric:lining-nums;font-family:var(--serif);font-weight:600;font-size:2.2rem;line-height:1;color:var(--accent-edge)}
+html[data-dress="night"] .icard .big{color:var(--ink)}
+.icard .say{font-size:.86rem;color:var(--ink-2);line-height:1.5;margin:.35rem 0 .8rem}
+.icard .acts{display:flex;gap:.45rem;flex-wrap:wrap}
+/* two more cards stand behind each one, as cards do in a drawer */
+.icard{box-shadow:0 3px 0 var(--wall),0 10px 22px -12px rgba(var(--fam),.32),inset 0 1px 0 rgba(255,255,255,.9),
+  6px 6px 0 -1px var(--paper-2),6px 6px 0 0 var(--hair-2),11px 11px 0 -1px var(--paper-3),11px 11px 0 0 var(--hair),13px 16px 22px -12px rgba(var(--fam),.28)}
+html[data-depth="flat"] .icard{box-shadow:0 0 0 1px var(--hair)}
+html[data-motion="still"] .icard{transform:none !important}
+@media (max-width:720px){.h109 .hq{font-size:2rem}.drawer .dtabs{left:1rem}.dfront .plate{display:none}}
+
+/* ---------- About, as the family's are: short, with its maker and its place in the Offline Project ---------- */
+.about109{text-align:center}
+.about109 .seal-big{width:5rem;height:5rem;margin:.2rem auto .5rem}
+.about109 .nm{font-family:var(--serif);font-weight:600;font-size:2.4rem;line-height:1;color:var(--accent-edge)}
+html[data-dress="night"] .about109 .nm{color:var(--ink)}
+.about109 .dl{display:flex;align-items:center;gap:.8rem;justify-content:center;font-family:var(--caps);font-size:.66rem;letter-spacing:.3em;color:var(--gold-ink);margin:.45rem 0 .2rem}
+.about109 .dl::before,.about109 .dl::after{content:"";width:46px;height:1px;background:var(--gold);opacity:.7}
+.about109 .motto{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--gold-ink);margin:.25rem 0 1rem}
+html[data-dress="night"] .about109 .dl,html[data-dress="night"] .about109 .motto{color:var(--gold)}
+.about109 p.ab{font-family:var(--serif);font-size:1.08rem;line-height:1.6;color:var(--ink-2);margin:.5rem auto;max-width:34em;text-align:center}
+.about109 .facts{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:1rem 0 .4rem}
+/* the three facts are engraved into the card, not keys: nothing to press */
+.about109 .fact{font-family:var(--caps);text-transform:uppercase;font-size:.62rem;letter-spacing:.18em;color:var(--gold-ink);padding:.42rem .85rem;border-radius:8px;background:var(--paper-3);
+  border:1px solid var(--hair);box-shadow:inset 0 2px 4px rgba(var(--fam),.14),0 1px 0 rgba(255,255,255,.85)}
+html[data-dress="night"] .about109 .fact{color:var(--gold);box-shadow:inset 0 2px 5px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.04)}
+.about109 details{margin:1rem auto 0;max-width:34em;text-align:center}
+.about109 details .credits{text-align:left}
+.about109 summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:650;color:var(--ink-2);padding:.3rem .85rem;border-radius:999px;
+  background:var(--key-face);border:1px solid var(--key-line);box-shadow:0 3px 0 var(--key-lip),var(--key-cast),var(--key-in)}
+.about109 summary::-webkit-details-marker{display:none}
+.about109 details[open] summary{transform:translateY(3px);box-shadow:0 0 0 var(--key-lip),inset 0 2px 4px rgba(var(--fam),.14)}
+.about109 .credits{font-size:.8rem;line-height:1.55;color:var(--ink-3);margin-top:.8rem}
+.about109 .credits b{color:var(--ink-2)}
+.about109 .sign{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--ink-2);margin:1.1rem 0 .1rem}
+.about109 .copy{font-size:.74rem;color:var(--ink-3)}
+.about109 .unused-draft{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;color:#6d3fae;border:1px dashed #8b5cf6;border-radius:6px;padding:.05rem .4rem;margin-left:.35rem;vertical-align:middle}
+
+/* by night the keys' onyx edge carries a faint gilt rim, so their depth reads on the dark page */
+html[data-dress="night"] .key,html[data-dress="night"] .dd-btn,html[data-dress="night"] .net{box-shadow:0 var(--lip) 0 var(--key-lip),0 var(--lip) 0 1px rgba(227,189,105,.16),var(--key-cast),var(--key-in)}
+html[data-dress="night"] .key:hover,html[data-dress="night"] .dd-btn:hover{box-shadow:0 calc(var(--lip) + 2px) 0 var(--key-lip),0 calc(var(--lip) + 2px) 0 1px rgba(227,189,105,.16),var(--key-cast),var(--key-in)}
+html[data-dress="night"] .key.primary,html[data-dress="night"] .seg .key[aria-pressed="true"],html[data-dress="night"] .tab[aria-selected="true"]{box-shadow:0 var(--lip) 0 var(--prim-lip),var(--key-cast),inset 0 0 0 1px var(--prim-gilt),inset 0 1px 0 rgba(255,255,255,.3)}
+html[data-dress="night"] .key:active,html[data-dress="night"] .dd-btn:active{box-shadow:0 0 0 var(--key-lip),0 1px 2px rgba(0,0,0,.6),inset 0 2px 4px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
@@ -2424,7 +2582,7 @@ window.LV_PANELS={
    browser's own Back key always goes back one step. Nothing here sends anything anywhere by itself. */
 (function(){
 "use strict";
-var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"108",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
+var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"109",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
 LV.SEAL_DAY=(window.LV_SEALS||{}).day||"";LV.SEAL_NIGHT=(window.LV_SEALS||{}).night||"";
 
 /* ---------- words: English, French and Haitian Creole ----------
@@ -2439,6 +2597,10 @@ var T=LV.T=function(en,fr,ht){var l=LV.lang();if(l==="en")return en;if(l==="fr")
   if(ht!=null)return ht;var k=LV.HT[en];if(k!=null)return k;LV.missing[en]=1;return en;};
 /* numbers as each language writes them: Haiti writes them as France does (1 234,5) */
 LV.loc=function(){var l=LV.lang();return l==="fr"?"fr-FR":l==="ht"?"fr-HT":"en-GB";};
+/* build 109: a date in Latin capitals, as Inkwell and Carpe Diem write theirs (XXII · NOVEMBRIS · MMXXVI) */
+LV.roman=function(n){var r="",t=[[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];t.forEach(function(x){while(n>=x[0]){r+=x[1];n-=x[0];}});return r;};
+LV.latinDate=function(d){d=d||new Date();var M=["IANUARII","FEBRUARII","MARTII","APRILIS","MAII","IUNII","IULII","AUGUSTI","SEPTEMBRIS","OCTOBRIS","NOVEMBRIS","DECEMBRIS"];
+  return LV.roman(d.getDate())+" \u00b7 "+M[d.getMonth()]+" \u00b7 "+LV.roman(d.getFullYear());};
 LV.num=function(n){try{return Number(n).toLocaleString(LV.loc());}catch(e){return String(n);}};
 /* a counted word: English and French take a plural; Kreyòl does not (1 rezilta, 5 rezilta) */
 LV.plural=function(n,en1,enN,fr1,frN){var l=LV.lang();
@@ -2529,7 +2691,7 @@ LV.hl=function(text,words,max){text=String(text||"");if(max)text=LV.trunc(text,m
 var SKEY="clavis_settings";
 LV.DEFAULTS={lang:(function(l){l=(l||"en").slice(0,2);return l==="fr"||l==="ht"?l:"en";})(navigator.language),dress:"auto",depth:"raised",text:"m",gap:"normal",font:"family",motion:"full",
   links:"plain",snippets:"full",thumbs:true,calmResults:false,perPage:10,ruler:false,
-  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",
+  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",
   wikiLang:"auto",safe:true,seSite:"stackoverflow",marginaliaKey:"",openalexKey:"",mailto:"",
   tabs:["all","web","images","books","places"],
   src:{marginalia:true,wikipedia:true,ddg:true,wikidata:true,openlibrary:true,archive:true,stackexchange:true,hn:true,github:true,commons:true,openverse:true,osm:true,gdelt:true,wiktionary:true,
@@ -2555,9 +2717,9 @@ LV.still=function(){var m=LV.S.motion;return m==="still"||(m!=="full"&&!!(mqStil
 LV.dress=function(){var r=document.documentElement,S=LV.S,d=S.dress==="auto"?(mqDark&&mqDark.matches?"night":"day"):S.dress;
   r.setAttribute("data-dress",d);r.setAttribute("data-depth",S.depth);r.setAttribute("data-text",S.text);r.setAttribute("data-gap",S.gap);
   r.setAttribute("data-font",S.font);r.setAttribute("data-motion",S.motion);r.setAttribute("data-links",S.links);r.setAttribute("data-snippets",S.calmResults?"short":S.snippets);
-  r.setAttribute("data-thumbs",S.thumbs&&!S.calmResults?"1":"0");r.setAttribute("data-calm-results",S.calmResults?"1":"0");r.setAttribute("data-ruler",S.ruler?"1":"0");
+  r.setAttribute("data-thumbs",S.thumbs&&!S.calmResults?"1":"0");r.setAttribute("data-calm-results",S.calmResults?"1":"0");r.setAttribute("data-ruler",S.ruler?"1":"0");r.setAttribute("data-paper",S.paper||"ivory");
   r.lang=LV.lang();
-  var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",d==="night"?"#0e0e11":d==="dusk"?"#e4dfd3":"#f5f2ea");
+  var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",d==="night"?"#0e0e11":d==="dusk"?"#e4dfd3":S.paper==="pearl"?"#f9f9f7":S.paper==="parchment"?"#f5f2ea":"#fbfaf5");
   /* the tab's icon follows the dress, as the family's do */
   var ic=document.getElementById("lv-icon"),SL=window.LV_SEALS||{};if(ic){var want=d==="night"?SL.iconNight:SL.iconDay;if(want&&ic.getAttribute("href")!==want)ic.setAttribute("href",want);}
   LV.emit("dress",d);};
@@ -3592,7 +3754,12 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
     UI.key(T("About","À propos"),function(){UI.about();},"small wide",{id:"bar-about"}),
     UI.langPick("wide"),
     UI.key("☰ "+T("Menu","Menu"),function(){UI.menu();},"small menu-key",{id:"bar-menu"})])]);
-  b.appendChild(h("div.brandrow",null,[UI.seal("seal-mini"),brand]));b.appendChild(seg);b.appendChild(h("div.spacer"));b.appendChild(pills);UI.fold(UI.folded(),true);};
+  var sm=UI.seal("seal-mini");sm.id="bar-seal";sm.setAttribute("aria-label",T("Clavis: open the welcome door","Clavis : ouvrir la porte d’accueil","Clavis: louvri pòt akèy la"));
+  sm.title=T("Open the welcome door","Ouvrir la porte d’accueil","Louvri pòt akèy la");
+  /* build 109: her words, "I also want a way to bring back Clavis' Introduction door from the main page ... I want the 3D animated logo
+     button on the app's top left corner to be clickable and fufill that function". The seal plays its flourish, then the door opens. */
+  sm.addEventListener("click",function(){if(document.getElementById("door"))return;setTimeout(function(){UI.door(true);},LV.still()?0:620);});
+  b.appendChild(h("div.brandrow",null,[sm,brand]));b.appendChild(seg);b.appendChild(h("div.spacer"));b.appendChild(pills);UI.fold(UI.folded(),true);};
 UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
   var list=h("div.list",null,[[T("⌂ Your library","⌂ Votre bibliothèque"),go(function(){LV.go("library");})],[T("⛲ Fontes, the well of sources","⛲ Fontes, le puits des sources","⛲ Fontes, pi sous yo"),go(function(){LV.fontes&&LV.fontes.open();})],[T("🕘 History","🕘 Historique"),go(function(){LV.go("history");})],
     [T("🎛 Display and settings","🎛 Affichage et réglages"),go(function(){UI.settings();})],[T("🧭 Guided tour","🧭 Visite guidée"),go(function(){LV.tour&&LV.tour.start();})],
@@ -3668,28 +3835,34 @@ UI.oops=function(e){return h("div.empty",null,[h("p.big",{text:T("Something did 
 UI.stale=function(g){return g!==UI.gen;};
 
 /* ---------- home ---------- */
-UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home");m.appendChild(v);
-  v.appendChild(UI.seal("seal-home"));v.appendChild(h("div.title",{text:"Clavis"}));
-  v.appendChild(h("div.strap",{text:mode==="scholarly"?T("Scholarly search","Recherche savante"):T("An offline search engine","Un moteur de recherche hors ligne")}));
-  v.appendChild(UI.form("",{id:"q"}));
-  v.appendChild(h("p.qhint",{text:LV.online()?T("Press / to search from anywhere. Nothing you keep leaves this device.","Appuyez sur / pour chercher de partout. Rien de ce que vous gardez ne quitte cet appareil.")
-    :T("No connection: Clavis searches what this device keeps.","Pas de connexion : Clavis cherche dans ce que cet appareil garde.")}));
-  var below=h("div.below");v.appendChild(below);
-  /* what waits: searches put aside for later, and the last search */
-  var later=LV.later.list.slice(0,5);
-  if(later.length)below.appendChild(h("div.card",null,[h("div.eyebrow",{text:T("Waiting for you","Ce qui vous attend")}),h("div.list",{style:{"margin-top":".6rem"}},later.map(function(l){
-    return h("div.item",null,[h("div.ico",{text:l.url?"🔖":"🔎"}),h("div.body",null,[h("div.t",null,l.url?h("a",{href:l.url,target:"_blank",rel:"noopener noreferrer",text:l.title||l.url}):h("span",{text:l.q})),h("div.s",{text:UI.ago(l.at)+(l.from==="thought"?T(" · from your thoughts"," · de vos pensées"):"")}),
-      h("div.acts",null,[l.q?UI.key(T("Search it now","Le chercher maintenant"),function(){LV.later.remove(l.id);UI.submit(l.q);},"tiny primary"):null,UI.key(T("Done","Fait"),function(){LV.later.remove(l.id).then(UI.render);},"tiny")])])]);}))]));
-  var kept=LV.lib.items.length;
-  below.appendChild(h("div.grid2",null,[
-    h("div.card",null,[h("div.eyebrow",{text:T("Kept on this device","Gardé sur cet appareil")}),h("div.stat",{style:{margin:".5rem 0 .2rem"},text:LV.num(kept)}),
-      h("div.small.muted",{text:kept?T("pages, papers, books and files you can search with no connection","pages, articles, livres et fichiers à chercher sans connexion"):T("Press Keep on any result and it stays here, searchable offline.","Appuyez sur Garder sur un résultat et il reste ici, cherchable hors ligne.")}),
-      h("div.acts",{style:{display:"flex",gap:".4rem","flex-wrap":"wrap","margin-top":".7rem"}},[UI.key(T("Open the library","Ouvrir la bibliothèque"),function(){LV.go("library");},"small"),UI.key(T("Take a topic offline","Emporter un sujet hors ligne"),function(){UI.takeOffline();},"small gold")])]),
-    h("div.card",{id:"home-last"},[h("div.eyebrow",{text:T("Pick up where you left off","Reprendre où vous en étiez")}),h("div.small.muted",{style:{"margin-top":".5rem"},text:T("Your recent searches appear here (History can be paused in Display).","Vos recherches récentes apparaissent ici (l’historique peut être mis en pause dans Affichage).")})])]));
+/* build 109: her words (22 November 2026), "Clavis does not need to mimick Google and have an oversized logo and Title directly above the
+   search bar area. I want for Clavis to be original and have its own elegant and inspired design". The seal stays in the bar, where it
+   opens the welcome door; Home is a reading room's desk: the date in Latin capitals, one question, and the search set into a drawer front
+   with two index tabs, the way a library's card catalogue was its search engine; below it, the catalogue's own cards. */
+UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home.h109");m.appendChild(v);
+  v.appendChild(h("div.dateline",{text:LV.latinDate(new Date())}));
+  v.appendChild(h("h1.hq",{text:mode==="scholarly"?T("What does the scholarship say?","Que dit la recherche ?","Kisa rechèch yo di?"):T("What are you looking for?","Que cherchez-vous ?","Kisa w ap chèche?")}));
+  var tabs=h("div.dtabs",{role:"group","aria-label":T("Kind of search","Type de recherche")},[["everyday",T("Everyday","Au quotidien"),"I"],["scholarly",T("Scholarly","Savant"),"II"]].map(function(x){
+    return h("button.dtab",{type:"button",id:"dtab-"+x[0],"aria-pressed":mode===x[0]?"true":"false",on:{click:function(){if(LV.S.mode===x[0])return;UI.setMode(x[0]);if(LV.route().path==="home")UI.render();}}},[h("span.ix",{"aria-hidden":"true",text:x[2]}),x[1]]);}));
+  var front=h("div.dfront",null,[h("span.plate",{"aria-hidden":"true",text:T("A to Z","A à Z","A rive Z")}),UI.form("",{id:"q"}),
+    h("p.qhint",{text:LV.online()?T("Press / to search from anywhere. Nothing you keep leaves this device.","Appuyez sur / pour chercher de partout. Rien de ce que vous gardez ne quitte cet appareil.")
+      :T("No connection: Clavis searches what this device keeps.","Pas de connexion : Clavis cherche dans ce que cet appareil garde.")})]);
+  v.appendChild(h("div.drawer",null,[tabs,front]));
+  function card(tab,kids,attrs){return h("div.icard",attrs||null,[h("span.itab",{text:tab}),h("div.rl")].concat(kids));}
+  var kept=LV.lib.items.length,cat=h("div.catalogue");v.appendChild(cat);
+  cat.appendChild(card(T("Kept on this device","Gardé sur cet appareil"),[h("div.big",{text:LV.num(kept)}),
+    h("p.say",{text:kept?T("pages, papers, books and files you can search with no connection","pages, articles, livres et fichiers à chercher sans connexion"):T("Press Keep on any result and it stays here, searchable offline.","Appuyez sur Garder sur un résultat et il reste ici, cherchable hors ligne.")}),
+    h("div.acts",null,[UI.key(T("Open the library","Ouvrir la bibliothèque"),function(){LV.go("library");},"small"),UI.key(T("Take a topic offline","Emporter un sujet hors ligne"),function(){UI.takeOffline();},"small gold")])]));
+  cat.appendChild(card(T("Pick up where you left off","Reprendre où vous en étiez"),[h("p.say",{text:T("Your recent searches appear here (History can be paused in Display).","Vos recherches récentes apparaissent ici (l’historique peut être mis en pause dans Affichage).")})],{id:"home-last"}));
+  var later=LV.later.list.slice(0,4);
+  if(later.length)cat.appendChild(card(T("Waiting for you","Ce qui vous attend"),[h("div.acts",{style:{"flex-direction":"column","align-items":"flex-start"}},later.map(function(l){
+      return UI.key((l.url?"🔖 ":"🔎 ")+(l.q||l.title||l.url),function(){if(l.q){LV.later.remove(l.id);UI.submit(l.q);}else window.open(l.url,"_blank","noopener");},"small");}))]));
+  else cat.appendChild(card(T("On your desk","Sur votre bureau","Sou biwo ou"),[h("p.say",{text:T("Your sources, your notes and the trail of what you have searched.","Vos sources, vos notes et la trace de ce que vous avez cherché.","Sous ou yo, nòt ou yo ak tras sa w te chèche.")}),
+    h("div.acts",null,[UI.key("Fontes",function(){LV.fontes&&LV.fontes.open();},"small"),UI.key(T("History","Historique"),function(){LV.go("history");},"small")])]));
   LV.hist.all().then(function(hs){var c=$("home-last");if(!c)return;var qs=[],seen={};hs.forEach(function(e){if(e.kind==="q"&&!seen[e.q]&&qs.length<5){seen[e.q]=1;qs.push(e);}});if(!qs.length)return;
-    LV.clear(c);c.appendChild(h("div.eyebrow",{text:T("Pick up where you left off","Reprendre où vous en étiez")}));
-    c.appendChild(h("div",{style:{display:"flex","flex-wrap":"wrap",gap:".4rem","margin-top":".6rem"}},qs.map(function(e){return UI.key((e.mode==="scholarly"?"🎓 ":"")+e.q,function(){LV.set("mode",e.mode||"everyday");UI.bar();UI.submit(e.q);},"small");})));});
-  LV.qsa(".card",v).forEach(UI.lean);  /* build 108 */
+    var say=LV.qs("p.say",c);if(say)say.remove();
+    c.appendChild(h("div.acts",null,qs.map(function(e){return UI.key((e.mode==="scholarly"?"🎓 ":"")+e.q,function(){LV.set("mode",e.mode||"everyday");UI.bar();UI.submit(e.q);},"small");})));});
+  LV.qsa(".icard",v).forEach(UI.lean);
   setTimeout(function(){var q=$("q");if(q&&!document.getElementById("door")&&window.matchMedia("(min-width:721px)").matches)q.focus({preventScroll:true});},60);};
 
 /* ---------- results ---------- */
@@ -4087,20 +4260,27 @@ UI.history=function(m,p,g){var v=h("div.view");m.appendChild(v);document.title=T
       c.appendChild(ol);box.appendChild(c);});});};
 
 /* ---------- About ---------- */
-UI.about=function(){var src=function(list){return h("ul",{style:{margin:".3rem 0 0","padding-left":"1.1rem"}},list.map(function(s){return h("li",{style:{margin:".25rem 0"}},[h("b",{text:s.name}),": ",T(s.about[0],s.about[1])]);}));};
-  UI.sheet({title:T("About Clavis","À propos de Clavis"),body:[h("div",{style:{"text-align":"center"}},[UI.seal("seal-big"),h("div",{style:{"font-family":"var(--serif)","font-size":"2.2rem","font-weight":"600"},text:"Clavis"}),
-      h("div.eyebrow",{text:T("The Offline Project · v","The Offline Project · v")+LV.VERSION})]),
-    h("p",{text:T("Clavis is the Offline Project’s search engine: the open web and the scholarly record when you are online, and everything you keep when you are not.","Clavis est le moteur de recherche de l’Offline Project : le web ouvert et les travaux savants quand vous êtes en ligne, et tout ce que vous gardez quand vous ne l’êtes pas.")}),
-    h("div.card",{style:{margin:".6rem 0"}},h("ul",{style:{margin:0,"padding-left":"1.1rem"}},[T("No AI: nothing is summarised, rewritten or ranked by a model.","Aucune IA : rien n’est résumé, réécrit ou classé par un modèle."),
-      T("No advertising and no tracking: no account, no cookies of Clavis’s own, nothing counted.","Ni publicité ni pistage : pas de compte, pas de cookies propres à Clavis, rien n’est compté."),
-      T("Your words go only to the sources you leave switched on, at the moment you search. What you keep, your history and your notes stay on this device.","Vos mots ne vont qu’aux sources que vous laissez activées, au moment où vous cherchez. Ce que vous gardez, votre historique et vos notes restent sur cet appareil."),
-      T("Every result says where it came from and what kind of source that is.","Chaque résultat dit d’où il vient et de quel type de source il s’agit.")].map(function(t){return h("li",{style:{margin:".3rem 0"},text:t});}))),
-    h("h3.h3",{style:{"margin-top":"1rem"},text:T("Everyday sources","Sources du quotidien")}),src(Object.keys(LV.web.sources).map(function(k){return LV.web.sources[k];})),
-    h("h3.h3",{style:{"margin-top":"1rem"},text:T("Scholarly sources","Sources savantes")}),src(Object.keys(LV.scholar.sources).map(function(k){return LV.scholar.sources[k];})),
-    h("h3.h3",{style:{"margin-top":"1rem"},text:T("Carried inside","Embarqué")}),h("p.small",{text:T("WordNet 3.0 (Princeton University) for the dictionary; SCOWL (Kevin Atkinson) for spelling; citeproc-js (Frank Bennett) and the Citation Style Language styles for citations; PDF.js (Mozilla) for reading PDF files; the fonts Cormorant, Cinzel, Inter and Atkinson Hyperlegible (SIL Open Font Licence). Their licences are in the vendor and fonts folders.",
-      "WordNet 3.0 (Université de Princeton) pour le dictionnaire ; SCOWL (Kevin Atkinson) pour l’orthographe ; citeproc-js (Frank Bennett) et les styles Citation Style Language pour les citations ; PDF.js (Mozilla) pour lire les PDF ; les polices Cormorant, Cinzel, Inter et Atkinson Hyperlegible (licence SIL Open Font). Leurs licences sont dans les dossiers vendor et fonts.")}),
-    h("hr.rule"),h("p",{style:{"text-align":"center","font-family":"var(--serif)","font-style":"italic","font-size":"1.05rem",margin:".2rem 0"},text:T("Designed and built by ","Conçu et réalisé par ")+LV.AUTHOR}),
-    h("p.small.muted",{style:{"text-align":"center"},text:"© "+LV.YEAR+" "+LV.AUTHOR+T(". All rights reserved. Build ",". Tous droits réservés. Version ")+LV.BUILD+"."})]});};
+/* build 109: her words (22 November 2026), "The About panel for Clavis is extremely long, looks bland and boring, and looks nothing like the
+   other apps' About panel and does not mention its maker and the Offline Project and how it fits with the overall project and research
+   design." So it is the family's card: the seal, the name, its date, three short paragraphs, three facts, and the sources and credits
+   folded away until asked for. */
+UI.about=function(){var names=function(o){return Object.keys(o).map(function(k){return o[k].name;}).join(", ");};
+  var credits=h("div.credits",null,[h("p",null,[h("b",{text:T("Everyday sources: ","Sources du quotidien : ","Sous chak jou: ")}),names(LV.web.sources)+"."]),
+    h("p",null,[h("b",{text:T("Scholarly sources: ","Sources savantes : ","Sous akademik: ")}),names(LV.scholar.sources)+"."]),
+    h("p",{text:T("WordNet 3.0 (Princeton University) for the dictionary; SCOWL (Kevin Atkinson) for spelling; citeproc-js (Frank Bennett) and the Citation Style Language styles for citations; PDF.js (Mozilla) for reading PDF files; the fonts Cormorant, Cinzel, Inter and Atkinson Hyperlegible (SIL Open Font Licence). Their licences are in the vendor and fonts folders.",
+      "WordNet 3.0 (Université de Princeton) pour le dictionnaire ; SCOWL (Kevin Atkinson) pour l’orthographe ; citeproc-js (Frank Bennett) et les styles Citation Style Language pour les citations ; PDF.js (Mozilla) pour lire les PDF ; les polices Cormorant, Cinzel, Inter et Atkinson Hyperlegible (licence SIL Open Font). Leurs licences sont dans les dossiers vendor et fonts.")})]);
+  UI.sheet({title:T("About Clavis","À propos de Clavis"),body:[h("div.about109",null,[UI.seal("seal-big"),h("div.nm",{text:"Clavis"}),h("div.dl",{text:"XIX · NOVEMBRIS · MMXXVI"}),
+    h("div.motto",{text:T("A key to what you are looking for","Une clé pour ce que vous cherchez","Yon kle pou sa w ap chèche")}),
+    h("p.ab",{text:T("Clavis is a search engine for study: the open web and the scholarly record when you are online, and everything you have kept when you are not. Every result says where it came from and what kind of source it is.",
+      "Clavis est un moteur de recherche pour l’étude : le web ouvert et les travaux savants quand vous êtes en ligne, et tout ce que vous avez gardé quand vous ne l’êtes pas. Chaque résultat dit d’où il vient et de quel type de source il s’agit.",
+      "Clavis se yon motè rechèch pou etid: entènèt ouvè a ak travay akademik yo lè w konekte, ak tout sa w te kenbe lè w pa konekte. Chak rezilta di ki kote li soti ak ki kalite sous li ye.")}),
+    h("p.ab",{text:T("It belongs to the Offline Project, with Carpe Diem, The Forge, Ingenium and Inkwell: a family of study tools that run on your own device, keep your work there, and leave the thinking to you.",
+      "Il appartient à l’Offline Project, avec Carpe Diem, The Forge, Ingenium et Inkwell : une famille d’outils d’étude qui fonctionnent sur votre propre appareil, y gardent votre travail et vous laissent la réflexion.",
+      "Li fè pati Offline Project la, ansanm ak Carpe Diem, The Forge, Ingenium ak Inkwell: yon fanmi zouti pou etid ki mache sou pwòp aparèy ou, ki kenbe travay ou la, epi ki kite reflechi a pou ou.")}),
+    h("div.facts",null,[h("span.fact",{text:T("No AI","Aucune IA","Pa gen IA")}),h("span.fact",{text:T("No advertising, no tracking","Ni publicité ni pistage","Pa gen piblisite, pa gen swivi")}),h("span.fact",{text:T("Kept on this device","Gardé sur cet appareil")})]),
+    h("details",null,[h("summary",{text:T("Sources and credits","Sources et remerciements","Sous ak remèsiman")}),credits]),
+    h("div.sign",{text:T("Designed and built by ","Conçu et réalisé par ")+LV.AUTHOR}),
+    h("div.copy",{text:"© "+LV.YEAR+" "+LV.AUTHOR+T(". All rights reserved. Build ",". Tous droits réservés. Version ")+LV.BUILD+"."})])]});};
 
 /* ---------- Display, in rooms ---------- */
 UI.settings=function(room){var S=LV.S,body=h("div"),rooms=h("div.seg",{role:"tablist",style:{margin:"0 0 .4rem"}}),line=h("p.roomline"),box=h("div"),find=h("input.findset",{type:"search",placeholder:T("Find a setting…","Trouver un réglage…"),"aria-label":T("Find a setting","Trouver un réglage")});
@@ -4112,6 +4292,7 @@ UI.settings=function(room){var S=LV.S,body=h("div"),rooms=h("div.seg",{role:"tab
   var R={
     look:{name:T("Look","Apparence"),line:T("How Clavis looks: day or night, raised or flat, and its language.","L’apparence de Clavis : jour ou nuit, en relief ou à plat, et sa langue."),opts:[
       opt("🌗",T("Dress","Ambiance"),seg("dress",[["day",T("☀ Day","☀ Jour")],["dusk",T("◖ Dusk","◖ Crépuscule")],["night",T("☾ Night","☾ Nuit")],["auto",T("Auto","Auto")]]),T("Day is ivory paper and onyx ink. Dusk dims the paper for the evening. Night is deep onyx with gold and light ink. Auto follows this device.","Jour : papier ivoire et encre noire. Crépuscule : le papier s’assombrit pour le soir. Nuit : onyx profond, or et encre claire. Auto suit cet appareil."),"theme dark light mode sombre clair"),
+      opt("📜",T("Paper","Papier","Papye"),seg("paper",[["ivory",T("Ivory","Ivoire","Ivwa")],["pearl",T("Pearl","Perle","Pèl")],["parchment",T("Parchment","Parchemin","Pàchemen")]]),T("The colour of the page by day. Ivory is a white warmed with a little cream, Pearl is lighter still, and Parchment is the warmer tan Clavis wore before. The onyx, the gold and the seal stay the same.","La couleur de la page le jour. Ivoire est un blanc réchauffé d’un peu de crème, Perle est plus clair encore, et Parchemin est le beige plus chaud que Clavis portait avant. L’onyx, l’or et le sceau restent les mêmes.","Koulè paj la lajounen. Ivwa se yon blan ki gen yon ti krèm ladan, Pèl pi klè toujou, epi Pàchemen se koulè bèj pi cho Clavis te genyen anvan. Onis la, lò a ak so a rete menm jan."),"ivory pearl parchment tan white colour color paper ivoire perle parchemin"),
       opt("🧱",T("Depth","Relief"),seg("depth",[["raised",T("Raised","En relief")],["flat",T("Flat","À plat")]]),T("Raised gives every key and card its small shadow, so the page has depth to hold onto. Flat lays them down with a fine line.","En relief donne à chaque touche et carte sa petite ombre, pour que la page ait de la profondeur. À plat les couche avec un trait fin."),"shadow ombre"),
       opt("🌍",T("Language","Langue"),seg("lang",LV.LANGS,rerender),T("Clavis’s own words. The encyclopaedia’s language is chosen under Search; in Kreyòl it opens in French, which holds far more.","Les mots de Clavis. La langue de l’encyclopédie se choisit sous Recherche ; en kreyòl, elle s’ouvre en français, bien plus fourni."),"english french kreyol creole haitian anglais francais langue lang"),
       opt("🔗",T("Links","Liens"),seg("links",[["plain",T("Plain","Simples")],["underline",T("Underlined","Soulignés")]]),T("Underlined makes every link stand out from the words around it.","Soulignés fait ressortir chaque lien des mots qui l’entourent."),"underline souligne")]},

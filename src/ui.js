@@ -59,7 +59,12 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
     UI.key(T("About","À propos"),function(){UI.about();},"small wide",{id:"bar-about"}),
     UI.langPick("wide"),
     UI.key("☰ "+T("Menu","Menu"),function(){UI.menu();},"small menu-key",{id:"bar-menu"})])]);
-  b.appendChild(h("div.brandrow",null,[UI.seal("seal-mini"),brand]));b.appendChild(seg);b.appendChild(h("div.spacer"));b.appendChild(pills);UI.fold(UI.folded(),true);};
+  var sm=UI.seal("seal-mini");sm.id="bar-seal";sm.setAttribute("aria-label",T("Clavis: open the welcome door","Clavis : ouvrir la porte d’accueil","Clavis: louvri pòt akèy la"));
+  sm.title=T("Open the welcome door","Ouvrir la porte d’accueil","Louvri pòt akèy la");
+  /* build 109: her words, "I also want a way to bring back Clavis' Introduction door from the main page ... I want the 3D animated logo
+     button on the app's top left corner to be clickable and fufill that function". The seal plays its flourish, then the door opens. */
+  sm.addEventListener("click",function(){if(document.getElementById("door"))return;setTimeout(function(){UI.door(true);},LV.still()?0:620);});
+  b.appendChild(h("div.brandrow",null,[sm,brand]));b.appendChild(seg);b.appendChild(h("div.spacer"));b.appendChild(pills);UI.fold(UI.folded(),true);};
 UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
   var list=h("div.list",null,[[T("⌂ Your library","⌂ Votre bibliothèque"),go(function(){LV.go("library");})],[T("⛲ Fontes, the well of sources","⛲ Fontes, le puits des sources","⛲ Fontes, pi sous yo"),go(function(){LV.fontes&&LV.fontes.open();})],[T("🕘 History","🕘 Historique"),go(function(){LV.go("history");})],
     [T("🎛 Display and settings","🎛 Affichage et réglages"),go(function(){UI.settings();})],[T("🧭 Guided tour","🧭 Visite guidée"),go(function(){LV.tour&&LV.tour.start();})],
@@ -135,28 +140,34 @@ UI.oops=function(e){return h("div.empty",null,[h("p.big",{text:T("Something did 
 UI.stale=function(g){return g!==UI.gen;};
 
 /* ---------- home ---------- */
-UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home");m.appendChild(v);
-  v.appendChild(UI.seal("seal-home"));v.appendChild(h("div.title",{text:"Clavis"}));
-  v.appendChild(h("div.strap",{text:mode==="scholarly"?T("Scholarly search","Recherche savante"):T("An offline search engine","Un moteur de recherche hors ligne")}));
-  v.appendChild(UI.form("",{id:"q"}));
-  v.appendChild(h("p.qhint",{text:LV.online()?T("Press / to search from anywhere. Nothing you keep leaves this device.","Appuyez sur / pour chercher de partout. Rien de ce que vous gardez ne quitte cet appareil.")
-    :T("No connection: Clavis searches what this device keeps.","Pas de connexion : Clavis cherche dans ce que cet appareil garde.")}));
-  var below=h("div.below");v.appendChild(below);
-  /* what waits: searches put aside for later, and the last search */
-  var later=LV.later.list.slice(0,5);
-  if(later.length)below.appendChild(h("div.card",null,[h("div.eyebrow",{text:T("Waiting for you","Ce qui vous attend")}),h("div.list",{style:{"margin-top":".6rem"}},later.map(function(l){
-    return h("div.item",null,[h("div.ico",{text:l.url?"🔖":"🔎"}),h("div.body",null,[h("div.t",null,l.url?h("a",{href:l.url,target:"_blank",rel:"noopener noreferrer",text:l.title||l.url}):h("span",{text:l.q})),h("div.s",{text:UI.ago(l.at)+(l.from==="thought"?T(" · from your thoughts"," · de vos pensées"):"")}),
-      h("div.acts",null,[l.q?UI.key(T("Search it now","Le chercher maintenant"),function(){LV.later.remove(l.id);UI.submit(l.q);},"tiny primary"):null,UI.key(T("Done","Fait"),function(){LV.later.remove(l.id).then(UI.render);},"tiny")])])]);}))]));
-  var kept=LV.lib.items.length;
-  below.appendChild(h("div.grid2",null,[
-    h("div.card",null,[h("div.eyebrow",{text:T("Kept on this device","Gardé sur cet appareil")}),h("div.stat",{style:{margin:".5rem 0 .2rem"},text:LV.num(kept)}),
-      h("div.small.muted",{text:kept?T("pages, papers, books and files you can search with no connection","pages, articles, livres et fichiers à chercher sans connexion"):T("Press Keep on any result and it stays here, searchable offline.","Appuyez sur Garder sur un résultat et il reste ici, cherchable hors ligne.")}),
-      h("div.acts",{style:{display:"flex",gap:".4rem","flex-wrap":"wrap","margin-top":".7rem"}},[UI.key(T("Open the library","Ouvrir la bibliothèque"),function(){LV.go("library");},"small"),UI.key(T("Take a topic offline","Emporter un sujet hors ligne"),function(){UI.takeOffline();},"small gold")])]),
-    h("div.card",{id:"home-last"},[h("div.eyebrow",{text:T("Pick up where you left off","Reprendre où vous en étiez")}),h("div.small.muted",{style:{"margin-top":".5rem"},text:T("Your recent searches appear here (History can be paused in Display).","Vos recherches récentes apparaissent ici (l’historique peut être mis en pause dans Affichage).")})])]));
+/* build 109: her words (22 November 2026), "Clavis does not need to mimick Google and have an oversized logo and Title directly above the
+   search bar area. I want for Clavis to be original and have its own elegant and inspired design". The seal stays in the bar, where it
+   opens the welcome door; Home is a reading room's desk: the date in Latin capitals, one question, and the search set into a drawer front
+   with two index tabs, the way a library's card catalogue was its search engine; below it, the catalogue's own cards. */
+UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home.h109");m.appendChild(v);
+  v.appendChild(h("div.dateline",{text:LV.latinDate(new Date())}));
+  v.appendChild(h("h1.hq",{text:mode==="scholarly"?T("What does the scholarship say?","Que dit la recherche ?","Kisa rechèch yo di?"):T("What are you looking for?","Que cherchez-vous ?","Kisa w ap chèche?")}));
+  var tabs=h("div.dtabs",{role:"group","aria-label":T("Kind of search","Type de recherche")},[["everyday",T("Everyday","Au quotidien"),"I"],["scholarly",T("Scholarly","Savant"),"II"]].map(function(x){
+    return h("button.dtab",{type:"button",id:"dtab-"+x[0],"aria-pressed":mode===x[0]?"true":"false",on:{click:function(){if(LV.S.mode===x[0])return;UI.setMode(x[0]);if(LV.route().path==="home")UI.render();}}},[h("span.ix",{"aria-hidden":"true",text:x[2]}),x[1]]);}));
+  var front=h("div.dfront",null,[h("span.plate",{"aria-hidden":"true",text:T("A to Z","A à Z","A rive Z")}),UI.form("",{id:"q"}),
+    h("p.qhint",{text:LV.online()?T("Press / to search from anywhere. Nothing you keep leaves this device.","Appuyez sur / pour chercher de partout. Rien de ce que vous gardez ne quitte cet appareil.")
+      :T("No connection: Clavis searches what this device keeps.","Pas de connexion : Clavis cherche dans ce que cet appareil garde.")})]);
+  v.appendChild(h("div.drawer",null,[tabs,front]));
+  function card(tab,kids,attrs){return h("div.icard",attrs||null,[h("span.itab",{text:tab}),h("div.rl")].concat(kids));}
+  var kept=LV.lib.items.length,cat=h("div.catalogue");v.appendChild(cat);
+  cat.appendChild(card(T("Kept on this device","Gardé sur cet appareil"),[h("div.big",{text:LV.num(kept)}),
+    h("p.say",{text:kept?T("pages, papers, books and files you can search with no connection","pages, articles, livres et fichiers à chercher sans connexion"):T("Press Keep on any result and it stays here, searchable offline.","Appuyez sur Garder sur un résultat et il reste ici, cherchable hors ligne.")}),
+    h("div.acts",null,[UI.key(T("Open the library","Ouvrir la bibliothèque"),function(){LV.go("library");},"small"),UI.key(T("Take a topic offline","Emporter un sujet hors ligne"),function(){UI.takeOffline();},"small gold")])]));
+  cat.appendChild(card(T("Pick up where you left off","Reprendre où vous en étiez"),[h("p.say",{text:T("Your recent searches appear here (History can be paused in Display).","Vos recherches récentes apparaissent ici (l’historique peut être mis en pause dans Affichage).")})],{id:"home-last"}));
+  var later=LV.later.list.slice(0,4);
+  if(later.length)cat.appendChild(card(T("Waiting for you","Ce qui vous attend"),[h("div.acts",{style:{"flex-direction":"column","align-items":"flex-start"}},later.map(function(l){
+      return UI.key((l.url?"🔖 ":"🔎 ")+(l.q||l.title||l.url),function(){if(l.q){LV.later.remove(l.id);UI.submit(l.q);}else window.open(l.url,"_blank","noopener");},"small");}))]));
+  else cat.appendChild(card(T("On your desk","Sur votre bureau","Sou biwo ou"),[h("p.say",{text:T("Your sources, your notes and the trail of what you have searched.","Vos sources, vos notes et la trace de ce que vous avez cherché.","Sous ou yo, nòt ou yo ak tras sa w te chèche.")}),
+    h("div.acts",null,[UI.key("Fontes",function(){LV.fontes&&LV.fontes.open();},"small"),UI.key(T("History","Historique"),function(){LV.go("history");},"small")])]));
   LV.hist.all().then(function(hs){var c=$("home-last");if(!c)return;var qs=[],seen={};hs.forEach(function(e){if(e.kind==="q"&&!seen[e.q]&&qs.length<5){seen[e.q]=1;qs.push(e);}});if(!qs.length)return;
-    LV.clear(c);c.appendChild(h("div.eyebrow",{text:T("Pick up where you left off","Reprendre où vous en étiez")}));
-    c.appendChild(h("div",{style:{display:"flex","flex-wrap":"wrap",gap:".4rem","margin-top":".6rem"}},qs.map(function(e){return UI.key((e.mode==="scholarly"?"🎓 ":"")+e.q,function(){LV.set("mode",e.mode||"everyday");UI.bar();UI.submit(e.q);},"small");})));});
-  LV.qsa(".card",v).forEach(UI.lean);  /* build 108 */
+    var say=LV.qs("p.say",c);if(say)say.remove();
+    c.appendChild(h("div.acts",null,qs.map(function(e){return UI.key((e.mode==="scholarly"?"🎓 ":"")+e.q,function(){LV.set("mode",e.mode||"everyday");UI.bar();UI.submit(e.q);},"small");})));});
+  LV.qsa(".icard",v).forEach(UI.lean);
   setTimeout(function(){var q=$("q");if(q&&!document.getElementById("door")&&window.matchMedia("(min-width:721px)").matches)q.focus({preventScroll:true});},60);};
 
 /* ---------- results ---------- */

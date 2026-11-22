@@ -133,6 +133,31 @@ jobs:
           if grep -q "Traceback" "$LOG" "$HOME/clavis_crash.log" 2>/dev/null; then cat "$LOG" "$HOME/clavis_crash.log" 2>/dev/null; echo "a fault was recorded"; exit 1; fi
           rm -f "$LOG"
 
+      - name: Open at the size it was closed at
+        # Build 109. Her words (22 November 2026): "I also want for Clavis to remember the last size that its recently closed window
+        # was open on the same way that Ingenium does". The app is opened, its window set to 1000 by 700 as a person would drag it,
+        # and closed; the size must be kept beside the library. Then it is opened again, and it must open at 1000 by 700.
+        run: |
+          cd "$PROJ"
+          APP="dist/Clavis.app/Contents/MacOS/Clavis"
+          LOG="dist/Clavis.app/Contents/MacOS/clavis_crash.log"
+          SAVED="$HOME/Library/Application Support/Clavis/window.json"
+          rm -f "$SAVED" "$LOG" "$HOME/clavis_crash.log"
+          once() {  # $1 the size to set before closing ("" for none), $2 label
+            CLAVIS_TEST_CLOSE=14 CLAVIS_TEST_RESIZE="$1" "$APP" > "$RUNNER_TEMP/size-$2.txt" 2>&1 &
+            PID=$!; T=0
+            while [ $T -lt 45 ] && kill -0 $PID 2>/dev/null; do sleep 1; T=$((T+1)); done
+            if kill -0 $PID 2>/dev/null; then kill -9 $PID; echo "$2: the app did not end"; exit 1; fi
+          }
+          once 1000x700 first
+          cat "$SAVED" || { echo "THE WINDOW'S SIZE WAS NOT KEPT"; cat "$LOG" "$HOME/clavis_crash.log" 2>/dev/null; exit 1; }
+          grep -q '"width": 1000' "$SAVED" && grep -q '"height": 700' "$SAVED" || { echo "THE SIZE KEPT IS NOT THE WINDOW'S"; exit 1; }
+          rm -f "$LOG" "$HOME/clavis_crash.log"
+          once "" second
+          cat "$LOG" "$HOME/clavis_crash.log" 2>/dev/null | grep "window opened at" || true
+          cat "$LOG" "$HOME/clavis_crash.log" 2>/dev/null | grep -q "window opened at 1000x700" || { echo "THE APP DID NOT OPEN AT THE SIZE IT WAS CLOSED AT"; exit 1; }
+          rm -f "$LOG" "$SAVED"
+
       - name: Keep the screenshots with this run
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24

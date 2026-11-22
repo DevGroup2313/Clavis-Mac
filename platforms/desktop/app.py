@@ -104,6 +104,77 @@ def storage_dir():
         return None
 
 
+def window_file():
+    """Build 109: where the window's last size is kept, beside the library (never in the app's folder)."""
+    store = storage_dir()
+    return os.path.join(os.path.dirname(store), "window.json") if store else None
+
+
+def last_window_size():
+    """Build 109. Her words (22 November 2026): "I also want for Clavis to remember the last size that its recently closed window was
+    open on the same way that Ingenium does instead of having to constantly keep on resizing the window on my devices." The size the
+    window last had, in the units pywebview opens a window with (points on a Mac, logical pixels on Windows, as its resized event
+    reports them), or the first size when there is none or it cannot be read."""
+    path = window_file()
+    try:
+        import json
+        with open(path, "r", encoding="utf-8") as f:
+            d = json.load(f)
+        w, h = int(d.get("width", 0)), int(d.get("height", 0))
+        if MIN_WIDTH <= w <= 16384 and MIN_HEIGHT <= h <= 16384:
+            return w, h
+    except Exception:
+        pass
+    return DEFAULT_WIDTH, DEFAULT_HEIGHT
+
+
+def remember_window_size(window):
+    """Build 109: each new size is written down a moment after the window stops changing, and once more as it closes."""
+    import threading
+    state = {"size": None, "timer": None, "lock": threading.Lock()}
+
+    def write():
+        path, size = window_file(), state["size"]
+        if not path or not size:
+            return
+        try:
+            import json
+            tmp = path + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump({"width": size[0], "height": size[1]}, f)
+            os.replace(tmp, path)
+        except Exception:
+            log_problem("remember_window_size: could not write %r" % path, sys.exc_info())
+
+    def resized(width, height):
+        try:
+            w, h = int(width), int(height)
+        except Exception:
+            return
+        if w < MIN_WIDTH or h < MIN_HEIGHT:
+            return
+        with state["lock"]:
+            state["size"] = (w, h)
+            if state["timer"]:
+                state["timer"].cancel()
+            t = threading.Timer(0.8, write)
+            t.daemon = True
+            state["timer"] = t
+            t.start()
+
+    def closing():
+        with state["lock"]:
+            if state["timer"]:
+                state["timer"].cancel()
+        write()
+
+    try:
+        window.events.resized += resized
+        window.events.closing += closing
+    except Exception:
+        log_problem("remember_window_size: this pywebview has no resized event", sys.exc_info())
+
+
 def crash_log_path():
     try:
         base = os.path.dirname(os.path.abspath(sys.executable if getattr(sys, "frozen", False) else __file__))
@@ -435,6 +506,15 @@ def close_for_test(window, after):
             close_for_test.held = socket.create_connection(("127.0.0.1", APP_PORT), timeout=5)  # kept open, sending nothing
         except Exception:
             log_problem("test close: no connection to the page server")
+        size = os.environ.get("@@NAME_UPPER@@_TEST_RESIZE") or ""
+        if "x" in size:  # build 109's test: the window is resized as a person would drag it, before it is closed
+            try:
+                w, h = [int(n) for n in size.split("x", 1)]
+                window.resize(w, h)
+                log_problem("test close: window resized to %dx%d" % (w, h))
+                time.sleep(2.0)
+            except Exception:
+                log_problem("test close: the window would not resize", sys.exc_info())
         time.sleep(1.0)
         log_problem("test close: closing the window")
         try:
@@ -498,9 +578,12 @@ def main():
         pass
     api = Api()
     try:
-        window = webview.create_window(WINDOW_TITLE, app_html, js_api=api, width=DEFAULT_WIDTH, height=DEFAULT_HEIGHT,
+        width, height = last_window_size()  # build 109: the size it was last closed at
+        log_problem("start: window opened at %dx%d" % (width, height))
+        window = webview.create_window(WINDOW_TITLE, app_html, js_api=api, width=width, height=height,
                                        min_size=(MIN_WIDTH, MIN_HEIGHT), background_color=BACKGROUND, text_select=True)
         api.window = window
+        remember_window_size(window)
     except BaseException:
         log_problem("create_window failed", sys.exc_info())
         if open_in_browser(app_html):

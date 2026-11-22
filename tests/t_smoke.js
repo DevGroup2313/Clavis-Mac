@@ -41,6 +41,35 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await p.click('#door-open'); ok(!(await p.$('#door')), 'Open the search closes the card');
   });
 
+  /* build 109 (approved on her previews, 22 November 2026): Home is Clavis's own (no great seal or name over the search), the keys stand on
+     a solid edge and never brighten, the day paper is Ivory unless chosen otherwise, About is short, and the bar's seal brings the door back */
+  await step('build 109: Home, the keys, the paper, About, and the door from the seal', async () => {
+    await p.mouse.move(2, 880);
+    ok(!(await p.$('.home .seal3d')) && !(await p.$('.home .title')), 'Home has no great seal and no great name over the search');
+    ok(await p.$eval('.h109 .dateline', e => /^[IVXLCDM]+ · [A-Z]+ · MMXXVI$/.test(e.textContent)), 'Home carries the date in Latin capitals');
+    ok(await p.$eval('.h109 .hq', e => e.textContent === 'What are you looking for?'), 'Home asks its one question');
+    ok(await p.$eval('#dtab-everyday', e => e.getAttribute('aria-pressed') === 'true'), 'the drawer’s Everyday tab is the one in use');
+    await p.click('#dtab-scholarly'); await p.waitForFunction(() => LV.S.mode === 'scholarly' && /scholarship/.test((document.querySelector('.h109 .hq') || {}).textContent || ''));
+    ok(true, 'the Scholarly tab turns the desk to scholarly search');
+    await p.click('#dtab-everyday'); await p.waitForFunction(() => LV.S.mode === 'everyday' && !!document.querySelector('#dtab-everyday[aria-pressed="true"]'));
+    ok(await p.$$eval('.catalogue .icard', l => l.length) === 3, 'three catalogue cards stand under the drawer');
+    ok(await p.$eval('html', e => e.getAttribute('data-paper') === 'ivory'), 'the day paper is Ivory');
+    const k = await p.$eval('#bar-display', e => { const c = getComputedStyle(e); return { sh: c.boxShadow, f: c.filter }; });
+    ok(/ 0px 3px 0px 0px/.test(k.sh) || /0px 3px 0px/.test(k.sh), 'a key stands on its solid edge (' + k.sh.slice(0, 40) + ')');
+    const b = await p.$eval('#bar-display', e => e.getBoundingClientRect()); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await p.waitForTimeout(350);
+    const kh = await p.$eval('#bar-display', e => { const c = getComputedStyle(e); return { f: c.filter, sh: c.boxShadow }; });
+    ok(kh.f === 'none', 'under the pointer nothing lights up (filter ' + kh.f + ')');
+    ok(/0px 5px 0px/.test(kh.sh), 'under the pointer its edge grows with it, so it never leaves its base');
+    await p.mouse.move(2, 880);
+    await p.click('#bar-about'); await p.waitForSelector('.about109');
+    ok(await p.$eval('.about109', e => /Offline Project/.test(e.textContent) && /Designed and built by/.test(e.textContent)), 'About names the Offline Project and its maker');
+    ok(!(await p.isVisible('.about109 .credits')), 'the sources and credits are folded away until asked for');
+    await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+    await p.click('#bar-seal'); await p.waitForSelector('#door', { timeout: 4000 });
+    ok(true, 'pressing the bar’s seal brings the welcome door back');
+    await p.keyboard.press('Escape'); await p.waitForTimeout(200); ok(!(await p.$('#door')), 'Esc closes it again');
+  });
+
   await step('everyday search: All', async () => {
     await search('lantern'); await p.waitForSelector('#rlist .res', { timeout: 15000 });
     const n = await p.$$eval('#rlist .res', l => l.length); ok(n >= 5, 'results are listed (' + n + ')');

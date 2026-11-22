@@ -151,15 +151,6 @@
 "bare": true
 },
 {
-"en": " · from your thoughts",
-"fr": " · de vos pensées",
-"where": [
-"ui.js"
-],
-"kind": "line",
-"bare": true
-},
-{
 "en": "(empty note)",
 "fr": "(note vide)",
 "where": [
@@ -274,6 +265,15 @@
 "bare": true
 },
 {
+"en": "A key to what you are looking for",
+"fr": "Une clé pour ce que vous cherchez",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Yon kle pou sa w ap chèche"
+},
+{
 "en": "A one-off summary when reminders wait, shown while the app is open.",
 "fr": "Un résumé unique quand des rappels attendent, montré tant que l’app est ouverte.",
 "where": [
@@ -361,6 +361,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "A to Z",
+"fr": "A à Z",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "A rive Z"
 },
 {
 "en": "A topic, for example: Roman roads",
@@ -856,6 +865,15 @@
 "kind": "panel"
 },
 {
+"en": "Bring the top bar back",
+"fr": "Rouvrir la barre",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Montre bouton anlè yo"
+},
+{
 "en": "Browsers may clear a site’s storage when space is short, unless asked not to.",
 "fr": "Les navigateurs peuvent vider le stockage d’un site quand l’espace manque, sauf si on le leur demande.",
 "where": [
@@ -926,15 +944,6 @@
 "support.js"
 ],
 "kind": "table",
-"bare": true
-},
-{
-"en": "Carried inside",
-"fr": "Embarqué",
-"where": [
-"ui2.js"
-],
-"kind": "line",
 "bare": true
 },
 {
@@ -1101,13 +1110,13 @@
 "bare": true
 },
 {
-"en": "Clavis is the Offline Project’s search engine: the open web and the scholarly record when you are online, and everything you keep when you are not.",
-"fr": "Clavis est le moteur de recherche de l’Offline Project : le web ouvert et les travaux savants quand vous êtes en ligne, et tout ce que vous gardez quand vous ne l’êtes pas.",
+"en": "Clavis is a search engine for study: the open web and the scholarly record when you are online, and everything you have kept when you are not. Every result says where it came from and what kind of source it is.",
+"fr": "Clavis est un moteur de recherche pour l’étude : le web ouvert et les travaux savants quand vous êtes en ligne, et tout ce que vous avez gardé quand vous ne l’êtes pas. Chaque résultat dit d’où il vient et de quel type de source il s’agit.",
 "where": [
 "ui2.js"
 ],
 "kind": "line",
-"bare": true
+"ht": "Clavis se yon motè rechèch pou etid: entènèt ouvè a ak travay akademik yo lè w konekte, ak tout sa w te kenbe lè w pa konekte. Chak rezilta di ki kote li soti ak ki kalite sous li ye."
 },
 {
 "en": "Clavis keeps the first articles Wikipedia finds for your topic, whole, with their pictures, so they can be read and searched with no connection.",
@@ -1126,6 +1135,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Clavis: open the welcome door",
+"fr": "Clavis : ouvrir la porte d’accueil",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Clavis: louvri pòt akèy la"
 },
 {
 "en": "Clavis’s own words. The encyclopaedia’s language is chosen under Search; in Kreyòl it opens in French, which holds far more.",
@@ -1641,7 +1659,6 @@
 "en": "Done",
 "fr": "Fait",
 "where": [
-"ui.js",
 "ui2.js",
 "shared panels"
 ],
@@ -1899,15 +1916,6 @@
 "bare": true
 },
 {
-"en": "Every result says where it came from and what kind of source that is.",
-"fr": "Chaque résultat dit d’où il vient et de quel type de source il s’agit.",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"bare": true
-},
-{
 "en": "Every setting at once",
 "fr": "Tous les réglages",
 "where": [
@@ -1969,6 +1977,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Everyday sources: ",
+"fr": "Sources du quotidien : ",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Sous chak jou: "
 },
 {
 "en": "Everything",
@@ -2150,6 +2167,15 @@
 ],
 "kind": "line",
 "ht": "Konsantrasyon"
+},
+{
+"en": "Fold the top bar away",
+"fr": "Replier la barre",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Sere bouton anlè yo"
 },
 {
 "en": "Fontes already holds it.",
@@ -2650,6 +2676,15 @@
 "bare": true
 },
 {
+"en": "It belongs to the Offline Project, with Carpe Diem, The Forge, Ingenium and Inkwell: a family of study tools that run on your own device, keep your work there, and leave the thinking to you.",
+"fr": "Il appartient à l’Offline Project, avec Carpe Diem, The Forge, Ingenium et Inkwell : une famille d’outils d’étude qui fonctionnent sur votre propre appareil, y gardent votre travail et vous laissent la réflexion.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Li fè pati Offline Project la, ansanm ak Carpe Diem, The Forge, Ingenium ak Inkwell: yon fanmi zouti pou etid ki mache sou pwòp aparèy ou, ki kenbe travay ou la, epi ki kite reflechi a pou ou."
+},
+{
 "en": "It waits on the home page, for later.",
 "fr": "Elle attend sur la page d’accueil, pour plus tard.",
 "where": [
@@ -2682,6 +2717,15 @@
 ],
 "kind": "line",
 "ht": "Italik"
+},
+{
+"en": "Ivory",
+"fr": "Ivoire",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Ivwa"
 },
 {
 "en": "Journal article",
@@ -3386,13 +3430,13 @@
 "bare": true
 },
 {
-"en": "No advertising and no tracking: no account, no cookies of Clavis’s own, nothing counted.",
-"fr": "Ni publicité ni pistage : pas de compte, pas de cookies propres à Clavis, rien n’est compté.",
+"en": "No advertising, no tracking",
+"fr": "Ni publicité ni pistage",
 "where": [
 "ui2.js"
 ],
 "kind": "line",
-"bare": true
+"ht": "Pa gen piblisite, pa gen swivi"
 },
 {
 "en": "no AI",
@@ -3404,13 +3448,13 @@
 "bare": true
 },
 {
-"en": "No AI: nothing is summarised, rewritten or ranked by a model.",
-"fr": "Aucune IA : rien n’est résumé, réécrit ou classé par un modèle.",
+"en": "No AI",
+"fr": "Aucune IA",
 "where": [
 "ui2.js"
 ],
 "kind": "line",
-"bare": true
+"ht": "Pa gen IA"
 },
 {
 "en": "No author by that name in OpenAlex.",
@@ -3815,6 +3859,15 @@
 "bare": true
 },
 {
+"en": "On your desk",
+"fr": "Sur votre bureau",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Sou biwo ou"
+},
+{
 "en": "One thought is waiting in the Inbox.",
 "fr": "Une pensée attend dans la Boîte.",
 "where": [
@@ -3940,6 +3993,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Open the welcome door",
+"fr": "Ouvrir la porte d’accueil",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Louvri pòt akèy la"
 },
 {
 "en": "Open with the welcome card",
@@ -4096,6 +4158,15 @@
 "bare": true
 },
 {
+"en": "Paper",
+"fr": "Papier",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Papye"
+},
+{
 "en": "Paper colour",
 "fr": "Couleur du papier",
 "where": [
@@ -4121,6 +4192,15 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "Parchment",
+"fr": "Parchemin",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Pàchemen"
 },
 {
 "en": "Paste",
@@ -4175,6 +4255,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Pearl",
+"fr": "Perle",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Pèl"
 },
 {
 "en": "Peer-reviewed journals only",
@@ -4869,6 +4958,15 @@
 "bare": true
 },
 {
+"en": "Scholarly sources: ",
+"fr": "Sources savantes : ",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Sous akademik: "
+},
+{
 "en": "Scholarly works with their citations. Export them all for Fontes or Inkwell.",
 "fr": "Des travaux savants avec leurs citations. Exportez-les tous pour Fontes ou Inkwell.",
 "where": [
@@ -4909,7 +5007,6 @@
 "en": "Search it now",
 "fr": "Le chercher maintenant",
 "where": [
-"ui.js",
 "ui2.js"
 ],
 "kind": "line",
@@ -5204,6 +5301,15 @@
 "bare": true
 },
 {
+"en": "Sources and credits",
+"fr": "Sources et remerciements",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Sous ak remèsiman"
+},
+{
 "en": "Sources asked",
 "fr": "Sources interrogées",
 "where": [
@@ -5447,6 +5553,15 @@
 "ht": "Pa gen anyen nan klipbòd la."
 },
 {
+"en": "The colour of the page by day. Ivory is a white warmed with a little cream, Pearl is lighter still, and Parchment is the warmer tan Clavis wore before. The onyx, the gold and the seal stay the same.",
+"fr": "La couleur de la page le jour. Ivoire est un blanc réchauffé d’un peu de crème, Perle est plus clair encore, et Parchemin est le beige plus chaud que Clavis portait avant. L’onyx, l’or et le sceau restent les mêmes.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Koulè paj la lajounen. Ivwa se yon blan ki gen yon ti krèm ladan, Pèl pi klè toujou, epi Pàchemen se koulè bèj pi cho Clavis te genyen anvan. Onis la, lò a ak so a rete menm jan."
+},
+{
 "en": "The Directory of Open Access Journals: free-to-read articles from journals whose peer review DOAJ has checked.",
 "fr": "Le répertoire des revues en libre accès : des articles gratuits de revues dont le DOAJ a vérifié l’évaluation par les pairs.",
 "where": [
@@ -5587,15 +5702,6 @@
 ],
 "kind": "line",
 "ht": "Mo nòt la kopye."
-},
-{
-"en": "The Offline Project · v",
-"fr": "The Offline Project · v",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"bare": true
 },
 {
 "en": "The PDF reader could not be opened.",
@@ -6248,6 +6354,24 @@
 "bare": true
 },
 {
+"en": "What are you looking for?",
+"fr": "Que cherchez-vous ?",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Kisa w ap chèche?"
+},
+{
+"en": "What does the scholarship say?",
+"fr": "Que dit la recherche ?",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Kisa rechèch yo di?"
+},
+{
 "en": "What it cites",
 "fr": "Ce qu’il cite",
 "where": [
@@ -6645,21 +6769,21 @@
 "bare": true
 },
 {
+"en": "Your sources, your notes and the trail of what you have searched.",
+"fr": "Vos sources, vos notes et la trace de ce que vous avez cherché.",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Sous ou yo, nòt ou yo ak tras sa w te chèche."
+},
+{
 "en": "Your thought",
 "fr": "Votre pensée",
 "where": [
 "shared panels"
 ],
 "kind": "panel"
-},
-{
-"en": "Your words go only to the sources you leave switched on, at the moment you search. What you keep, your history and your notes stay on this device.",
-"fr": "Vos mots ne vont qu’aux sources que vous laissez activées, au moment où vous cherchez. Ce que vous gardez, votre historique et vos notes restent sur cet appareil.",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"bare": true
 },
 {
 "en": "”.",

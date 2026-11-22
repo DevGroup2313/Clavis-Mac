@@ -7,8 +7,8 @@ citeproc-js, the CSL styles, PDF.js and the fonts) keep them: see `vendor/` and 
 
 A search engine in the family of Carpe Diem, The Forge, Ingenium and Inkwell, with no AI anywhere in it. Its seal is a
 gold key whose bow holds the family's four-pointed star, on an ivory face in a slim onyx bezel (onyx and gold by
-night), drawn in layers that stand at their own depths and move. Its keys are Inkwell's slim capsules, and no scroll bar
-is ever drawn anywhere in it.
+night), drawn in layers that stand at their own depths and move. Its keys are real keys standing on their own edge, as Inkwell's are,
+and no scroll bar is ever drawn anywhere in it.
 
 - **Everyday**: the open web (Marginalia, an independent non-commercial index), Wikipedia with Wikidata's facts,
   pictures (Openverse, Wikimedia Commons), books (Open Library), places (OpenStreetMap), news (GDELT, Hacker News),
@@ -76,6 +76,16 @@ Every app keeps its library on the device it runs on (on a Mac in `~/Library/App
   `clavis_topbar`); the spark that crossed the onyx keys and the shine that swept the seal are gone (nothing glows at rest); keys
   lift 2 px under the pointer and Home's cards lean to it; the welcome card is never squeezed on a short window; Home's rosette no
   longer makes the page scroll sideways (on a phone, or a window under 1180 px).
+- Build 109 (approved on her previews, 22 November 2026): every key is a real key, as Inkwell's door keys are, a capsule standing on a
+  solid edge of its own colour (gilt by day, onyx with a faint gilt rim by night); under the pointer it rises on that edge, which grows
+  with it, so it never leaves its base and nothing brightens; pressed, it goes all the way down. The day paper is Ivory, with Pearl and
+  Parchment (the tan worn before) in Display, Look, Paper (`data-paper`). Home is Clavis's own: no great seal and no great name over the
+  search, but the date in Latin capitals, one question, and the search set into a drawer front with two index tabs (Everyday and
+  Scholarly), as a library's card catalogue was its search engine, with the catalogue's cards below it. About is the family's short card
+  (its maker, its place in the Offline Project, three facts, the sources and credits folded away). The seal in the bar brings the
+  welcome door back after its flourish, from any page. The Mac and Windows apps open at the size their window was last closed at
+  (`window.json` beside the library; `platforms/desktop/app.py`), and each Mac and Windows build resizes the real window, closes it,
+  opens it again and checks it opens at that size. `tests/t_smoke.js` checks Home, the keys' edge, the paper, About and the door.
 - `python3 -I tools/seal_art.py` draws the seal from `tools/clavis_seal.py`: its four layers (the plate with its name
   and date, the rays, the gold key, the star in its bow) for the page, the whole seal at 1024 px for the app icons, and
   the mark (the seal without its lettering, its key drawn bold) at 128 px for the bar, the browser tab and the smallest
