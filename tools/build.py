@@ -116,6 +116,11 @@ def build():
     early = r"""(function(){try{var s=JSON.parse(localStorage.getItem("clavis_settings")||"{}")||{},r=document.documentElement,d=s.dress||"auto";
 if(d==="auto")d=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day";r.setAttribute("data-dress",d);
 ["depth","text","gap","font","motion"].forEach(function(k){if(s[k])r.setAttribute("data-"+k,s[k]);});if(s.lang)r.lang=s.lang;}catch(e){}})();"""
+    # build 106: the page names no file it does not carry. Its web manifest and its home-screen icon live beside it only on the website
+    # (and in the apps' own folders), so their links are added when the page is served from the web (http or https), where those
+    # files are, and not written into the page: a copy of the page alone (Ingenium's app library, Fabrica) names nothing that is not
+    # there, and Fabrica's test of it finds every file it names. Chromium finds a manifest linked this way as it finds one written in.
+    webinstall = r"""(function(){try{if(/^https?:$/.test(location.protocol)){var h=document.head;[["manifest","manifest.webmanifest"],["apple-touch-icon","icons/apple-touch-icon.png"]].forEach(function(x){var l=document.createElement("link");l.rel=x[0];l.href=x[1];h.appendChild(l);});}}catch(e){}})();"""
     page = f"""<!doctype html>
 <!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. No copying, adaptation,
      redistribution, reverse engineering or commercial use without the author's written permission. The parts carried
@@ -131,9 +136,8 @@ if(d==="auto")d=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").ma
 <meta name="theme-color" content="#f5f2ea">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="manifest" href="manifest.webmanifest">
+<script>{webinstall}</script>
 <link id="lv-icon" rel="icon" type="image/png" sizes="32x32" href="{icon_day}">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Clavis">
 <script>{early}</script>

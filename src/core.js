@@ -168,7 +168,7 @@ LV.db={
   count:function(s){return tx(s,"readonly",function(st){if(!st)return {__r:mem[s].size};return req(st.count(),{});});}};
 LV.db.ready=function(){return openDB().then(function(db){LV.memOnly=!db;return !!db;});};
 /* ask the browser to keep this app's keep even when space runs low (the owner asked for the apps' storage to be expanded) */
-LV.persist=function(){try{if(navigator.storage&&navigator.storage.persist)return navigator.storage.persisted().then(function(p){return p||navigator.storage.persist();});}catch(e){}return Promise.resolve(false);};
+LV.persist=function(){try{if(navigator.storage&&navigator.storage.persist)return navigator.storage.persisted().then(function(p){return p||navigator.storage.persist();}).catch(function(){return false;});}catch(e){}return Promise.resolve(false);};  /* 106: a window that cannot keep storage refuses the question: no error */
 LV.usage=function(){try{if(navigator.storage&&navigator.storage.estimate)return navigator.storage.estimate();}catch(e){}return Promise.resolve(null);};
 LV.bytes=function(n){if(n==null)return "–";var u=["B","KB","MB","GB"],i=0;while(n>=1024&&i<u.length-1){n/=1024;i++;}return (i?n.toFixed(n<10?1:0):n)+" "+u[i];};
 

@@ -15,7 +15,7 @@ var DAY=864e5;
 
 /* ================= 🔔 NOTIFICATIONS & REMINDERS ================= */
 var BK="clavis_bell",persisted=null;
-try{if(navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().then(function(p){persisted=!!p;SP.bellBadge();});}catch(e){}
+try{if(navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().then(function(p){persisted=!!p;SP.bellBadge();}).catch(function(){});}catch(e){}  /* 106: refused in a window that cannot keep storage */
 /* the library's last copy: noted whenever the library is exported */
 var dl=LV.download;if(dl&&!dl.__bell)LV.download=function(name){if(/^clavis-library-/.test(String(name)))put("clavis_lastExport",Date.now());return dl.apply(this,arguments);};
 /* inside the installed apps (Mac, Windows, tablet, iPhone and iPad) the library lives in the app's own storage, which
