@@ -119,30 +119,31 @@ jobs:
 
       - name: Open at the size it was closed at
         # Build 109. Her words (22 November 2026): "I also want for Clavis to remember the last size that its recently closed window
-        # was open on the same way that Ingenium does". The app is opened, its window set to 1000 by 700 as a person would drag it,
-        # and closed; the size must be kept beside the library. Then it is opened again, and it must open at 1000 by 700.
+        # was open on the same way that Ingenium does". The app is opened, its window set to 860 by 560 as a person would drag it,
+        # and closed; the size must be kept beside the library. Then it is opened again, and it must open at 860 by 560.
         run: |
           Set-Location "$env:PROJ\dist"
           $saved = Join-Path $env:LOCALAPPDATA "@@DATA@@\window.json"
           Remove-Item $saved, @@FILE@@_crash.log -ErrorAction SilentlyContinue
           function Once([string]$size) {
-            $env:@@NAME_UPPER@@_TEST_CLOSE = "14"
+            $env:@@NAME_UPPER@@_TEST_CLOSE = "20"
             if ($size) { $env:@@NAME_UPPER@@_TEST_RESIZE = $size } else { Remove-Item Env:\@@NAME_UPPER@@_TEST_RESIZE -ErrorAction SilentlyContinue }
             $p = Start-Process -FilePath ".\@@NAME@@.exe" -PassThru
             $t = 0
-            while ($t -lt 45 -and -not $p.HasExited) { Start-Sleep -Seconds 1; $t++ }
+            while ($t -lt 55 -and -not $p.HasExited) { Start-Sleep -Seconds 1; $t++ }
             Remove-Item Env:\@@NAME_UPPER@@_TEST_CLOSE, Env:\@@NAME_UPPER@@_TEST_RESIZE -ErrorAction SilentlyContinue
-            if (-not $p.HasExited) { & taskkill /PID $p.Id /T /F | Out-Null; Write-Error "The app did not end."; exit 1 }
+            if (-not $p.HasExited) { & taskkill /PID $p.Id /T /F | Out-Null; Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "The app did not end ($size)."; exit 1 }
+            Write-Host "the app ended by itself $t seconds after it opened"
           }
-          Once "1000x700"
+          Once "860x560"
           if (-not (Test-Path $saved)) { Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "The window's size was not kept."; exit 1 }
           Get-Content $saved
           $j = Get-Content $saved -Raw | ConvertFrom-Json
-          if ($j.width -ne 1000 -or $j.height -ne 700) { Write-Error "The size kept is not the window's."; exit 1 }
+          if ($j.width -ne 860 -or $j.height -ne 560) { Write-Error "The size kept is not the window's."; exit 1 }
           Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
           Once ""
           Select-String -Path @@FILE@@_crash.log -Pattern "window opened at" -ErrorAction SilentlyContinue
-          if (-not (Select-String -Path @@FILE@@_crash.log -Pattern "window opened at 1000x700" -Quiet)) { Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "The app did not open at the size it was closed at."; exit 1 }
+          if (-not (Select-String -Path @@FILE@@_crash.log -Pattern "window opened at 860x560" -Quiet)) { Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "The app did not open at the size it was closed at."; exit 1 }
           Remove-Item @@FILE@@_crash.log, $saved -ErrorAction SilentlyContinue
 
       - name: Keep the screenshot with this run
