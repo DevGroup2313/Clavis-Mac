@@ -169,7 +169,8 @@ UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home.h109");m.appendChild(v
      in the best placement for them that makes sense on how the app will be navigated and used by users on the day to day". A working day
      reads from left to right: pick up what you were doing, then what is on your desk (or waiting for you), then what is kept for good. */
   var kept=LV.lib.items.length,cat=h("div.catalogue");v.appendChild(cat);
-  cat.appendChild(card(T("Pick up where you left off","Reprendre où vous en étiez"),[h("p.say",{text:T("Your recent searches appear here (History can be paused in Display).","Vos recherches récentes apparaissent ici (l’historique peut être mis en pause dans Affichage).")})],{id:"home-last"}));
+  var lastCard=card(T("Pick up where you left off","Reprendre où vous en étiez"),[h("p.say",{text:T("Your recent searches appear here (History can be paused in Display).","Vos recherches récentes apparaissent ici (l’historique peut être mis en pause dans Affichage).")})],{id:"home-last"});
+  cat.appendChild(lastCard);
   var later=LV.later.list.slice(0,4);
   if(later.length)cat.appendChild(card(T("Waiting for you","Ce qui vous attend"),[h("div.acts",null,later.map(function(l){
       return UI.key((l.url?"🔖 ":"🔎 ")+(l.q||l.title||l.url),function(){if(l.q){LV.later.remove(l.id);UI.submit(l.q);}else window.open(l.url,"_blank","noopener");},"small",
@@ -183,7 +184,8 @@ UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home.h109");m.appendChild(v
       UI.key(T("Take a topic offline","Emporter un sujet hors ligne"),function(){UI.takeOffline();},"small gold",{"data-tip":T("Keep the first encyclopaedia articles on a subject, to read with no connection","Garder les premiers articles d’encyclopédie sur un sujet, à lire sans connexion","Kenbe premye atik ansiklopedi sou yon sijè, pou li san koneksyon")})])]));
   /* the recent searches are written on the folder's own ruled lines, as the other two folders' keys are (build 112: they had been added
      beneath the folder, outside its face; her words, "it needs to be on the Folder the same way the other ones ... as embedded buttons") */
-  LV.hist.all().then(function(hs){var c=$("home-last");if(!c)return;var face=LV.qs(".ic-face",c)||c,qs=[],seen={};hs.forEach(function(e){if(e.kind==="q"&&!seen[e.q]&&qs.length<5){seen[e.q]=1;qs.push(e);}});if(!qs.length)return;
+  /* each drawing of Home writes onto its own folder only (two drawings close together had both written onto the newer one) */
+  LV.hist.all().then(function(hs){var c=lastCard;if(!c||!c.isConnected||LV.qs(".ic-face .acts",c))return;var face=LV.qs(".ic-face",c)||c,qs=[],seen={};hs.forEach(function(e){if(e.kind==="q"&&!seen[e.q]&&qs.length<5){seen[e.q]=1;qs.push(e);}});if(!qs.length)return;
     var say=LV.qs("p.say",face);if(say)say.remove();
     face.appendChild(h("div.acts",null,qs.map(function(e){return UI.key((e.mode==="scholarly"?"🎓 ":"")+e.q,function(){LV.set("mode",e.mode||"everyday");UI.bar();UI.submit(e.q);},"small",
       {"data-tip":(e.mode==="scholarly"?T("Search the scholarly record again for this","Chercher à nouveau ceci dans la recherche savante","Chèche sa ankò nan rechèch akademik"):T("Search for this again","Chercher ceci à nouveau","Chèche sa ankò"))});})));});

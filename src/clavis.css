@@ -1129,3 +1129,60 @@ html[data-dress="night"] .sticky-note:hover:not(.sn-dragging):not(:active){box-s
 .sn-row:active,.item:active,.sheet .list > .key:active,.dd-opt:active{transform:translateY(1px)}
 html[data-motion="still"] .sticky-note:hover,html[data-motion="still"] .sn-row:hover,html[data-motion="still"] .item:hover,html[data-motion="still"] .dd-opt:hover{transform:none}
 @media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .sticky-note:hover,html:not([data-motion="full"]) .sn-row:hover,html:not([data-motion="full"]) .item:hover{transform:none}}
+
+/* ============ build 113: the colours of the day and of the night (Display, Look: Day colour, Night colour) ============
+   Her words (26 November 2026): "I am thinking of adding a light pastel blue colour or lavender or light pastel purple-ish colour to
+   Clavis' Day mode while still keeping the ivory background and the gold accent. I want to see different options ... I want Clavis to
+   have some colour on it and not just be plain tan and black on Day mode ... make the background a more ivory shade with the gold and
+   tan colours skillfully woven in on the pages ... I want something similar done for the Night mode look ... the gold and tan shading
+   skillfully woven into its Night mode dark colour palettes".
+   Each colour is a wash, never a coat: the Ivory page keeps its paper, the onyx keys and the gold; the pastel comes in at the edges of the
+   light (the page's sky, the header's glass), in the index tabs and the folders' tabs, in the line that keeps what you came for, in the
+   plain labels and in the results' titles; a gilt hairline and a warm tan glow at the foot of the page weave the gold back through it.
+   By night the tan comes into the second ink and the hairlines, and the gold stays the keys' own; Midnight and Aubergine lay the onyx in
+   a blue or a plum dark. */
+html[data-dress="day"]{--t1:#f6efdf;--t2:#ecdfc2;--t3:#c3a46a;--t-ink:#6a4d16}
+html[data-dress="day"][data-tint-day="lapis"]{--t1:#e9f0fa;--t2:#d4e1f3;--t3:#7f9cc8;--t-ink:#2f4c7a;--mark:rgba(127,156,200,.28)}
+html[data-dress="day"][data-tint-day="lavender"]{--t1:#efeafa;--t2:#ddd3f2;--t3:#9a88c8;--t-ink:#4b3c7e;--mark:rgba(154,136,200,.26)}
+html[data-dress="day"][data-tint-day="wisteria"]{--t1:#f5ecf6;--t2:#e8d6ea;--t3:#b48cbb;--t-ink:#61386a;--mark:rgba(180,140,187,.26)}
+html[data-dress="day"] body{background:
+  radial-gradient(1200px 560px at 10% -10%,var(--t1),rgba(255,255,255,0) 64%),
+  radial-gradient(1000px 520px at 100% -6%,color-mix(in srgb,var(--t1) 70%,#fff6df 30%),rgba(255,255,255,0) 60%),
+  radial-gradient(1200px 520px at 50% 118%,rgba(216,176,92,.13),rgba(255,255,255,0) 62%),var(--bg)}
+html[data-dress="day"] .bar{background-color:color-mix(in srgb,var(--paper) 86%,var(--t1) 14%)}
+html[data-dress="day"] .dtab:not([aria-pressed="true"]){background:linear-gradient(180deg,var(--t1),color-mix(in srgb,var(--t1) 45%,var(--paper) 55%));color:var(--t-ink)}
+html[data-dress="day"] .dtab .ix{color:var(--t3)}
+html[data-dress="day"] .icard .itab{background:linear-gradient(180deg,color-mix(in srgb,var(--t1) 80%,var(--paper) 20%),var(--paper));color:var(--t-ink)}
+html[data-dress="day"] .intent{background:linear-gradient(90deg,var(--t1),color-mix(in srgb,var(--t1) 40%,rgba(216,176,92,.18)))}
+html[data-dress="day"] .tab:not([aria-selected="true"]):hover{background:var(--t1);color:var(--t-ink)}
+html[data-dress="day"] .badge.plain{background:var(--t1);color:var(--t-ink)}
+html[data-dress="day"] .res h3 a{color:var(--t-ink)}
+html[data-dress="day"] .res h3 a:visited{color:color-mix(in srgb,var(--t-ink) 70%,#5b3a78 30%)}
+html[data-dress="day"] .res{box-shadow:var(--card),inset 0 2px 0 color-mix(in srgb,var(--t2) 60%,transparent)}
+html[data-dress="day"] .h109 .hq{text-shadow:0 1px 0 rgba(255,255,255,.8)}
+html[data-dress="day"] .srcchip{background:color-mix(in srgb,var(--paper) 80%,var(--t1) 20%)}
+/* the night: tan in the second ink and the hairlines; Midnight and Aubergine lay the onyx in blue or plum */
+html[data-dress="night"]{--ink-2:#dccbaa;--ink-3:#b5a68a;--hair:rgba(214,190,140,.15);--hair-2:rgba(214,190,140,.24);--n-glow:rgba(227,194,122,.07);--n-tan:rgba(201,169,122,.09)}
+html[data-dress="night"][data-tint-night="midnight"]{--bg:#0c111b;--bg-2:#111827;--paper:#151d2b;--paper-2:#192233;--paper-3:#1e283b;--n-glow:rgba(227,194,122,.08);--n-tan:rgba(120,150,200,.08)}
+html[data-dress="night"][data-tint-night="aubergine"]{--bg:#110d14;--bg-2:#17121b;--paper:#1d1622;--paper-2:#221a28;--paper-3:#291f30;--n-glow:rgba(227,194,122,.08);--n-tan:rgba(170,120,170,.08)}
+html[data-dress="night"] body{background:radial-gradient(1100px 520px at 50% -180px,var(--n-glow),rgba(0,0,0,0) 70%),
+  radial-gradient(1200px 560px at 50% 120%,var(--n-tan),rgba(0,0,0,0) 62%),var(--bg)}
+html[data-dress="night"] .icard .itab,html[data-dress="night"] .dtab:not([aria-pressed="true"]){color:#d8c39c}
+html[data-dress="night"] .badge.plain{background:rgba(214,190,140,.10);color:#dccbaa}
+
+/* build 113, after the first previews: the pastel shows itself (her words: "to really make the page pop and stand out") */
+html[data-dress="day"] body{background:
+  radial-gradient(1500px 720px at -4% -14%,color-mix(in srgb,var(--t2) 85%,transparent),rgba(255,255,255,0) 60%),
+  radial-gradient(1200px 640px at 104% -8%,color-mix(in srgb,var(--t1) 65%,#fff1d2 35%),rgba(255,255,255,0) 58%),
+  radial-gradient(1300px 560px at 50% 122%,rgba(216,176,92,.18),rgba(255,255,255,0) 62%),var(--bg)}
+html[data-dress="day"] .bar{background-color:color-mix(in srgb,var(--paper) 74%,var(--t1) 26%)}
+html[data-dress="day"] .dfront{background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 84%,var(--t1) 16%),var(--paper-2))}
+html[data-dress="day"] .icard .ic-face{background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 86%,var(--t1) 14%),var(--paper) 34%,var(--paper-2))}
+html[data-dress="day"] .icard .itab{background:linear-gradient(180deg,var(--t2),color-mix(in srgb,var(--t1) 60%,var(--paper) 40%))}
+html[data-dress="day"] .intent{background:linear-gradient(90deg,var(--t2),color-mix(in srgb,var(--t1) 50%,rgba(216,176,92,.2)))}
+html[data-dress="day"] .tab:not([aria-selected="true"]){background-color:color-mix(in srgb,var(--paper) 82%,var(--t1) 18%)}
+html[data-dress="day"] .rhead{background:color-mix(in srgb,color-mix(in srgb,var(--bg) 80%,var(--t1) 20%) 92%,transparent)}
+/* the recent searches start under the ruled line, as the other folders' keys do */
+#home-last .ic-face .acts{margin-top:.15rem}
+/* the results leave the side column its own lane on a screen too narrow to centre them clear of it */
+@media (min-width:721px) and (max-width:1560px){.view{padding-right:6.2rem}}

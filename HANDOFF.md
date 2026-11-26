@@ -129,9 +129,13 @@ STATE
   gives itself and its Desktop shortcuts the round astrolabe as a custom icon (Ingenium R102); the iPhone and iPad icon and the
   website's home-screen and Dock icons are the astrolabe's gold dial and key filling the square ("I prefer the zoomed in second logo
   option for the Iphone builds, please push it everywhere"). Tests: t_smoke 135/135, t_lang all passed.
+- Build 113 (26 November 2026): Display, Look offers a Day colour (Gilt, Lapis, Lavender, Wisteria: a pastel woven through the Ivory
+  day, in the page's light, the header, the drawer and folder tabs, the "You came for" line, the plain labels and the results'
+  titles, with gold and tan kept in the rules and glows) and a Night colour (Onyx, Midnight, Aubergine, with tan in the second ink and
+  the hairlines). Previews of the real app in all seven: https://claude.ai/artifact/HTJ9fttzMkGYwTDMdffUmF. Defaults stay Gilt and
+  Onyx until I choose. Also: Home's recent searches no longer appear twice; the results leave the side column its own lane.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
-  1. Palette options (Day: Ivory with pastel blue, lavender or lilac and gold and tan woven in; Night: onyx with tan and gold woven
-     in) as live interactive previews to choose from; then apply the chosen one, Day mode no longer plain or tan-heavy.
+  1. My choice of Day colour and Night colour (build 113's previews): make the pair the default.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
      coin plate), not the catalogue cabinet ("primitive", "childish"). Its drawing is in no repository: ask me for a picture of it.
   3. Ingenium's sign-in and sign-out, in full parity (modules/r197.js: AES-GCM under a random data key wrapped by the password and a
@@ -162,7 +166,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
 - python3 -I tools/seal_concepts.py OUT -> the seal options (A, B, C and today's), each with its small mark
 - python3 -m http.server 8151, then node tests/t_smoke.js http://127.0.0.1:8151/clavis.html OUT_DIR
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 112.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 113.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
