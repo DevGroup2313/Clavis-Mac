@@ -150,6 +150,10 @@ STATE
   cheapest weekday, lead time and month by her own fares); the destination's weather. LIVE FARES wait on a data source: Amadeus closed
   its self-service APIs on 17 July 2026 (Enterprise contracts only); Kiwi's and Travelpayouts' search APIs ask for 50,000 users a month;
   Duffel's free mode is sandbox fares. Tests: t_smoke 150/150, t_lang all passed.
+- CI after build 117: all four builds of 117 passed and are on the Releases pages (Mac, Windows, Fire tablet, iPhone and iPad).
+  Build 116's Windows run failed once in "Open at the size it was closed at" (the app opened, and its test thread never logged its
+  resize; the same test passed on 115 and 117). In the source since then, carried at the next build: platforms/desktop/app.py's
+  test close has a watchdog that writes where every thread waits into the log the workflow prints, if it ever stalls again.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. My choice of Day colour and Night colour (build 113's previews): make the pair the default.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -166,9 +170,10 @@ STATE
      full parity with the other apps' Fontes; everything working as one ecosystem; accurate and trustworthy above all.
   10. Publish Clavis on the live website (its default branch) when I say so.
 - The website's copy (Offline-project-forest/clavis) is written by tools/make_apps.py at every build.
-- Open questions for me: the three Clavis repositories are public
-  (Carpe Diem's are private), so the Android signing key kept in them (the family's recipe) is readable; if I make
-  them private, swap in a fresh key (platforms/android/app.keystore, alias clavis) before I rely on the tablet app.
+- Open questions for me: the three Clavis repositories are now private (since 26 November), but the Android signing key kept in
+  them (the family's recipe) was readable while they were public: swap in a fresh key (platforms/android/app.keystore, alias
+  clavis) before I rely on the tablet app, when I say so (the tablet app must then be uninstalled once, its library exported first,
+  because Android refuses an update signed with another key).
   The four old Lucerna releases on Offline-project-forest can be deleted if I say so.
 - Next: my parents' corrections (above); then Stage 5 (devices, polish, a link from the website's hall).
 

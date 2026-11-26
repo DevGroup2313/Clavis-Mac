@@ -524,6 +524,8 @@ def close_for_test(window, after):
     import threading
     import time
 
+    done = []
+
     def go():
         time.sleep(after)
         try:
@@ -534,6 +536,7 @@ def close_for_test(window, after):
         if "x" in size:  # build 109's test: the window is resized as a person would drag it, before it is closed
             try:
                 w, h = [int(n) for n in size.split("x", 1)]
+                log_problem("test close: resizing the window to %dx%d" % (w, h))
                 window.resize(w, h)
                 log_problem("test close: window resized to %dx%d" % (w, h))
                 time.sleep(2.0)
@@ -545,7 +548,25 @@ def close_for_test(window, after):
             window.destroy()
         except Exception:
             log_problem("test close: the window would not close", sys.exc_info())
+        done.append(True)
+
+    def watchdog():
+        """Build 118. Build 116's Windows test once waited for ever after the window opened (115 and 117 passed the same test):
+        if the test has not reached its end 25 seconds after its moment, where every thread is waiting is written to the log the
+        workflow prints, so a second time would say why."""
+        time.sleep(after + 25)
+        if done:
+            return
+        try:
+            import faulthandler
+            with open(crash_log_path(), "a", encoding="utf-8") as fh:
+                fh.write("\n=== test close: not finished %d seconds after opening; where each thread is waiting ===\n" % int(after + 25))
+                fh.flush()
+                faulthandler.dump_traceback(file=fh, all_threads=True)
+        except Exception:
+            log_problem("test close: could not say where the threads are", sys.exc_info())
     threading.Thread(target=go, daemon=True).start()
+    threading.Thread(target=watchdog, daemon=True).start()
 
 
 # ---------------------------------------------------------------------------------------------------------------
