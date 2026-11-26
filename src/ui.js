@@ -220,7 +220,9 @@ UI.results=function(m,p,g){var mode=p.m==="scholarly"?"scholarly":"everyday",q=p
     chips.appendChild(h("span.srcchip",{"data-s":x.state==="idle"?"wait":x.state,title:x.state==="err"?x.err:x.state==="kept"?T("Kept answer from ","Réponse gardée de ")+UI.ago(x.at):""},lab));});}
   drawChips();if(!st.srcs.length)chips.appendChild(h("span.srcchip",{"data-s":"none"},T("Every source for this tab is switched off in Display.","Toutes les sources de cet onglet sont désactivées dans Affichage.")));
   /* the answers worked out on this device come first, and the panel beside */
-  if(page===1&&tab.layout!=="dictionary")LV.answers.detect(q,tab.id).then(function(a){if(a&&!UI.stale(g))answerSlot.appendChild(UI.answer(a));});
+  /* build 116: a search that asks for the weather shows the weather first (src/weather.js) */
+  var wx=page===1&&mode==="everyday"&&(tab.id==="all"||tab.id==="web")&&LV.weather&&LV.weather.show(answerSlot,q,g);
+  if(!wx&&page===1&&tab.layout!=="dictionary")LV.answers.detect(q,tab.id).then(function(a){if(a&&!UI.stale(g))answerSlot.appendChild(UI.answer(a));});
   if(tab.layout==="dictionary")UI.dictionary(answerSlot,q,g);
   if(page===1&&(tab.extras||mode==="scholarly"||tab.id==="web"))LV.index.search(q,{only:"lib",kind:mode==="scholarly"?"paper":null,max:3}).then(function(hits){if(UI.stale(g)||!hits.length)return;
     libSlot.appendChild(h("div.block",null,[h("div.bh",null,[h("h2",{text:T("From your library","De votre bibliothèque")}),UI.key(T("All of it","Tout"),function(){LV.go("search",Object.assign({},p,{t:"library",p:1}));},"tiny")]),

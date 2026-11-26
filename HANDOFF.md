@@ -134,6 +134,12 @@ STATE
   titles, with gold and tan kept in the rules and glows) and a Night colour (Onyx, Midnight, Aubergine, with tan in the second ink and
   the hairlines). Previews of the real app in all seven: https://claude.ai/artifact/HTJ9fttzMkGYwTDMdffUmF. Defaults stay Gilt and
   Onyx until I choose. Also: Home's recent searches no longer appear twice; the results leave the side column its own lane.
+- Builds 114 and 115: the desktop guards (one copy at a time, the unfinished-run mark, safe graphics, the address wait) were made to
+  stand aside for GitHub's own tests, which kill copies they make hang on purpose; the address counts as held only when a copy answers.
+- Build 116: the weather, as Google shows it (src/weather.js): "weather in Paris", "Tokyo forecast", "météo Lyon", "tan Pòtoprens", or
+  "weather" alone; the place and its local time, the temperature with the sky, feels like, humidity, wind, rain, UV; the next 24 hours; the
+  week with each day's range on a gilt bar; sunrise and sunset; °C/°F (the device's habit first); other places of the same name; places
+  kept; the last forecasts kept for no connection. Open-Meteo (free, no key, credited). Tests: t_smoke 140/140, t_lang all passed.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. My choice of Day colour and Night colour (build 113's previews): make the pair the default.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -142,7 +148,6 @@ STATE
      ten-word recovery phrase; a login page; an unlocked guest page when no profile exists), on the device and the website; the
      "Online" key opens Ingenium's Status panel (connection, sign-in, encryption, recovery).
   4. A committee demo and a public sample demo of Clavis (Ingenium's editions.py and demo_recipe.py, Carpe Diem's Public sample).
-  5. Live weather for any country or region (Open-Meteo, no key), as Google shows it.
   6. Flights (and trains and other transport): a planner that finds cheaper fares from trusted airlines, compares prices and finds
      the best day, date, month, time and season to book; live prices need an official data source (an API key I would add).
   7. An Author Studio with a troubleshooting page; authorship of Clavis inside Ingenium and the Forge.
@@ -166,7 +171,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
 - python3 -I tools/seal_concepts.py OUT -> the seal options (A, B, C and today's), each with its small mark
 - python3 -m http.server 8151, then node tests/t_smoke.js http://127.0.0.1:8151/clavis.html OUT_DIR
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 115.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 116.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

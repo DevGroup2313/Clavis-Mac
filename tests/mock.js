@@ -103,7 +103,28 @@ const nominatim = () => ([{ place_id: 1, osm_type: 'relation', osm_id: 307829, l
 /* every picture the tests are sent is one quiet stand-in (a lamp on a table in ivory, gold and slate), so no screenshot shows a flat block
    of colour where a photograph would be */
 const PNG1 = fs.readFileSync(path.join(FX, 'picture.png'));
+/* the weather (build 116): Open-Meteo's gazetteer and forecast, in their own shapes */
+const wxPlaces = (url) => { const q = (new URL(url).searchParams.get('name') || '').toLowerCase();
+  if (!/paris|oxford|port/.test(q)) return { generationtime_ms: 0.4 };
+  if (/oxford/.test(q)) return { results: [{ id: 2640729, name: 'Oxford', latitude: 51.75222, longitude: -1.25596, country_code: 'GB', country: 'United Kingdom', admin1: 'England', timezone: 'Europe/London', population: 171380 }] };
+  if (/port/.test(q)) return { results: [{ id: 3718426, name: 'Port-au-Prince', latitude: 18.54349, longitude: -72.33881, country_code: 'HT', country: 'Haiti', admin1: 'Ouest', timezone: 'America/Port-au-Prince', population: 1234742 }] };
+  return { results: [
+    { id: 2988507, name: 'Paris', latitude: 48.85341, longitude: 2.3488, country_code: 'FR', country: 'France', admin1: 'Île-de-France', timezone: 'Europe/Paris', population: 2138551 },
+    { id: 4717560, name: 'Paris', latitude: 33.66094, longitude: -95.55551, country_code: 'US', country: 'United States', admin1: 'Texas', timezone: 'America/Chicago', population: 24782 }] }; };
+const wxForecast = (url) => { const u = new URL(url), f = /fahrenheit/.test(url), C = t => f ? Math.round((t * 9 / 5 + 32) * 10) / 10 : t;
+  const hours = [], ht = [], hp = [], hc = [], hd = [];
+  for (let d = 0; d < 8; d++) for (let hh = 0; hh < 24; hh++) { const day = String(26 + d).padStart(2, '0'), mo = 26 + d > 30 ? '12' : '11', dd = 26 + d > 30 ? String(26 + d - 30).padStart(2, '0') : day;
+    hours.push(`2026-${mo}-${dd}T${String(hh).padStart(2, '0')}:00`); ht.push(C(6 + 5 * Math.sin((hh - 9) / 24 * 2 * Math.PI))); hp.push((hh * 7 + d * 13) % 70); hc.push([0, 1, 2, 3, 61, 80][(hh + d) % 6]); hd.push(hh >= 8 && hh < 17 ? 1 : 0); }
+  const days = hours.filter((_, i) => i % 24 === 0).map(t => t.slice(0, 10));
+  return { latitude: +u.searchParams.get('latitude'), longitude: +u.searchParams.get('longitude'), timezone: 'Europe/Paris', utc_offset_seconds: 3600,
+    current: { time: '2026-11-26T14:00', temperature_2m: C(9.4), relative_humidity_2m: 81, apparent_temperature: C(6.8), is_day: 1, precipitation: 0.2, weather_code: 3, wind_speed_10m: f ? 9.3 : 15.0, wind_direction_10m: 225 },
+    hourly: { time: hours, temperature_2m: ht, precipitation_probability: hp, weather_code: hc, is_day: hd },
+    daily: { time: days, weather_code: [3, 61, 80, 2, 1, 0, 63, 3], temperature_2m_max: [10, 9, 8, 11, 12, 13, 9, 8].map(C), temperature_2m_min: [4, 5, 3, 2, 4, 6, 5, 3].map(C),
+      precipitation_probability_max: [35, 80, 65, 10, 5, 0, 90, 40], sunrise: days.map(d => d + 'T08:12'), sunset: days.map(d => d + 'T16:58'), uv_index_max: [1.2, 0.8, 1, 1.6, 1.9, 2.1, 0.7, 1] } }; };
+
 const ROUTES = [
+  [/geocoding-api\.open-meteo\.com\/v1\/search/, wxPlaces],
+  [/api\.open-meteo\.com\/v1\/forecast/, wxForecast],
   [/wikipedia\.org\/w\/api\.php.*action=parse/, u => wikiParse(u)],
   [/wikipedia\.org\/w\/api\.php.*prop=langlinks/, () => ({ query: { pages: [{ pageid: 1, ns: 0, title: 'Lanterne', langlinks: [{ lang: 'ht', title: 'Lantèn' }] }] } })],
   [/wikipedia\.org\/w\/api\.php/, u => wikiSearch(u)],

@@ -325,6 +325,24 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await p.selectOption('#bar-lang', 'en'); await p.waitForFunction(() => document.documentElement.lang === 'en');
   });
 
+  await step('the weather, as Google shows it', async () => {
+    await p.goto(URL0 + '#/home', { waitUntil: 'load' }); await p.waitForSelector('.home #q');
+    if (await p.$('#dtab-everyday[aria-pressed="false"]')) { await p.click('#dtab-everyday'); await p.waitForTimeout(300); }
+    await search('weather in Paris'); await p.waitForSelector('.answer.wx .wx-temp', { timeout: 10000 });
+    const w = await p.$eval('.answer.wx', e => ({ place: e.querySelector('.wx-place').textContent, temp: e.querySelector('.wx-temp').textContent, days: e.querySelectorAll('.wx-d').length,
+      hours: e.querySelectorAll('.wx-h').length, sky: e.querySelector('.wx-sky').textContent, src: /Open-Meteo/.test(e.textContent) }));
+    ok(w.place === 'Paris' && /^\d+°$/.test(w.temp) && w.days >= 7 && w.hours >= 10 && w.src, 'the weather card: ' + w.place + ' ' + w.temp + ', ' + w.sky + ', ' + w.days + ' days, credited to Open-Meteo');
+    ok(await p.$eval('.answer.wx', e => /Texas/.test(e.textContent)), 'another Paris (Texas) is offered in one press');
+    const u1 = await p.$eval('.answer.wx .wx-u[aria-pressed="true"]', e => e.textContent), t1 = await p.$eval('.wx-temp', e => parseInt(e.textContent, 10));
+    await p.click('.answer.wx .wx-u:not([aria-pressed="true"])'); await p.waitForFunction(u => { const b = document.querySelector('.answer.wx .wx-u[aria-pressed="true"]'); return b && b.textContent !== u; }, u1, { timeout: 8000 });
+    const t2 = await p.$eval('.wx-temp', e => parseInt(e.textContent, 10));
+    ok(u1 === '°F' ? t2 < t1 : t2 > t1, 'the °C/°F switch turns the card (' + t1 + u1 + ' → ' + t2 + (u1 === '°F' ? '°C' : '°F') + '; the device’s own habit chose ' + u1 + ' first)');
+    await p.click('.answer.wx .wx-u:not([aria-pressed="true"])'); await p.waitForTimeout(400);
+    await p.click('.answer.wx .wx-row .key:has-text("Keep this place")'); await p.waitForSelector('.answer.wx .wx-row .key:has-text("Kept")', { timeout: 5000 });
+    ok(await p.evaluate(() => LV.weather.kept().some(x => x.name === 'Paris')), 'a place is kept, to see its weather in one press');
+    ok(await p.evaluate(() => !!LV.weather.intent('météo Lyon') && !!LV.weather.intent('tan Pòtoprens') && !!LV.weather.intent('Tokyo forecast') && !LV.weather.intent('weathering steel')), 'weather searches are known in English, French and Kreyòl, and other words are not taken for them');
+  });
+
   await step('pointer tips: every key says its name and what it does', async () => {
     await p.goto(URL0 + '#/home', { waitUntil: 'load' }); await p.waitForSelector('.home #q');
     await p.hover('#bar-history'); await p.waitForSelector('#cv-tip.cv-tip-on', { timeout: 3000 });

@@ -1186,3 +1186,33 @@ html[data-dress="day"] .rhead{background:color-mix(in srgb,color-mix(in srgb,var
 #home-last .ic-face .acts{margin-top:.15rem}
 /* the results leave the side column its own lane on a screen too narrow to centre them clear of it */
 @media (min-width:721px) and (max-width:1560px){.view{padding-right:6.2rem}}
+
+/* ============ build 116: the weather (src/weather.js), in Clavis's dress ============ */
+.answer.wx{display:grid;gap:.85rem;padding:1.05rem 1.2rem 1rem;border-left:0;box-shadow:var(--card),inset 0 2px 0 color-mix(in srgb,var(--t2,var(--gold-soft)) 70%,transparent)}
+.wx-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.wx-place{font:600 1.55rem/1.1 var(--serif);color:var(--ink)}
+.wx-units{display:inline-flex;gap:.3rem}
+.wx-units .dtab{padding:.38rem .7rem;font-size:.78rem;border-radius:9px}
+.wx-now{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:.4rem 1rem}
+.wx-ico{font-size:2.9rem;line-height:1;filter:drop-shadow(0 2px 2px rgba(var(--fam),.18))}
+.wx-temp{font:600 3.4rem/1 var(--serif);font-variant-numeric:lining-nums;color:var(--accent-edge);letter-spacing:-.01em}
+html[data-dress="night"] .wx-temp{color:var(--ink)}
+.wx-sky{font-weight:600;color:var(--ink)}
+.wx-facts{display:grid;grid-template-columns:auto auto;gap:.15rem .8rem;margin:0;font-size:.84rem}
+.wx-facts dt{color:var(--ink-3)}.wx-facts dd{margin:0;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:720px){.wx-now{grid-template-columns:auto auto minmax(0,1fr)}.wx-facts{grid-column:1 / -1;grid-template-columns:repeat(4,auto)}}
+.wx-hours{display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:none;padding:.15rem .1rem .4rem;margin:0 -.1rem}
+.wx-hours::-webkit-scrollbar{display:none}
+.wx-h{flex:none;min-width:3.6rem;display:grid;justify-items:center;gap:.15rem;padding:.45rem .3rem;border-radius:12px;background:color-mix(in srgb,var(--paper) 80%,var(--t1,var(--gold-soft)) 20%);box-shadow:0 0 0 1px var(--hair)}
+.wx-hi{font-size:1.25rem;line-height:1}.wx-ht{font-weight:650;font-variant-numeric:tabular-nums}.wx-hp{font-size:.7rem;color:var(--good)}
+.wx-week{display:grid;gap:.1rem}
+.wx-d{display:grid;grid-template-columns:minmax(4.8rem,auto) 1.8rem 3.8rem 2.6rem minmax(3rem,1fr) 2.6rem;align-items:center;gap:.6rem;padding:.32rem .2rem;border-top:1px solid var(--hair);font-variant-numeric:tabular-nums}
+.wx-d:first-child{border-top:0}
+.wx-dn{font-weight:600;text-transform:capitalize}.wx-di{font-size:1.2rem;text-align:center}.wx-dp{font-size:.75rem;color:var(--good)}
+.wx-dlo{color:var(--ink-3);text-align:right}.wx-dhi{font-weight:650}
+.wx-bar{position:relative;height:.42rem;border-radius:99px;background:var(--hair)}
+.wx-bar i{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--t3,#c3a46a),var(--gold))}
+.wx-sun{margin:0}
+.wx-row{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.wx-src{margin:0}
+@media (max-width:520px){.wx-d{grid-template-columns:4.2rem 1.6rem 3.2rem 2.2rem minmax(2rem,1fr) 2.2rem;gap:.4rem;font-size:.86rem}.wx-temp{font-size:2.8rem}}
