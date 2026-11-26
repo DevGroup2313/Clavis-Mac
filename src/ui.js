@@ -67,7 +67,7 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
      the one that is on top of the search bar". The two index tabs stand on the search, on Home and on the results page (UI.modeTabs). */
   b.appendChild(h("div.brandrow",null,[sm,brand]));b.appendChild(h("div.spacer"));b.appendChild(pills);UI.fold(UI.folded(),true);};
 UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
-  var list=h("div.list",null,[[T("⌂ Your library","⌂ Votre bibliothèque"),go(function(){LV.go("library");})],[T("⛲ Fontes, the well of sources","⛲ Fontes, le puits des sources","⛲ Fontes, pi sous yo"),go(function(){LV.fontes&&LV.fontes.open();})],[T("🕘 History","🕘 Historique"),go(function(){LV.go("history");})],
+  var list=h("div.list",null,[[T("⌂ Your library","⌂ Votre bibliothèque"),go(function(){LV.go("library");})],[T("⛲ Fontes, the well of sources","⛲ Fontes, le puits des sources","⛲ Fontes, pi sous yo"),go(function(){LV.fontes&&LV.fontes.open();})],[T("🕘 History","🕘 Historique"),go(function(){LV.go("history");})],[T("✈️ Travel: flights, trains, fares","✈️ Voyages : vols, trains, tarifs","✈️ Vwayaj: vòl, tren, pri"),go(function(){LV.go("travel");})],
     [T("🎛 Display and settings","🎛 Affichage et réglages"),go(function(){UI.settings();})],[T("🧭 Guided tour","🧭 Visite guidée"),go(function(){LV.tour&&LV.tour.start();})],
     [T("ℹ About Clavis","ℹ À propos de Clavis"),go(function(){UI.about();})]]
     .map(function(r){return UI.key(r[0],r[1],"",{style:{"justify-content":"flex-start",width:"100%"}});}));
@@ -134,7 +134,7 @@ UI.door=function(force){if(!force&&(!LV.S.door||sessionStorage.getItem("lv_door"
 UI.render=function(){var r=LV.route(),m=$("main"),g=++UI.gen;UI.closeSheet(true);
   if(r.p.m&&r.p.m!==LV.S.mode&&(r.p.m==="everyday"||r.p.m==="scholarly")){LV.S.mode=r.p.m;LV.save();UI.bar();}
   LV.clear(m);document.title="Clavis";
-  var view={home:UI.home,search:UI.results,read:UI.reader,paper:UI.paper,author:UI.author,library:UI.library,history:UI.history}[r.path]||UI.home;
+  var view={home:UI.home,search:UI.results,read:UI.reader,paper:UI.paper,author:UI.author,library:UI.library,history:UI.history,travel:UI.travel}[r.path]||UI.home;
   try{view(m,r.p,g);}catch(e){console.error(e);m.appendChild(h("div.view",null,UI.oops(e)));}
   LV.emit("rendered",r);};
 UI.oops=function(e){return h("div.empty",null,[h("p.big",{text:T("Something did not open.","Quelque chose ne s’est pas ouvert.")}),h("p",{text:String(e&&e.message||e)}),UI.key(T("Back to the search","Retour à la recherche"),function(){LV.go("home");})]);};
@@ -177,7 +177,8 @@ UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home.h109");m.appendChild(v
         {"data-tip":l.q?T("Search it now","Le chercher maintenant","Chèche l kounye a"):T("Open the page you kept for later","Ouvrir la page gardée pour plus tard","Louvri paj ou te kenbe pou pita")});}))]));
   else cat.appendChild(card(T("On your desk","Sur votre bureau","Sou biwo ou"),[h("p.say",{text:T("Your sources, your notes and the trail of what you have searched.","Vos sources, vos notes et la trace de ce que vous avez cherché.","Sous ou yo, nòt ou yo ak tras sa w te chèche.")}),
     h("div.acts",null,[(LV.fontes&&LV.fontes.key?LV.fontes.key("",{id:"home-fontes"}):UI.key("Fontes",function(){LV.fontes&&LV.fontes.open();},"small")),
-      UI.key(T("History","Historique"),function(){LV.go("history");},"small",{"data-tip":T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd")})])]));
+      UI.key(T("History","Historique"),function(){LV.go("history");},"small",{"data-tip":T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd")}),
+      UI.key(T("✈️ Travel","✈️ Voyages","✈️ Vwayaj"),function(){LV.go("travel");},"small",{id:"home-travel","data-tip":T("Flights, trains and fares: compare, book with the airline, and see when fares are lowest","Vols, trains et tarifs : comparer, réserver auprès de la compagnie et voir quand les tarifs sont les plus bas","Vòl, tren ak pri: konpare, rezève ak konpayi a epi wè ki lè pri yo pi ba")})])]));
   cat.appendChild(card(T("Kept on this device","Gardé sur cet appareil"),[h("div.big",{text:LV.num(kept)}),
     h("p.say",{text:kept?T("pages, papers, books and files you can search with no connection","pages, articles, livres et fichiers à chercher sans connexion"):T("Press Keep on any result and it stays here, searchable offline.","Appuyez sur Garder sur un résultat et il reste ici, cherchable hors ligne.")}),
     h("div.acts",null,[UI.key(T("Open the library","Ouvrir la bibliothèque"),function(){LV.go("library");},"small",{"data-tip":T("Everything kept on this device","Tout ce qui est gardé sur cet appareil","Tout sa ki kenbe sou aparèy sa a")}),
@@ -222,6 +223,8 @@ UI.results=function(m,p,g){var mode=p.m==="scholarly"?"scholarly":"everyday",q=p
   /* the answers worked out on this device come first, and the panel beside */
   /* build 116: a search that asks for the weather shows the weather first (src/weather.js) */
   var wx=page===1&&mode==="everyday"&&(tab.id==="all"||tab.id==="web")&&LV.weather&&LV.weather.show(answerSlot,q,g);
+  /* build 117: a search for a trip offers the Travel room with the trip filled in (src/travel.js) */
+  var tvc=!wx&&page===1&&mode==="everyday"&&(tab.id==="all"||tab.id==="web")&&LV.travel&&LV.travel.card(q);if(tvc)answerSlot.appendChild(tvc);
   if(!wx&&page===1&&tab.layout!=="dictionary")LV.answers.detect(q,tab.id).then(function(a){if(a&&!UI.stale(g))answerSlot.appendChild(UI.answer(a));});
   if(tab.layout==="dictionary")UI.dictionary(answerSlot,q,g);
   if(page===1&&(tab.extras||mode==="scholarly"||tab.id==="web"))LV.index.search(q,{only:"lib",kind:mode==="scholarly"?"paper":null,max:3}).then(function(hits){if(UI.stale(g)||!hits.length)return;

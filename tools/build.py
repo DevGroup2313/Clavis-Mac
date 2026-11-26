@@ -19,9 +19,9 @@ SRC = os.path.join(HERE, "src")
 FONTS = os.path.join(HERE, "fonts")
 SHARED = os.path.join(HERE, "shared")
 VENDOR = os.path.join(HERE, "vendor")
-CARRIED = ["wordnet-lex.txt", "scowl-words.txt", "citeproc.js", "pdf.min.js", "pdf.worker.min.js", "csl.json", "fontes.html"]
+CARRIED = ["wordnet-lex.txt", "scowl-words.txt", "citeproc.js", "pdf.min.js", "pdf.worker.min.js", "csl.json", "fontes.html", "airports/airports.json"]
 
-SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "weather.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "seal3d.js", "seal_options.js", "support.js", "side.js", "emoji_pics.js", "schedae.js", "edit.js", "tips.js", "dropdown.js", "fontes.js", "panels_lang.js", "app.js"]
+SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "weather.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "travel.js", "seal3d.js", "seal_options.js", "support.js", "side.js", "emoji_pics.js", "schedae.js", "edit.js", "tips.js", "dropdown.js", "fontes.js", "panels_lang.js", "app.js"]
 FACES = [  # family, file, weight, style
     ("Clavis Cormorant", "cormorant-500.woff2", 500, "normal"),
     ("Clavis Cormorant", "cormorant-500i.woff2", 500, "italic"),

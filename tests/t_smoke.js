@@ -343,6 +343,25 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     ok(await p.evaluate(() => !!LV.weather.intent('météo Lyon') && !!LV.weather.intent('tan Pòtoprens') && !!LV.weather.intent('Tokyo forecast') && !LV.weather.intent('weathering steel')), 'weather searches are known in English, French and Kreyòl, and other words are not taken for them');
   });
 
+  await step('travel: compare fares, book with the airline, trains, when to book, the fare diary', async () => {
+    await p.goto(URL0 + '#/travel?from=LHR&to=PAP&dep=2027-02-06&ret=2027-02-20', { waitUntil: 'load' }); await p.waitForSelector('#tv-out .tv-link', { timeout: 10000 });
+    const gf = await p.$eval('#tv-out a.tv-link', e => decodeURIComponent(e.href));
+    ok(/google\.com\/travel\/flights\?q=Flights from LHR to PAP on 2027-02-06 through 2027-02-20/.test(gf), 'Google Flights opens at the very trip: ' + gf.slice(0, 110));
+    ok(await p.$$eval('#tv-out a.tv-link', l => l.map(e => e.textContent).join(' ')).then(t => /Skyscanner/.test(t) && /Kayak/.test(t) && /ITA Matrix/.test(t)), 'the other trusted fare engines are offered');
+    const al = await p.$$eval('#tv-out .tv-sec:nth-child(2) a', l => l.map(e => e.textContent).join(' '));
+    ok(/British Airways/.test(al) && /Sunrise Airways/.test(al) && /American Airlines/.test(al), 'the airlines of both ends (and those that serve Haiti) to book directly: ' + al.slice(0, 90));
+    ok(await p.$eval('#tv-out', e => /13%/.test(e.textContent) && /89 days/.test(e.textContent)), 'when to book and when to fly, from Google’s published averages applied to the dates');
+    for (const [pr, cur] of [[620, 'GBP'], [540, 'GBP'], [710, 'GBP'], [480, 'GBP']]) { await p.fill('#tv-price', String(pr)); await p.fill('#tv-cur', cur); await p.click('#tv-note'); await p.waitForTimeout(150); }
+    ok(await p.$eval('.tv-diary', e => /lowest 480/.test(e.textContent) && /4 noted/.test(e.textContent)), 'the fare diary keeps every fare and its range');
+    ok(await p.$eval('.tv-diary .tv-list li', e => /480 GBP/.test(e.textContent) && /low/.test(e.textContent)), 'a new fare is judged against the others (480 GBP: low for this route by her records)');
+    ok(await p.evaluate(() => { const f = LV.travel.find('port au prince'); return f.length && f[0].iata === 'PAP' && LV.travel.find('london')[0].iata === 'LHR'; }), 'the airport finder knows Port-au-Prince (PAP) and London (LHR first), with no connection');
+    ok(await p.evaluate(() => LV.travel.nearest(51.752, -1.258, 3).map(x => x.a.iata).indexOf('LHR') >= 0), 'a town with no airport (Oxford) is offered its nearest airports (Heathrow among them)');
+    ok(await p.evaluate(() => LV.travel.trainsFor({ from: { cc: 'GB', city: 'London' }, to: { cc: 'FR', city: 'Paris' } }).some(x => /Eurostar/.test(x[0]))), 'trains and coaches from the operators (London to Paris: Eurostar)');
+    await p.goto(URL0 + '#/home', { waitUntil: 'load' }); await search('flights from London to New York'); await p.waitForSelector('#tv-plan', { timeout: 8000 });
+    await p.click('#tv-plan'); await p.waitForSelector('#tv-out .tv-link', { timeout: 10000 });
+    ok(await p.$eval('#tv-from', e => /LHR|LGW|LCY|STN|LTN/.test(e.value)) && await p.$eval('#tv-to', e => /JFK|EWR|LGA/.test(e.value)), 'a search for a trip opens the Travel room with the trip filled in');
+  });
+
   await step('pointer tips: every key says its name and what it does', async () => {
     await p.goto(URL0 + '#/home', { waitUntil: 'load' }); await p.waitForSelector('.home #q');
     await p.hover('#bar-history'); await p.waitForSelector('#cv-tip.cv-tip-on', { timeout: 3000 });

@@ -140,6 +140,16 @@ STATE
   "weather" alone; the place and its local time, the temperature with the sky, feels like, humidity, wind, rain, UV; the next 24 hours; the
   week with each day's range on a gilt bar; sunrise and sunset; °C/°F (the device's habit first); other places of the same name; places
   kept; the last forecasts kept for no connection. Open-Meteo (free, no key, credited). Tests: t_smoke 140/140, t_lang all passed.
+- Build 117: Travel (src/travel.js, the room #/travel, in the Menu, on Home's desk, and offered above any trip search): the airport
+  finder (OurAirports, public domain, 4,006 airports with a scheduled service, carried in the page; a town with none, such as Oxford,
+  is offered its nearest airports); one press to compare every airline's fares on Google Flights, Skyscanner, Kayak, Momondo and ITA
+  Matrix at the very trip; the airlines of both ends (and those that serve Haiti) to book directly; trains and coaches from the
+  operators; when to book and when to fly from Google's published averages (domestic about 39 days ahead, international about 89, Monday
+  to Wednesday about 13% cheaper than the weekend, a stop about 22% cheaper than nonstop, the booking day worth only about 1.3 to 1.4%),
+  with their sources; her own fare diary for each route (no limit; each new fare judged low, typical or high by her records; the
+  cheapest weekday, lead time and month by her own fares); the destination's weather. LIVE FARES wait on a data source: Amadeus closed
+  its self-service APIs on 17 July 2026 (Enterprise contracts only); Kiwi's and Travelpayouts' search APIs ask for 50,000 users a month;
+  Duffel's free mode is sandbox fares. Tests: t_smoke 150/150, t_lang all passed.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. My choice of Day colour and Night colour (build 113's previews): make the pair the default.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -148,8 +158,7 @@ STATE
      ten-word recovery phrase; a login page; an unlocked guest page when no profile exists), on the device and the website; the
      "Online" key opens Ingenium's Status panel (connection, sign-in, encryption, recovery).
   4. A committee demo and a public sample demo of Clavis (Ingenium's editions.py and demo_recipe.py, Carpe Diem's Public sample).
-  6. Flights (and trains and other transport): a planner that finds cheaper fares from trusted airlines, compares prices and finds
-     the best day, date, month, time and season to book; live prices need an official data source (an API key I would add).
+  6. Live fares in Travel, once I choose a data source (Duffel with my own account, Amadeus Enterprise, or another).
   7. An Author Studio with a troubleshooting page; authorship of Clavis inside Ingenium and the Forge.
   8. Scriba (its functions, floating windows, side emoji keys, its key and symbol), Tabula and the family's other mini apps inside
      Clavis (Ingenium carries them whole: source/build/apps/*.html), or at least a path that sends work to Tabula.
@@ -171,7 +180,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
 - python3 -I tools/seal_concepts.py OUT -> the seal options (A, B, C and today's), each with its small mark
 - python3 -m http.server 8151, then node tests/t_smoke.js http://127.0.0.1:8151/clavis.html OUT_DIR
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 116.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 117.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
