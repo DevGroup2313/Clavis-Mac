@@ -458,7 +458,7 @@ class Api:
         return write_clipboard(text)
 
     def app_info(self):
-        return {"app": "Clavis", "build": "113", "shell": "desktop", "platform": sys.platform}
+        return {"app": "Clavis", "build": "114", "shell": "desktop", "platform": sys.platform}
 
     def system_dark(self):
         """Whether the computer is set to dark, for Display's Auto (build 112: her words, "The app still does not read match my
@@ -897,14 +897,14 @@ def main():
     except Exception:
         log_problem("graphics: could not be chosen; full graphics", sys.exc_info())
     if not port_is_free(APP_PORT):
-        time.sleep(2.5)  # a copy that is closing lets go of its address in a moment
-        if not port_is_free(APP_PORT):
-            log_problem("start: the app's address 127.0.0.1:%d is in use" % APP_PORT)
-            tell_user("Clavis cannot open yet: its own address on this computer (127.0.0.1, port %d) is still held, usually by a copy "
-                      "of Clavis that is closing.\n\nWait a few seconds and open Clavis again. If this keeps happening, restart the "
-                      "computer. Your library is safe.\n\nDetails were written to:\n  %s" % (APP_PORT, crash_log_path()))
-            end_session()
-            sys.exit(1)
+        # a copy that is closing lets go of the app's address in a moment: wait for it quietly, then open whatever happens
+        # (a dialog here would stand in the way of a start that would have worked; pywebview reports a real failure itself)
+        for _ in range(16):
+            time.sleep(0.5)
+            if port_is_free(APP_PORT):
+                break
+        else:
+            log_problem("start: the app's address 127.0.0.1:%d is still in use; opening anyway" % APP_PORT)
     api = Api()
     try:
         width, height = last_window_size()  # build 109: the size it was last closed at
