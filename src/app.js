@@ -8,7 +8,10 @@ LV.dress();UI.bar();LV.support.init();
 /* one render for each change of address, however many events announce it */
 var pending=false;LV.on("route",function(){if(pending)return;pending=true;(window.requestAnimationFrame||setTimeout)(function(){pending=false;UI.render();});});
 LV.on("library",function(){var b=document.getElementById("bar-library");if(b)b.setAttribute("title",LV.plural(LV.lib.items.length,"thing kept","things kept","élément gardé","éléments gardés"));});
-LV.db.ready().then(function(){return Promise.all([LV.lib.load(),LV.later.load()]);}).then(function(){UI.render();UI.door();LV.cache.prune();},function(e){console.error(e);UI.render();UI.door();});
+/* build 112: the loading page (src/boot.html) lifts once the first room and the welcome card are drawn */
+function ready(){window.__cvReady=true;try{if(window.__cvBoot)window.__cvBoot.done();}catch(e){}}
+if(window.__cvBoot)window.__cvBoot.mark(4);
+LV.db.ready().then(function(){return Promise.all([LV.lib.load(),LV.later.load()]);}).then(function(){UI.render();UI.door();ready();LV.cache.prune();},function(e){console.error(e);UI.render();UI.door();ready();});
 /* the connection coming and going */
 function net(){LV.search.forget();UI.net();LV.toast(LV.online()?T("Back online.","De nouveau en ligne."):T("No connection: Clavis searches what this device keeps.","Pas de connexion : Clavis cherche dans ce que cet appareil garde."));}
 window.addEventListener("online",net);window.addEventListener("offline",net);

@@ -133,10 +133,24 @@ LV.emit=function(ev,a){(subs[ev]||[]).forEach(function(f){try{f(a);}catch(e){con
 
 /* ---------- the dress: day, dusk or night, and the rest of Display ---------- */
 var mqDark=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
+/* build 112: Auto follows the device. Her words (26 November 2026): "The app still does not read match my device when it is set to Auto, I
+   have to manually make the change." Inside the apps the web view did not always say the device was dark (the tablet's never does), so
+   the page also asks the app itself (pywebview's system_dark on a Mac or a Windows computer, CarpeNative.isNight on the tablet): on
+   opening, whenever the window comes back, and once a minute. The app's answer wins; the web view's own word is kept when there is none. */
+LV.sysDark=null;
+function deviceDark(){return LV.sysDark!=null?LV.sysDark:!!(mqDark&&mqDark.matches);}
+function setSysDark(v){if(v!==true&&v!==false)return;var was=LV.sysDark;LV.sysDark=v;try{localStorage.setItem("clavis_sysdark",v?"1":"0");}catch(e){}if(was!==v&&LV.S&&LV.S.dress==="auto")LV.dress();}
+LV.askDevice=function(){try{
+  if(window.pywebview&&window.pywebview.api&&typeof window.pywebview.api.system_dark==="function"){var r=window.pywebview.api.system_dark();if(r&&r.then)r.then(setSysDark,function(){});}
+  else if(window.CarpeNative&&typeof window.CarpeNative.isNight==="function")setSysDark(!!window.CarpeNative.isNight());}catch(e){}};
+window.addEventListener("pywebviewready",LV.askDevice);
+window.addEventListener("focus",LV.askDevice);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)LV.askDevice();});
+setInterval(LV.askDevice,60000);setTimeout(LV.askDevice,0);
 var mqStill=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
 LV.night=function(){return document.documentElement.getAttribute("data-dress")==="night";};
 LV.still=function(){var m=LV.S.motion;return m==="still"||(m!=="full"&&!!(mqStill&&mqStill.matches))||document.documentElement.hasAttribute("data-sc-calm");};
-LV.dress=function(){var r=document.documentElement,S=LV.S,d=S.dress==="auto"?(mqDark&&mqDark.matches?"night":"day"):S.dress;
+LV.dress=function(){var r=document.documentElement,S=LV.S,d=S.dress==="auto"?(deviceDark()?"night":"day"):S.dress;
   r.setAttribute("data-dress",d);r.setAttribute("data-depth",S.depth);r.setAttribute("data-text",S.text);r.setAttribute("data-gap",S.gap);
   r.setAttribute("data-font",S.font);r.setAttribute("data-motion",S.motion);r.setAttribute("data-links",S.links);r.setAttribute("data-snippets",S.calmResults?"short":S.snippets);
   r.setAttribute("data-thumbs",S.thumbs&&!S.calmResults?"1":"0");r.setAttribute("data-calm-results",S.calmResults?"1":"0");r.setAttribute("data-ruler",S.ruler?"1":"0");r.setAttribute("data-paper",S.paper||"ivory");
@@ -145,7 +159,7 @@ LV.dress=function(){var r=document.documentElement,S=LV.S,d=S.dress==="auto"?(mq
   /* the tab's icon follows the dress, as the family's do */
   var ic=document.getElementById("lv-icon"),SL=window.LV_SEALS||{};if(ic){var want=/^https?:$/.test(location.protocol)&&!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?(d==="night"?"icons/seal-night-32.png":"icons/seal-32.png"):(d==="night"?SL.iconNight:SL.iconDay);  /* build 111: on the website, the icon file itself, which every browser (Safari too) reads for its tab */if(want&&ic.getAttribute("href")!==want)ic.setAttribute("href",want);}
   LV.emit("dress",d);};
-if(mqDark){var md=function(){if(LV.S.dress==="auto")LV.dress();};if(mqDark.addEventListener)mqDark.addEventListener("change",md);else if(mqDark.addListener)mqDark.addListener(md);}
+if(mqDark){var md=function(){LV.askDevice();if(LV.S.dress==="auto")LV.dress();};if(mqDark.addEventListener)mqDark.addEventListener("change",md);else if(mqDark.addListener)mqDark.addListener(md);}
 LV.perPage=function(){return LV.S.calmResults?Math.min(5,LV.S.perPage):LV.S.perPage;};
 
 /* ---------- the toast: one short line, then gone ---------- */

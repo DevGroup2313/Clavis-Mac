@@ -79,6 +79,9 @@ if sys.platform == 'darwin':
             'CFBundleShortVersionString': _pass,
             'CFBundleVersion': _pass,
             'NSHighResolutionCapable': True,
+            # build 112: the window follows the Mac's light or dark appearance, so Display's Auto sees it (pywebview's own
+            # switch for this is set while the app runs, which a packaged app does not always honour)
+            'NSRequiresAquaSystemAppearance': False,
             'LSMinimumSystemVersion': '11.0',
             'LSApplicationCategoryType': 'public.app-category.reference',
         },

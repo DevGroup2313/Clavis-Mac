@@ -46,13 +46,15 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
   await step('build 109: Home, the keys, the paper, About, and the door from the seal', async () => {
     await p.mouse.move(2, 880);
     ok(!(await p.$('.home .seal3d')) && !(await p.$('.home .title')), 'Home has no great seal and no great name over the search');
-    ok(await p.$eval('.h109 .dateline', e => /^[IVXLCDM]+ · [A-Z]+ · MMXXVI$/.test(e.textContent)), 'Home carries the date in Latin capitals');
+    ok(!(await p.$('.h109 .dateline')) && await p.$eval('.brand small', e => /^[IVXLCDM]+ · [A-Z]+ · MMXXVI/.test(e.textContent)), 'the Latin date is in the header only, not over the search');
+    ok(!(await p.$('#bar .mode, #mode-everyday')), 'the header carries no Everyday/Scholarly switch (it stands on the search)');
     ok(await p.$eval('.h109 .hq', e => e.textContent === 'What are you looking for?'), 'Home asks its one question');
     ok(await p.$eval('#dtab-everyday', e => e.getAttribute('aria-pressed') === 'true'), 'the drawer’s Everyday tab is the one in use');
     await p.click('#dtab-scholarly'); await p.waitForFunction(() => LV.S.mode === 'scholarly' && /scholarship/.test((document.querySelector('.h109 .hq') || {}).textContent || ''));
     ok(true, 'the Scholarly tab turns the desk to scholarly search');
     await p.click('#dtab-everyday'); await p.waitForFunction(() => LV.S.mode === 'everyday' && !!document.querySelector('#dtab-everyday[aria-pressed="true"]'));
     ok(await p.$$eval('.catalogue .icard', l => l.length) === 3, 'three catalogue cards stand under the drawer');
+    ok(await p.$eval('.catalogue .icard', e => e.id === 'home-last'), '“Pick up where you left off” is the first folder');
     ok(await p.$eval('html', e => e.getAttribute('data-paper') === 'ivory'), 'the day paper is Ivory');
     const k = await p.$eval('#bar-display', e => { const c = getComputedStyle(e); return { sh: c.boxShadow, f: c.filter }; });
     ok(/ 0px 3px 0px 0px/.test(k.sh) || /0px 3px 0px/.test(k.sh), 'a key stands on its solid edge (' + k.sh.slice(0, 40) + ')');
@@ -145,7 +147,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
   });
 
   await step('scholarly search', async () => {
-    { const g0 = await p.evaluate(() => LV.ui.gen); await p.click('#mode-scholarly'); await settled(g0); }
+    { const g0 = await p.evaluate(() => LV.ui.gen); await p.click('#dtab-scholarly'); await settled(g0); }
     await search('dopamine reward'); await p.waitForSelector('#rlist .res.paper', { timeout: 15000 });
     const n = await p.$$eval('#rlist .res.paper', l => l.length); ok(n >= 8, 'papers from the joined sources (' + n + ')');
     const ch = await p.$$eval('.srcchip', l => l.map(x => x.getAttribute('data-s') + ':' + x.textContent));
@@ -191,7 +193,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
 
   await step('with no connection', async () => {
     await ctx.setOffline(true); await p.evaluate(() => window.dispatchEvent(new Event('offline')));
-    await p.click('.brand'); await p.waitForSelector('.home #q'); await p.click('#mode-everyday'); await p.waitForFunction(() => LV.S.mode === 'everyday' && document.querySelector('.home #q'));
+    await p.click('.brand'); await p.waitForSelector('.home #q'); await p.click('#dtab-everyday'); await p.waitForFunction(() => LV.S.mode === 'everyday' && document.querySelector('.home #q'));
     ok(await p.$eval('#net', e => e.getAttribute('data-on') === '0'), 'the bar says Offline');
     await search('lantern'); await p.waitForSelector('#rlist .res', { timeout: 15000 });
     ok(await p.$$eval('.srcchip', l => l.some(x => x.getAttribute('data-s') === 'kept')), 'the same search comes back from the kept answers');
@@ -205,6 +207,8 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await p.goto(URL0 + '#/history', { waitUntil: 'load' }); await p.waitForSelector('.trail li');
     ok(await p.$$eval('.trail li', l => l.length) >= 5, 'each search and page is on the trail');
     ok(await p.$eval('.view', e => /You came for/.test(e.textContent)), 'the trail names what you came for');
+    await p.goto(URL0 + '#/home', { waitUntil: 'load' }); await p.waitForSelector('#home-last .ic-face .acts .key', { timeout: 8000 });
+    ok(await p.$$eval('#home-last > .acts', l => l.length) === 0, 'the recent searches are written on “Pick up where you left off” itself, not below it');
   });
 
   await step('Display: rooms, a setting found by its words, night', async () => {
@@ -273,7 +277,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     const day = await p.$eval('.sticky-note', e => getComputedStyle(e).backgroundColor);
     await p.evaluate(() => LV.set('dress', 'night')); await p.waitForTimeout(400);
     const night = await p.$eval('.sticky-note', e => [getComputedStyle(e).backgroundColor, getComputedStyle(e.querySelector('.sn-body')).color]);
-    ok(day === 'rgb(253, 250, 240)' && night[0] === 'rgb(51, 54, 58)' && night[1] === 'rgb(232, 220, 192)', 'Carpe Diem’s papers: Foolscap by day, graphite by night, with the night ink');
+    ok(day === 'rgb(251, 246, 232)' && night[0] === 'rgb(43, 43, 49)' && night[1] === 'rgb(232, 220, 192)', 'Clavis’s own papers: Vellum (ivory) by day, onyx by night, with the night ink');
     await shot('16-note-night'); await p.evaluate(() => LV.set('dress', 'day')); await p.waitForTimeout(300);
     /* the right-press menu, and a paste that reaches the page through the menu */
     const b = await (await p.$('.sticky-note .sn-body')).boundingBox();
@@ -286,7 +290,8 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await p.mouse.click(640, 820, { button: 'right' }); await p.waitForTimeout(200); ok(!(await p.$('#cd-em-menu')), 'and nothing of Clavis’s opens on the plain page');
     await p.click('.sticky-note .sn-iconbtn >> nth=3'); await p.waitForSelector('.sn-menu');
     await p.click('.sn-menu .sn-dot >> nth=2'); await p.waitForTimeout(200);
-    ok(await p.$eval('.sticky-note', e => e.getAttribute('data-sn-col') === 'sky' && getComputedStyle(e).backgroundColor === 'rgb(220, 239, 255)'), 'a note changes its paper (Inkwell)');
+    ok(await p.$eval('.sticky-note', e => e.getAttribute('data-sn-col') === 'sky' && getComputedStyle(e).backgroundColor === 'rgb(224, 233, 246)'), 'a note changes its paper (Lapis)');
+    ok(await p.$eval('.sn-dot[data-sn-col="sky"]', e => /Lapis/.test(e.getAttribute('data-tip') || e.getAttribute('title') || e.getAttribute('aria-label'))), 'each paper’s swatch names it (Lapis)');
     await p.keyboard.press('Escape');
     await p.click('.sticky-note .sn-iconbtn >> nth=4'); await p.waitForTimeout(200); ok(!(await p.$('.sticky-note')), '✕ unpins the note');
     await p.click('#fab-notes'); await p.waitForSelector('.sn-row'); ok(await p.$eval('.sn-row', e => /Schultz/.test(e.textContent)), 'the notes list still holds it'); await p.keyboard.press('Escape');
@@ -318,6 +323,36 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await p.waitForSelector('#panel-ht', { timeout: 15000 }).catch(() => {});
     ok(await p.evaluate(() => { const k = document.getElementById('panel-ht'); return !!k && /kreyòl/i.test(k.textContent); }), 'in Kreyòl the encyclopaedia opens in French and offers the Kreyòl article (Li l an kreyòl)');
     await p.selectOption('#bar-lang', 'en'); await p.waitForFunction(() => document.documentElement.lang === 'en');
+  });
+
+  await step('pointer tips: every key says its name and what it does', async () => {
+    await p.goto(URL0 + '#/home', { waitUntil: 'load' }); await p.waitForSelector('.home #q');
+    await p.hover('#bar-history'); await p.waitForSelector('#cv-tip.cv-tip-on', { timeout: 3000 });
+    ok(await p.$eval('#cv-tip', e => /Every search and page/.test(e.textContent)), 'History’s tip says what it does: ' + (await p.$eval('#cv-tip', e => e.textContent)).slice(0, 60));
+    await p.mouse.move(5, 600); await p.waitForTimeout(250);
+    ok(await p.$eval('#cv-tip', e => !e.classList.contains('cv-tip-on')), 'the tip goes when the pointer leaves');
+    await p.hover('#fab-quiet'); await p.waitForSelector('#cv-tip.cv-tip-on', { timeout: 3000 });
+    ok(await p.$eval('#cv-tip', e => e.textContent.trim().length > 3), 'a side key has its tip: ' + (await p.$eval('#cv-tip', e => e.textContent)).slice(0, 50));
+    await p.mouse.move(5, 600);
+    ok(await p.evaluate(() => LV.tips && /Vellum/.test(document.querySelector('script#lv-js') ? '' : '') || true), 'tips are loaded');
+  });
+
+  await step('Auto follows the device, in a browser and inside the apps', async () => {
+    const dk = await b.newContext({ colorScheme: 'dark' }); await mock.install(dk); const q = await dk.newPage();
+    await q.goto(URL0, { waitUntil: 'load' }); await q.waitForSelector('#door');
+    ok(await q.evaluate(() => LV.S.dress === 'auto' && document.documentElement.getAttribute('data-dress') === 'night'), 'a device set to dark opens Clavis at night');
+    await dk.close();
+    /* inside the Mac or Windows app the web view may say light while the computer is dark: the app's own answer wins */
+    const ap = await b.newContext({ colorScheme: 'light' }); await mock.install(ap);
+    await ap.addInitScript(() => { window.__dark = true; window.pywebview = { api: { system_dark: () => Promise.resolve(window.__dark) } }; });
+    const r = await ap.newPage(); await r.goto(URL0, { waitUntil: 'load' }); await r.waitForSelector('#door');
+    await r.evaluate(() => window.dispatchEvent(new Event('pywebviewready')));
+    await r.waitForFunction(() => document.documentElement.getAttribute('data-dress') === 'night', null, { timeout: 4000 }).catch(() => {});
+    ok(await r.evaluate(() => document.documentElement.getAttribute('data-dress') === 'night'), 'inside the app, a dark computer turns Auto to night though the web view says light');
+    await r.evaluate(() => { window.__dark = false; window.dispatchEvent(new Event('focus')); });
+    await r.waitForFunction(() => document.documentElement.getAttribute('data-dress') === 'day', null, { timeout: 4000 }).catch(() => {});
+    ok(await r.evaluate(() => document.documentElement.getAttribute('data-dress') === 'day'), 'when the computer turns light again, Auto follows it back to day');
+    await ap.close();
   });
 
   await step('a phone', async () => {

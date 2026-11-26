@@ -12,13 +12,16 @@
 "use strict";
 var LV=window.LV,T=LV.T,h=LV.h,$=LV.$,UI=LV.ui;
 var S=LV.schedae={},KEY="clavis_schedae";
+/* build 112: Clavis's own six papers (her words, 26 November 2026: "I want Clavis to have its own customised names and colour shades if
+   possible just like all of my other apps have their own"), named from the scriptorium and the library, in Clavis's ivory, gold and pastel
+   colours, with no green and no red; each has its own night paper. The stored ids stay, so a note already written keeps its paper. */
 var PAPERS=[
-  {id:"ivory",name:["Foolscap","Foolscap","Foolscap"],day:["cream","crème","krèm"],night:["graphite","graphite","grafit"]},
-  {id:"gold",name:["Primrose","Primevère","Primvè"],day:["pastel yellow","jaune pastel","jòn pastèl"],night:["olive bronze","bronze olive","bwonz oliv"]},
-  {id:"sky",name:["Inkwell","Encrier","Lank"],day:["sky blue","bleu ciel","ble syèl"],night:["midnight blue","bleu nuit","ble minui"]},
-  {id:"rose",name:["Claret","Bordeaux","Bòdo"],day:["rose","rose","woz"],night:["burgundy","bordeaux","bòdo fonse"]},
-  {id:"sage",name:["Laurel","Laurier","Lorye"],day:["sage","sauge","sa"],night:["moss","mousse","vèt mous"]},
-  {id:"violet",name:["Vespers","Vêpres","Vèp"],day:["lavender","lavande","lavand"],night:["plum","prune","prin"]}];
+  {id:"ivory",name:["Vellum","Vélin","Velen"],day:["ivory","ivoire","ivwa"],night:["onyx","onyx","oniks"]},
+  {id:"gold",name:["Gilt","Dorure","Dore"],day:["pale gold","or pâle","lò pal"],night:["old gold","vieil or","lò ansyen"]},
+  {id:"sky",name:["Lapis","Lapis","Lapis"],day:["lapis blue","bleu lapis","ble lapis"],night:["midnight lapis","lapis de minuit","lapis minui"]},
+  {id:"rose",name:["Orchil","Orseille","Òsèy"],day:["soft mauve","mauve tendre","mov dous"],night:["aubergine","aubergine","berejèn"]},
+  {id:"sage",name:["Pewter","Étain","Etenn"],day:["cool grey","gris clair","gri klè"],night:["slate","ardoise","adwaz"]},
+  {id:"violet",name:["Amethyst","Améthyste","Ametis"],day:["lavender","lavande","lavand"],night:["plum","prune","prin"]}];
 function paper(id){for(var i=0;i<PAPERS.length;i++)if(PAPERS[i].id===id)return PAPERS[i];return PAPERS[0];}
 function tr(a){return T(a[0],a[1],a[2]);}
 function paperLabel(p){return tr(p.name)+" ("+(LV.night()?tr(p.night):tr(p.day))+")";}

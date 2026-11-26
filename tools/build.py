@@ -21,7 +21,7 @@ SHARED = os.path.join(HERE, "shared")
 VENDOR = os.path.join(HERE, "vendor")
 CARRIED = ["wordnet-lex.txt", "scowl-words.txt", "citeproc.js", "pdf.min.js", "pdf.worker.min.js", "csl.json", "fontes.html"]
 
-SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "seal3d.js", "seal_options.js", "support.js", "side.js", "schedae.js", "edit.js", "dropdown.js", "fontes.js", "panels_lang.js", "app.js"]
+SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "seal3d.js", "seal_options.js", "support.js", "side.js", "emoji_pics.js", "schedae.js", "edit.js", "tips.js", "dropdown.js", "fontes.js", "panels_lang.js", "app.js"]
 FACES = [  # family, file, weight, style
     ("Clavis Cormorant", "cormorant-500.woff2", 500, "normal"),
     ("Clavis Cormorant", "cormorant-500i.woff2", 500, "italic"),
@@ -82,11 +82,15 @@ def icons():
     mark_night = Image.open(os.path.join(HERE, "art", "logo", "128", "astrolabe-night.png")).convert("RGBA")
     for name, im, px in (("seal-32.png", mark_day, 32), ("seal-night-32.png", mark_night, 32), ("seal-192.png", day, 192), ("seal-night-192.png", night, 192), ("seal-512.png", day, 512)):
         im.resize((px, px), Image.LANCZOS).save(os.path.join(out, name))
-    for name, px, pad in (("seal-maskable-512.png", 512, .14), ("apple-touch-icon.png", 180, .06)):
-        sq = Image.new("RGBA", (px, px), (251, 250, 245, 255))  # build 110: on Clavis's Ivory, where a device fills a square
-        inner = round(px * (1 - 2 * pad))
-        sq.alpha_composite(day.resize((inner, inner), Image.LANCZOS), ((px - inner) // 2, (px - inner) // 2))
-        sq.convert("RGB").save(os.path.join(out, name))
+    # build 112: where a device fills a square itself (an iPhone's or iPad's home screen from Safari, a Mac's Dock from Safari, an
+    # Android home screen), the astrolabe's dial and key fill it on their own gold, as the iPhone app's icon (tools/make_apps.py
+    # ios_icon, Ingenium's way): no ivory plate round the logo. Her words (26 November 2026): "when I add it to my homescreen from
+    # Safari from my iphone it shows the correct Clavis logo, the same for saving it to my dock on any of my macs".
+    sys.path.insert(0, os.path.join(HERE, "tools"))
+    from make_apps import ios_icon
+    tile = ios_icon(day.convert("RGBA").resize((1024, 1024), Image.LANCZOS))
+    for name, px in (("seal-maskable-512.png", 512), ("apple-touch-icon.png", 180)):
+        tile.resize((px, px), Image.LANCZOS).convert("RGB").save(os.path.join(out, name))
 
 
 def build():
@@ -114,8 +118,17 @@ def build():
     icon_night = uri(os.path.join(HERE, "icons", "seal-night-32.png"), "image/png")
     seal["iconDay"], seal["iconNight"] = icon_day, icon_night
     seals = "window.LV_SEALS=" + json.dumps(seal) + ";"
+    # build 112: the loading page, first in the body, with the astrolabe by day and by night (src/boot.html, Ingenium's R151 in Clavis's colours)
+    logo128 = os.path.join(HERE, "art", "logo", "128")
+    boot = open(os.path.join(HERE, "src", "boot.html"), encoding="utf-8").read().strip("\n")
+    boot = boot.replace("CV_BOOT_LOGO_DAY", uri(os.path.join(logo128, "astrolabe-day.png"), "image/png")).replace("CV_BOOT_LOGO_NIGHT", uri(os.path.join(logo128, "astrolabe-night.png"), "image/png"))
+    # build 112: the side column's pictures for Windows 10, as Ingenium's (vendor/emoji, Microsoft's Fluent flat emoji, MIT licence)
+    emo_dir = os.path.join(HERE, "vendor", "emoji")
+    emo = {"\U0001F514": "bell_flat.svg", "\U0001F33F": "herb_flat.svg", "\U0001F4AD": "thought_balloon_flat.svg", "\U0001F319": "crescent_moon_flat.svg",
+           "\u2600": "sun_flat.svg", "\u23F3": "hourglass_not_done_flat.svg", "\u231B": "hourglass_not_done_flat.svg", "\U0001F5D2": "spiral_notepad_flat.svg"}
+    seals += "window.CV_EMOJI=" + json.dumps({k: uri(os.path.join(emo_dir, v), "image/svg+xml") for k, v in emo.items()}) + ";"
     early = r"""(function(){try{var s=JSON.parse(localStorage.getItem("clavis_settings")||"{}")||{},r=document.documentElement,d=s.dress||"auto";
-if(d==="auto")d=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day";r.setAttribute("data-dress",d);
+if(d==="auto"){var sd=localStorage.getItem("clavis_sysdark");d=sd==="1"?"night":sd==="0"?"day":window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day";}r.setAttribute("data-dress",d);
 ["depth","text","gap","font","motion"].forEach(function(k){if(s[k])r.setAttribute("data-"+k,s[k]);});if(s.lang)r.lang=s.lang;}catch(e){}})();"""
     # build 106: the page names no file it does not carry. Its web manifest and its home-screen icon live beside it only on the website
     # (and in the apps' own folders), so their links are added when the page is served from the web (http or https), where those
@@ -146,16 +159,20 @@ if(d==="auto")d=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").ma
 <style id="lv-css">{css}</style>
 </head>
 <body>
+{boot}
 <a class="skip" href="#main">Skip to the page</a>
 <header class="bar" id="bar"></header>
 <main id="main" tabindex="-1"></main>
 <div class="fabs" id="fabs" aria-label="Side buttons"></div>
 <div id="lv-toast" class="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:2rem;font-family:Georgia,serif">Clavis needs JavaScript to run. Everything it does happens on this device.</p></noscript>
+<script>window.__cvBoot&&__cvBoot.mark(1)</script>
 {thoughts}
 {quiet}
+<script>window.__cvBoot&&__cvBoot.mark(2)</script>
 <script>{seals}</script>
 {carried()}
+<script>window.__cvBoot&&__cvBoot.mark(3)</script>
 <script id="lv-js">
 {no_close(scripts)}
 </script>

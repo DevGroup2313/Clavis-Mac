@@ -1,0 +1,99 @@
+<div id="cv-boot" aria-busy="true" role="status">
+<style>
+/* CLAVIS · THE LOADING PAGE (build 112), Ingenium's (R151, boot/splash.html) in Clavis's colours. Her words (26 November 2026): "Clavis
+   ... needs the loading page for when it is loading and painting its pages just like the other apps so that it does not look like the app
+   is constantly crashing on my devices". It is the first thing in the page's body, so it is painted before the rest of the page is read; it
+   covers the half-made page until Clavis has drawn its first room, says plainly what is happening, shows how far the painting has got, and
+   after a long wait offers to start again. Its ring turns on the compositor, so it keeps turning while the page's own work holds the rest
+   still. */
+#cv-boot{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;
+  box-sizing:border-box;background:#fbfaf5;color:#1d1c21;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  transition:opacity .3s ease,visibility .3s}
+#cv-boot.cb-night{background:#0f0f12;color:#efe9dc}
+#cv-boot.cb-done{opacity:0;visibility:hidden;pointer-events:none}
+#cv-boot.cb-gone{display:none}
+#cv-boot .cb-card{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:440px;text-align:center;opacity:0;animation:cbIn .45s ease .25s forwards}
+@keyframes cbIn{to{opacity:1}}
+#cv-boot .cb-logo{position:relative;width:104px;height:104px;margin-bottom:6px}
+#cv-boot .cb-logo img{display:block;width:104px;height:104px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(40,30,10,.2)) drop-shadow(0 8px 18px rgba(40,30,10,.16))}
+#cv-boot.cb-night .cb-logo img{filter:drop-shadow(0 2px 3px rgba(0,0,0,.55)) drop-shadow(0 8px 20px rgba(0,0,0,.45))}
+#cv-boot .cb-ring{position:absolute;top:-12px;right:-12px;bottom:-12px;left:-12px;border-radius:50%;border:3px solid rgba(184,134,47,.16);border-top-color:#b8862f;
+  animation:cbSpin 1.15s linear infinite;will-change:transform}
+#cv-boot.cb-night .cb-ring{border-color:rgba(227,194,122,.16);border-top-color:#e3c27a}
+@keyframes cbSpin{to{transform:rotate(360deg)}}
+#cv-boot .cb-name{margin:0;font:600 30px/1.1 "Cormorant Garamond",Cormorant,Garamond,"Iowan Old Style",Georgia,serif;letter-spacing:.01em}
+#cv-boot .cb-say{margin:0;font-size:15px;color:#45434b}
+#cv-boot.cb-night .cb-say{color:#cbc4b4}
+#cv-boot .cb-bar{width:100%;max-width:280px;height:7px;border-radius:99px;background:rgba(184,134,47,.15);overflow:hidden}
+#cv-boot .cb-bar i{display:block;height:100%;width:3%;border-radius:99px;background:linear-gradient(90deg,#d8b05c,#b8862f);transition:width .35s ease}
+#cv-boot.cb-night .cb-bar{background:rgba(227,194,122,.14)}
+#cv-boot.cb-night .cb-bar i{background:linear-gradient(90deg,#f0d391,#e3c27a)}
+#cv-boot .cb-pct{font-size:12.5px;color:#7a746a;min-height:1.2em;font-variant-numeric:tabular-nums}
+#cv-boot.cb-night .cb-pct{color:#a7a093}
+#cv-boot .cb-more{margin:4px 0 0;font-size:14px;color:#45434b;max-width:380px}
+#cv-boot.cb-night .cb-more{color:#cbc4b4}
+#cv-boot .cb-keys{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:4px}
+#cv-boot .cb-key{cursor:pointer;font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:10px 20px;border-radius:999px;
+  border:1px solid #cdbf9f;background:linear-gradient(#fffdf8,#f4eedf);color:#1d1c21;box-shadow:0 3px 0 #d9c79c}
+#cv-boot .cb-key.cb-main{background:linear-gradient(#3a3a44,#1d1d23);color:#f6e7bd;border-color:#111;box-shadow:0 3px 0 #b8862f}
+#cv-boot.cb-night .cb-key{background:linear-gradient(#26262c,#1b1b20);color:#efe9dc;border-color:#3a3630;box-shadow:0 3px 0 #050506}
+#cv-boot.cb-night .cb-key.cb-main{background:linear-gradient(#f0d391,#d6ae5c);color:#16130b;border-color:#fff0c4;box-shadow:0 3px 0 #5a4517}
+@media (prefers-reduced-motion:reduce){#cv-boot .cb-ring{animation-duration:3s}#cv-boot .cb-card{animation:none;opacity:1}}
+</style>
+<div class="cb-card">
+  <div class="cb-logo"><img alt="" width="104" height="104" src="CV_BOOT_LOGO_DAY" data-night="CV_BOOT_LOGO_NIGHT"><span class="cb-ring" aria-hidden="true"></span></div>
+  <h1 class="cb-name">Clavis</h1>
+  <p class="cb-say" id="cb-say">Getting ready. The page is still being painted; nothing has crashed.</p>
+  <div class="cb-bar" role="progressbar" aria-label="How much of the page is painted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="cb-bar"></i></div>
+  <div class="cb-pct" id="cb-pct" aria-hidden="true"></div>
+  <p class="cb-more" id="cb-more" hidden></p>
+  <div class="cb-keys" id="cb-keys" hidden><button type="button" class="cb-key cb-main" id="cb-refresh">Refresh</button><button type="button" class="cb-key" id="cb-wait">Keep waiting</button></div>
+</div>
+</div>
+<script>/* the loading page's own few lines: they run before anything else in the body and ask nothing of the rest */
+(function(){"use strict";var b=document.getElementById("cv-boot");if(!b)return;
+  function $b(id){return document.getElementById(id);}
+  var T0=Date.now(),night=false,lang="en",stage=0,step=0,stepAt=Date.now(),last=-1,lastMove=Date.now(),finished=false,gen=0;
+  /* where the reading has got: each mark is set as the page passes it (the panels, the pictures, the carried parts, the app) */
+  var MARKS=[0,.12,.22,.7,.9,1];
+  try{var s=JSON.parse(localStorage.getItem("clavis_settings")||"{}")||{},d=s.dress||"auto",sd=localStorage.getItem("clavis_sysdark");
+    night=d==="night"||(d==="auto"&&(sd==="1"||(sd!=="0"&&!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))));
+    lang=s.lang||String(navigator.language||"en").slice(0,2);}catch(e){}
+  var W={fr:{say:"Préparation. La page est encore en train de se dessiner ; rien n’a planté.",again:"Nouveau départ après Actualiser. La page se dessine ; rien n’a planté.",
+      slow:"C’est plus long que d’habitude. Une grande page se dessine lentement sur une tablette ou un téléphone, et le premier départ après une mise à jour est le plus lent. Elle travaille toujours.",
+      stuck:"Rien n’a bougé depuis un moment. Vous pouvez attendre encore, ou appuyer sur Actualiser pour relancer Clavis. Ce que vous gardez reste où il est.",
+      fail:"Clavis n’a pas fini de démarrer. Appuyez sur Actualiser pour réessayer. Ce que vous gardez reste où il est.",ready:"Prêt",pct:"% dessiné",refresh:"Actualiser",wait:"Attendre encore",show:"L’afficher quand même",thanks:"Toujours au travail. Merci de patienter."},
+    ht:{say:"N ap prepare. Paj la toujou ap desinen; anyen pa kraze.",again:"N ap rekòmanse apre Rafrechi. Paj la ap desinen; anyen pa kraze.",
+      slow:"Sa pran plis tan pase dabitid. Yon gwo paj desinen dousman sou yon tablèt oswa yon telefòn, e premye demaraj apre yon mizajou se li ki pi dousman. Li toujou ap travay.",
+      stuck:"Anyen pa deplase depi yon moman. Ou ka tann toujou, oswa peze Rafrechi pou rekòmanse Clavis. Sa ou kenbe rete kote l ye.",
+      fail:"Clavis pa fin demare. Peze Rafrechi pou eseye ankò. Sa ou kenbe rete kote l ye.",ready:"Pare",pct:"% desinen",refresh:"Rafrechi",wait:"Tann toujou",show:"Montre l kanmenm",thanks:"Toujou ap travay. Mèsi paske w ap tann."}};
+  var w=W[lang]||{say:"Getting ready. The page is still being painted; nothing has crashed.",again:"Starting again after Refresh. The page is being painted; nothing has crashed.",
+      slow:"This is taking longer than usual. A large page paints slowly on a tablet or a phone, and the first start after an update is the slowest. It is still working.",
+      stuck:"Nothing has moved for a while. You can keep waiting, or press Refresh to start Clavis again. What you keep stays where it is.",
+      fail:"Clavis did not finish starting. Press Refresh to try again. What you keep stays where it is.",ready:"Ready",pct:"% painted",refresh:"Refresh",wait:"Keep waiting",show:"Show it anyway",thanks:"Still working. Thank you for waiting."};
+  $b("cb-say").textContent=w.say;$b("cb-refresh").textContent=w.refresh;$b("cb-wait").textContent=w.wait;
+  var img=b.querySelector("img");
+  function look(n){b.classList.toggle("cb-night",!!n);if(img){var dd=img.getAttribute("data-day")||img.getAttribute("src");img.setAttribute("data-day",dd);img.setAttribute("src",n?img.getAttribute("data-night"):dd);}}
+  look(night);
+  var again=false;try{again=!!sessionStorage.getItem("cv_refresh_at");sessionStorage.removeItem("cv_refresh_at");}catch(e){}
+  if(again)$b("cb-say").textContent=w.again;
+  function frac(){var a=MARKS[Math.min(step,MARKS.length-1)],z=MARKS[Math.min(step+1,MARKS.length-1)],s=(Date.now()-stepAt)/1000;return a+(z-a)*.85*(1-Math.exp(-s/3));}
+  function show(p){var bar=$b("cb-bar");if(bar)bar.style.width=p+"%";var pb=b.querySelector(".cb-bar");if(pb)pb.setAttribute("aria-valuenow",String(p));
+    var pc=$b("cb-pct");if(pc)pc.textContent=p>=100?w.ready:p+w.pct;}
+  function say(t,keys){var m=$b("cb-more");if(m){m.hidden=false;m.textContent=t;}var k=$b("cb-keys");if(k)k.hidden=!keys;}
+  function tick(){if(finished)return;if(window.__cvReady===true){done();return;}
+    var p=Math.max(3,Math.min(97,Math.round(frac()*100)));if(p>last){last=p;lastMove=Date.now();show(p);}
+    var s=(Date.now()-T0)/1000;
+    if(stage<1&&s>15){stage=1;say(w.slow,false);}
+    if(stage<2&&s>45&&Date.now()-lastMove>20000){stage=2;say(w.stuck,true);}
+    if(stage<3&&document.readyState==="complete"&&s>10&&window.__cvReady!==true&&Date.now()-lastMove>10000){stage=3;say(w.fail,true);$b("cb-wait").textContent=w.show;}
+    setTimeout(tick,250);}
+  function done(force){if(finished&&!force)return;finished=true;show(100);b.setAttribute("aria-busy","false");
+    var raf=window.requestAnimationFrame||function(f){return setTimeout(f,16);},g=gen;
+    raf(function(){raf(function(){if(g!==gen)return;b.classList.add("cb-done");setTimeout(function(){if(g===gen)b.classList.add("cb-gone");},400);});});}
+  $b("cb-refresh").onclick=function(){try{sessionStorage.setItem("cv_refresh_at",String(Date.now()));}catch(e){}try{location.reload();}catch(e){location.href=location.href;}};
+  $b("cb-wait").onclick=function(){if(stage>=3){done(true);return;}stage=1;lastMove=Date.now();say(w.thanks,false);};
+  window.__cvBoot={el:b,done:function(){done(true);},look:look,mark:function(n){if(n>step){step=n;stepAt=Date.now();}}};
+  tick();
+})();
+</script>

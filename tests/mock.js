@@ -100,7 +100,9 @@ const commons = () => ({ query: { pages: [1, 2, 3].map(i => ({ pageid: 900 + i, 
 const nominatim = () => ([{ place_id: 1, osm_type: 'relation', osm_id: 307829, lat: '18.5473', lon: '-72.3396', category: 'boundary', type: 'administrative', name: 'Port-au-Prince',
   display_name: 'Port-au-Prince, Ouest, Haiti', boundingbox: ['18.4986', '18.5958', '-72.3810', '-72.2850'], extratags: { wikipedia: 'fr:Port-au-Prince' } }]);
 
-const PNG1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+/* every picture the tests are sent is one quiet stand-in (a lamp on a table in ivory, gold and slate), so no screenshot shows a flat block
+   of colour where a photograph would be */
+const PNG1 = fs.readFileSync(path.join(FX, 'picture.png'));
 const ROUTES = [
   [/wikipedia\.org\/w\/api\.php.*action=parse/, u => wikiParse(u)],
   [/wikipedia\.org\/w\/api\.php.*prop=langlinks/, () => ({ query: { pages: [{ pageid: 1, ns: 0, title: 'Lanterne', langlinks: [{ lang: 'ht', title: 'Lantèn' }] }] } })],

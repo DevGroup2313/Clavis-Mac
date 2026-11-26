@@ -65,6 +65,34 @@ def info(a, tok):
     return (f"{a['name']}\nPass: {a['pass']}\nCopyright (c) 2026 Yannie D. Forest. All rights reserved.\nNO LICENCE IS GRANTED.\n")
 
 
+def ios_icon(big):
+    """The astrolabe's dial (the widest round part of the logo) and its key, as large as the square allows, on its limb's gold."""
+    from PIL import ImageDraw
+    a = big.getchannel("A")
+    W, H = big.size
+    px = a.load()
+    best = (0, 0, 0)
+    for y in range(H):
+        xs = [x for x in range(0, W, 2) if px[x, y] > 200]
+        if xs and xs[-1] - xs[0] > best[0]:
+            best = (xs[-1] - xs[0], y, (xs[0] + xs[-1]) // 2)
+    d, cy, cx = best
+    r = d / 2
+    dial = big.crop((int(cx - r - 4), int(cy - r - 4), int(cx + r + 4), int(cy + r + 4)))
+    z = 1024
+    inner = int(z * .985)
+    off = (z - inner) // 2
+    sq = Image.new("RGBA", (z, z), (201, 155, 71, 255))
+    g = Image.new("RGBA", (z, z))
+    gd = ImageDraw.Draw(g)
+    for i in range(z // 2, 0, -4):
+        t = i / (z / 2)
+        gd.ellipse((z // 2 - i, z // 2 - i, z // 2 + i, z // 2 + i), fill=(int(232 - 50 * t), int(196 - 55 * t), int(122 - 55 * t), 255))
+    sq.alpha_composite(g)
+    sq.alpha_composite(dial.resize((inner, inner), Image.LANCZOS), (off, off))
+    return sq
+
+
 def icons(seal, out_dir, written, mark=None):
     """The seal as each system wants it: on nothing for the Mac, Windows and the tablet (as Carpe Diem's), and on a
     white square where a system insists on filling a square itself (the iPhone's and iPad's home screen). Where a
@@ -81,10 +109,13 @@ def icons(seal, out_dir, written, mark=None):
     p = os.path.join(out_dir, "app.ico")
     big.resize((256, 256), Image.LANCZOS).save(p, format="ICO", sizes=[(px, px) for px, _ in ico],
                                                append_images=[src.resize((px, px), Image.LANCZOS) for px, src in ico[:-1]]); res["ico"] = p
-    sq = Image.new("RGBA", (1024, 1024), (251, 250, 245, 255))  # build 110: on Clavis's Ivory
-    inner = big.resize((940, 940), Image.LANCZOS)
-    sq.alpha_composite(inner, (42, 42))
-    p = os.path.join(out_dir, "ios-1024.png"); sq.convert("RGB").save(p); res["ios"] = p
+    # build 112: the iPhone's and iPad's icon, as Ingenium's are drawn (its round seal's disc as large as the square allows, 98.5%, on its
+    # rim's colour). Her words (26 November 2026): "the Ipad and Iphone versions ... add this grey-ish white square around the app's logo
+    # design. I want that removed ... if it can't be removed from the Iphone/Ipad builds, then please also give it the same alternate fix
+    # as Ingenium". An iPhone always draws a square, so the astrolabe's round dial and its key fill it, on the gold of its own limb: no
+    # plate of another colour shows round it.
+    ios_sq = ios_icon(big)
+    p = os.path.join(out_dir, "ios-1024.png"); ios_sq.convert("RGB").save(p); res["ios"] = p
     for d, px in (("mdpi", 48), ("hdpi", 72), ("xhdpi", 96), ("xxhdpi", 144), ("xxxhdpi", 192)):
         p = os.path.join(out_dir, f"android-{d}.png"); big.resize((px, px), Image.LANCZOS).save(p); res[d] = p
     return res

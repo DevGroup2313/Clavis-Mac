@@ -102,6 +102,13 @@ public class MainActivity extends Activity {
     }
 
     public class Bridge {
+        /** Whether the tablet is set to dark, for Display's Auto (build 112). The web view alone always says light here. */
+        @JavascriptInterface
+        public boolean isNight() {
+            int m = getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK;
+            return m == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+        }
+
         @JavascriptInterface
         public boolean saveFile(final String name, final String mime, final String b64) {
             pendingSaveB64 = b64;

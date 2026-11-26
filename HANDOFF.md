@@ -13,11 +13,12 @@ REPOSITORIES (clone all four side by side in one folder, as clavis (or Clavis-Ma
 - DevGroup2313/Clavis-IOS-Android: "Fire tablet project/" and "iphone-ipad/" (written by make_apps.py too).
 - DevGroup2313/Offline-project-forest: the website; clavis/ is the web copy (written by make_apps.py, which skips it
   when that repository is not cloned beside the others).
-- BRANCHES: builds 102 to 104 are on branch claude/festive-einstein-sjyhuk in the three Clavis repositories and in the
-  website's repository. The default branch, claude/offline-search-engine-scholarly-32qvhe, holds build 103 (I approved
-  bringing it to 103); bring it to a later build only when I say so (a fast-forward: the new builds sit directly on top).
-  Ship in verifiable stages: after each stage, commit, push, and give me a short release note plus an updated handoff
-  prompt in the chat (and update HANDOFF.md here).
+- BRANCHES: builds 105 to 111 were made on branch claude/tender-fermat-3f415n; build 112 continues on
+  claude/offline-search-engine-scholarly-32qvhe (fast-forwarded from 111, so it holds everything) in the three Clavis
+  repositories, and in the website's repository (merged with tender-fermat's site). The live website is served from the
+  website repository's default branch, claude/magical-darwin-ppq4pn, which does not carry clavis/ yet: publishing Clavis
+  there waits on my word. Ship in verifiable stages: after each stage, commit, push, and give me a short release note
+  plus an updated handoff prompt in the chat (and update HANDOFF.md here).
 - Reference (clone read-only): DevGroup2313/Ingenium-Mac-Mini (source/build/thoughts = the shared thoughts panel and
   quiet screen; source/build/jewels = the family's cut-stone keys; source/offline_project/french = the family's French
   toolkit), DevGroup2313/Carpe-Diem-Gift (its French: tr(key, english) + UI_FR, fr_engine.js, the harvest test),
@@ -110,11 +111,42 @@ STATE
   cards carry the seal's inner gilt ring. The About page now shows the build from app.json (it had shown 100).
   Smoke test 105/105, language harvest all passed (it now walks the reminders, Schedae, a note's menu, the right-press
   menu and a list in French and Kreyòl).
-- WAITING ON ME: (1) the seal: I was shown four seals side by side (tools/seal_concepts.py draws them): A the Lens Key
-  (recommended: the key's bow a lens with the star seen through it, over an open book), B the Keyhole of Light, C the
-  Key and the Quill, or keep today's. The bar's emblem follows the chosen seal (its mark). (2) Bring the default branch
-  to build 104? (3) My parents' corrections to i18n/review.html (the Kreyòl was written by Claude, not a native
-  speaker): bring each into src/i18n/ht.js (or the French at its call site) and run both tests.
+- Builds 105 to 111 (22 November 2026, branch tender-fermat): the build number in the page's head for Fabrica; the Mac and Windows
+  apps end when their window closes; one long slim key as the fidget button; real keys on their own gilt edge; the Ivory day paper;
+  Clavis's own Home (a card catalogue's drawer with two index tabs, three catalogue cards); the family's short About; the bar's logo
+  brings the welcome door back; the window opens at its last size; the astrolabe is Clavis's logo (the catalogue cabinet its second
+  choice in Display, Look, Logo); the Fontes key with Fontes's fountain; the website's copy.
+- Build 112 (26 November 2026, my requests of that day): Everyday/Scholarly only on the search (Home's drawer and the results page),
+  not in the header; the Latin date only in the header; Home's folders in a working day's order (Pick up where you left off, On your
+  desk, Kept on this device) with the recent searches written on the first folder's face; result-card labels wrap inside the card, in
+  slate, bronze and graphite (no green, no red); the astrolabe sways on its ring and its rete turns at rest (Calm slower, Still still);
+  Display's Auto follows the device in the browser and inside every app (the apps answer system_dark / CarpeNative.isNight; the Mac
+  app allows dark mode in its Info.plist); the side keys wear Microsoft's flat Fluent emoji on Windows 10 (src/emoji_pics.js, as
+  Ingenium's r182); Clavis's own pointer tips on every key (src/tips.js); Schedae's papers are Clavis's own (Vellum, Gilt, Lapis,
+  Orchil, Pewter, Amethyst, each with a night paper); Ingenium's raised hover on notes, rows and entries; the loading page
+  (src/boot.html, Ingenium's R151); the Windows app opens one copy at a time, uses safe graphics after a run that did not finish
+  and from the first start on AMD Radeon, and says plainly when its address is held (Ingenium 6.4's way); on macOS 26 the Mac app
+  gives itself and its Desktop shortcuts the round astrolabe as a custom icon (Ingenium R102); the iPhone and iPad icon and the
+  website's home-screen and Dock icons are the astrolabe's gold dial and key filling the square ("I prefer the zoomed in second logo
+  option for the Iphone builds, please push it everywhere"). Tests: t_smoke 135/135, t_lang all passed.
+- MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
+  1. Palette options (Day: Ivory with pastel blue, lavender or lilac and gold and tan woven in; Night: onyx with tan and gold woven
+     in) as live interactive previews to choose from; then apply the chosen one, Day mode no longer plain or tan-heavy.
+  2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
+     coin plate), not the catalogue cabinet ("primitive", "childish"). Its drawing is in no repository: ask me for a picture of it.
+  3. Ingenium's sign-in and sign-out, in full parity (modules/r197.js: AES-GCM under a random data key wrapped by the password and a
+     ten-word recovery phrase; a login page; an unlocked guest page when no profile exists), on the device and the website; the
+     "Online" key opens Ingenium's Status panel (connection, sign-in, encryption, recovery).
+  4. A committee demo and a public sample demo of Clavis (Ingenium's editions.py and demo_recipe.py, Carpe Diem's Public sample).
+  5. Live weather for any country or region (Open-Meteo, no key), as Google shows it.
+  6. Flights (and trains and other transport): a planner that finds cheaper fares from trusted airlines, compares prices and finds
+     the best day, date, month, time and season to book; live prices need an official data source (an API key I would add).
+  7. An Author Studio with a troubleshooting page; authorship of Clavis inside Ingenium and the Forge.
+  8. Scriba (its functions, floating windows, side emoji keys, its key and symbol), Tabula and the family's other mini apps inside
+     Clavis (Ingenium carries them whole: source/build/apps/*.html), or at least a path that sends work to Tabula.
+  9. Full parity with Google, Google Scholar and DuckDuckGo, and beyond; no caps or limits unless they harm; deep security; Fontes in
+     full parity with the other apps' Fontes; everything working as one ecosystem; accurate and trustworthy above all.
+  10. Publish Clavis on the live website (its default branch) when I say so.
 - The website's copy (Offline-project-forest/clavis) is written by tools/make_apps.py at every build.
 - Open questions for me: the three Clavis repositories are public
   (Carpe Diem's are private), so the Android signing key kept in them (the family's recipe) is readable; if I make
@@ -130,7 +162,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
 - python3 -I tools/seal_concepts.py OUT -> the seal options (A, B, C and today's), each with its small mark
 - python3 -m http.server 8151, then node tests/t_smoke.js http://127.0.0.1:8151/clavis.html OUT_DIR
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 104.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 112.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

@@ -83,7 +83,7 @@ const say = (ok, what) => { if (!ok) fails++; console.log((ok ? '  âœ“ ' : '  âœ
       await step('results: ' + t, async () => { const has = await p.$('#tab-' + t); if (has) await p.click('#tab-' + t); else await p.selectOption('.tabs select', t); await p.waitForSelector('#results[aria-busy="false"]', { timeout: 15000 }); await p.waitForTimeout(500); });
     }
     await step('the reader', async () => { await p.click('#tab-all').catch(() => {}); await p.waitForSelector('#rlist .res'); await p.locator('#rlist .res').first().locator('.acts .key').first().click(); await p.waitForTimeout(1500); });
-    await step('scholarly results', async () => { await go('#/home'); await p.waitForSelector('.home #q'); await p.click('#mode-scholarly'); await p.waitForFunction(() => LV.S.mode === 'scholarly'); await p.waitForTimeout(600); await search('dopamine reward'); await p.waitForSelector('#rlist .res.paper', { timeout: 15000 }); });
+    await step('scholarly results', async () => { await go('#/home'); await p.waitForSelector('.home #q'); await p.click('#dtab-scholarly'); await p.waitForFunction(() => LV.S.mode === 'scholarly'); await p.waitForTimeout(600); await search('dopamine reward'); await p.waitForSelector('#rlist .res.paper', { timeout: 15000 }); });
     await step('a work and its citation', async () => { await p.click('#rlist .res.paper h3 a >> nth=0'); await p.waitForSelector('.detail h1'); await p.waitForTimeout(1500); });
     await step('an author', async () => { await p.click('.detail .authors button >> nth=0'); await p.waitForSelector('.detail .stat', { timeout: 10000 }); });
     await step('the library', async () => { await go('#/library'); await p.waitForSelector('.drop'); });

@@ -16,6 +16,7 @@ Run it with:   python @@FILE@@_app.py
 """
 
 import os
+import subprocess
 import sys
 
 WINDOW_TITLE = "@@NAME@@"
@@ -419,6 +420,23 @@ def write_clipboard(text):
         return {"ok": False, "error": str(exc)}
 
 
+def system_dark():
+    """True when the computer's appearance is dark, False when light, None when it cannot be read."""
+    try:
+        if sys.platform == "darwin":
+            # with Appearance set to Auto, macOS writes AppleInterfaceStyle=Dark while it is dark and removes it by day
+            out = subprocess.run(["/usr/bin/defaults", "read", "-g", "AppleInterfaceStyle"], capture_output=True, text=True, timeout=3)
+            return out.stdout.strip().lower() == "dark"
+        if sys.platform.startswith("win"):
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize") as key:
+                value, _ = winreg.QueryValueEx(key, "AppsUseLightTheme")
+            return int(value) == 0
+    except Exception:
+        return None
+    return None
+
+
 class Api:
     """What the page may ask of the app (window.pywebview.api)."""
 
@@ -441,6 +459,12 @@ class Api:
 
     def app_info(self):
         return {"app": "@@NAME@@", "build": "@@PASS@@", "shell": "desktop", "platform": sys.platform}
+
+    def system_dark(self):
+        """Whether the computer is set to dark, for Display's Auto (build 112: her words, "The app still does not read match my
+        device when it is set to Auto"). The page asks on opening, when the window comes back and once a minute; the web view
+        alone did not always say. None when the computer gives no answer, and the page then keeps the web view's own word."""
+        return system_dark()
 
 
 def skip_server_name_lookup():
@@ -524,6 +548,293 @@ def close_for_test(window, after):
     threading.Thread(target=go, daemon=True).start()
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# build 112: Windows, as Ingenium and the Forge open there (Ingenium 6.4, app_win_64.py). Her words (26 November 2026):
+# "Clavis keeps on crashing when I try to open it and use it on my HP laptops". Three causes, each met as Ingenium meets it:
+#  - a second copy opened while the first is still starting fights it for the same Edge WebView2 storage and address, and
+#    one of them falls over: only one copy opens; a second press brings the first one's window forward;
+#  - some graphics chips (AMD Radeon, common on HP laptops) and some drivers stop Edge WebView2 drawing: after a run that
+#    did not finish, and from the first start on AMD Radeon, the window is drawn without the chip's help ("safe graphics"),
+#    remembered for that PC;
+#  - the app's own address (127.0.0.1 port @@PORT@@) still held by a copy that is closing: said plainly, never a crash.
+# ---------------------------------------------------------------------------------------------------------------
+import re
+import time
+
+SINGLE_INSTANCE_NAME = "Local\\@@DATA@@.windows.single"
+SAFE_GRAPHICS_ARGS = "--disable-gpu-compositing --disable-features=CalculateNativeWinOcclusion"
+_single_instance = []
+
+
+def _bring_window_forward(wait_s=30.0):
+    """Find the open copy's window by its title (only pywebview's own window class, or one of its message boxes, counts)
+    and bring it forward; the first copy may still be making its window, so this looks again for up to wait_s seconds."""
+    import ctypes
+    from ctypes import wintypes
+    user32 = ctypes.WinDLL("user32", use_last_error=True)
+    user32.FindWindowExW.argtypes = (wintypes.HWND, wintypes.HWND, wintypes.LPCWSTR, wintypes.LPCWSTR)
+    user32.FindWindowExW.restype = wintypes.HWND
+    user32.GetClassNameW.argtypes = (wintypes.HWND, wintypes.LPWSTR, ctypes.c_int)
+    user32.GetClassNameW.restype = ctypes.c_int
+    user32.IsIconic.argtypes = (wintypes.HWND,)
+    user32.IsIconic.restype = wintypes.BOOL
+    user32.ShowWindow.argtypes = (wintypes.HWND, ctypes.c_int)
+    user32.ShowWindow.restype = wintypes.BOOL
+    user32.SetForegroundWindow.argtypes = (wintypes.HWND,)
+    user32.SetForegroundWindow.restype = wintypes.BOOL
+
+    def find():
+        after = None
+        for _ in range(64):
+            hwnd = user32.FindWindowExW(None, after, None, WINDOW_TITLE)
+            if not hwnd:
+                return None
+            name = ctypes.create_unicode_buffer(256)
+            user32.GetClassNameW(hwnd, name, 256)
+            if name.value.startswith("WindowsForms") or name.value == "#32770":
+                return hwnd
+            after = hwnd
+        return None
+
+    end = time.monotonic() + wait_s
+    hwnd = find()
+    while not hwnd and time.monotonic() < end:
+        time.sleep(0.25)
+        hwnd = find()
+    if not hwnd:
+        return False
+    user32.ShowWindow(hwnd, 9 if user32.IsIconic(hwnd) else 5)
+    user32.SetForegroundWindow(hwnd)
+    return True
+
+
+def another_copy_is_open():
+    """True when @@NAME@@ is already open in this sign-in on Windows: its window is brought forward and this copy ends at once.
+    A named mutex; the first copy keeps its handle for its whole life and Windows lets go of it when that copy ends, so a crash
+    never leaves the name behind. Anything that goes wrong here opens the app as usual."""
+    if not sys.platform.startswith("win"):
+        return False
+    try:
+        import ctypes
+        from ctypes import wintypes
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32.CreateMutexW.argtypes = (ctypes.c_void_p, wintypes.BOOL, wintypes.LPCWSTR)
+        kernel32.CreateMutexW.restype = wintypes.HANDLE
+        handle = kernel32.CreateMutexW(None, False, SINGLE_INSTANCE_NAME)
+        err = ctypes.get_last_error()
+        if not handle:
+            log_problem("single copy: no guard on this PC (error %d); opening as usual" % err)
+            return False
+        if err != 183:   # ERROR_ALREADY_EXISTS
+            _single_instance.append(handle)
+            return False
+        try:
+            kernel32.CloseHandle.argtypes = (wintypes.HANDLE,)
+            kernel32.CloseHandle(handle)
+        except Exception:
+            pass
+    except Exception as exc:
+        log_problem("single copy: no guard on this PC (%s); opening as usual" % (exc,))
+        return False
+    try:
+        if _bring_window_forward():
+            log_problem("start: already open; brought its window forward")
+        else:
+            log_problem("start: already open, but its window has not appeared yet")
+            tell_user("@@NAME@@ is still opening.\n\nIts window will appear in a moment.")
+    except Exception as exc:
+        log_problem("start: already open; its window could not be brought forward (%s)" % (exc,))
+    return True
+
+
+def _beside_store(name):
+    d = storage_dir()
+    d = os.path.dirname(d.rstrip("\\/")) if d else os.path.expanduser("~")
+    return os.path.join(d, name)
+
+
+def begin_session():
+    """How many earlier runs ended without closing their window (a crash, a forced end); this run is counted until it closes."""
+    path = _beside_store("@@FILE@@_session.flag")
+    prior = 0
+    try:
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8") as fh:
+                prior = int((fh.read().strip() or "1"))
+    except Exception:
+        prior = 1
+    try:
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(str(prior + 1))
+    except Exception:
+        pass
+    return prior
+
+
+def end_session():
+    """A run whose window was closed takes its mark away, so only bad endings are counted."""
+    try:
+        path = _beside_store("@@FILE@@_session.flag")
+        if os.path.isfile(path):
+            os.remove(path)
+    except Exception:
+        pass
+
+
+def _graphics_chips():
+    """The names of this PC's graphics chips, as Windows lists them, or [] when they cannot be read."""
+    names = []
+    try:
+        import winreg
+        base = r"SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}"
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, base) as root:
+            for i in range(32):
+                try:
+                    sub = winreg.EnumKey(root, i)
+                except OSError:
+                    break
+                if not sub.isdigit():
+                    continue
+                try:
+                    with winreg.OpenKey(root, sub) as k:
+                        names.append(str(winreg.QueryValueEx(k, "DriverDesc")[0]))
+                except OSError:
+                    continue
+    except Exception:
+        pass
+    return names
+
+
+def prepare_windows_graphics(prior_bad):
+    """Choose the arguments Edge WebView2 starts with (Windows only); True when safe graphics are used. Full graphics on a PC
+    that has never had a run end badly; safe graphics from the first start that finds an unfinished run, remembered for that
+    PC; on AMD Radeon graphics, safe from the first start. Must run before the window is made."""
+    if not sys.platform.startswith("win"):
+        return False
+    existing = os.environ.get("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", "").strip()
+    path = _beside_store("@@FILE@@_safe_graphics.txt")
+    remembered = os.path.isfile(path)
+    chips = _graphics_chips()
+    amd = [c for c in chips if re.search(r"radeon|\bamd\b|\bati\b", c, re.I)]
+    if not remembered and prior_bad < 1 and not amd:
+        log_problem("graphics: full (%s)" % (", ".join(chips) or "chip not named"))
+        return False
+    if remembered:
+        why = "safe graphics are on for this PC, after a run that did not finish (delete %s to try full graphics again)" % path
+    else:
+        why = (("AMD Radeon graphics (%s): safe graphics from the first start" % ", ".join(amd)) if amd and prior_bad < 1
+               else "safe graphics switched on by themselves, because the last run did not finish")
+        try:
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write("Safe graphics are on for @@NAME@@ on this PC since %s: %s.\n"
+                         "With safe graphics the window is drawn without the graphics chip's help, a little less smooth and safe.\n"
+                         "To try full graphics again: close @@NAME@@, delete this file, and open @@NAME@@.\n" % (time.strftime("%d %B %Y at %H:%M"), why))
+        except Exception as exc:
+            log_problem("graphics: safe graphics could not be remembered on this PC (%s)" % (exc,))
+    if "--disable-gpu-compositing" not in existing:
+        os.environ["WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS"] = (existing + " " + SAFE_GRAPHICS_ARGS).strip()
+    log_problem("graphics: " + why)
+    return True
+
+
+def port_is_free(port):
+    """Whether the app's own address can be taken (a copy still closing may hold it for a moment)."""
+    import socket
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    try:
+        s.bind(("127.0.0.1", port))
+        return True
+    except OSError:
+        return False
+    finally:
+        s.close()
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# build 112: the Mac's icon, as Ingenium gives its own (R102). Her words (26 November 2026): "The Mac mini ... versions of the
+# Clavis app have this weird shrink effect to the app's logo and also add this grey-ish white square around the app's logo
+# design. I want that removed ... Ingenium has found and implemented a fix for this particular problem for the mac mini".
+# macOS 26 sets an app's shipped icon in a grey rounded square and shrinks it unless it is Apple's rounded square; a custom
+# icon it leaves as it is. So on macOS 26 and later the app gives its own copy the round astrolabe as its custom icon, once
+# for each copy (a new build arrives without one), after macOS has let it open; the shortcuts to it on the Desktop too.
+# ---------------------------------------------------------------------------------------------------------------
+def give_bundle_its_logo(picture="@@FILE@@.png"):
+    if sys.platform != "darwin":
+        return
+    try:
+        if int(os.uname().release.split(".")[0]) < 25:   # Darwin 25 is macOS 26
+            return
+        bundle = os.path.abspath(sys.executable)
+        while bundle and bundle != os.path.dirname(bundle) and not bundle.endswith(".app"):
+            bundle = os.path.dirname(bundle)
+        if not bundle.endswith(".app") or not os.path.isdir(bundle):
+            return
+        pic = resource_path(picture)
+        if not os.path.isfile(pic):
+            return
+        from AppKit import NSImage, NSWorkspace
+        img = NSImage.alloc().initWithContentsOfFile_(pic)
+        if img is None:
+            return
+        if os.access(bundle, os.W_OK) and not os.path.exists(os.path.join(bundle, "Icon\r")):
+            ok = NSWorkspace.sharedWorkspace().setIcon_forFile_options_(img, bundle, 0)
+            log_problem("mac: the logo was %s as this copy's own icon (%s)" % ("given" if ok else "refused", bundle))
+        _logo_on_shortcuts(bundle, img)
+    except Exception:
+        log_problem("mac: custom icon", sys.exc_info())
+
+
+def _logo_on_shortcuts(bundle, img):
+    """The shortcuts to this app on the Desktop (Finder aliases, links) get the round logo too, once each."""
+    import json
+    from AppKit import NSWorkspace
+    from Foundation import NSURL
+    ws = NSWorkspace.sharedWorkspace()
+    real = os.path.realpath(bundle)
+    rec_path = _beside_store("logo_shortcuts.json")
+    rec = {}
+    try:
+        if os.path.isfile(rec_path):
+            with open(rec_path, encoding="utf-8") as fh:
+                rec = json.load(fh) or {}
+    except Exception:
+        rec = {}
+    desk = os.path.expanduser("~/Desktop")
+    if not os.path.isdir(desk):
+        return
+    changed = False
+    for name in sorted(os.listdir(desk)):
+        p = os.path.join(desk, name)
+        try:
+            ours = False
+            if os.path.islink(p):
+                ours = os.path.realpath(p) == real
+            elif os.path.isfile(p):
+                url = NSURL.fileURLWithPath_(p)
+                res = NSURL.URLByResolvingAliasFileAtURL_options_error_(url, 1 << 8, None)
+                to = res[0] if isinstance(res, tuple) else res
+                if to is not None and to.path() and os.path.realpath(str(to.path())) != os.path.realpath(p):
+                    ours = os.path.realpath(str(to.path())) == real
+            if not ours:
+                continue
+            st = os.lstat(p)
+            if rec.get(p) == [st.st_ino, int(st.st_mtime)]:
+                continue
+            if ws.setIcon_forFile_options_(img, p, 0):
+                st = os.lstat(p)
+                rec[p] = [st.st_ino, int(st.st_mtime)]
+                changed = True
+                log_problem("mac: the logo was given to the shortcut " + p)
+        except Exception:
+            log_problem("mac: shortcut icon " + p, sys.exc_info())
+    if changed:
+        try:
+            with open(rec_path, "w", encoding="utf-8") as fh:
+                json.dump(rec, fh)
+        except Exception:
+            pass
+
+
 def show_seal_in_dock(picture):
     """macOS 26 sets an app's own icon in a grey square when it is not Apple's rounded square, so while the app runs
     the Dock is given the round seal at its full size. Anywhere else nothing changes."""
@@ -547,6 +858,8 @@ def unfixed_for_test():
 
 
 def main():
+    if another_copy_is_open():
+        return
     skip_server_name_lookup()
     if not unfixed_for_test():
         let_go_of_idle_connections()
@@ -576,6 +889,22 @@ def main():
                                                                  getattr(webview, "__version__", "unknown")))
     except Exception:
         pass
+    prior_bad = begin_session()
+    if prior_bad:
+        log_problem("start: %d earlier run(s) did not finish" % prior_bad)
+    try:
+        prepare_windows_graphics(prior_bad)
+    except Exception:
+        log_problem("graphics: could not be chosen; full graphics", sys.exc_info())
+    if not port_is_free(APP_PORT):
+        time.sleep(2.5)  # a copy that is closing lets go of its address in a moment
+        if not port_is_free(APP_PORT):
+            log_problem("start: the app's address 127.0.0.1:%d is in use" % APP_PORT)
+            tell_user("@@NAME@@ cannot open yet: its own address on this computer (127.0.0.1, port %d) is still held, usually by a copy "
+                      "of @@NAME@@ that is closing.\n\nWait a few seconds and open @@NAME@@ again. If this keeps happening, restart the "
+                      "computer. Your library is safe.\n\nDetails were written to:\n  %s" % (APP_PORT, crash_log_path()))
+            end_session()
+            sys.exit(1)
     api = Api()
     try:
         width, height = last_window_size()  # build 109: the size it was last closed at
@@ -598,6 +927,7 @@ def main():
     sys.excepthook = _hook
 
     show_seal_in_dock("@@FILE@@.png")
+    give_bundle_its_logo("@@FILE@@.png")
     try:
         after = float(os.environ.get("@@NAME_UPPER@@_TEST_CLOSE") or 0)
     except ValueError:
@@ -619,6 +949,8 @@ def main():
         if open_in_browser(app_html):
             tell_user("@@NAME@@ could not open its own window on this computer, so it has opened in your browser.\n\n"
                       "On Windows that usually means a missing Edge WebView2 runtime.\nDetails were written to:\n  %s" % crash_log_path())
+        return
+    end_session()  # the window was closed: this run finished
 
 
 if __name__ == "__main__":
