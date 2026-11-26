@@ -458,7 +458,7 @@ class Api:
         return write_clipboard(text)
 
     def app_info(self):
-        return {"app": "Clavis", "build": "114", "shell": "desktop", "platform": sys.platform}
+        return {"app": "Clavis", "build": "115", "shell": "desktop", "platform": sys.platform}
 
     def system_dark(self):
         """Whether the computer is set to dark, for Display's Auto (build 112: her words, "The app still does not read match my
@@ -738,16 +738,19 @@ def prepare_windows_graphics(prior_bad):
 
 
 def port_is_free(port):
-    """Whether the app's own address can be taken (a copy still closing may hold it for a moment)."""
+    """Whether no live copy answers at the app's own address. A copy that has just ended can leave its address settling for a
+    moment, which a new page server takes without trouble; only a server that still answers counts as holding it."""
     import socket
-    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     try:
-        s.bind(("127.0.0.1", port))
-        return True
-    except OSError:
+        socket.create_connection(("127.0.0.1", port), timeout=0.4).close()
         return False
-    finally:
-        s.close()
+    except OSError:
+        return True
+
+
+def testing():
+    """The build's own tests on GitHub's machines set these, and make copies that hang on purpose: the guards stand aside for them."""
+    return any(os.environ.get(k) for k in ("CLAVIS_TEST_CLOSE", "CLAVIS_TEST_UNFIXED", "CLAVIS_TEST_RESIZE"))
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -858,7 +861,7 @@ def unfixed_for_test():
 
 
 def main():
-    if another_copy_is_open():
+    if not testing() and another_copy_is_open():
         return
     skip_server_name_lookup()
     if not unfixed_for_test():
@@ -889,14 +892,15 @@ def main():
                                                                  getattr(webview, "__version__", "unknown")))
     except Exception:
         pass
-    prior_bad = begin_session()
+    prior_bad = 0 if testing() else begin_session()
     if prior_bad:
         log_problem("start: %d earlier run(s) did not finish" % prior_bad)
     try:
-        prepare_windows_graphics(prior_bad)
+        if not testing():
+            prepare_windows_graphics(prior_bad)
     except Exception:
         log_problem("graphics: could not be chosen; full graphics", sys.exc_info())
-    if not port_is_free(APP_PORT):
+    if not testing() and not port_is_free(APP_PORT):
         # a copy that is closing lets go of the app's address in a moment: wait for it quietly, then open whatever happens
         # (a dialog here would stand in the way of a start that would have worked; pywebview reports a real failure itself)
         for _ in range(16):
@@ -950,7 +954,8 @@ def main():
             tell_user("Clavis could not open its own window on this computer, so it has opened in your browser.\n\n"
                       "On Windows that usually means a missing Edge WebView2 runtime.\nDetails were written to:\n  %s" % crash_log_path())
         return
-    end_session()  # the window was closed: this run finished
+    if not testing():
+        end_session()  # the window was closed: this run finished
 
 
 if __name__ == "__main__":
