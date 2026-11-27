@@ -128,7 +128,7 @@ window.LV_HT={
 "Day":"Jou",
 "Day is ivory paper and onyx ink. Dusk dims the paper for the evening. Night is deep onyx with gold and light ink. Auto follows this device.":"Jou: papye ivwa ak lank nwa. Labrin: papye a vin pi fonse pou aswè. Lannwit: oniks fonse, lò ak lank klè. Oto swiv aparèy sa a.",
 "Day, dusk or night":"Jou, labrin oswa lannwit",
-"Day, Dusk or Night; text size and spacing; the Hyperlegible letters; calm results, less motion, a reading ruler. Each choice has a tip beneath it, and a box finds any setting by its words.":"Jou, Labrin oswa Lannwit; gwosè ak espas tèks la; lèt Hyperlegible yo; rezilta trankil, mwens mouvman, yon règ pou li. Chak chwa gen yon konsèy anba l, e yon bwat jwenn nenpòt reglaj ak mo li yo.",
+"Day, Night or Auto; text size and spacing; the Hyperlegible letters; calm results, less motion, a reading ruler. Each choice has a tip beneath it, and a box finds any setting by its words.":"Jou, Lannwit oswa Oto; gwosè ak espas tèks la; lèt Hyperlegible yo; rezilta trankil, mwens mouvman, yon règ pou li. Chak chwa gen yon konsèy anba l, e yon bwat jwenn nenpòt reglaj ak mo li yo.",
 "days":"jou",
 "Depth":"Relyèf",
 "Designed and built by ":"Konsevwa e konstwi pa ",

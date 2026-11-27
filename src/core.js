@@ -145,6 +145,8 @@ LV.save=function(){try{localStorage.setItem(SKEY,JSON.stringify(LV.S));}catch(e)
    please make the fix and add this display look as an option on the app and make it the default look." The simple bar (the status and the
    Menu) is the default, given once to every copy already installed; the full bar is a choice in Display, Look, and is kept. */
 (function(){try{if(!localStorage.getItem("clavis_bar126")){LV.S.bar="simple";localStorage.setItem("clavis_bar126","1");LV.save();}}catch(e){}})();
+/* build 134: Dusk (the tan dress) is gone, at her word ("I told you that I wanted it GONE!"): a copy that kept it opens on Auto */
+(function(){try{if(LV.S.dress==="dusk"){LV.S.dress="auto";LV.save();}}catch(e){}})();
 LV.set=function(k,v){LV.S[k]=v;if(k==="dress")LV.S.dressHold=0;LV.save();LV.dress();LV.emit("settings",k);};
 /* the encyclopaedia follows Clavis, except that a Kreyòl reader is given the French Wikipedia, which holds far more;
    the Kreyòl one is a choice under Search */
@@ -199,7 +201,7 @@ setInterval(LV.askDevice,60000);setTimeout(LV.askDevice,0);
 var mqStill=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
 LV.night=function(){return document.documentElement.getAttribute("data-dress")==="night";};
 LV.still=function(){var m=LV.S.motion;return m==="still"||(m!=="full"&&!!(mqStill&&mqStill.matches))||document.documentElement.hasAttribute("data-sc-calm");};
-LV.dress=function(){var r=document.documentElement,S=LV.S,d=S.dress==="auto"?(deviceDark()?"night":"day"):S.dress;
+LV.dress=function(){var r=document.documentElement,S=LV.S;if(S.dress==="dusk")S.dress="auto";var d=S.dress==="auto"?(deviceDark()?"night":"day"):S.dress;
   r.setAttribute("data-dress",d);r.setAttribute("data-depth",S.depth);r.setAttribute("data-text",S.text);r.setAttribute("data-gap",S.gap);
   r.setAttribute("data-font",S.font);r.setAttribute("data-motion",S.motion);r.setAttribute("data-links",S.links);r.setAttribute("data-snippets",S.calmResults?"short":S.snippets);
   r.setAttribute("data-thumbs",S.thumbs&&!S.calmResults?"1":"0");r.setAttribute("data-calm-results",S.calmResults?"1":"0");r.setAttribute("data-ruler",S.ruler?"1":"0");r.setAttribute("data-paper",S.paper==="pearl"?"pearl":"ivory");  /* build 118: Parchment, the tan paper, is retired; a stored Parchment opens as Ivory */
@@ -282,7 +284,9 @@ LV.route=function(){var h=location.hash.replace(/^#\/?/,""),i=h.indexOf("?"),pat
   new URLSearchParams(i<0?"":h.slice(i+1)).forEach(function(v,k){p[k]=v;});return {path:path,p:p};};
 LV.go=function(path,p,replace){var qs=new URLSearchParams();if(p)for(var k in p)if(p[k]!=null&&p[k]!==""&&p[k]!==false)qs.set(k,p[k]);
   var h="#/"+path+(qs.toString()?"?"+qs.toString():"");if(location.hash===h){LV.emit("route");return;}
-  if(replace)history.replaceState(null,"",h);else history.pushState(null,"",h);LV.emit("route");};
-window.addEventListener("popstate",function(){LV.emit("route");});
+  if(replace)history.replaceState(null,"",h);else{history.pushState(null,"",h);LV.navDepth=(LV.navDepth||0)+1;}LV.emit("route");};
+/* build 134: how many steps back stay inside Clavis, so Back never leaves it (and with none, Back goes Home) */
+LV.navDepth=0;
+window.addEventListener("popstate",function(){LV.navDepth=Math.max(0,(LV.navDepth||0)-1);LV.emit("route");});
 window.addEventListener("hashchange",function(){LV.emit("route");});
 })();

@@ -58,7 +58,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     ok(/#net:1/.test(vis) && /#bar-menu:1/.test(vis) && /#bar-library:0/.test(vis) && /#bar-travel:0/.test(vis) && /#bar-display:0/.test(vis), 'only Online, the fold key and the Menu stand on it (' + vis + ')');
     await p.click('#bar-menu'); await p.waitForSelector('.sheet .mn');
     const rows = await p.$$eval('.sheet .mn .mn-row b', l => l.map(e => e.textContent).join('|'));
-    ok(rows === 'Display and settings|Your library|Fontes|Travel|History|Tabula|Abacus|Imago|Scriba|Guided tour|Author Studio|About Clavis', 'the Menu holds every room, the Desk’s apps and the Author Studio (build 131), Display and settings first: ' + rows);
+    ok(rows === 'Display and settings|Home|Your library|Fontes|Travel|History|Tabula|Abacus|Imago|Scriba|Guided tour|Author Studio|About Clavis', 'the Menu holds Home (build 134), every room, the Desk’s apps and the Author Studio, Display and settings first: ' + rows);
     await shot('26-menu');
     await p.click('#mn-travel'); await p.waitForSelector('#tv-out', { timeout: 6000 });
     ok(true, 'the Menu’s Travel opens Travel');
@@ -265,6 +265,10 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await p.goto(URL0 + '#/home', { waitUntil: 'load' }); await p.waitForSelector('#fab-thought');
     await p.click('#fab-thought'); await p.waitForSelector('.tc-el textarea, .tc-el [contenteditable]', { timeout: 5000 }); ok(true, 'the thoughts panel opens from 💭');
     await p.keyboard.type('Look up storm lanterns later'); await p.keyboard.press('Escape').catch(() => {});
+    /* build 134: Esc on a thought with words asks to keep it (nothing written is thrown away); kept, the panel puts it away, and later steps
+       are not covered by it */
+    await p.click('.tc-el .tc-keep', { timeout: 4000 }); await p.waitForTimeout(900);
+    ok(!(await p.isVisible('.tc-el textarea')), 'Esc asks to keep the thought; Keep puts it away and the panel closes');
     await p.click('#fab-quiet'); await p.waitForSelector('.qsc-screen:not([hidden])'); ok(true, 'the quiet screen opens from 🌿');
     await shot('13-quiet'); await p.keyboard.press('Escape'); await p.waitForSelector('.qsc-screen[hidden]', { state: 'attached' }); ok(true, 'Esc brings you back');
     await p.click('#fab-clock'); await p.waitForSelector('.sheet'); ok(await p.$eval('.sheet', e => /Clepsydra/.test(e.textContent)), 'the Clepsydra opens'); await p.keyboard.press('Escape');

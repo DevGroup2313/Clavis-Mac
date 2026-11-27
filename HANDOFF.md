@@ -387,6 +387,22 @@ STATE
   - tests/t_smoke.js reads the search result's lift once the spring has settled (it read -2.008 px mid-overshoot on a busy machine; the
     expectation stays exactly -2 px).
   Tests: t_scholar 22/22 (new), t_smoke 183/183, t_fontes 17/17, t_studio 39/39, t_desk 23/23, t_lock 42/42, t_lang all passed, t_auto 13/13.
+- Build 134 (27 November), my words: "Why are there TWO auto buttons on the Introduction door and why does the original one still add the
+  tan shading??? I told you that I wanted it GONE! I also want the black "auto" button removed as well. I want the original button to stay
+  and for you to actually fix it"; "There is no way to go back from the Clavis Travel page ... there is no path back for any of the pages".
+  - The door has its three keys again, as before build 126: Day ☀, the original ◖ and Night ☾. ◖ is Auto now (it follows the device:
+    Wisteria by day, Aubergine by night), chosen by default; the "Auto" word key of build 126 is gone. Display's Dress is the same three.
+  - Dusk (the tan dress ◖ used to give) is GONE from Clavis: no key offers it; a copy that kept it opens on Auto, from the first line the
+    page draws (the build's early script, the loading page) to the settings (src/core.js). RULE: no tan, ever.
+  - A way back from every page: each page but Home begins with ‹ Back (to where I was, inside Clavis; Home when there is nowhere before),
+    Home, and where I am (src/ui.js, UI.crumbs, UI.back; LV.navDepth counts the steps inside Clavis); the Menu has Home, first of the
+    rooms; in the Mac app the mouse's back button and Cmd+[ go back (Windows's web view does both by itself). The reader's own Back key is
+    the row's now.
+  - tests/t_smoke.js keeps the thought it types (Esc asks to keep it; Keep puts it away), so the thoughts panel no longer covers later steps.
+  Tests: t_nav 13/13 (new), t_auto 15/15 (the door's three keys; a kept Dusk opens on Auto), t_smoke 184/184, t_scholar 22/22, t_fontes 17/17,
+  t_studio 39/39, t_desk 23/23, t_lock 42/42, t_lang all passed.
+  NEXT (her words of the same message): the sticky notes (Schedae) in full and exact parity with Ingenium's, their colours made for
+  Clavis's day and night, the note's menu flat at rest and raised on hover; the logo weighted and 3D, like the family's.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -424,8 +440,9 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_studio.js http://127.0.0.1:8151/clavis.html OUT_DIR (the Author Studio and Troubleshoot)
   node tests/t_fontes.js http://127.0.0.1:8151/clavis.html OUT_DIR (Fontes in parity: the engine, the import, Edit, the offline switch)
   node tests/t_scholar.js http://127.0.0.1:8151/clavis.html OUT_DIR (Scholar's operators and Find it @ Oxford)
+  node tests/t_nav.js http://127.0.0.1:8151/clavis.html OUT_DIR (a way back from every page)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 133.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 134.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

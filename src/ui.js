@@ -83,6 +83,7 @@ UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
   var list=h("div.mn",null,[
     row("🎛",T("Display and settings","Affichage et réglages","Afichaj ak reglaj"),T("Day and night, the bar, the text, every setting","Jour et nuit, la barre, le texte, chaque réglage","Jou ak lannwit, ba a, tèks la, chak reglaj"),function(){UI.settings();},"mn-display"),
     h("div.eyebrow.mn-h",{text:T("Rooms","Salles","Sal yo")}),
+    row("🏠",T("Home","Accueil","Akèy"),T("The search and your folders","La recherche et vos dossiers","Rechèch la ak dosye ou yo"),function(){LV.go("home");},"mn-home"),
     row("📚",T("Your library","Votre bibliothèque","Bibliyotèk ou"),T("Everything kept on this device","Tout ce qui est gardé sur cet appareil","Tout sa ki kenbe sou aparèy sa a"),function(){LV.go("library");},"mn-library"),
     row("⛲",T("Fontes","Fontes","Fontes"),T("The well of sources: cite, sort and export","Le puits des sources : citer, trier, exporter","Pi sous yo: site, klase, ekspòte"),function(){LV.fontes&&LV.fontes.open();},"mn-fontes"),
     row("✈️",T("Travel","Voyages","Vwayaj"),T("Flights, trains and fares","Vols, trains et tarifs","Vòl, tren ak pri"),function(){LV.go("travel");},"mn-travel"),
@@ -144,10 +145,12 @@ UI.door=function(force){if(!force&&(!LV.S.door||sessionStorage.getItem("lv_door"
   function shut(then){d.remove();document.removeEventListener("keydown",esc,true);if(then)then();else{var q=$("q");if(q)q.focus();}}
   function esc(e){if(e.key==="Escape"){e.preventDefault();shut();}}
   var straight=h("input",{type:"checkbox",checked:!LV.S.door,on:{change:function(){LV.set("door",!straight.checked);}}});
-  /* build 126: the door's own dress keys offer Auto too, first, and show it chosen, so a look picked here never quietly ends Auto (her words,
-     27 November 2026: "Clavis' auto theme mode is broken") */
-  var dress=UI.seg([["auto",T("Auto","Auto","Oto")],["day","☀"],["dusk","◖"],["night","☾"]],LV.S.dressHold?"auto":LV.S.dress,function(v){LV.set("dress",v);},T("Auto, day, dusk or night","Auto, jour, crépuscule ou nuit","Oto, jou, labrin oswa lannwit"));
-  dress.classList.add("dress3","dress4");LV.qsa(".key",dress).forEach(function(k,i){var l=[T("Auto: follows this device","Auto : suit cet appareil","Oto: swiv aparèy sa a"),T("Day","Jour"),T("Dusk","Crépuscule"),T("Night","Nuit")][i];k.setAttribute("aria-label",l);k.setAttribute("data-tip",l);k.classList.add(i?"icon":"word");});
+  /* build 134, her words (27 November 2026): "Why are there TWO auto buttons on the Introduction door and why does the original one still add
+     the tan shading??? I told you that I wanted it GONE! I also want the black "auto" button removed as well. I want the original button to
+     stay and for you to actually fix it". The door has its three keys again, as before build 126: Day, the original ◖ and Night; ◖ is Auto
+     now, and follows this device (Wisteria by day, Aubergine by night); the tan Dusk it used to give is gone from Clavis. */
+  var dress=UI.seg([["day","☀"],["auto","◖"],["night","☾"]],LV.S.dressHold||LV.S.dress==="dusk"?"auto":LV.S.dress,function(v){LV.set("dress",v);},T("Day, Auto or Night","Jour, Auto ou Nuit","Jou, Oto oswa Lannwit"));
+  dress.classList.add("dress3");LV.qsa(".key",dress).forEach(function(k,i){var l=[T("Day","Jour","Jou"),T("Auto: follows this device’s day and night","Auto : suit le jour et la nuit de cet appareil","Oto: swiv jou ak lannwit aparèy sa a"),T("Night","Nuit","Lannwit")][i];k.setAttribute("aria-label",l);k.setAttribute("data-tip",l);k.classList.add("icon");});
   var card=h("div.door-card",null,[dress,UI.seal("seal-big"),h("h1",{id:"door-title",tabindex:"-1",text:"Clavis"}),h("div.strap",null,h("span",{text:T("An offline search engine","Un moteur de recherche hors ligne")})),
     h("p.say",{text:T("Clavis is a key to what you are looking for: the open web and the scholarly record when you are online, and everything you have kept when you are not. No AI writes your answers, no advertiser sees your questions, and what you keep stays on this device.",
       "Clavis est une clé pour ce que vous cherchez : le web ouvert et les travaux savants quand vous êtes en ligne, et tout ce que vous avez gardé quand vous ne l’êtes pas. Aucune IA n’écrit vos réponses, aucun annonceur ne voit vos questions, et ce que vous gardez reste sur cet appareil.")}),
@@ -164,7 +167,25 @@ UI.render=function(){var r=LV.route(),m=$("main"),g=++UI.gen;UI.closeSheet(true)
   LV.clear(m);document.title="Clavis";
   var view={home:UI.home,search:UI.results,read:UI.reader,paper:UI.paper,author:UI.author,library:UI.library,history:UI.history,travel:UI.travel}[r.path]||UI.home;
   try{view(m,r.p,g);}catch(e){console.error(e);if(LV.err)LV.err(e,"page "+r.path);m.appendChild(h("div.view",null,UI.oops(e)));}
+  if(r.path!=="home")UI.crumbs(m,r);
   LV.emit("rendered",r);};
+/* build 134, her words (27 November 2026): "There is no way to go back from the Clavis Travel page, once I am on that page I can’t go back to the
+   Home page or anywhere else on the Clavis app ... there is no path back for any of the pages". Every page but Home now begins with its way
+   back: ‹ Back (to where she was, inside Clavis; Home when there is nowhere before), then Home, then where she is. The Menu holds Home too. */
+UI.back=function(){if((LV.navDepth||0)>0)history.back();else LV.go("home");};
+/* the Mac app has no browser's Back: its mouse's back button and Cmd+[ go back too (Windows's web view does both by itself) */
+(function(){var mac=/Mac/i.test(String(navigator.platform||"")+" "+navigator.userAgent);if(!mac)return;
+  window.addEventListener("mouseup",function(e){if(LV.shell()!=="desktop")return;if(e.button===3){e.preventDefault();UI.back();}else if(e.button===4){e.preventDefault();history.forward();}});
+  window.addEventListener("keydown",function(e){if(LV.shell()!=="desktop"||e.defaultPrevented||!e.metaKey)return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+    if(e.key==="["){e.preventDefault();UI.back();}else if(e.key==="]"){e.preventDefault();history.forward();}});})();
+UI.crumbs=function(m,r){var v=m.querySelector(".view");if(!v)return;
+  var here={search:T("Results","Résultats","Rezilta"),read:T("Reading","Lecture","Lekti"),paper:T("A paper","Un article","Yon atik"),author:T("An author","Un auteur","Yon otè"),
+    library:T("Your library","Votre bibliothèque","Bibliyotèk ou"),history:T("History","Historique","Istwa"),travel:T("Travel","Voyages","Vwayaj")}[r.path]||"";
+  var nav=h("nav.crumbs",{id:"crumbs","aria-label":T("Where you are","Où vous êtes","Kote ou ye")},[
+    UI.key(T("‹ Back","‹ Retour","‹ Retounen"),UI.back,"tiny crumb-back",{id:"crumb-back","data-tip":T("Back to where you were","Retour où vous étiez","Retounen kote ou te ye")}),
+    h("a.crumb-home",{href:"#/home",id:"crumb-home","data-tip":T("Home: the search and your folders","Accueil : la recherche et vos dossiers","Akèy: rechèch la ak dosye ou yo"),text:T("Home","Accueil","Akèy")}),
+    here?h("span.crumb-sep",{"aria-hidden":"true",text:"›"}):null,here?h("span.crumb-here",{"aria-current":"page",text:here}):null]);
+  v.insertBefore(nav,v.firstChild);};
 UI.oops=function(e){return h("div.empty",null,[h("p.big",{text:T("Something did not open.","Quelque chose ne s’est pas ouvert.")}),h("p",{text:String(e&&e.message||e)}),UI.key(T("Back to the search","Retour à la recherche"),function(){LV.go("home");})]);};
 UI.stale=function(g){return g!==UI.gen;};
 

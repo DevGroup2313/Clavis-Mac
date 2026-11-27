@@ -26,7 +26,7 @@ var TIPS=[
   [["Search","Chercher"],["Search (or press Enter)","Chercher (ou appuyez sur Entrée)","Chèche (oswa peze Antre)"]],
   [["Library","Bibliothèque"],["Your library: everything kept on this device","Votre bibliothèque : tout ce qui est gardé sur cet appareil","Bibliyotèk ou: tout sa ki kenbe sou aparèy sa a"]],
   [["History","Historique"],["Every search and page, in order; it can be paused in Display","Chaque recherche et chaque page, dans l’ordre ; il peut être mis en pause dans Affichage","Chak rechèch ak chak paj, nan lòd; ou ka mete l an poz nan Afichaj"]],
-  [["Display","Affichage"],["Day, dusk and night, text size, spacing, motion, sources and every setting","Jour, crépuscule et nuit, taille du texte, espacement, mouvement, sources et tous les réglages","Jou, labrin ak lannwit, gwosè tèks, espas, mouvman, sous ak tout reglaj"]],
+  [["Display","Affichage"],["Day, night and Auto, text size, spacing, motion, sources and every setting","Jour, nuit et Auto, taille du texte, espacement, mouvement, sources et tous les réglages","Jou, lannwit ak Oto, gwosè tèks, espas, mouvman, sous ak tout reglaj"]],
   [["Guide","Guide"],["A guided tour of Clavis, card by card","Une visite guidée de Clavis, carte par carte","Yon vizit gide Clavis, kat pa kat"]],
   [["About","À propos"],["About Clavis: what it is, its sources and its maker","À propos de Clavis : ce qu’il est, ses sources et son auteur","Sou Clavis: sa li ye, sous li yo ak moun ki fè l"]],
   [["Fontes","Fontes"],["Fontes, the well of your sources: gather, sort and cite them","Fontes, le puits de vos sources : les rassembler, les trier et les citer","Fontes, pi sous ou yo: rasanble yo, triye yo epi site yo"]],

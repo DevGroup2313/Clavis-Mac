@@ -1938,3 +1938,17 @@ html.cv-st-docked #cv-st-pickbar{left:calc((100vw - var(--st-w)) / 2)}
 html.cv-st-docked .toast{left:calc((100vw - var(--st-w)) / 2)}
 #cv-st-pickbar{bottom:4.4rem}
 html[data-motion="still"] #cv-studio{animation:none}
+
+/* ============ build 134: the way back, at the top of every page but Home ============
+   Her words (27 November 2026): "There is no way to go back from the Clavis Travel page ... there is no path back for any of the pages".
+   ‹ Back (to where she was, inside Clavis), Home, and where she is, on one quiet line; the gold thread between them. */
+.crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .6rem;margin:0 0 1rem;font-size:.86rem;line-height:1.3;color:var(--ink-3)}
+.crumbs .crumb-back{min-height:1.75rem}
+.crumbs .crumb-home{color:var(--t-ink,var(--ink-2));text-decoration:none;font-weight:600;padding:.2rem .35rem;border-radius:.45rem;
+  text-decoration-color:rgba(var(--gw,190,156,92),.85);text-underline-offset:.22em;text-decoration-thickness:1px}
+.crumbs .crumb-home:hover,.crumbs .crumb-home:focus-visible{text-decoration:underline}
+.crumbs .crumb-home:focus-visible{outline:2px solid var(--focus,var(--ink-2));outline-offset:2px}
+.crumbs .crumb-sep{color:rgb(var(--gw,190,156,92));font-size:1rem;line-height:1}
+.crumbs .crumb-here{color:var(--ink-2)}
+html[data-dress="night"] .crumbs .crumb-home{color:#dcc3e6}
+.reader .top:empty{display:none}

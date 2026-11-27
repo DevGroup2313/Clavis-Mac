@@ -25,9 +25,15 @@ const dress = p => p.evaluate(() => document.documentElement.getAttribute('data-
   ok(await dress(p) === 'night', 'Auto with the device dark: night');
   ok(await p.evaluate(() => document.getElementById('cv-boot') ? document.getElementById('cv-boot').classList.contains('cb-night') : true), 'the loading page wore night');
   await p.screenshot({ path: out + '/auto_dark.png' });
-  // the door's dress keys: Auto first, and chosen
+  // build 134, her words: "Why are there TWO auto buttons on the Introduction door ... I also want the black "auto" button removed as well. I
+  // want the original button to stay and for you to actually fix it": three keys, Day, the original ◖ (Auto, chosen) and Night
   const keys = await p.evaluate(() => [...document.querySelectorAll('#door .dress3 .key')].map(k => (k.getAttribute('aria-pressed') === 'true' ? '*' : '') + k.textContent));
-  ok(keys.length === 4 && keys[0] === '*Auto', 'the door offers Auto first, by name, chosen (' + keys.join(' ') + ')');
+  ok(keys.join(' ') === '☀ *◖ ☾', 'the door has its three keys: Day, the original ◖ as Auto (chosen) and Night, and no Auto word key (' + keys.join(' ') + ')');
+  await ctx.close();
+  // build 134: Dusk (the tan dress) is gone: a copy that kept it opens on Auto, by the device (here dark: night), and never wears dusk
+  ({ ctx, p, errs } = await open(b, 'dark', () => { try { localStorage.setItem('clavis_settings', JSON.stringify({ dress: 'dusk', door: false })); localStorage.setItem('clavis_bar126', '1'); } catch (e) {} }));
+  ok(await dress(p) === 'night' && await p.evaluate(() => LV.S.dress) === 'auto' && !(await p.evaluate(() => /dusk/.test(document.documentElement.getAttribute('data-dress')))), 'a kept Dusk opens on Auto (night on a dark device), never tan');
+  ok(await p.evaluate(() => !document.querySelector('[data-v="dusk"]')), 'no key anywhere offers Dusk');
   await ctx.close();
   // 2. a light device: day
   ({ ctx, p, errs } = await open(b, 'light'));

@@ -490,6 +490,15 @@
 "ht": "Yon paj louvri nan yon fichye deja pote tout anndan l; rezèv la se pou sitwèb la ak aplikasyon yo."
 },
 {
+"en": "A paper",
+"fr": "Un article",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Yon atik"
+},
+{
 "en": "a paper",
 "fr": "un article",
 "where": [
@@ -812,6 +821,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "An author",
+"fr": "Un auteur",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Yon otè"
 },
 {
 "en": "an author",
@@ -1151,17 +1169,6 @@
 "bare": true
 },
 {
-"en": "Auto",
-"fr": "Auto",
-"where": [
-"ui.js",
-"ui2.js"
-],
-"kind": "line",
-"ht": "Oto",
-"bare": true
-},
-{
 "en": "Auto follows the device (the Mac and Windows apps ask the system itself).",
 "fr": "Auto suit l’appareil (les apps Mac et Windows interrogent le système lui-même).",
 "where": [
@@ -1178,15 +1185,6 @@
 ],
 "kind": "line",
 "ht": "Oto pa aktive: Clavis kenbe rad ou chwazi a."
-},
-{
-"en": "Auto, day, dusk or night",
-"fr": "Auto, jour, crépuscule ou nuit",
-"where": [
-"ui.js"
-],
-"kind": "line",
-"ht": "Oto, jou, labrin oswa lannwit"
 },
 {
 "en": "Auto-start next",
@@ -1207,13 +1205,13 @@
 "ht": "Oto: "
 },
 {
-"en": "Auto: follows this device",
-"fr": "Auto : suit cet appareil",
+"en": "Auto: follows this device’s day and night",
+"fr": "Auto : suit le jour et la nuit de cet appareil",
 "where": [
 "ui.js"
 ],
 "kind": "line",
-"ht": "Oto: swiv aparèy sa a"
+"ht": "Oto: swiv jou ak lannwit aparèy sa a"
 },
 {
 "en": "Averages from Google Flights' own data, published by Google; any one route can differ: ",
@@ -1276,6 +1274,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Back to where you were",
+"fr": "Retour où vous étiez",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Retounen kote ou te ye"
 },
 {
 "en": "below ",
@@ -2520,6 +2527,7 @@
 "support.js"
 ],
 "kind": "line",
+"ht": "Jou",
 "bare": true
 },
 {
@@ -2568,8 +2576,17 @@
 "bare": true
 },
 {
-"en": "Day, Dusk or Night; text size and spacing; the Hyperlegible letters; calm results, less motion, a reading ruler. Each choice has a tip beneath it, and a box finds any setting by its words.",
-"fr": "Jour, Crépuscule ou Nuit ; taille et espacement du texte ; les lettres Hyperlisibles ; résultats calmes, moins de mouvement, une règle de lecture. Chaque choix a un conseil, et une boîte trouve tout réglage par ses mots.",
+"en": "Day, Auto or Night",
+"fr": "Jour, Auto ou Nuit",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Jou, Oto oswa Lannwit"
+},
+{
+"en": "Day, Night or Auto; text size and spacing; the Hyperlegible letters; calm results, less motion, a reading ruler. Each choice has a tip beneath it, and a box finds any setting by its words.",
+"fr": "Jour, Nuit ou Auto ; taille et espacement du texte ; les lettres Hyperlisibles ; résultats calmes, moins de mouvement, une règle de lecture. Chaque choix a un conseil, et une boîte trouve tout réglage par ses mots.",
 "where": [
 "support.js"
 ],
@@ -2893,15 +2910,6 @@
 "web.js"
 ],
 "kind": "table",
-"bare": true
-},
-{
-"en": "Dusk",
-"fr": "Crépuscule",
-"where": [
-"ui.js"
-],
-"kind": "line",
 "bare": true
 },
 {
@@ -4121,10 +4129,20 @@
 "en": "Home",
 "fr": "Accueil",
 "where": [
+"ui.js",
 "studio.js"
 ],
 "kind": "line",
 "ht": "Akèy"
+},
+{
+"en": "Home: the search and your folders",
+"fr": "Accueil : la recherche et vos dossiers",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Akèy: rechèch la ak dosye ou yo"
 },
 {
 "en": "hour",
@@ -5413,6 +5431,7 @@
 "support.js"
 ],
 "kind": "line",
+"ht": "Lannwit",
 "bare": true
 },
 {
@@ -7222,9 +7241,11 @@
 "en": "Reading",
 "fr": "Lecture",
 "where": [
+"ui.js",
 "ui2.js"
 ],
 "kind": "line",
+"ht": "Lekti",
 "bare": true
 },
 {
@@ -7444,21 +7465,23 @@
 "bare": true
 },
 {
+"en": "Results",
+"fr": "Résultats",
+"where": [
+"ui.js",
+"support.js"
+],
+"kind": "line",
+"ht": "Rezilta",
+"bare": true
+},
+{
 "en": "results",
 "fr": "résultats",
 "where": [
 "ui.js"
 ],
 "kind": "word",
-"bare": true
-},
-{
-"en": "Results",
-"fr": "Résultats",
-"where": [
-"support.js"
-],
-"kind": "table",
 "bare": true
 },
 {
@@ -9431,6 +9454,15 @@
 "ht": "Menm estil ak Inkwell, fèt ak menm motè a. Mete nan Fontes mete l nan pi sous Clavis la; BibTeX ak RIS louvri nan Inkwell ak nan nenpòt jesyonè referans."
 },
 {
+"en": "The search and your folders",
+"fr": "La recherche et vos dossiers",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Rechèch la ak dosye ou yo"
+},
+{
 "en": "The search box",
 "fr": "La boîte de recherche",
 "where": [
@@ -10715,6 +10747,15 @@
 "ht": "Ki kote nouvo mo yo kanpe"
 },
 {
+"en": "Where you are",
+"fr": "Où vous êtes",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Kote ou ye"
+},
+{
 "en": "Which part of your life this belongs to",
 "fr": "À quelle part de votre vie elle appartient",
 "where": [
@@ -11342,10 +11383,12 @@
 "en": "‹ Back",
 "fr": "‹ Retour",
 "where": [
+"ui.js",
 "ui2.js",
 "support.js"
 ],
 "kind": "line",
+"ht": "‹ Retounen",
 "bare": true
 },
 {
@@ -11394,13 +11437,13 @@
 "bare": true
 },
 {
-"en": "◖ Dusk",
-"fr": "◖ Crépuscule",
+"en": "◖ Auto",
+"fr": "◖ Auto",
 "where": [
 "ui2.js"
 ],
 "kind": "line",
-"bare": true
+"ht": "◖ Oto"
 },
 {
 "en": "☀ Day",
@@ -11409,7 +11452,7 @@
 "ui2.js"
 ],
 "kind": "line",
-"bare": true
+"ht": "☀ Jou"
 },
 {
 "en": "☾ Night",
@@ -11418,7 +11461,7 @@
 "ui2.js"
 ],
 "kind": "line",
-"bare": true
+"ht": "☾ Lannwit"
 },
 {
 "en": "⛲ Add to Fontes",
