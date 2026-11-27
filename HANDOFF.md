@@ -178,8 +178,16 @@ STATE
     The astrolabe plays the family's flourishes when pressed (as Ingenium's seal), then its rule settles on the hour.
   - Tests: t_smoke 163/163 (no tan surface; Parchment opens as Ivory; the door and seal stand at once; the test now waits for Home
     to finish drawing before it types), t_lang all passed. The Colourways page was re-photographed on 119.
+- Build 120 (27 November), my words: "I want you to use the wisteria lane but I want the colours of the app to be adjusted further to
+  best compliment the cooler shade of wisteria and really improve the look of the app." Wisteria is the Day colour (the default, and given
+  once to every copy, flag clavis_wisteria120; another can still be chosen in Display, Look, where Wisteria now comes first). It is the
+  blue-violet of the flower (t1 #f4f1fb, t2 #e5ddf4, t3 #9b86cf, ink #46357a), and the day is tuned to it: cool white paper (#fafafd),
+  violet-grey shadows and hairlines (--fam 44,36,78), wisteria edges and lines on the keys, deep wisteria titles and links, the onyx keys
+  with a breath of violet under their gold letters, wisteria light top left and periwinkle top right, the header's fine line wisteria
+  with gold at its centre. Gold is the complement (seal, date, letters on onyx, small labels). Night unchanged (Onyx and gold).
+  Tests: t_smoke 164/164, t_lang all passed. My choice of colours (request 1 below) is DONE: Day Wisteria, Night Onyx.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
-  1. My choice of Day colour and Night colour (the Colourways page, re-photographed on build 118): make the pair the default.
+  1. DONE in build 120: Day Wisteria (tuned), Night Onyx.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
      coin plate), not the catalogue cabinet ("primitive", "childish"). Its drawing is in no repository: ask me for a picture of it.
   3. Ingenium's sign-in and sign-out, in full parity (modules/r197.js: AES-GCM under a random data key wrapped by the password and a
@@ -209,7 +217,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
 - python3 -I tools/seal_concepts.py OUT -> the seal options (A, B, C and today's), each with its small mark
 - python3 -m http.server 8151, then node tests/t_smoke.js http://127.0.0.1:8151/clavis.html OUT_DIR
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 119.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 120.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

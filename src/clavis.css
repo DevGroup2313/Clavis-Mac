@@ -1341,3 +1341,35 @@ html[data-motion] .seal3d:not(.s3-live) .s3-tilt,html[data-motion] .seal3d.sopt-
 .seal-mini{perspective:176px}.seal-home{perspective:320px}.seal-big{perspective:352px}
 @media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .seal3d .s3-idle{animation:none}}
 html[data-motion="still"] .seal3d .s3-idle{animation:none}
+
+/* ============ build 120: Wisteria, cooler, and the whole day tuned to it ============
+   Her words (27 November 2026): "I want you to use the wisteria lane but I want the colours of the app to be adjusted further to best
+   compliment the cooler shade of wisteria and really improve the look of the app." Wisteria is now the blue-violet of the flower itself
+   (it was a lilac with rose in it), and the day is tuned around it: a cool white paper; violet-grey shadows and hairlines instead of
+   neutral ones; the keys stand on a wisteria edge and carry a fine wisteria line; the results' titles and the links are a deep wisteria
+   ink; the onyx keys take a breath of violet under their gold letters; the page has wisteria light at its upper left and a cooler
+   periwinkle light at its upper right; the header's fine line is wisteria with gold at its centre. Gold stays the complement: the seal,
+   the date, the letters on the onyx keys, the small labels. Night is unchanged (onyx and gold, as she likes it). */
+html[data-dress="day"][data-tint-day="wisteria"],html[data-dress="day"][data-tint-day="wisteria"][data-paper]{
+  --t1:#f4f1fb;--t2:#e5ddf4;--t3:#9b86cf;--t-ink:#46357a;--mark:rgba(155,134,207,.24);
+  --bg:#fafafd;--bg-2:#f2f1f8;--paper:#ffffff;--paper-2:#fcfcfe;--paper-3:#f6f5fb;--wall:#e1ddf0;--track:#f1eff8;
+  --fam:44,36,78;--hair:rgba(44,36,78,.10);--hair-2:rgba(44,36,78,.16);
+  --ink:#1d1b25;--ink-2:#464357;--ink-3:#5f5b72;
+  --link:#46357a;--visited:#6b3f78;--focus:#7a63bd;
+  --key-lip:#dcd6ec;--key-line:rgba(124,104,184,.26);
+  --key-face:linear-gradient(180deg,#ffffff 0%,#fdfdff 52%,#f5f3fb 100%);
+  --key-in:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 3px rgba(70,56,120,.04);
+  --accent:#272530;--accent-hi:#3d3a4c;--accent-lo:#18171f;
+  --prim-face:linear-gradient(180deg,#3e3b4d,#25232f 58%,#1a1922);--prim-line:#0e0d13;
+  --good:#3b4f86;--good-soft:rgba(59,79,134,.09)}
+html[data-dress="day"][data-tint-day="wisteria"][data-paper] body{background:
+  radial-gradient(1400px 680px at -6% -14%,rgba(192,172,236,.52),rgba(255,255,255,0) 58%),
+  radial-gradient(1150px 600px at 106% -10%,rgba(186,200,244,.44),rgba(255,255,255,0) 56%),
+  radial-gradient(1300px 560px at 50% 122%,rgba(206,192,242,.26),rgba(255,255,255,0) 60%),var(--bg)}
+html[data-dress="day"][data-tint-day="wisteria"] .bar{background-color:rgba(246,243,253,.88);
+  background-image:linear-gradient(90deg,transparent,rgba(155,134,207,.5) 22%,rgba(184,134,47,.42) 50%,rgba(155,134,207,.5) 78%,transparent)}
+html[data-dress="day"][data-tint-day="wisteria"] .key.gold{--key-lip:#dcd6ec;border-color:rgba(184,134,47,.3)}
+html[data-dress="day"][data-tint-day="wisteria"] .dfront .plate{box-shadow:0 2px 0 #dcd6ec,inset 0 1px 0 rgba(255,255,255,.9)}
+html[data-dress="day"][data-tint-day="wisteria"] .icard.deep .acts .key{border-bottom-color:rgba(110,90,170,.14)}
+html[data-dress="day"][data-tint-day="wisteria"] .res h3 a:visited{color:#6b3f78}
+html[data-dress="day"][data-tint-day="wisteria"] .tc-el[data-tc-app="clavis"]{--tc-fam:44,36,78;--tc-wall:#e1ddf0;--tc-rim:rgba(44,36,78,.09);--tc-line:rgba(44,36,78,.08);--tc-menu-hover:#f3f1fa;--tc-face-b:#fcfcfe;--tc-card-b:#fcfcfe}

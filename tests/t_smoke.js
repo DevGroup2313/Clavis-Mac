@@ -352,7 +352,9 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     const v = await p.evaluate(() => { const r = document.documentElement, cs = getComputedStyle(r); return { dress: r.getAttribute('data-dress'), lip: cs.getPropertyValue('--key-lip').trim(), fam: cs.getPropertyValue('--fam').trim() }; });
     if (v.dress === 'day') {
       ok(!/cbb486|c9b07a|d9cba9/i.test(v.lip), 'the keys stand on a light edge, not the deep tan: ' + v.lip.slice(0, 60));
-      ok(v.fam.replace(/\s/g, '') === '30,30,34', 'shadows and hairlines are a neutral grey, not brown: ' + v.fam);
+      const fam = v.fam.split(',').map(Number);
+      ok(fam.length === 3 && fam[2] >= fam[0], 'shadows and hairlines are cool (wisteria violet-grey), not brown: ' + v.fam);
+      ok(await p.evaluate(() => document.documentElement.getAttribute('data-tint-day')) === 'wisteria', 'Wisteria is the Day colour (her choice, 27 November)');
       const surf = await p.evaluate(() => { const cs = getComputedStyle(document.documentElement); return ['--bg', '--paper', '--paper-2', '--paper-3', '--bg-2', '--wall', '--track'].map(k => cs.getPropertyValue(k).trim()); });
       const tanned = surf.filter(c => { const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c); if (!m) return false; const r = parseInt(m[1], 16), b = parseInt(m[3], 16); return r - b > 6; });
       ok(!tanned.length, 'no surface of the day is tan or cream (each is white or pearl): ' + surf.join(' '));
