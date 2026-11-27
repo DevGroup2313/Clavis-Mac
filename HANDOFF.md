@@ -186,8 +186,16 @@ STATE
   with a breath of violet under their gold letters, wisteria light top left and periwinkle top right, the header's fine line wisteria
   with gold at its centre. Gold is the complement (seal, date, letters on onyx, small labels). Night unchanged (Onyx and gold).
   Tests: t_smoke 164/164, t_lang all passed. My choice of colours (request 1 below) is DONE: Day Wisteria, Night Onyx.
+- Build 121 (27 November), my words of build 120: "This looks way too cool, I didn't ask you to change the shade of wisteria. Also, the
+  dark gold font colour looks bad against that really cool background." Build 120's cool palette is undone: Wisteria keeps its own shade
+  (t1 #f5ecf6, t2 #e8d6ea, t3 #b48cbb, ink #61386a, a light lilac with a breath of rose), the page is build 119's white, the shadows a
+  neutral grey with a breath of mauve (--fam 36,30,38). Tuned to Wisteria: every dark gold letter by day (--gold-ink: the date, the
+  small capitals, the A to Z plate, Keep, the card pointers, the airport codes, a middling source's label) is wisteria plum #6b4776; the
+  keys stand on a soft wisteria edge #e2d8e3 with a fine wisteria line; the header's fine line, the focus ring and the links are
+  wisteria. The seal stays gold, and so do the pale gold letters on the onyx keys. Night unchanged. NOTE FOR LATER: do not change the
+  shade of the colour she chooses; tune the rest of the app to it. Tests: t_smoke 164/164, t_lang all passed.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
-  1. DONE in build 120: Day Wisteria (tuned), Night Onyx.
+  1. DONE in build 121: Day Wisteria (its own shade, the app tuned to it), Night Onyx.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
      coin plate), not the catalogue cabinet ("primitive", "childish"). Its drawing is in no repository: ask me for a picture of it.
   3. Ingenium's sign-in and sign-out, in full parity (modules/r197.js: AES-GCM under a random data key wrapped by the password and a
@@ -217,7 +225,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
 - python3 -I tools/seal_concepts.py OUT -> the seal options (A, B, C and today's), each with its small mark
 - python3 -m http.server 8151, then node tests/t_smoke.js http://127.0.0.1:8151/clavis.html OUT_DIR
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 120.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 121.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

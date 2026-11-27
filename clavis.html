@@ -2,13 +2,13 @@
 <!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. No copying, adaptation,
      redistribution, reverse engineering or commercial use without the author's written permission. The parts carried
      inside under their own licences (WordNet, SCOWL, citeproc-js, the CSL styles, PDF.js and the fonts) keep them; see
-     the vendor and fonts folders. Build 95a8b61235. -->
+     the vendor and fonts folders. Build d1a34791fb. -->
 <html lang="en" data-dress="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Clavis</title>
-<meta name="version" content="120">
+<meta name="version" content="121">
 <meta name="description" content="Clavis, the Offline Project's search engine: the open web and the scholarly record online, everything you keep offline. No AI, no adverts, no tracking.">
 <meta name="theme-color" content="#f5f2ea">
 <meta name="color-scheme" content="light dark">
@@ -1373,37 +1373,26 @@ html[data-motion] .seal3d:not(.s3-live) .s3-tilt,html[data-motion] .seal3d.sopt-
 @media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .seal3d .s3-idle{animation:none}}
 html[data-motion="still"] .seal3d .s3-idle{animation:none}
 
-/* ============ build 120: Wisteria, cooler, and the whole day tuned to it ============
+/* ============ build 120: Wisteria, in its own shade, and the day tuned to it ============
    Her words (27 November 2026): "I want you to use the wisteria lane but I want the colours of the app to be adjusted further to best
-   compliment the cooler shade of wisteria and really improve the look of the app." Wisteria is now the blue-violet of the flower itself
-   (it was a lilac with rose in it), and the day is tuned around it: a cool white paper; violet-grey shadows and hairlines instead of
-   neutral ones; the keys stand on a wisteria edge and carry a fine wisteria line; the results' titles and the links are a deep wisteria
-   ink; the onyx keys take a breath of violet under their gold letters; the page has wisteria light at its upper left and a cooler
-   periwinkle light at its upper right; the header's fine line is wisteria with gold at its centre. Gold stays the complement: the seal,
-   the date, the letters on the onyx keys, the small labels. Night is unchanged (onyx and gold, as she likes it). */
+   compliment the cooler shade of wisteria and really improve the look of the app"; and of a first try that cooled everything, Wisteria
+   included: "This looks way too cool, I didn't ask you to change the shade of wisteria. Also, the dark gold font colour looks bad against
+   that really cool background." So Wisteria keeps its own shade (build 113's light lilac with a breath of rose), the paper stays build
+   119's white, and the rest is tuned to Wisteria: the dark gold letters (the date, the small capitals, the A to Z plate, Keep, the
+   pointers on the cards, the airport codes, a middling source's label) are a wisteria plum; the keys stand on a soft wisteria edge with
+   a fine wisteria line; the shadows carry a breath of mauve; the header's fine line, the focus ring and the links are wisteria. The seal
+   stays gold, and so do the pale gold letters on the onyx keys. Night is unchanged (onyx and gold). */
 html[data-dress="day"][data-tint-day="wisteria"],html[data-dress="day"][data-tint-day="wisteria"][data-paper]{
-  --t1:#f4f1fb;--t2:#e5ddf4;--t3:#9b86cf;--t-ink:#46357a;--mark:rgba(155,134,207,.24);
-  --bg:#fafafd;--bg-2:#f2f1f8;--paper:#ffffff;--paper-2:#fcfcfe;--paper-3:#f6f5fb;--wall:#e1ddf0;--track:#f1eff8;
-  --fam:44,36,78;--hair:rgba(44,36,78,.10);--hair-2:rgba(44,36,78,.16);
-  --ink:#1d1b25;--ink-2:#464357;--ink-3:#5f5b72;
-  --link:#46357a;--visited:#6b3f78;--focus:#7a63bd;
-  --key-lip:#dcd6ec;--key-line:rgba(124,104,184,.26);
-  --key-face:linear-gradient(180deg,#ffffff 0%,#fdfdff 52%,#f5f3fb 100%);
-  --key-in:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 3px rgba(70,56,120,.04);
-  --accent:#272530;--accent-hi:#3d3a4c;--accent-lo:#18171f;
-  --prim-face:linear-gradient(180deg,#3e3b4d,#25232f 58%,#1a1922);--prim-line:#0e0d13;
-  --good:#3b4f86;--good-soft:rgba(59,79,134,.09)}
-html[data-dress="day"][data-tint-day="wisteria"][data-paper] body{background:
-  radial-gradient(1400px 680px at -6% -14%,rgba(192,172,236,.52),rgba(255,255,255,0) 58%),
-  radial-gradient(1150px 600px at 106% -10%,rgba(186,200,244,.44),rgba(255,255,255,0) 56%),
-  radial-gradient(1300px 560px at 50% 122%,rgba(206,192,242,.26),rgba(255,255,255,0) 60%),var(--bg)}
-html[data-dress="day"][data-tint-day="wisteria"] .bar{background-color:rgba(246,243,253,.88);
-  background-image:linear-gradient(90deg,transparent,rgba(155,134,207,.5) 22%,rgba(184,134,47,.42) 50%,rgba(155,134,207,.5) 78%,transparent)}
-html[data-dress="day"][data-tint-day="wisteria"] .key.gold{--key-lip:#dcd6ec;border-color:rgba(184,134,47,.3)}
-html[data-dress="day"][data-tint-day="wisteria"] .dfront .plate{box-shadow:0 2px 0 #dcd6ec,inset 0 1px 0 rgba(255,255,255,.9)}
-html[data-dress="day"][data-tint-day="wisteria"] .icard.deep .acts .key{border-bottom-color:rgba(110,90,170,.14)}
-html[data-dress="day"][data-tint-day="wisteria"] .res h3 a:visited{color:#6b3f78}
-html[data-dress="day"][data-tint-day="wisteria"] .tc-el[data-tc-app="clavis"]{--tc-fam:44,36,78;--tc-wall:#e1ddf0;--tc-rim:rgba(44,36,78,.09);--tc-line:rgba(44,36,78,.08);--tc-menu-hover:#f3f1fa;--tc-face-b:#fcfcfe;--tc-card-b:#fcfcfe}
+  --t1:#f5ecf6;--t2:#e8d6ea;--t3:#b48cbb;--t-ink:#61386a;--mark:rgba(180,140,187,.26);
+  --gold-ink:#6b4776;--gold-soft:rgba(180,140,187,.12);--fair:#7a4a72;--fair-soft:rgba(180,140,187,.14);
+  --link:#61386a;--visited:#7a4a72;--focus:#8e5f97;
+  --fam:36,30,38;--hair:rgba(36,30,38,.09);--hair-2:rgba(36,30,38,.15);
+  --key-lip:#e2d8e3;--key-line:rgba(160,120,165,.24)}
+html[data-dress="day"][data-tint-day="wisteria"] .bar{background-image:linear-gradient(90deg,transparent,rgba(180,140,187,.45) 30%,rgba(180,140,187,.45) 70%,transparent)}
+html[data-dress="day"][data-tint-day="wisteria"] .key.gold{--key-lip:#e2d8e3;color:#6b4776;border-color:rgba(180,140,187,.42)}
+html[data-dress="day"][data-tint-day="wisteria"] .dfront .plate{color:#6b4776;border-color:rgba(180,140,187,.42);box-shadow:0 2px 0 #e2d8e3,inset 0 1px 0 rgba(255,255,255,.9)}
+html[data-dress="day"][data-tint-day="wisteria"] .icard.deep .acts .key{border-bottom-color:rgba(150,110,155,.14)}
+html[data-dress="day"][data-tint-day="wisteria"] .res h3 a:visited{color:#7a4a72}
 </style>
 </head>
 <body>
@@ -3097,7 +3086,7 @@ window.LV_PANELS={
    browser's own Back key always goes back one step. Nothing here sends anything anywhere by itself. */
 (function(){
 "use strict";
-var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"120",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
+var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"121",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
 LV.SEAL_DAY=(window.LV_SEALS||{}).day||"";LV.SEAL_NIGHT=(window.LV_SEALS||{}).night||"";
 
 /* ---------- words: English, French and Haitian Creole ----------
@@ -3253,7 +3242,7 @@ LV.dress=function(){var r=document.documentElement,S=LV.S,d=S.dress==="auto"?(de
   r.setAttribute("data-thumbs",S.thumbs&&!S.calmResults?"1":"0");r.setAttribute("data-calm-results",S.calmResults?"1":"0");r.setAttribute("data-ruler",S.ruler?"1":"0");r.setAttribute("data-paper",S.paper==="pearl"?"pearl":"ivory");  /* build 118: Parchment, the tan paper, is retired; a stored Parchment opens as Ivory */
   r.setAttribute("data-tint-day",S.tintDay||"wisteria");r.setAttribute("data-tint-night",S.tintNight||"onyx");
   r.lang=LV.lang();
-  var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",d==="night"?"#0e0e11":d==="dusk"?"#e4dfd3":(S.tintDay||"wisteria")==="wisteria"?"#fafafd":S.paper==="pearl"?"#f9f9fa":"#fcfcfa");
+  var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",d==="night"?"#0e0e11":d==="dusk"?"#e4dfd3":S.paper==="pearl"?"#f9f9fa":"#fcfcfa");
   /* the tab's icon follows the dress, as the family's do */
   var ic=document.getElementById("lv-icon"),SL=window.LV_SEALS||{};if(ic){var want=/^https?:$/.test(location.protocol)&&!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?(d==="night"?"icons/seal-night-32.png":"icons/seal-32.png"):(d==="night"?SL.iconNight:SL.iconDay);  /* build 111: on the website, the icon file itself, which every browser (Safari too) reads for its tab */if(want&&ic.getAttribute("href")!==want)ic.setAttribute("href",want);}
   LV.emit("dress",d);};
@@ -4985,7 +4974,7 @@ UI.settings=function(room){var S=LV.S,body=h("div"),rooms=h("div.seg",{role:"tab
     look:{name:T("Look","Apparence"),line:T("How Clavis looks: day or night, raised or flat, and its language.","L’apparence de Clavis : jour ou nuit, en relief ou à plat, et sa langue."),opts:[
       opt("🌗",T("Dress","Ambiance"),seg("dress",[["day",T("☀ Day","☀ Jour")],["dusk",T("◖ Dusk","◖ Crépuscule")],["night",T("☾ Night","☾ Nuit")],["auto",T("Auto","Auto")]]),T("Day is ivory paper and onyx ink. Dusk dims the paper for the evening. Night is deep onyx with gold and light ink. Auto follows this device.","Jour : papier ivoire et encre noire. Crépuscule : le papier s’assombrit pour le soir. Nuit : onyx profond, or et encre claire. Auto suit cet appareil."),"theme dark light mode sombre clair"),
       opt("📜",T("Paper","Papier","Papye"),seg("paper",[["ivory",T("Ivory","Ivoire","Ivwa")],["pearl",T("Pearl","Perle","Pèl")]]),T("The colour of the page by day. Ivory is a clean white with the faintest warmth, Pearl is a cooler white. Neither has any tan; the onyx, the gold and the seal stay the same.","La couleur de la page le jour. Ivoire est un blanc net à peine réchauffé, Perle un blanc plus froid. Aucun des deux n’a de beige ; l’onyx, l’or et le sceau restent les mêmes.","Koulè paj la lajounen. Ivwa se yon blan pwòp ki gen yon ti chalè, Pèl se yon blan ki pi fre. Ni youn ni lòt pa gen koulè tan; onis la, lò a ak so a rete menm jan.")),
-      opt("🎨",T("Day colour","Couleur du jour","Koulè lajounen"),seg("tintDay",[["wisteria",T("Wisteria","Glycine","Glisin")],["gilt",T("Gilt","Dorure","Dore")],["lapis",T("Lapis","Lapis","Lapis")],["lavender",T("Lavender","Lavande","Lavand")]]),T("The colour woven through the day. Wisteria, the blue-violet of the flower, is Clavis's own: the page, the keys' edges, the tabs and the results' titles are tuned to it, with gold as its complement. Gilt is white and gold alone; Lapis and Lavender are the other pastels.","La couleur tissée dans le jour. Glycine, le bleu-violet de la fleur, est celle de Clavis : la page, le bord des touches, les onglets et les titres des résultats s’accordent à elle, avec l’or pour complément. Dorure est le blanc et l’or seuls ; Lapis et Lavande sont les autres pastels.","Koulè ki trese nan jou a. Glisin, ble-vyolèt flè a, se pa Clavis: paj la, bò bouton yo, onglè yo ak tit rezilta yo aliyen sou li, ak lò kòm konpleman. Dore se blan ak lò sèlman; Lapis ak Lavand se lòt pastèl yo."),"colour color couleur pastel blue bleu lavender lavande lilac lilas purple violet"),
+      opt("🎨",T("Day colour","Couleur du jour","Koulè lajounen"),seg("tintDay",[["wisteria",T("Wisteria","Glycine","Glisin")],["gilt",T("Gilt","Dorure","Dore")],["lapis",T("Lapis","Lapis","Lapis")],["lavender",T("Lavender","Lavande","Lavand")]]),T("The colour woven through the day. Wisteria, a light lilac with a breath of rose, is Clavis's own: the keys' edges, the tabs, the small capitals and the results' titles are tuned to it. Gilt is white and gold alone; Lapis and Lavender are the other pastels.","La couleur tissée dans le jour. Glycine, un lilas clair avec un souffle de rose, est celle de Clavis : le bord des touches, les onglets, les petites capitales et les titres des résultats s’accordent à elle. Dorure est le blanc et l’or seuls ; Lapis et Lavande sont les autres pastels.","Koulè ki trese nan jou a. Glisin, yon lila klè ak yon ti souf woz, se pa Clavis: bò bouton yo, onglè yo, ti lèt majiskil yo ak tit rezilta yo aliyen sou li. Dore se blan ak lò sèlman; Lapis ak Lavand se lòt pastèl yo."),"colour color couleur pastel blue bleu lavender lavande lilac lilas purple violet"),
       opt("🌌",T("Night colour","Couleur de la nuit","Koulè lannwit"),seg("tintNight",[["onyx",T("Onyx","Onyx","Oniks")],["midnight",T("Midnight","Minuit","Minui")],["aubergine",T("Aubergine","Aubergine","Berejèn")]]),T("The dark the gold stands on by night: onyx, a midnight blue, or a plum aubergine; tan is woven through each.","Le noir sur lequel l’or se tient la nuit : onyx, un bleu minuit ou une aubergine prune ; le beige est tissé dans chacun.","Nwa lò a kanpe sou li lannwit: oniks, yon ble minui oswa yon berejèn prin; bèj trese nan chak."),"night nuit dark sombre midnight minuit plum prune"),
       opt("🗝",T("Logo","Logo","Logo"),seg("seal",[["instrument",T("Astrolabe","Astrolabe","Astwolab")],["cabinet",T("Catalogue cabinet","Meuble à fiches","Kabinè katalòg")]],function(){UI.bar();UI.render();}),T("Clavis's logo is the astrolabe, the scholar's instrument for finding one's way. The catalogue cabinet, a library's first search engine, is kept as a second choice.","Le logo de Clavis est l’astrolabe, l’instrument du savant pour trouver son chemin. Le meuble à fiches, premier moteur de recherche des bibliothèques, est gardé comme second choix.","Logo Clavis se astwolab la, zouti savan an pou jwenn wout li. Kabinè katalòg la, premye motè rechèch bibliyotèk yo, rete kòm dezyèm chwa."),"logo seal astrolabe catalogue cabinet sceau"),
       opt("🧱",T("Depth","Relief"),seg("depth",[["raised",T("Raised","En relief")],["flat",T("Flat","À plat")]]),T("Raised gives every key and card its small shadow, so the page has depth to hold onto. Flat lays them down with a fine line.","En relief donne à chaque touche et carte sa petite ombre, pour que la page ait de la profondeur. À plat les couche avec un trait fin."),"shadow ombre"),
