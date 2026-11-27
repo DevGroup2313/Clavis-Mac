@@ -35,7 +35,7 @@ L.keepArticle=function(title,lang,q,quiet){return LV.web.article(title,lang).the
   /* the article's pictures are kept too, so it reads the same with no connection */
   keepPictures(a.html);return L.put(it).then(function(x){if(!quiet)LV.toast(T("Kept to read offline: ","Gardé pour lire hors ligne : ")+a.title);return x;});});};
 function keepPictures(html){try{if(!window.caches)return;var srcs=[],m,re=/<img[^>]+src="([^"]+)"/g;while((m=re.exec(html))&&srcs.length<30)srcs.push(m[1].replace(/&amp;/g,"&"));
-  caches.open("clavis-pictures").then(function(c){srcs.forEach(function(u){if(!/^https:\/\/upload\.wikimedia\.org\//.test(u))return;
+  caches.open(LV.PICS||"clavis-pictures").then(function(c){srcs.forEach(function(u){if(!/^https:\/\/upload\.wikimedia\.org\//.test(u))return;
     c.match(u).then(function(hit){if(hit)return;fetch(u,{mode:"cors",credentials:"omit"}).then(function(r){if(r.ok)c.put(u,r);}).catch(function(){});});});});}catch(e){}}
 /* take a topic offline: the first articles Wikipedia finds for it, each kept whole */
 L.takeOffline=function(q,n,progress){var got=0,failed=0;

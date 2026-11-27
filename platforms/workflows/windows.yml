@@ -115,6 +115,8 @@ jobs:
             $closed = (Test-Path @@FILE@@_crash.log) -and (Select-String -Path @@FILE@@_crash.log -Pattern "test close: closing the window" -Quiet)
             if (-not $p.HasExited) {
               Write-Host "$label`: STILL RUNNING $t seconds after it opened (its window was closed at about 21 seconds: $closed)"
+              # build 128: when the test never reached its window, the app's own log says where every thread waited (the watchdog of build 126)
+              if (-not $closed) { Write-Host "--- the app's log ---"; Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Host "--- end of the app's log ---" }
               & taskkill /PID $p.Id /T /F | Out-Null; Start-Sleep -Seconds 3; return $false
             }
             if (-not $closed) { Write-Host "$label`: ENDED WITHOUT THE TEST CLOSING ITS WINDOW"; exit 1 }

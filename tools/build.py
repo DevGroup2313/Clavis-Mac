@@ -21,7 +21,7 @@ SHARED = os.path.join(HERE, "shared")
 VENDOR = os.path.join(HERE, "vendor")
 CARRIED = ["wordnet-lex.txt", "scowl-words.txt", "citeproc.js", "pdf.min.js", "pdf.worker.min.js", "csl.json", "fontes.html", "airports/airports.json"]
 
-SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "weather.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "status.js", "travel.js", "seal3d.js", "seal_options.js", "support.js", "side.js", "emoji_pics.js", "schedae.js", "edit.js", "tips.js", "dropdown.js", "fontes.js", "panels_lang.js", "app.js"]
+SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "weather.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "status.js", "travel.js", "seal3d.js", "seal_options.js", "support.js", "side.js", "emoji_pics.js", "schedae.js", "edit.js", "tips.js", "dropdown.js", "fontes.js", "panels_lang.js", "edition_app.js", "app.js"]
 FACES = [  # family, file, weight, style
     ("Clavis Cormorant", "cormorant-500.woff2", 500, "normal"),
     ("Clavis Cormorant", "cormorant-500i.woff2", 500, "italic"),
@@ -189,7 +189,7 @@ r.setAttribute("data-bar",s.bar==="full"?"full":"simple");r.setAttribute("data-p
     page = page.replace("{BUILD}", fp)
     with open(os.path.join(HERE, "clavis.html"), "w", encoding="utf-8") as f:
         f.write(page)
-    sw = read(os.path.join(SRC, "sw.js")).replace("__BUILD__", fp)
+    sw = read(os.path.join(SRC, "sw.js")).replace("__BUILD__", fp).replace("__NAME__", "clavis")
     with open(os.path.join(HERE, "sw.js"), "w", encoding="utf-8") as f:
         f.write(sw)
     print(f"clavis.html {len(page.encode('utf-8')):,} bytes, build {fp}")

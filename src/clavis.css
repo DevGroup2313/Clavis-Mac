@@ -1609,3 +1609,103 @@ html[data-bar="simple"] .bar .cluster .menu-key{display:inline-flex}
 .mn .mn-lang{margin-top:.35rem}
 .mn .mn-lang .seg{margin-top:.35rem}
 .mn .key.mn-row{border-radius:16px}
+
+/* ============ build 128: an edition's mark and terms (src/edition_app.js) ============
+   The Public sample and the Committee demo name themselves in a small pill at the foot of the screen, as Carpe Diem's demonstrations do;
+   it opens the copy's terms, which a committee reads and accepts once. In Clavis's own dress, by day and by night. */
+.cv-ed-mark{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:250;max-width:min(72vw,560px);
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer;font:600 .68rem/1.2 var(--sans);letter-spacing:.02em;color:var(--ink-2);
+  background:var(--paper);border:1px solid var(--hair-2);border-radius:999px;padding:.34rem .75rem;box-shadow:0 1px 0 rgba(var(--fam),.06),0 4px 10px -6px rgba(var(--fam),.25)}
+.cv-ed-mark:hover{color:var(--ink)}
+.cv-ed-mark:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+html[data-dress="night"] .cv-ed-mark{box-shadow:0 4px 12px -6px rgba(0,0,0,.7)}
+.cv-ed-wrap{position:fixed;inset:0;z-index:2147483100;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(24,14,26,.42)}
+.cv-ed-wrap.cv-ed-ended{background:var(--bg)}
+.cv-ed-card{width:min(580px,100%);max-height:90vh;overflow:auto;box-sizing:border-box;background:linear-gradient(180deg,var(--paper),var(--paper-2));color:var(--ink);
+  border-radius:var(--r-xl);box-shadow:var(--sheet);padding:1.6rem 1.7rem 1.3rem;font-family:var(--sans);font-size:.92rem;line-height:1.58}
+.cv-ed-card h2{margin:0 0 .25rem;font:600 1.55rem/1.2 var(--serif);color:var(--ink)}
+.cv-ed-card .cv-ed-sub{margin:0 0 .9rem;color:var(--ink-2)}
+.cv-ed-card p{margin:.5rem 0}
+.cv-ed-card ul{margin:.6rem 0 .8rem;padding-left:1.2rem}
+.cv-ed-card li{margin:.2rem 0}
+.cv-ed-card .cv-ed-small{font-size:.8rem;color:var(--ink-3)}
+.cv-ed-keys{display:flex;justify-content:flex-end;margin-top:1rem}
+
+/* ============ build 128: the gold, Champagne, woven through the Wisteria day and the Aubergine night ============
+   Her choice (27 November 2026), from the live previews of build 127: "My gold for Clavis: Day: Champagne gold · Night: Champagne", after
+   "I want to keep the gold weaved masterfully around the app's display, I just want it to be the right golden shade". The gold is the
+   thread, never the letters: the fine line under the bar; the folders' rule under each title, their ruled lines, their › pointers and the
+   edge that lifts under a row; the search box's rim and its ring when typed in; by night, the fine rim round every key; a menu's chosen
+   line and the right press's menu; the A to Z plate's edge; the welcome door's lines; the light round the logo when it is touched; the
+   loading page's ring and the quiet screen's circle (src/boot.html, src/support.js). The lettering keeps its plum by day and its lilac by
+   night, and the logo keeps its own gold. The other colours (Ivory, Gilt, Lapis, Lavender; Onyx, Midnight) keep theirs. */
+html[data-dress="day"][data-tint-day="wisteria"]{--gw:190,156,92;--gold:#be9c5c;--gold-hi:#d4b67e;
+  --q-rim:rgba(190,156,92,.5);--q-rim-on:rgba(190,156,92,.72);--q-ring:rgba(190,156,92,.18);--i-ring:rgba(190,156,92,.18);
+  --act-a:rgba(190,156,92,.15);--act-b:rgba(190,156,92,.05);--act-press:rgba(190,156,92,.22);--sep:rgba(190,156,92,.4)}
+html[data-dress="night"][data-tint-night="aubergine"]{--gw:226,205,160;
+  --q-rim:rgba(226,205,160,.46);--q-rim-on:rgba(226,205,160,.66);--q-ring:rgba(226,205,160,.16);--i-ring:rgba(226,205,160,.16);
+  --act-a:rgba(226,205,160,.14);--act-b:rgba(226,205,160,.05);--act-press:rgba(226,205,160,.2);--sep:rgba(226,205,160,.36);
+  --n-rim:rgba(226,205,160,.16);--n-rim2:rgba(226,205,160,.15);--n-rim3:rgba(226,205,160,.12)}
+html[data-dress="day"][data-tint-day="wisteria"] .bar{background-image:linear-gradient(90deg,transparent,rgba(var(--gw),.5) 30%,rgba(var(--gw),.5) 70%,transparent)}
+html[data-dress="night"][data-tint-night="aubergine"] .bar{background-image:linear-gradient(90deg,transparent,rgba(var(--gw),.36) 30%,rgba(var(--gw),.36) 70%,transparent)}
+html[data-dress="day"][data-tint-day="wisteria"] .icard .rl,html[data-dress="night"][data-tint-night="aubergine"] .icard .rl{background:linear-gradient(90deg,rgba(var(--gw),.42),rgba(var(--gw),.08))}
+html[data-dress="day"][data-tint-day="wisteria"] .icard.deep .acts,html[data-dress="night"][data-tint-night="aubergine"] .icard.deep .acts{border-top-color:rgba(var(--gw),.24)}
+html[data-dress="day"][data-tint-day="wisteria"] .icard.deep .acts .key{border-bottom-color:rgba(var(--gw),.18)}
+html[data-dress="night"][data-tint-night="aubergine"] .icard.deep .acts .key{border-bottom-color:rgba(var(--gw),.13)}
+html[data-dress="day"][data-tint-day="wisteria"] .icard.deep .acts .key::before,html[data-dress="night"][data-tint-night="aubergine"] .icard.deep .acts .key::before{color:rgb(var(--gw))}
+html[data-dress="day"][data-tint-day="wisteria"] .icard.deep .acts .key:hover{box-shadow:0 2px 0 rgba(var(--gw),.45),0 6px 10px -6px rgba(var(--fam),.35)}
+html[data-dress="night"][data-tint-night="aubergine"] .icard.deep .acts .key:hover{box-shadow:0 2px 0 rgba(var(--gw),.42),0 6px 12px -6px rgba(0,0,0,.6)}
+html[data-dress="day"][data-tint-day="wisteria"] .dfront .plate,html[data-dress="night"][data-tint-night="aubergine"] .dfront .plate{border-color:rgba(var(--gw),.5)}
+html[data-dress="day"][data-tint-day="wisteria"] .door-card .strap::before,html[data-dress="day"][data-tint-day="wisteria"] .door-card .strap::after,
+html[data-dress="night"][data-tint-night="aubergine"] .door-card .strap::before,html[data-dress="night"][data-tint-night="aubergine"] .door-card .strap::after{background:rgb(var(--gw))}
+html[data-dress="day"][data-tint-day="wisteria"] .rule,html[data-dress="night"][data-tint-night="aubergine"] .rule{background:linear-gradient(90deg,transparent,rgb(var(--gw)),transparent)}
+html[data-dress="day"][data-tint-day="wisteria"] .seal3d .s3-glow,html[data-dress="night"][data-tint-night="aubergine"] .seal3d .s3-glow{background:radial-gradient(circle,rgba(var(--gw),.42),rgba(var(--gw),.14) 46%,rgba(var(--gw),0) 70%)}
+
+/* ============ build 128: the Menu's rows lie flat, and lift out under the pointer ============
+   Her words (27 November 2026): "I want you to give the "Menu" page cards inside of Clavis the signature 3D popped out lifted look upon hover
+   that the sticky notes and the live preview panels of Ingenium has instead of looking popped out and 3D at rest, it should be flat and have
+   the popped out 3D lifted effect upon hover". At rest each row is flat, on a fine edge; under the pointer it rises 2 px with the deep,
+   layered shadow of a sticky note held up (build 112's Ingenium raised hover); pressed, it sinks. Still keeps it in place. */
+html .mn .key.mn-row{background:transparent;border:1px solid var(--hair-2);box-shadow:none;transform:none;
+  transition:transform .18s cubic-bezier(.3,1.4,.6,1),box-shadow .18s ease,background-color .15s ease,border-color .15s ease}
+html .mn .key.mn-row:hover{transform:translateY(-2px);background:linear-gradient(180deg,var(--paper),var(--paper-2));border-color:var(--hair);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 4px 6px -1px rgba(var(--fam),.16),0 16px 24px -10px rgba(var(--fam),.36),0 30px 38px -20px rgba(var(--fam),.2)}
+html[data-dress="night"] .mn .key.mn-row:hover{background:linear-gradient(180deg,var(--paper-2),var(--paper));
+  box-shadow:inset 0 1px 0 rgba(255,246,228,.07),0 4px 6px -1px rgba(0,0,0,.5),0 18px 28px -10px rgba(0,0,0,.72),0 30px 38px -20px rgba(0,0,0,.4)}
+html .mn .key.mn-row:active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(var(--fam),.14);transition-duration:.06s}
+html .mn .key.mn-row:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+html[data-motion="still"] .mn .key.mn-row:hover{transform:none}
+@media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .mn .key.mn-row:hover{transform:none}}
+
+/* ============ build 128: the signature raise, Clavis's default for what you point at ============
+   Her words (27 November 2026): "Please make the raise upon hover look a signature default style inside of Clavis as well so it can be applied
+   to where its appropriate and further elevate the app." Ingenium's sticky notes and Live Preview panels: flat at rest on a fine edge, and
+   under the pointer the surface rises 2 px over a deep, layered shadow; pressed, it settles. It is the default now for the surfaces of Clavis
+   that are pointed at or read: the cards, the search results and their picture tiles, the answer cards (the weather, the encyclopaedia, the
+   dictionary), the panels, the library's entries, the history's steps, Display's rows, Status's rows, Travel's fare engines and airlines,
+   and the Menu's rows (above). The keys keep their own edge (they are keys), the reading page stays still under the eye, and Still, Flat
+   depth and a device that asks for less motion keep every surface in place. */
+html{--rest:0 0 0 1px var(--hair);
+  --raise:inset 0 1px 0 rgba(255,255,255,.72),0 0 0 1px var(--hair),0 4px 6px -1px rgba(var(--fam),.13),0 16px 24px -10px rgba(var(--fam),.3),0 30px 38px -20px rgba(var(--fam),.17)}
+html[data-dress="night"]{--rest:0 0 0 1px var(--hair);
+  --raise:inset 0 1px 0 rgba(255,246,228,.06),0 0 0 1px var(--hair-2),0 4px 6px -1px rgba(0,0,0,.45),0 18px 28px -10px rgba(0,0,0,.66),0 30px 38px -20px rgba(0,0,0,.36)}
+html .card:not(.icard),html .res,html .tile,html .answer,html .panel,html .item,html .st-row,html .tv-link{box-shadow:var(--rest);
+  transition:transform .18s cubic-bezier(.3,1.4,.6,1),box-shadow .18s ease,background-color .15s ease}
+html[data-dress="day"] .res{box-shadow:var(--rest),inset 0 2px 0 color-mix(in srgb,var(--t2) 60%,transparent)}
+html .answer.wx{box-shadow:var(--rest),inset 0 2px 0 color-mix(in srgb,var(--t2,var(--gold-soft)) 70%,transparent)}
+html .card:not(.icard):hover{--ly:-2px;box-shadow:var(--raise)}
+html .res:hover,html .tile:hover,html .answer:hover,html .panel:hover,html .item:hover,html .st-row:hover,html .tv-link:hover{transform:translateY(-2px);box-shadow:var(--raise)}
+html[data-dress="day"] .res:hover{box-shadow:var(--raise),inset 0 2px 0 color-mix(in srgb,var(--t2) 60%,transparent)}
+html .answer.wx:hover{box-shadow:var(--raise),inset 0 2px 0 color-mix(in srgb,var(--t2,var(--gold-soft)) 70%,transparent)}
+html .res:active,html .tile:active,html .item:active,html .tv-link:active{transform:translateY(0);transition-duration:.06s}
+/* the history's steps and Display's rows: flat lines that become a raised card under the pointer */
+html .trail li,html .sheet .opt{border-radius:12px;transition:transform .18s cubic-bezier(.3,1.4,.6,1),box-shadow .18s ease,background-color .15s ease}
+html .trail li{padding-right:.6rem}
+html .sheet .opt{padding-left:.6rem;padding-right:.6rem;margin-left:-.6rem;margin-right:-.6rem}
+html .trail li:hover,html .sheet .opt:hover{transform:translateY(-2px);background:linear-gradient(180deg,var(--paper),var(--paper-2));box-shadow:var(--raise)}
+html .sheet .opt:hover + .opt{border-top-color:transparent}
+/* in place, where it is asked for */
+html[data-motion="still"] :is(.card,.res,.tile,.answer,.panel,.item,.st-row,.tv-link,.trail li,.sheet .opt):hover,
+html[data-depth="flat"] :is(.card,.res,.tile,.answer,.panel,.item,.st-row,.tv-link,.trail li,.sheet .opt):hover{transform:none;--ly:0px}
+html[data-depth="flat"] :is(.card,.res,.tile,.answer,.panel,.item,.st-row,.tv-link):hover{box-shadow:0 0 0 1px var(--hair-2)}
+@media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) :is(.card,.res,.tile,.answer,.panel,.item,.st-row,.tv-link,.trail li,.sheet .opt):hover{transform:none;--ly:0px}}

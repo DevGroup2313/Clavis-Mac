@@ -36,7 +36,7 @@ function all(){var out=[],n;
     body:T("Ask it to keep Clavis’s library safe. Installing Clavis as an app also helps.","Demandez-lui de protéger la bibliothèque de Clavis. Installer Clavis comme app aide aussi."),
     go:[T("Ask to keep it safe","Demander de le protéger"),function(){try{navigator.storage.persist().then(function(p){persisted=!!p;LV.toast(p?T("This browser will keep Clavis’s library even when space runs low.","Ce navigateur gardera la bibliothèque de Clavis même quand l’espace manque."):T("This browser decides for itself; installing Clavis as an app usually helps.","Ce navigateur décide lui-même ; installer Clavis comme app aide en général."));SP.bell(true);});}catch(e){}}]});
   var last=get("clavis_lastExport",0);
-  if(n>=10&&Date.now()-last>30*DAY)out.push({id:"backup",sig:Math.floor(n/10),title:T("Your library holds "+n+" things and no recent copy","Votre bibliothèque garde "+n+" éléments et aucune copie récente","Bibliyotèk ou kenbe "+n+" bagay e pa gen yon kopi resan"),
+  if(n>=10&&Date.now()-last>30*DAY&&(!LV.edAllows||LV.edAllows("backup")))out.push({id:"backup",sig:Math.floor(n/10),title:T("Your library holds "+n+" things and no recent copy","Votre bibliothèque garde "+n+" éléments et aucune copie récente","Bibliyotèk ou kenbe "+n+" bagay e pa gen yon kopi resan"),
     body:T("Export it to one file, to keep safe or to carry to another device.","Exportez-la en un fichier, pour la garder ou l’emporter sur un autre appareil."),
     go:[T("Export the library","Exporter la bibliothèque"),function(){LV.download("clavis-library-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify({clavis:1,items:LV.lib.items},null,1),"application/json");SP.bell(true);}]});
   var st=get(BK,{});

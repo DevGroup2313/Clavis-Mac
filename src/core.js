@@ -6,6 +6,11 @@
 "use strict";
 var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"100",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
 LV.SEAL_DAY=(window.LV_SEALS||{}).day||"";LV.SEAL_NIGHT=(window.LV_SEALS||{}).night||"";
+/* build 128: an edition (the Public sample, the Committee demo: tools/editions.py) names itself here; the full Clavis has none. Its
+   pictures' keep has a name of its own, as its store has (src/edition.js) */
+LV.ED=window.CV_EDITION||null;
+LV.edName=function(){var E=LV.ED;return E&&E.name?LV.T(E.name.en,E.name.fr,E.name.ht):"";};
+LV.PICS=LV.ED&&LV.ED.cache?LV.ED.cache+"-pictures":"clavis-pictures";
 
 /* ---------- words: English, French and Haitian Creole ----------
    The English is written at the call site with its French beside it, T("English","Français"); the Kreyòl is kept in

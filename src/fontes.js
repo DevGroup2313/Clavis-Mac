@@ -56,7 +56,7 @@ function paint(){if(!frame)return;var d=null;try{d=frame.contentDocument;}catch(
 function load(){return LV.res("fontes.html").then(function(html){
   var pre='<script>window.__APP_LANG__='+JSON.stringify(lang())+';<\/script>';
   return html.replace(/<head>/i,"<head>"+pre);});}
-function fill(){if(!frame)return;load().then(function(html){html=String(html).replace(/<head[^>]*>/i,function(m){return m+"<script>try{parent.__cvLock&&parent.__cvLock.shim(window)}catch(e){}<\/script>";});frame.srcdoc=html;},function(e){var m=$("fontes-oops");if(m)m.textContent=String(e.message||e);});}
+function fill(){if(!frame)return;load().then(function(html){html=String(html).replace(/<head[^>]*>/i,function(m){return m+"<script>try{parent.__cvEdition&&parent.__cvEdition.shim(window)}catch(e){}try{parent.__cvLock&&parent.__cvLock.shim(window)}catch(e){}<\/script>";});frame.srcdoc=html;},function(e){var m=$("fontes-oops");if(m)m.textContent=String(e.message||e);});}
 function frameReady(){paint();try{var w=frame.contentWindow;if(LV.editMenu)LV.editMenu(w);if(LV.dropdown&&LV.dropdown.install)LV.dropdown.install(w);
     /* Fontes's exports go out the way every file from Clavis goes: through the app on a Mac, a PC, a tablet or a phone */
     w.downloadText=function(text,name,done){name=String(name||"fontes.txt");

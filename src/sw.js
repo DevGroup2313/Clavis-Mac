@@ -2,11 +2,13 @@
    page, its manifest and its icons when it is installed is enough for the whole app to open and work with no connection. The pictures of articles you keep are held in their own keep
    ("clavis-pictures"), which a new build never empties. A new build brings a new name, and the old keep is let go.
    Nothing is ever sent anywhere by this file. */
-const CACHE = "clavis-__BUILD__", MINE = "clavis-", PICS = "clavis-pictures";
+/* build 128: the keep's names come from the build (tools/build.py): "clavis" for the full Clavis, "clavis-sample" and "clavis-committee" for
+   the editions; a keeper lets go only of its own older keeps (its name and a fingerprint), never another edition's or the pictures */
+const NAME = "__NAME__", CACHE = NAME + "-__BUILD__", PICS = NAME + "-pictures", MINE = new RegExp("^" + NAME + "-[0-9a-f]{10}$");
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/seal-32.png", "icons/seal-night-32.png", "icons/seal-192.png", "icons/seal-512.png",
   "icons/seal-maskable-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(MINE) && k !== CACHE && k !== PICS).map(k => caches.delete(k))))
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => MINE.test(k) && k !== CACHE).map(k => caches.delete(k))))
   .then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
   const r = e.request; if (r.method !== "GET") return;

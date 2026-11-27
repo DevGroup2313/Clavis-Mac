@@ -38,6 +38,16 @@
 #cv-boot .cb-key.cb-main{background:linear-gradient(#3a3a44,#1d1d23);color:#f6e7bd;border-color:#111;box-shadow:0 3px 0 #b8862f}
 #cv-boot.cb-night .cb-key{background:linear-gradient(#26262c,#1b1b20);color:#efe9dc;border-color:#3a3630;box-shadow:0 3px 0 #050506}
 #cv-boot.cb-night .cb-key.cb-main{background:linear-gradient(#f0d391,#d6ae5c);color:#16130b;border-color:#fff0c4;box-shadow:0 3px 0 #5a4517}
+/* build 128: on the Wisteria day and the Aubergine night the ring and the bar are her Champagne gold (27 November 2026: "Day: Champagne gold ·
+   Night: Champagne"); the other colours keep theirs */
+#cv-boot.cb-wis:not(.cb-night) .cb-ring{border-color:rgba(190,156,92,.16);border-top-color:#be9c5c}
+#cv-boot.cb-wis:not(.cb-night) .cb-bar{background:rgba(190,156,92,.15)}
+#cv-boot.cb-wis:not(.cb-night) .cb-bar i{background:linear-gradient(90deg,#dcc596,#be9c5c)}
+#cv-boot.cb-wis:not(.cb-night) .cb-key.cb-main{box-shadow:0 3px 0 #be9c5c}
+#cv-boot.cb-night.cb-aub .cb-ring{border-color:rgba(226,205,160,.14);border-top-color:#e2cda0}
+#cv-boot.cb-night.cb-aub .cb-bar{background:rgba(226,205,160,.13)}
+#cv-boot.cb-night.cb-aub .cb-bar i{background:linear-gradient(90deg,#efe2c4,#e2cda0)}
+#cv-boot.cb-night.cb-aub .cb-key.cb-main{background:linear-gradient(180deg,#e2d0ec,#cbb0da 55%,#b596c7);color:#1a1320;border-color:#6d5480;box-shadow:0 3px 0 #2b2032}
 @media (prefers-reduced-motion:reduce){#cv-boot .cb-ring{animation-duration:3s}#cv-boot .cb-card{animation:none;opacity:1}}
 </style>
 <div class="cb-card">
@@ -58,7 +68,8 @@
   var MARKS=[0,.12,.22,.7,.9,1];
   try{var raw0=localStorage.getItem("clavis_settings")||"{}",s=JSON.parse(/^CV1/.test(raw0)?(localStorage.getItem("clavis_look")||"{}"):raw0)||{},d=s.dressHold?"auto":(s.dress||"auto"),sd=localStorage.getItem("clavis_sysdark");
     night=d==="night"||(d==="auto"&&(sd==="1"||!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)));  /* build 126: night when either says dark */
-    lang=s.lang||String(navigator.language||"en").slice(0,2);nightBg={onyx:"#0f0f12",midnight:"#0c111b"}[s.tintNight]||"#110d14";}catch(e){}
+    lang=s.lang||String(navigator.language||"en").slice(0,2);nightBg={onyx:"#0f0f12",midnight:"#0c111b"}[s.tintNight]||"#110d14";
+    if(!s.tintNight||s.tintNight==="aubergine")b.classList.add("cb-aub");if(!s.tintDay||s.tintDay==="wisteria")b.classList.add("cb-wis");}catch(e){b.classList.add("cb-aub","cb-wis");}
   var W={fr:{say:"Préparation. La page est encore en train de se dessiner ; rien n’a planté.",again:"Nouveau départ après Actualiser. La page se dessine ; rien n’a planté.",
       slow:"C’est plus long que d’habitude. Une grande page se dessine lentement sur une tablette ou un téléphone, et le premier départ après une mise à jour est le plus lent. Elle travaille toujours.",
       stuck:"Rien n’a bougé depuis un moment. Vous pouvez attendre encore, ou appuyer sur Actualiser pour relancer Clavis. Ce que vous gardez reste où il est.",

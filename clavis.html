@@ -2,13 +2,13 @@
 <!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. No copying, adaptation,
      redistribution, reverse engineering or commercial use without the author's written permission. The parts carried
      inside under their own licences (WordNet, SCOWL, citeproc-js, the CSL styles, PDF.js and the fonts) keep them; see
-     the vendor and fonts folders. Build ab420fe9dd. -->
+     the vendor and fonts folders. Build 1b5317abb9. -->
 <html lang="en" data-dress="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Clavis</title>
-<meta name="version" content="127">
+<meta name="version" content="128">
 <meta name="description" content="Clavis, the Offline Project's search engine: the open web and the scholarly record online, everything you keep offline. No AI, no adverts, no tracking.">
 <meta name="theme-color" content="#f5f2ea">
 <meta name="color-scheme" content="light dark">
@@ -2014,6 +2014,106 @@ html[data-bar="simple"] .bar .cluster .menu-key{display:inline-flex}
 .mn .mn-lang{margin-top:.35rem}
 .mn .mn-lang .seg{margin-top:.35rem}
 .mn .key.mn-row{border-radius:16px}
+
+/* ============ build 128: an edition's mark and terms (src/edition_app.js) ============
+   The Public sample and the Committee demo name themselves in a small pill at the foot of the screen, as Carpe Diem's demonstrations do;
+   it opens the copy's terms, which a committee reads and accepts once. In Clavis's own dress, by day and by night. */
+.cv-ed-mark{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:250;max-width:min(72vw,560px);
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer;font:600 .68rem/1.2 var(--sans);letter-spacing:.02em;color:var(--ink-2);
+  background:var(--paper);border:1px solid var(--hair-2);border-radius:999px;padding:.34rem .75rem;box-shadow:0 1px 0 rgba(var(--fam),.06),0 4px 10px -6px rgba(var(--fam),.25)}
+.cv-ed-mark:hover{color:var(--ink)}
+.cv-ed-mark:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+html[data-dress="night"] .cv-ed-mark{box-shadow:0 4px 12px -6px rgba(0,0,0,.7)}
+.cv-ed-wrap{position:fixed;inset:0;z-index:2147483100;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(24,14,26,.42)}
+.cv-ed-wrap.cv-ed-ended{background:var(--bg)}
+.cv-ed-card{width:min(580px,100%);max-height:90vh;overflow:auto;box-sizing:border-box;background:linear-gradient(180deg,var(--paper),var(--paper-2));color:var(--ink);
+  border-radius:var(--r-xl);box-shadow:var(--sheet);padding:1.6rem 1.7rem 1.3rem;font-family:var(--sans);font-size:.92rem;line-height:1.58}
+.cv-ed-card h2{margin:0 0 .25rem;font:600 1.55rem/1.2 var(--serif);color:var(--ink)}
+.cv-ed-card .cv-ed-sub{margin:0 0 .9rem;color:var(--ink-2)}
+.cv-ed-card p{margin:.5rem 0}
+.cv-ed-card ul{margin:.6rem 0 .8rem;padding-left:1.2rem}
+.cv-ed-card li{margin:.2rem 0}
+.cv-ed-card .cv-ed-small{font-size:.8rem;color:var(--ink-3)}
+.cv-ed-keys{display:flex;justify-content:flex-end;margin-top:1rem}
+
+/* ============ build 128: the gold, Champagne, woven through the Wisteria day and the Aubergine night ============
+   Her choice (27 November 2026), from the live previews of build 127: "My gold for Clavis: Day: Champagne gold · Night: Champagne", after
+   "I want to keep the gold weaved masterfully around the app's display, I just want it to be the right golden shade". The gold is the
+   thread, never the letters: the fine line under the bar; the folders' rule under each title, their ruled lines, their › pointers and the
+   edge that lifts under a row; the search box's rim and its ring when typed in; by night, the fine rim round every key; a menu's chosen
+   line and the right press's menu; the A to Z plate's edge; the welcome door's lines; the light round the logo when it is touched; the
+   loading page's ring and the quiet screen's circle (src/boot.html, src/support.js). The lettering keeps its plum by day and its lilac by
+   night, and the logo keeps its own gold. The other colours (Ivory, Gilt, Lapis, Lavender; Onyx, Midnight) keep theirs. */
+html[data-dress="day"][data-tint-day="wisteria"]{--gw:190,156,92;--gold:#be9c5c;--gold-hi:#d4b67e;
+  --q-rim:rgba(190,156,92,.5);--q-rim-on:rgba(190,156,92,.72);--q-ring:rgba(190,156,92,.18);--i-ring:rgba(190,156,92,.18);
+  --act-a:rgba(190,156,92,.15);--act-b:rgba(190,156,92,.05);--act-press:rgba(190,156,92,.22);--sep:rgba(190,156,92,.4)}
+html[data-dress="night"][data-tint-night="aubergine"]{--gw:226,205,160;
+  --q-rim:rgba(226,205,160,.46);--q-rim-on:rgba(226,205,160,.66);--q-ring:rgba(226,205,160,.16);--i-ring:rgba(226,205,160,.16);
+  --act-a:rgba(226,205,160,.14);--act-b:rgba(226,205,160,.05);--act-press:rgba(226,205,160,.2);--sep:rgba(226,205,160,.36);
+  --n-rim:rgba(226,205,160,.16);--n-rim2:rgba(226,205,160,.15);--n-rim3:rgba(226,205,160,.12)}
+html[data-dress="day"][data-tint-day="wisteria"] .bar{background-image:linear-gradient(90deg,transparent,rgba(var(--gw),.5) 30%,rgba(var(--gw),.5) 70%,transparent)}
+html[data-dress="night"][data-tint-night="aubergine"] .bar{background-image:linear-gradient(90deg,transparent,rgba(var(--gw),.36) 30%,rgba(var(--gw),.36) 70%,transparent)}
+html[data-dress="day"][data-tint-day="wisteria"] .icard .rl,html[data-dress="night"][data-tint-night="aubergine"] .icard .rl{background:linear-gradient(90deg,rgba(var(--gw),.42),rgba(var(--gw),.08))}
+html[data-dress="day"][data-tint-day="wisteria"] .icard.deep .acts,html[data-dress="night"][data-tint-night="aubergine"] .icard.deep .acts{border-top-color:rgba(var(--gw),.24)}
+html[data-dress="day"][data-tint-day="wisteria"] .icard.deep .acts .key{border-bottom-color:rgba(var(--gw),.18)}
+html[data-dress="night"][data-tint-night="aubergine"] .icard.deep .acts .key{border-bottom-color:rgba(var(--gw),.13)}
+html[data-dress="day"][data-tint-day="wisteria"] .icard.deep .acts .key::before,html[data-dress="night"][data-tint-night="aubergine"] .icard.deep .acts .key::before{color:rgb(var(--gw))}
+html[data-dress="day"][data-tint-day="wisteria"] .icard.deep .acts .key:hover{box-shadow:0 2px 0 rgba(var(--gw),.45),0 6px 10px -6px rgba(var(--fam),.35)}
+html[data-dress="night"][data-tint-night="aubergine"] .icard.deep .acts .key:hover{box-shadow:0 2px 0 rgba(var(--gw),.42),0 6px 12px -6px rgba(0,0,0,.6)}
+html[data-dress="day"][data-tint-day="wisteria"] .dfront .plate,html[data-dress="night"][data-tint-night="aubergine"] .dfront .plate{border-color:rgba(var(--gw),.5)}
+html[data-dress="day"][data-tint-day="wisteria"] .door-card .strap::before,html[data-dress="day"][data-tint-day="wisteria"] .door-card .strap::after,
+html[data-dress="night"][data-tint-night="aubergine"] .door-card .strap::before,html[data-dress="night"][data-tint-night="aubergine"] .door-card .strap::after{background:rgb(var(--gw))}
+html[data-dress="day"][data-tint-day="wisteria"] .rule,html[data-dress="night"][data-tint-night="aubergine"] .rule{background:linear-gradient(90deg,transparent,rgb(var(--gw)),transparent)}
+html[data-dress="day"][data-tint-day="wisteria"] .seal3d .s3-glow,html[data-dress="night"][data-tint-night="aubergine"] .seal3d .s3-glow{background:radial-gradient(circle,rgba(var(--gw),.42),rgba(var(--gw),.14) 46%,rgba(var(--gw),0) 70%)}
+
+/* ============ build 128: the Menu's rows lie flat, and lift out under the pointer ============
+   Her words (27 November 2026): "I want you to give the "Menu" page cards inside of Clavis the signature 3D popped out lifted look upon hover
+   that the sticky notes and the live preview panels of Ingenium has instead of looking popped out and 3D at rest, it should be flat and have
+   the popped out 3D lifted effect upon hover". At rest each row is flat, on a fine edge; under the pointer it rises 2 px with the deep,
+   layered shadow of a sticky note held up (build 112's Ingenium raised hover); pressed, it sinks. Still keeps it in place. */
+html .mn .key.mn-row{background:transparent;border:1px solid var(--hair-2);box-shadow:none;transform:none;
+  transition:transform .18s cubic-bezier(.3,1.4,.6,1),box-shadow .18s ease,background-color .15s ease,border-color .15s ease}
+html .mn .key.mn-row:hover{transform:translateY(-2px);background:linear-gradient(180deg,var(--paper),var(--paper-2));border-color:var(--hair);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 4px 6px -1px rgba(var(--fam),.16),0 16px 24px -10px rgba(var(--fam),.36),0 30px 38px -20px rgba(var(--fam),.2)}
+html[data-dress="night"] .mn .key.mn-row:hover{background:linear-gradient(180deg,var(--paper-2),var(--paper));
+  box-shadow:inset 0 1px 0 rgba(255,246,228,.07),0 4px 6px -1px rgba(0,0,0,.5),0 18px 28px -10px rgba(0,0,0,.72),0 30px 38px -20px rgba(0,0,0,.4)}
+html .mn .key.mn-row:active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(var(--fam),.14);transition-duration:.06s}
+html .mn .key.mn-row:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+html[data-motion="still"] .mn .key.mn-row:hover{transform:none}
+@media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .mn .key.mn-row:hover{transform:none}}
+
+/* ============ build 128: the signature raise, Clavis's default for what you point at ============
+   Her words (27 November 2026): "Please make the raise upon hover look a signature default style inside of Clavis as well so it can be applied
+   to where its appropriate and further elevate the app." Ingenium's sticky notes and Live Preview panels: flat at rest on a fine edge, and
+   under the pointer the surface rises 2 px over a deep, layered shadow; pressed, it settles. It is the default now for the surfaces of Clavis
+   that are pointed at or read: the cards, the search results and their picture tiles, the answer cards (the weather, the encyclopaedia, the
+   dictionary), the panels, the library's entries, the history's steps, Display's rows, Status's rows, Travel's fare engines and airlines,
+   and the Menu's rows (above). The keys keep their own edge (they are keys), the reading page stays still under the eye, and Still, Flat
+   depth and a device that asks for less motion keep every surface in place. */
+html{--rest:0 0 0 1px var(--hair);
+  --raise:inset 0 1px 0 rgba(255,255,255,.72),0 0 0 1px var(--hair),0 4px 6px -1px rgba(var(--fam),.13),0 16px 24px -10px rgba(var(--fam),.3),0 30px 38px -20px rgba(var(--fam),.17)}
+html[data-dress="night"]{--rest:0 0 0 1px var(--hair);
+  --raise:inset 0 1px 0 rgba(255,246,228,.06),0 0 0 1px var(--hair-2),0 4px 6px -1px rgba(0,0,0,.45),0 18px 28px -10px rgba(0,0,0,.66),0 30px 38px -20px rgba(0,0,0,.36)}
+html .card:not(.icard),html .res,html .tile,html .answer,html .panel,html .item,html .st-row,html .tv-link{box-shadow:var(--rest);
+  transition:transform .18s cubic-bezier(.3,1.4,.6,1),box-shadow .18s ease,background-color .15s ease}
+html[data-dress="day"] .res{box-shadow:var(--rest),inset 0 2px 0 color-mix(in srgb,var(--t2) 60%,transparent)}
+html .answer.wx{box-shadow:var(--rest),inset 0 2px 0 color-mix(in srgb,var(--t2,var(--gold-soft)) 70%,transparent)}
+html .card:not(.icard):hover{--ly:-2px;box-shadow:var(--raise)}
+html .res:hover,html .tile:hover,html .answer:hover,html .panel:hover,html .item:hover,html .st-row:hover,html .tv-link:hover{transform:translateY(-2px);box-shadow:var(--raise)}
+html[data-dress="day"] .res:hover{box-shadow:var(--raise),inset 0 2px 0 color-mix(in srgb,var(--t2) 60%,transparent)}
+html .answer.wx:hover{box-shadow:var(--raise),inset 0 2px 0 color-mix(in srgb,var(--t2,var(--gold-soft)) 70%,transparent)}
+html .res:active,html .tile:active,html .item:active,html .tv-link:active{transform:translateY(0);transition-duration:.06s}
+/* the history's steps and Display's rows: flat lines that become a raised card under the pointer */
+html .trail li,html .sheet .opt{border-radius:12px;transition:transform .18s cubic-bezier(.3,1.4,.6,1),box-shadow .18s ease,background-color .15s ease}
+html .trail li{padding-right:.6rem}
+html .sheet .opt{padding-left:.6rem;padding-right:.6rem;margin-left:-.6rem;margin-right:-.6rem}
+html .trail li:hover,html .sheet .opt:hover{transform:translateY(-2px);background:linear-gradient(180deg,var(--paper),var(--paper-2));box-shadow:var(--raise)}
+html .sheet .opt:hover + .opt{border-top-color:transparent}
+/* in place, where it is asked for */
+html[data-motion="still"] :is(.card,.res,.tile,.answer,.panel,.item,.st-row,.tv-link,.trail li,.sheet .opt):hover,
+html[data-depth="flat"] :is(.card,.res,.tile,.answer,.panel,.item,.st-row,.tv-link,.trail li,.sheet .opt):hover{transform:none;--ly:0px}
+html[data-depth="flat"] :is(.card,.res,.tile,.answer,.panel,.item,.st-row,.tv-link):hover{box-shadow:0 0 0 1px var(--hair-2)}
+@media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) :is(.card,.res,.tile,.answer,.panel,.item,.st-row,.tv-link,.trail li,.sheet .opt):hover{transform:none;--ly:0px}}
 </style>
 </head>
 <body>
@@ -2057,6 +2157,16 @@ html[data-bar="simple"] .bar .cluster .menu-key{display:inline-flex}
 #cv-boot .cb-key.cb-main{background:linear-gradient(#3a3a44,#1d1d23);color:#f6e7bd;border-color:#111;box-shadow:0 3px 0 #b8862f}
 #cv-boot.cb-night .cb-key{background:linear-gradient(#26262c,#1b1b20);color:#efe9dc;border-color:#3a3630;box-shadow:0 3px 0 #050506}
 #cv-boot.cb-night .cb-key.cb-main{background:linear-gradient(#f0d391,#d6ae5c);color:#16130b;border-color:#fff0c4;box-shadow:0 3px 0 #5a4517}
+/* build 128: on the Wisteria day and the Aubergine night the ring and the bar are her Champagne gold (27 November 2026: "Day: Champagne gold ·
+   Night: Champagne"); the other colours keep theirs */
+#cv-boot.cb-wis:not(.cb-night) .cb-ring{border-color:rgba(190,156,92,.16);border-top-color:#be9c5c}
+#cv-boot.cb-wis:not(.cb-night) .cb-bar{background:rgba(190,156,92,.15)}
+#cv-boot.cb-wis:not(.cb-night) .cb-bar i{background:linear-gradient(90deg,#dcc596,#be9c5c)}
+#cv-boot.cb-wis:not(.cb-night) .cb-key.cb-main{box-shadow:0 3px 0 #be9c5c}
+#cv-boot.cb-night.cb-aub .cb-ring{border-color:rgba(226,205,160,.14);border-top-color:#e2cda0}
+#cv-boot.cb-night.cb-aub .cb-bar{background:rgba(226,205,160,.13)}
+#cv-boot.cb-night.cb-aub .cb-bar i{background:linear-gradient(90deg,#efe2c4,#e2cda0)}
+#cv-boot.cb-night.cb-aub .cb-key.cb-main{background:linear-gradient(180deg,#e2d0ec,#cbb0da 55%,#b596c7);color:#1a1320;border-color:#6d5480;box-shadow:0 3px 0 #2b2032}
 @media (prefers-reduced-motion:reduce){#cv-boot .cb-ring{animation-duration:3s}#cv-boot .cb-card{animation:none;opacity:1}}
 </style>
 <div class="cb-card">
@@ -2077,7 +2187,8 @@ html[data-bar="simple"] .bar .cluster .menu-key{display:inline-flex}
   var MARKS=[0,.12,.22,.7,.9,1];
   try{var raw0=localStorage.getItem("clavis_settings")||"{}",s=JSON.parse(/^CV1/.test(raw0)?(localStorage.getItem("clavis_look")||"{}"):raw0)||{},d=s.dressHold?"auto":(s.dress||"auto"),sd=localStorage.getItem("clavis_sysdark");
     night=d==="night"||(d==="auto"&&(sd==="1"||!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)));  /* build 126: night when either says dark */
-    lang=s.lang||String(navigator.language||"en").slice(0,2);nightBg={onyx:"#0f0f12",midnight:"#0c111b"}[s.tintNight]||"#110d14";}catch(e){}
+    lang=s.lang||String(navigator.language||"en").slice(0,2);nightBg={onyx:"#0f0f12",midnight:"#0c111b"}[s.tintNight]||"#110d14";
+    if(!s.tintNight||s.tintNight==="aubergine")b.classList.add("cb-aub");if(!s.tintDay||s.tintDay==="wisteria")b.classList.add("cb-wis");}catch(e){b.classList.add("cb-aub","cb-wis");}
   var W={fr:{say:"Préparation. La page est encore en train de se dessiner ; rien n’a planté.",again:"Nouveau départ après Actualiser. La page se dessine ; rien n’a planté.",
       slow:"C’est plus long que d’habitude. Une grande page se dessine lentement sur une tablette ou un téléphone, et le premier départ après une mise à jour est le plus lent. Elle travaille toujours.",
       stuck:"Rien n’a bougé depuis un moment. Vous pouvez attendre encore, ou appuyer sur Actualiser pour relancer Clavis. Ce que vous gardez reste où il est.",
@@ -3707,8 +3818,13 @@ window.LV_PANELS={
    browser's own Back key always goes back one step. Nothing here sends anything anywhere by itself. */
 (function(){
 "use strict";
-var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"127",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
+var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"128",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
 LV.SEAL_DAY=(window.LV_SEALS||{}).day||"";LV.SEAL_NIGHT=(window.LV_SEALS||{}).night||"";
+/* build 128: an edition (the Public sample, the Committee demo: tools/editions.py) names itself here; the full Clavis has none. Its
+   pictures' keep has a name of its own, as its store has (src/edition.js) */
+LV.ED=window.CV_EDITION||null;
+LV.edName=function(){var E=LV.ED;return E&&E.name?LV.T(E.name.en,E.name.fr,E.name.ht):"";};
+LV.PICS=LV.ED&&LV.ED.cache?LV.ED.cache+"-pictures":"clavis-pictures";
 
 /* ---------- words: English, French and Haitian Creole ----------
    The English is written at the call site with its French beside it, T("English","Français"); the Kreyòl is kept in
@@ -4773,7 +4889,7 @@ L.keepArticle=function(title,lang,q,quiet){return LV.web.article(title,lang).the
   /* the article's pictures are kept too, so it reads the same with no connection */
   keepPictures(a.html);return L.put(it).then(function(x){if(!quiet)LV.toast(T("Kept to read offline: ","Gardé pour lire hors ligne : ")+a.title);return x;});});};
 function keepPictures(html){try{if(!window.caches)return;var srcs=[],m,re=/<img[^>]+src="([^"]+)"/g;while((m=re.exec(html))&&srcs.length<30)srcs.push(m[1].replace(/&amp;/g,"&"));
-  caches.open("clavis-pictures").then(function(c){srcs.forEach(function(u){if(!/^https:\/\/upload\.wikimedia\.org\//.test(u))return;
+  caches.open(LV.PICS||"clavis-pictures").then(function(c){srcs.forEach(function(u){if(!/^https:\/\/upload\.wikimedia\.org\//.test(u))return;
     c.match(u).then(function(hit){if(hit)return;fetch(u,{mode:"cors",credentials:"omit"}).then(function(r){if(r.ok)c.put(u,r);}).catch(function(){});});});});}catch(e){}}
 /* take a topic offline: the first articles Wikipedia finds for it, each kept whole */
 L.takeOffline=function(q,n,progress){var got=0,failed=0;
@@ -5070,17 +5186,18 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
      the one that is on top of the search bar". The two index tabs stand on the search, on Home and on the results page (UI.modeTabs). */
   b.appendChild(h("div.brandrow",null,[sm,brand]));b.appendChild(h("div.spacer"));b.appendChild(pills);UI.fold(UI.folded(),true);};
 UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
-  /* build 126: with the simple bar (the default) the Menu holds every room, in the order the full bar sets them out: the rooms, then
+  /* build 126: with the simple bar (the default) the Menu holds every room: Display and settings first (build 128), then the rooms, then
      Clavis's own, then the language; each a key the width of the sheet, with its picture and one plain line */
   function row(ico,name,line,f,id){return UI.key([h("span.mn-ico",{text:ico,"aria-hidden":"true"}),h("span.mn-t",null,[h("b",{text:name}),h("small",{text:line})])],go(f),"mn-row",id?{id:id}:null);}
+  /* her words (27 November 2026): "The display and settings should be at the top of the top menu list" */
   var list=h("div.mn",null,[
+    row("🎛",T("Display and settings","Affichage et réglages","Afichaj ak reglaj"),T("Day and night, the bar, the text, every setting","Jour et nuit, la barre, le texte, chaque réglage","Jou ak lannwit, ba a, tèks la, chak reglaj"),function(){UI.settings();},"mn-display"),
     h("div.eyebrow.mn-h",{text:T("Rooms","Salles","Sal yo")}),
     row("📚",T("Your library","Votre bibliothèque","Bibliyotèk ou"),T("Everything kept on this device","Tout ce qui est gardé sur cet appareil","Tout sa ki kenbe sou aparèy sa a"),function(){LV.go("library");},"mn-library"),
     row("⛲",T("Fontes","Fontes","Fontes"),T("The well of sources: cite, sort and export","Le puits des sources : citer, trier, exporter","Pi sous yo: site, klase, ekspòte"),function(){LV.fontes&&LV.fontes.open();},"mn-fontes"),
     row("✈️",T("Travel","Voyages","Vwayaj"),T("Flights, trains and fares","Vols, trains et tarifs","Vòl, tren ak pri"),function(){LV.go("travel");},"mn-travel"),
     row("🕘",T("History","Historique","Istwa"),T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd"),function(){LV.go("history");},"mn-history"),
     h("div.eyebrow.mn-h",{text:"Clavis"}),
-    row("🎛",T("Display and settings","Affichage et réglages","Afichaj ak reglaj"),T("Day and night, the bar, the text, every setting","Jour et nuit, la barre, le texte, chaque réglage","Jou ak lannwit, ba a, tèks la, chak reglaj"),function(){UI.settings();},"mn-display"),
     row("🧭",T("Guided tour","Visite guidée","Vizit gide"),T("A short walk through Clavis","Une courte promenade dans Clavis","Yon ti pwomnad nan Clavis"),function(){LV.tour&&LV.tour.start();},"mn-guide"),
     row("ℹ️",T("About Clavis","À propos de Clavis","Apropo Clavis"),T("Who made it, and its build","Qui l’a fait, et sa version","Ki moun ki fè l, ak vèsyon li"),function(){UI.about();},"mn-about")]);
   list.appendChild(h("div.mn-lang",null,[h("div.eyebrow.mn-h",{text:T("Language","Langue","Lang")}),UI.seg(LV.LANGS,LV.lang(),function(v){UI.closeSheet();UI.setLang(v);},T("Language","Langue","Lang"))]));
@@ -5557,9 +5674,11 @@ UI.library=function(m,p,g){var v=h("div.view");m.appendChild(v);var room=p.room|
   var find=h("input.findset",{type:"search",placeholder:T("Find in your library…","Chercher dans votre bibliothèque…"),"aria-label":T("Find in your library","Chercher dans votre bibliothèque"),value:p.f||""});v.appendChild(find);
   var list=h("div.list");v.appendChild(list);
   find.addEventListener("input",LV.debounce(function(){draw();},200));
-  var bulk=h("div",{style:{display:"flex",gap:".4rem","flex-wrap":"wrap",margin:"1.2rem 0"}},[UI.key(T("Export the library","Exporter la bibliothèque"),function(){LV.download("clavis-library-"+new Date().toISOString().slice(0,10)+".json",LV.lib.exportJSON(),"application/json");},"small"),
+  /* build 128: the Public sample carries no export or import of a whole library (LV.edAllows, src/edition_app.js), as Carpe Diem's hides its backup */
+  var whole=!LV.edAllows||LV.edAllows("backup");
+  var bulk=h("div",{style:{display:"flex",gap:".4rem","flex-wrap":"wrap",margin:"1.2rem 0"}},[whole?UI.key(T("Export the library","Exporter la bibliothèque"),function(){LV.download("clavis-library-"+new Date().toISOString().slice(0,10)+".json",LV.lib.exportJSON(),"application/json");},"small"):null,
     count(function(i){return i.kind==="paper";})?UI.key(T("Cite every paper","Citer tous les travaux"),function(){UI.cite(items.filter(function(i){return i.kind==="paper";}).map(function(i){return i.paper;}));},"small"):null,
-    UI.key(T("Import a library file","Importer un fichier de bibliothèque"),function(){fileIn.click();},"small ghost")]);
+    whole?UI.key(T("Import a library file","Importer un fichier de bibliothèque"),function(){fileIn.click();},"small ghost"):null]);
   function draw(){LV.clear(list);var f=find.value.trim();
     if(cur[0]==="later"){if(!LV.later.list.length)list.appendChild(h("div.empty",null,h("p",{text:T("Nothing put aside. Press Later on a result, or send a thought to “Search it later”.","Rien de côté. Appuyez sur Plus tard sur un résultat, ou envoyez une pensée vers « À chercher plus tard ».")})));
       LV.later.list.forEach(function(l){list.appendChild(h("div.item",null,[h("div.ico",{text:l.url?"🔖":"🔎"}),h("div.body",null,[h("div.t",null,l.url?h("a",{href:l.url,target:"_blank",rel:"noopener noreferrer",text:l.title||l.url}):h("span",{text:l.q})),h("div.s",{text:UI.ago(l.at)}),
@@ -5629,7 +5748,7 @@ UI.about=function(){var names=function(o){return Object.keys(o).map(function(k){
     h("div.facts",null,[h("span.fact",{text:T("No AI","Aucune IA","Pa gen IA")}),h("span.fact",{text:T("No advertising, no tracking","Ni publicité ni pistage","Pa gen piblisite, pa gen swivi")}),h("span.fact",{text:T("Kept on this device","Gardé sur cet appareil")})]),
     h("details",null,[h("summary",{text:T("Sources and credits","Sources et remerciements","Sous ak remèsiman")}),credits]),
     h("div.sign",{text:T("Designed and built by ","Conçu et réalisé par ")+LV.AUTHOR}),
-    h("div.copy",{text:"© "+LV.YEAR+" "+LV.AUTHOR+T(". All rights reserved. Build ",". Tous droits réservés. Version ")+LV.BUILD+"."})])]});};
+    h("div.copy",{text:"© "+LV.YEAR+" "+LV.AUTHOR+T(". All rights reserved. Build ",". Tous droits réservés. Version ")+LV.BUILD+(LV.ED?" · "+LV.edName():"")+"."})])]});};
 
 /* ---------- Display, in rooms ---------- */
 UI.settings=function(room){var S=LV.S,body=h("div"),rooms=h("div.seg",{role:"tablist",style:{margin:"0 0 .4rem"}}),line=h("p.roomline"),box=h("div"),find=h("input.findset",{type:"search",placeholder:T("Find a setting…","Trouver un réglage…"),"aria-label":T("Find a setting","Trouver un réglage")});
@@ -5676,7 +5795,7 @@ UI.settings=function(room){var S=LV.S,body=h("div"),rooms=h("div.seg",{role:"tab
         return h("div",{style:{display:"grid",gap:".45rem"}},[mk,ok,em]);},T("Each stays on this device and is sent only to its own source. Crossref, OpenAlex and PubMed answer faster when they know an e-mail to write to.","Chacune reste sur cet appareil et n’est envoyée qu’à sa propre source. Crossref, OpenAlex et PubMed répondent plus vite quand ils ont un e-mail."),"api key cle email")]},
     data:{name:T("Your data","Vos données"),line:T("What this device keeps, and how to take it with you or let it go.","Ce que cet appareil garde, et comment l’emporter ou le laisser partir."),opts:[
       opt("🕘",T("History","Historique"),sw("history",T("Write down each search and page, on this device only","Noter chaque recherche et page, sur cet appareil seulement")),T("History is what lets you retrace a long search. Paused, nothing new is written.","L’historique permet de retracer une longue recherche. En pause, rien de nouveau n’est noté."),"history privacy"),
-      opt("📦",T("Your library","Votre bibliothèque"),function(){return h("div",{style:{display:"flex",gap:".4rem","flex-wrap":"wrap"}},[UI.key(T("Export","Exporter"),function(){LV.download("clavis-library-"+new Date().toISOString().slice(0,10)+".json",LV.lib.exportJSON(),"application/json");},"small"),
+      opt("📦",T("Your library","Votre bibliothèque"),function(){return h("div",{style:{display:"flex",gap:".4rem","flex-wrap":"wrap"}},[(!LV.edAllows||LV.edAllows("backup"))?UI.key(T("Export","Exporter"),function(){LV.download("clavis-library-"+new Date().toISOString().slice(0,10)+".json",LV.lib.exportJSON(),"application/json");},"small"):null,
         UI.key(T("Open the library","Ouvrir la bibliothèque"),function(){UI.closeSheet();LV.go("library");},"small")]);},T("The export is one file holding everything you keep, with notes and shelves. Import it on another device from the library.","L’export est un seul fichier avec tout ce que vous gardez, notes et étagères comprises. Importez-le sur un autre appareil depuis la bibliothèque."),"export backup sauvegarde"),
       opt("💾",T("Storage","Stockage"),function(){var p=h("span.small.muted",{text:"…"});LV.usage().then(function(u){p.textContent=u?LV.bytes(u.usage)+(u.quota?" / "+LV.bytes(u.quota):""):"–";});
         return h("div",{style:{display:"flex",gap:".5rem","align-items":"center","flex-wrap":"wrap"}},[p,UI.key(T("Ask to keep it safe","Demander de le protéger"),function(){LV.persist().then(function(ok){LV.toast(ok?T("This browser will keep Clavis’s library even when space runs low.","Ce navigateur gardera la bibliothèque de Clavis même quand l’espace manque."):T("This browser decides for itself; installing Clavis as an app usually helps.","Ce navigateur décide lui-même ; installer Clavis comme app aide en général."));});},"small")]);},
@@ -6377,17 +6496,17 @@ function PLACES(){return [
   {key:"search",label:T("🔎 Search it now","🔎 Le chercher maintenant"),word:T("a search","une recherche"),run:function(it){UI.submit(it.t);}},
   {key:"later",label:T("🕘 Search it later","🕘 À chercher plus tard"),word:T("the list for later","la liste pour plus tard"),run:function(it){LV.later.add({q:it.t.slice(0,300),from:"thought"});LV.toast(T("It waits on the home page, for later.","Elle attend sur la page d’accueil, pour plus tard."));}}];}
 var QL={day:{bg:"#efe9dc",ink:"#2a2620",orbA:"rgba(248,231,176,.7)",orbB:"rgba(184,134,47,.26)",orbC:"rgba(184,134,47,.05)",glow:"rgba(184,134,47,.14)",keyInk:"#2a2620",keyRim:"rgba(42,38,32,.30)",keyHover:"rgba(42,38,32,.06)",focus:"#8a6424",serif:"'Clavis Cormorant',Georgia,serif"},
-  wday:{bg:"#fbf6f8",ink:"#2a2226",orbA:"rgba(248,231,176,.7)",orbB:"rgba(184,134,47,.26)",orbC:"rgba(184,134,47,.05)",glow:"rgba(184,134,47,.14)",keyInk:"#2a2226",keyRim:"rgba(74,44,62,.26)",keyHover:"rgba(74,44,62,.06)",focus:"#7a416f",serif:"'Clavis Cormorant',Georgia,serif"},
+  wday:{bg:"#fbf6f8",ink:"#2a2226",orbA:"rgba(244,232,206,.75)",orbB:"rgba(190,156,92,.26)",orbC:"rgba(190,156,92,.05)",glow:"rgba(190,156,92,.14)",keyInk:"#2a2226",keyRim:"rgba(74,44,62,.26)",keyHover:"rgba(74,44,62,.06)",focus:"#7a416f",serif:"'Clavis Cormorant',Georgia,serif"},
   night:{bg:"#0b0b0d",ink:"#e8dfc8",orbA:"rgba(240,211,145,.45)",orbB:"rgba(227,189,105,.22)",orbC:"rgba(227,189,105,.05)",glow:"rgba(227,189,105,.12)",keyInk:"#e8dfc8",keyRim:"rgba(232,223,200,.28)",keyHover:"rgba(232,223,200,.08)",focus:"#e8dfc8",serif:"'Clavis Cormorant',Georgia,serif"},
-  anight:{bg:"#120e15",ink:"#f1ebf2",orbA:"rgba(240,211,145,.45)",orbB:"rgba(227,189,105,.22)",orbC:"rgba(227,189,105,.05)",glow:"rgba(227,189,105,.12)",keyInk:"#f1ebf2",keyRim:"rgba(220,200,232,.26)",keyHover:"rgba(220,200,232,.08)",focus:"#e4d2ee",serif:"'Clavis Cormorant',Georgia,serif"}};
+  anight:{bg:"#120e15",ink:"#f1ebf2",orbA:"rgba(240,226,196,.42)",orbB:"rgba(226,205,160,.22)",orbC:"rgba(226,205,160,.05)",glow:"rgba(226,205,160,.12)",keyInk:"#f1ebf2",keyRim:"rgba(220,200,232,.26)",keyHover:"rgba(220,200,232,.08)",focus:"#e4d2ee",serif:"'Clavis Cormorant',Georgia,serif"}};
 SP.init=function(){
   if(window.ThoughtCloud)try{TC=ThoughtCloud.create({app:"clavis",prefix:"clavis_tc_",lang:function(){return LV.lang();},fab:function(){return $("fab-thought");},
     list:function(){return box;},save:function(){try{localStorage.setItem(TCK,JSON.stringify(box));}catch(e){}},toast:function(m){LV.toast(m);},night:LV.night,
     calm:function(){return LV.S.motion!=="full";},quiet:function(){return !!(QS&&QS.isOpen())||!!$("door");},places:PLACES,
     placeholder:T("A thought, a tangent, something to look up later: let it go","Une pensée, une digression, quelque chose à chercher plus tard : laissez-la aller"),hotkey:true});}catch(e){console.error(e);}
   if(window.QuietScreen)try{QS=QuietScreen.create({id:"lvQuiet",night:LV.night,still:LV.still,tc:function(){return TC;},
-    /* build 126: on the Wisteria day the quiet screen stands on the day's white, not tan, and on the Aubergine night on aubergine; its
-       breathing circle keeps its gold, whose shade she is choosing (27 November 2026) */
+    /* build 126: on the Wisteria day the quiet screen stands on the day's white, not tan, and on the Aubergine night on aubergine; build 128:
+       its breathing circle is her Champagne gold (27 November 2026: "Day: Champagne gold · Night: Champagne") */
     look:{get day(){return (LV.S.tintDay||"wisteria")==="wisteria"?QL.wday:QL.day;},get night(){return (LV.S.tintNight||"aubergine")==="aubergine"?QL.anight:QL.night;}},
     hold:{toast:function(){return $("lv-toast");},replay:function(t){LV.toast(t);},after:function(){check();}}});}catch(e){console.error(e);}
   LV.tc=TC;LV.qs_=QS;fabs();clock();};
@@ -6496,7 +6615,7 @@ function all(){var out=[],n;
     body:T("Ask it to keep Clavis’s library safe. Installing Clavis as an app also helps.","Demandez-lui de protéger la bibliothèque de Clavis. Installer Clavis comme app aide aussi."),
     go:[T("Ask to keep it safe","Demander de le protéger"),function(){try{navigator.storage.persist().then(function(p){persisted=!!p;LV.toast(p?T("This browser will keep Clavis’s library even when space runs low.","Ce navigateur gardera la bibliothèque de Clavis même quand l’espace manque."):T("This browser decides for itself; installing Clavis as an app usually helps.","Ce navigateur décide lui-même ; installer Clavis comme app aide en général."));SP.bell(true);});}catch(e){}}]});
   var last=get("clavis_lastExport",0);
-  if(n>=10&&Date.now()-last>30*DAY)out.push({id:"backup",sig:Math.floor(n/10),title:T("Your library holds "+n+" things and no recent copy","Votre bibliothèque garde "+n+" éléments et aucune copie récente","Bibliyotèk ou kenbe "+n+" bagay e pa gen yon kopi resan"),
+  if(n>=10&&Date.now()-last>30*DAY&&(!LV.edAllows||LV.edAllows("backup")))out.push({id:"backup",sig:Math.floor(n/10),title:T("Your library holds "+n+" things and no recent copy","Votre bibliothèque garde "+n+" éléments et aucune copie récente","Bibliyotèk ou kenbe "+n+" bagay e pa gen yon kopi resan"),
     body:T("Export it to one file, to keep safe or to carry to another device.","Exportez-la en un fichier, pour la garder ou l’emporter sur un autre appareil."),
     go:[T("Export the library","Exporter la bibliothèque"),function(){LV.download("clavis-library-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify({clavis:1,items:LV.lib.items},null,1),"application/json");SP.bell(true);}]});
   var st=get(BK,{});
@@ -7363,7 +7482,7 @@ function paint(){if(!frame)return;var d=null;try{d=frame.contentDocument;}catch(
 function load(){return LV.res("fontes.html").then(function(html){
   var pre='<script>window.__APP_LANG__='+JSON.stringify(lang())+';<\/script>';
   return html.replace(/<head>/i,"<head>"+pre);});}
-function fill(){if(!frame)return;load().then(function(html){html=String(html).replace(/<head[^>]*>/i,function(m){return m+"<script>try{parent.__cvLock&&parent.__cvLock.shim(window)}catch(e){}<\/script>";});frame.srcdoc=html;},function(e){var m=$("fontes-oops");if(m)m.textContent=String(e.message||e);});}
+function fill(){if(!frame)return;load().then(function(html){html=String(html).replace(/<head[^>]*>/i,function(m){return m+"<script>try{parent.__cvEdition&&parent.__cvEdition.shim(window)}catch(e){}try{parent.__cvLock&&parent.__cvLock.shim(window)}catch(e){}<\/script>";});frame.srcdoc=html;},function(e){var m=$("fontes-oops");if(m)m.textContent=String(e.message||e);});}
 function frameReady(){paint();try{var w=frame.contentWindow;if(LV.editMenu)LV.editMenu(w);if(LV.dropdown&&LV.dropdown.install)LV.dropdown.install(w);
     /* Fontes's exports go out the way every file from Clavis goes: through the app on a Mac, a PC, a tablet or a phone */
     w.downloadText=function(text,name,done){name=String(name||"fontes.txt");
@@ -7485,6 +7604,112 @@ function start(){find();new MutationObserver(function(ms){ms.forEach(function(m)
   LV.on("settings",function(k){if(k==="lang")all();});}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 LV.panelsLang={scan:all};
+})();
+
+/* ---- edition_app.js ---- */
+/* CLAVIS · THE EDITIONS IN THE APP (build 128). Her words (26 November 2026): "I need a committee demo and public sample demo version of Clavis
+   as well for my portfolio and demonstrations for job applications and my doctoral applications as well."
+   What the Public sample and the Committee demo add to Clavis, as Carpe Diem's two demonstrations add to Carpe Diem: a mark at the foot of
+   the screen that names the copy, and opens its terms; the terms themselves, which a committee reads and accepts once, at its first opening,
+   and which close the copy for good after the date it was lent until, if it has one; a first visit that finds a small sample shelf of five
+   classic papers (their records as Crossref holds them, checked on 27 November 2026), each with a note that shows what to try; and, in the
+   Public sample, no export or import of a whole library (a committee keeps them, to take its visit away). Each edition keeps its own store
+   (src/edition.js). The full Clavis has none of this: here it stops at once. */
+(function(){
+"use strict";
+var LV=window.LV,E=LV.ED;
+LV.edAllows=function(what){if(!E)return true;if(what==="backup")return E.key!=="sample";return true;};
+if(!E)return;
+var T=LV.T,h=LV.h,$=LV.$;
+var COMMITTEE=E.key==="committee";
+function who(){return E.who?T(E.who.en,E.who.fr,E.who.ht):"";}
+function longDate(iso){try{return LV.date(new Date(iso+"T12:00:00"),{day:"numeric",month:"long",year:"numeric"});}catch(e){return iso;}}
+var ENDED=!!(E.until&&Date.now()>new Date(E.until+"T23:59:59").getTime());
+var TERMS_KEY="clavis_ed_terms";
+
+/* ---------- the mark at the foot of the screen ---------- */
+function markText(){return COMMITTEE?T("Evaluation copy","Copie d’évaluation","Kopi pou evalyasyon")+(who()?T(" · for "," · pour "," · pou ")+who():"")+(E.copy?" · "+E.copy:"")
+  :T("Public sample · © 2026 Yannie D. Forest · All rights reserved","Échantillon public · © 2026 Yannie D. Forest · Tous droits réservés","Echantiyon piblik · © 2026 Yannie D. Forest · Tout dwa rezève");}
+function mark(){if($("cv-ed-mark"))return;
+  var m=h("button.cv-ed-mark",{id:"cv-ed-mark",type:"button","data-tip":T("The terms of this copy","Les conditions de cette copie","Kondisyon kopi sa a"),on:{click:function(){terms(false);}}},markText());
+  document.body.appendChild(m);
+  LV.on("settings",function(k){if(k==="lang")m.textContent=markText();});}
+
+/* ---------- the terms ---------- */
+function terms(first){var old=$("cv-ed-terms");if(old)old.remove();
+  var lines=[];
+  if(ENDED)lines.push(h("p",{text:T("Its permission ended on ","Son autorisation a pris fin le ","Otorizasyon li te fini ")+longDate(E.until)+T(". To ask for further access, please write to the author.",". Pour demander un nouvel accès, veuillez écrire à l’auteur.",". Pou mande plis aksè, tanpri ekri otè a.")}));
+  else{
+    lines.push(h("p",{text:T("Clavis is the sole original work of Yannie D. Forest, who holds every right to it. © 2026 Yannie D. Forest. All rights reserved.",
+      "Clavis est l’œuvre originale de Yannie D. Forest, seule titulaire de tous les droits. © 2026 Yannie D. Forest. Tous droits réservés.",
+      "Clavis se travay orijinal Yannie D. Forest sèlman, li menm ki gen tout dwa sou li. © 2026 Yannie D. Forest. Tout dwa rezève.")}));
+    lines.push(h("p",{text:COMMITTEE?T("This copy may be opened and tried by the panel it is lent to, for one purpose: to assess Clavis. No other licence is granted.",
+        "Cette copie peut être ouverte et essayée par le comité auquel elle est prêtée, dans un seul but : évaluer Clavis. Aucune autre licence n’est accordée.",
+        "Komite yo prete kopi sa a ka louvri l epi eseye l pou yon sèl rezon: pou evalye Clavis. Pa gen okenn lòt lisans.")
+      :T("This sample may be tried here, for one purpose: to see what Clavis does. No other licence is granted.",
+        "Cet échantillon peut être essayé ici, dans un seul but : voir ce que fait Clavis. Aucune autre licence n’est accordée.",
+        "Ou ka eseye echantiyon sa a isit la pou yon sèl rezon: pou wè sa Clavis fè. Pa gen okenn lòt lisans.")}));
+    lines.push(h("ul",null,[
+      h("li",{text:T("Do not copy, share, publish or pass on this copy, or any part of it.","Ne copiez, ne partagez, ne publiez ni ne transmettez cette copie, ni aucune de ses parties.","Pa kopye, pa pataje, pa pibliye ni pa pase kopi sa a bay lòt moun, ni okenn pati ladan l.")}),
+      h("li",{text:T("Do not change it, take it apart, study its code to reuse it, or use it to make any other work.","Ne la modifiez pas, ne la démontez pas, n’étudiez pas son code pour le réutiliser, et ne vous en servez pas pour créer une autre œuvre.","Pa chanje l, pa demonte l, pa etidye kòd li pou reyitilize l, ni pa sèvi avè l pou fè okenn lòt travay.")}),
+      h("li",{text:T("The permission ends whenever the author says so","L’autorisation prend fin dès que l’auteur le dit","Otorizasyon an fini nenpòt lè otè a di sa")+(E.until?T(", and in any case on ",", et en tout cas le ",", e kanmenm ")+longDate(E.until):"")+"."})]));
+    lines.push(h("p.cv-ed-small",{text:T("What you search, keep or write here stays on this device: Clavis sends nothing about you anywhere, and asks the public sources only what you search for. Copies are marked, so each can be traced to the one it was lent to.",
+      "Ce que vous cherchez, gardez ou écrivez ici reste sur cet appareil : Clavis n’envoie rien sur vous nulle part, et ne demande aux sources publiques que ce que vous cherchez. Les copies sont marquées, si bien que chacune peut être rattachée à qui elle a été prêtée.",
+      "Sa ou chèche, sa ou kenbe oswa sa ou ekri isit la rete sou aparèy sa a: Clavis pa voye anyen sou ou okenn kote, e li mande sous piblik yo sèlman sa w ap chèche. Kopi yo make, konsa yo ka konnen pou ki moun chak kopi te prete.")}));}
+  var title=ENDED?T("This evaluation copy has ended","Cette copie d’évaluation a pris fin","Kopi pou evalyasyon sa a fini"):COMMITTEE?T("An evaluation copy of Clavis","Une copie d’évaluation de Clavis","Yon kopi Clavis pou evalyasyon"):T("Clavis, public sample","Clavis, échantillon public","Clavis, echantiyon piblik");
+  var sub=COMMITTEE?(who()?T("Lent to ","Prêtée à ","Prete bay ")+who()+T(" for evaluation"," pour évaluation"," pou evalyasyon"):T("Lent to a committee for evaluation","Prêtée à un comité pour évaluation","Prete bay yon komite pou evalyasyon"))+(E.copy?" · "+E.copy:"")
+    :T("A public sample of Clavis","Un échantillon public de Clavis","Yon echantiyon piblik Clavis");
+  var key=null;
+  if(!ENDED)key=LV.ui.key(first?T("I understand","Je comprends","Mwen konprann"):T("Close","Fermer","Fèmen"),function(){if(first){try{localStorage.setItem(TERMS_KEY,String(Date.now()));}catch(e){}}w.remove();},"primary",{id:"cv-ed-ok"});
+  var card=h("div.cv-ed-card",{role:"dialog","aria-modal":"true","aria-labelledby":"cv-ed-t"},[h("h2",{id:"cv-ed-t",text:title}),h("p.cv-ed-sub",{text:sub})].concat(lines,[key?h("div.cv-ed-keys",null,key):null]));
+  var w=h("div.cv-ed-wrap"+(ENDED?".cv-ed-ended":""),{id:"cv-ed-terms"},card);
+  if(!first&&!ENDED)w.addEventListener("click",function(e){if(e.target===w)w.remove();});
+  w.addEventListener("keydown",function(e){if(e.key==="Escape"&&!first&&!ENDED){e.preventDefault();w.remove();}});
+  document.body.appendChild(w);setTimeout(function(){if(key)key.focus();},30);}
+
+/* ---------- the first visit: the sample shelf ---------- */
+/* five classic papers, their records as Crossref holds them (checked 27 November 2026): metadata only, made into library items by Clavis's
+   own code, exactly as if they had been found and kept */
+var SAMPLE=[
+ {DOI:"10.1126/science.122.3159.108",title:["Citation Indexes for Science"],author:[{given:"Eugene",family:"Garfield"}],issued:{"date-parts":[[1955,7,15]]},
+  "container-title":["Science"],type:"journal-article",ISSN:["0036-8075"],volume:"122",issue:"3159",page:"108-111",publisher:"American Association for the Advancement of Science (AAAS)",
+  note:["A sample note: the idea behind citation counts. Press Cite to see this paper in APA, MLA, Chicago, Harvard or IEEE.",
+    "Une note d’exemple : l’idée derrière le décompte des citations. Appuyez sur Citer pour voir ce travail en APA, MLA, Chicago, Harvard ou IEEE.",
+    "Yon nòt egzanp: lide ki dèyè konte sitasyon yo. Peze Site pou wè travay sa a an APA, MLA, Chicago, Harvard oswa IEEE."]},
+ {DOI:"10.1016/S0169-7552(98)00110-X",title:["The anatomy of a large-scale hypertextual Web search engine"],author:[{given:"Sergey",family:"Brin"},{given:"Lawrence",family:"Page"}],issued:{"date-parts":[[1998,4]]},
+  "container-title":["Computer Networks and ISDN Systems"],type:"journal-article",ISSN:["0169-7552"],volume:"30",issue:"1-7",page:"107-117",publisher:"Elsevier BV",
+  note:["A sample note: what you keep can be searched with no connection. Try searching your library for “hypertextual”.",
+    "Une note d’exemple : ce que vous gardez se cherche sans connexion. Cherchez « hypertextual » dans votre bibliothèque.",
+    "Yon nòt egzanp: sa ou kenbe ka chèche san koneksyon. Eseye chèche « hypertextual » nan bibliyotèk ou."]},
+ {DOI:"10.1002/j.1538-7305.1948.tb01338.x",title:["A Mathematical Theory of Communication"],author:[{given:"C. E.",family:"Shannon"}],issued:{"date-parts":[[1948,7]]},
+  "container-title":["Bell System Technical Journal"],type:"journal-article",ISSN:["0005-8580"],volume:"27",issue:"3",page:"379-423",publisher:"Institute of Electrical and Electronics Engineers (IEEE)",
+  note:["A sample note: from Cite, add a paper to Fontes, and export BibTeX or RIS for your reference manager.",
+    "Une note d’exemple : depuis Citer, ajoutez un travail à Fontes, et exportez du BibTeX ou du RIS pour votre gestionnaire de références.",
+    "Yon nòt egzanp: depi Site, ajoute yon travay nan Fontes, epi ekspòte BibTeX oswa RIS pou jesyonè referans ou."]},
+ {DOI:"10.1126/science.162.3859.1243",title:["The Tragedy of the Commons"],author:[{given:"Garrett",family:"Hardin"}],issued:{"date-parts":[[1968,12,13]]},
+  "container-title":["Science"],type:"journal-article",ISSN:["0036-8075"],volume:"162",issue:"3859",page:"1243-1248",publisher:"American Association for the Advancement of Science (AAAS)",
+  note:["A sample note: move a paper to a shelf of your own, write your notes here, or remove it. Nothing on this shelf is fixed.",
+    "Une note d’exemple : rangez un travail sur une étagère à vous, écrivez vos notes ici, ou retirez-le. Rien sur cette étagère n’est figé.",
+    "Yon nòt egzanp: mete yon travay sou yon etajè pa w, ekri nòt ou isit la, oswa retire l. Anyen sou etajè sa a pa fiks."]},
+ {DOI:"10.1086/225469",title:["The Strength of Weak Ties"],author:[{given:"Mark S.",family:"Granovetter"}],issued:{"date-parts":[[1973,5]]},
+  "container-title":["American Journal of Sociology"],type:"journal-article",ISSN:["0002-9602"],volume:"78",issue:"6",page:"1360-1380",publisher:"University of Chicago Press",
+  note:["A sample note: these five papers are a sample, kept only on this device. Search for anything to add your own.",
+    "Une note d’exemple : ces cinq travaux sont un exemple, gardé seulement sur cet appareil. Cherchez ce que vous voulez pour ajouter les vôtres.",
+    "Yon nòt egzanp: senk travay sa yo se yon egzanp, ki kenbe sèlman sou aparèy sa a. Chèche nenpòt bagay pou ajoute pa w."]}];
+var SEEDED="clavis_ed_seeded",seeding=false;
+function seed(){if(seeding)return;seeding=true;var done=null;try{done=localStorage.getItem(SEEDED);}catch(e){return;}if(done)return;
+  if(LV.lib.items.length){try{localStorage.setItem(SEEDED,"1");}catch(e){}return;}
+  var S=LV.scholar,shelf=T("Sample shelf","Étagère d’exemple","Etajè egzanp"),at=Date.now();
+  var jobs=SAMPLE.map(function(w,i){var x=S.fromCrossref(w);x.id="p:doi:"+x.doi;x.srcs=["crossref"];if(S.vet)S.vet(x);
+    var it=LV.lib.fromResult(x,"");it.shelf=shelf;it.note=T(w.note[0],w.note[1],w.note[2]);it.at=at-i*60000;it.sample=1;return LV.lib.put(it);});
+  Promise.all(jobs).then(function(){try{localStorage.setItem(SEEDED,"1");}catch(e){}},function(){});}
+LV.on("library",function(){if(LV.lib.loaded)seed();});
+
+/* ---------- the edition's place in the page ---------- */
+function start(){mark();
+  var seen=null;try{seen=localStorage.getItem(TERMS_KEY);}catch(e){}
+  if(ENDED)terms(false);else if(COMMITTEE&&!seen)terms(true);}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
 
 /* ---- app.js ---- */

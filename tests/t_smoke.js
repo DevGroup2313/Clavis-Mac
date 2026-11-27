@@ -58,7 +58,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     ok(/#net:1/.test(vis) && /#bar-menu:1/.test(vis) && /#bar-library:0/.test(vis) && /#bar-travel:0/.test(vis) && /#bar-display:0/.test(vis), 'only Online, the fold key and the Menu stand on it (' + vis + ')');
     await p.click('#bar-menu'); await p.waitForSelector('.sheet .mn');
     const rows = await p.$$eval('.sheet .mn .mn-row b', l => l.map(e => e.textContent).join('|'));
-    ok(rows === 'Your library|Fontes|Travel|History|Display and settings|Guided tour|About Clavis', 'the Menu holds every room, in the bar’s order: ' + rows);
+    ok(rows === 'Display and settings|Your library|Fontes|Travel|History|Guided tour|About Clavis', 'the Menu holds every room, Display and settings first: ' + rows);
     await shot('26-menu');
     await p.click('#mn-travel'); await p.waitForSelector('#tv-out', { timeout: 6000 });
     ok(true, 'the Menu’s Travel opens Travel');
@@ -418,6 +418,25 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
       ok(x && /^cvSway[MHB]$/.test(x.sway) && x.persp === 'none', k + ': the family sway carries its own depth, so the browser draws it sharp (' + (x && x.sway) + ')'); });
     ok(v.card[0] >= 600 && v.fits, 'the door is wide and holds everything on one screen (' + v.card.join('×') + ')');
     await c3.close();
+  });
+  /* build 128: her gold (27 November 2026, "Day: Champagne gold · Night: Champagne") is the thread, and the Menu's rows lie flat until the
+     pointer lifts them ("it should be flat and have the popped out 3D lifted effect upon hover") */
+  await step('build 128: Champagne gold by day and by night, and the Menu flat until hovered', async () => {
+    for (const scheme of ['light', 'dark']) {
+      const c4 = await b.newContext({ viewport: { width: 1280, height: 820 }, colorScheme: scheme }); await mock.install(c4);
+      await c4.addInitScript(() => { try { if (!localStorage.getItem('clavis_settings')) localStorage.setItem('clavis_settings', JSON.stringify({ door: false })); } catch (e) {} });
+      const q = await c4.newPage(); await q.goto(URL0, { waitUntil: 'load' }); await q.waitForFunction(() => window.__cvReady === true, null, { timeout: 30000 });
+      const want = scheme === 'light' ? '190, 156, 92' : '226, 205, 160';
+      const g = await q.evaluate(() => ({ bar: getComputedStyle(document.querySelector('.bar')).backgroundImage, rl: getComputedStyle(document.querySelector('.icard .rl')).backgroundImage,
+        plate: getComputedStyle(document.querySelector('.dfront .plate')).borderTopColor }));
+      ok(g.bar.includes(want) && g.rl.includes(want) && g.plate.includes(want), (scheme === 'light' ? 'by day' : 'by night') + ', the bar’s line, the folders’ rule and the A to Z plate are Champagne (' + want + ')');
+      await q.click('#bar-menu'); await q.waitForSelector('.sheet .mn'); await q.waitForTimeout(700);
+      const rest = await q.$eval('#mn-history', e => getComputedStyle(e).boxShadow + '|' + getComputedStyle(e).transform);
+      const t = await (await q.$('#mn-travel')).boundingBox(); await q.mouse.move(t.x + t.width / 2, t.y + t.height / 2); await q.waitForTimeout(450);
+      const up = await q.$eval('#mn-travel', e => getComputedStyle(e).transform);
+      ok(rest === 'none|none' && /matrix\(1, 0, 0, 1, 0, -2\)/.test(up), 'the Menu’s rows lie flat at rest and lift 2 px under the pointer (' + rest + ' → ' + up + ')');
+      await c4.close();
+    }
   });
   await step('travel: compare fares, book with the airline, trains, when to book, the fare diary', async () => {
     await p.goto(URL0 + '#/travel?from=LHR&to=PAP&dep=2027-02-06&ret=2027-02-20', { waitUntil: 'load' }); await p.waitForSelector('#tv-out .tv-link', { timeout: 10000 });
