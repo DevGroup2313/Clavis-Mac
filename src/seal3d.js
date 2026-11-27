@@ -28,10 +28,21 @@ function layer(k){return h("img.s3-l.s3-"+k,{src:src(k),alt:"",draggable:"false"
    over it. Its four pictures are decoded first and shown together, so it never builds up layer by layer: a seal is held out of sight
    only until its layers are ready (once per look, day or night; a moment at most), then stands whole. */
 var READY={};
-function whole(w){var imgs=[].slice.call(w.querySelectorAll("img.s3-l")),key=imgs.map(function(i){return i.src.length+":"+i.src.slice(-24);}).join("|");
-  if(READY[key]||!imgs.length)return;w.classList.add("s3-wait");
+/* build 126. Her words (27 November 2026): "Clavis' logo still layers on on both the introduction door and the app's header. I want you to fix
+   that and also remove the blur on the logo, it is still there on the app." The astrolabe is drawn, not pictured: its four parts now lie in
+   one plane with no soft shadows (src/clavis.css, build 126), so the page paints it in one piece, sharp. It is held out of sight only
+   while the typeface of its hours is made ready (the first time, a moment at most), so its numerals never change under the eye; the
+   wait for pictures is kept for a seal drawn from pictures. */
+function whole(w){var imgs=[].slice.call(w.querySelectorAll("img.s3-l"));
+  var key=imgs.length?imgs.map(function(i){return i.src.length+":"+i.src.slice(-24);}).join("|"):"drawn:"+(w.__opt||"");
+  if(READY[key])return;
+  var waits=imgs.map(function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve();});
+  if(!imgs.length&&document.fonts&&document.fonts.load){try{waits.push(document.fonts.load('700 12px "Clavis Cinzel"').catch(function(){}));}catch(e){}}
+  if(!waits.length){READY[key]=true;return;}
+  if(document.fonts&&document.fonts.check){try{if(!imgs.length&&document.fonts.check('700 12px "Clavis Cinzel"')){READY[key]=true;return;}}catch(e){}}
+  w.classList.add("s3-wait");
   var done=false;function show(){if(done)return;done=true;READY[key]=true;w.classList.remove("s3-wait");}
-  Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve();})).then(show,show);setTimeout(show,700);}
+  Promise.all(waits).then(show,show);setTimeout(show,700);}
 
 /* the flourishes, as Ingenium's Home seal plays them (R175, r290's SFL): the same frames, the same timings, the same easings; the
    ring is Clavis's plate with its name and its rays, the star is the key with its star, the heart is the star in the key's bow */
@@ -87,6 +98,9 @@ UI.seal=function(cls){cls=cls||"seal-mini";
   var idle=h("span.s3-idle",null,[h("span.s3-cast",{"aria-hidden":"true"}),ring,turn]);
   var tilt=h("span.s3-tilt",null,[idle]);
   w.appendChild(h("span.s3-glow",{"aria-hidden":"true"}));w.appendChild(h("span.s3-fx",null,tilt));w.appendChild(h("span.s3-stamp",{"aria-hidden":"true"}));
+  /* build 110 preview: the seal can wear one of the options in src/seal_options.js, chosen in Display (build 126: drawn before it is
+     shown, so the pictures it replaces are never waited for) */
+  if(LV.S.seal&&LV.S.seal!=="coin"&&LV.dressSeal)LV.dressSeal(w,LV.S.seal);
   whole(w);
   /* the tilt follows the pointer anywhere over the card or page the seal stands on, never more than 12 degrees */
   var raf=0,tx=0,ty=0;
@@ -95,8 +109,6 @@ UI.seal=function(cls){cls=cls||"seal-mini";
   function apply(){raf=0;w.style.setProperty("--ry",(tx*8).toFixed(2)+"deg");w.style.setProperty("--rx",(-ty*8).toFixed(2)+"deg");w.classList.add("s3-live");}
   function leave(){w.classList.remove("s3-live");w.style.removeProperty("--rx");w.style.removeProperty("--ry");}
   setTimeout(function(){var zone=w.closest(".door-card,.home,.sheet")||w;zone.addEventListener("pointermove",move);zone.addEventListener("pointerleave",leave);},0);
-  /* build 110 preview: the seal can wear one of the options in src/seal_options.js, chosen in Display */
-  if(LV.S.seal&&LV.S.seal!=="coin"&&LV.dressSeal)LV.dressSeal(w,LV.S.seal);
   wire(w);
   return w;};
 /* build 108: a card leans a little toward the pointer, as the family's cards do (Home's two); clavis.css lifts it */

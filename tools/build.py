@@ -130,8 +130,8 @@ def build():
     seals += "window.CV_EMOJI=" + json.dumps({k: uri(os.path.join(emo_dir, v), "image/svg+xml") for k, v in emo.items()}) + ";"
     # build 124: when the settings are sealed (a profile on this device), the page dresses itself from the plain look the lock keeps
     early = r"""(function(){try{var ls=localStorage,raw=ls.getItem("clavis_settings")||"{}",s={};try{s=JSON.parse(/^CV1/.test(raw)?(ls.getItem("clavis_look")||"{}"):raw)||{};}catch(e){s={};}
-var r=document.documentElement,d=s.dress||"auto";
-if(d==="auto"){var sd=ls.getItem("clavis_sysdark");d=sd==="1"?"night":sd==="0"?"day":window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day";}r.setAttribute("data-dress",d);
+var r=document.documentElement,d=s.dressHold?"auto":(s.dress||"auto");
+if(d==="auto"){var sd=ls.getItem("clavis_sysdark");d=sd==="1"||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"night":"day";}r.setAttribute("data-dress",d);
 ["depth","text","gap","font","motion"].forEach(function(k){if(s[k])r.setAttribute("data-"+k,s[k]);});
 r.setAttribute("data-paper",s.paper==="pearl"?"pearl":"ivory");r.setAttribute("data-tint-day",s.tintDay||"wisteria");r.setAttribute("data-tint-night",s.tintNight||"aubergine");if(s.lang)r.lang=s.lang;}catch(e){}})();"""
     # build 106: the page names no file it does not carry. Its web manifest and its home-screen icon live beside it only on the website

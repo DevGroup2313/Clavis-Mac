@@ -10,7 +10,7 @@
 var LV=window.LV,T=LV.T,h=LV.h,$=LV.$,UI=LV.ui;
 var F=LV.fontes={},KEY="fontes_sources";
 /* the tokens the room borrows from Clavis, so that its keys, lists and paper are Clavis's own in every dress */
-var TOKENS=["--bg","--bg-2","--paper","--paper-2","--paper-3","--ink","--ink-2","--ink-3","--gold","--gold-hi","--gold-ink","--gold-soft","--hair","--hair-2",
+var TOKENS=["--q-rim","--q-rim-on","--q-ring","--n-rim","--n-rim3","--act-a","--act-b","--act-press","--sep","--bg","--bg-2","--paper","--paper-2","--paper-3","--ink","--ink-2","--ink-3","--gold","--gold-hi","--gold-ink","--gold-soft","--hair","--hair-2",
   "--key-face","--key-line","--key-lip","--key-in","--key-drop","--key-drop-hi","--prim-face","--prim-line","--prim-lip","--on-prim","--accent","--accent-edge","--accent-soft","--accent-softer",
   "--sans","--serif","--fam","--dur","--spring"];
 function tokens(){var cs=getComputedStyle(document.documentElement),s=":root{";TOKENS.forEach(function(k){var v=cs.getPropertyValue(k);if(v)s+=k+":"+v.trim()+";";});return s+"}";}
@@ -31,7 +31,7 @@ var RULES=[
  ["input::placeholder, textarea::placeholder","color:var(--ink-3) !important;opacity:1"],
  ["input:focus, textarea:focus","outline:2px solid var(--gold) !important;outline-offset:1px !important;border-color:var(--gold) !important"],
  [".wrap button, button","font-family:var(--sans) !important;border-radius:999px !important;border:1px solid var(--key-line) !important;background:var(--key-face) !important;color:var(--ink) !important;box-shadow:0 1.5px 0 var(--key-lip),var(--key-drop),var(--key-in) !important;transition:border-color .15s ease,box-shadow .15s ease !important;transform:none !important;text-shadow:none !important"],
- [".wrap button:hover, button:hover","border-color:rgba(184,134,47,.55) !important;box-shadow:0 1.5px 0 var(--key-lip),var(--key-drop-hi),var(--key-in) !important;transform:none !important"],
+ [".wrap button:hover, button:hover","border-color:var(--q-rim,rgba(184,134,47,.55)) !important;box-shadow:0 1.5px 0 var(--key-lip),var(--key-drop-hi),var(--key-in) !important;transform:none !important"],
  [".wrap button:active, button:active","transform:translateY(1px) !important;box-shadow:0 .5px 0 var(--key-lip),var(--key-in) !important"],
  ["#addBtn, #compileBtn","background:var(--prim-face) !important;color:var(--on-prim) !important;border-color:var(--prim-line) !important;box-shadow:0 1.5px 0 var(--prim-lip),var(--key-drop) !important"],
  ["a","color:var(--gold-ink) !important"],

@@ -49,14 +49,19 @@ var TC=null,QS=null;
 function PLACES(){return [
   {key:"search",label:T("🔎 Search it now","🔎 Le chercher maintenant"),word:T("a search","une recherche"),run:function(it){UI.submit(it.t);}},
   {key:"later",label:T("🕘 Search it later","🕘 À chercher plus tard"),word:T("the list for later","la liste pour plus tard"),run:function(it){LV.later.add({q:it.t.slice(0,300),from:"thought"});LV.toast(T("It waits on the home page, for later.","Elle attend sur la page d’accueil, pour plus tard."));}}];}
+var QL={day:{bg:"#efe9dc",ink:"#2a2620",orbA:"rgba(248,231,176,.7)",orbB:"rgba(184,134,47,.26)",orbC:"rgba(184,134,47,.05)",glow:"rgba(184,134,47,.14)",keyInk:"#2a2620",keyRim:"rgba(42,38,32,.30)",keyHover:"rgba(42,38,32,.06)",focus:"#8a6424",serif:"'Clavis Cormorant',Georgia,serif"},
+  wday:{bg:"#fbf6f8",ink:"#2a2226",orbA:"rgba(248,231,176,.7)",orbB:"rgba(184,134,47,.26)",orbC:"rgba(184,134,47,.05)",glow:"rgba(184,134,47,.14)",keyInk:"#2a2226",keyRim:"rgba(74,44,62,.26)",keyHover:"rgba(74,44,62,.06)",focus:"#7a416f",serif:"'Clavis Cormorant',Georgia,serif"},
+  night:{bg:"#0b0b0d",ink:"#e8dfc8",orbA:"rgba(240,211,145,.45)",orbB:"rgba(227,189,105,.22)",orbC:"rgba(227,189,105,.05)",glow:"rgba(227,189,105,.12)",keyInk:"#e8dfc8",keyRim:"rgba(232,223,200,.28)",keyHover:"rgba(232,223,200,.08)",focus:"#e8dfc8",serif:"'Clavis Cormorant',Georgia,serif"},
+  anight:{bg:"#120e15",ink:"#f1ebf2",orbA:"rgba(240,211,145,.45)",orbB:"rgba(227,189,105,.22)",orbC:"rgba(227,189,105,.05)",glow:"rgba(227,189,105,.12)",keyInk:"#f1ebf2",keyRim:"rgba(220,200,232,.26)",keyHover:"rgba(220,200,232,.08)",focus:"#e4d2ee",serif:"'Clavis Cormorant',Georgia,serif"}};
 SP.init=function(){
   if(window.ThoughtCloud)try{TC=ThoughtCloud.create({app:"clavis",prefix:"clavis_tc_",lang:function(){return LV.lang();},fab:function(){return $("fab-thought");},
     list:function(){return box;},save:function(){try{localStorage.setItem(TCK,JSON.stringify(box));}catch(e){}},toast:function(m){LV.toast(m);},night:LV.night,
     calm:function(){return LV.S.motion!=="full";},quiet:function(){return !!(QS&&QS.isOpen())||!!$("door");},places:PLACES,
     placeholder:T("A thought, a tangent, something to look up later: let it go","Une pensée, une digression, quelque chose à chercher plus tard : laissez-la aller"),hotkey:true});}catch(e){console.error(e);}
   if(window.QuietScreen)try{QS=QuietScreen.create({id:"lvQuiet",night:LV.night,still:LV.still,tc:function(){return TC;},
-    look:{day:{bg:"#efe9dc",ink:"#2a2620",orbA:"rgba(248,231,176,.7)",orbB:"rgba(184,134,47,.26)",orbC:"rgba(184,134,47,.05)",glow:"rgba(184,134,47,.14)",keyInk:"#2a2620",keyRim:"rgba(42,38,32,.30)",keyHover:"rgba(42,38,32,.06)",focus:"#8a6424",serif:"'Clavis Cormorant',Georgia,serif"},
-      night:{bg:"#0b0b0d",ink:"#e8dfc8",orbA:"rgba(240,211,145,.45)",orbB:"rgba(227,189,105,.22)",orbC:"rgba(227,189,105,.05)",glow:"rgba(227,189,105,.12)",keyInk:"#e8dfc8",keyRim:"rgba(232,223,200,.28)",keyHover:"rgba(232,223,200,.08)",focus:"#e8dfc8",serif:"'Clavis Cormorant',Georgia,serif"}},
+    /* build 126: on the Wisteria day the quiet screen stands on the day's white, not tan, and on the Aubergine night on aubergine; its
+       breathing circle keeps its gold, whose shade she is choosing (27 November 2026) */
+    look:{get day(){return (LV.S.tintDay||"wisteria")==="wisteria"?QL.wday:QL.day;},get night(){return (LV.S.tintNight||"aubergine")==="aubergine"?QL.anight:QL.night;}},
     hold:{toast:function(){return $("lv-toast");},replay:function(t){LV.toast(t);},after:function(){check();}}});}catch(e){console.error(e);}
   LV.tc=TC;LV.qs_=QS;fabs();clock();};
 SP.quiet=function(){if(QS)QS.open();};
@@ -79,7 +84,7 @@ function fabs(){var f=$("fabs");LV.clear(f);var tucked=false;try{tucked=localSto
   col.appendChild(fab("fab-bell","🔔",T("Notifications & reminders","Notifications et rappels"),function(){SP.bell&&SP.bell();},[h("span.fab-n#fab-bell-n",{"aria-hidden":"true"})]));
   col.appendChild(fab("fab-quiet","🌿",T("Quiet screen","Écran calme"),SP.quiet));
   col.appendChild(fab("fab-thought","💭",T("Catch a thought (Ctrl and full stop)","Noter une pensée (Ctrl et point)")));
-  col.appendChild(fab("fab-dress",LV.night()?"☀️":"🌙",LV.night()?T("Day","Jour"):T("Night","Nuit"),function(){LV.set("dress",LV.night()?"day":"night");}));
+  col.appendChild(fab("fab-dress",LV.night()?"☀️":"🌙",LV.night()?T("Day","Jour"):T("Night","Nuit"),function(){if(LV.flipDress)LV.flipDress();else LV.set("dress",LV.night()?"day":"night");}));  /* build 126: Auto is kept (LV.flipDress) */
   col.appendChild(fab("fab-clock","⏳",T("The Clepsydra: focus clock and the minutes of this search","La Clepsydre : minuteur de concentration et minutes de cette recherche"),function(){SP.clockSheet();},[h("span.clock#fab-clock-n")]));
   col.appendChild(fab("fab-notes","🗒️",T("Schedae: sticky notes","Schedae : notes autocollantes","Schedae: ti nòt"),function(){LV.schedae&&LV.schedae.toggle();},[h("span.fab-n#fab-notes-n",{"aria-hidden":"true"})]));
   var th=$("fab-thought");if(th)th.title=T("Catch a thought · Ctrl+.","Noter une pensée · Ctrl+.");

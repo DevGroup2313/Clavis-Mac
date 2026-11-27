@@ -2,13 +2,13 @@
 <!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. No copying, adaptation,
      redistribution, reverse engineering or commercial use without the author's written permission. The parts carried
      inside under their own licences (WordNet, SCOWL, citeproc-js, the CSL styles, PDF.js and the fonts) keep them; see
-     the vendor and fonts folders. Build c92689af00. -->
+     the vendor and fonts folders. Build 360af46155. -->
 <html lang="en" data-dress="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Clavis</title>
-<meta name="version" content="125">
+<meta name="version" content="126">
 <meta name="description" content="Clavis, the Offline Project's search engine: the open web and the scholarly record online, everything you keep offline. No AI, no adverts, no tracking.">
 <meta name="theme-color" content="#f5f2ea">
 <meta name="color-scheme" content="light dark">
@@ -18,8 +18,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Clavis">
 <script>(function(){try{var ls=localStorage,raw=ls.getItem("clavis_settings")||"{}",s={};try{s=JSON.parse(/^CV1/.test(raw)?(ls.getItem("clavis_look")||"{}"):raw)||{};}catch(e){s={};}
-var r=document.documentElement,d=s.dress||"auto";
-if(d==="auto"){var sd=ls.getItem("clavis_sysdark");d=sd==="1"?"night":sd==="0"?"day":window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day";}r.setAttribute("data-dress",d);
+var r=document.documentElement,d=s.dressHold?"auto":(s.dress||"auto");
+if(d==="auto"){var sd=ls.getItem("clavis_sysdark");d=sd==="1"||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"night":"day";}r.setAttribute("data-dress",d);
 ["depth","text","gap","font","motion"].forEach(function(k){if(s[k])r.setAttribute("data-"+k,s[k]);});
 r.setAttribute("data-paper",s.paper==="pearl"?"pearl":"ivory");r.setAttribute("data-tint-day",s.tintDay||"wisteria");r.setAttribute("data-tint-night",s.tintNight||"aubergine");if(s.lang)r.lang=s.lang;}catch(e){}})();</script>
 <script id="cv-lock">/* CLAVIS · THE LOCK (build 124): Ingenium's sign-in, its sealing and its recovery, in Clavis.
@@ -143,7 +143,7 @@ function sealAsync(aad,text){var u8=TE.encode(text);
   var p=(GZ&&u8.length>GZ_MIN)?gz(u8).then(function(z){return {b:z,g:"g"};},function(){return {b:u8,g:""};}):Promise.resolve({b:u8,g:""});
   return p.then(function(x){var iv=rnd(12);return enc(K.key,iv,aad,x.b).then(function(ct){return "CV1"+x.g+"."+b64e(iv)+"."+b64e(ct);});});}
 /* the look of the door, kept plain: only how it looks and in which language it speaks, never what is searched or kept */
-function saveLook(v){try{var s=JSON.parse(v);if(s&&typeof s==="object"){var o={};["dress","lang","tintDay","tintNight","text","gap","font","motion","depth","paper"].forEach(function(k){if(s[k]!=null)o[k]=s[k];});s0(LOOKK,JSON.stringify(o));}}catch(e){}}
+function saveLook(v){try{var s=JSON.parse(v);if(s&&typeof s==="object"){var o={};["dress","dressHold","lang","tintDay","tintNight","text","gap","font","motion","depth","paper"].forEach(function(k){if(s[k]!=null)o[k]=s[k];});s0(LOOKK,JSON.stringify(o));}}catch(e){}}
 /* the window's store (and the store of a frame of the same page, as Fontes's) answers with the open values while signed in */
 function shim(win){var sp,ls;try{sp=win.Storage.prototype;ls=win.localStorage;}catch(e){return;}if(!sp||sp.__cv)return;
   var g=sp.getItem,s=sp.setItem,r=sp.removeItem;
@@ -698,9 +698,9 @@ html[data-dress="night"] .home .strap{color:var(--gold)}
 .qform{width:min(760px,100%);position:relative}
 .qbox{display:flex;align-items:center;gap:.35rem;padding:.3rem .3rem .3rem 1.15rem;border-radius:999px;background:var(--paper);border:1px solid var(--key-line);
   box-shadow:0 1px 2px rgba(var(--fam),.05),0 10px 28px -16px rgba(var(--fam),.42);transition:box-shadow .2s ease,border-color .2s ease,transform .35s cubic-bezier(.34,1.45,.64,1)}
-.qbox:hover{transform:translateY(-1px);border-color:rgba(184,134,47,.5);box-shadow:0 2px 4px rgba(var(--fam),.07),0 16px 34px -16px rgba(var(--fam),.48)}  /* build 108: the search lifts a little */
+.qbox:hover{transform:translateY(-1px);border-color:var(--q-rim,rgba(184,134,47,.5));box-shadow:0 2px 4px rgba(var(--fam),.07),0 16px 34px -16px rgba(var(--fam),.48)}  /* build 108: the search lifts a little */
 html[data-motion="still"] .qbox:hover{transform:none}
-.qbox:focus-within{border-color:rgba(184,134,47,.78);box-shadow:0 0 0 3.5px rgba(216,176,92,.2),0 10px 28px -16px rgba(var(--fam),.46)}
+.qbox:focus-within{border-color:var(--q-rim-on,rgba(184,134,47,.78));box-shadow:0 0 0 3.5px var(--q-ring,rgba(216,176,92,.2)),0 10px 28px -16px rgba(var(--fam),.46)}
 html[data-depth="flat"] .qbox{box-shadow:none}
 html[data-depth="flat"] .qbox:focus-within{box-shadow:0 0 0 3px rgba(216,176,92,.2)}
 /* the box shows the focus as one gilt ring round the whole of it; the field inside draws none of its own */
@@ -720,7 +720,7 @@ html[data-depth="flat"] .qbox:focus-within{box-shadow:0 0 0 3px rgba(216,176,92,
 
 /* the question kept in view (what you came for) */
 .intent{display:flex;align-items:center;gap:.6rem;width:min(760px,100%);margin:.7rem auto 0;padding:.3rem .35rem .3rem 1rem;border-radius:999px;
-  background:var(--gold-soft);box-shadow:inset 0 0 0 1px rgba(184,134,47,.16);color:var(--ink-2);font-size:.84rem;text-align:left}
+  background:var(--gold-soft);box-shadow:inset 0 0 0 1px var(--i-ring,rgba(184,134,47,.16));color:var(--ink-2);font-size:.84rem;text-align:left}
 .intent b{color:var(--ink);font-weight:600}
 .intent input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font-size:.9rem;padding:.2rem 0;border-bottom:1px dashed var(--hair-2)}
 .intent .key{flex:none}
@@ -1317,7 +1317,7 @@ html[data-dress="night"] .dfront{box-shadow:0 5px 0 #030304,0 14px 30px -12px rg
 /* the search is let into the drawer front: a well, sunk, with the Search key standing in it */
 .dfront .qbox{background:var(--paper-3);border:1px solid var(--hair-2);box-shadow:inset 0 2px 5px rgba(var(--fam),.16),inset 0 0 0 1px rgba(var(--fam),.04),0 1px 0 rgba(255,255,255,.9)}
 html[data-dress="night"] .dfront .qbox{background:#111114;box-shadow:inset 0 2px 6px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.04)}
-.dfront .qbox:focus-within{border-color:rgba(184,134,47,.7);box-shadow:inset 0 2px 5px rgba(var(--fam),.16),0 0 0 3px rgba(216,176,92,.2)}
+.dfront .qbox:focus-within{border-color:var(--q-rim-on,rgba(184,134,47,.7));box-shadow:inset 0 2px 5px rgba(var(--fam),.16),0 0 0 3px var(--q-ring,rgba(216,176,92,.2))}
 .dfront .qhint{text-align:left;margin:.65rem 0 0 .4rem}
 .dfront .plate{text-transform:uppercase;position:absolute;right:1.4rem;top:-.72rem;font-family:var(--caps);font-size:.62rem;letter-spacing:.24em;color:var(--gold-ink);padding:.22rem .7rem;border-radius:6px;
   background:linear-gradient(180deg,#f8edd2,#e8d3a0);border:1px solid rgba(150,116,52,.5);box-shadow:0 2px 0 #b8975a,inset 0 1px 0 rgba(255,255,255,.7)}
@@ -1373,8 +1373,8 @@ html[data-dress="night"] .about109 .fact{color:var(--gold);box-shadow:inset 0 2p
 .about109 .unused-draft{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;color:#6d3fae;border:1px dashed #8b5cf6;border-radius:6px;padding:.05rem .4rem;margin-left:.35rem;vertical-align:middle}
 
 /* by night the keys' onyx edge carries a faint gilt rim, so their depth reads on the dark page */
-html[data-dress="night"] .key,html[data-dress="night"] .dd-btn,html[data-dress="night"] .net{box-shadow:0 var(--lip) 0 var(--key-lip),0 var(--lip) 0 1px rgba(227,189,105,.16),var(--key-cast),var(--key-in)}
-html[data-dress="night"] .key:hover,html[data-dress="night"] .dd-btn:hover{box-shadow:0 calc(var(--lip) + 2px) 0 var(--key-lip),0 calc(var(--lip) + 2px) 0 1px rgba(227,189,105,.16),var(--key-cast),var(--key-in)}
+html[data-dress="night"] .key,html[data-dress="night"] .dd-btn,html[data-dress="night"] .net{box-shadow:0 var(--lip) 0 var(--key-lip),0 var(--lip) 0 1px var(--n-rim,rgba(227,189,105,.16)),var(--key-cast),var(--key-in)}
+html[data-dress="night"] .key:hover,html[data-dress="night"] .dd-btn:hover{box-shadow:0 calc(var(--lip) + 2px) 0 var(--key-lip),0 calc(var(--lip) + 2px) 0 1px var(--n-rim,rgba(227,189,105,.16)),var(--key-cast),var(--key-in)}
 html[data-dress="night"] .key.primary,html[data-dress="night"] .seg .key[aria-pressed="true"],html[data-dress="night"] .tab[aria-selected="true"]{box-shadow:0 var(--lip) 0 var(--prim-lip),var(--key-cast),inset 0 0 0 1px var(--prim-gilt),inset 0 1px 0 rgba(255,255,255,.3)}
 html[data-dress="night"] .key:active,html[data-dress="night"] .dd-btn:active{box-shadow:0 0 0 var(--key-lip),0 1px 2px rgba(0,0,0,.6),inset 0 2px 4px rgba(0,0,0,.5)}
 
@@ -1390,14 +1390,14 @@ html[data-dress="night"] .fontes-key .fontes-mark{color:#8cc4d8}
 .dfront{transition:box-shadow calc(.2s * var(--dur)) ease}
 .drawer:hover{transform:translateY(-3px)}
 .drawer:hover .dfront{box-shadow:0 8px 0 var(--key-lip),0 16px 30px -12px rgba(var(--fam),.38),inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 6px var(--paper),inset 0 0 0 7px var(--gold-soft)}
-html[data-dress="night"] .drawer:hover .dfront{box-shadow:0 8px 0 #030304,0 8px 0 1px rgba(227,189,105,.14),0 18px 34px -12px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.05),inset 0 0 0 6px var(--paper),inset 0 0 0 7px var(--gold-soft)}
+html[data-dress="night"] .drawer:hover .dfront{box-shadow:0 8px 0 #030304,0 8px 0 1px var(--n-rim2,rgba(227,189,105,.14)),0 18px 34px -12px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.05),inset 0 0 0 6px var(--paper),inset 0 0 0 7px var(--gold-soft)}
 html[data-motion="still"] .drawer,html[data-depth="flat"] .drawer{transform:none !important}
 /* the search box on the results page rises on its edge too */
 .rhead .qbox{box-shadow:0 3px 0 var(--key-lip),0 10px 24px -14px rgba(var(--fam),.42);transition:box-shadow calc(.18s * var(--dur)) ease,transform calc(.18s * var(--dur)) cubic-bezier(.3,1.5,.6,1),border-color .2s ease}
 .rhead .qbox:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--key-lip),0 14px 28px -14px rgba(var(--fam),.46)}
-.rhead .qbox:focus-within{border-color:rgba(184,134,47,.78)}
-html[data-dress="night"] .rhead .qbox{box-shadow:0 3px 0 #030304,0 3px 0 1px rgba(227,189,105,.14),0 10px 24px -14px rgba(0,0,0,.8)}
-html[data-dress="night"] .rhead .qbox:hover{box-shadow:0 5px 0 #030304,0 5px 0 1px rgba(227,189,105,.14),0 14px 28px -14px rgba(0,0,0,.85)}
+.rhead .qbox:focus-within{border-color:var(--q-rim-on,rgba(184,134,47,.78))}
+html[data-dress="night"] .rhead .qbox{box-shadow:0 3px 0 #030304,0 3px 0 1px var(--n-rim2,rgba(227,189,105,.14)),0 10px 24px -14px rgba(0,0,0,.8)}
+html[data-dress="night"] .rhead .qbox:hover{box-shadow:0 5px 0 #030304,0 5px 0 1px var(--n-rim2,rgba(227,189,105,.14)),0 14px 28px -14px rgba(0,0,0,.85)}
 
 /* ============ build 110: Clavis's logo, the astrolabe, and its second choice, the catalogue cabinet (src/seal_options.js) ============ */
 .seal3d.sopt{--sb1:#5d5d69;--sb2:#2b2b33;--sb3:#0d0d10;--sf1:#fffdf8;--sf2:#f7f1e4;--sf3:#e8dec8;--sink:#1d1d23;--sdate:#8a6424;--sstar:#26262e}
@@ -1875,13 +1875,13 @@ html[data-dress="night"][data-tint-night="aubergine"]{--prim-face:linear-gradien
 html[data-dress="night"][data-tint-night="aubergine"] .key.primary,html[data-dress="night"][data-tint-night="aubergine"] a.key.primary,
 html[data-dress="night"][data-tint-night="aubergine"] .seg .key[aria-pressed="true"],html[data-dress="night"][data-tint-night="aubergine"] .seg .key[aria-selected="true"],
 html[data-dress="night"][data-tint-night="aubergine"] .rooms .key[aria-selected="true"],html[data-dress="night"][data-tint-night="aubergine"] .tab[aria-selected="true"]{
-  box-shadow:0 var(--lip) 0 var(--prim-lip),0 calc(var(--lip) + 4px) 14px -4px rgba(190,150,220,.34),inset 0 1px 0 rgba(255,255,255,.72),inset 0 -2px 3px rgba(90,50,110,.22),inset 0 0 0 1px var(--prim-gilt)}
+  box-shadow:0 var(--lip) 0 var(--prim-lip),0 calc(var(--lip) + 2px) 7px -4px rgba(190,150,220,.13),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(90,50,110,.22),inset 0 0 0 1px var(--prim-gilt)}
 html[data-dress="night"][data-tint-night="aubergine"] .key.primary:hover,html[data-dress="night"][data-tint-night="aubergine"] .seg .key[aria-pressed="true"]:hover,
 html[data-dress="night"][data-tint-night="aubergine"] .tab[aria-selected="true"]:hover{transform:translateY(-2px);
-  box-shadow:0 calc(var(--lip) + 2px) 0 var(--prim-lip),0 calc(var(--lip) + 9px) 18px -4px rgba(190,150,220,.42),inset 0 1px 0 rgba(255,255,255,.78),inset 0 -2px 3px rgba(90,50,110,.22),inset 0 0 0 1px var(--prim-gilt)}
-html[data-dress="night"][data-tint-night="aubergine"] .qbox .key.primary{box-shadow:0 var(--lip) 0 var(--prim-lip),0 4px 12px -4px rgba(190,150,220,.36),inset 0 1px 0 rgba(255,255,255,.72),inset 0 -2px 3px rgba(90,50,110,.2),inset 0 0 0 1px var(--prim-gilt)}
-html[data-dress="night"][data-tint-night="aubergine"] .qbox .key.primary:hover{box-shadow:0 calc(var(--lip) + 1px) 0 var(--prim-lip),0 6px 16px -5px rgba(190,150,220,.44),inset 0 1px 0 rgba(255,255,255,.78),inset 0 -2px 3px rgba(90,50,110,.2),inset 0 0 0 1px var(--prim-gilt)}
-html[data-dress="night"][data-tint-night="aubergine"] .cvl-key.cvl-main{box-shadow:0 2px 0 var(--prim-lip),0 6px 14px -5px rgba(190,150,220,.36),inset 0 1px 0 rgba(255,255,255,.72),inset 0 0 0 1px var(--prim-gilt)}
+  box-shadow:0 calc(var(--lip) + 2px) 0 var(--prim-lip),0 calc(var(--lip) + 4px) 9px -4px rgba(190,150,220,.17),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 3px rgba(90,50,110,.22),inset 0 0 0 1px var(--prim-gilt)}
+html[data-dress="night"][data-tint-night="aubergine"] .qbox .key.primary{box-shadow:0 var(--lip) 0 var(--prim-lip),0 3px 7px -4px rgba(190,150,220,.13),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(90,50,110,.2),inset 0 0 0 1px var(--prim-gilt)}
+html[data-dress="night"][data-tint-night="aubergine"] .qbox .key.primary:hover{box-shadow:0 calc(var(--lip) + 1px) 0 var(--prim-lip),0 4px 9px -5px rgba(190,150,220,.17),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 3px rgba(90,50,110,.2),inset 0 0 0 1px var(--prim-gilt)}
+html[data-dress="night"][data-tint-night="aubergine"] .cvl-key.cvl-main{box-shadow:0 2px 0 var(--prim-lip),0 3px 7px -5px rgba(190,150,220,.13),inset 0 1px 0 rgba(255,255,255,.72),inset 0 0 0 1px var(--prim-gilt)}
 html[data-depth="flat"][data-tint-night="aubergine"] .key.primary,html[data-depth="flat"][data-tint-night="aubergine"] .qbox .key.primary{box-shadow:none}
 
 /* ============ build 125: the door's pages as Ingenium's: the eye, the refusal above the fields, the words in their grid ============ */
@@ -1912,6 +1912,88 @@ html[data-depth="flat"][data-tint-night="aubergine"] .key.primary,html[data-dept
 .st-more{margin:.1rem .2rem 0}
 .st-more summary{cursor:pointer;font-size:.86rem;font-weight:600;color:var(--ink-2)}
 .st-more p{margin:.5rem 0 0}
+
+/* ============ build 126: the logo in one piece, sharp ============
+   Her words (27 November 2026): "Clavis' logo still layers on on both the introduction door and the app's header. I want you to fix that and
+   also remove the blur on the logo, it is still there on the app." The astrolabe's four parts (the plate, the rete, the rule and the pin)
+   stood at four depths, each with a soft shadow, and two of them moved on their own: the page made each part a picture of its own, drew the
+   nearer ones larger than they were painted (soft), and, on a laptop drawing without its graphics chip, put them up one after another. Now
+   the parts lie in one plane, with no soft shadows and no motion of their own, so the logo is painted in one piece and stays sharp; the
+   family's signature sway turns it whole (cvSway, above), the pointer still tilts it, and a press still plays the flourishes. */
+.seal3d.sopt .so-l{transform:none !important}
+/* the sway and the tilt still turn it in depth (the perspective reaches the swaying layer); everything inside that layer is one flat drawing */
+.seal3d.sopt .s3-idle,.seal3d.sopt .s3-ring,.seal3d.sopt .s3-turn,.seal3d.sopt .s3-heart{transform-style:flat}
+.seal3d.sopt .so-l svg{filter:none !important}
+.seal3d.sopt .so-rete,.seal3d.sopt .so-rule,.seal3d.sopt .so-key,.seal3d.sopt .so-lens,.seal3d.sopt .so-drawer,.seal3d.sopt .so-pin,.seal3d.sopt .so-plate{animation:none !important}
+/* The family's sway turned the logo in depth through a perspective set on the button, and the browser then drew the turning logo at half
+   the screen's sharpness and stretched it (the blur she saw). The sway and the pointer's tilt now carry their own perspective, the same
+   depth as before (four times the logo's size), so the turning logo is drawn at the screen's full sharpness. */
+.seal3d.sopt{perspective:none}
+.seal3d.sopt .s3-fx,.seal3d.sopt .s3-tilt{transform-style:flat}
+.seal3d.sopt:not(.s3-live) .s3-tilt{transform:none}
+.seal-mini.sopt.s3-live .s3-tilt{transform:perspective(176px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.seal-home.sopt.s3-live .s3-tilt{transform:perspective(320px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.seal-big.sopt.s3-live .s3-tilt{transform:perspective(352px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+html[data-motion="full"] .seal-mini.sopt .s3-idle{animation:cvSwayM 7s ease-in-out infinite}
+html[data-motion="full"] .seal-home.sopt .s3-idle{animation:cvSwayH 7s ease-in-out infinite}
+html[data-motion="full"] .seal-big.sopt .s3-idle{animation:cvSwayB 7s ease-in-out infinite}
+html[data-motion="calm"] .seal-mini.sopt .s3-idle{animation:cvSwayCalmM 12s ease-in-out infinite}
+html[data-motion="calm"] .seal-home.sopt .s3-idle{animation:cvSwayCalmH 12s ease-in-out infinite}
+html[data-motion="calm"] .seal-big.sopt .s3-idle{animation:cvSwayCalmB 12s ease-in-out infinite}
+.seal3d.sopt.s3-hover .s3-idle,.seal3d.sopt.s3-live .s3-idle,.seal3d.sopt.s3-down .s3-idle{animation-play-state:paused}
+html[data-motion="still"] .seal3d.sopt .s3-idle{animation:none}
+@media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .seal3d.sopt .s3-idle{animation:none}}
+@keyframes cvSwayM{0%,100%{transform:perspective(176px) rotateY(-18deg) rotateX(5deg)}50%{transform:perspective(176px) rotateY(18deg) rotateX(-5deg)}}
+@keyframes cvSwayH{0%,100%{transform:perspective(320px) rotateY(-18deg) rotateX(5deg)}50%{transform:perspective(320px) rotateY(18deg) rotateX(-5deg)}}
+@keyframes cvSwayB{0%,100%{transform:perspective(352px) rotateY(-18deg) rotateX(5deg)}50%{transform:perspective(352px) rotateY(18deg) rotateX(-5deg)}}
+@keyframes cvSwayCalmM{0%,100%{transform:perspective(176px) rotateY(-9deg) rotateX(2.5deg)}50%{transform:perspective(176px) rotateY(9deg) rotateX(-2.5deg)}}
+@keyframes cvSwayCalmH{0%,100%{transform:perspective(320px) rotateY(-9deg) rotateX(2.5deg)}50%{transform:perspective(320px) rotateY(9deg) rotateX(-2.5deg)}}
+@keyframes cvSwayCalmB{0%,100%{transform:perspective(352px) rotateY(-9deg) rotateX(2.5deg)}50%{transform:perspective(352px) rotateY(9deg) rotateX(-2.5deg)}}
+
+/* ============ build 126: the gold accents, ready for their shade ============
+   Her words (27 November 2026): "I want to keep the gold weaved masterfully around the app's display, I just want it to be the right golden
+   shade and fix it and how it appears on the display in both Day and Night mode, please show me live interactive previews for me to choose
+   from." The gold that was written into single rules (the fine rim round every key and menu button by night, the folders' rim under the
+   pointer, the search box's rim and ring, the time check's frame, a menu's chosen line, the right press's menu) now reads from a few
+   variables (--n-rim, --n-rim2, --n-rim3, --q-rim, --q-rim-on, --q-ring, --i-ring, --act-a, --act-b, --act-press, --sep), each falling back
+   to the gold it was, so the shade she chooses is set once, here, for the day and for the night. */
+
+/* ============ build 126: the welcome door, with room to breathe ============
+   Her words (27 November 2026): "Everything is too squished together on the introduction door of the Clavis app, please fix it." The card is
+   wider, with more room inside its edge, and calm space between the logo, the name, its motto, the words, the keys, the switch and the
+   signature. The spaces follow the window's height, so a short laptop screen still holds the whole door without scrolling. */
+.door-card{width:min(620px,100%);padding:clamp(2.3rem,5.2vh,3.3rem) clamp(1.4rem,4.2vw,3.1rem) clamp(1.5rem,3.6vh,2.3rem)}
+.door-card .seal-big{width:6rem;height:6rem;margin:clamp(.5rem,1.4vh,1rem) auto clamp(1rem,2.6vh,1.55rem)}
+.door-card h1{margin:0 0 clamp(.65rem,1.7vh,1rem)}
+.door-card .strap{margin:0 0 clamp(1.15rem,3.1vh,1.9rem)}
+.door-card p.say{line-height:1.72;max-width:31.5em;margin:0 auto clamp(1.05rem,2.7vh,1.65rem)}
+.door-card .door-tour{margin:0;font-size:.92rem;color:var(--ink-3)}
+.door-card .acts{gap:1rem;margin:clamp(1.25rem,3.3vh,2.05rem) 0 clamp(1.05rem,2.7vh,1.65rem)}
+.door-card .switch{margin:0 auto}
+.door-card hr.rule{margin:clamp(1.15rem,3.1vh,1.95rem) auto clamp(.9rem,2.3vh,1.35rem);max-width:78%}
+.door-card .sign{margin:0 0 .4rem}
+.door-card .dress3{top:1.1rem;right:1.1rem;gap:.15rem}
+.door-card .dress3 .key.word{width:auto;min-width:2.9rem;padding:0 .6rem;font-size:.7rem;font-weight:650;letter-spacing:.04em}
+@media (max-height:700px){.door-card .seal-big{width:5rem;height:5rem}.door-card h1{font-size:2.6rem}.door-card p.say{font-size:1.08rem;line-height:1.62}}
+@media (max-width:600px){.door-card .dress3{position:static;display:inline-flex;margin:0 auto clamp(.5rem,1.6vh,.9rem)}}
+@media (max-width:600px){.door-card{padding:1.45rem 1.2rem 1.25rem}.door-card .seal-big{width:4.5rem;height:4.5rem;margin:.15rem auto .75rem}
+  .door-card h1{font-size:2.45rem;margin-bottom:.5rem}.door-card .strap{margin-bottom:.9rem}.door-card .strap span{letter-spacing:.22em}
+  .door-card p.say{font-size:1.02rem;line-height:1.56;margin-bottom:.8rem}.door-card .acts{margin:.95rem 0 .85rem;gap:.6rem}.door-card .acts .key{min-height:2.6rem}
+  .door-card hr.rule{margin:.95rem auto .75rem}}
+@media (max-width:600px){.door-card{padding-top:1.1rem}.door-card .seal-big{width:4.2rem;height:4.2rem}.door-card h1{font-size:2.3rem}
+  .door-card p.say{font-size:.98rem;line-height:1.5}.door-card .acts{margin:.8rem 0 .7rem}.door-card hr.rule{margin:.7rem auto .6rem}}
+
+/* ============ build 126: the folders stay sharp under the pointer ============
+   Her words (27 November 2026): "There is a glitch or a bug when I hover over the buttons on the Folders of Clavis' home page". Under the
+   pointer each folder leans to it, and it passed its depth on to everything inside it, so the browser drew the leaning card at half the
+   screen's sharpness and its words went soft. The cards behind it only slide and turn flat, so nothing inside needs that depth: the card
+   leans whole, and stays sharp while it does. */
+.icard.deep,.icard,.card{transform-style:flat}
+/* the bar's three groups: a fine line and a little room between the status, the rooms and the app's own keys */
+.bar .cluster .cl-sep{display:block;flex:none;width:1px;height:1.05rem;margin:0 .32rem;background:linear-gradient(180deg,transparent,var(--hair-2) 20%,var(--hair-2) 80%,transparent)}
+@media (max-width:1100px){.bar .cluster .cl-sep{display:none}}
+/* a folder that is only a list writes it from the top of its ruled lines, just under its title's rule */
+.icard.deep.ic-list .acts{margin-top:.35rem;border-top:0}
 </style>
 </head>
 <body>
@@ -1973,8 +2055,8 @@ html[data-depth="flat"][data-tint-night="aubergine"] .key.primary,html[data-dept
   var T0=Date.now(),night=false,nightBg="#110d14",lang="en",stage=0,step=0,stepAt=Date.now(),last=-1,lastMove=Date.now(),finished=false,gen=0;
   /* where the reading has got: each mark is set as the page passes it (the panels, the pictures, the carried parts, the app) */
   var MARKS=[0,.12,.22,.7,.9,1];
-  try{var raw0=localStorage.getItem("clavis_settings")||"{}",s=JSON.parse(/^CV1/.test(raw0)?(localStorage.getItem("clavis_look")||"{}"):raw0)||{},d=s.dress||"auto",sd=localStorage.getItem("clavis_sysdark");
-    night=d==="night"||(d==="auto"&&(sd==="1"||(sd!=="0"&&!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))));
+  try{var raw0=localStorage.getItem("clavis_settings")||"{}",s=JSON.parse(/^CV1/.test(raw0)?(localStorage.getItem("clavis_look")||"{}"):raw0)||{},d=s.dressHold?"auto":(s.dress||"auto"),sd=localStorage.getItem("clavis_sysdark");
+    night=d==="night"||(d==="auto"&&(sd==="1"||!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)));  /* build 126: night when either says dark */
     lang=s.lang||String(navigator.language||"en").slice(0,2);nightBg={onyx:"#0f0f12",midnight:"#0c111b"}[s.tintNight]||"#110d14";}catch(e){}
   var W={fr:{say:"Préparation. La page est encore en train de se dessiner ; rien n’a planté.",again:"Nouveau départ après Actualiser. La page se dessine ; rien n’a planté.",
       slow:"C’est plus long que d’habitude. Une grande page se dessine lentement sur une tablette ou un téléphone, et le premier départ après une mise à jour est le plus lent. Elle travaille toujours.",
@@ -3605,7 +3687,7 @@ window.LV_PANELS={
    browser's own Back key always goes back one step. Nothing here sends anything anywhere by itself. */
 (function(){
 "use strict";
-var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"125",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
+var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"126",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
 LV.SEAL_DAY=(window.LV_SEALS||{}).day||"";LV.SEAL_NIGHT=(window.LV_SEALS||{}).night||"";
 
 /* ---------- words: English, French and Haitian Creole ----------
@@ -3714,7 +3796,7 @@ LV.hl=function(text,words,max){text=String(text||"");if(max)text=LV.trunc(text,m
 var SKEY="clavis_settings";
 LV.DEFAULTS={lang:(function(l){l=(l||"en").slice(0,2);return l==="fr"||l==="ht"?l:"en";})(navigator.language),dress:"auto",depth:"raised",text:"m",gap:"normal",font:"family",motion:"full",
   links:"plain",snippets:"full",thumbs:true,calmResults:false,perPage:10,ruler:false,
-  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",seal:"instrument",tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",
+  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",seal:"instrument",tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,
   wikiLang:"auto",safe:true,seSite:"stackoverflow",marginaliaKey:"",openalexKey:"",mailto:"",
   tabs:["all","web","images","books","places"],
   src:{marginalia:true,wikipedia:true,ddg:true,wikidata:true,openlibrary:true,archive:true,stackexchange:true,hn:true,github:true,commons:true,openverse:true,osm:true,gdelt:true,wiktionary:true,
@@ -3730,7 +3812,7 @@ LV.save=function(){try{localStorage.setItem(SKEY,JSON.stringify(LV.S));}catch(e)
 /* build 122. Her words (27 November 2026): "I like the aubergine look for Night mode for Clavis, please make the change and commit and push it
    everywhere." Aubergine is the Night colour, given once to every copy in the same way. */
 (function(){try{if(!localStorage.getItem("clavis_aubergine122")){LV.S.tintNight="aubergine";localStorage.setItem("clavis_aubergine122","1");LV.save();}}catch(e){}})();
-LV.set=function(k,v){LV.S[k]=v;LV.save();LV.dress();LV.emit("settings",k);};
+LV.set=function(k,v){LV.S[k]=v;if(k==="dress")LV.S.dressHold=0;LV.save();LV.dress();LV.emit("settings",k);};
 /* the encyclopaedia follows Clavis, except that a Kreyòl reader is given the French Wikipedia, which holds far more;
    the Kreyòl one is a choice under Search */
 LV.wikiLang=function(){var w=LV.S.wikiLang;return w&&w!=="auto"?w:LV.lang()==="ht"?"fr":LV.lang();};
@@ -3746,11 +3828,26 @@ var mqDark=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):n
    the page also asks the app itself (pywebview's system_dark on a Mac or a Windows computer, CarpeNative.isNight on the tablet): on
    opening, whenever the window comes back, and once a minute. The app's answer wins; the web view's own word is kept when there is none. */
 LV.sysDark=null;
-function deviceDark(){return LV.sysDark!=null?LV.sysDark:!!(mqDark&&mqDark.matches);}
-function setSysDark(v){if(v!==true&&v!==false)return;var was=LV.sysDark;LV.sysDark=v;try{localStorage.setItem("clavis_sysdark",v?"1":"0");}catch(e){}if(was!==v&&LV.S&&LV.S.dress==="auto")LV.dress();}
+/* build 126. Her words (27 November 2026): "Clavis' auto theme mode is broken, it does not turn the app to night mode on auto when my laptop
+   is on night mode, instead it gives it that tan day mode look again". The app's answer used to win over the web view's, and on a Mac the
+   app read a setting that can stay behind when the appearance is Auto (it says light at night after a Mac sleeps through the change), so
+   Clavis stayed in its day dress at night. Now it is night when either one says dark: the web view (which follows a Mac's appearance as it
+   changes, and Windows' app mode) or the app (Windows' app mode or its own mode, the tablet's night). The Mac app no longer answers, and an
+   answer kept from an older build is let go. */
+function deviceDark(){return LV.sysDark===true||!!(mqDark&&mqDark.matches);}
+var lastDark=deviceDark();
+/* a hold is for this visit only: Clavis opens again in Auto */
+if(LV.S.dressHold){LV.S.dress="auto";LV.S.dressHold=0;LV.save();}
+function deviceMoved(){var now=deviceDark();if(lastDark!==null&&now!==lastDark&&LV.S&&LV.S.dressHold){LV.S.dressHold=0;LV.S.dress="auto";LV.save();LV.emit("settings","dress");}lastDark=now;}
+function setSysDark(v){if(v!==true&&v!==false){if(v===null){var had=LV.sysDark!==null;LV.sysDark=null;try{localStorage.removeItem("clavis_sysdark");}catch(e){}if(had){deviceMoved();if(LV.S&&LV.S.dress==="auto")LV.dress();}}return;}
+  var was=LV.sysDark;LV.sysDark=v;try{localStorage.setItem("clavis_sysdark",v?"1":"0");}catch(e){}deviceMoved();if(was!==v&&LV.S&&LV.S.dress==="auto")LV.dress();}
 LV.askDevice=function(){try{
-  if(window.pywebview&&window.pywebview.api&&typeof window.pywebview.api.system_dark==="function"){var r=window.pywebview.api.system_dark();if(r&&r.then)r.then(setSysDark,function(){});}
+  if(window.pywebview&&window.pywebview.api&&typeof window.pywebview.api.system_dark==="function"){var r=window.pywebview.api.system_dark();if(r&&r.then)r.then(function(x){setSysDark(x===true||x===false?x:null);},function(){});}
   else if(window.CarpeNative&&typeof window.CarpeNative.isNight==="function")setSysDark(!!window.CarpeNative.isNight());}catch(e){}};
+/* the side column's day-or-night key changes the look for now without forgetting Auto: chosen while Auto was on, it holds until the device
+   itself next turns from day to night or back, and from then Auto follows the device again. A dress chosen by name (Display, the door) is
+   kept as chosen. */
+LV.flipDress=function(){var to=LV.night()?"day":"night",hold=LV.S.dress==="auto"||!!LV.S.dressHold;LV.S.dress=to;LV.S.dressHold=hold?1:0;LV.save();LV.dress();LV.emit("settings","dress");};
 window.addEventListener("pywebviewready",LV.askDevice);
 window.addEventListener("focus",LV.askDevice);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)LV.askDevice();});
@@ -3768,7 +3865,7 @@ LV.dress=function(){var r=document.documentElement,S=LV.S,d=S.dress==="auto"?(de
   /* the tab's icon follows the dress, as the family's do */
   var ic=document.getElementById("lv-icon"),SL=window.LV_SEALS||{};if(ic){var want=/^https?:$/.test(location.protocol)&&!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?(d==="night"?"icons/seal-night-32.png":"icons/seal-32.png"):(d==="night"?SL.iconNight:SL.iconDay);  /* build 111: on the website, the icon file itself, which every browser (Safari too) reads for its tab */if(want&&ic.getAttribute("href")!==want)ic.setAttribute("href",want);}
   LV.emit("dress",d);};
-if(mqDark){var md=function(){LV.askDevice();if(LV.S.dress==="auto")LV.dress();};if(mqDark.addEventListener)mqDark.addEventListener("change",md);else if(mqDark.addListener)mqDark.addListener(md);}
+if(mqDark){var md=function(){LV.askDevice();deviceMoved();if(LV.S.dress==="auto")LV.dress();};if(mqDark.addEventListener)mqDark.addEventListener("change",md);else if(mqDark.addListener)mqDark.addListener(md);}
 LV.perPage=function(){return LV.S.calmResults?Math.min(5,LV.S.perPage):LV.S.perPage;};
 
 /* ---------- the toast: one short line, then gone ---------- */
@@ -4923,10 +5020,16 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
     on:{click:function(){if(LV.status)LV.status.open();}}},h("span",{text:LV.online()?T("Online","En ligne"):T("Offline","Hors ligne")}));
   try{var lk=window.__cvLock&&__cvLock.state();if(lk&&lk.on)net.setAttribute("data-lock","1");}catch(e){}
   var fold=UI.key("\u203a",function(){UI.fold(!UI.folded());},"small bar-fold",{id:"bar-fold"});  /* a Clavis key, in Clavis's colours */
-  var pills=h("div.cluster",null,[fold,h("div.cl-row",null,[net,
-    UI.key(T("⌂ Library","⌂ Bibliothèque"),function(){LV.go("library");},"small wide",{id:"bar-library"}),
+  /* build 126. Her words (27 November 2026): "The Travel section and other latests additions have still not been added to the app ... please
+     make it look more elegant and organised". The bar's keys stand in three groups, each with a little room and a fine line between them:
+     the status; the rooms (the library, Fontes, Travel, now on the bar itself, and the history); and the app's own (Display, the Guide,
+     About, the language). The rooms are named alike, with no stray glyph before one and not the others; Fontes keeps the family's mark. */
+  var sep=function(){return h("i.cl-sep",{"aria-hidden":"true"});};
+  var pills=h("div.cluster",null,[fold,h("div.cl-row",null,[net,sep(),
+    UI.key(T("Library","Bibliothèque","Bibliyotèk"),function(){LV.go("library");},"small wide",{id:"bar-library"}),
     LV.fontes&&LV.fontes.key?LV.fontes.key("wide",{id:"bar-fontes"}):UI.key("Fontes",function(){LV.fontes&&LV.fontes.open();},"small wide",{id:"bar-fontes"}),
-    UI.key(T("History","Historique"),function(){LV.go("history");},"small wide",{id:"bar-history"}),
+    UI.key(T("Travel","Voyages","Vwayaj"),function(){LV.go("travel");},"small wide",{id:"bar-travel","data-tip":T("Flights, trains and fares: compare, book with the airline, and see when fares are lowest","Vols, trains et tarifs : comparer, réserver auprès de la compagnie, et voir quand les tarifs sont les plus bas","Vòl, tren ak pri: konpare, rezève ak konpayi a, epi wè kilè pri yo pi ba")}),
+    UI.key(T("History","Historique"),function(){LV.go("history");},"small wide",{id:"bar-history"}),sep(),
     UI.key(T("Display","Affichage"),function(){UI.settings();},"small wide",{id:"bar-display"}),
     UI.key(T("Guide","Guide"),function(){LV.tour&&LV.tour.start();},"small wide",{id:"bar-guide"}),
     UI.key(T("About","À propos"),function(){UI.about();},"small wide",{id:"bar-about"}),
@@ -4993,12 +5096,14 @@ UI.door=function(force){if(!force&&(!LV.S.door||sessionStorage.getItem("lv_door"
   function shut(then){d.remove();document.removeEventListener("keydown",esc,true);if(then)then();else{var q=$("q");if(q)q.focus();}}
   function esc(e){if(e.key==="Escape"){e.preventDefault();shut();}}
   var straight=h("input",{type:"checkbox",checked:!LV.S.door,on:{change:function(){LV.set("door",!straight.checked);}}});
-  var dress=UI.seg([["day","☀"],["dusk","◖"],["night","☾"]],LV.S.dress==="auto"?(LV.night()?"night":"day"):LV.S.dress,function(v){LV.set("dress",v);},T("Day, dusk or night","Jour, crépuscule ou nuit"));
-  dress.classList.add("dress3");LV.qsa(".key",dress).forEach(function(k,i){k.setAttribute("aria-label",[T("Day","Jour"),T("Dusk","Crépuscule"),T("Night","Nuit")][i]);k.classList.add("icon");});
+  /* build 126: the door's own dress keys offer Auto too, first, and show it chosen, so a look picked here never quietly ends Auto (her words,
+     27 November 2026: "Clavis' auto theme mode is broken") */
+  var dress=UI.seg([["auto",T("Auto","Auto","Oto")],["day","☀"],["dusk","◖"],["night","☾"]],LV.S.dressHold?"auto":LV.S.dress,function(v){LV.set("dress",v);},T("Auto, day, dusk or night","Auto, jour, crépuscule ou nuit","Oto, jou, labrin oswa lannwit"));
+  dress.classList.add("dress3","dress4");LV.qsa(".key",dress).forEach(function(k,i){var l=[T("Auto: follows this device","Auto : suit cet appareil","Oto: swiv aparèy sa a"),T("Day","Jour"),T("Dusk","Crépuscule"),T("Night","Nuit")][i];k.setAttribute("aria-label",l);k.setAttribute("data-tip",l);k.classList.add(i?"icon":"word");});
   var card=h("div.door-card",null,[dress,UI.seal("seal-big"),h("h1",{id:"door-title",tabindex:"-1",text:"Clavis"}),h("div.strap",null,h("span",{text:T("An offline search engine","Un moteur de recherche hors ligne")})),
     h("p.say",{text:T("Clavis is a key to what you are looking for: the open web and the scholarly record when you are online, and everything you have kept when you are not. No AI writes your answers, no advertiser sees your questions, and what you keep stays on this device.",
       "Clavis est une clé pour ce que vous cherchez : le web ouvert et les travaux savants quand vous êtes en ligne, et tout ce que vous avez gardé quand vous ne l’êtes pas. Aucune IA n’écrit vos réponses, aucun annonceur ne voit vos questions, et ce que vous gardez reste sur cet appareil.")}),
-    h("p",{style:{margin:"0","font-size":".9rem",color:"var(--ink-3)"}},[T("New here? ","Nouveau ici ? "),h("a",{href:"#",on:{click:function(e){e.preventDefault();shut(function(){LV.tour&&LV.tour.start();});}},style:{"font-weight":"650"}},T("Take the guided tour","Faire la visite guidée"))]),
+    h("p.door-tour",null,[T("New here? ","Nouveau ici ? "),h("a",{href:"#",on:{click:function(e){e.preventDefault();shut(function(){LV.tour&&LV.tour.start();});}},style:{"font-weight":"650"}},T("Take the guided tour","Faire la visite guidée"))]),
     h("div.acts",null,[UI.key(T("Open the search","Ouvrir la recherche"),function(){LV.set("mode","everyday");UI.bar();shut();if(LV.route().path!=="home")LV.go("home");else UI.render();},"primary",{id:"door-open"}),
       UI.key(T("Scholarly search","Recherche savante"),function(){LV.set("mode","scholarly");UI.bar();shut();LV.go("home");UI.render();},"",{id:"door-scholar"})]),
     h("label.switch",null,[straight,h("span.track",{"aria-hidden":"true"}),T("Open straight to the search from now on","Ouvrir directement la recherche désormais")]),
@@ -5047,9 +5152,12 @@ UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home.h109");m.appendChild(v
   var lastCard=card(T("Pick up where you left off","Reprendre où vous en étiez"),[h("p.say",{text:T("Your recent searches appear here (History can be paused in Display).","Vos recherches récentes apparaissent ici (l’historique peut être mis en pause dans Affichage).")})],{id:"home-last"});
   cat.appendChild(lastCard);
   var later=LV.later.list.slice(0,4);
-  if(later.length)cat.appendChild(card(T("Waiting for you","Ce qui vous attend"),[h("div.acts",null,later.map(function(l){
+  /* build 126: a folder that is only a list (what waits for you, the searches to pick up) writes it from the top of its ruled lines, under
+     its title, never at its foot (her words, 27 November 2026: "Why is the first search card on the 'Waiting for you' card start at the bottom?
+     It looks off") */
+  if(later.length)cat.appendChild((function(c){c.classList.add("ic-list");return c;})(card(T("Waiting for you","Ce qui vous attend"),[h("div.acts",null,later.map(function(l){
       return UI.key((l.url?"🔖 ":"🔎 ")+(l.q||l.title||l.url),function(){if(l.q){LV.later.remove(l.id);UI.submit(l.q);}else window.open(l.url,"_blank","noopener");},"small",
-        {"data-tip":l.q?T("Search it now","Le chercher maintenant","Chèche l kounye a"):T("Open the page you kept for later","Ouvrir la page gardée pour plus tard","Louvri paj ou te kenbe pou pita")});}))]));
+        {"data-tip":l.q?T("Search it now","Le chercher maintenant","Chèche l kounye a"):T("Open the page you kept for later","Ouvrir la page gardée pour plus tard","Louvri paj ou te kenbe pou pita")});}))])));
   else cat.appendChild(card(T("On your desk","Sur votre bureau","Sou biwo ou"),[h("p.say",{text:T("Your sources, your notes and the trail of what you have searched.","Vos sources, vos notes et la trace de ce que vous avez cherché.","Sous ou yo, nòt ou yo ak tras sa w te chèche.")}),
     h("div.acts",null,[(LV.fontes&&LV.fontes.key?LV.fontes.key("",{id:"home-fontes"}):UI.key("Fontes",function(){LV.fontes&&LV.fontes.open();},"small")),
       UI.key(T("History","Historique"),function(){LV.go("history");},"small",{"data-tip":T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd")}),
@@ -5062,7 +5170,7 @@ UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home.h109");m.appendChild(v
      beneath the folder, outside its face; her words, "it needs to be on the Folder the same way the other ones ... as embedded buttons") */
   /* each drawing of Home writes onto its own folder only (two drawings close together had both written onto the newer one) */
   LV.hist.all().then(function(hs){var c=lastCard;if(!c||!c.isConnected||LV.qs(".ic-face .acts",c))return;var face=LV.qs(".ic-face",c)||c,qs=[],seen={};hs.forEach(function(e){if(e.kind==="q"&&!seen[e.q]&&qs.length<5){seen[e.q]=1;qs.push(e);}});if(!qs.length)return;
-    var say=LV.qs("p.say",face);if(say)say.remove();
+    var say=LV.qs("p.say",face);if(say)say.remove();c.classList.add("ic-list");
     face.appendChild(h("div.acts",null,qs.map(function(e){return UI.key((e.mode==="scholarly"?"🎓 ":"")+e.q,function(){LV.set("mode",e.mode||"everyday");UI.bar();UI.submit(e.q);},"small",
       {"data-tip":(e.mode==="scholarly"?T("Search the scholarly record again for this","Chercher à nouveau ceci dans la recherche savante","Chèche sa ankò nan rechèch akademik"):T("Search for this again","Chercher ceci à nouveau","Chèche sa ankò"))});})));});
   LV.qsa(".icard",v).forEach(UI.lean);
@@ -5908,10 +6016,21 @@ function layer(k){return h("img.s3-l.s3-"+k,{src:src(k),alt:"",draggable:"false"
    over it. Its four pictures are decoded first and shown together, so it never builds up layer by layer: a seal is held out of sight
    only until its layers are ready (once per look, day or night; a moment at most), then stands whole. */
 var READY={};
-function whole(w){var imgs=[].slice.call(w.querySelectorAll("img.s3-l")),key=imgs.map(function(i){return i.src.length+":"+i.src.slice(-24);}).join("|");
-  if(READY[key]||!imgs.length)return;w.classList.add("s3-wait");
+/* build 126. Her words (27 November 2026): "Clavis' logo still layers on on both the introduction door and the app's header. I want you to fix
+   that and also remove the blur on the logo, it is still there on the app." The astrolabe is drawn, not pictured: its four parts now lie in
+   one plane with no soft shadows (src/clavis.css, build 126), so the page paints it in one piece, sharp. It is held out of sight only
+   while the typeface of its hours is made ready (the first time, a moment at most), so its numerals never change under the eye; the
+   wait for pictures is kept for a seal drawn from pictures. */
+function whole(w){var imgs=[].slice.call(w.querySelectorAll("img.s3-l"));
+  var key=imgs.length?imgs.map(function(i){return i.src.length+":"+i.src.slice(-24);}).join("|"):"drawn:"+(w.__opt||"");
+  if(READY[key])return;
+  var waits=imgs.map(function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve();});
+  if(!imgs.length&&document.fonts&&document.fonts.load){try{waits.push(document.fonts.load('700 12px "Clavis Cinzel"').catch(function(){}));}catch(e){}}
+  if(!waits.length){READY[key]=true;return;}
+  if(document.fonts&&document.fonts.check){try{if(!imgs.length&&document.fonts.check('700 12px "Clavis Cinzel"')){READY[key]=true;return;}}catch(e){}}
+  w.classList.add("s3-wait");
   var done=false;function show(){if(done)return;done=true;READY[key]=true;w.classList.remove("s3-wait");}
-  Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve();})).then(show,show);setTimeout(show,700);}
+  Promise.all(waits).then(show,show);setTimeout(show,700);}
 
 /* the flourishes, as Ingenium's Home seal plays them (R175, r290's SFL): the same frames, the same timings, the same easings; the
    ring is Clavis's plate with its name and its rays, the star is the key with its star, the heart is the star in the key's bow */
@@ -5967,6 +6086,9 @@ UI.seal=function(cls){cls=cls||"seal-mini";
   var idle=h("span.s3-idle",null,[h("span.s3-cast",{"aria-hidden":"true"}),ring,turn]);
   var tilt=h("span.s3-tilt",null,[idle]);
   w.appendChild(h("span.s3-glow",{"aria-hidden":"true"}));w.appendChild(h("span.s3-fx",null,tilt));w.appendChild(h("span.s3-stamp",{"aria-hidden":"true"}));
+  /* build 110 preview: the seal can wear one of the options in src/seal_options.js, chosen in Display (build 126: drawn before it is
+     shown, so the pictures it replaces are never waited for) */
+  if(LV.S.seal&&LV.S.seal!=="coin"&&LV.dressSeal)LV.dressSeal(w,LV.S.seal);
   whole(w);
   /* the tilt follows the pointer anywhere over the card or page the seal stands on, never more than 12 degrees */
   var raf=0,tx=0,ty=0;
@@ -5975,8 +6097,6 @@ UI.seal=function(cls){cls=cls||"seal-mini";
   function apply(){raf=0;w.style.setProperty("--ry",(tx*8).toFixed(2)+"deg");w.style.setProperty("--rx",(-ty*8).toFixed(2)+"deg");w.classList.add("s3-live");}
   function leave(){w.classList.remove("s3-live");w.style.removeProperty("--rx");w.style.removeProperty("--ry");}
   setTimeout(function(){var zone=w.closest(".door-card,.home,.sheet")||w;zone.addEventListener("pointermove",move);zone.addEventListener("pointerleave",leave);},0);
-  /* build 110 preview: the seal can wear one of the options in src/seal_options.js, chosen in Display */
-  if(LV.S.seal&&LV.S.seal!=="coin"&&LV.dressSeal)LV.dressSeal(w,LV.S.seal);
   wire(w);
   return w;};
 /* build 108: a card leans a little toward the pointer, as the family's cards do (Home's two); clavis.css lifts it */
@@ -6071,7 +6191,7 @@ OPTS.cabinet={name:["The Catalogue Cabinet","Le Meuble à fiches","Kabinè katal
     "Katalòg kat yon bibliyotèk, an lak onis ak kwiv, premye motè rechèch la: nèf tiwa soti A rive Z, e nan mitan an tiwa CLAVIS la, ki gen wonn kle a ak zetwal li kòm manch. Lè w peze, tiwa a glise vin jwenn ou, kat yo leve, e kat ki gen zetwal lò a monte pi wo."],
   noRing:true,
   layers:function(u){var body='';
-    body+='<g filter="url(#'+u+'sh)">';
+    body+='<g>';  /* build 126: no soft shadow under the drawing (her words: "remove the blur on the logo") */
     body+='<rect x="30" y="204" width="180" height="11" rx="2.2" fill="url(#'+u+'w)" stroke="url(#'+u+'g)" stroke-width=".9"/>'+
       '<rect x="38" y="214" width="12" height="10" rx="1.4" fill="url(#'+u+'w)" stroke="url(#'+u+'g)" stroke-width=".6"/><rect x="190" y="214" width="12" height="10" rx="1.4" fill="url(#'+u+'w)" stroke="url(#'+u+'g)" stroke-width=".6"/>'+
       '<rect x="36" y="58" width="168" height="148" rx="3" fill="url(#'+u+'w)" stroke="#000" stroke-opacity=".6" stroke-width=".7"/>'+
@@ -6083,7 +6203,7 @@ OPTS.cabinet={name:["The Catalogue Cabinet","Le Meuble à fiches","Kabinè katal
     for(var r=0;r<3;r++)for(var c=0;c<3;c++){if(r===1&&c===1)continue;body+=drawerFace(u,44+c*52,68+r*45,48,41,LBL[r][c],false);}
     body+='<rect x="96" y="113" width="48" height="41" rx="2.6" fill="#050507"/>';  /* the opening behind the middle drawer */
     body+='</g>';
-    var sh='<defs><filter id="'+u+'sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="3.2" flood-color="#1a1408" flood-opacity=".35"/></filter></defs>';
+    var sh='';
     var cart='<path d="M100,42 V33 A20,20 0 0 1 140,33 V42 Z" fill="url(#'+u+'g)" stroke="#6b4a14" stroke-width=".7"/>'+
       '<path d="M105,41 V34 A15,15 0 0 1 135,34 V41 Z" fill="url(#'+u+'w)"/>'+star4(120,31,8,2.6,"url(#"+u+"g)",' stroke="#6b4a14" stroke-width=".4"')+
       '<circle cx="100" cy="42" r="2.2" fill="url(#'+u+'gr)"/><circle cx="140" cy="42" r="2.2" fill="url(#'+u+'gr)"/>';
@@ -6141,7 +6261,7 @@ OPTS.instrument={name:["The Astrolabe","L’Astrolabe","Astwolab la"],
     [[20,60],[62,64],[100,56],[150,62],[200,58],[238,64],[282,57],[322,63],[350,52]].forEach(function(s){var p=pol(s[1],s[0],120,148),a=s[0]+90;
       rete+='<path d="M'+f(p[0])+','+f(p[1])+' c3,-3 4,-8 1,-14 c-.5,5 -3.5,7 -6,8.5 c2,1.6 3.6,3.6 5,5.5 z" transform="rotate('+a+' '+f(p[0])+' '+f(p[1])+')" fill="url(#'+u+'g)" stroke="#6b4a14" stroke-width=".35"/><circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="1.4" fill="#fff6d8" stroke="#6b4a14" stroke-width=".3"/>';});
     rete+='<g fill="none" stroke="url(#'+u+'g)" stroke-width="1.8"><circle cx="120" cy="141" r="6"/><circle cx="120" cy="155" r="6"/><circle cx="113" cy="148" r="6"/><circle cx="127" cy="148" r="6"/></g>';
-    return [{z:0,cls:"so-plate",svg:defs(u)+'<g filter="url(#'+u+'ish)">'+throne+mater+'</g><defs><filter id="'+u+'ish" x="-10%" y="-6%" width="120%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1a1408" flood-opacity=".32"/></filter></defs>'},
+    return [{z:0,cls:"so-plate",svg:defs(u)+'<g>'+throne+mater+'</g>'},
       {z:10,cls:"so-rete",svg:defs(u)+'<g class="sd-r">'+rete+'</g>'},
       {z:20,cls:"so-rule",svg:defs(u)+'<g class="sd-k" transform="rotate(-32 120 148)"><g transform="translate(120 0)">'+key(u,80,12,214,4)+'</g></g>'},
       {z:28,cls:"so-pin",svg:defs(u)+'<circle cx="120" cy="148" r="6" fill="url(#'+u+'gr)" stroke="#6b4a14" stroke-width=".6"/><rect x="118.6" y="141" width="2.8" height="14" rx="1" fill="url(#'+u+'g)" stroke="#6b4a14" stroke-width=".35"/><circle cx="120" cy="148" r="1.6" fill="#3d2a08"/>'}];},
@@ -6222,14 +6342,19 @@ var TC=null,QS=null;
 function PLACES(){return [
   {key:"search",label:T("🔎 Search it now","🔎 Le chercher maintenant"),word:T("a search","une recherche"),run:function(it){UI.submit(it.t);}},
   {key:"later",label:T("🕘 Search it later","🕘 À chercher plus tard"),word:T("the list for later","la liste pour plus tard"),run:function(it){LV.later.add({q:it.t.slice(0,300),from:"thought"});LV.toast(T("It waits on the home page, for later.","Elle attend sur la page d’accueil, pour plus tard."));}}];}
+var QL={day:{bg:"#efe9dc",ink:"#2a2620",orbA:"rgba(248,231,176,.7)",orbB:"rgba(184,134,47,.26)",orbC:"rgba(184,134,47,.05)",glow:"rgba(184,134,47,.14)",keyInk:"#2a2620",keyRim:"rgba(42,38,32,.30)",keyHover:"rgba(42,38,32,.06)",focus:"#8a6424",serif:"'Clavis Cormorant',Georgia,serif"},
+  wday:{bg:"#fbf6f8",ink:"#2a2226",orbA:"rgba(248,231,176,.7)",orbB:"rgba(184,134,47,.26)",orbC:"rgba(184,134,47,.05)",glow:"rgba(184,134,47,.14)",keyInk:"#2a2226",keyRim:"rgba(74,44,62,.26)",keyHover:"rgba(74,44,62,.06)",focus:"#7a416f",serif:"'Clavis Cormorant',Georgia,serif"},
+  night:{bg:"#0b0b0d",ink:"#e8dfc8",orbA:"rgba(240,211,145,.45)",orbB:"rgba(227,189,105,.22)",orbC:"rgba(227,189,105,.05)",glow:"rgba(227,189,105,.12)",keyInk:"#e8dfc8",keyRim:"rgba(232,223,200,.28)",keyHover:"rgba(232,223,200,.08)",focus:"#e8dfc8",serif:"'Clavis Cormorant',Georgia,serif"},
+  anight:{bg:"#120e15",ink:"#f1ebf2",orbA:"rgba(240,211,145,.45)",orbB:"rgba(227,189,105,.22)",orbC:"rgba(227,189,105,.05)",glow:"rgba(227,189,105,.12)",keyInk:"#f1ebf2",keyRim:"rgba(220,200,232,.26)",keyHover:"rgba(220,200,232,.08)",focus:"#e4d2ee",serif:"'Clavis Cormorant',Georgia,serif"}};
 SP.init=function(){
   if(window.ThoughtCloud)try{TC=ThoughtCloud.create({app:"clavis",prefix:"clavis_tc_",lang:function(){return LV.lang();},fab:function(){return $("fab-thought");},
     list:function(){return box;},save:function(){try{localStorage.setItem(TCK,JSON.stringify(box));}catch(e){}},toast:function(m){LV.toast(m);},night:LV.night,
     calm:function(){return LV.S.motion!=="full";},quiet:function(){return !!(QS&&QS.isOpen())||!!$("door");},places:PLACES,
     placeholder:T("A thought, a tangent, something to look up later: let it go","Une pensée, une digression, quelque chose à chercher plus tard : laissez-la aller"),hotkey:true});}catch(e){console.error(e);}
   if(window.QuietScreen)try{QS=QuietScreen.create({id:"lvQuiet",night:LV.night,still:LV.still,tc:function(){return TC;},
-    look:{day:{bg:"#efe9dc",ink:"#2a2620",orbA:"rgba(248,231,176,.7)",orbB:"rgba(184,134,47,.26)",orbC:"rgba(184,134,47,.05)",glow:"rgba(184,134,47,.14)",keyInk:"#2a2620",keyRim:"rgba(42,38,32,.30)",keyHover:"rgba(42,38,32,.06)",focus:"#8a6424",serif:"'Clavis Cormorant',Georgia,serif"},
-      night:{bg:"#0b0b0d",ink:"#e8dfc8",orbA:"rgba(240,211,145,.45)",orbB:"rgba(227,189,105,.22)",orbC:"rgba(227,189,105,.05)",glow:"rgba(227,189,105,.12)",keyInk:"#e8dfc8",keyRim:"rgba(232,223,200,.28)",keyHover:"rgba(232,223,200,.08)",focus:"#e8dfc8",serif:"'Clavis Cormorant',Georgia,serif"}},
+    /* build 126: on the Wisteria day the quiet screen stands on the day's white, not tan, and on the Aubergine night on aubergine; its
+       breathing circle keeps its gold, whose shade she is choosing (27 November 2026) */
+    look:{get day(){return (LV.S.tintDay||"wisteria")==="wisteria"?QL.wday:QL.day;},get night(){return (LV.S.tintNight||"aubergine")==="aubergine"?QL.anight:QL.night;}},
     hold:{toast:function(){return $("lv-toast");},replay:function(t){LV.toast(t);},after:function(){check();}}});}catch(e){console.error(e);}
   LV.tc=TC;LV.qs_=QS;fabs();clock();};
 SP.quiet=function(){if(QS)QS.open();};
@@ -6252,7 +6377,7 @@ function fabs(){var f=$("fabs");LV.clear(f);var tucked=false;try{tucked=localSto
   col.appendChild(fab("fab-bell","🔔",T("Notifications & reminders","Notifications et rappels"),function(){SP.bell&&SP.bell();},[h("span.fab-n#fab-bell-n",{"aria-hidden":"true"})]));
   col.appendChild(fab("fab-quiet","🌿",T("Quiet screen","Écran calme"),SP.quiet));
   col.appendChild(fab("fab-thought","💭",T("Catch a thought (Ctrl and full stop)","Noter une pensée (Ctrl et point)")));
-  col.appendChild(fab("fab-dress",LV.night()?"☀️":"🌙",LV.night()?T("Day","Jour"):T("Night","Nuit"),function(){LV.set("dress",LV.night()?"day":"night");}));
+  col.appendChild(fab("fab-dress",LV.night()?"☀️":"🌙",LV.night()?T("Day","Jour"):T("Night","Nuit"),function(){if(LV.flipDress)LV.flipDress();else LV.set("dress",LV.night()?"day":"night");}));  /* build 126: Auto is kept (LV.flipDress) */
   col.appendChild(fab("fab-clock","⏳",T("The Clepsydra: focus clock and the minutes of this search","La Clepsydre : minuteur de concentration et minutes de cette recherche"),function(){SP.clockSheet();},[h("span.clock#fab-clock-n")]));
   col.appendChild(fab("fab-notes","🗒️",T("Schedae: sticky notes","Schedae : notes autocollantes","Schedae: ti nòt"),function(){LV.schedae&&LV.schedae.toggle();},[h("span.fab-n#fab-notes-n",{"aria-hidden":"true"})]));
   var th=$("fab-thought");if(th)th.title=T("Catch a thought · Ctrl+.","Noter une pensée · Ctrl+.");
@@ -6760,22 +6885,22 @@ var CSS='#cd-em-menu{position:fixed;z-index:2147482800;min-width:220px;max-width
  +'background:transparent;color:inherit;font:500 15px/1.2 "Clavis Cormorant","Cormorant Garamond",Georgia,serif;cursor:pointer;text-align:left;outline:none;'
  +'transition:transform .1s cubic-bezier(.34,1.3,.64,1),background .12s ease,box-shadow .12s ease}'
  +'#cd-em-menu .cd-em-hint{margin-left:auto;padding-left:14px;font:11px ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:rgba(28,27,31,.5)}'
- +'#cd-em-menu .cd-em-row:hover,#cd-em-menu .cd-em-row:focus-visible{background:linear-gradient(180deg,rgba(184,134,47,.14),rgba(184,134,47,.06));'
+ +'#cd-em-menu .cd-em-row:hover,#cd-em-menu .cd-em-row:focus-visible{background:linear-gradient(180deg,var(--act-a,rgba(184,134,47,.14)),var(--act-b,rgba(184,134,47,.06)));'
  +'transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 3px 8px rgba(60,46,14,.10)}'
- +'#cd-em-menu .cd-em-row:active{transform:translateY(0);background:rgba(184,134,47,.2);box-shadow:inset 0 1px 3px rgba(60,46,14,.14)}'
+ +'#cd-em-menu .cd-em-row:active{transform:translateY(0);background:var(--act-press,rgba(184,134,47,.2));box-shadow:inset 0 1px 3px rgba(60,46,14,.14)}'
  +'#cd-em-menu .cd-em-row[aria-disabled="true"]{opacity:.4;cursor:default;transform:none;box-shadow:none;background:transparent}'
  +'#cd-em-menu .cd-em-danger span:first-child{color:#a33a3a}'
- +'#cd-em-menu .cd-em-sep{height:1px;margin:5px 8px;background:linear-gradient(90deg,rgba(184,134,47,0),rgba(184,134,47,.42),rgba(184,134,47,0))}'
+ +'#cd-em-menu .cd-em-sep{height:1px;margin:5px 8px;background:linear-gradient(90deg,transparent,var(--sep,rgba(184,134,47,.42)),transparent)}'
  +'#cd-em-menu .cd-em-note{font:italic 13px/1.4 "Clavis Cormorant",Georgia,serif;color:#5c5962;padding:0 12px;max-width:260px}'
  +'#cd-em-menu .cd-em-note:not(:empty){padding:6px 12px 2px}'
  +'#cd-em-menu[data-night="1"]{background:linear-gradient(180deg,#232329 0%,#18181c 100%);border-color:rgba(240,220,170,.16);color:#efe9dc;'
  +'box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 2px 4px rgba(0,0,0,.4),0 10px 24px rgba(0,0,0,.45),0 28px 52px rgba(0,0,0,.32)}'
  +'#cd-em-menu[data-night="1"] .cd-em-hint{color:rgba(239,233,220,.5)}'
- +'#cd-em-menu[data-night="1"] .cd-em-row:hover,#cd-em-menu[data-night="1"] .cd-em-row:focus-visible{background:linear-gradient(180deg,rgba(227,189,105,.16),rgba(227,189,105,.06));'
+ +'#cd-em-menu[data-night="1"] .cd-em-row:hover,#cd-em-menu[data-night="1"] .cd-em-row:focus-visible{background:linear-gradient(180deg,var(--act-a,rgba(227,189,105,.16)),var(--act-b,rgba(227,189,105,.06)));'
  +'box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 3px 8px rgba(0,0,0,.3)}'
- +'#cd-em-menu[data-night="1"] .cd-em-row:active{background:rgba(227,189,105,.22)}'
+ +'#cd-em-menu[data-night="1"] .cd-em-row:active{background:var(--act-press,rgba(227,189,105,.22))}'
  +'#cd-em-menu[data-night="1"] .cd-em-danger span:first-child{color:#e39a8f}'
- +'#cd-em-menu[data-night="1"] .cd-em-sep{background:linear-gradient(90deg,rgba(227,189,105,0),rgba(227,189,105,.36),rgba(227,189,105,0))}'
+ +'#cd-em-menu[data-night="1"] .cd-em-sep{background:linear-gradient(90deg,transparent,var(--sep,rgba(227,189,105,.36)),transparent)}'
  +'#cd-em-menu[data-night="1"] .cd-em-note{color:#a7a093}'
  +'@media (prefers-reduced-motion:reduce){#cd-em-menu{animation:none}#cd-em-menu .cd-em-row{transition:none}}'
  +'html[data-motion="still"] #cd-em-menu{animation:none}';
@@ -7031,8 +7156,8 @@ var CSS=''
 +'.dd{position:relative;display:inline-flex;vertical-align:middle;max-width:100%}'
 +'.dd-native{position:absolute !important;inset:0;width:100% !important;height:100% !important;opacity:0 !important;pointer-events:none !important;margin:0 !important;z-index:-1}'
 +'.dd-btn{display:inline-flex;align-items:center;gap:.5rem;max-width:100%;min-height:2rem;padding:.26rem .8rem .26rem .95rem;border-radius:999px;cursor:pointer;font:600 .82rem/1.2 var(--sans);color:var(--ink);text-align:left;white-space:nowrap;border:1px solid var(--key-line);background:var(--key-face);box-shadow:0 1.5px 0 var(--key-lip),var(--key-drop),var(--key-in);transition:border-color .15s ease,box-shadow .15s ease}'
-+'.dd-btn:hover{border-color:rgba(184,134,47,.55);box-shadow:0 1.5px 0 var(--key-lip),var(--key-drop-hi),var(--key-in)}'
-+'html[data-dress="night"] .dd-btn:hover{border-color:rgba(227,189,105,.45)}'
++'.dd-btn:hover{border-color:var(--q-rim,rgba(184,134,47,.55));box-shadow:0 1.5px 0 var(--key-lip),var(--key-drop-hi),var(--key-in)}'
++'html[data-dress="night"] .dd-btn:hover{border-color:var(--q-rim,rgba(227,189,105,.45))}'
 +'.dd-btn:active{transform:translateY(1px);box-shadow:0 .5px 0 var(--key-lip),var(--key-in)}'
 +'.dd-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}'
 +'.dd-btn:disabled{opacity:.5;cursor:default}'
@@ -7047,11 +7172,11 @@ var CSS=''
 +'.dd-menu{position:fixed;z-index:400;max-width:min(360px,calc(100vw - 16px));overflow-y:auto;overscroll-behavior:contain;padding:6px;box-sizing:border-box;border-radius:14px;outline:none;background:linear-gradient(180deg,var(--paper),var(--paper-2));border:1px solid var(--hair-2);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 0 0 1px rgba(184,134,47,.10),0 2px 0 rgba(var(--fam),.08),0 8px 18px rgba(var(--fam),.14),0 22px 44px rgba(var(--fam),.14);scrollbar-width:none;-ms-overflow-style:none;transform-origin:top left;animation:ddIn calc(.14s * var(--dur)) cubic-bezier(.34,1.3,.64,1) both}'
 +'.dd-menu::-webkit-scrollbar{display:none}'
 +'.dd-menu.dd-up{transform-origin:bottom left}'
-+'.dd-menu[data-night="1"]{box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 0 0 1px rgba(227,189,105,.10),0 8px 20px rgba(0,0,0,.5),0 24px 48px rgba(0,0,0,.4)}'
++'.dd-menu[data-night="1"]{box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 0 0 1px var(--n-rim3,rgba(227,189,105,.10)),0 8px 20px rgba(0,0,0,.5),0 24px 48px rgba(0,0,0,.4)}'
 +'@keyframes ddIn{from{opacity:0;transform:scale(.94) translateY(-4px)}to{opacity:1;transform:none}}'
 +'.dd-opt{display:flex;align-items:center;gap:.45rem;min-height:2rem;padding:.3rem .75rem .3rem .45rem;border-radius:9px;cursor:pointer;font:500 .88rem/1.25 var(--sans);color:var(--ink);white-space:nowrap}'
-+'.dd-opt.dd-act{background:linear-gradient(180deg,rgba(184,134,47,.14),rgba(184,134,47,.06))}'
-+'html[data-dress="night"] .dd-opt.dd-act{background:linear-gradient(180deg,rgba(227,189,105,.16),rgba(227,189,105,.06))}'
++'.dd-opt.dd-act{background:linear-gradient(180deg,var(--act-a,rgba(184,134,47,.14)),var(--act-b,rgba(184,134,47,.06)))}'
++'html[data-dress="night"] .dd-opt.dd-act{background:linear-gradient(180deg,var(--act-a,rgba(227,189,105,.16)),var(--act-b,rgba(227,189,105,.06)))}'
 +'.dd-opt[aria-selected="true"]{color:var(--gold-ink);font-weight:650}'
 +'html[data-dress="night"] .dd-opt[aria-selected="true"]{color:var(--gold)}'
 +'.dd-opt[aria-disabled="true"]{opacity:.42;cursor:default}'
@@ -7158,7 +7283,7 @@ if(window.LV)window.LV.dropdown={install:install,close:function(f){if(window.__c
 var LV=window.LV,T=LV.T,h=LV.h,$=LV.$,UI=LV.ui;
 var F=LV.fontes={},KEY="fontes_sources";
 /* the tokens the room borrows from Clavis, so that its keys, lists and paper are Clavis's own in every dress */
-var TOKENS=["--bg","--bg-2","--paper","--paper-2","--paper-3","--ink","--ink-2","--ink-3","--gold","--gold-hi","--gold-ink","--gold-soft","--hair","--hair-2",
+var TOKENS=["--q-rim","--q-rim-on","--q-ring","--n-rim","--n-rim3","--act-a","--act-b","--act-press","--sep","--bg","--bg-2","--paper","--paper-2","--paper-3","--ink","--ink-2","--ink-3","--gold","--gold-hi","--gold-ink","--gold-soft","--hair","--hair-2",
   "--key-face","--key-line","--key-lip","--key-in","--key-drop","--key-drop-hi","--prim-face","--prim-line","--prim-lip","--on-prim","--accent","--accent-edge","--accent-soft","--accent-softer",
   "--sans","--serif","--fam","--dur","--spring"];
 function tokens(){var cs=getComputedStyle(document.documentElement),s=":root{";TOKENS.forEach(function(k){var v=cs.getPropertyValue(k);if(v)s+=k+":"+v.trim()+";";});return s+"}";}
@@ -7179,7 +7304,7 @@ var RULES=[
  ["input::placeholder, textarea::placeholder","color:var(--ink-3) !important;opacity:1"],
  ["input:focus, textarea:focus","outline:2px solid var(--gold) !important;outline-offset:1px !important;border-color:var(--gold) !important"],
  [".wrap button, button","font-family:var(--sans) !important;border-radius:999px !important;border:1px solid var(--key-line) !important;background:var(--key-face) !important;color:var(--ink) !important;box-shadow:0 1.5px 0 var(--key-lip),var(--key-drop),var(--key-in) !important;transition:border-color .15s ease,box-shadow .15s ease !important;transform:none !important;text-shadow:none !important"],
- [".wrap button:hover, button:hover","border-color:rgba(184,134,47,.55) !important;box-shadow:0 1.5px 0 var(--key-lip),var(--key-drop-hi),var(--key-in) !important;transform:none !important"],
+ [".wrap button:hover, button:hover","border-color:var(--q-rim,rgba(184,134,47,.55)) !important;box-shadow:0 1.5px 0 var(--key-lip),var(--key-drop-hi),var(--key-in) !important;transform:none !important"],
  [".wrap button:active, button:active","transform:translateY(1px) !important;box-shadow:0 .5px 0 var(--key-lip),var(--key-in) !important"],
  ["#addBtn, #compileBtn","background:var(--prim-face) !important;color:var(--on-prim) !important;border-color:var(--prim-line) !important;box-shadow:0 1.5px 0 var(--prim-lip),var(--key-drop) !important"],
  ["a","color:var(--gold-ink) !important"],

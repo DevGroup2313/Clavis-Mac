@@ -421,17 +421,26 @@ def write_clipboard(text):
 
 
 def system_dark():
-    """True when the computer's appearance is dark, False when light, None when it cannot be read."""
+    """True when the computer is set to dark, False when light, None when the app gives no answer of its own (build 126).
+
+    Her words (27 November 2026): "Clavis' auto theme mode is broken, it does not turn the app to night mode on auto when my laptop is on
+    night mode". On a Mac the app gives no answer: the web view follows the Mac's appearance as it changes (the app allows the dark
+    appearance: NSRequiresAquaSystemAppearance is off), while the setting this used to read (AppleInterfaceStyle) can stay behind when
+    the appearance is Auto, and it won over the web view, so Clavis stayed in its day dress at night. On Windows the web view follows
+    the app mode only, so Windows is dark here when either its app mode or its own mode (the taskbar's) is dark."""
     try:
-        if sys.platform == "darwin":
-            # with Appearance set to Auto, macOS writes AppleInterfaceStyle=Dark while it is dark and removes it by day
-            out = subprocess.run(["/usr/bin/defaults", "read", "-g", "AppleInterfaceStyle"], capture_output=True, text=True, timeout=3)
-            return out.stdout.strip().lower() == "dark"
         if sys.platform.startswith("win"):
             import winreg
+            dark = False
             with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize") as key:
-                value, _ = winreg.QueryValueEx(key, "AppsUseLightTheme")
-            return int(value) == 0
+                for name in ("AppsUseLightTheme", "SystemUsesLightTheme"):
+                    try:
+                        value, _ = winreg.QueryValueEx(key, name)
+                        if int(value) == 0:
+                            dark = True
+                    except OSError:
+                        pass
+            return dark
     except Exception:
         return None
     return None
@@ -458,7 +467,7 @@ class Api:
         return write_clipboard(text)
 
     def app_info(self):
-        return {"app": "Clavis", "build": "125", "shell": "desktop", "platform": sys.platform}
+        return {"app": "Clavis", "build": "126", "shell": "desktop", "platform": sys.platform}
 
     def system_dark(self):
         """Whether the computer is set to dark, for Display's Auto (build 112: her words, "The app still does not read match my
@@ -545,28 +554,27 @@ def close_for_test(window, after):
         time.sleep(1.0)
         log_problem("test close: closing the window")
         try:
+            import faulthandler
+            faulthandler.cancel_dump_traceback_later()
+        except Exception:
+            pass
+        try:
             window.destroy()
         except Exception:
             log_problem("test close: the window would not close", sys.exc_info())
         done.append(True)
 
-    def watchdog():
-        """Build 118. Build 116's Windows test once waited for ever after the window opened (115 and 117 passed the same test):
-        if the test has not reached its end 25 seconds after its moment, where every thread is waiting is written to the log the
-        workflow prints, so a second time would say why."""
-        time.sleep(after + 25)
-        if done:
-            return
-        try:
-            import faulthandler
-            with open(crash_log_path(), "a", encoding="utf-8") as fh:
-                fh.write("\n=== test close: not finished %d seconds after opening; where each thread is waiting ===\n" % int(after + 25))
-                fh.flush()
-                faulthandler.dump_traceback(file=fh, all_threads=True)
-        except Exception:
-            log_problem("test close: could not say where the threads are", sys.exc_info())
+    # build 126: the watchdog is faulthandler's own C thread, which writes where every thread waits even when one of them holds Python's
+    # lock and no Python thread can run (builds 116, 122 and 123 stalled so on GitHub's Windows machine, and a Python watchdog said nothing)
+    try:
+        import faulthandler
+        close_for_test.fh = open(crash_log_path(), "a", encoding="utf-8")
+        close_for_test.fh.write("\n=== test close: a watchdog is set for %d seconds after opening ===\n" % int(after + 25))
+        close_for_test.fh.flush()
+        faulthandler.dump_traceback_later(after + 25, repeat=False, file=close_for_test.fh, exit=False)
+    except Exception:
+        log_problem("test close: no watchdog", sys.exc_info())
     threading.Thread(target=go, daemon=True).start()
-    threading.Thread(target=watchdog, daemon=True).start()
 
 
 # ---------------------------------------------------------------------------------------------------------------

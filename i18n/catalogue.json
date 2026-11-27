@@ -686,6 +686,15 @@
 "ht": "Astwolab"
 },
 {
+"en": "Aubergine",
+"fr": "Aubergine",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Berejèn"
+},
+{
 "en": "Author",
 "fr": "Auteur",
 "where": [
@@ -708,10 +717,21 @@
 "en": "Auto",
 "fr": "Auto",
 "where": [
+"ui.js",
 "ui2.js"
 ],
 "kind": "line",
+"ht": "Oto",
 "bare": true
+},
+{
+"en": "Auto, day, dusk or night",
+"fr": "Auto, jour, crépuscule ou nuit",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Oto, jou, labrin oswa lannwit"
 },
 {
 "en": "Auto-start next",
@@ -721,6 +741,15 @@
 ],
 "kind": "line",
 "ht": "Kòmanse pwochen an otomatikman"
+},
+{
+"en": "Auto: follows this device",
+"fr": "Auto : suit cet appareil",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Oto: swiv aparèy sa a"
 },
 {
 "en": "Back",
@@ -1483,19 +1512,19 @@
 "bare": true
 },
 {
-"en": "Day is ivory paper and onyx ink. Dusk dims the paper for the evening. Night is deep onyx with gold and light ink. Auto follows this device.",
-"fr": "Jour : papier ivoire et encre noire. Crépuscule : le papier s’assombrit pour le soir. Nuit : onyx profond, or et encre claire. Auto suit cet appareil.",
+"en": "Day colour",
+"fr": "Couleur du jour",
 "where": [
 "ui2.js"
 ],
 "kind": "line",
-"bare": true
+"ht": "Koulè lajounen"
 },
 {
-"en": "Day, dusk or night",
-"fr": "Jour, crépuscule ou nuit",
+"en": "Day is ivory paper and onyx ink. Dusk dims the paper for the evening. Night is deep onyx with gold and light ink. Auto follows this device.",
+"fr": "Jour : papier ivoire et encre noire. Crépuscule : le papier s’assombrit pour le soir. Nuit : onyx profond, or et encre claire. Auto suit cet appareil.",
 "where": [
-"ui.js"
+"ui2.js"
 ],
 "kind": "line",
 "bare": true
@@ -1943,6 +1972,15 @@
 "bare": true
 },
 {
+"en": "Every search and page, in order",
+"fr": "Chaque recherche et chaque page, dans l’ordre",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Chak rechèch ak chak paj, nan lòd"
+},
+{
 "en": "Every setting at once",
 "fr": "Tous les réglages",
 "where": [
@@ -2015,6 +2053,15 @@
 "ht": "Sous chak jou: "
 },
 {
+"en": "Everyday: the open web, encyclopaedias, pictures, books, places and news",
+"fr": "Au quotidien : le web, les encyclopédies, les images, les livres, les lieux et l’actualité",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Chak jou: entènèt la, ansiklopedi, foto, liv, kote ak nouvèl"
+},
+{
 "en": "Everything",
 "fr": "Tout",
 "where": [
@@ -2040,6 +2087,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Everything kept on this device",
+"fr": "Tout ce qui est gardé sur cet appareil",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Tout sa ki kenbe sou aparèy sa a"
 },
 {
 "en": "Everything you keep, on shelves you name, with your notes. Add your own files (text, PDF, BibTeX), or take a whole topic offline in one press.",
@@ -2185,6 +2241,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Flights, trains and fares: compare, book with the airline, and see when fares are lowest",
+"fr": "Vols, trains et tarifs : comparer, réserver auprès de la compagnie, et voir quand les tarifs sont les plus bas",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Vòl, tren ak pri: konpare, rezève ak konpayi a epi wè ki lè pri yo pi ba"
 },
 {
 "en": "Focus",
@@ -2416,6 +2481,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "Gilt",
+"fr": "Dorure",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Dore"
 },
 {
 "en": "Government or international body",
@@ -2828,6 +2902,15 @@
 "bare": true
 },
 {
+"en": "Keep the first encyclopaedia articles on a subject, to read with no connection",
+"fr": "Garder les premiers articles d’encyclopédie sur un sujet, à lire sans connexion",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Kenbe premye atik ansiklopedi sou yon sijè, pou li san koneksyon"
+},
+{
 "en": "Keep the question you started with in view",
 "fr": "Garder en vue la question de départ",
 "where": [
@@ -3061,6 +3144,15 @@
 "bare": true
 },
 {
+"en": "Lapis",
+"fr": "Lapis",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Lapis"
+},
+{
 "en": "Larger",
 "fr": "Plus grand",
 "where": [
@@ -3096,6 +3188,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Lavender",
+"fr": "Lavande",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Lavand"
 },
 {
 "en": "Leave out explicit pictures and pages where a source allows it",
@@ -3138,6 +3239,15 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "Library",
+"fr": "Bibliothèque",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Bibliyotèk"
 },
 {
 "en": "Library and archive",
@@ -3285,6 +3395,15 @@
 "kind": "line",
 "bare": true,
 "ht": "Meni"
+},
+{
+"en": "Midnight",
+"fr": "Minuit",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Minui"
 },
 {
 "en": "Minimise note",
@@ -3446,6 +3565,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Night colour",
+"fr": "Couleur de la nuit",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Koulè lannwit"
 },
 {
 "en": "No abstract in the open records.",
@@ -3948,6 +4076,15 @@
 "bare": true
 },
 {
+"en": "Onyx",
+"fr": "Onyx",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Oniks"
+},
+{
 "en": "Open",
 "fr": "Ouvrir",
 "where": [
@@ -4011,6 +4148,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Open the page you kept for later",
+"fr": "Ouvrir la page gardée pour plus tard",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Louvri paj ou te kenbe pou pita"
 },
 {
 "en": "Open the page ↗",
@@ -4228,15 +4374,6 @@
 ],
 "kind": "table",
 "bare": true
-},
-{
-"en": "Parchment",
-"fr": "Parchemin",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"ht": "Pàchemen"
 },
 {
 "en": "Paste",
@@ -5012,6 +5149,15 @@
 "bare": true
 },
 {
+"en": "Scholarly: papers, books and theses from the scholarly record, vetted and citable",
+"fr": "Savant : articles, livres et thèses de la recherche, vérifiés et citables",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Akademik: atik, liv ak tèz rechèch yo, verifye epi ou ka site yo"
+},
+{
 "en": "Search",
 "fr": "Rechercher",
 "where": [
@@ -5040,12 +5186,23 @@
 "bare": true
 },
 {
+"en": "Search for this again",
+"fr": "Chercher ceci à nouveau",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Chèche sa ankò"
+},
+{
 "en": "Search it now",
 "fr": "Le chercher maintenant",
 "where": [
+"ui.js",
 "ui2.js"
 ],
 "kind": "line",
+"ht": "Chèche l kounye a",
 "bare": true
 },
 {
@@ -5056,6 +5213,15 @@
 ],
 "kind": "line",
 "ht": "Chèche nan nòt yo…"
+},
+{
+"en": "Search the scholarly record again for this",
+"fr": "Chercher à nouveau ceci dans la recherche savante",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Chèche sa ankò nan rechèch akademik"
 },
 {
 "en": "Search the web, or what you keep…",
@@ -5400,6 +5566,15 @@
 "bare": true
 },
 {
+"en": "Status: the connection, the sign-in and the seal",
+"fr": "Statut : la connexion, la connexion au compte et le sceau",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Estati: koneksyon an, koneksyon kont lan ak sele a"
+},
+{
 "en": "Stay as long as you like.",
 "fr": "Restez aussi longtemps que vous le voulez.",
 "where": [
@@ -5589,13 +5764,31 @@
 "ht": "Pa gen anyen nan klipbòd la."
 },
 {
-"en": "The colour of the page by day. Ivory is a white warmed with a little cream, Pearl is lighter still, and Parchment is the warmer tan Clavis wore before. The onyx, the gold and the seal stay the same.",
-"fr": "La couleur de la page le jour. Ivoire est un blanc réchauffé d’un peu de crème, Perle est plus clair encore, et Parchemin est le beige plus chaud que Clavis portait avant. L’onyx, l’or et le sceau restent les mêmes.",
+"en": "The colour of the page by day. Ivory is a clean white with the faintest warmth, Pearl is a cooler white. Neither has any tan; the onyx, the gold and the seal stay the same.",
+"fr": "La couleur de la page le jour. Ivoire est un blanc net à peine réchauffé, Perle un blanc plus froid. Aucun des deux n’a de beige ; l’onyx, l’or et le sceau restent les mêmes.",
 "where": [
 "ui2.js"
 ],
 "kind": "line",
-"ht": "Koulè paj la lajounen. Ivwa se yon blan ki gen yon ti krèm ladan, Pèl pi klè toujou, epi Pàchemen se koulè bèj pi cho Clavis te genyen anvan. Onis la, lò a ak so a rete menm jan."
+"ht": "Koulè paj la lajounen. Ivwa se yon blan pwòp ki gen yon ti chalè, Pèl se yon blan ki pi fre. Ni youn ni lòt pa gen koulè tan; onis la, lò a ak so a rete menm jan."
+},
+{
+"en": "The colour woven through the day. Wisteria, a light lilac with a breath of rose, is Clavis's own: the keys' edges, the tabs, the small capitals and the results' titles are tuned to it. Gilt is white and gold alone; Lapis and Lavender are the other pastels.",
+"fr": "La couleur tissée dans le jour. Glycine, un lilas clair avec un souffle de rose, est celle de Clavis : le bord des touches, les onglets, les petites capitales et les titres des résultats s’accordent à elle. Dorure est le blanc et l’or seuls ; Lapis et Lavande sont les autres pastels.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Koulè ki trese nan jou a. Glisin, yon lila klè ak yon ti souf woz, se pa Clavis: bò bouton yo, onglè yo, ti lèt majiskil yo ak tit rezilta yo aliyen sou li. Dore se blan ak lò sèlman; Lapis ak Lavand se lòt pastèl yo."
+},
+{
+"en": "The dark the gold stands on by night. Aubergine, a plum dark, is Clavis's own; Onyx and Midnight, a midnight blue, are the others.",
+"fr": "Le noir sur lequel l’or se tient la nuit. Aubergine, un noir prune, est celui de Clavis ; Onyx et Minuit, un bleu nuit, sont les autres.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Nwa lò a kanpe sou li lannwit. Berejèn, yon nwa prin, se pa Clavis; Oniks ak Minui, yon ble minui, se lòt yo."
 },
 {
 "en": "The Directory of Open Access Journals: free-to-read articles from journals whose peer review DOAJ has checked.",
@@ -6172,6 +6365,15 @@
 "bare": true
 },
 {
+"en": "Travel",
+"fr": "Voyages",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Vwayaj"
+},
+{
 "en": "Try again",
 "fr": "Réessayer",
 "where": [
@@ -6471,15 +6673,6 @@
 "bare": true
 },
 {
-"en": "Whether this device has a connection",
-"fr": "Si cet appareil est connecté",
-"where": [
-"ui.js"
-],
-"kind": "line",
-"bare": true
-},
-{
 "en": "Which part of your life this belongs to",
 "fr": "À quelle part de votre vie elle appartient",
 "where": [
@@ -6549,6 +6742,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Wisteria",
+"fr": "Glycine",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Glisin"
 },
 {
 "en": "With a connection it opens here; press Keep and it will open with none.",
@@ -6872,11 +7074,9 @@
 "en": "⌂ Library",
 "fr": "⌂ Bibliothèque",
 "where": [
-"ui.js",
 "schedae.js"
 ],
 "kind": "line",
-"bare": true,
 "ht": "⌂ Bibliyotèk"
 },
 {
@@ -6949,6 +7149,24 @@
 ],
 "kind": "line",
 "ht": "⛲ Fontes, pi sous yo"
+},
+{
+"en": "✈️ Travel",
+"fr": "✈️ Voyages",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "✈️ Vwayaj"
+},
+{
+"en": "✈️ Travel: flights, trains, fares",
+"fr": "✈️ Voyages : vols, trains, tarifs",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "✈️ Vwayaj: vòl, tren, pri"
 },
 {
 "en": "✓ Done",

@@ -379,6 +379,29 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     ok(!v.wait && v.layers >= 4, 'the seal stands whole, every layer at once (' + v.layers + ' layers)');
     await c2.close();
   });
+  /* build 126. Her words (27 November 2026): "Clavis' logo still layers on on both the introduction door and the app's header ... also remove
+     the blur on the logo"; "Everything is too squished together on the introduction door"; "please remove the harsh gold from the night mode
+     look of the app", then "I want to keep the gold weaved masterfully around the app's display, I just want it to be the right golden shade" (her
+     choice of shade is still to come, so the gold is not tested here yet) */
+  await step('build 126: the logo in one sharp piece, and a door with room', async () => {
+    const c3 = await b.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'dark' }); await mock.install(c3); const q = await c3.newPage();
+    await q.goto(URL0, { waitUntil: 'load' }); await q.waitForSelector('#door .seal3d'); await q.waitForTimeout(600);
+    const v = await q.evaluate(() => { const out = {};
+      ['#door .seal3d', '#bar-seal'].forEach(sel => { const s = document.querySelector(sel); if (!s) return;
+        const parts = [...s.querySelectorAll('.so-l')], idle = s.querySelector('.s3-idle');
+        out[sel] = { parts: parts.length, flat: parts.every(l => getComputedStyle(l).transform === 'none' && getComputedStyle(l).animationName === 'none'),
+          soft: parts.some(l => { const f = getComputedStyle(l.querySelector('svg')).filter; return f && f !== 'none'; }) || !!s.querySelector('feDropShadow, [filter]'),
+          one: getComputedStyle(idle).transformStyle === 'flat', sway: getComputedStyle(idle).animationName, persp: getComputedStyle(s).perspective }; });
+      const c = document.querySelector('.door-card').getBoundingClientRect(); out.card = [Math.round(c.width), Math.round(c.height)];
+      out.fits = document.getElementById('door').scrollHeight <= document.getElementById('door').clientHeight + 1;
+      return out; });
+    ['#door .seal3d', '#bar-seal'].forEach(k => { const x = v[k];
+      ok(x && x.parts === 4 && x.flat && x.one, k + ': its four parts lie in one plane and move only as one (' + JSON.stringify(x) + ')');
+      ok(x && !x.soft, k + ': no soft shadow anywhere on the logo');
+      ok(x && /^cvSway[MHB]$/.test(x.sway) && x.persp === 'none', k + ': the family sway carries its own depth, so the browser draws it sharp (' + (x && x.sway) + ')'); });
+    ok(v.card[0] >= 600 && v.fits, 'the door is wide and holds everything on one screen (' + v.card.join('×') + ')');
+    await c3.close();
+  });
   await step('travel: compare fares, book with the airline, trains, when to book, the fare diary', async () => {
     await p.goto(URL0 + '#/travel?from=LHR&to=PAP&dep=2027-02-06&ret=2027-02-20', { waitUntil: 'load' }); await p.waitForSelector('#tv-out .tv-link', { timeout: 10000 });
     const gf = await p.$eval('#tv-out a.tv-link', e => decodeURIComponent(e.href));

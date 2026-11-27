@@ -293,9 +293,9 @@ html[data-dress="night"] .home .strap{color:var(--gold)}
 .qform{width:min(760px,100%);position:relative}
 .qbox{display:flex;align-items:center;gap:.35rem;padding:.3rem .3rem .3rem 1.15rem;border-radius:999px;background:var(--paper);border:1px solid var(--key-line);
   box-shadow:0 1px 2px rgba(var(--fam),.05),0 10px 28px -16px rgba(var(--fam),.42);transition:box-shadow .2s ease,border-color .2s ease,transform .35s cubic-bezier(.34,1.45,.64,1)}
-.qbox:hover{transform:translateY(-1px);border-color:rgba(184,134,47,.5);box-shadow:0 2px 4px rgba(var(--fam),.07),0 16px 34px -16px rgba(var(--fam),.48)}  /* build 108: the search lifts a little */
+.qbox:hover{transform:translateY(-1px);border-color:var(--q-rim,rgba(184,134,47,.5));box-shadow:0 2px 4px rgba(var(--fam),.07),0 16px 34px -16px rgba(var(--fam),.48)}  /* build 108: the search lifts a little */
 html[data-motion="still"] .qbox:hover{transform:none}
-.qbox:focus-within{border-color:rgba(184,134,47,.78);box-shadow:0 0 0 3.5px rgba(216,176,92,.2),0 10px 28px -16px rgba(var(--fam),.46)}
+.qbox:focus-within{border-color:var(--q-rim-on,rgba(184,134,47,.78));box-shadow:0 0 0 3.5px var(--q-ring,rgba(216,176,92,.2)),0 10px 28px -16px rgba(var(--fam),.46)}
 html[data-depth="flat"] .qbox{box-shadow:none}
 html[data-depth="flat"] .qbox:focus-within{box-shadow:0 0 0 3px rgba(216,176,92,.2)}
 /* the box shows the focus as one gilt ring round the whole of it; the field inside draws none of its own */
@@ -315,7 +315,7 @@ html[data-depth="flat"] .qbox:focus-within{box-shadow:0 0 0 3px rgba(216,176,92,
 
 /* the question kept in view (what you came for) */
 .intent{display:flex;align-items:center;gap:.6rem;width:min(760px,100%);margin:.7rem auto 0;padding:.3rem .35rem .3rem 1rem;border-radius:999px;
-  background:var(--gold-soft);box-shadow:inset 0 0 0 1px rgba(184,134,47,.16);color:var(--ink-2);font-size:.84rem;text-align:left}
+  background:var(--gold-soft);box-shadow:inset 0 0 0 1px var(--i-ring,rgba(184,134,47,.16));color:var(--ink-2);font-size:.84rem;text-align:left}
 .intent b{color:var(--ink);font-weight:600}
 .intent input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font-size:.9rem;padding:.2rem 0;border-bottom:1px dashed var(--hair-2)}
 .intent .key{flex:none}
@@ -912,7 +912,7 @@ html[data-dress="night"] .dfront{box-shadow:0 5px 0 #030304,0 14px 30px -12px rg
 /* the search is let into the drawer front: a well, sunk, with the Search key standing in it */
 .dfront .qbox{background:var(--paper-3);border:1px solid var(--hair-2);box-shadow:inset 0 2px 5px rgba(var(--fam),.16),inset 0 0 0 1px rgba(var(--fam),.04),0 1px 0 rgba(255,255,255,.9)}
 html[data-dress="night"] .dfront .qbox{background:#111114;box-shadow:inset 0 2px 6px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.04)}
-.dfront .qbox:focus-within{border-color:rgba(184,134,47,.7);box-shadow:inset 0 2px 5px rgba(var(--fam),.16),0 0 0 3px rgba(216,176,92,.2)}
+.dfront .qbox:focus-within{border-color:var(--q-rim-on,rgba(184,134,47,.7));box-shadow:inset 0 2px 5px rgba(var(--fam),.16),0 0 0 3px var(--q-ring,rgba(216,176,92,.2))}
 .dfront .qhint{text-align:left;margin:.65rem 0 0 .4rem}
 .dfront .plate{text-transform:uppercase;position:absolute;right:1.4rem;top:-.72rem;font-family:var(--caps);font-size:.62rem;letter-spacing:.24em;color:var(--gold-ink);padding:.22rem .7rem;border-radius:6px;
   background:linear-gradient(180deg,#f8edd2,#e8d3a0);border:1px solid rgba(150,116,52,.5);box-shadow:0 2px 0 #b8975a,inset 0 1px 0 rgba(255,255,255,.7)}
@@ -968,8 +968,8 @@ html[data-dress="night"] .about109 .fact{color:var(--gold);box-shadow:inset 0 2p
 .about109 .unused-draft{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;color:#6d3fae;border:1px dashed #8b5cf6;border-radius:6px;padding:.05rem .4rem;margin-left:.35rem;vertical-align:middle}
 
 /* by night the keys' onyx edge carries a faint gilt rim, so their depth reads on the dark page */
-html[data-dress="night"] .key,html[data-dress="night"] .dd-btn,html[data-dress="night"] .net{box-shadow:0 var(--lip) 0 var(--key-lip),0 var(--lip) 0 1px rgba(227,189,105,.16),var(--key-cast),var(--key-in)}
-html[data-dress="night"] .key:hover,html[data-dress="night"] .dd-btn:hover{box-shadow:0 calc(var(--lip) + 2px) 0 var(--key-lip),0 calc(var(--lip) + 2px) 0 1px rgba(227,189,105,.16),var(--key-cast),var(--key-in)}
+html[data-dress="night"] .key,html[data-dress="night"] .dd-btn,html[data-dress="night"] .net{box-shadow:0 var(--lip) 0 var(--key-lip),0 var(--lip) 0 1px var(--n-rim,rgba(227,189,105,.16)),var(--key-cast),var(--key-in)}
+html[data-dress="night"] .key:hover,html[data-dress="night"] .dd-btn:hover{box-shadow:0 calc(var(--lip) + 2px) 0 var(--key-lip),0 calc(var(--lip) + 2px) 0 1px var(--n-rim,rgba(227,189,105,.16)),var(--key-cast),var(--key-in)}
 html[data-dress="night"] .key.primary,html[data-dress="night"] .seg .key[aria-pressed="true"],html[data-dress="night"] .tab[aria-selected="true"]{box-shadow:0 var(--lip) 0 var(--prim-lip),var(--key-cast),inset 0 0 0 1px var(--prim-gilt),inset 0 1px 0 rgba(255,255,255,.3)}
 html[data-dress="night"] .key:active,html[data-dress="night"] .dd-btn:active{box-shadow:0 0 0 var(--key-lip),0 1px 2px rgba(0,0,0,.6),inset 0 2px 4px rgba(0,0,0,.5)}
 
@@ -985,14 +985,14 @@ html[data-dress="night"] .fontes-key .fontes-mark{color:#8cc4d8}
 .dfront{transition:box-shadow calc(.2s * var(--dur)) ease}
 .drawer:hover{transform:translateY(-3px)}
 .drawer:hover .dfront{box-shadow:0 8px 0 var(--key-lip),0 16px 30px -12px rgba(var(--fam),.38),inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 6px var(--paper),inset 0 0 0 7px var(--gold-soft)}
-html[data-dress="night"] .drawer:hover .dfront{box-shadow:0 8px 0 #030304,0 8px 0 1px rgba(227,189,105,.14),0 18px 34px -12px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.05),inset 0 0 0 6px var(--paper),inset 0 0 0 7px var(--gold-soft)}
+html[data-dress="night"] .drawer:hover .dfront{box-shadow:0 8px 0 #030304,0 8px 0 1px var(--n-rim2,rgba(227,189,105,.14)),0 18px 34px -12px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.05),inset 0 0 0 6px var(--paper),inset 0 0 0 7px var(--gold-soft)}
 html[data-motion="still"] .drawer,html[data-depth="flat"] .drawer{transform:none !important}
 /* the search box on the results page rises on its edge too */
 .rhead .qbox{box-shadow:0 3px 0 var(--key-lip),0 10px 24px -14px rgba(var(--fam),.42);transition:box-shadow calc(.18s * var(--dur)) ease,transform calc(.18s * var(--dur)) cubic-bezier(.3,1.5,.6,1),border-color .2s ease}
 .rhead .qbox:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--key-lip),0 14px 28px -14px rgba(var(--fam),.46)}
-.rhead .qbox:focus-within{border-color:rgba(184,134,47,.78)}
-html[data-dress="night"] .rhead .qbox{box-shadow:0 3px 0 #030304,0 3px 0 1px rgba(227,189,105,.14),0 10px 24px -14px rgba(0,0,0,.8)}
-html[data-dress="night"] .rhead .qbox:hover{box-shadow:0 5px 0 #030304,0 5px 0 1px rgba(227,189,105,.14),0 14px 28px -14px rgba(0,0,0,.85)}
+.rhead .qbox:focus-within{border-color:var(--q-rim-on,rgba(184,134,47,.78))}
+html[data-dress="night"] .rhead .qbox{box-shadow:0 3px 0 #030304,0 3px 0 1px var(--n-rim2,rgba(227,189,105,.14)),0 10px 24px -14px rgba(0,0,0,.8)}
+html[data-dress="night"] .rhead .qbox:hover{box-shadow:0 5px 0 #030304,0 5px 0 1px var(--n-rim2,rgba(227,189,105,.14)),0 14px 28px -14px rgba(0,0,0,.85)}
 
 /* ============ build 110: Clavis's logo, the astrolabe, and its second choice, the catalogue cabinet (src/seal_options.js) ============ */
 .seal3d.sopt{--sb1:#5d5d69;--sb2:#2b2b33;--sb3:#0d0d10;--sf1:#fffdf8;--sf2:#f7f1e4;--sf3:#e8dec8;--sink:#1d1d23;--sdate:#8a6424;--sstar:#26262e}
@@ -1470,13 +1470,13 @@ html[data-dress="night"][data-tint-night="aubergine"]{--prim-face:linear-gradien
 html[data-dress="night"][data-tint-night="aubergine"] .key.primary,html[data-dress="night"][data-tint-night="aubergine"] a.key.primary,
 html[data-dress="night"][data-tint-night="aubergine"] .seg .key[aria-pressed="true"],html[data-dress="night"][data-tint-night="aubergine"] .seg .key[aria-selected="true"],
 html[data-dress="night"][data-tint-night="aubergine"] .rooms .key[aria-selected="true"],html[data-dress="night"][data-tint-night="aubergine"] .tab[aria-selected="true"]{
-  box-shadow:0 var(--lip) 0 var(--prim-lip),0 calc(var(--lip) + 4px) 14px -4px rgba(190,150,220,.34),inset 0 1px 0 rgba(255,255,255,.72),inset 0 -2px 3px rgba(90,50,110,.22),inset 0 0 0 1px var(--prim-gilt)}
+  box-shadow:0 var(--lip) 0 var(--prim-lip),0 calc(var(--lip) + 2px) 7px -4px rgba(190,150,220,.13),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(90,50,110,.22),inset 0 0 0 1px var(--prim-gilt)}
 html[data-dress="night"][data-tint-night="aubergine"] .key.primary:hover,html[data-dress="night"][data-tint-night="aubergine"] .seg .key[aria-pressed="true"]:hover,
 html[data-dress="night"][data-tint-night="aubergine"] .tab[aria-selected="true"]:hover{transform:translateY(-2px);
-  box-shadow:0 calc(var(--lip) + 2px) 0 var(--prim-lip),0 calc(var(--lip) + 9px) 18px -4px rgba(190,150,220,.42),inset 0 1px 0 rgba(255,255,255,.78),inset 0 -2px 3px rgba(90,50,110,.22),inset 0 0 0 1px var(--prim-gilt)}
-html[data-dress="night"][data-tint-night="aubergine"] .qbox .key.primary{box-shadow:0 var(--lip) 0 var(--prim-lip),0 4px 12px -4px rgba(190,150,220,.36),inset 0 1px 0 rgba(255,255,255,.72),inset 0 -2px 3px rgba(90,50,110,.2),inset 0 0 0 1px var(--prim-gilt)}
-html[data-dress="night"][data-tint-night="aubergine"] .qbox .key.primary:hover{box-shadow:0 calc(var(--lip) + 1px) 0 var(--prim-lip),0 6px 16px -5px rgba(190,150,220,.44),inset 0 1px 0 rgba(255,255,255,.78),inset 0 -2px 3px rgba(90,50,110,.2),inset 0 0 0 1px var(--prim-gilt)}
-html[data-dress="night"][data-tint-night="aubergine"] .cvl-key.cvl-main{box-shadow:0 2px 0 var(--prim-lip),0 6px 14px -5px rgba(190,150,220,.36),inset 0 1px 0 rgba(255,255,255,.72),inset 0 0 0 1px var(--prim-gilt)}
+  box-shadow:0 calc(var(--lip) + 2px) 0 var(--prim-lip),0 calc(var(--lip) + 4px) 9px -4px rgba(190,150,220,.17),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 3px rgba(90,50,110,.22),inset 0 0 0 1px var(--prim-gilt)}
+html[data-dress="night"][data-tint-night="aubergine"] .qbox .key.primary{box-shadow:0 var(--lip) 0 var(--prim-lip),0 3px 7px -4px rgba(190,150,220,.13),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(90,50,110,.2),inset 0 0 0 1px var(--prim-gilt)}
+html[data-dress="night"][data-tint-night="aubergine"] .qbox .key.primary:hover{box-shadow:0 calc(var(--lip) + 1px) 0 var(--prim-lip),0 4px 9px -5px rgba(190,150,220,.17),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 3px rgba(90,50,110,.2),inset 0 0 0 1px var(--prim-gilt)}
+html[data-dress="night"][data-tint-night="aubergine"] .cvl-key.cvl-main{box-shadow:0 2px 0 var(--prim-lip),0 3px 7px -5px rgba(190,150,220,.13),inset 0 1px 0 rgba(255,255,255,.72),inset 0 0 0 1px var(--prim-gilt)}
 html[data-depth="flat"][data-tint-night="aubergine"] .key.primary,html[data-depth="flat"][data-tint-night="aubergine"] .qbox .key.primary{box-shadow:none}
 
 /* ============ build 125: the door's pages as Ingenium's: the eye, the refusal above the fields, the words in their grid ============ */
@@ -1507,3 +1507,85 @@ html[data-depth="flat"][data-tint-night="aubergine"] .key.primary,html[data-dept
 .st-more{margin:.1rem .2rem 0}
 .st-more summary{cursor:pointer;font-size:.86rem;font-weight:600;color:var(--ink-2)}
 .st-more p{margin:.5rem 0 0}
+
+/* ============ build 126: the logo in one piece, sharp ============
+   Her words (27 November 2026): "Clavis' logo still layers on on both the introduction door and the app's header. I want you to fix that and
+   also remove the blur on the logo, it is still there on the app." The astrolabe's four parts (the plate, the rete, the rule and the pin)
+   stood at four depths, each with a soft shadow, and two of them moved on their own: the page made each part a picture of its own, drew the
+   nearer ones larger than they were painted (soft), and, on a laptop drawing without its graphics chip, put them up one after another. Now
+   the parts lie in one plane, with no soft shadows and no motion of their own, so the logo is painted in one piece and stays sharp; the
+   family's signature sway turns it whole (cvSway, above), the pointer still tilts it, and a press still plays the flourishes. */
+.seal3d.sopt .so-l{transform:none !important}
+/* the sway and the tilt still turn it in depth (the perspective reaches the swaying layer); everything inside that layer is one flat drawing */
+.seal3d.sopt .s3-idle,.seal3d.sopt .s3-ring,.seal3d.sopt .s3-turn,.seal3d.sopt .s3-heart{transform-style:flat}
+.seal3d.sopt .so-l svg{filter:none !important}
+.seal3d.sopt .so-rete,.seal3d.sopt .so-rule,.seal3d.sopt .so-key,.seal3d.sopt .so-lens,.seal3d.sopt .so-drawer,.seal3d.sopt .so-pin,.seal3d.sopt .so-plate{animation:none !important}
+/* The family's sway turned the logo in depth through a perspective set on the button, and the browser then drew the turning logo at half
+   the screen's sharpness and stretched it (the blur she saw). The sway and the pointer's tilt now carry their own perspective, the same
+   depth as before (four times the logo's size), so the turning logo is drawn at the screen's full sharpness. */
+.seal3d.sopt{perspective:none}
+.seal3d.sopt .s3-fx,.seal3d.sopt .s3-tilt{transform-style:flat}
+.seal3d.sopt:not(.s3-live) .s3-tilt{transform:none}
+.seal-mini.sopt.s3-live .s3-tilt{transform:perspective(176px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.seal-home.sopt.s3-live .s3-tilt{transform:perspective(320px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.seal-big.sopt.s3-live .s3-tilt{transform:perspective(352px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+html[data-motion="full"] .seal-mini.sopt .s3-idle{animation:cvSwayM 7s ease-in-out infinite}
+html[data-motion="full"] .seal-home.sopt .s3-idle{animation:cvSwayH 7s ease-in-out infinite}
+html[data-motion="full"] .seal-big.sopt .s3-idle{animation:cvSwayB 7s ease-in-out infinite}
+html[data-motion="calm"] .seal-mini.sopt .s3-idle{animation:cvSwayCalmM 12s ease-in-out infinite}
+html[data-motion="calm"] .seal-home.sopt .s3-idle{animation:cvSwayCalmH 12s ease-in-out infinite}
+html[data-motion="calm"] .seal-big.sopt .s3-idle{animation:cvSwayCalmB 12s ease-in-out infinite}
+.seal3d.sopt.s3-hover .s3-idle,.seal3d.sopt.s3-live .s3-idle,.seal3d.sopt.s3-down .s3-idle{animation-play-state:paused}
+html[data-motion="still"] .seal3d.sopt .s3-idle{animation:none}
+@media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .seal3d.sopt .s3-idle{animation:none}}
+@keyframes cvSwayM{0%,100%{transform:perspective(176px) rotateY(-18deg) rotateX(5deg)}50%{transform:perspective(176px) rotateY(18deg) rotateX(-5deg)}}
+@keyframes cvSwayH{0%,100%{transform:perspective(320px) rotateY(-18deg) rotateX(5deg)}50%{transform:perspective(320px) rotateY(18deg) rotateX(-5deg)}}
+@keyframes cvSwayB{0%,100%{transform:perspective(352px) rotateY(-18deg) rotateX(5deg)}50%{transform:perspective(352px) rotateY(18deg) rotateX(-5deg)}}
+@keyframes cvSwayCalmM{0%,100%{transform:perspective(176px) rotateY(-9deg) rotateX(2.5deg)}50%{transform:perspective(176px) rotateY(9deg) rotateX(-2.5deg)}}
+@keyframes cvSwayCalmH{0%,100%{transform:perspective(320px) rotateY(-9deg) rotateX(2.5deg)}50%{transform:perspective(320px) rotateY(9deg) rotateX(-2.5deg)}}
+@keyframes cvSwayCalmB{0%,100%{transform:perspective(352px) rotateY(-9deg) rotateX(2.5deg)}50%{transform:perspective(352px) rotateY(9deg) rotateX(-2.5deg)}}
+
+/* ============ build 126: the gold accents, ready for their shade ============
+   Her words (27 November 2026): "I want to keep the gold weaved masterfully around the app's display, I just want it to be the right golden
+   shade and fix it and how it appears on the display in both Day and Night mode, please show me live interactive previews for me to choose
+   from." The gold that was written into single rules (the fine rim round every key and menu button by night, the folders' rim under the
+   pointer, the search box's rim and ring, the time check's frame, a menu's chosen line, the right press's menu) now reads from a few
+   variables (--n-rim, --n-rim2, --n-rim3, --q-rim, --q-rim-on, --q-ring, --i-ring, --act-a, --act-b, --act-press, --sep), each falling back
+   to the gold it was, so the shade she chooses is set once, here, for the day and for the night. */
+
+/* ============ build 126: the welcome door, with room to breathe ============
+   Her words (27 November 2026): "Everything is too squished together on the introduction door of the Clavis app, please fix it." The card is
+   wider, with more room inside its edge, and calm space between the logo, the name, its motto, the words, the keys, the switch and the
+   signature. The spaces follow the window's height, so a short laptop screen still holds the whole door without scrolling. */
+.door-card{width:min(620px,100%);padding:clamp(2.3rem,5.2vh,3.3rem) clamp(1.4rem,4.2vw,3.1rem) clamp(1.5rem,3.6vh,2.3rem)}
+.door-card .seal-big{width:6rem;height:6rem;margin:clamp(.5rem,1.4vh,1rem) auto clamp(1rem,2.6vh,1.55rem)}
+.door-card h1{margin:0 0 clamp(.65rem,1.7vh,1rem)}
+.door-card .strap{margin:0 0 clamp(1.15rem,3.1vh,1.9rem)}
+.door-card p.say{line-height:1.72;max-width:31.5em;margin:0 auto clamp(1.05rem,2.7vh,1.65rem)}
+.door-card .door-tour{margin:0;font-size:.92rem;color:var(--ink-3)}
+.door-card .acts{gap:1rem;margin:clamp(1.25rem,3.3vh,2.05rem) 0 clamp(1.05rem,2.7vh,1.65rem)}
+.door-card .switch{margin:0 auto}
+.door-card hr.rule{margin:clamp(1.15rem,3.1vh,1.95rem) auto clamp(.9rem,2.3vh,1.35rem);max-width:78%}
+.door-card .sign{margin:0 0 .4rem}
+.door-card .dress3{top:1.1rem;right:1.1rem;gap:.15rem}
+.door-card .dress3 .key.word{width:auto;min-width:2.9rem;padding:0 .6rem;font-size:.7rem;font-weight:650;letter-spacing:.04em}
+@media (max-height:700px){.door-card .seal-big{width:5rem;height:5rem}.door-card h1{font-size:2.6rem}.door-card p.say{font-size:1.08rem;line-height:1.62}}
+@media (max-width:600px){.door-card .dress3{position:static;display:inline-flex;margin:0 auto clamp(.5rem,1.6vh,.9rem)}}
+@media (max-width:600px){.door-card{padding:1.45rem 1.2rem 1.25rem}.door-card .seal-big{width:4.5rem;height:4.5rem;margin:.15rem auto .75rem}
+  .door-card h1{font-size:2.45rem;margin-bottom:.5rem}.door-card .strap{margin-bottom:.9rem}.door-card .strap span{letter-spacing:.22em}
+  .door-card p.say{font-size:1.02rem;line-height:1.56;margin-bottom:.8rem}.door-card .acts{margin:.95rem 0 .85rem;gap:.6rem}.door-card .acts .key{min-height:2.6rem}
+  .door-card hr.rule{margin:.95rem auto .75rem}}
+@media (max-width:600px){.door-card{padding-top:1.1rem}.door-card .seal-big{width:4.2rem;height:4.2rem}.door-card h1{font-size:2.3rem}
+  .door-card p.say{font-size:.98rem;line-height:1.5}.door-card .acts{margin:.8rem 0 .7rem}.door-card hr.rule{margin:.7rem auto .6rem}}
+
+/* ============ build 126: the folders stay sharp under the pointer ============
+   Her words (27 November 2026): "There is a glitch or a bug when I hover over the buttons on the Folders of Clavis' home page". Under the
+   pointer each folder leans to it, and it passed its depth on to everything inside it, so the browser drew the leaning card at half the
+   screen's sharpness and its words went soft. The cards behind it only slide and turn flat, so nothing inside needs that depth: the card
+   leans whole, and stays sharp while it does. */
+.icard.deep,.icard,.card{transform-style:flat}
+/* the bar's three groups: a fine line and a little room between the status, the rooms and the app's own keys */
+.bar .cluster .cl-sep{display:block;flex:none;width:1px;height:1.05rem;margin:0 .32rem;background:linear-gradient(180deg,transparent,var(--hair-2) 20%,var(--hair-2) 80%,transparent)}
+@media (max-width:1100px){.bar .cluster .cl-sep{display:none}}
+/* a folder that is only a list writes it from the top of its ruled lines, just under its title's rule */
+.icard.deep.ic-list .acts{margin-top:.35rem;border-top:0}

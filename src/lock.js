@@ -119,7 +119,7 @@ function sealAsync(aad,text){var u8=TE.encode(text);
   var p=(GZ&&u8.length>GZ_MIN)?gz(u8).then(function(z){return {b:z,g:"g"};},function(){return {b:u8,g:""};}):Promise.resolve({b:u8,g:""});
   return p.then(function(x){var iv=rnd(12);return enc(K.key,iv,aad,x.b).then(function(ct){return "CV1"+x.g+"."+b64e(iv)+"."+b64e(ct);});});}
 /* the look of the door, kept plain: only how it looks and in which language it speaks, never what is searched or kept */
-function saveLook(v){try{var s=JSON.parse(v);if(s&&typeof s==="object"){var o={};["dress","lang","tintDay","tintNight","text","gap","font","motion","depth","paper"].forEach(function(k){if(s[k]!=null)o[k]=s[k];});s0(LOOKK,JSON.stringify(o));}}catch(e){}}
+function saveLook(v){try{var s=JSON.parse(v);if(s&&typeof s==="object"){var o={};["dress","dressHold","lang","tintDay","tintNight","text","gap","font","motion","depth","paper"].forEach(function(k){if(s[k]!=null)o[k]=s[k];});s0(LOOKK,JSON.stringify(o));}}catch(e){}}
 /* the window's store (and the store of a frame of the same page, as Fontes's) answers with the open values while signed in */
 function shim(win){var sp,ls;try{sp=win.Storage.prototype;ls=win.localStorage;}catch(e){return;}if(!sp||sp.__cv)return;
   var g=sp.getItem,s=sp.setItem,r=sp.removeItem;

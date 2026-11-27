@@ -76,7 +76,7 @@ OPTS.cabinet={name:["The Catalogue Cabinet","Le Meuble à fiches","Kabinè katal
     "Katalòg kat yon bibliyotèk, an lak onis ak kwiv, premye motè rechèch la: nèf tiwa soti A rive Z, e nan mitan an tiwa CLAVIS la, ki gen wonn kle a ak zetwal li kòm manch. Lè w peze, tiwa a glise vin jwenn ou, kat yo leve, e kat ki gen zetwal lò a monte pi wo."],
   noRing:true,
   layers:function(u){var body='';
-    body+='<g filter="url(#'+u+'sh)">';
+    body+='<g>';  /* build 126: no soft shadow under the drawing (her words: "remove the blur on the logo") */
     body+='<rect x="30" y="204" width="180" height="11" rx="2.2" fill="url(#'+u+'w)" stroke="url(#'+u+'g)" stroke-width=".9"/>'+
       '<rect x="38" y="214" width="12" height="10" rx="1.4" fill="url(#'+u+'w)" stroke="url(#'+u+'g)" stroke-width=".6"/><rect x="190" y="214" width="12" height="10" rx="1.4" fill="url(#'+u+'w)" stroke="url(#'+u+'g)" stroke-width=".6"/>'+
       '<rect x="36" y="58" width="168" height="148" rx="3" fill="url(#'+u+'w)" stroke="#000" stroke-opacity=".6" stroke-width=".7"/>'+
@@ -88,7 +88,7 @@ OPTS.cabinet={name:["The Catalogue Cabinet","Le Meuble à fiches","Kabinè katal
     for(var r=0;r<3;r++)for(var c=0;c<3;c++){if(r===1&&c===1)continue;body+=drawerFace(u,44+c*52,68+r*45,48,41,LBL[r][c],false);}
     body+='<rect x="96" y="113" width="48" height="41" rx="2.6" fill="#050507"/>';  /* the opening behind the middle drawer */
     body+='</g>';
-    var sh='<defs><filter id="'+u+'sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="3.2" flood-color="#1a1408" flood-opacity=".35"/></filter></defs>';
+    var sh='';
     var cart='<path d="M100,42 V33 A20,20 0 0 1 140,33 V42 Z" fill="url(#'+u+'g)" stroke="#6b4a14" stroke-width=".7"/>'+
       '<path d="M105,41 V34 A15,15 0 0 1 135,34 V41 Z" fill="url(#'+u+'w)"/>'+star4(120,31,8,2.6,"url(#"+u+"g)",' stroke="#6b4a14" stroke-width=".4"')+
       '<circle cx="100" cy="42" r="2.2" fill="url(#'+u+'gr)"/><circle cx="140" cy="42" r="2.2" fill="url(#'+u+'gr)"/>';
@@ -146,7 +146,7 @@ OPTS.instrument={name:["The Astrolabe","L’Astrolabe","Astwolab la"],
     [[20,60],[62,64],[100,56],[150,62],[200,58],[238,64],[282,57],[322,63],[350,52]].forEach(function(s){var p=pol(s[1],s[0],120,148),a=s[0]+90;
       rete+='<path d="M'+f(p[0])+','+f(p[1])+' c3,-3 4,-8 1,-14 c-.5,5 -3.5,7 -6,8.5 c2,1.6 3.6,3.6 5,5.5 z" transform="rotate('+a+' '+f(p[0])+' '+f(p[1])+')" fill="url(#'+u+'g)" stroke="#6b4a14" stroke-width=".35"/><circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="1.4" fill="#fff6d8" stroke="#6b4a14" stroke-width=".3"/>';});
     rete+='<g fill="none" stroke="url(#'+u+'g)" stroke-width="1.8"><circle cx="120" cy="141" r="6"/><circle cx="120" cy="155" r="6"/><circle cx="113" cy="148" r="6"/><circle cx="127" cy="148" r="6"/></g>';
-    return [{z:0,cls:"so-plate",svg:defs(u)+'<g filter="url(#'+u+'ish)">'+throne+mater+'</g><defs><filter id="'+u+'ish" x="-10%" y="-6%" width="120%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1a1408" flood-opacity=".32"/></filter></defs>'},
+    return [{z:0,cls:"so-plate",svg:defs(u)+'<g>'+throne+mater+'</g>'},
       {z:10,cls:"so-rete",svg:defs(u)+'<g class="sd-r">'+rete+'</g>'},
       {z:20,cls:"so-rule",svg:defs(u)+'<g class="sd-k" transform="rotate(-32 120 148)"><g transform="translate(120 0)">'+key(u,80,12,214,4)+'</g></g>'},
       {z:28,cls:"so-pin",svg:defs(u)+'<circle cx="120" cy="148" r="6" fill="url(#'+u+'gr)" stroke="#6b4a14" stroke-width=".6"/><rect x="118.6" y="141" width="2.8" height="14" rx="1" fill="url(#'+u+'g)" stroke="#6b4a14" stroke-width=".35"/><circle cx="120" cy="148" r="1.6" fill="#3d2a08"/>'}];},

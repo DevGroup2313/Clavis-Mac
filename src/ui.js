@@ -51,10 +51,16 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
     on:{click:function(){if(LV.status)LV.status.open();}}},h("span",{text:LV.online()?T("Online","En ligne"):T("Offline","Hors ligne")}));
   try{var lk=window.__cvLock&&__cvLock.state();if(lk&&lk.on)net.setAttribute("data-lock","1");}catch(e){}
   var fold=UI.key("\u203a",function(){UI.fold(!UI.folded());},"small bar-fold",{id:"bar-fold"});  /* a Clavis key, in Clavis's colours */
-  var pills=h("div.cluster",null,[fold,h("div.cl-row",null,[net,
-    UI.key(T("⌂ Library","⌂ Bibliothèque"),function(){LV.go("library");},"small wide",{id:"bar-library"}),
+  /* build 126. Her words (27 November 2026): "The Travel section and other latests additions have still not been added to the app ... please
+     make it look more elegant and organised". The bar's keys stand in three groups, each with a little room and a fine line between them:
+     the status; the rooms (the library, Fontes, Travel, now on the bar itself, and the history); and the app's own (Display, the Guide,
+     About, the language). The rooms are named alike, with no stray glyph before one and not the others; Fontes keeps the family's mark. */
+  var sep=function(){return h("i.cl-sep",{"aria-hidden":"true"});};
+  var pills=h("div.cluster",null,[fold,h("div.cl-row",null,[net,sep(),
+    UI.key(T("Library","Bibliothèque","Bibliyotèk"),function(){LV.go("library");},"small wide",{id:"bar-library"}),
     LV.fontes&&LV.fontes.key?LV.fontes.key("wide",{id:"bar-fontes"}):UI.key("Fontes",function(){LV.fontes&&LV.fontes.open();},"small wide",{id:"bar-fontes"}),
-    UI.key(T("History","Historique"),function(){LV.go("history");},"small wide",{id:"bar-history"}),
+    UI.key(T("Travel","Voyages","Vwayaj"),function(){LV.go("travel");},"small wide",{id:"bar-travel","data-tip":T("Flights, trains and fares: compare, book with the airline, and see when fares are lowest","Vols, trains et tarifs : comparer, réserver auprès de la compagnie, et voir quand les tarifs sont les plus bas","Vòl, tren ak pri: konpare, rezève ak konpayi a, epi wè kilè pri yo pi ba")}),
+    UI.key(T("History","Historique"),function(){LV.go("history");},"small wide",{id:"bar-history"}),sep(),
     UI.key(T("Display","Affichage"),function(){UI.settings();},"small wide",{id:"bar-display"}),
     UI.key(T("Guide","Guide"),function(){LV.tour&&LV.tour.start();},"small wide",{id:"bar-guide"}),
     UI.key(T("About","À propos"),function(){UI.about();},"small wide",{id:"bar-about"}),
@@ -121,12 +127,14 @@ UI.door=function(force){if(!force&&(!LV.S.door||sessionStorage.getItem("lv_door"
   function shut(then){d.remove();document.removeEventListener("keydown",esc,true);if(then)then();else{var q=$("q");if(q)q.focus();}}
   function esc(e){if(e.key==="Escape"){e.preventDefault();shut();}}
   var straight=h("input",{type:"checkbox",checked:!LV.S.door,on:{change:function(){LV.set("door",!straight.checked);}}});
-  var dress=UI.seg([["day","☀"],["dusk","◖"],["night","☾"]],LV.S.dress==="auto"?(LV.night()?"night":"day"):LV.S.dress,function(v){LV.set("dress",v);},T("Day, dusk or night","Jour, crépuscule ou nuit"));
-  dress.classList.add("dress3");LV.qsa(".key",dress).forEach(function(k,i){k.setAttribute("aria-label",[T("Day","Jour"),T("Dusk","Crépuscule"),T("Night","Nuit")][i]);k.classList.add("icon");});
+  /* build 126: the door's own dress keys offer Auto too, first, and show it chosen, so a look picked here never quietly ends Auto (her words,
+     27 November 2026: "Clavis' auto theme mode is broken") */
+  var dress=UI.seg([["auto",T("Auto","Auto","Oto")],["day","☀"],["dusk","◖"],["night","☾"]],LV.S.dressHold?"auto":LV.S.dress,function(v){LV.set("dress",v);},T("Auto, day, dusk or night","Auto, jour, crépuscule ou nuit","Oto, jou, labrin oswa lannwit"));
+  dress.classList.add("dress3","dress4");LV.qsa(".key",dress).forEach(function(k,i){var l=[T("Auto: follows this device","Auto : suit cet appareil","Oto: swiv aparèy sa a"),T("Day","Jour"),T("Dusk","Crépuscule"),T("Night","Nuit")][i];k.setAttribute("aria-label",l);k.setAttribute("data-tip",l);k.classList.add(i?"icon":"word");});
   var card=h("div.door-card",null,[dress,UI.seal("seal-big"),h("h1",{id:"door-title",tabindex:"-1",text:"Clavis"}),h("div.strap",null,h("span",{text:T("An offline search engine","Un moteur de recherche hors ligne")})),
     h("p.say",{text:T("Clavis is a key to what you are looking for: the open web and the scholarly record when you are online, and everything you have kept when you are not. No AI writes your answers, no advertiser sees your questions, and what you keep stays on this device.",
       "Clavis est une clé pour ce que vous cherchez : le web ouvert et les travaux savants quand vous êtes en ligne, et tout ce que vous avez gardé quand vous ne l’êtes pas. Aucune IA n’écrit vos réponses, aucun annonceur ne voit vos questions, et ce que vous gardez reste sur cet appareil.")}),
-    h("p",{style:{margin:"0","font-size":".9rem",color:"var(--ink-3)"}},[T("New here? ","Nouveau ici ? "),h("a",{href:"#",on:{click:function(e){e.preventDefault();shut(function(){LV.tour&&LV.tour.start();});}},style:{"font-weight":"650"}},T("Take the guided tour","Faire la visite guidée"))]),
+    h("p.door-tour",null,[T("New here? ","Nouveau ici ? "),h("a",{href:"#",on:{click:function(e){e.preventDefault();shut(function(){LV.tour&&LV.tour.start();});}},style:{"font-weight":"650"}},T("Take the guided tour","Faire la visite guidée"))]),
     h("div.acts",null,[UI.key(T("Open the search","Ouvrir la recherche"),function(){LV.set("mode","everyday");UI.bar();shut();if(LV.route().path!=="home")LV.go("home");else UI.render();},"primary",{id:"door-open"}),
       UI.key(T("Scholarly search","Recherche savante"),function(){LV.set("mode","scholarly");UI.bar();shut();LV.go("home");UI.render();},"",{id:"door-scholar"})]),
     h("label.switch",null,[straight,h("span.track",{"aria-hidden":"true"}),T("Open straight to the search from now on","Ouvrir directement la recherche désormais")]),
@@ -175,9 +183,12 @@ UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home.h109");m.appendChild(v
   var lastCard=card(T("Pick up where you left off","Reprendre où vous en étiez"),[h("p.say",{text:T("Your recent searches appear here (History can be paused in Display).","Vos recherches récentes apparaissent ici (l’historique peut être mis en pause dans Affichage).")})],{id:"home-last"});
   cat.appendChild(lastCard);
   var later=LV.later.list.slice(0,4);
-  if(later.length)cat.appendChild(card(T("Waiting for you","Ce qui vous attend"),[h("div.acts",null,later.map(function(l){
+  /* build 126: a folder that is only a list (what waits for you, the searches to pick up) writes it from the top of its ruled lines, under
+     its title, never at its foot (her words, 27 November 2026: "Why is the first search card on the 'Waiting for you' card start at the bottom?
+     It looks off") */
+  if(later.length)cat.appendChild((function(c){c.classList.add("ic-list");return c;})(card(T("Waiting for you","Ce qui vous attend"),[h("div.acts",null,later.map(function(l){
       return UI.key((l.url?"🔖 ":"🔎 ")+(l.q||l.title||l.url),function(){if(l.q){LV.later.remove(l.id);UI.submit(l.q);}else window.open(l.url,"_blank","noopener");},"small",
-        {"data-tip":l.q?T("Search it now","Le chercher maintenant","Chèche l kounye a"):T("Open the page you kept for later","Ouvrir la page gardée pour plus tard","Louvri paj ou te kenbe pou pita")});}))]));
+        {"data-tip":l.q?T("Search it now","Le chercher maintenant","Chèche l kounye a"):T("Open the page you kept for later","Ouvrir la page gardée pour plus tard","Louvri paj ou te kenbe pou pita")});}))])));
   else cat.appendChild(card(T("On your desk","Sur votre bureau","Sou biwo ou"),[h("p.say",{text:T("Your sources, your notes and the trail of what you have searched.","Vos sources, vos notes et la trace de ce que vous avez cherché.","Sous ou yo, nòt ou yo ak tras sa w te chèche.")}),
     h("div.acts",null,[(LV.fontes&&LV.fontes.key?LV.fontes.key("",{id:"home-fontes"}):UI.key("Fontes",function(){LV.fontes&&LV.fontes.open();},"small")),
       UI.key(T("History","Historique"),function(){LV.go("history");},"small",{"data-tip":T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd")}),
@@ -190,7 +201,7 @@ UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home.h109");m.appendChild(v
      beneath the folder, outside its face; her words, "it needs to be on the Folder the same way the other ones ... as embedded buttons") */
   /* each drawing of Home writes onto its own folder only (two drawings close together had both written onto the newer one) */
   LV.hist.all().then(function(hs){var c=lastCard;if(!c||!c.isConnected||LV.qs(".ic-face .acts",c))return;var face=LV.qs(".ic-face",c)||c,qs=[],seen={};hs.forEach(function(e){if(e.kind==="q"&&!seen[e.q]&&qs.length<5){seen[e.q]=1;qs.push(e);}});if(!qs.length)return;
-    var say=LV.qs("p.say",face);if(say)say.remove();
+    var say=LV.qs("p.say",face);if(say)say.remove();c.classList.add("ic-list");
     face.appendChild(h("div.acts",null,qs.map(function(e){return UI.key((e.mode==="scholarly"?"🎓 ":"")+e.q,function(){LV.set("mode",e.mode||"everyday");UI.bar();UI.submit(e.q);},"small",
       {"data-tip":(e.mode==="scholarly"?T("Search the scholarly record again for this","Chercher à nouveau ceci dans la recherche savante","Chèche sa ankò nan rechèch akademik"):T("Search for this again","Chercher ceci à nouveau","Chèche sa ankò"))});})));});
   LV.qsa(".icard",v).forEach(UI.lean);

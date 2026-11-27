@@ -238,6 +238,38 @@ STATE
   after a lock (Locked. / Locked after time away. / Signed out. Sign in to open Clavis again.). Every password field has an eye to show
   and hide what is typed (beyond Ingenium, at her word). Status as Ingenium's card: Lock on its own after 5 minutes, 15 minutes, an hour,
   never, away; What is sealed, and what is not. Tests: t_lock 42/42, t_smoke 165/165, t_lang all passed.
+- Build 126 (27 November), my words: "Clavis' logo still layers on on both the introduction door and the app's header ... also remove the
+  blur on the logo"; "Clavis' auto theme mode is broken, it does not turn the app to night mode on auto when my laptop is on night mode";
+  "reduce the light shadow keys from the lighter pink buttons"; "Everything is too squished together on the introduction door"; "There is a
+  glitch or a bug when I hover over the buttons on the Folders"; "The Travel section and other latests additions have still not been added
+  to the app ... make it look more elegant and organised"; "Why is the first search card on the 'Waiting for you' card start at the bottom?"
+  - The logo: the astrolabe's four parts lie in one plane with no soft shadows and no motion of their own (they were four layers at four
+    depths, the nearer ones drawn larger than painted, put up one by one on a laptop drawing without its graphics chip); the family sway and
+    the pointer's tilt carry their own perspective (cvSwayM/H/B, four times the logo's size as before), because a perspective set on the
+    button made the browser draw the turning logo at half sharpness. Measured: edge sharpness 1374 -> 2326 while swaying (3191 still).
+  - The folders: they passed their 3D depth to their contents, so a folder went soft while it leaned under the pointer (sharpness 588 ->
+    2077): they lean whole now (transform-style: flat). A folder that is only a list (Waiting for you, Pick up where you left off) writes
+    it from the top of its ruled lines.
+  - Auto: night when either the web view or the app says dark; the Mac app no longer answers (macOS's AppleInterfaceStyle can stay behind
+    when the appearance is Auto and it overruled the web view, which follows the Mac's appearance as it changes), and an answer kept from
+    an older build is let go; Windows is dark when its app mode or its own mode is dark. The door's dress keys offer Auto first, by name;
+    the side column's day-or-night key holds only until the device next turns (or Clavis opens again), then Auto follows the device again.
+    tests/t_auto.js 13/13.
+  - The door has room: a wider card (620 px), more room inside its edge and calm space between its parts, scaled to the window's height so
+    a 680-pixel laptop screen and an iPhone hold it whole.
+  - The light under the pale wisteria keys by night is a third of build 125's; their edge and depth stay.
+  - The bar: three groups with a fine line between them (the status; Library, Fontes, Travel, History; Display, Guide, About, the
+    language); Travel is on the bar itself (when something waits for you, Home's middle folder shows that instead of the desk, and Travel
+    had gone from sight); no stray glyph before Library.
+  - The gold: I asked to keep the gold woven through the app in the right shade, chosen from live previews. The gold that was written into
+    single rules (the keys' fine rim by night, the folders' rim, the search box's rim and ring, the time check's frame, a menu's chosen
+    line, the right press's menu) now reads from a few variables (--n-rim, --n-rim2, --n-rim3, --q-rim, --q-rim-on, --q-ring, --i-ring,
+    --act-a, --act-b, --act-press, --sep) that fall back to the gold of build 125, so the shade I choose is set once.
+  - My laptop's Clavis: the Windows release shows only builds 101 and 111 ever downloaded, so the Windows app on my HP laptops is build 111
+    (no Travel, the old day and night, the old door). Each new build must be downloaded and installed again.
+  - The Windows app's size test (which stalled in builds 116, 122 and 123 with nothing in its log) now sets faulthandler's own watchdog
+    (dump_traceback_later, a C thread that writes where every thread waits even when none can run), cancelled as the window closes.
+  Tests: t_smoke 172/172, t_lock 42/42, t_lang all passed, t_auto 13/13.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -268,9 +300,10 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
 - python3 -I tools/i18n.py       -> i18n/catalogue.json and i18n/review.html; lists any line without its Kreyòl
 - python3 -I tools/seal_concepts.py OUT -> the seal options (A, B, C and today's), each with its small mark
 - python3 -m http.server 8151, then node tests/t_smoke.js http://127.0.0.1:8151/clavis.html OUT_DIR,
-  node tests/t_lock.js http://127.0.0.1:8151/clavis.html OUT_DIR (the sign-in, the seal and the recovery, end to end)
+  node tests/t_lock.js http://127.0.0.1:8151/clavis.html OUT_DIR (the sign-in, the seal and the recovery, end to end),
+  node tests/t_auto.js http://127.0.0.1:8151/clavis.html OUT_DIR (Auto follows the device)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 125.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 126.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

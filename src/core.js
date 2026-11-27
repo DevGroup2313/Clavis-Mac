@@ -113,7 +113,7 @@ LV.hl=function(text,words,max){text=String(text||"");if(max)text=LV.trunc(text,m
 var SKEY="clavis_settings";
 LV.DEFAULTS={lang:(function(l){l=(l||"en").slice(0,2);return l==="fr"||l==="ht"?l:"en";})(navigator.language),dress:"auto",depth:"raised",text:"m",gap:"normal",font:"family",motion:"full",
   links:"plain",snippets:"full",thumbs:true,calmResults:false,perPage:10,ruler:false,
-  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",seal:"instrument",tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",
+  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",seal:"instrument",tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,
   wikiLang:"auto",safe:true,seSite:"stackoverflow",marginaliaKey:"",openalexKey:"",mailto:"",
   tabs:["all","web","images","books","places"],
   src:{marginalia:true,wikipedia:true,ddg:true,wikidata:true,openlibrary:true,archive:true,stackexchange:true,hn:true,github:true,commons:true,openverse:true,osm:true,gdelt:true,wiktionary:true,
@@ -129,7 +129,7 @@ LV.save=function(){try{localStorage.setItem(SKEY,JSON.stringify(LV.S));}catch(e)
 /* build 122. Her words (27 November 2026): "I like the aubergine look for Night mode for Clavis, please make the change and commit and push it
    everywhere." Aubergine is the Night colour, given once to every copy in the same way. */
 (function(){try{if(!localStorage.getItem("clavis_aubergine122")){LV.S.tintNight="aubergine";localStorage.setItem("clavis_aubergine122","1");LV.save();}}catch(e){}})();
-LV.set=function(k,v){LV.S[k]=v;LV.save();LV.dress();LV.emit("settings",k);};
+LV.set=function(k,v){LV.S[k]=v;if(k==="dress")LV.S.dressHold=0;LV.save();LV.dress();LV.emit("settings",k);};
 /* the encyclopaedia follows Clavis, except that a Kreyòl reader is given the French Wikipedia, which holds far more;
    the Kreyòl one is a choice under Search */
 LV.wikiLang=function(){var w=LV.S.wikiLang;return w&&w!=="auto"?w:LV.lang()==="ht"?"fr":LV.lang();};
@@ -145,11 +145,26 @@ var mqDark=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):n
    the page also asks the app itself (pywebview's system_dark on a Mac or a Windows computer, CarpeNative.isNight on the tablet): on
    opening, whenever the window comes back, and once a minute. The app's answer wins; the web view's own word is kept when there is none. */
 LV.sysDark=null;
-function deviceDark(){return LV.sysDark!=null?LV.sysDark:!!(mqDark&&mqDark.matches);}
-function setSysDark(v){if(v!==true&&v!==false)return;var was=LV.sysDark;LV.sysDark=v;try{localStorage.setItem("clavis_sysdark",v?"1":"0");}catch(e){}if(was!==v&&LV.S&&LV.S.dress==="auto")LV.dress();}
+/* build 126. Her words (27 November 2026): "Clavis' auto theme mode is broken, it does not turn the app to night mode on auto when my laptop
+   is on night mode, instead it gives it that tan day mode look again". The app's answer used to win over the web view's, and on a Mac the
+   app read a setting that can stay behind when the appearance is Auto (it says light at night after a Mac sleeps through the change), so
+   Clavis stayed in its day dress at night. Now it is night when either one says dark: the web view (which follows a Mac's appearance as it
+   changes, and Windows' app mode) or the app (Windows' app mode or its own mode, the tablet's night). The Mac app no longer answers, and an
+   answer kept from an older build is let go. */
+function deviceDark(){return LV.sysDark===true||!!(mqDark&&mqDark.matches);}
+var lastDark=deviceDark();
+/* a hold is for this visit only: Clavis opens again in Auto */
+if(LV.S.dressHold){LV.S.dress="auto";LV.S.dressHold=0;LV.save();}
+function deviceMoved(){var now=deviceDark();if(lastDark!==null&&now!==lastDark&&LV.S&&LV.S.dressHold){LV.S.dressHold=0;LV.S.dress="auto";LV.save();LV.emit("settings","dress");}lastDark=now;}
+function setSysDark(v){if(v!==true&&v!==false){if(v===null){var had=LV.sysDark!==null;LV.sysDark=null;try{localStorage.removeItem("clavis_sysdark");}catch(e){}if(had){deviceMoved();if(LV.S&&LV.S.dress==="auto")LV.dress();}}return;}
+  var was=LV.sysDark;LV.sysDark=v;try{localStorage.setItem("clavis_sysdark",v?"1":"0");}catch(e){}deviceMoved();if(was!==v&&LV.S&&LV.S.dress==="auto")LV.dress();}
 LV.askDevice=function(){try{
-  if(window.pywebview&&window.pywebview.api&&typeof window.pywebview.api.system_dark==="function"){var r=window.pywebview.api.system_dark();if(r&&r.then)r.then(setSysDark,function(){});}
+  if(window.pywebview&&window.pywebview.api&&typeof window.pywebview.api.system_dark==="function"){var r=window.pywebview.api.system_dark();if(r&&r.then)r.then(function(x){setSysDark(x===true||x===false?x:null);},function(){});}
   else if(window.CarpeNative&&typeof window.CarpeNative.isNight==="function")setSysDark(!!window.CarpeNative.isNight());}catch(e){}};
+/* the side column's day-or-night key changes the look for now without forgetting Auto: chosen while Auto was on, it holds until the device
+   itself next turns from day to night or back, and from then Auto follows the device again. A dress chosen by name (Display, the door) is
+   kept as chosen. */
+LV.flipDress=function(){var to=LV.night()?"day":"night",hold=LV.S.dress==="auto"||!!LV.S.dressHold;LV.S.dress=to;LV.S.dressHold=hold?1:0;LV.save();LV.dress();LV.emit("settings","dress");};
 window.addEventListener("pywebviewready",LV.askDevice);
 window.addEventListener("focus",LV.askDevice);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)LV.askDevice();});
@@ -167,7 +182,7 @@ LV.dress=function(){var r=document.documentElement,S=LV.S,d=S.dress==="auto"?(de
   /* the tab's icon follows the dress, as the family's do */
   var ic=document.getElementById("lv-icon"),SL=window.LV_SEALS||{};if(ic){var want=/^https?:$/.test(location.protocol)&&!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?(d==="night"?"icons/seal-night-32.png":"icons/seal-32.png"):(d==="night"?SL.iconNight:SL.iconDay);  /* build 111: on the website, the icon file itself, which every browser (Safari too) reads for its tab */if(want&&ic.getAttribute("href")!==want)ic.setAttribute("href",want);}
   LV.emit("dress",d);};
-if(mqDark){var md=function(){LV.askDevice();if(LV.S.dress==="auto")LV.dress();};if(mqDark.addEventListener)mqDark.addEventListener("change",md);else if(mqDark.addListener)mqDark.addListener(md);}
+if(mqDark){var md=function(){LV.askDevice();deviceMoved();if(LV.S.dress==="auto")LV.dress();};if(mqDark.addEventListener)mqDark.addEventListener("change",md);else if(mqDark.addListener)mqDark.addListener(md);}
 LV.perPage=function(){return LV.S.calmResults?Math.min(5,LV.S.perPage):LV.S.perPage;};
 
 /* ---------- the toast: one short line, then gone ---------- */
