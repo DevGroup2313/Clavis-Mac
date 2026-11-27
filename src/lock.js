@@ -180,146 +180,188 @@ function openWith(rec,secret,which){if(!S())return Promise.reject(new Error("nos
 function rewrap(pw){var salt=rnd(16),iter=(REC&&REC.kdf&&REC.kdf.iter)||600000;return kdf(pw,salt,iter).then(function(k){var iv=rnd(12);return enc(k,iv,AL+"dek",K.raw).then(function(ct){
   if(!patchRec(function(r){r.kdf={name:"PBKDF2",hash:"SHA-256",iter:iter,salt:b64e(salt)};r.dek={iv:b64e(iv),ct:b64e(ct)};r.changed=Date.now();}))throw new Error(T("This browser's store refused the change.","Le stockage de ce navigateur a refusé le changement.","Depo navigatè sa a refize chanjman an."));});});}
 
-/* ---------- the door ---------- */
+/* ---------- the door: Ingenium's pages (r197), word for word where Clavis is the same, in Clavis's dress ----------
+   Build 125. Her words (27 November 2026): "I also want to be able to see the password when I type it. I want full and absolute parity with
+   Ingenium's entire security system and sign-in and sign out pages." Every page is Ingenium's: the sign-in (one refusal for a wrong name or a
+   wrong password, which never says which), the forgotten password (the phrase, then a new password), neither (start again, what is sealed
+   kept aside), the missing lock, protect this copy (a name, a password, the ten words shown once, two of them asked back), the password asked
+   before a change, the change, the phrase shown again, turning protection off, and the reason the door gives after a lock. Every password
+   field has an eye to show what is typed, and to hide it again. A refusal is said above the fields, as Ingenium says it, and ends "Nothing
+   was changed." when nothing was. */
 var DOOR=null,CARD=null;
+var EYE='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';
+var EYE_OFF='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 20L20 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 function logo(){var i=D.querySelector("#cv-boot .cb-logo img");if(!i)return "";var n=D.documentElement.getAttribute("data-dress")==="night";
   var src=n?(i.getAttribute("data-night")||i.getAttribute("src")):(i.getAttribute("data-day")||i.getAttribute("src"));return src?'<img class="cvl-logo" alt="" src="'+esc(src)+'">':"";}
 function door(){if(!DOOR){DOOR=D.createElement("div");DOOR.id="cvLockDoor";DOOR.setAttribute("role","dialog");DOOR.setAttribute("aria-modal","true");
-    DOOR.setAttribute("aria-label",T("Clavis: sign in","Clavis : connexion","Clavis: konekte"));CARD=D.createElement("div");CARD.className="cvl-card";DOOR.appendChild(CARD);(D.body||D.documentElement).appendChild(DOOR);}
+    DOOR.setAttribute("aria-label",T("Clavis's sign-in","La connexion de Clavis","Koneksyon Clavis"));CARD=D.createElement("div");CARD.className="cvl-card";DOOR.appendChild(CARD);(D.body||D.documentElement).appendChild(DOOR);
+    DOOR.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest(".cvl-eye"):null;if(!b)return;e.preventDefault();
+      var i=D.getElementById(b.getAttribute("data-for"));if(!i)return;var show=i.type==="password";i.type=show?"text":"password";b.setAttribute("aria-pressed",show?"true":"false");
+      b.setAttribute("aria-label",show?T("Hide the password","Masquer le mot de passe","Kache modpas la"):T("Show the password","Afficher le mot de passe","Montre modpas la"));
+      b.setAttribute("title",b.getAttribute("aria-label"));b.innerHTML=show?EYE_OFF:EYE;try{i.focus();var n=i.value.length;i.setSelectionRange(n,n);}catch(_){}});}
   DOOR.hidden=false;return CARD;}
 function view(html){var c=door();c.innerHTML=html;c.scrollTop=0;setTimeout(function(){var ins=[].slice.call(c.querySelectorAll("input:not([type=hidden])")),f=null;
   for(var i=0;i<ins.length;i++)if(!ins[i].value){f=ins[i];break;}f=f||ins[0]||c.querySelector("button");try{if(f)f.focus();}catch(e){}},40);return c;}
 function closeDoor(){if(DOOR){DOOR.hidden=true;CARD.innerHTML="";}}
-function say(c,msg,bad){var p=c.querySelector(".cvl-say");if(p){p.textContent=msg||"";p.classList.toggle("cvl-bad",!!bad);}}
-function busy(c,on,msg){[].forEach.call(c.querySelectorAll("button,input"),function(b){b.disabled=!!on;});if(msg!=null)say(c,msg,false);}
+/* a refusal, above the fields (Ingenium's err) */
+function err(c,msg){var e=c.querySelector(".cvl-err");if(!e){e=D.createElement("p");e.className="cvl-err";e.setAttribute("role","alert");var f=c.querySelector("form")||c,at=null;
+    for(var i=0;i<f.children.length;i++){var ch=f.children[i];if(/(^|\s)(cvl-words|cvl-keys|cvl-pair|cvl-f)(\s|$)/.test(ch.className||"")||ch.tagName==="LABEL"){at=ch;break;}}f.insertBefore(e,at);}
+  e.textContent=msg||"";e.hidden=!msg;}
+function busyKeys(c,on_){[].forEach.call(c.querySelectorAll(".cvl-key,.cvl-link,input"),function(b){b.disabled=!!on_;});}
+function toast(t){try{if(W_.LV&&W_.LV.toast)W_.LV.toast(t);}catch(e){}}
 function keys(html){return '<div class="cvl-keys">'+html+'</div>';}
-function key(id,text,cls){return '<button type="button" class="cvl-key'+(cls?" "+cls:"")+'" id="'+id+'">'+esc(text)+'</button>';}
-function submit(text){return '<button type="submit" class="cvl-key cvl-main">'+esc(text)+'</button>';}
-function field(id,label,type,auto,val){return '<label class="cvl-f"><span>'+esc(label)+'</span><input id="'+id+'" type="'+type+'" autocomplete="'+auto+'" autocapitalize="off" spellcheck="false"'+(val?' value="'+esc(val)+'"':'')+'></label>';}
-function pwFields(a,b){return field("cvlPw1",a,"password","new-password")+field("cvlPw2",b,"password","new-password");}
-function pwCheck(c){var a=c.querySelector("#cvlPw1").value,b=c.querySelector("#cvlPw2").value;
-  if(a.length<MIN_PW){say(c,T("The password needs at least eight characters.","Le mot de passe demande au moins huit caractères.","Modpas la bezwen omwen uit karaktè."),true);return null;}
-  if(a!==b){say(c,T("The two passwords are not the same.","Les deux mots de passe ne sont pas les mêmes.","De modpas yo pa menm."),true);return null;}return a;}
-function head(sub){return logo()+'<h1 class="cvl-h">Clavis</h1>'+(sub?'<p class="cvl-sub">'+esc(sub)+'</p>':"");}
+function key(id,text,cls){return '<button type="button" class="'+(cls==="cvl-link"?"cvl-link":"cvl-key"+(cls?" "+cls:""))+'" id="'+id+'">'+esc(text)+'</button>';}
+function submit(text,id,cls){return '<button type="submit" class="cvl-key cvl-main'+(cls?" "+cls:"")+'"'+(id?' id="'+id+'"':'')+'>'+esc(text)+'</button>';}
+function field(id,label,type,auto,val,extra){return '<label class="cvl-f"><span>'+esc(label)+'</span><input id="'+id+'" type="'+type+'" autocomplete="'+auto+'" autocapitalize="off" spellcheck="false"'+(val?' value="'+esc(val)+'"':'')+(extra||"")+'></label>';}
+function pwField(id,label,auto){var s=T("Show the password","Afficher le mot de passe","Montre modpas la");
+  return '<label class="cvl-f"><span>'+esc(label)+'</span><span class="cvl-pw"><input id="'+id+'" type="password" autocomplete="'+auto+'" autocapitalize="off" spellcheck="false">'
+    +'<button type="button" class="cvl-eye" data-for="'+id+'" aria-pressed="false" aria-label="'+esc(s)+'" title="'+esc(s)+'">'+EYE+'</button></span></label>';}
+function pwFields(l1,l2){return pwField("cvlP1",l1,"new-password")+pwField("cvlP2",l2,"new-password");}
+function pwCheck(c){var a=c.querySelector("#cvlP1").value,b=c.querySelector("#cvlP2").value;
+  if(a.length<MIN_PW){err(c,T("Choose a password of at least eight characters.","Choisissez un mot de passe d’au moins huit caractères.","Chwazi yon modpas ki gen omwen uit karaktè."));return null;}
+  if(a!==b){err(c,T("The two passwords are not the same.","Les deux mots de passe ne sont pas les mêmes.","De modpas yo pa menm."));return null;}return a;}
+function wordsHtml(w){return '<div class="cvl-words" id="cvlWords" aria-label="'+esc(T("Your recovery phrase","Votre phrase de récupération","Fraz rekiperasyon ou"))+'">'+w.map(function(x,i){return '<div><b>'+(i+1)+'</b><span>'+esc(x)+'</span></div>';}).join("")+'</div>';}
+function first(sub){return logo()+'<h1 class="cvl-h">Clavis</h1>'+(sub?'<p class="cvl-sub">'+esc(sub)+'</p>':"");}
+function h2(t){return '<h2 class="cvl-h2">'+esc(t)+'</h2>';}
+function p(t){return '<p>'+esc(t)+'</p>';}
+function idleWords(m){return m===5?T("five minutes","cinq minutes","senk minit"):m===60?T("an hour","une heure","inèdtan"):m===0?T("never","jamais","janm"):T("a quarter of an hour","un quart d’heure","yon ka èdtan");}
+var WHY={lock:["Locked. Sign in to open Clavis again.","Verrouillé. Connectez-vous pour rouvrir Clavis.","Fèmen. Konekte pou louvri Clavis ankò."],
+  idle:["Locked after time away. Sign in to open Clavis again.","Verrouillé après une absence. Connectez-vous pour rouvrir Clavis.","Fèmen apre w te ale. Konekte pou louvri Clavis ankò."],
+  out:["Signed out. Sign in to open Clavis again.","Déconnecté. Connectez-vous pour rouvrir Clavis.","Dekonekte. Konekte pou louvri Clavis ankò."]};
+function why(){var w=null;try{w=sessionStorage.getItem("clavis_lock_why");sessionStorage.removeItem("clavis_lock_why");}catch(e){}var t=WHY[w];return t?T(t[0],t[1],t[2]):"";}
 
-function signIn(msg){var name=REC&&REC.user?REC.user:"";
-  var c=view(head(name?T("Welcome back, "+name+".","Bon retour, "+name+".","Byenveni ankò, "+name+"."):T("Welcome back.","Bon retour.","Byenveni ankò."))
+function signIn(msg){var name=REC&&REC.user?REC.user:"",note=why();
+  var c=view(first(name?T("Welcome back, "+name+".","Bon retour, "+name+".","Byenveni ankò, "+name+"."):T("Welcome back.","Bon retour.","Byenveni ankò."))
+    +(note?'<p class="cvl-why" role="status">'+esc(note)+'</p>':'')
     +'<form id="cvlSign" autocomplete="on">'+field("cvlName",T("Your user name","Votre nom d’utilisateur","Non itilizatè ou"),"text","username",name)
-    +field("cvlPw",T("Your password","Votre mot de passe","Modpas ou"),"password","current-password")
-    +keys(submit(T("Sign in","Se connecter","Konekte")))+'</form><p class="cvl-say" role="status" aria-live="polite"></p>'
-    +'<p class="cvl-note">'+key("cvlForgot",T("Forgot your password?","Mot de passe oublié ?","Ou bliye modpas ou?"),"cvl-link")+'</p>'
-    +'<p class="cvl-fine">'+esc(T("Everything Clavis keeps on this device is sealed with your password. Nothing leaves the device.","Tout ce que Clavis garde sur cet appareil est scellé par votre mot de passe. Rien ne quitte l’appareil.","Tout sa Clavis kenbe sou aparèy sa a sele ak modpas ou. Anyen pa kite aparèy la."))+'</p>');
-  if(msg)say(c,msg,true);
-  c.querySelector("#cvlForgot").onclick=forgot;
-  c.querySelector("#cvlSign").onsubmit=function(e){e.preventDefault();if(BUSY)return;var n=c.querySelector("#cvlName").value,pw=c.querySelector("#cvlPw").value;
-    if(REC.user&&!sameName(n,REC.user)){say(c,T("That user name is not the one of this copy.","Ce nom d’utilisateur n’est pas celui de cette copie.","Non itilizatè sa a pa pa kopi sa a."),true);return;}
-    if(!pw){say(c,T("Type your password.","Tapez votre mot de passe.","Tape modpas ou."),true);return;}
-    BUSY=true;busy(c,true,T("Opening…","Ouverture…","N ap louvri…"));
-    unlock(pw).then(function(){BUSY=false;},function(){BUSY=false;busy(c,false);var p=c.querySelector("#cvlPw");p.value="";try{p.focus();}catch(_){}
-      say(c,T("That password does not open this copy. Try again, or use your recovery phrase.","Ce mot de passe n’ouvre pas cette copie. Réessayez, ou utilisez votre phrase de récupération.","Modpas sa a pa louvri kopi sa a. Eseye ankò, oswa sèvi ak fraz rekiperasyon ou."),true);});};}
-function forgot(){var c=view(head(T("Forgot your password?","Mot de passe oublié ?","Ou bliye modpas ou?"))
-    +'<p>'+esc(T("Type the ten words of your recovery phrase, in their order, with spaces between them. Capital letters do not matter.","Tapez les dix mots de votre phrase de récupération, dans l’ordre, séparés par des espaces. Les majuscules ne comptent pas.","Tape dis mo fraz rekiperasyon ou yo, nan lòd yo, ak espas ant yo. Lèt majiskil pa konte."))+'</p>'
-    +'<form id="cvlFg" autocomplete="off">'+field("cvlPhrase",T("Your recovery phrase","Votre phrase de récupération","Fraz rekiperasyon ou"),"text","off")
-    +keys(key("cvlBack",T("Back to the sign-in","Retour à la connexion","Retounen nan koneksyon an"),"cvl-ghost")+submit(T("Open with the phrase","Ouvrir avec la phrase","Louvri ak fraz la")))+'</form>'
-    +'<p class="cvl-say" role="status" aria-live="polite"></p><p class="cvl-note">'+key("cvlNeither",T("I have neither the password nor the phrase","Je n’ai ni le mot de passe ni la phrase","Mwen pa gen ni modpas la ni fraz la"),"cvl-link")+'</p>');
-  c.querySelector("#cvlBack").onclick=function(){signIn();};c.querySelector("#cvlNeither").onclick=neither;
-  c.querySelector("#cvlFg").onsubmit=function(e){e.preventDefault();if(BUSY)return;var ph=c.querySelector("#cvlPhrase").value;
-    if(normPhrase(ph).split(" ").length!==N_WORDS){say(c,T("The phrase has ten words.","La phrase a dix mots.","Fraz la gen dis mo."),true);return;}
-    BUSY=true;busy(c,true,T("Opening…","Ouverture…","N ap louvri…"));
-    openWith(REC,ph,"rec").then(function(r){BUSY=false;return holdKeys(r).then(function(){newPassword();});},function(){BUSY=false;busy(c,false);
-      say(c,T("Those words do not open this copy. Check each word and its order.","Ces mots n’ouvrent pas cette copie. Vérifiez chaque mot et son ordre.","Mo sa yo pa louvri kopi sa a. Tcheke chak mo ak lòd yo."),true);});};}
-function newPassword(){var c=view(head(T("Choose a new password","Choisissez un nouveau mot de passe","Chwazi yon nouvo modpas"))
-    +'<p>'+esc(T("The phrase opened this copy. Choose the password that opens it from now on; the recovery phrase stays the same.","La phrase a ouvert cette copie. Choisissez le mot de passe qui l’ouvrira désormais ; la phrase de récupération reste la même.","Fraz la louvri kopi sa a. Chwazi modpas ki pou louvri l kounye a; fraz rekiperasyon an rete menm."))+'</p>'
-    +'<form id="cvlNp" autocomplete="off">'+pwFields(T("A new password (at least eight characters)","Un nouveau mot de passe (au moins huit caractères)","Yon nouvo modpas (omwen uit karaktè)"),T("The same password again","Le même mot de passe encore","Menm modpas la ankò"))
-    +keys(submit(T("Set it and open Clavis","L’enregistrer et ouvrir Clavis","Mete l epi louvri Clavis")))+'</form><p class="cvl-say" role="status" aria-live="polite"></p>');
-  c.querySelector("#cvlNp").onsubmit=function(e){e.preventDefault();if(BUSY)return;var pw=pwCheck(c);if(!pw)return;BUSY=true;busy(c,true,T("Saving…","Enregistrement…","N ap anrejistre…"));
-    rewrap(pw).then(function(){return takeStore();}).then(function(){BUSY=false;afterUnlock();},function(e){BUSY=false;busy(c,false);say(c,String(e&&e.message||e),true);});};}
-function neither(){var c=view(head(T("Start again with an empty Clavis?","Recommencer avec un Clavis vide ?","Rekòmanse ak yon Clavis vid?"))
-    +'<p>'+esc(T("Without the password or the recovery phrase, what is sealed on this device cannot be opened: not by you, and not by anyone else. Clavis can start again here with nothing kept and no sign-in.","Sans le mot de passe ni la phrase de récupération, ce qui est scellé sur cet appareil ne peut pas être ouvert : ni par vous, ni par personne. Clavis peut recommencer ici, sans rien de gardé et sans connexion.","San modpas la ni fraz rekiperasyon an, sa ki sele sou aparèy sa a pa ka louvri: ni pa ou, ni pa pèsonn. Clavis ka rekòmanse isit la san anyen ki kenbe e san koneksyon."))+'</p>'
-    +'<p>'+esc(T("What is sealed is kept aside on this device, unopened.","Ce qui est scellé est mis de côté sur cet appareil, sans être ouvert.","Sa ki sele rete sou kote sou aparèy sa a, san louvri."))+'</p>'
+    +pwField("cvlPw",T("Your password","Votre mot de passe","Modpas ou"),"current-password")
+    +keys(key("cvlForgot",T("Forgot your password?","Mot de passe oublié ?","Ou bliye modpas ou?"),"cvl-link")+submit(T("Sign in","Se connecter","Konekte"),"cvlGo"))+'</form>'
+    +'<p class="cvl-note">'+esc(T("Your data on this device is sealed with your password. Nothing in it opens without it.","Vos données sur cet appareil sont scellées par votre mot de passe. Rien ne s’y ouvre sans lui.","Done ou sou aparèy sa a sele ak modpas ou. Anyen ladan l pa louvri san li."))+'</p>');
+  if(msg)err(c,msg);
+  c.querySelector("#cvlForgot").onclick=function(){forgot();};
+  c.querySelector("#cvlSign").onsubmit=function(e){e.preventDefault();if(BUSY)return;var pw=c.querySelector("#cvlPw").value,nm=c.querySelector("#cvlName").value;
+    if(name&&!sameName(nm,name)){err(c,T("That user name and password do not open this copy. Nothing was changed.","Ce nom d’utilisateur et ce mot de passe n’ouvrent pas cette copie. Rien n’a été changé.","Non itilizatè ak modpas sa yo pa louvri kopi sa a. Anyen pa chanje."));
+      var q=c.querySelector("#cvlName");if(q){try{q.focus();q.select();}catch(_){}}return;}
+    if(!pw){err(c,T("Type your password.","Tapez votre mot de passe.","Tape modpas ou."));return;}
+    err(c,"");BUSY=true;busyKeys(c,true);
+    unlock(pw).then(function(){BUSY=false;},function(x){BUSY=false;busyKeys(c,false);
+      err(c,x&&x.message==="nosubtle"?cant():T("That password does not open this copy. Nothing was changed.","Ce mot de passe n’ouvre pas cette copie. Rien n’a été changé.","Modpas sa a pa louvri kopi sa a. Anyen pa chanje."));
+      var i=c.querySelector("#cvlPw");if(i){i.value="";try{i.focus();}catch(_){}}});};}
+function forgot(){var c=view(h2(T("Forgot your password?","Mot de passe oublié ?","Ou bliye modpas ou?"))
+    +p(T("Type the ten words of your recovery phrase, in their order, with spaces between them. Capital letters do not matter.","Tapez les dix mots de votre phrase de récupération, dans l’ordre, séparés par des espaces. Les majuscules ne comptent pas.","Tape dis mo fraz rekiperasyon ou yo, nan lòd yo, ak espas ant yo. Lèt majiskil pa konte."))
+    +'<form id="cvlFg" autocomplete="off">'+field("cvlPhrase",T("Your recovery phrase","Votre phrase de récupération","Fraz rekiperasyon ou"),"text","off","",' placeholder="'+esc(T("ten words","dix mots","dis mo"))+'"')
+    +keys(key("cvlBack",T("Back to the sign-in","Retour à la connexion","Retounen nan koneksyon an"),"cvl-link")+submit(T("Open with the phrase","Ouvrir avec la phrase","Louvri ak fraz la")))+'</form>'
+    +'<p class="cvl-note">'+key("cvlNeither",T("I have neither the password nor the phrase","Je n’ai ni le mot de passe ni la phrase","Mwen pa gen ni modpas la ni fraz la"),"cvl-link")+'</p>');
+  c.querySelector("#cvlBack").onclick=function(){signIn();};c.querySelector("#cvlNeither").onclick=function(){neither();};
+  c.querySelector("#cvlFg").onsubmit=function(e){e.preventDefault();if(BUSY)return;var ph=normPhrase(c.querySelector("#cvlPhrase").value);
+    if(ph.split(" ").length<N_WORDS){err(c,T("That is not the whole phrase: it has ten words.","Ce n’est pas toute la phrase : elle a dix mots.","Se pa tout fraz la: li gen dis mo."));return;}
+    BUSY=true;busyKeys(c,true);err(c,"");
+    openWith(REC,ph,"rec").then(function(r){return holdKeys(r).then(function(){BUSY=false;newPassword(function(){takeStore().then(function(){afterUnlock();toast(T("Opened with your recovery phrase. The new password is kept.","Ouvert avec votre phrase de récupération. Le nouveau mot de passe est gardé.","Louvri ak fraz rekiperasyon ou. Nouvo modpas la kenbe."));});});});},
+      function(){BUSY=false;busyKeys(c,false);dropKeys();err(c,T("Those words do not open this copy. Check each word and their order; nothing was changed.","Ces mots n’ouvrent pas cette copie. Vérifiez chaque mot et leur ordre ; rien n’a été changé.","Mo sa yo pa louvri kopi sa a. Tcheke chak mo ak lòd yo; anyen pa chanje."));});};}
+function newPassword(done){var c=view(h2(T("Choose a new password","Choisissez un nouveau mot de passe","Chwazi yon nouvo modpas"))
+    +p(T("Your phrase opened this copy. Choose the password you will sign in with from now on; the phrase stays as it is.","Votre phrase a ouvert cette copie. Choisissez le mot de passe avec lequel vous vous connecterez désormais ; la phrase reste la même.","Fraz ou louvri kopi sa a. Chwazi modpas w ap konekte avè l kounye a; fraz la rete menm jan."))
+    +'<form id="cvlNp">'+pwFields(T("A new password (at least eight characters)","Un nouveau mot de passe (au moins huit caractères)","Yon nouvo modpas (omwen uit karaktè)"),T("The same password again","Le même mot de passe encore","Menm modpas la ankò"))
+    +keys(submit(T("Keep this password","Garder ce mot de passe","Kenbe modpas sa a")))+'</form>');
+  c.querySelector("#cvlNp").onsubmit=function(e){e.preventDefault();var pw=pwCheck(c);if(!pw)return;busyKeys(c,true);
+    rewrap(pw).then(function(){done();},function(x){busyKeys(c,false);err(c,x&&x.message||T("The password could not be kept.","Le mot de passe n’a pas pu être gardé.","Yo pa t ka kenbe modpas la."));});};}
+function neither(){var c=view(h2(T("Start again with an empty Clavis?","Recommencer avec un Clavis vide ?","Rekòmanse ak yon Clavis vid?"))
+    +p(T("Without the password or the recovery phrase, what is sealed on this device cannot be opened: not by you, and not by anyone else. Clavis can start again here with nothing kept and no sign-in.","Sans le mot de passe ni la phrase de récupération, ce qui est scellé sur cet appareil ne peut pas être ouvert : ni par vous, ni par personne. Clavis peut recommencer ici, sans rien de gardé et sans connexion.","San modpas la ni fraz rekiperasyon an, sa ki sele sou aparèy sa a pa ka louvri: ni pa ou, ni pa pèsonn. Clavis ka rekòmanse isit la san anyen ki kenbe e san koneksyon."))
+    +p(T("What is sealed is kept aside on this device, unopened. It cannot be read without the password or the phrase.","Ce qui est scellé est mis de côté sur cet appareil, sans être ouvert. Il ne peut pas être lu sans le mot de passe ou la phrase.","Sa ki sele rete sou kote sou aparèy sa a, san louvri. Yo pa ka li l san modpas la oswa fraz la."))
     +keys(key("cvlBack",T("Back","Retour","Retounen"),"cvl-ghost")+key("cvlFresh",T("Start again with an empty Clavis","Recommencer avec un Clavis vide","Rekòmanse ak yon Clavis vid"),"cvl-danger")));
-  c.querySelector("#cvlBack").onclick=forgot;c.querySelector("#cvlFresh").onclick=startOver;}
+  c.querySelector("#cvlBack").onclick=function(){forgot();};c.querySelector("#cvlFresh").onclick=function(){busyKeys(c,true);startOver();};}
+function noRecord(){var c=view(first(T("This copy's keep is sealed, but the lock that opens it is missing from this browser's store.","Ce que garde cette copie est scellé, mais le verrou qui l’ouvre manque dans le stockage de ce navigateur.","Sa kopi sa a kenbe sele, men kadna ki louvri l la manke nan depo navigatè sa a."))
+    +p(T("What is sealed opens only with its own lock record and the password. If the lock was removed by hand or by clearing part of the store, what is sealed here cannot be opened. You can start with nothing kept: what is sealed is kept aside, not destroyed.","Ce qui est scellé ne s’ouvre qu’avec son propre enregistrement de verrou et le mot de passe. Si le verrou a été retiré à la main ou en effaçant une partie du stockage, ce qui est scellé ici ne peut pas être ouvert. Vous pouvez recommencer sans rien de gardé : ce qui est scellé est mis de côté, pas détruit.","Sa ki sele louvri sèlman ak pwòp anrejistreman kadna li ak modpas la. Si yo te retire kadna a ak men oswa lè yo efase yon pati nan depo a, sa ki sele isit la pa ka louvri. Ou ka rekòmanse san anyen ki kenbe: sa ki sele rete sou kote, li pa detwi."))
+    +keys(key("cvlRe",T("Refresh","Actualiser","Rafrechi"),"cvl-ghost")+key("cvlFresh",T("Start with nothing kept","Recommencer sans rien de gardé","Rekòmanse san anyen ki kenbe"),"cvl-danger")));
+  c.querySelector("#cvlRe").onclick=function(){location.reload();};c.querySelector("#cvlFresh").onclick=function(){busyKeys(c,true);startOver();};}
 function startOver(){var ts=Date.now();privKeys().forEach(function(k){var raw=g0(k);if(raw!=null&&isSealed(raw)){try{s0(k+".sealed-"+ts,raw);}catch(e){}r0(k);}});
   var rec=g0(LSK);if(rec){try{s0(LSK+".sealed-"+ts,rec);}catch(e){}}r0(LSK);REC=null;dropKeys();try{location.reload();}catch(e){}}
-function cantHere(){var c=view(head(T("This copy is protected with a sign-in.","Cette copie est protégée par une connexion.","Kopi sa a pwoteje ak yon koneksyon."))+'<p>'+esc(cant())+'</p>'+keys(key("cvlRe",T("Refresh","Actualiser","Rafrechi"),"")));
+function cantHere(){var c=view(first(T("This copy is protected with a sign-in.","Cette copie est protégée par une connexion.","Kopi sa a pwoteje ak yon koneksyon."))+p(cant())+keys(key("cvlRe",T("Refresh","Actualiser","Rafrechi"),"")));
   c.querySelector("#cvlRe").onclick=function(){location.reload();};}
-
 function unlock(pw){return openWith(REC,pw,"dek").then(function(r){return holdKeys(r);}).then(function(){return takeStore();}).then(function(){afterUnlock();});}
-function afterUnlock(){closeDoor();SIGNED=Date.now();runApp();startIdle();}
+function afterUnlock(){closeDoor();SIGNED=Date.now();ACT=Date.now();runApp();startIdle();emit();}
 var SIGNED=0;
+
+/* ---------- from inside the app: protect, change, show, turn off (Ingenium's pages) ---------- */
+function progressView(title){return view(h2(title)+'<p class="cvl-say" id="cvlProgSay" role="status">'+esc(T("Making your keys…","Création de vos clés…","N ap fè kle ou yo…"))+'</p><div class="cvl-prog" aria-hidden="true"><i id="cvlProgBar"></i></div>');}
+function prog(c,msg,f){var s=c.querySelector("#cvlProgSay");if(s&&msg!=null)s.textContent=msg;var i=c.querySelector("#cvlProgBar");if(i)i.style.width=Math.round(Math.max(.02,Math.min(1,f))*100)+"%";}
+function setup(opts){opts=opts||{};
+  if(!S()){var c0=view(h2(T("Protect this copy with a sign-in","Protéger cette copie par une connexion","Pwoteje kopi sa a ak yon koneksyon"))+p(cant())+keys(key("cvlClose",T("Close","Fermer","Fèmen"),"cvl-ghost")));c0.querySelector("#cvlClose").onclick=closeDoor;return;}
+  if(REC){closeDoor();return;}
+  var c=view(h2(T("Protect this copy with a sign-in","Protéger cette copie par une connexion","Pwoteje kopi sa a ak yon koneksyon"))
+    +p(T("From then on Clavis opens to a sign-in, and everything it keeps on this device is sealed with your password. Choose one you will remember: there is no way to reset it, only the recovery phrase shown next.","Dès lors Clavis s’ouvre sur une connexion, et tout ce qu’il garde sur cet appareil est scellé par votre mot de passe. Choisissez-en un dont vous vous souviendrez : il n’y a aucun moyen de le réinitialiser, seulement la phrase de récupération montrée ensuite.","Apre sa Clavis ap louvri sou yon koneksyon, e tout sa li kenbe sou aparèy sa a ap sele ak modpas ou. Chwazi youn ou p ap bliye: pa gen okenn fason pou reyinisyalize l, se sèlman fraz rekiperasyon yo montre apre a."))
+    +'<form id="cvlSet" autocomplete="off">'+field("cvlName",T("Your user name (the sign-in asks for it, with the password)","Votre nom d’utilisateur (la connexion le demande, avec le mot de passe)","Non itilizatè ou (koneksyon an mande l, ak modpas la)"),"text","username","",' maxlength="60"')
+    +pwFields(T("A password (at least eight characters)","Un mot de passe (au moins huit caractères)","Yon modpas (omwen uit karaktè)"),T("The same password again","Le même mot de passe encore","Menm modpas la ankò"))
+    +keys(key("cvlCancel",T("Not now","Pas maintenant","Pa kounye a"),"cvl-ghost")+submit(T("Next","Suivant","Swivan")))+'</form>');
+  c.querySelector("#cvlCancel").onclick=closeDoor;
+  c.querySelector("#cvlSet").onsubmit=function(e){e.preventDefault();var user=c.querySelector("#cvlName").value.trim(),pw=pwCheck(c);if(!pw)return;
+    if(!user){err(c,T("Type the user name you will sign in with.","Tapez le nom d’utilisateur avec lequel vous vous connecterez.","Tape non itilizatè w ap konekte avè l la."));return;}showPhrase(user,pw,null);};}
+function showPhrase(user,pw,w){w=w||makePhrase();
+  var c=view(h2(T("Your recovery phrase","Votre phrase de récupération","Fraz rekiperasyon ou"))
+    +p(T("Write these ten words down, in this order, and keep them somewhere safe, away from this device. If you ever forget your password, they are the only way back in. Without the password and without these words, no one can open this copy: not you, and not anyone else.","Écrivez ces dix mots, dans cet ordre, et gardez-les en lieu sûr, loin de cet appareil. Si vous oubliez un jour votre mot de passe, ils sont le seul moyen de rentrer. Sans le mot de passe et sans ces mots, personne ne peut ouvrir cette copie : ni vous, ni personne d’autre.","Ekri dis mo sa yo, nan lòd sa a, epi kenbe yo yon kote ki an sekirite, lwen aparèy sa a. Si yon jou ou bliye modpas ou, se sèl fason pou antre ankò. San modpas la e san mo sa yo, pèsonn pa ka louvri kopi sa a: ni ou menm, ni okenn lòt moun."))
+    +wordsHtml(w)+keys(key("cvlBack",T("Back","Retour","Retounen"),"cvl-ghost")+key("cvlWrote",T("I have written them down","Je les ai écrits","Mwen ekri yo"),"cvl-main")));
+  c.querySelector("#cvlBack").onclick=function(){setup();};c.querySelector("#cvlWrote").onclick=function(){confirmPhrase(user,pw,w);};}
+function confirmPhrase(user,pw,w){var i1=Math.floor(Math.random()*N_WORDS),i2=(i1+1+Math.floor(Math.random()*(N_WORDS-1)))%N_WORDS;if(i2<i1){var t=i1;i1=i2;i2=t;}
+  var c=view(h2(T("Two of the words, to be sure","Deux des mots, pour être sûr","De nan mo yo, pou asire"))
+    +p(T("From what you wrote down, type word "+(i1+1)+" and word "+(i2+1)+" of your phrase.","D’après ce que vous avez écrit, tapez le mot "+(i1+1)+" et le mot "+(i2+1)+" de votre phrase.","Daprè sa ou ekri a, tape mo "+(i1+1)+" ak mo "+(i2+1)+" nan fraz ou."))
+    +'<form id="cvlCf" autocomplete="off"><div class="cvl-pair">'+field("cvlW1",T("Word ","Mot ","Mo ")+(i1+1),"text","off")+field("cvlW2",T("Word ","Mot ","Mo ")+(i2+1),"text","off")+'</div>'
+    +keys(key("cvlAgain",T("Show the phrase again","Revoir la phrase","Montre fraz la ankò"),"cvl-ghost")+submit(T("Turn protection on","Activer la protection","Aktive pwoteksyon an")))+'</form>');
+  c.querySelector("#cvlCf").setAttribute("data-asked",(i1)+","+(i2));
+  c.querySelector("#cvlAgain").onclick=function(){showPhrase(user,pw,w);};
+  c.querySelector("#cvlCf").onsubmit=function(e){e.preventDefault();var a=normPhrase(c.querySelector("#cvlW1").value),b=normPhrase(c.querySelector("#cvlW2").value);
+    if(a!==w[i1]||b!==w[i2]){err(c,T("One of the words is not the one in the phrase. Check what you wrote down.","Un des mots n’est pas celui de la phrase. Vérifiez ce que vous avez écrit.","Youn nan mo yo pa sa ki nan fraz la. Tcheke sa ou ekri a."));return;}enable(user,pw,w.join(" "));};}
+function enable(user,pw,phrase){var c=progressView(T("Turning protection on","Activation de la protection","N ap aktive pwoteksyon an"));
+  return makeRecord(user,pw,phrase).then(function(r){if(!writeRec(r.rec))throw new Error(T("This browser's store refused the lock record, so protection was not turned on. Nothing was changed.","Le stockage de ce navigateur a refusé l’enregistrement du verrou, donc la protection n’a pas été activée. Rien n’a été changé.","Depo navigatè sa a refize anrejistreman kadna a, kidonk pwoteksyon an pa t aktive. Anyen pa chanje."));
+      return holdKeys(r);})
+    .then(function(){prog(c,T("Sealing your settings, notes and sources…","Scellement de vos réglages, notes et sources…","N ap sele reglaj, nòt ak sous ou yo…"),.25);walkStore(true);
+      prog(c,T("Sealing your library and history…","Scellement de votre bibliothèque et de votre historique…","N ap sele bibliyotèk ak istwa ou…"),.4);
+      return walkDb(true,function(n){prog(c,T("Sealing your library and history: ","Scellement de votre bibliothèque et de votre historique : ","N ap sele bibliyotèk ak istwa ou: ")+n+"…",.45+.5*Math.min(1,n/200));});})
+    .then(function(){SIGNED=Date.now();ACT=Date.now();startIdle();prog(c,"",1);closeDoor();
+      toast(T("Protection is on. Clavis opens to a sign-in from now on.","La protection est activée. Clavis s’ouvre désormais sur une connexion.","Pwoteksyon an aktive. Clavis ap louvri sou yon koneksyon kounye a."));emit();})
+    .catch(function(e){dropKeys();var bad=view(h2(T("Protection was not turned on","La protection n’a pas été activée","Pwoteksyon an pa t aktive"))+p(String(e&&e.message||e))+keys(key("cvlClose",T("Close","Fermer","Fèmen"),"")));
+      bad.querySelector("#cvlClose").onclick=closeDoor;});}
+function askPassword(title,text,okText,danger,onOk){var c=view(h2(title)+(text?p(text):"")+'<form id="cvlAsk" autocomplete="off">'+pwField("cvlPw",T("Your password","Votre mot de passe","Modpas ou"),"current-password")
+    +keys(key("cvlCancel",T("Cancel","Annuler","Anile"),"cvl-ghost")+submit(okText,null,danger?"cvl-danger":""))+'</form>');
+  c.querySelector("#cvlCancel").onclick=closeDoor;
+  c.querySelector("#cvlAsk").onsubmit=function(e){e.preventDefault();if(BUSY)return;var pw=c.querySelector("#cvlPw").value;if(!pw){err(c,T("Type your password.","Tapez votre mot de passe.","Tape modpas ou."));return;}
+    BUSY=true;busyKeys(c,true);err(c,"");
+    openWith(REC,pw,"dek").then(function(r){BUSY=false;onOk(pw,r,c);},function(){BUSY=false;busyKeys(c,false);err(c,T("That is not the password. Nothing was changed.","Ce n’est pas le mot de passe. Rien n’a été changé.","Se pa modpas la. Anyen pa chanje."));
+      var i=c.querySelector("#cvlPw");if(i){i.value="";try{i.focus();}catch(_){}}});};}
+function changePassword(){askPassword(T("Change the password","Changer le mot de passe","Chanje modpas la"),T("Your present password first.","D’abord votre mot de passe actuel.","Anvan, modpas ou genyen kounye a."),T("Next","Suivant","Swivan"),false,function(){
+  var c=view(h2(T("Choose the new password","Choisissez le nouveau mot de passe","Chwazi nouvo modpas la"))+p(T("Only the lock changes: nothing is sealed again, and the recovery phrase stays as it is.","Seul le verrou change : rien n’est scellé de nouveau, et la phrase de récupération reste la même.","Se kadna a sèlman ki chanje: anyen pa sele ankò, e fraz rekiperasyon an rete menm jan."))
+    +'<form id="cvlCp" autocomplete="off">'+pwFields(T("A new password (at least eight characters)","Un nouveau mot de passe (au moins huit caractères)","Yon nouvo modpas (omwen uit karaktè)"),T("The same password again","Le même mot de passe encore","Menm modpas la ankò"))
+    +keys(key("cvlCancel",T("Cancel","Annuler","Anile"),"cvl-ghost")+submit(T("Change it","Le changer","Chanje l")))+'</form>');
+  c.querySelector("#cvlCancel").onclick=closeDoor;
+  c.querySelector("#cvlCp").onsubmit=function(e){e.preventDefault();var pw=pwCheck(c);if(!pw)return;busyKeys(c,true);
+    rewrap(pw).then(function(){closeDoor();toast(T("The password is changed.","Le mot de passe est changé.","Modpas la chanje."));emit();},
+      function(x){busyKeys(c,false);err(c,x&&x.message||T("The password could not be changed.","Le mot de passe n’a pas pu être changé.","Yo pa t ka chanje modpas la."));});};});}
+function showRecovery(){askPassword(T("Show the recovery phrase","Montrer la phrase de récupération","Montre fraz rekiperasyon an"),T("Your password first; the phrase is shown to no one without it.","D’abord votre mot de passe ; la phrase n’est montrée à personne sans lui.","Anvan, modpas ou; yo pa montre pèsonn fraz la san li."),T("Show it","La montrer","Montre l"),false,function(pw,r){
+  if(!REC.phr){view(h2(T("Your recovery phrase","Votre phrase de récupération","Fraz rekiperasyon ou"))+p(T("This copy keeps no copy of its phrase to show.","Cette copie ne garde aucune copie de sa phrase à montrer.","Kopi sa a pa kenbe okenn kopi fraz li pou montre."))+keys(key("cvlClose",T("Close","Fermer","Fèmen"),"cvl-ghost"))).querySelector("#cvlClose").onclick=closeDoor;return;}
+  dec(r.dek,b64d(REC.phr.iv),AL+"phrase",b64d(REC.phr.ct)).then(function(u8){var w=TD.decode(u8).split(" ");
+    var c=view(h2(T("Your recovery phrase","Votre phrase de récupération","Fraz rekiperasyon ou"))+p(T("The ten words that open this copy if the password is forgotten. Keep them away from this device, and from anyone who should not open it.","Les dix mots qui ouvrent cette copie si le mot de passe est oublié. Gardez-les loin de cet appareil, et de quiconque ne devrait pas l’ouvrir.","Dis mo ki louvri kopi sa a si w bliye modpas la. Kenbe yo lwen aparèy sa a, e lwen nenpòt moun ki pa ta dwe louvri l."))
+      +wordsHtml(w)+keys(key("cvlClose",T("Close","Fermer","Fèmen"),"cvl-main")));c.querySelector("#cvlClose").onclick=closeDoor;},
+    function(){closeDoor();toast(T("The phrase could not be read.","La phrase n’a pas pu être lue.","Yo pa t ka li fraz la."));});});}
+function disable(){askPassword(T("Turn protection off","Désactiver la protection","Retire pwoteksyon an"),T("Everything sealed on this device is written back as plain text, the sign-in goes, and the recovery phrase is of no further use. Your password first.","Tout ce qui est scellé sur cet appareil est réécrit en clair, la connexion disparaît, et la phrase de récupération ne sert plus. D’abord votre mot de passe.","Tout sa ki sele sou aparèy sa a ap reekri an klè, koneksyon an ale, e fraz rekiperasyon an p ap sèvi ankò. Anvan, modpas ou."),T("Turn it off","La désactiver","Retire l"),true,function(){
+  var c=progressView(T("Turning protection off","Désactivation de la protection","N ap retire pwoteksyon an"));prog(c,T("Writing your library and history back as plain text…","Réécriture en clair de votre bibliothèque et de votre historique…","N ap reekri bibliyotèk ak istwa ou an klè…"),.15);
+  walkDb(false).then(function(){prog(c,T("Writing your settings, notes and sources back as plain text…","Réécriture en clair de vos réglages, notes et sources…","N ap reekri reglaj, nòt ak sous ou yo an klè…"),.85);walkStore(false);r0(LSK);REC=null;
+    K.raw=null;K.key=null;K.js=null;K.idk=null;prog(c,"",1);closeDoor();
+    toast(T("Protection is off. Clavis opens without a sign-in, as a guest.","La protection est désactivée. Clavis s’ouvre sans connexion, comme invité.","Pwoteksyon an retire. Clavis ap louvri san koneksyon, tankou yon envite."));emit();});});}
+function setIdle(min){patchRec(function(r){r.idle=min;});ACT=Date.now();
+  toast(min?T("Clavis will lock after "+idleWords(min)+" away.","Clavis se verrouillera après "+idleWords(min)+" d’absence.","Clavis ap fèmen apre "+idleWords(min)+" lwen."):T("Clavis will lock only when you press Lock now.","Clavis ne se verrouillera que lorsque vous appuierez sur Verrouiller maintenant.","Clavis ap fèmen sèlman lè w peze Fèmen kounye a."));emit();}
 
 /* ---------- the app runs only once the store can be read ---------- */
 function runApp(){if(RAN)return;RAN=true;var n=D.getElementById("lv-js");if(!n)return;var s=D.createElement("script");
   s.textContent=n.textContent+"\n//# sourceURL=clavis-app.js";n.parentNode.removeChild(n);(D.body||D.documentElement).appendChild(s);}
-function go(){if(RAN)return;if(!REC){runApp();return;}
+function anySealed(){return privKeys().some(function(k){return isSealed(g0(k));});}
+function go(){if(RAN)return;if(!REC){if(anySealed()){try{if(W_.__cvBoot)W_.__cvBoot.done();}catch(e){}noRecord();return;}runApp();return;}
   try{if(W_.__cvBoot)W_.__cvBoot.done();}catch(e){}
   if(!S()){cantHere();return;}signIn();}
 
 /* ---------- idle: locked after the minutes chosen (15 unless changed), as Ingenium ---------- */
 var ACT=Date.now(),IDLE_T=0,ACT_ON=false;
 function startIdle(){if(!ACT_ON){ACT_ON=true;["pointerdown","keydown","wheel","touchstart","mousemove"].forEach(function(ev){try{W_.addEventListener(ev,function(){ACT=Date.now();},{passive:true,capture:true});}catch(e){}});}
-  clearInterval(IDLE_T);IDLE_T=setInterval(function(){var m=REC&&REC.idle;if(!m||!on())return;if(Date.now()-ACT>=m*60000)lockNow();},15000);}
-function lockNow(){if(!REC)return;dropKeys();setTimeout(function(){try{location.reload();}catch(e){}},250);}
+  clearInterval(IDLE_T);IDLE_T=setInterval(function(){var m=REC&&REC.idle;if(!m||!on())return;if(Date.now()-ACT>=m*60000)lockNow("idle");},15000);}
+function lockNow(why){if(!REC)return;try{sessionStorage.setItem("clavis_lock_why",why==="idle"||why==="out"?why:"lock");}catch(e){}dropKeys();setTimeout(function(){try{location.reload();}catch(e){location.href=location.href;}},350);}
 
-/* ---------- from inside the app: protect, change, show, turn off ---------- */
-function progress(title){return view(head(title)+'<div class="cvl-prog"><i></i></div><p class="cvl-say" role="status" aria-live="polite"></p>');}
-function prog(c,msg,f){say(c,msg,false);var i=c.querySelector(".cvl-prog i");if(i)i.style.width=Math.round(Math.max(0,Math.min(1,f))*100)+"%";}
-function setup(opts){opts=opts||{};if(REC){closeDoor();return;}
-  if(!S()){var c0=view(head(T("Protect this copy with a sign-in","Protéger cette copie par une connexion","Pwoteje kopi sa a ak yon koneksyon"))+'<p>'+esc(cant())+'</p>'+keys(key("cvlClose",T("Close","Fermer","Fèmen"),"cvl-ghost")));c0.querySelector("#cvlClose").onclick=closeDoor;return;}
-  var c=view(head(T("Protect this copy with a sign-in","Protéger cette copie par une connexion","Pwoteje kopi sa a ak yon koneksyon"))
-    +'<p>'+esc(T("From then on Clavis opens to a sign-in, and everything it keeps on this device is sealed with your password: your library, your history, your notes, your sources and your settings. Choose one you will remember: it cannot be reset, only opened again with the recovery phrase you will be given.","Dès lors Clavis s’ouvre sur une connexion, et tout ce qu’il garde sur cet appareil est scellé par votre mot de passe : votre bibliothèque, votre historique, vos notes, vos sources et vos réglages. Choisissez-en un dont vous vous souviendrez : il ne peut pas être réinitialisé, seulement rouvert avec la phrase de récupération qui vous sera donnée.","Apre sa Clavis ap louvri sou yon koneksyon, e tout sa li kenbe sou aparèy sa a ap sele ak modpas ou: bibliyotèk ou, istwa ou, nòt ou, sous ou ak reglaj ou. Chwazi youn ou p ap bliye: yo pa ka reyinisyalize l, se sèlman fraz rekiperasyon yo ba ou a ki ka louvri l ankò."))+'</p>'
-    +'<form id="cvlSet" autocomplete="off">'+field("cvlName",T("A user name","Un nom d’utilisateur","Yon non itilizatè"),"text","username","")
-    +pwFields(T("A password (at least eight characters)","Un mot de passe (au moins huit caractères)","Yon modpas (omwen uit karaktè)"),T("The same password again","Le même mot de passe encore","Menm modpas la ankò"))
-    +keys(key("cvlCancel",T("Cancel","Annuler","Anile"),"cvl-ghost")+submit(T("Next","Suivant","Swivan")))+'</form><p class="cvl-say" role="status" aria-live="polite"></p>');
-  c.querySelector("#cvlCancel").onclick=closeDoor;
-  c.querySelector("#cvlSet").onsubmit=function(e){e.preventDefault();var user=c.querySelector("#cvlName").value.trim();
-    if(!user){say(c,T("Choose a user name.","Choisissez un nom d’utilisateur.","Chwazi yon non itilizatè."),true);return;}var pw=pwCheck(c);if(!pw)return;showPhrase(user,pw,makePhrase());};}
-function showPhrase(user,pw,w){var c=view(head(T("Your recovery phrase","Votre phrase de récupération","Fraz rekiperasyon ou"))
-    +'<p>'+esc(T("These ten words open Clavis if the password is forgotten. Write them down, in their order, and keep them away from this device. They are shown again only with your password.","Ces dix mots ouvrent Clavis si le mot de passe est oublié. Écrivez-les, dans l’ordre, et gardez-les loin de cet appareil. Ils ne sont montrés de nouveau qu’avec votre mot de passe.","Dis mo sa yo louvri Clavis si w bliye modpas la. Ekri yo, nan lòd yo, epi kenbe yo lwen aparèy sa a. Yo pa montre yo ankò san modpas ou."))+'</p>'
-    +'<ol class="cvl-words" id="cvlWords">'+w.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol>'
-    +keys(key("cvlBack",T("Back","Retour","Retounen"),"cvl-ghost")+key("cvlWrote",T("I have written them down","Je les ai écrits","Mwen ekri yo"),"cvl-main")));
-  c.querySelector("#cvlBack").onclick=function(){setup();};c.querySelector("#cvlWrote").onclick=function(){confirmPhrase(user,pw,w);};}
-function confirmPhrase(user,pw,w){var pick=[];while(pick.length<3){var i=Math.floor(Math.random()*N_WORDS);if(pick.indexOf(i)<0)pick.push(i);}pick.sort(function(a,b){return a-b;});
-  var c=view(head(T("Three of the words, to be sure","Trois des mots, pour être sûr","Twa nan mo yo, pou asire"))
-    +'<form id="cvlCf" autocomplete="off">'+pick.map(function(i){return field("cvlW"+i,T("Word ","Mot ","Mo ")+(i+1),"text","off");}).join("")
-    +keys(key("cvlBack",T("Show the words again","Revoir les mots","Montre mo yo ankò"),"cvl-ghost")+submit(T("Protect Clavis","Protéger Clavis","Pwoteje Clavis")))+'</form><p class="cvl-say" role="status" aria-live="polite"></p>');
-  c.querySelector("#cvlBack").onclick=function(){showPhrase(user,pw,w);};
-  c.querySelector("#cvlCf").onsubmit=function(e){e.preventDefault();var ok=pick.every(function(i){return normPhrase(c.querySelector("#cvlW"+i).value)===w[i];});
-    if(!ok){say(c,T("One of those words is not right. Look at your copy again.","Un de ces mots n’est pas juste. Regardez de nouveau votre copie.","Youn nan mo sa yo pa bon. Gade kopi ou ankò."),true);return;}enable(user,pw,w.join(" "));};}
-function enable(user,pw,phrase){var c=progress(T("Sealing Clavis","Clavis est scellé","N ap sele Clavis"));prog(c,T("Making your keys…","Création de vos clés…","N ap fè kle ou yo…"),.06);
-  return makeRecord(user,pw,phrase).then(function(r){if(!writeRec(r.rec))throw new Error(T("This browser's store refused the lock record, so nothing was changed.","Le stockage de ce navigateur a refusé l’enregistrement, donc rien n’a changé.","Depo navigatè sa a refize anrejistreman an, kidonk anyen pa chanje."));
-      return holdKeys(r);})
-    .then(function(){prog(c,T("Sealing your settings, notes and sources…","Scellement de vos réglages, notes et sources…","N ap sele reglaj, nòt ak sous ou yo…"),.3);walkStore(true);
-      prog(c,T("Sealing your library and history…","Scellement de votre bibliothèque et de votre historique…","N ap sele bibliyotèk ak istwa ou…"),.45);return walkDb(true,function(n){prog(c,T("Sealing your library and history: ","Scellement de votre bibliothèque et de votre historique : ","N ap sele bibliyotèk ak istwa ou: ")+n,.5);});})
-    .then(function(){SIGNED=Date.now();startIdle();prog(c,"",1);
-      var d=view(head(T("Clavis is protected","Clavis est protégé","Clavis pwoteje"))+'<p>'+esc(T("From now on Clavis opens to a sign-in, and what it keeps on this device is sealed. It locks itself after 15 minutes left alone; you can change that, lock it at once, or sign out, from Online at the top.","Désormais Clavis s’ouvre sur une connexion, et ce qu’il garde sur cet appareil est scellé. Il se verrouille après 15 minutes sans usage ; vous pouvez changer cela, le verrouiller tout de suite ou vous déconnecter, depuis En ligne en haut.","Kounye a Clavis ap louvri sou yon koneksyon, e sa li kenbe sou aparèy sa a sele. Li fèmen tèt li apre 15 minit san itilize; ou ka chanje sa, fèmen l touswit, oswa dekonekte, nan Sou entènèt anlè a."))+'</p>'
-        +keys(key("cvlDone",T("Done","Terminé","Fini"),"cvl-main")));d.querySelector("#cvlDone").onclick=function(){closeDoor();emit();};emit();})
-    .catch(function(e){dropKeys();var bad=view(head(T("Protection was not turned on","La protection n’a pas été activée","Pwoteksyon an pa t aktive"))+'<p>'+esc(String(e&&e.message||e))+'</p>'+keys(key("cvlClose",T("Close","Fermer","Fèmen"),"")));
-      bad.querySelector("#cvlClose").onclick=closeDoor;});}
-function askPassword(title,line,go2,fn){var c=view(head(title)+'<p>'+esc(line)+'</p><form id="cvlAsk" autocomplete="off">'+field("cvlPw",T("Your password","Votre mot de passe","Modpas ou"),"password","current-password")
-    +keys(key("cvlCancel",T("Cancel","Annuler","Anile"),"cvl-ghost")+submit(go2))+'</form><p class="cvl-say" role="status" aria-live="polite"></p>');
-  c.querySelector("#cvlCancel").onclick=closeDoor;
-  c.querySelector("#cvlAsk").onsubmit=function(e){e.preventDefault();if(BUSY)return;var pw=c.querySelector("#cvlPw").value;BUSY=true;busy(c,true,T("Checking…","Vérification…","N ap verifye…"));
-    openWith(REC,pw,"dek").then(function(r){BUSY=false;fn(pw,r,c);},function(){BUSY=false;busy(c,false);say(c,T("That is not the password.","Ce n’est pas le mot de passe.","Se pa modpas la."),true);});};}
-function changePassword(){askPassword(T("Change the password","Changer le mot de passe","Chanje modpas la"),T("Your present password first.","D’abord votre mot de passe actuel.","Anvan, modpas ou genyen kounye a."),T("Next","Suivant","Swivan"),function(){
-  var c=view(head(T("Choose the new password","Choisissez le nouveau mot de passe","Chwazi nouvo modpas la"))+'<p>'+esc(T("Only the lock changes: nothing is sealed again, and the recovery phrase stays as it is.","Seul le verrou change : rien n’est scellé de nouveau, et la phrase de récupération reste la même.","Se kadna a sèlman ki chanje: anyen pa sele ankò, e fraz rekiperasyon an rete menm jan."))+'</p>'
-    +'<form id="cvlCp" autocomplete="off">'+pwFields(T("A new password (at least eight characters)","Un nouveau mot de passe (au moins huit caractères)","Yon nouvo modpas (omwen uit karaktè)"),T("The same password again","Le même mot de passe encore","Menm modpas la ankò"))
-    +keys(key("cvlCancel",T("Cancel","Annuler","Anile"),"cvl-ghost")+submit(T("Change it","Le changer","Chanje l")))+'</form><p class="cvl-say" role="status" aria-live="polite"></p>');
-  c.querySelector("#cvlCancel").onclick=closeDoor;
-  c.querySelector("#cvlCp").onsubmit=function(e){e.preventDefault();var pw=pwCheck(c);if(!pw)return;busy(c,true,T("Saving…","Enregistrement…","N ap anrejistre…"));
-    rewrap(pw).then(function(){var d=view(head(T("The password is changed","Le mot de passe est changé","Modpas la chanje"))+keys(key("cvlDone",T("Done","Terminé","Fini"),"cvl-main")));d.querySelector("#cvlDone").onclick=closeDoor;emit();},
-      function(e){busy(c,false);say(c,String(e&&e.message||e),true);});};});}
-function showRecovery(){askPassword(T("Show the recovery phrase","Montrer la phrase de récupération","Montre fraz rekiperasyon an"),T("Your password first; the phrase is shown to no one without it.","D’abord votre mot de passe ; la phrase n’est montrée à personne sans lui.","Anvan, modpas ou; yo pa montre pèsonn fraz la san li."),T("Show it","La montrer","Montre l"),function(pw,r){
-  dec(r.dek,b64d(REC.phr.iv),AL+"phrase",b64d(REC.phr.ct)).then(function(u8){var w=TD.decode(u8).split(" ");
-    var c=view(head(T("Your recovery phrase","Votre phrase de récupération","Fraz rekiperasyon ou"))+'<p>'+esc(T("The ten words that open this copy if the password is forgotten. Keep them away from this device.","Les dix mots qui ouvrent cette copie si le mot de passe est oublié. Gardez-les loin de cet appareil.","Dis mo ki louvri kopi sa a si w bliye modpas la. Kenbe yo lwen aparèy sa a."))+'</p>'
-      +'<ol class="cvl-words">'+w.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol>'+keys(key("cvlDone",T("Close","Fermer","Fèmen"),"cvl-main")));
-    c.querySelector("#cvlDone").onclick=closeDoor;});});}
-function disable(){askPassword(T("Turn protection off","Désactiver la protection","Retire pwoteksyon an"),T("Clavis will open without a sign-in again, and what it keeps on this device will be plain again, as for a guest.","Clavis s’ouvrira de nouveau sans connexion, et ce qu’il garde sur cet appareil redeviendra lisible, comme pour un invité.","Clavis ap louvri san koneksyon ankò, e sa li kenbe sou aparèy sa a ap vin klè ankò, tankou pou yon envite."),T("Turn it off","La désactiver","Retire l"),function(){
-  var c=progress(T("Opening what is sealed","Ouverture de ce qui est scellé","N ap louvri sa ki sele"));prog(c,T("Opening your library and history…","Ouverture de votre bibliothèque et de votre historique…","N ap louvri bibliyotèk ak istwa ou…"),.2);
-  walkDb(false).then(function(){prog(c,T("Opening your settings, notes and sources…","Ouverture de vos réglages, notes et sources…","N ap louvri reglaj, nòt ak sous ou yo…"),.8);walkStore(false);r0(LSK);REC=null;
-    K.raw=null;K.key=null;K.js=null;K.idk=null;prog(c,"",1);var d=view(head(T("Protection is off","La protection est désactivée","Pwoteksyon an retire"))+'<p>'+esc(T("Clavis opens without a sign-in, as a guest.","Clavis s’ouvre sans connexion, comme invité.","Clavis ap louvri san koneksyon, tankou yon envite."))+'</p>'+keys(key("cvlDone",T("Done","Terminé","Fini"),"cvl-main")));
-    d.querySelector("#cvlDone").onclick=function(){closeDoor();};emit();});});}
-function setIdle(min){patchRec(function(r){r.idle=min;});ACT=Date.now();emit();}
 var LISTEN=[];function emit(){LISTEN.forEach(function(f){try{f();}catch(e){}});}
 /* how it stands, for the Status panel */
 function state(){return {guest:!REC,on:on(),user:REC&&REC.user||"",idle:REC?REC.idle:0,iter:REC&&REC.kdf?REC.kdf.iter:0,since:SIGNED,made:REC?REC.made:0,can:!!S()};}

@@ -1461,3 +1461,49 @@ button.net:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .st-keys{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
 .st-idle{display:flex;align-items:center;gap:.6rem;margin-top:.6rem;font-size:.84rem;color:var(--ink-2)}
 .st-idle select{width:auto}
+
+/* ============ build 125: the wisteria keys stand up on the Aubergine night ============
+   Her words (27 November 2026): "The wisteria coloured buttons look a bit flat on Night mode, please fix it." Their edge was a dark plum
+   that vanished into the aubergine. Now each stands on a visible wisteria edge, its face runs from a pale top to a deeper wisteria foot,
+   a bright line catches its upper rim, and a soft lilac light falls under it; under the pointer it rises on its edge as every key does. */
+html[data-dress="night"][data-tint-night="aubergine"]{--prim-face:linear-gradient(180deg,#f0e5f6 0%,#d8c1e5 45%,#b793ca 100%);--prim-line:#7c5f92;--prim-lip:#6a4d80;--prim-gilt:rgba(255,250,255,.5)}
+html[data-dress="night"][data-tint-night="aubergine"] .key.primary,html[data-dress="night"][data-tint-night="aubergine"] a.key.primary,
+html[data-dress="night"][data-tint-night="aubergine"] .seg .key[aria-pressed="true"],html[data-dress="night"][data-tint-night="aubergine"] .seg .key[aria-selected="true"],
+html[data-dress="night"][data-tint-night="aubergine"] .rooms .key[aria-selected="true"],html[data-dress="night"][data-tint-night="aubergine"] .tab[aria-selected="true"]{
+  box-shadow:0 var(--lip) 0 var(--prim-lip),0 calc(var(--lip) + 4px) 14px -4px rgba(190,150,220,.34),inset 0 1px 0 rgba(255,255,255,.72),inset 0 -2px 3px rgba(90,50,110,.22),inset 0 0 0 1px var(--prim-gilt)}
+html[data-dress="night"][data-tint-night="aubergine"] .key.primary:hover,html[data-dress="night"][data-tint-night="aubergine"] .seg .key[aria-pressed="true"]:hover,
+html[data-dress="night"][data-tint-night="aubergine"] .tab[aria-selected="true"]:hover{transform:translateY(-2px);
+  box-shadow:0 calc(var(--lip) + 2px) 0 var(--prim-lip),0 calc(var(--lip) + 9px) 18px -4px rgba(190,150,220,.42),inset 0 1px 0 rgba(255,255,255,.78),inset 0 -2px 3px rgba(90,50,110,.22),inset 0 0 0 1px var(--prim-gilt)}
+html[data-dress="night"][data-tint-night="aubergine"] .qbox .key.primary{box-shadow:0 var(--lip) 0 var(--prim-lip),0 4px 12px -4px rgba(190,150,220,.36),inset 0 1px 0 rgba(255,255,255,.72),inset 0 -2px 3px rgba(90,50,110,.2),inset 0 0 0 1px var(--prim-gilt)}
+html[data-dress="night"][data-tint-night="aubergine"] .qbox .key.primary:hover{box-shadow:0 calc(var(--lip) + 1px) 0 var(--prim-lip),0 6px 16px -5px rgba(190,150,220,.44),inset 0 1px 0 rgba(255,255,255,.78),inset 0 -2px 3px rgba(90,50,110,.2),inset 0 0 0 1px var(--prim-gilt)}
+html[data-dress="night"][data-tint-night="aubergine"] .cvl-key.cvl-main{box-shadow:0 2px 0 var(--prim-lip),0 6px 14px -5px rgba(190,150,220,.36),inset 0 1px 0 rgba(255,255,255,.72),inset 0 0 0 1px var(--prim-gilt)}
+html[data-depth="flat"][data-tint-night="aubergine"] .key.primary,html[data-depth="flat"][data-tint-night="aubergine"] .qbox .key.primary{box-shadow:none}
+
+/* ============ build 125: the door's pages as Ingenium's: the eye, the refusal above the fields, the words in their grid ============ */
+.cvl-h2{font:600 1.45rem/1.15 var(--serif);margin:.1rem 0 .5rem;color:var(--ink);text-wrap:balance}
+.cvl-why{text-align:center;margin:-.3rem 0 .8rem;font-size:.86rem;color:var(--ink-2)}
+.cvl-err{margin:0 0 .75rem;padding:.6rem .75rem;border-radius:10px;font-size:.86rem;line-height:1.45;color:var(--fair);background:var(--fair-soft,rgba(180,140,187,.14));box-shadow:inset 0 0 0 1px var(--hair)}
+.cvl-err[hidden]{display:none}
+.cvl-pw{position:relative;display:block}
+.cvl-pw input{padding-right:2.9rem}
+.cvl-eye{position:absolute;top:50%;right:.35rem;transform:translateY(-50%);display:grid;place-items:center;width:2.2rem;height:2.2rem;padding:0;border:0;border-radius:9px;
+  background:transparent;color:var(--ink-3);cursor:pointer}
+.cvl-eye:hover{background:var(--accent-soft);color:var(--ink)}
+.cvl-eye[aria-pressed="true"]{color:var(--t-ink,var(--link))}
+.cvl-eye:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.cvl-pair{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.cvl-keys{align-items:center}
+.cvl-keys .cvl-link{margin-right:auto}
+.cvl-link{background:none;border:0;box-shadow:none;padding:.2rem 0;color:var(--link);text-decoration:underline;text-underline-offset:2px;font:500 .86rem/1.3 var(--sans);cursor:pointer}
+.cvl-link:disabled{opacity:.55;cursor:default}
+.cvl-link:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.cvl-card .cvl-note{margin:.9rem 0 0;font-size:.78rem;color:var(--ink-3);text-align:center}
+.cvl-words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem 1.2rem;margin:.4rem 0 .9rem;padding:.8rem 1rem;border-radius:14px;background:var(--paper-3);
+  font:500 1.08rem/1.6 var(--serif);color:var(--ink);user-select:all}
+.cvl-words div{display:flex;align-items:baseline;gap:.2rem}
+.cvl-words b{display:inline-block;width:1.7em;color:var(--ink-3);font:500 .8rem/1 var(--sans)}
+.cvl-prog{height:7px}
+@media (max-width:480px){.cvl-pair{grid-template-columns:1fr}}
+.st-more{margin:.1rem .2rem 0}
+.st-more summary{cursor:pointer;font-size:.86rem;font-weight:600;color:var(--ink-2)}
+.st-more p{margin:.5rem 0 0}

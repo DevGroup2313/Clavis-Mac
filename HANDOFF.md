@@ -226,6 +226,18 @@ STATE
   sealed kept aside), can't here (no web cryptography). Tests: node tests/t_lock.js URL OUT (29/29: guest, protect, sealed on the device
   with hashed names, the door, a wrong password, the right one, Status, Lock now, the phrase, a new password, off), t_smoke 165/165,
   t_lang all passed.
+- Build 125 (27 November), my words: "The wisteria coloured buttons look a bit flat on Night mode"; "I also want to be able to see the
+  password when I type it. I want full and absolute parity with Ingenium's entire security system and sign-in and sign out pages."
+  The Aubergine night's wisteria keys stand up (a visible wisteria edge #6a4d80, a pale-to-deep face, a bright upper rim, a soft lilac
+  light under them). The door's pages are Ingenium's r197 pages, word for word where Clavis is the same: the sign-in (one refusal for a
+  wrong name or password: "That user name and password do not open this copy. Nothing was changed."), Forgot your password? on the left
+  of Sign in, the refusal above the fields (role alert), the forgotten password (the phrase, then Keep this password, then a note),
+  neither, the missing lock (a sealed keep with no record: Refresh, or Start with nothing kept), protect this copy ("Not now"/"Next";
+  the user name the sign-in asks for), the ten words in Ingenium's numbered grid, two of them asked back, Turning protection on (then
+  a note, the door closes), the password asked before a change, the change, the phrase shown again, Turn protection off, and the reason
+  after a lock (Locked. / Locked after time away. / Signed out. Sign in to open Clavis again.). Every password field has an eye to show
+  and hide what is typed (beyond Ingenium, at her word). Status as Ingenium's card: Lock on its own after 5 minutes, 15 minutes, an hour,
+  never, away; What is sealed, and what is not. Tests: t_lock 42/42, t_smoke 165/165, t_lang all passed.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -258,7 +270,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
 - python3 -m http.server 8151, then node tests/t_smoke.js http://127.0.0.1:8151/clavis.html OUT_DIR,
   node tests/t_lock.js http://127.0.0.1:8151/clavis.html OUT_DIR (the sign-in, the seal and the recovery, end to end)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 124.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 125.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
