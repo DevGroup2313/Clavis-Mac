@@ -200,6 +200,17 @@ STATE
   shadows and hairlines (--fam 74,44,62), rose-wisteria key edges (#eddae5), warmer reading greys, the former dark gold letters in a warm
   plum (#7a416f); Wisteria's own shade untouched. Night is Aubergine (its shade untouched), given once to every copy (flag
   clavis_aubergine122), first in Display; the loading page wears the night chosen. Tests: t_smoke 165/165, t_lang all passed.
+- Build 123 (27 November), my words: "I don't like the thick chunky look of the search button and I really dislike the harsh gold colour
+  on Night mode, it detracts from the aubergine colour, please fix it." The Search key is a slim capsule (2rem high, lighter letters, a
+  1.5px edge, a soft shadow), day and night. On the Aubergine night the gold gives way to soft wisteria lilac (keys, small capitals and
+  date, links, plate, Keep, header line, the seal's light, the shared panels' accents); the second ink and hairlines are lilac-grey. The
+  seal stays gold (the logo); Onyx and Midnight keep their gold. Tests: t_smoke 165/165, t_lang all passed.
+- NEXT (under way): Ingenium's sign-in, encryption and recovery (request 3 below). Design, from Ingenium's r197 (studied in
+  Offline-project-forest/apps/ingenium.html): a lock record in localStorage (v1; user; PBKDF2-SHA-256 calibrated 600k to 2M; a random
+  256-bit data key wrapped by the password and by a ten-word recovery phrase from Ingenium's 512-word list; an AES-GCM check value; the
+  phrase sealed under the data key; idle lock after 15 minutes); keys only in memory. For Clavis: the app's scripts are emitted inert and
+  run by a loader after sign-in (or at once for a guest); private localStorage keys are served from memory after unlock and sealed on
+  write; the IndexedDB stores are sealed record by record with hashed ids.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -231,7 +242,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
 - python3 -I tools/seal_concepts.py OUT -> the seal options (A, B, C and today's), each with its small mark
 - python3 -m http.server 8151, then node tests/t_smoke.js http://127.0.0.1:8151/clavis.html OUT_DIR
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 122.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 123.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

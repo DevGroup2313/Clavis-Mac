@@ -1374,3 +1374,38 @@ html[data-dress="day"][data-tint-day="wisteria"] .dfront .plate{color:#7a416f;bo
 html[data-dress="day"][data-tint-day="wisteria"] .icard.deep .acts .key{border-bottom-color:rgba(160,110,150,.15)}
 html[data-dress="day"][data-tint-day="wisteria"] .res h3 a:visited{color:#84466f}
 html[data-dress="day"][data-tint-day="wisteria"] .tc-el[data-tc-app="clavis"]{--tc-fam:74,44,62;--tc-wall:#ede3e8;--tc-rim:rgba(74,44,62,.09);--tc-line:rgba(74,44,62,.08);--tc-menu-hover:#f9f1f4;--tc-face-b:#fffdfd;--tc-card-b:#fffdfd}
+
+/* ============ build 123: a slim Search key, and the Aubergine night without its harsh gold ============
+   Her words (27 November 2026): "I don't like the thick chunky look of the search button and I really dislike the harsh gold colour on
+   Night mode, it detracts from the aubergine colour, please fix it."
+   The Search key (on Home and over the results) is a slim capsule now: shorter, lighter letters, a thin edge and a soft shadow, by day
+   and by night. On the Aubergine night the gold gives way to a soft wisteria lilac, the same family as the Wisteria day: the keys that
+   were gold (Search, Read here, the chosen tab), the small capitals and the date, the links, the plate, Keep, the header's fine line,
+   the seal's light and the shared panels' accents; the second ink and the hairlines are lilac-grey instead of tan. The seal itself stays
+   gold, as it is the logo. The Onyx and Midnight nights keep their gold. */
+.qbox .key.primary{--lip:1.5px;min-height:2rem;height:2rem;padding:0 1.05rem;font-size:.8rem;font-weight:600;letter-spacing:.02em;
+  box-shadow:0 var(--lip) 0 var(--prim-lip),0 3px 8px -4px rgba(var(--fam),.3),inset 0 0 0 1px var(--prim-gilt)}
+.qbox .key.primary:hover{transform:translateY(-1px);box-shadow:0 calc(var(--lip) + 1px) 0 var(--prim-lip),0 5px 12px -5px rgba(var(--fam),.36),inset 0 0 0 1px var(--prim-gilt)}
+.qbox .key.primary:active{transform:translateY(1px);box-shadow:0 0 0 var(--prim-lip),inset 0 0 0 1px var(--prim-gilt)}
+html[data-dress="night"] .qbox .key.primary{box-shadow:0 var(--lip) 0 var(--prim-lip),0 3px 8px -4px rgba(0,0,0,.6),inset 0 0 0 1px var(--prim-gilt)}
+html[data-depth="flat"] .qbox .key.primary{box-shadow:none}
+html[data-dress="night"][data-tint-night="aubergine"]{
+  --accent:#d4bde2;--accent-hi:#e4d2ee;--accent-lo:#b99acb;--accent-edge:#4a3558;--on-accent:#1a1320;
+  --accent-soft:rgba(212,189,226,.12);--accent-softer:rgba(212,189,226,.07);
+  --gold:#cdb0dc;--gold-hi:#e2cdeb;--gold-ink:#d9c2e6;--gold-soft:rgba(205,176,220,.13);
+  --link:#dcc6ec;--visited:#ecbfdc;
+  --ink:#f1ebf2;--ink-2:#d8cadc;--ink-3:#b2a3b8;
+  --hair:rgba(220,200,232,.12);--hair-2:rgba(220,200,232,.2);
+  --fair:#d8b4d6;--fair-soft:rgba(216,180,214,.13);--mark:rgba(205,176,220,.28);--focus:#e4d2ee;
+  --key-line:rgba(220,200,232,.16);
+  --prim-face:linear-gradient(180deg,#e2d0ec,#cbb0da 55%,#b596c7);--prim-line:#6d5480;--prim-lip:#2b2032;--prim-gilt:rgba(255,245,255,.45);--on-prim:#1a1320;
+  --n-glow:rgba(205,176,220,.08);--n-tan:rgba(170,120,170,.08)}
+html[data-dress="night"][data-tint-night="aubergine"] .bar{background-image:linear-gradient(90deg,transparent,rgba(205,176,220,.34) 30%,rgba(205,176,220,.34) 70%,transparent)}
+html[data-dress="night"][data-tint-night="aubergine"] .icard .itab,html[data-dress="night"][data-tint-night="aubergine"] .dtab:not([aria-pressed="true"]){color:#d6c3e0}
+html[data-dress="night"][data-tint-night="aubergine"] .badge.plain{background:rgba(205,176,220,.10);color:#d8cadc}
+html[data-dress="night"][data-tint-night="aubergine"] .key.gold{color:var(--gold-ink);background:linear-gradient(180deg,#2a2131,#221a28);border-color:rgba(205,176,220,.3)}
+html[data-dress="night"][data-tint-night="aubergine"] .dfront .plate{background:linear-gradient(180deg,#2d2236,#241b2b);color:var(--gold-ink);border-color:rgba(205,176,220,.3)}
+html[data-dress="night"][data-tint-night="aubergine"] .seal3d .s3-glow{background:radial-gradient(circle,rgba(220,195,235,.38),rgba(205,176,220,.13) 46%,rgba(205,176,220,0) 70%)}
+html[data-dress="night"][data-tint-night="aubergine"] .tc-el[data-tc-app="clavis"]{--tc-ink:#f1ebf2;--tc-soft:rgba(216,202,220,.62);--tc-acc:#d4bde2;--tc-acc-hi:#e4d2ee;--tc-acc-lo:#b99acb;--tc-acc-edge:#4a3558;--tc-on-acc:#1a1320;
+  --tc-gold:#cdb0dc;--tc-badge:#d4bde2;--tc-badge-hi:#e4d2ee;--tc-badge-ink:#1a1320;--tc-sheet:#1d1622;--tc-card:#221a28;--tc-card-b:#1d1622;--tc-face-a:#221a28;--tc-face-b:#1d1622;
+  --tc-line:rgba(220,200,232,.10);--tc-rim:rgba(220,200,232,.12);--tc-menu-hover:#2b2232}
