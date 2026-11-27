@@ -113,7 +113,7 @@ LV.hl=function(text,words,max){text=String(text||"");if(max)text=LV.trunc(text,m
 var SKEY="clavis_settings";
 LV.DEFAULTS={lang:(function(l){l=(l||"en").slice(0,2);return l==="fr"||l==="ht"?l:"en";})(navigator.language),dress:"auto",depth:"raised",text:"m",gap:"normal",font:"family",motion:"full",
   links:"plain",snippets:"full",thumbs:true,calmResults:false,perPage:10,ruler:false,
-  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",seal:"instrument",tintDay:"wisteria",tintNight:"onyx",tempUnit:"auto",
+  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",seal:"instrument",tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",
   wikiLang:"auto",safe:true,seSite:"stackoverflow",marginaliaKey:"",openalexKey:"",mailto:"",
   tabs:["all","web","images","books","places"],
   src:{marginalia:true,wikipedia:true,ddg:true,wikidata:true,openlibrary:true,archive:true,stackexchange:true,hn:true,github:true,commons:true,openverse:true,osm:true,gdelt:true,wiktionary:true,
@@ -126,6 +126,9 @@ LV.save=function(){try{localStorage.setItem(SKEY,JSON.stringify(LV.S));}catch(e)
    to best compliment the cooler shade of wisteria". Wisteria is the Day colour, given once to every copy that has not had it yet, so the
    apps already on her devices change too; another can still be chosen in Display, Look, and is kept. */
 (function(){try{if(!localStorage.getItem("clavis_wisteria120")){LV.S.tintDay="wisteria";localStorage.setItem("clavis_wisteria120","1");LV.save();}}catch(e){}})();
+/* build 122. Her words (27 November 2026): "I like the aubergine look for Night mode for Clavis, please make the change and commit and push it
+   everywhere." Aubergine is the Night colour, given once to every copy in the same way. */
+(function(){try{if(!localStorage.getItem("clavis_aubergine122")){LV.S.tintNight="aubergine";localStorage.setItem("clavis_aubergine122","1");LV.save();}}catch(e){}})();
 LV.set=function(k,v){LV.S[k]=v;LV.save();LV.dress();LV.emit("settings",k);};
 /* the encyclopaedia follows Clavis, except that a Kreyòl reader is given the French Wikipedia, which holds far more;
    the Kreyòl one is a choice under Search */
@@ -158,9 +161,9 @@ LV.dress=function(){var r=document.documentElement,S=LV.S,d=S.dress==="auto"?(de
   r.setAttribute("data-dress",d);r.setAttribute("data-depth",S.depth);r.setAttribute("data-text",S.text);r.setAttribute("data-gap",S.gap);
   r.setAttribute("data-font",S.font);r.setAttribute("data-motion",S.motion);r.setAttribute("data-links",S.links);r.setAttribute("data-snippets",S.calmResults?"short":S.snippets);
   r.setAttribute("data-thumbs",S.thumbs&&!S.calmResults?"1":"0");r.setAttribute("data-calm-results",S.calmResults?"1":"0");r.setAttribute("data-ruler",S.ruler?"1":"0");r.setAttribute("data-paper",S.paper==="pearl"?"pearl":"ivory");  /* build 118: Parchment, the tan paper, is retired; a stored Parchment opens as Ivory */
-  r.setAttribute("data-tint-day",S.tintDay||"wisteria");r.setAttribute("data-tint-night",S.tintNight||"onyx");
+  r.setAttribute("data-tint-day",S.tintDay||"wisteria");r.setAttribute("data-tint-night",S.tintNight||"aubergine");
   r.lang=LV.lang();
-  var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",d==="night"?"#0e0e11":d==="dusk"?"#e4dfd3":S.paper==="pearl"?"#f9f9fa":"#fcfcfa");
+  var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",d==="night"?({onyx:"#0e0e11",midnight:"#0c111b"}[S.tintNight]||"#110d14"):d==="dusk"?"#e4dfd3":(S.tintDay||"wisteria")==="wisteria"?"#fdf9fa":S.paper==="pearl"?"#f9f9fa":"#fcfcfa");
   /* the tab's icon follows the dress, as the family's do */
   var ic=document.getElementById("lv-icon"),SL=window.LV_SEALS||{};if(ic){var want=/^https?:$/.test(location.protocol)&&!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?(d==="night"?"icons/seal-night-32.png":"icons/seal-32.png"):(d==="night"?SL.iconNight:SL.iconDay);  /* build 111: on the website, the icon file itself, which every browser (Safari too) reads for its tab */if(want&&ic.getAttribute("href")!==want)ic.setAttribute("href",want);}
   LV.emit("dress",d);};

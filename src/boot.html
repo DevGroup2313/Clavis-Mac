@@ -7,7 +7,7 @@
    after a long wait offers to start again. Its ring turns on the compositor, so it keeps turning while the page's own work holds the rest
    still. */
 #cv-boot{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;
-  box-sizing:border-box;background:#fcfcfa;color:#1d1c21;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  box-sizing:border-box;background:#fdf9fa;color:#221c22;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   transition:none}  /* build 118: it steps aside in one frame, so its logo never fades over the door's (her words: "a weird blur on it") */
 #cv-boot.cb-night{background:#0f0f12;color:#efe9dc}
 #cv-boot.cb-done{opacity:0;visibility:hidden;pointer-events:none}
@@ -53,12 +53,12 @@
 <script>/* the loading page's own few lines: they run before anything else in the body and ask nothing of the rest */
 (function(){"use strict";var b=document.getElementById("cv-boot");if(!b)return;
   function $b(id){return document.getElementById(id);}
-  var T0=Date.now(),night=false,lang="en",stage=0,step=0,stepAt=Date.now(),last=-1,lastMove=Date.now(),finished=false,gen=0;
+  var T0=Date.now(),night=false,nightBg="#110d14",lang="en",stage=0,step=0,stepAt=Date.now(),last=-1,lastMove=Date.now(),finished=false,gen=0;
   /* where the reading has got: each mark is set as the page passes it (the panels, the pictures, the carried parts, the app) */
   var MARKS=[0,.12,.22,.7,.9,1];
   try{var s=JSON.parse(localStorage.getItem("clavis_settings")||"{}")||{},d=s.dress||"auto",sd=localStorage.getItem("clavis_sysdark");
     night=d==="night"||(d==="auto"&&(sd==="1"||(sd!=="0"&&!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))));
-    lang=s.lang||String(navigator.language||"en").slice(0,2);}catch(e){}
+    lang=s.lang||String(navigator.language||"en").slice(0,2);nightBg={onyx:"#0f0f12",midnight:"#0c111b"}[s.tintNight]||"#110d14";}catch(e){}
   var W={fr:{say:"Préparation. La page est encore en train de se dessiner ; rien n’a planté.",again:"Nouveau départ après Actualiser. La page se dessine ; rien n’a planté.",
       slow:"C’est plus long que d’habitude. Une grande page se dessine lentement sur une tablette ou un téléphone, et le premier départ après une mise à jour est le plus lent. Elle travaille toujours.",
       stuck:"Rien n’a bougé depuis un moment. Vous pouvez attendre encore, ou appuyer sur Actualiser pour relancer Clavis. Ce que vous gardez reste où il est.",
@@ -73,7 +73,7 @@
       fail:"Clavis did not finish starting. Press Refresh to try again. What you keep stays where it is.",ready:"Ready",pct:"% painted",refresh:"Refresh",wait:"Keep waiting",show:"Show it anyway",thanks:"Still working. Thank you for waiting."};
   $b("cb-say").textContent=w.say;$b("cb-refresh").textContent=w.refresh;$b("cb-wait").textContent=w.wait;
   var img=b.querySelector("img");
-  function look(n){b.classList.toggle("cb-night",!!n);if(img){var dd=img.getAttribute("data-day")||img.getAttribute("src");img.setAttribute("data-day",dd);img.setAttribute("src",n?img.getAttribute("data-night"):dd);}}
+  function look(n){b.classList.toggle("cb-night",!!n);b.style.background=n?nightBg:"";if(img){var dd=img.getAttribute("data-day")||img.getAttribute("src");img.setAttribute("data-day",dd);img.setAttribute("src",n?img.getAttribute("data-night"):dd);}}
   look(night);
   var again=false;try{again=!!sessionStorage.getItem("cv_refresh_at");sessionStorage.removeItem("cv_refresh_at");}catch(e){}
   if(again)$b("cb-say").textContent=w.again;

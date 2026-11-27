@@ -1342,23 +1342,35 @@ html[data-motion] .seal3d:not(.s3-live) .s3-tilt,html[data-motion] .seal3d.sopt-
 @media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .seal3d .s3-idle{animation:none}}
 html[data-motion="still"] .seal3d .s3-idle{animation:none}
 
-/* ============ build 120: Wisteria, in its own shade, and the day tuned to it ============
+/* ============ builds 120 to 122: Wisteria, in its own shade, and a warm, bright day tuned to it ============
    Her words (27 November 2026): "I want you to use the wisteria lane but I want the colours of the app to be adjusted further to best
-   compliment the cooler shade of wisteria and really improve the look of the app"; and of a first try that cooled everything, Wisteria
-   included: "This looks way too cool, I didn't ask you to change the shade of wisteria. Also, the dark gold font colour looks bad against
-   that really cool background." So Wisteria keeps its own shade (build 113's light lilac with a breath of rose), the paper stays build
-   119's white, and the rest is tuned to Wisteria: the dark gold letters (the date, the small capitals, the A to Z plate, Keep, the
-   pointers on the cards, the airport codes, a middling source's label) are a wisteria plum; the keys stand on a soft wisteria edge with
-   a fine wisteria line; the shadows carry a breath of mauve; the header's fine line, the focus ring and the links are wisteria. The seal
-   stays gold, and so do the pale gold letters on the onyx keys. Night is unchanged (onyx and gold). */
+   compliment the cooler shade of wisteria and really improve the look of the app"; of a first try that cooled everything: "This looks
+   way too cool, I didn't ask you to change the shade of wisteria. Also, the dark gold font colour looks bad against that really cool
+   background."; and of build 121's white and grey: "Clavis still looks too cool and not warm and bright, the Day mode display looks way
+   off." So Wisteria keeps its own shade (the light lilac with a breath of rose of build 113), and the day around it is warm and bright
+   without any tan: a white page with a breath of rose; a bright light at the top of the page with wisteria-rose at its corners; warm
+   plum shadows and hairlines instead of grey ones; the keys standing on a rose-wisteria edge; warmer greys for the reading text; the
+   letters that were dark gold in a warm wisteria plum. The seal stays gold, and so do the pale gold letters on the onyx keys. Night is
+   unchanged (onyx and gold). */
 html[data-dress="day"][data-tint-day="wisteria"],html[data-dress="day"][data-tint-day="wisteria"][data-paper]{
-  --t1:#f5ecf6;--t2:#e8d6ea;--t3:#b48cbb;--t-ink:#61386a;--mark:rgba(180,140,187,.26);
-  --gold-ink:#6b4776;--gold-soft:rgba(180,140,187,.12);--fair:#7a4a72;--fair-soft:rgba(180,140,187,.14);
-  --link:#61386a;--visited:#7a4a72;--focus:#8e5f97;
-  --fam:36,30,38;--hair:rgba(36,30,38,.09);--hair-2:rgba(36,30,38,.15);
-  --key-lip:#e2d8e3;--key-line:rgba(160,120,165,.24)}
-html[data-dress="day"][data-tint-day="wisteria"] .bar{background-image:linear-gradient(90deg,transparent,rgba(180,140,187,.45) 30%,rgba(180,140,187,.45) 70%,transparent)}
-html[data-dress="day"][data-tint-day="wisteria"] .key.gold{--key-lip:#e2d8e3;color:#6b4776;border-color:rgba(180,140,187,.42)}
-html[data-dress="day"][data-tint-day="wisteria"] .dfront .plate{color:#6b4776;border-color:rgba(180,140,187,.42);box-shadow:0 2px 0 #e2d8e3,inset 0 1px 0 rgba(255,255,255,.9)}
-html[data-dress="day"][data-tint-day="wisteria"] .icard.deep .acts .key{border-bottom-color:rgba(150,110,155,.14)}
-html[data-dress="day"][data-tint-day="wisteria"] .res h3 a:visited{color:#7a4a72}
+  --t1:#f5ecf6;--t2:#e8d6ea;--t3:#b48cbb;--t-ink:#61386a;--mark:rgba(190,140,190,.26);
+  --bg:#fdf9fa;--bg-2:#f8f2f3;--paper:#ffffff;--paper-2:#fffdfd;--paper-3:#fbf6f7;--wall:#ede3e8;--track:#f8f1f4;
+  --ink:#221c22;--ink-2:#4a4049;--ink-3:#645a66;
+  --fam:74,44,62;--hair:rgba(74,44,62,.09);--hair-2:rgba(74,44,62,.15);
+  --key-lip:#eddae5;--key-line:rgba(176,120,160,.26);
+  --key-face:linear-gradient(180deg,#ffffff 0%,#fffefe 52%,#fbf5f8 100%);
+  --key-in:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 3px rgba(110,60,90,.04);
+  --gold-ink:#7a416f;--gold-soft:rgba(200,150,190,.12);--fair:#84466f;--fair-soft:rgba(200,140,180,.14);
+  --link:#61386a;--visited:#84466f;--focus:#a0629a}
+html[data-dress="day"][data-tint-day="wisteria"][data-paper] body{background:
+  radial-gradient(1500px 760px at 50% -24%,#ffffff,rgba(255,255,255,0) 62%),
+  radial-gradient(1300px 680px at -8% -12%,rgba(238,208,234,.62),rgba(255,255,255,0) 58%),
+  radial-gradient(1100px 600px at 108% -8%,rgba(250,224,236,.58),rgba(255,255,255,0) 56%),
+  radial-gradient(1300px 560px at 50% 122%,rgba(242,216,234,.34),rgba(255,255,255,0) 60%),var(--bg)}
+html[data-dress="day"][data-tint-day="wisteria"] .bar{background-color:rgba(255,251,252,.9);
+  background-image:linear-gradient(90deg,transparent,rgba(190,140,185,.5) 30%,rgba(190,140,185,.5) 70%,transparent)}
+html[data-dress="day"][data-tint-day="wisteria"] .key.gold{--key-lip:#eddae5;color:#7a416f;border-color:rgba(190,140,185,.45)}
+html[data-dress="day"][data-tint-day="wisteria"] .dfront .plate{color:#7a416f;border-color:rgba(190,140,185,.45);box-shadow:0 2px 0 #eddae5,inset 0 1px 0 rgba(255,255,255,.9)}
+html[data-dress="day"][data-tint-day="wisteria"] .icard.deep .acts .key{border-bottom-color:rgba(160,110,150,.15)}
+html[data-dress="day"][data-tint-day="wisteria"] .res h3 a:visited{color:#84466f}
+html[data-dress="day"][data-tint-day="wisteria"] .tc-el[data-tc-app="clavis"]{--tc-fam:74,44,62;--tc-wall:#ede3e8;--tc-rim:rgba(74,44,62,.09);--tc-line:rgba(74,44,62,.08);--tc-menu-hover:#f9f1f4;--tc-face-b:#fffdfd;--tc-card-b:#fffdfd}

@@ -194,8 +194,14 @@ STATE
   keys stand on a soft wisteria edge #e2d8e3 with a fine wisteria line; the header's fine line, the focus ring and the links are
   wisteria. The seal stays gold, and so do the pale gold letters on the onyx keys. Night unchanged. NOTE FOR LATER: do not change the
   shade of the colour she chooses; tune the rest of the app to it. Tests: t_smoke 164/164, t_lang all passed.
+- Build 122 (27 November), my words: "Clavis still looks too cool and not warm and bright, the Day mode display looks way off."; "I like
+  the aubergine look for Night mode for Clavis, please make the change"; "I approve of the previews". The Wisteria day is warm and bright
+  with no tan: a white page with a breath of rose (#fdf9fa), a bright light at the top with wisteria-rose at its corners, warm plum
+  shadows and hairlines (--fam 74,44,62), rose-wisteria key edges (#eddae5), warmer reading greys, the former dark gold letters in a warm
+  plum (#7a416f); Wisteria's own shade untouched. Night is Aubergine (its shade untouched), given once to every copy (flag
+  clavis_aubergine122), first in Display; the loading page wears the night chosen. Tests: t_smoke 165/165, t_lang all passed.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
-  1. DONE in build 121: Day Wisteria (its own shade, the app tuned to it), Night Onyx.
+  1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
      coin plate), not the catalogue cabinet ("primitive", "childish"). Its drawing is in no repository: ask me for a picture of it.
   3. Ingenium's sign-in and sign-out, in full parity (modules/r197.js: AES-GCM under a random data key wrapped by the password and a
@@ -225,7 +231,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
 - python3 -I tools/seal_concepts.py OUT -> the seal options (A, B, C and today's), each with its small mark
 - python3 -m http.server 8151, then node tests/t_smoke.js http://127.0.0.1:8151/clavis.html OUT_DIR
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 121.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 122.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

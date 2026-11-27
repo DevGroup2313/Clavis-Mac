@@ -2,13 +2,13 @@
 <!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. No copying, adaptation,
      redistribution, reverse engineering or commercial use without the author's written permission. The parts carried
      inside under their own licences (WordNet, SCOWL, citeproc-js, the CSL styles, PDF.js and the fonts) keep them; see
-     the vendor and fonts folders. Build d1a34791fb. -->
+     the vendor and fonts folders. Build c4930905ae. -->
 <html lang="en" data-dress="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Clavis</title>
-<meta name="version" content="121">
+<meta name="version" content="122">
 <meta name="description" content="Clavis, the Offline Project's search engine: the open web and the scholarly record online, everything you keep offline. No AI, no adverts, no tracking.">
 <meta name="theme-color" content="#f5f2ea">
 <meta name="color-scheme" content="light dark">
@@ -1373,26 +1373,38 @@ html[data-motion] .seal3d:not(.s3-live) .s3-tilt,html[data-motion] .seal3d.sopt-
 @media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .seal3d .s3-idle{animation:none}}
 html[data-motion="still"] .seal3d .s3-idle{animation:none}
 
-/* ============ build 120: Wisteria, in its own shade, and the day tuned to it ============
+/* ============ builds 120 to 122: Wisteria, in its own shade, and a warm, bright day tuned to it ============
    Her words (27 November 2026): "I want you to use the wisteria lane but I want the colours of the app to be adjusted further to best
-   compliment the cooler shade of wisteria and really improve the look of the app"; and of a first try that cooled everything, Wisteria
-   included: "This looks way too cool, I didn't ask you to change the shade of wisteria. Also, the dark gold font colour looks bad against
-   that really cool background." So Wisteria keeps its own shade (build 113's light lilac with a breath of rose), the paper stays build
-   119's white, and the rest is tuned to Wisteria: the dark gold letters (the date, the small capitals, the A to Z plate, Keep, the
-   pointers on the cards, the airport codes, a middling source's label) are a wisteria plum; the keys stand on a soft wisteria edge with
-   a fine wisteria line; the shadows carry a breath of mauve; the header's fine line, the focus ring and the links are wisteria. The seal
-   stays gold, and so do the pale gold letters on the onyx keys. Night is unchanged (onyx and gold). */
+   compliment the cooler shade of wisteria and really improve the look of the app"; of a first try that cooled everything: "This looks
+   way too cool, I didn't ask you to change the shade of wisteria. Also, the dark gold font colour looks bad against that really cool
+   background."; and of build 121's white and grey: "Clavis still looks too cool and not warm and bright, the Day mode display looks way
+   off." So Wisteria keeps its own shade (the light lilac with a breath of rose of build 113), and the day around it is warm and bright
+   without any tan: a white page with a breath of rose; a bright light at the top of the page with wisteria-rose at its corners; warm
+   plum shadows and hairlines instead of grey ones; the keys standing on a rose-wisteria edge; warmer greys for the reading text; the
+   letters that were dark gold in a warm wisteria plum. The seal stays gold, and so do the pale gold letters on the onyx keys. Night is
+   unchanged (onyx and gold). */
 html[data-dress="day"][data-tint-day="wisteria"],html[data-dress="day"][data-tint-day="wisteria"][data-paper]{
-  --t1:#f5ecf6;--t2:#e8d6ea;--t3:#b48cbb;--t-ink:#61386a;--mark:rgba(180,140,187,.26);
-  --gold-ink:#6b4776;--gold-soft:rgba(180,140,187,.12);--fair:#7a4a72;--fair-soft:rgba(180,140,187,.14);
-  --link:#61386a;--visited:#7a4a72;--focus:#8e5f97;
-  --fam:36,30,38;--hair:rgba(36,30,38,.09);--hair-2:rgba(36,30,38,.15);
-  --key-lip:#e2d8e3;--key-line:rgba(160,120,165,.24)}
-html[data-dress="day"][data-tint-day="wisteria"] .bar{background-image:linear-gradient(90deg,transparent,rgba(180,140,187,.45) 30%,rgba(180,140,187,.45) 70%,transparent)}
-html[data-dress="day"][data-tint-day="wisteria"] .key.gold{--key-lip:#e2d8e3;color:#6b4776;border-color:rgba(180,140,187,.42)}
-html[data-dress="day"][data-tint-day="wisteria"] .dfront .plate{color:#6b4776;border-color:rgba(180,140,187,.42);box-shadow:0 2px 0 #e2d8e3,inset 0 1px 0 rgba(255,255,255,.9)}
-html[data-dress="day"][data-tint-day="wisteria"] .icard.deep .acts .key{border-bottom-color:rgba(150,110,155,.14)}
-html[data-dress="day"][data-tint-day="wisteria"] .res h3 a:visited{color:#7a4a72}
+  --t1:#f5ecf6;--t2:#e8d6ea;--t3:#b48cbb;--t-ink:#61386a;--mark:rgba(190,140,190,.26);
+  --bg:#fdf9fa;--bg-2:#f8f2f3;--paper:#ffffff;--paper-2:#fffdfd;--paper-3:#fbf6f7;--wall:#ede3e8;--track:#f8f1f4;
+  --ink:#221c22;--ink-2:#4a4049;--ink-3:#645a66;
+  --fam:74,44,62;--hair:rgba(74,44,62,.09);--hair-2:rgba(74,44,62,.15);
+  --key-lip:#eddae5;--key-line:rgba(176,120,160,.26);
+  --key-face:linear-gradient(180deg,#ffffff 0%,#fffefe 52%,#fbf5f8 100%);
+  --key-in:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 3px rgba(110,60,90,.04);
+  --gold-ink:#7a416f;--gold-soft:rgba(200,150,190,.12);--fair:#84466f;--fair-soft:rgba(200,140,180,.14);
+  --link:#61386a;--visited:#84466f;--focus:#a0629a}
+html[data-dress="day"][data-tint-day="wisteria"][data-paper] body{background:
+  radial-gradient(1500px 760px at 50% -24%,#ffffff,rgba(255,255,255,0) 62%),
+  radial-gradient(1300px 680px at -8% -12%,rgba(238,208,234,.62),rgba(255,255,255,0) 58%),
+  radial-gradient(1100px 600px at 108% -8%,rgba(250,224,236,.58),rgba(255,255,255,0) 56%),
+  radial-gradient(1300px 560px at 50% 122%,rgba(242,216,234,.34),rgba(255,255,255,0) 60%),var(--bg)}
+html[data-dress="day"][data-tint-day="wisteria"] .bar{background-color:rgba(255,251,252,.9);
+  background-image:linear-gradient(90deg,transparent,rgba(190,140,185,.5) 30%,rgba(190,140,185,.5) 70%,transparent)}
+html[data-dress="day"][data-tint-day="wisteria"] .key.gold{--key-lip:#eddae5;color:#7a416f;border-color:rgba(190,140,185,.45)}
+html[data-dress="day"][data-tint-day="wisteria"] .dfront .plate{color:#7a416f;border-color:rgba(190,140,185,.45);box-shadow:0 2px 0 #eddae5,inset 0 1px 0 rgba(255,255,255,.9)}
+html[data-dress="day"][data-tint-day="wisteria"] .icard.deep .acts .key{border-bottom-color:rgba(160,110,150,.15)}
+html[data-dress="day"][data-tint-day="wisteria"] .res h3 a:visited{color:#84466f}
+html[data-dress="day"][data-tint-day="wisteria"] .tc-el[data-tc-app="clavis"]{--tc-fam:74,44,62;--tc-wall:#ede3e8;--tc-rim:rgba(74,44,62,.09);--tc-line:rgba(74,44,62,.08);--tc-menu-hover:#f9f1f4;--tc-face-b:#fffdfd;--tc-card-b:#fffdfd}
 </style>
 </head>
 <body>
@@ -1405,7 +1417,7 @@ html[data-dress="day"][data-tint-day="wisteria"] .res h3 a:visited{color:#7a4a72
    after a long wait offers to start again. Its ring turns on the compositor, so it keeps turning while the page's own work holds the rest
    still. */
 #cv-boot{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;
-  box-sizing:border-box;background:#fcfcfa;color:#1d1c21;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  box-sizing:border-box;background:#fdf9fa;color:#221c22;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   transition:none}  /* build 118: it steps aside in one frame, so its logo never fades over the door's (her words: "a weird blur on it") */
 #cv-boot.cb-night{background:#0f0f12;color:#efe9dc}
 #cv-boot.cb-done{opacity:0;visibility:hidden;pointer-events:none}
@@ -1451,12 +1463,12 @@ html[data-dress="day"][data-tint-day="wisteria"] .res h3 a:visited{color:#7a4a72
 <script>/* the loading page's own few lines: they run before anything else in the body and ask nothing of the rest */
 (function(){"use strict";var b=document.getElementById("cv-boot");if(!b)return;
   function $b(id){return document.getElementById(id);}
-  var T0=Date.now(),night=false,lang="en",stage=0,step=0,stepAt=Date.now(),last=-1,lastMove=Date.now(),finished=false,gen=0;
+  var T0=Date.now(),night=false,nightBg="#110d14",lang="en",stage=0,step=0,stepAt=Date.now(),last=-1,lastMove=Date.now(),finished=false,gen=0;
   /* where the reading has got: each mark is set as the page passes it (the panels, the pictures, the carried parts, the app) */
   var MARKS=[0,.12,.22,.7,.9,1];
   try{var s=JSON.parse(localStorage.getItem("clavis_settings")||"{}")||{},d=s.dress||"auto",sd=localStorage.getItem("clavis_sysdark");
     night=d==="night"||(d==="auto"&&(sd==="1"||(sd!=="0"&&!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))));
-    lang=s.lang||String(navigator.language||"en").slice(0,2);}catch(e){}
+    lang=s.lang||String(navigator.language||"en").slice(0,2);nightBg={onyx:"#0f0f12",midnight:"#0c111b"}[s.tintNight]||"#110d14";}catch(e){}
   var W={fr:{say:"Préparation. La page est encore en train de se dessiner ; rien n’a planté.",again:"Nouveau départ après Actualiser. La page se dessine ; rien n’a planté.",
       slow:"C’est plus long que d’habitude. Une grande page se dessine lentement sur une tablette ou un téléphone, et le premier départ après une mise à jour est le plus lent. Elle travaille toujours.",
       stuck:"Rien n’a bougé depuis un moment. Vous pouvez attendre encore, ou appuyer sur Actualiser pour relancer Clavis. Ce que vous gardez reste où il est.",
@@ -1471,7 +1483,7 @@ html[data-dress="day"][data-tint-day="wisteria"] .res h3 a:visited{color:#7a4a72
       fail:"Clavis did not finish starting. Press Refresh to try again. What you keep stays where it is.",ready:"Ready",pct:"% painted",refresh:"Refresh",wait:"Keep waiting",show:"Show it anyway",thanks:"Still working. Thank you for waiting."};
   $b("cb-say").textContent=w.say;$b("cb-refresh").textContent=w.refresh;$b("cb-wait").textContent=w.wait;
   var img=b.querySelector("img");
-  function look(n){b.classList.toggle("cb-night",!!n);if(img){var dd=img.getAttribute("data-day")||img.getAttribute("src");img.setAttribute("data-day",dd);img.setAttribute("src",n?img.getAttribute("data-night"):dd);}}
+  function look(n){b.classList.toggle("cb-night",!!n);b.style.background=n?nightBg:"";if(img){var dd=img.getAttribute("data-day")||img.getAttribute("src");img.setAttribute("data-day",dd);img.setAttribute("src",n?img.getAttribute("data-night"):dd);}}
   look(night);
   var again=false;try{again=!!sessionStorage.getItem("cv_refresh_at");sessionStorage.removeItem("cv_refresh_at");}catch(e){}
   if(again)$b("cb-say").textContent=w.again;
@@ -3086,7 +3098,7 @@ window.LV_PANELS={
    browser's own Back key always goes back one step. Nothing here sends anything anywhere by itself. */
 (function(){
 "use strict";
-var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"121",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
+var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"122",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
 LV.SEAL_DAY=(window.LV_SEALS||{}).day||"";LV.SEAL_NIGHT=(window.LV_SEALS||{}).night||"";
 
 /* ---------- words: English, French and Haitian Creole ----------
@@ -3195,7 +3207,7 @@ LV.hl=function(text,words,max){text=String(text||"");if(max)text=LV.trunc(text,m
 var SKEY="clavis_settings";
 LV.DEFAULTS={lang:(function(l){l=(l||"en").slice(0,2);return l==="fr"||l==="ht"?l:"en";})(navigator.language),dress:"auto",depth:"raised",text:"m",gap:"normal",font:"family",motion:"full",
   links:"plain",snippets:"full",thumbs:true,calmResults:false,perPage:10,ruler:false,
-  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",seal:"instrument",tintDay:"wisteria",tintNight:"onyx",tempUnit:"auto",
+  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",seal:"instrument",tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",
   wikiLang:"auto",safe:true,seSite:"stackoverflow",marginaliaKey:"",openalexKey:"",mailto:"",
   tabs:["all","web","images","books","places"],
   src:{marginalia:true,wikipedia:true,ddg:true,wikidata:true,openlibrary:true,archive:true,stackexchange:true,hn:true,github:true,commons:true,openverse:true,osm:true,gdelt:true,wiktionary:true,
@@ -3208,6 +3220,9 @@ LV.save=function(){try{localStorage.setItem(SKEY,JSON.stringify(LV.S));}catch(e)
    to best compliment the cooler shade of wisteria". Wisteria is the Day colour, given once to every copy that has not had it yet, so the
    apps already on her devices change too; another can still be chosen in Display, Look, and is kept. */
 (function(){try{if(!localStorage.getItem("clavis_wisteria120")){LV.S.tintDay="wisteria";localStorage.setItem("clavis_wisteria120","1");LV.save();}}catch(e){}})();
+/* build 122. Her words (27 November 2026): "I like the aubergine look for Night mode for Clavis, please make the change and commit and push it
+   everywhere." Aubergine is the Night colour, given once to every copy in the same way. */
+(function(){try{if(!localStorage.getItem("clavis_aubergine122")){LV.S.tintNight="aubergine";localStorage.setItem("clavis_aubergine122","1");LV.save();}}catch(e){}})();
 LV.set=function(k,v){LV.S[k]=v;LV.save();LV.dress();LV.emit("settings",k);};
 /* the encyclopaedia follows Clavis, except that a Kreyòl reader is given the French Wikipedia, which holds far more;
    the Kreyòl one is a choice under Search */
@@ -3240,9 +3255,9 @@ LV.dress=function(){var r=document.documentElement,S=LV.S,d=S.dress==="auto"?(de
   r.setAttribute("data-dress",d);r.setAttribute("data-depth",S.depth);r.setAttribute("data-text",S.text);r.setAttribute("data-gap",S.gap);
   r.setAttribute("data-font",S.font);r.setAttribute("data-motion",S.motion);r.setAttribute("data-links",S.links);r.setAttribute("data-snippets",S.calmResults?"short":S.snippets);
   r.setAttribute("data-thumbs",S.thumbs&&!S.calmResults?"1":"0");r.setAttribute("data-calm-results",S.calmResults?"1":"0");r.setAttribute("data-ruler",S.ruler?"1":"0");r.setAttribute("data-paper",S.paper==="pearl"?"pearl":"ivory");  /* build 118: Parchment, the tan paper, is retired; a stored Parchment opens as Ivory */
-  r.setAttribute("data-tint-day",S.tintDay||"wisteria");r.setAttribute("data-tint-night",S.tintNight||"onyx");
+  r.setAttribute("data-tint-day",S.tintDay||"wisteria");r.setAttribute("data-tint-night",S.tintNight||"aubergine");
   r.lang=LV.lang();
-  var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",d==="night"?"#0e0e11":d==="dusk"?"#e4dfd3":S.paper==="pearl"?"#f9f9fa":"#fcfcfa");
+  var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",d==="night"?({onyx:"#0e0e11",midnight:"#0c111b"}[S.tintNight]||"#110d14"):d==="dusk"?"#e4dfd3":(S.tintDay||"wisteria")==="wisteria"?"#fdf9fa":S.paper==="pearl"?"#f9f9fa":"#fcfcfa");
   /* the tab's icon follows the dress, as the family's do */
   var ic=document.getElementById("lv-icon"),SL=window.LV_SEALS||{};if(ic){var want=/^https?:$/.test(location.protocol)&&!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?(d==="night"?"icons/seal-night-32.png":"icons/seal-32.png"):(d==="night"?SL.iconNight:SL.iconDay);  /* build 111: on the website, the icon file itself, which every browser (Safari too) reads for its tab */if(want&&ic.getAttribute("href")!==want)ic.setAttribute("href",want);}
   LV.emit("dress",d);};
@@ -4975,7 +4990,7 @@ UI.settings=function(room){var S=LV.S,body=h("div"),rooms=h("div.seg",{role:"tab
       opt("🌗",T("Dress","Ambiance"),seg("dress",[["day",T("☀ Day","☀ Jour")],["dusk",T("◖ Dusk","◖ Crépuscule")],["night",T("☾ Night","☾ Nuit")],["auto",T("Auto","Auto")]]),T("Day is ivory paper and onyx ink. Dusk dims the paper for the evening. Night is deep onyx with gold and light ink. Auto follows this device.","Jour : papier ivoire et encre noire. Crépuscule : le papier s’assombrit pour le soir. Nuit : onyx profond, or et encre claire. Auto suit cet appareil."),"theme dark light mode sombre clair"),
       opt("📜",T("Paper","Papier","Papye"),seg("paper",[["ivory",T("Ivory","Ivoire","Ivwa")],["pearl",T("Pearl","Perle","Pèl")]]),T("The colour of the page by day. Ivory is a clean white with the faintest warmth, Pearl is a cooler white. Neither has any tan; the onyx, the gold and the seal stay the same.","La couleur de la page le jour. Ivoire est un blanc net à peine réchauffé, Perle un blanc plus froid. Aucun des deux n’a de beige ; l’onyx, l’or et le sceau restent les mêmes.","Koulè paj la lajounen. Ivwa se yon blan pwòp ki gen yon ti chalè, Pèl se yon blan ki pi fre. Ni youn ni lòt pa gen koulè tan; onis la, lò a ak so a rete menm jan.")),
       opt("🎨",T("Day colour","Couleur du jour","Koulè lajounen"),seg("tintDay",[["wisteria",T("Wisteria","Glycine","Glisin")],["gilt",T("Gilt","Dorure","Dore")],["lapis",T("Lapis","Lapis","Lapis")],["lavender",T("Lavender","Lavande","Lavand")]]),T("The colour woven through the day. Wisteria, a light lilac with a breath of rose, is Clavis's own: the keys' edges, the tabs, the small capitals and the results' titles are tuned to it. Gilt is white and gold alone; Lapis and Lavender are the other pastels.","La couleur tissée dans le jour. Glycine, un lilas clair avec un souffle de rose, est celle de Clavis : le bord des touches, les onglets, les petites capitales et les titres des résultats s’accordent à elle. Dorure est le blanc et l’or seuls ; Lapis et Lavande sont les autres pastels.","Koulè ki trese nan jou a. Glisin, yon lila klè ak yon ti souf woz, se pa Clavis: bò bouton yo, onglè yo, ti lèt majiskil yo ak tit rezilta yo aliyen sou li. Dore se blan ak lò sèlman; Lapis ak Lavand se lòt pastèl yo."),"colour color couleur pastel blue bleu lavender lavande lilac lilas purple violet"),
-      opt("🌌",T("Night colour","Couleur de la nuit","Koulè lannwit"),seg("tintNight",[["onyx",T("Onyx","Onyx","Oniks")],["midnight",T("Midnight","Minuit","Minui")],["aubergine",T("Aubergine","Aubergine","Berejèn")]]),T("The dark the gold stands on by night: onyx, a midnight blue, or a plum aubergine; tan is woven through each.","Le noir sur lequel l’or se tient la nuit : onyx, un bleu minuit ou une aubergine prune ; le beige est tissé dans chacun.","Nwa lò a kanpe sou li lannwit: oniks, yon ble minui oswa yon berejèn prin; bèj trese nan chak."),"night nuit dark sombre midnight minuit plum prune"),
+      opt("🌌",T("Night colour","Couleur de la nuit","Koulè lannwit"),seg("tintNight",[["aubergine",T("Aubergine","Aubergine","Berejèn")],["onyx",T("Onyx","Onyx","Oniks")],["midnight",T("Midnight","Minuit","Minui")]]),T("The dark the gold stands on by night. Aubergine, a plum dark, is Clavis's own; Onyx and Midnight, a midnight blue, are the others.","Le noir sur lequel l’or se tient la nuit. Aubergine, un noir prune, est celui de Clavis ; Onyx et Minuit, un bleu nuit, sont les autres.","Nwa lò a kanpe sou li lannwit. Berejèn, yon nwa prin, se pa Clavis; Oniks ak Minui, yon ble minui, se lòt yo."),"night nuit dark sombre midnight minuit plum prune"),
       opt("🗝",T("Logo","Logo","Logo"),seg("seal",[["instrument",T("Astrolabe","Astrolabe","Astwolab")],["cabinet",T("Catalogue cabinet","Meuble à fiches","Kabinè katalòg")]],function(){UI.bar();UI.render();}),T("Clavis's logo is the astrolabe, the scholar's instrument for finding one's way. The catalogue cabinet, a library's first search engine, is kept as a second choice.","Le logo de Clavis est l’astrolabe, l’instrument du savant pour trouver son chemin. Le meuble à fiches, premier moteur de recherche des bibliothèques, est gardé comme second choix.","Logo Clavis se astwolab la, zouti savan an pou jwenn wout li. Kabinè katalòg la, premye motè rechèch bibliyotèk yo, rete kòm dezyèm chwa."),"logo seal astrolabe catalogue cabinet sceau"),
       opt("🧱",T("Depth","Relief"),seg("depth",[["raised",T("Raised","En relief")],["flat",T("Flat","À plat")]]),T("Raised gives every key and card its small shadow, so the page has depth to hold onto. Flat lays them down with a fine line.","En relief donne à chaque touche et carte sa petite ombre, pour que la page ait de la profondeur. À plat les couche avec un trait fin."),"shadow ombre"),
       opt("🌍",T("Language","Langue"),seg("lang",LV.LANGS,rerender),T("Clavis’s own words. The encyclopaedia’s language is chosen under Search; in Kreyòl it opens in French, which holds far more.","Les mots de Clavis. La langue de l’encyclopédie se choisit sous Recherche ; en kreyòl, elle s’ouvre en français, bien plus fourni."),"english french kreyol creole haitian anglais francais langue lang"),
