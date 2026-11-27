@@ -48,18 +48,54 @@ function oaSort(s){return s==="cited"?"&sort=cited_by_count:desc":s==="new"?"&so
 S.openalexList=function(params,page,n){return LV.fetch("https://api.openalex.org/works?"+params+"&per-page="+n+"&page="+page+"&select="+OA_SELECT+oaKey()+oaMail(),{name:"OpenAlex",timeout:15000})
   .then(function(d){return {total:d&&d.meta&&d.meta.count,items:((d&&d.results)||[]).map(fromOpenAlex)};});};
 
+/* ---------- build 133: Google Scholar's operators. Her words (26 November 2026): "I want full parity with Google and Google Scholar
+   and beyond". author:Shannon, author:"Claude Shannon", intitle:entropy, intitle:"information theory", allintitle: (every word in the
+   title) and source:Nature (the journal), beside "exact words", -leave-out and site: (LV.parseQuery). Each source is asked in its own
+   field syntax, and every merged work is checked against them (S.merge), so a source's loose matching never lets a wrong work through. */
+function opVal(s){return String(s||"").replace(/[,|:"()\[\]{}]/g," ").replace(/\s+/g," ").trim();}
+S.ops=function(q){var o={q:String(q||""),f:{}},it=[];
+  o.q=o.q.replace(/(^|\s)author:(?:"([^"]+)"|(\S+))/ig,function(m,a,ph,w){var v=opVal(ph||w);if(v)o.f.author=(o.f.author?o.f.author+" ":"")+v;return " ";});
+  o.q=o.q.replace(/(^|\s)intitle:(?:"([^"]+)"|(\S+))/ig,function(m,a,ph,w){var v=opVal(ph||w);if(v)it.push(v);return " ";});
+  o.q=o.q.replace(/(^|\s)source:(?:"([^"]+)"|(\S+))/ig,function(m,a,ph,w){var v=opVal(ph||w);if(v)o.f.source=v;return " ";});
+  o.q=o.q.replace(/(^|\s)allintitle:\s*/ig,function(){o.f.allintitle="1";return " ";});
+  if(it.length)o.f.intitle=it.join(" ");o.q=o.q.replace(/\s+/g," ").trim();return o;};
+/* a person's family name, for the sources that file authors under it (Europe PMC, PubMed, DOAJ) */
+function famOf(a){a=String(a||"").trim();if(a.indexOf(",")>=0)return a.split(",")[0].trim();var p=a.split(/\s+/);return p[p.length-1]||a;}
+/* OpenAlex names a journal by its own number: asked once, kept */
+var OAS={};
+function oaSource(name){var k=LV.fold(name);if(OAS[k])return OAS[k];
+  OAS[k]=LV.fetch("https://api.openalex.org/sources?search="+encodeURIComponent(name)+"&per-page=1&select=id,display_name"+oaKey()+oaMail(),{name:"OpenAlex",timeout:12000})
+    .then(function(d){var r=((d&&d.results)||[])[0];if(!r||!r.id)throw new Error("no such source");return String(r.id).replace(/^https?:\/\/openalex\.org\//,"");});
+  OAS[k].catch(function(){delete OAS[k];});return OAS[k];}
+/* does a work stand to the operators? */
+function nameToks(a){return LV.fold(String(a||"").replace(/,/g," ")).replace(/[^\p{L}\p{N}\s]+/gu," ").split(/\s+/).filter(Boolean);}
+function byAuthor(x,want){return (x.authors||[]).some(function(a){var w=nameToks(a.name||((a.given||"")+" "+(a.family||"")));if(!w.length)return false;
+  return want.every(function(t){return w.some(function(n){return t.length===1?n.charAt(0)===t:(n===t||(t.length>=4&&n.indexOf(t)===0));});});});}
+function opsHold(x,q,f){if(f.author&&!byAuthor(x,nameToks(f.author)))return false;
+  if(f.intitle||f.allintitle){var tt=" "+LV.fold(x.title||"").replace(/[^\p{L}\p{N}]+/gu," ")+" ",need=(f.intitle?LV.words(f.intitle):[]).concat(f.allintitle?LV.words(q):[]);
+    if(!need.every(function(w){return tt.indexOf(" "+w)>=0;}))return false;}
+  /* the journal by its own words, as Scholar reads source: (Science is not Neuroscience) */
+  if(f.source){var v=" "+LV.fold(x.venue||"").replace(/[^\p{L}\p{N}]+/gu," ").trim()+" ",want=LV.fold(f.source).replace(/[^\p{L}\p{N}]+/gu," ").trim();if(!want||v.indexOf(" "+want+" ")<0)return false;}
+  return true;}
+S.opsHold=opsHold;
+
 /* ---------- the sources, one adapter each ---------- */
 var SRC=S.sources={};
 function def(id,o){o.id=id;SRC[id]=o;}
 def("openalex",{name:"OpenAlex",weight:1,about:["An open catalogue of over 250 million scholarly works, with who cites whom. A free key (openalex.org) raises its daily allowance.","Un catalogue ouvert de plus de 250 millions de travaux savants, avec qui cite qui. Une clé gratuite (openalex.org) augmente son quota quotidien."],
-  run:function(q,f,page,n){return S.openalexList("search="+encodeURIComponent(q)+"&filter="+encodeURIComponent(oaFilters(f))+oaSort(f.sort),page,n);}});
+  run:function(q,f,page,n){var ex=[],tw=[f.intitle||"",f.allintitle?q:""].join(" ").trim();if(f.author)ex.push("raw_author_name.search:"+opVal(f.author));if(tw)ex.push("title.search:"+opVal(tw));
+    var srch=f.allintitle?"":q;
+    var go=function(sid){var e=ex.slice();if(sid)e.push("primary_location.source.id:"+sid);
+      return S.openalexList((srch?"search="+encodeURIComponent(srch)+"&":"")+"filter="+encodeURIComponent(oaFilters(f,e.join(",")||null))+oaSort(f.sort),page,n);};
+    return f.source?oaSource(f.source).then(go,function(){return go(null);}):go(null);}});
 
 def("crossref",{name:"Crossref",weight:.8,about:["The registry of DOIs: every work a publisher has registered, with its exact citation details.","Le registre des DOI : chaque travail enregistré par un éditeur, avec ses références exactes."],
   run:function(q,f,page,n){var fl=[];if(f.from)fl.push("from-pub-date:"+f.from);if(f.to)fl.push("until-pub-date:"+f.to+"-12-31");
     if(f.type==="book")fl.push("type:book,type:book-chapter,type:monograph");else if(f.type==="thesis")fl.push("type:dissertation");else if(f.type==="dataset")fl.push("type:dataset");
     else if(f.type==="preprint")fl.push("type:posted-content");else if(f.peer||f.type==="article"||f.type==="review")fl.push("type:journal-article");
     var sort=f.sort==="cited"?"&sort=is-referenced-by-count&order=desc":f.sort==="new"?"&sort=published&order=desc":f.sort==="old"?"&sort=published&order=asc":"";
-    return LV.fetch("https://api.crossref.org/works?query.bibliographic="+encodeURIComponent(q)+"&rows="+n+"&offset="+((page-1)*n)+(fl.length?"&filter="+encodeURIComponent(fl.join(",")):"")+sort+
+    var bq=[q,f.intitle||""].join(" ").trim(),fq=(bq?"query.bibliographic="+encodeURIComponent(bq)+"&":"")+(f.author?"query.author="+encodeURIComponent(f.author)+"&":"")+(f.source?"query.container-title="+encodeURIComponent(f.source)+"&":"");
+    return LV.fetch("https://api.crossref.org/works?"+fq+"rows="+n+"&offset="+((page-1)*n)+(fl.length?"&filter="+encodeURIComponent(fl.join(",")):"")+sort+
       "&select=DOI,title,author,issued,container-title,type,is-referenced-by-count,ISSN,ISBN,update-to,updated-by,volume,issue,page,publisher,abstract"+(mail()?"&mailto="+encodeURIComponent(mail()):""),{name:"Crossref",timeout:15000})
       .then(function(d){var m=(d&&d.message)||{};return {total:m["total-results"],items:(m.items||[]).map(S.fromCrossref).filter(function(x){return !x.notice&&!x.retracted;})};});}});
 S.fromCrossref=function(w){var doi=cleanDOI(w.DOI),dp=(w.issued&&w.issued["date-parts"]&&w.issued["date-parts"][0])||[],yr=dp[0]||"";
@@ -76,7 +112,9 @@ S.fromCrossref=function(w){var doi=cleanDOI(w.DOI),dp=(w.issued&&w.issued["date-
 /* Europe PMC keeps its place with a cursor: page n needs the cursor page n-1 returned */
 var EPMC_CUR={};
 def("europepmc",{name:"Europe PMC",weight:.9,about:["Life sciences and medicine: PubMed, PubMed Central, preprints and more, with free full texts.","Sciences de la vie et médecine : PubMed, PubMed Central, des prépublications et plus, avec des textes intégraux gratuits."],
-  run:function(q,f,page,n){var qq="("+q+")";if(f.from||f.to)qq+=" AND (PUB_YEAR:["+(f.from||1000)+" TO "+(f.to||3000)+"])";if(f.oa)qq+=" AND (OPEN_ACCESS:y)";
+  run:function(q,f,page,n){var parts=[];if(q)parts.push(f.allintitle?"TITLE:("+q+")":"("+q+")");if(f.author)parts.push('AUTH:"'+opVal(famOf(f.author))+'"');
+    if(f.intitle)parts.push('TITLE:"'+opVal(f.intitle)+'"');if(f.source)parts.push('JOURNAL:"'+opVal(f.source)+'"');
+    var qq=parts.join(" AND ")||"*";if(f.from||f.to)qq+=" AND (PUB_YEAR:["+(f.from||1000)+" TO "+(f.to||3000)+"])";if(f.oa)qq+=" AND (OPEN_ACCESS:y)";
     if(f.peer)qq+=" NOT (SRC:PPR)";if(f.type==="review")qq+=" AND (PUB_TYPE:\"review\")";else if(f.type==="preprint")qq+=" AND (SRC:PPR)";else if(f.type==="thesis")qq+=" AND (SRC:ETH)";
     else if(f.type==="book")qq+=" AND (SRC:NBK OR SRC:HIR)";else if(f.type==="dataset")return Promise.resolve({items:[]});
     var key=qq+"|"+(f.sort||""),cur=page===1?"*":(EPMC_CUR[key]||{})[page];if(!cur)return Promise.resolve({items:[],gap:true});
@@ -101,7 +139,8 @@ S.fromEPMC=function(w){var types=((w.pubTypeList&&w.pubTypeList.pubType)||[]).jo
 
 def("pubmed",{name:"PubMed",weight:.85,about:["The United States National Library of Medicine’s index of biomedical literature.","L’index de la littérature biomédicale de la Bibliothèque nationale de médecine des États-Unis."],
   run:function(q,f,page,n){if(f.type==="book"||f.type==="dataset"||f.type==="thesis"||f.type==="preprint")return Promise.resolve({items:[]});
-    var term="("+q+")";if(f.from||f.to)term+=" AND ("+(f.from||1800)+":"+(f.to||3000)+"[dp])";if(f.oa)term+=" AND (free full text[sb])";if(f.type==="review")term+=" AND (review[pt])";
+    var tp=[];if(q)tp.push(f.allintitle?"("+q+")[ti]":"("+q+")");if(f.author)tp.push(opVal(famOf(f.author))+"[au]");if(f.intitle)tp.push("("+opVal(f.intitle)+")[ti]");if(f.source)tp.push('"'+opVal(f.source)+'"[journal]');
+    var term=tp.join(" AND ");if(!term)return Promise.resolve({items:[]});if(f.from||f.to)term+=" AND ("+(f.from||1800)+":"+(f.to||3000)+"[dp])";if(f.oa)term+=" AND (free full text[sb])";if(f.type==="review")term+=" AND (review[pt])";
     if(f.peer)term+=" NOT (preprint[pt])";var tool="&tool=clavis"+(mail()?"&email="+encodeURIComponent(mail()):"");
     return LV.fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax="+n+"&retstart="+((page-1)*n)+"&sort="+(f.sort==="new"?"pub_date":"relevance")+"&term="+encodeURIComponent(term)+tool,{name:"PubMed"})
       .then(function(d){var r=(d&&d.esearchresult)||{},ids=r.idlist||[];if(!ids.length)return {total:+r.count||0,items:[]};
@@ -117,7 +156,9 @@ S.fromPubMed=function(w){var aid={};(w.articleids||[]).forEach(function(a){aid[a
 
 def("doaj",{name:"DOAJ",weight:.7,about:["The Directory of Open Access Journals: free-to-read articles from journals whose peer review DOAJ has checked.","Le répertoire des revues en libre accès : des articles gratuits de revues dont le DOAJ a vérifié l’évaluation par les pairs."],
   run:function(q,f,page,n){if(f.type&&f.type!=="article"&&f.type!=="review")return Promise.resolve({items:[]});
-    var qq=luceneSafe(q);if(!qq)return Promise.resolve({items:[]});if(f.from||f.to)qq="("+qq+") AND bibjson.year:["+(f.from||1000)+" TO "+(f.to||3000)+"]";
+    var dp=[],lq=luceneSafe(q);if(lq)dp.push(f.allintitle?"bibjson.title:("+lq+")":lq);if(f.author)dp.push('bibjson.author.name:"'+opVal(famOf(f.author))+'"');
+    if(f.intitle)dp.push('bibjson.title:"'+opVal(f.intitle)+'"');if(f.source)dp.push('bibjson.journal.title:"'+opVal(f.source)+'"');
+    var qq=dp.join(" AND ");if(!qq)return Promise.resolve({items:[]});if(f.from||f.to)qq="("+qq+") AND bibjson.year:["+(f.from||1000)+" TO "+(f.to||3000)+"]";
     var sort=f.sort==="new"?"&sort="+encodeURIComponent("created_date:desc"):"";
     return LV.fetch("https://doaj.org/api/search/articles/"+encodeURIComponent(qq)+"?page="+page+"&pageSize="+n+sort,{name:"DOAJ",timeout:15000}).then(function(d){
       return {total:d&&d.total,items:((d&&d.results)||[]).map(function(r){var b=r.bibjson||{},doi="";(b.identifier||[]).forEach(function(i){if(/doi/i.test(i.type))doi=cleanDOI(i.id);});
@@ -132,7 +173,8 @@ def("s2",{name:"Semantic Scholar",weight:.85,about:["The Allen Institute’s sch
     if(f.from||f.to)p+="&year="+(f.from||"")+"-"+(f.to||"");if(f.oa)p+="&openAccessPdf";
     if(f.type==="review")p+="&publicationTypes=Review";else if(f.type==="book")p+="&publicationTypes=Book,BookSection";else if(f.type==="dataset")p+="&publicationTypes=Dataset";
     else if(f.peer||f.type==="article")p+="&publicationTypes=JournalArticle,Review";else if(f.type==="thesis"||f.type==="preprint")return Promise.resolve({items:[]});
-    return LV.fetch("https://api.semanticscholar.org/graph/v1/paper/search?query="+encodeURIComponent(q)+"&offset="+((page-1)*n)+"&limit="+n+p,{name:"Semantic Scholar",timeout:15000})
+    var sq=[q,f.author||"",f.intitle||"",f.source||""].join(" ").replace(/\s+/g," ").trim();if(!sq)return Promise.resolve({items:[]});
+    return LV.fetch("https://api.semanticscholar.org/graph/v1/paper/search?query="+encodeURIComponent(sq)+"&offset="+((page-1)*n)+"&limit="+n+p,{name:"Semantic Scholar",timeout:15000})
       .then(function(d){return {total:d&&d.total,items:((d&&d.data)||[]).map(S.fromS2)};});}});
 S.fromS2=function(w){var x=w.externalIds||{},doi=cleanDOI(x.DOI),pt=(w.publicationTypes||[]).join(" ").toLowerCase(),j=w.journal||{};var arx=x.ArXiv||"";
   var pre=!!arx&&!doi||/preprint/.test(pt);
@@ -189,7 +231,7 @@ S.merge=function(lists,q,f,seen){var words=LV.words(q).filter(function(w){return
     if(v&&vers[v]){absorb(vers[v],x);if(vers[v].score!=null)vers[v].score+=sc;return;}
     x.srcs=[x.src];x.score=sc;by[k]=x;if(v)vers[v]=x;out.push(x);});});
   out=out.filter(function(x){x.rel=rel(words,x);x.relT=relTitle(words,x);if(x.retracted)return false;
-    if(words.length>=2&&x.rel<0.34)return false;if(f.oa&&!x.oa)return false;if(f.peer&&(x.preprint||TN[x.type]))return false;return true;});
+    if(!opsHold(x,q,f))return false;if(words.length>=2&&x.rel<0.34&&!f.allintitle)return false;if(f.oa&&!x.oa)return false;if(f.peer&&(x.preprint||TN[x.type]))return false;return true;});
   out.forEach(function(x){S.vet(x);x.score+=x.relT*.05+x.rel*.03+Math.min(x.srcs.length-1,3)*.012;});
   var sort=f.sort||"rel";
   out.sort(function(a,b){if(sort==="cited")return (b.cites||0)-(a.cites||0)||b.score-a.score;
@@ -273,4 +315,26 @@ S.ris=function(works){return works.map(function(x){var c=S.toCSL(x),ty={"article
   if(c.publisher)L.push("PB  - "+c.publisher);if(c.DOI)L.push("DO  - "+c.DOI);if(c.URL)L.push("UR  - "+c.URL);if(c.ISBN)L.push("SN  - "+c.ISBN);else if(c.ISSN)L.push("SN  - "+c.ISSN);
   if(c.abstract)L.push("AB  - "+c.abstract);L.push("ER  - ");return L.join("\r\n");}).join("\r\n\r\n")+"\r\n";};
 S.cslJSON=function(works){return JSON.stringify(works.map(S.toCSL),null,2);};
+/* ---------- build 133: your university library's own link, as Google Scholar's "library links" give it ----------
+   For the University of Oxford: "Find it @ Oxford", into SOLO, the Bodleian Libraries' own search (Primo, institution 44OXF_INST, view
+   44OXF_INST:SOLO, as SOLO's own configuration names it), where a reader signs in once and reads through the university's
+   subscriptions. Another library: the OpenURL address it gives (its link resolver), and its name. Each paper's key carries the work as
+   an OpenURL 1.0 (its DOI or PubMed number first, then its title, journal, author, year, volume, issue and pages); nothing is sent
+   until the key is pressed. */
+S.LIBS={oxford:{name:"University of Oxford",label:"Find it @ Oxford",base:"https://solo.bodleian.ox.ac.uk/discovery/openurl?institution=44OXF_INST&vid=44OXF_INST:SOLO"}};
+S.libLink=function(x){var st=LV.S||{},k=st.libLink,base="",label="";if(!k||!x||!x.title)return null;
+  if(k==="custom"){base=String(st.libLinkUrl||"").trim();if(!/^https:\/\/[^\s]+$/i.test(base))return null;
+    label=T("Find it at ","Le trouver à ","Jwenn li nan ")+(String(st.libLinkName||"").trim()||T("your library","votre bibliothèque","bibliyotèk ou"));}
+  else{var L=S.LIBS[k];if(!L)return null;base=L.base;label=L.label;}
+  var book=x.kind==="book"||x.type==="book"||x.type==="book-chapter",chap=x.type==="book-chapter",kv=[],Z="Z39.88-2004";
+  kv.push(["url_ver",Z]);kv.push(["ctx_ver",Z]);kv.push(["rfr_id","info:sid/clavis"]);
+  kv.push(["rft_val_fmt",book?"info:ofi/fmt:kev:mtx:book":"info:ofi/fmt:kev:mtx:journal"]);kv.push(["rft.genre",chap?"bookitem":book?"book":x.preprint?"preprint":"article"]);
+  if(x.doi)kv.push(["rft_id","info:doi/"+x.doi]);if(x.pmid)kv.push(["rft_id","info:pmid/"+x.pmid]);
+  if(chap){kv.push(["rft.atitle",x.title]);if(x.venue)kv.push(["rft.btitle",x.venue]);}else if(book)kv.push(["rft.btitle",x.title]);else{kv.push(["rft.atitle",x.title]);if(x.venue)kv.push(["rft.jtitle",x.venue]);}
+  var a=(x.authors||[])[0];if(a){var nm=a.family?{family:a.family,given:a.given||""}:splitName(a.name||"");if(nm.family){kv.push(["rft.aulast",nm.family]);if(nm.given)kv.push(["rft.aufirst",nm.given]);}else if(nm.literal)kv.push(["rft.au",nm.literal]);}
+  if(x.year)kv.push(["rft.date",String(x.year)]);if(x.volume)kv.push(["rft.volume",String(x.volume)]);if(x.issue)kv.push(["rft.issue",String(x.issue)]);
+  var pg=String(x.pages||"").split(/[-–—]/);if(pg[0])kv.push(["rft.spage",pg[0].trim()]);if(pg[1])kv.push(["rft.epage",pg[1].trim()]);
+  if(x.issn)kv.push(["rft.issn",String(x.issn)]);if(x.isbn)kv.push(["rft.isbn",String(x.isbn)]);if(x.publisher&&book)kv.push(["rft.pub",x.publisher]);
+  var qs=kv.filter(function(v){return v[1];}).map(function(v){return encodeURIComponent(v[0])+"="+encodeURIComponent(v[1]);}).join("&");
+  return {url:base+(base.indexOf("?")<0?"?":/[?&]$/.test(base)?"":"&")+qs,label:label};};
 })();

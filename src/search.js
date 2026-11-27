@@ -46,7 +46,9 @@ Q.ask=ask;
 
 Q.stream=function(mode,tabId,q,f){var tab=Q.tab(mode,tabId),srcs=tab.src.filter(Q.srcOn),key=LV.cache.key([mode,tab.id,q,f||{},LV.wikiLang(),srcs]);
   var st=STREAMS.get(key);if(st)return st;
-  st={key:key,mode:mode,tab:tab,q:q,f:f||{},srcs:srcs,batches:0,items:[],seen:new Map(),urls:{},status:{},totals:{},done:{},extras:{},busy:null,suggestion:"",cachedAt:0,offline:false};
+  st={key:key,mode:mode,tab:tab,q:q,f:Object.assign({},f||{}),srcs:srcs,batches:0,items:[],seen:new Map(),urls:{},status:{},totals:{},done:{},extras:{},busy:null,suggestion:"",cachedAt:0,offline:false};
+  /* build 133: Google Scholar's operators (author:, intitle:, allintitle:, source:), read once; each source asks them in its own syntax */
+  if(mode==="scholarly"&&LV.scholar&&LV.scholar.ops){var o=LV.scholar.ops(q);if(Object.keys(o.f).length){st.q=o.q;Object.assign(st.f,o.f);}}
   srcs.forEach(function(s){st.status[s]={state:"idle",n:0};});STREAMS.set(key,st);if(STREAMS.size>40)STREAMS.delete(STREAMS.keys().next().value);return st;};
 /* fetch the next batch from every source still giving */
 Q.more=function(st,onStep){if(st.busy)return st.busy;var page=st.batches+1,n=st.tab.n||(st.mode==="scholarly"?10:LV.perPage()),live=st.srcs.filter(function(s){return !st.done[s];});

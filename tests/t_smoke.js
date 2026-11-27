@@ -439,7 +439,9 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
       await q.keyboard.press('Escape'); await q.waitForTimeout(300);
       await q.fill('#q', 'lantern'); await q.keyboard.press('Enter'); await q.waitForSelector('.res'); await q.waitForTimeout(600);
       const rr = await (await q.$$('.res'))[1].boundingBox(); await q.mouse.move(rr.x + rr.width / 2, rr.y + 12); await q.waitForTimeout(450);
-      const rs = await q.$$eval('.res', l => l.slice(0, 2).map(e => getComputedStyle(e).transform).join(' / '));
+      /* read once the spring has settled (the same value twice, 120 ms apart, within 2 s): a busy machine can still be mid-overshoot at 450 ms */
+      let rs = '', was = null;
+      for (let i = 0; i < 16; i++) { rs = await q.$$eval('.res', l => l.slice(0, 2).map(e => getComputedStyle(e).transform).join(' / ')); if (rs === was) break; was = rs; await q.waitForTimeout(120); }
       ok(/^none \/ matrix\(1, 0, 0, 1, 0, -2\)$/.test(rs), 'a search result lies flat and lifts 2 px under the pointer (' + rs + ')');
       await c4.close();
     }

@@ -282,6 +282,9 @@ UI.results=function(m,p,g){var mode=p.m==="scholarly"?"scholarly":"everyday",q=p
     if(tab.extras&&page===1)LV.search.panelFor(st).then(function(pn){if(UI.stale(g))return;if(pn)side.appendChild(UI.panel(pn));else if(st.extras.ddg&&st.extras.ddg.abstract)side.appendChild(UI.ddgPanel(st.extras.ddg));});
     if(!side.childNodes.length&&!(tab.extras&&page===1))wrap.classList.add("single");});};
 
+/* build 133: your university library's own key for a paper (LV.scholar.libLink): "Find it @ Oxford" into SOLO, or another library's */
+UI.libKey=function(x,cls){var L=LV.scholar&&LV.scholar.libLink?LV.scholar.libLink(x):null;if(!L)return null;
+  var k=UI.link(L.label,L.url,cls+" libkey");k.setAttribute("data-tip",T("Opens this work in your library’s own search, to read it through your university’s subscriptions (you sign in there once)","Ouvre ce travail dans la recherche de votre bibliothèque, pour le lire par les abonnements de votre université (vous vous y connectez une fois)","Louvri travay sa a nan rechèch bibliyotèk ou, pou li l pa abònman inivèsite w (ou konekte la yon fwa)"));return k;};
 UI.filters=function(p){var bar=h("div.filters",{role:"group","aria-label":T("Filters","Filtres")}),yr=new Date().getFullYear();
   function upd(k,v){var np=Object.assign({},p,{p:1});if(v)np[k]=v;else delete np[k];LV.go("search",np);}
   var from=h("input",{type:"number",min:"1500",max:String(yr+1),value:p.from||"",placeholder:T("from","de"),"aria-label":T("From year","Depuis l’année")}),to=h("input",{type:"number",min:"1500",max:String(yr+1),value:p.to||"",placeholder:T("to","à"),"aria-label":T("To year","Jusqu’à l’année")});
@@ -292,6 +295,7 @@ UI.filters=function(p){var bar=h("div.filters",{role:"group","aria-label":T("Fil
   var oa=h("input",{type:"checkbox",checked:!!p.oa,on:{change:function(){upd("oa",oa.checked?"1":"");}}}),peer=h("input",{type:"checkbox",checked:!!p.peer,on:{change:function(){upd("peer",peer.checked?"1":"");}}});
   [yrs,h("label",null,[T("Order","Ordre"),sort]),h("label",null,[T("Kind","Type"),type]),h("label",null,[oa,T("Free to read only","Libre accès seulement")]),h("label",null,[peer,T("Peer-reviewed journals only","Revues à comité de lecture seulement")])].forEach(function(n){bar.appendChild(n);});
   if(p.from||p.to||p.sort||p.type||p.oa||p.peer)bar.appendChild(UI.key(T("Clear filters","Effacer les filtres"),function(){LV.go("search",{q:p.q,m:p.m,t:p.t,p:1});},"tiny ghost"));
+  bar.appendChild(h("p.small.muted.ops-tip",{id:"ops-tip",text:T("As in Google Scholar: author:Shannon · intitle:\u201cinformation theory\u201d · allintitle: words · source:Nature · \u201cexact words\u201d · -leave-out","Comme dans Google Scholar : author:Shannon · intitle:« théorie de l’information » · allintitle: mots · source:Nature · « mots exacts » · -exclure","Tankou nan Google Scholar: author:Shannon · intitle:“teyori enfòmasyon” · allintitle: mo · source:Nature · “mo egzat” · -retire")}));
   return bar;};
 
 /* one web result */
@@ -326,6 +330,7 @@ UI.paperCard=function(x,q){var id=UI.paperId(x);UI.papers.set(id,x);var words=LV
     h("div.acts",null,[UI.key(T("Cite","Citer"),function(){UI.cite([x]);},"tiny primary"),UI.keepKey(x,q),
       x.pdf?UI.link("PDF",x.pdf,"tiny"):x.oaUrl?UI.link(T("Read it free","Lire gratuitement"),x.oaUrl,"tiny"):null,
       x.doi?UI.link("DOI",UI.doiUrl(x.doi),"tiny ghost"):x.url?UI.link(T("Open","Ouvrir"),x.url,"tiny ghost"):null,
+      UI.libKey(x,"tiny"),
       x.cites&&x.oaid?UI.key(T("Who cites it","Qui le cite"),function(){LV.go("paper",{id:id,v:"cited"});},"tiny ghost"):null])]);
   return card;};
 UI.doiUrl=function(d){return "https://doi.org/"+String(d).split("/").map(function(s,i){return i?encodeURIComponent(s).replace(/%2F/g,"/"):s;}).join("/");};

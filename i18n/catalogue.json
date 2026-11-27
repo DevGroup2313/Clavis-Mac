@@ -877,6 +877,15 @@
 "bare": true
 },
 {
+"en": "Another library",
+"fr": "Une autre bibliothèque",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Yon lòt bibliyotèk"
+},
+{
 "en": "Another view of the same fares, often with smaller carriers",
 "fr": "Une autre vue des mêmes tarifs, souvent avec des compagnies plus petites",
 "where": [
@@ -1037,6 +1046,24 @@
 ],
 "kind": "line",
 "ht": "Jan li te fèt la: "
+},
+{
+"en": "As Google Scholar’s library links: each paper gets a key that opens it in your library’s own search, where you sign in once and read it through your university’s subscriptions. University of Oxford: Find it @ Oxford, into SOLO. Another library: the OpenURL address it gives (Zotero lists many). Nothing is sent until you press the key.",
+"fr": "Comme les liens de bibliothèque de Google Scholar : chaque article reçoit une touche qui l’ouvre dans la recherche de votre bibliothèque, où vous vous connectez une fois pour le lire par les abonnements de votre université. Université d’Oxford : Find it @ Oxford, dans SOLO. Une autre bibliothèque : l’adresse OpenURL qu’elle donne (Zotero en liste beaucoup). Rien n’est envoyé avant que vous appuyiez sur la touche.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Tankou lyen bibliyotèk Google Scholar yo: chak atik jwenn yon bouton ki louvri l nan rechèch bibliyotèk ou, kote ou konekte yon fwa pou li l pa abònman inivèsite w. Inivèsite Oxford: Find it @ Oxford, nan SOLO. Yon lòt bibliyotèk: adrès OpenURL li bay (Zotero gen yon pakèt). Anyen pa voye avan ou peze bouton an."
+},
+{
+"en": "As in Google Scholar: author:Shannon · intitle:“information theory” · allintitle: words · source:Nature · “exact words” · -leave-out",
+"fr": "Comme dans Google Scholar : author:Shannon · intitle:« théorie de l’information » · allintitle: mots · source:Nature · « mots exacts » · -exclure",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Tankou nan Google Scholar: author:Shannon · intitle:“teyori enfòmasyon” · allintitle: mo · source:Nature · “mo egzat” · -retire"
 },
 {
 "en": "As the browser rounds it.",
@@ -3557,6 +3584,15 @@
 "bare": true
 },
 {
+"en": "Find it at ",
+"fr": "Le trouver à ",
+"where": [
+"scholar.js"
+],
+"kind": "line",
+"ht": "Jwenn li nan "
+},
+{
 "en": "Find the cheaper fare, from people you can trust",
 "fr": "Trouver le tarif le moins cher, auprès de qui l’on peut se fier",
 "where": [
@@ -4371,6 +4407,24 @@
 ],
 "kind": "line",
 "ht": "Italik"
+},
+{
+"en": "Its name, for the key (Find it at …)",
+"fr": "Son nom, pour la touche (Le trouver à …)",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Non li, pou bouton an (Jwenn li nan …)"
+},
+{
+"en": "Its OpenURL address (its link resolver), starting https://",
+"fr": "Son adresse OpenURL (son résolveur de liens), en https://",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Adrès OpenURL li (rezolvè lyen li), ki kòmanse ak https://"
 },
 {
 "en": "Ivory",
@@ -5587,6 +5641,15 @@
 "ht": "Pa gen mo la: peze sou mo yo menm."
 },
 {
+"en": "None",
+"fr": "Aucune",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Okenn"
+},
+{
 "en": "None in the open records.",
 "fr": "Aucun dans les notices ouvertes.",
 "where": [
@@ -6462,6 +6525,15 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "Opens this work in your library’s own search, to read it through your university’s subscriptions (you sign in there once)",
+"fr": "Ouvre ce travail dans la recherche de votre bibliothèque, pour le lire par les abonnements de votre université (vous vous y connectez une fois)",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Louvri travay sa a nan rechèch bibliyotèk ou, pou li l pa abònman inivèsite w (ou konekte la yon fwa)"
 },
 {
 "en": "OpenStreetMap contributors",
@@ -8659,6 +8731,15 @@
 "ht": "Fichye sa a pa Atelye otè a ki fè l."
 },
 {
+"en": "The address must start with https://",
+"fr": "L’adresse doit commencer par https://",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Adrès la dwe kòmanse ak https://"
+},
+{
 "en": "The airlines that call either end of your trip home. Booking with the airline itself keeps changes, refunds and help in one place.",
 "fr": "Les compagnies basées à l’un ou l’autre bout de votre voyage. Réserver auprès de la compagnie garde modifications, remboursements et aide au même endroit.",
 "where": [
@@ -10345,6 +10426,15 @@
 "bare": true
 },
 {
+"en": "University of Oxford",
+"fr": "Université d’Oxford",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Inivèsite Oxford"
+},
+{
 "en": "Unpin",
 "fr": "Détacher",
 "where": [
@@ -11057,6 +11147,15 @@
 "ht": "Dènye kopi ou anrejistre"
 },
 {
+"en": "your library",
+"fr": "votre bibliothèque",
+"where": [
+"scholar.js"
+],
+"kind": "line",
+"ht": "bibliyotèk ou"
+},
+{
 "en": "Your library",
 "fr": "Votre bibliothèque",
 "where": [
@@ -11184,6 +11283,15 @@
 ],
 "kind": "line",
 "ht": "Vwayaj ou"
+},
+{
+"en": "Your university library",
+"fr": "Votre bibliothèque universitaire",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Bibliyotèk inivèsite w"
 },
 {
 "en": "Your words",

@@ -370,6 +370,23 @@ STATE
     its id and its imported record, kept in step. The DOI look-up and the import card ask Clavis first: with no connection, or Display set
     to stay offline, nothing is looked up and Fontes says so.
   Tests: t_fontes 17/17 (new), t_smoke 183/183, t_studio 39/39, t_desk 23/23, t_lock 42/42, t_lang all passed, t_auto 13/13.
+- Build 133 (27 November), my words of 26 November: "I want full parity with Google and Google Scholar and beyond" (for my Oxford
+  DPhil). GOOGLE SCHOLAR'S PARITY, PART ONE (what Clavis already had: year ranges, five orders, kind of work, free to read, peer-reviewed,
+  retractions left out, records joined across six sources, authors, and on a paper's page every version, Cited by, What it cites, Related):
+  - Scholar's operators: author:Shannon or author:"Claude Shannon", intitle:word or intitle:"a phrase", allintitle: (every word in the
+    title) and source:Nature (the journal), beside "exact words", -leave-out and site:. Read once (src/scholar.js, S.ops; src/search.js);
+    each source is asked in its own syntax (OpenAlex raw_author_name.search and title.search, the journal by its OpenAlex number; Crossref
+    query.author and query.container-title; Europe PMC AUTH, TITLE, JOURNAL; PubMed [au], [ti], [journal]; DOAJ bibjson fields; Semantic
+    Scholar, which has none, by its words), and every work is then checked against them (S.opsHold), so nothing loose comes through: an
+    author no work has shows nothing; source:Science is not Neuroscience. Said under the filters, as Scholar says them.
+  - Your university library, as Scholar's library links (Display, Search): University of Oxford gives every paper, in the results and on
+    its page, "Find it @ Oxford", into SOLO (Primo, institution 44OXF_INST, view 44OXF_INST:SOLO, as SOLO's own configuration names it),
+    to read through the University's subscriptions after one sign-in; Another library takes its OpenURL address (https only) and its name.
+    Each key carries the work as an OpenURL 1.0 (DOI or PubMed number, title, journal, author, year, volume, issue, pages); nothing is
+    sent until it is pressed.
+  - tests/t_smoke.js reads the search result's lift once the spring has settled (it read -2.008 px mid-overshoot on a busy machine; the
+    expectation stays exactly -2 px).
+  Tests: t_scholar 22/22 (new), t_smoke 183/183, t_fontes 17/17, t_studio 39/39, t_desk 23/23, t_lock 42/42, t_lang all passed, t_auto 13/13.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -406,8 +423,9 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_desk.js http://127.0.0.1:8151/clavis.html OUT_DIR (the Desk: Tabula, Abacus, Imago and Scriba)
   node tests/t_studio.js http://127.0.0.1:8151/clavis.html OUT_DIR (the Author Studio and Troubleshoot)
   node tests/t_fontes.js http://127.0.0.1:8151/clavis.html OUT_DIR (Fontes in parity: the engine, the import, Edit, the offline switch)
+  node tests/t_scholar.js http://127.0.0.1:8151/clavis.html OUT_DIR (Scholar's operators and Find it @ Oxford)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 132.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 133.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
