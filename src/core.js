@@ -152,7 +152,18 @@ LV.wikiLang=function(){var w=LV.S.wikiLang;return w&&w!=="auto"?w:LV.lang()==="h
 
 /* events, kept small */
 var subs={};LV.on=function(ev,f){(subs[ev]=subs[ev]||[]).push(f);};
-LV.emit=function(ev,a){(subs[ev]||[]).forEach(function(f){try{f(a);}catch(e){console.error(e);}});};
+LV.emit=function(ev,a){(subs[ev]||[]).forEach(function(f){try{f(a);}catch(e){console.error(e);if(LV.err)LV.err(e,"on "+ev);}});};
+/* build 131: what went wrong, kept for the Author Studio's Troubleshoot (src/studio.js): the last fifty script errors, on this device only
+   (sealed with the rest when the sign-in is on), each with when, where and the first lines of its trace; a picture that did not load or a
+   search a person stopped is not an error */
+LV.errs=[];(function(){var K="clavis_errors";try{var a=JSON.parse(localStorage.getItem(K)||"[]");if(Array.isArray(a))LV.errs=a.slice(-50);}catch(e){}
+  LV.err=function(e,where){try{var m=e&&e.message?String(e.message):String(e==null?"":e);if(!m)return;var stack=e&&e.stack?String(e.stack).split("\n").slice(0,4).join("\n"):"";
+    var last=LV.errs[LV.errs.length-1];if(last&&last.m===m&&Date.now()-last.at<5000){last.n=(last.n||1)+1;last.at=Date.now();}
+    else LV.errs.push({at:Date.now(),m:m.slice(0,400),w:String(where||"").slice(0,200),s:stack.slice(0,900),b:LV.BUILD,n:1});
+    if(LV.errs.length>50)LV.errs=LV.errs.slice(-50);localStorage.setItem(K,JSON.stringify(LV.errs));}catch(x){}};
+  window.addEventListener("error",function(ev){if(ev&&ev.target&&ev.target!==window&&ev.target.nodeType===1)return;
+    LV.err(ev.error||ev.message,(ev.filename?String(ev.filename).replace(/^.*\//,""):"")+(ev.lineno?":"+ev.lineno+":"+(ev.colno||0):""));},true);
+  window.addEventListener("unhandledrejection",function(ev){var r=ev&&ev.reason;if(r&&(r.name==="AbortError"||/took too long|answered [0-9]{3}/.test(String(r.message||""))))return;LV.err(r,"promise");});})();
 
 /* ---------- the dress: day, dusk or night, and the rest of Display ---------- */
 var mqDark=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;

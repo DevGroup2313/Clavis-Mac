@@ -324,6 +324,36 @@ STATE
   - The guided tour stands above the 💭 thoughts panel (its Next key was hidden under the panel, which now opens higher).
   Tests: t_desk 23/23 (new: each app whole, the pill, the window's keys, the hand-off to Tabula, a saved file, night), t_smoke 183/183,
   t_lock 42/42, t_lang all passed, t_auto 13/13.
+- Build 131 (27 November), my words of 26 November: "I want an Author Studio with a troubleshooting page built into the Clavis app. I want
+  full agency and Authorship over the Clavis app both inside of Ingenium and the Forge and in the Clavis app itself through the Author
+  Studio". THE AUTHOR STUDIO (src/studio.js), built as Ingenium's (its r236, and Troubleshoot, its r329) and Carpe Diem's are:
+  - Opened from the Menu (Author Studio, just before About, as in Ingenium's bar) and from Display and settings, Your data (Troubleshoot,
+    Open the studio). Over the whole window, or docked at the right with Clavis live beside it (Show Clavis beside; the rooms then run
+    across its top). Its top bar: All changes kept (the count, flashing on every save), Show Clavis beside, Export all, Import all, Reset
+    all (pressed twice), Close (or Esc). Its rail: Troubleshoot (first, marked New), The Editor, Words, Names, Look, Change log; the chosen
+    room pressed into the rail (Ingenium's rail at my word: no white acrylic keys); under the pointer only an icon tilts.
+  - Troubleshoot: Check everything, 26 checks in four groups with an analogue gauge and a tally in words (Fine ✓, Look at this !, Wrong ✕,
+    Not here –; Clavis's slate, gold and plum, no red or green): Clavis itself (this copy and its build, the page whole, script errors
+    since it opened, the offline keep, the Desk's apps), your library (storage, the database, space and whether it may be cleared, the
+    sign-in seal, every store reads back, the last saved copy), the connection and the sources (Wikipedia, DuckDuckGo, Crossref, OpenAlex,
+    Semantic Scholar, Open Library and Open-Meteo, each asked once with the word astrolabe and nothing about me) and this device (day and
+    night and Auto, the window, memory, motion, the microphone for Scriba, Clavis's letters, the app around Clavis). Each line unfolds to
+    say why and what to do. What went wrong: the script errors Clavis keeps (src/core.js, LV.errs: the last fifty, sealed with the rest),
+    newest first, with Copy and Clear. Say it in your own words, with the checks, the last ten errors and this device ticked: Save as a
+    file or Copy all. Clavis sends nothing and asks no model.
+  - Words: Edit words on the page (the studio docks; press any words in Clavis and a small editor opens beside them, the press doing
+    nothing else; Here, that is the page, sheet, bar or door, or Everywhere); Find words (every sentence Clavis says, carried in the page
+    as words.json, made at each build from tools/i18n.py's own harvest); Your words, with Rewrite and Restore. A rewrite is kept for the
+    language it was made in, applied as Clavis starts and whenever a page draws the words again, and never inside what is mine or a
+    source's: what I type, results, the reader's article, my library and history, notes, thoughts, the Desk's apps.
+  - Names: the app's name (in the bar, the door, the Menu and the window's title; the installed app keeps its built name) and each room's.
+  - Look: the gold thread by day and by night (as built: Champagne gold and Champagne), the headings' letters (Cormorant, Cinzel, Georgia,
+    the device's serif) and the text's (Inter, Atkinson Hyperlegible, Georgia, the device's sans-serif). Palettes and depth stay in Display.
+  - Change log: every change, newest first, each with Undo (an undo is logged and can be undone); Undo the last change.
+  - Kept as clavis_author (sealed with the rest). An edition carries no studio (LV.edAllows("studio") is false in every edition).
+  - tools/i18n.py now reads desk.js, studio.js, travel.js and status.js too: every line has its French and Kreyòl.
+  Tests: t_studio 39/39 (new), t_smoke 183/183, t_desk 23/23, t_lock 42/42, t_lang all passed, t_auto 13/13.
+  STILL TO DO for this request: authorship of Clavis inside Ingenium and the Forge (their own repositories).
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -333,7 +363,8 @@ STATE
      "Online" key opens Ingenium's Status panel (connection, sign-in, encryption, recovery).
   4. A committee demo and a public sample demo of Clavis (Ingenium's editions.py and demo_recipe.py, Carpe Diem's Public sample).
   6. Live fares in Travel, once I choose a data source (Duffel with my own account, Amadeus Enterprise, or another).
-  7. An Author Studio with a troubleshooting page; authorship of Clavis inside Ingenium and the Forge.
+  7. DONE in build 131: the Author Studio with Troubleshoot inside Clavis (see its note). Still to do: authorship of Clavis inside
+     Ingenium and the Forge.
   8. DONE in build 130 (the Desk, see its note): Scriba (its functions, floating windows, side emoji keys, its key and symbol),
      Tabula and the family's other mini apps inside Clavis, and the path that sends work to Tabula.
   9. Full parity with Google, Google Scholar and DuckDuckGo, and beyond; no caps or limits unless they harm; deep security; Fontes in
@@ -357,8 +388,9 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_lock.js http://127.0.0.1:8151/clavis.html OUT_DIR (the sign-in, the seal and the recovery, end to end),
   node tests/t_auto.js http://127.0.0.1:8151/clavis.html OUT_DIR (Auto follows the device)
   node tests/t_desk.js http://127.0.0.1:8151/clavis.html OUT_DIR (the Desk: Tabula, Abacus, Imago and Scriba)
+  node tests/t_studio.js http://127.0.0.1:8151/clavis.html OUT_DIR (the Author Studio and Troubleshoot)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 130.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 131.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

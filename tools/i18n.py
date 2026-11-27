@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(HERE, "src")
 OUT = os.path.join(HERE, "i18n")
 FILES = ["core.js", "answers.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "support.js", "side.js", "schedae.js", "edit.js",
-         "dropdown.js", "fontes.js", "app.js"]
+         "dropdown.js", "fontes.js", "app.js", "desk.js", "studio.js", "travel.js", "status.js"]
 LIT = r'"(?:[^"\\]|\\.)*"'
 CAT = LIT + r'(?:\s*\+\s*' + LIT + r')*'          # a line written in pieces: "…"+"…"
 T_CALL = re.compile(r'(?<![\w.])T\(\s*(' + CAT + r')\s*,\s*(' + CAT + r')\s*(?:,\s*(' + CAT + r')\s*)?[,)]')
@@ -94,7 +94,8 @@ PLACE = {"core.js": "Everywhere", "app.js": "Everywhere", "answers.js": "Answers
          "scholar.js": "Scholarly", "offline.js": "Offline", "search.js": "Tabs", "ui.js": "Welcome card, search and results",
          "ui2.js": "Library, history, Display and About", "support.js": "Tour, Clepsydra and side buttons",
          "side.js": "Reminders and the Clepsydra", "schedae.js": "Schedae (sticky notes)", "edit.js": "The right-press menu", "dropdown.js": "Lists",
-         "fontes.js": "Fontes", "shared panels": "Thoughts panel and quiet screen"}
+         "fontes.js": "Fontes", "shared panels": "Thoughts panel and quiet screen", "desk.js": "The Desk", "studio.js": "The Author Studio",
+         "travel.js": "Travel", "status.js": "Online and the sign-in"}
 
 
 def review(lines, ht, panels):

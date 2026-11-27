@@ -95,6 +95,8 @@ UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
     row("","Scriba",LV.desk.line("scriba"),function(){LV.desk.open("scriba");},"mn-scriba"),
     h("div.eyebrow.mn-h",{text:"Clavis"}),
     row("🧭",T("Guided tour","Visite guidée","Vizit gide"),T("A short walk through Clavis","Une courte promenade dans Clavis","Yon ti pwomnad nan Clavis"),function(){LV.tour&&LV.tour.start();},"mn-guide"),
+    /* build 131: the Author Studio, before About as in Ingenium's bar (src/studio.js); an edition carries none */
+    LV.studio&&LV.studio.allowed()?row("🖋️",T("Author Studio","Atelier de l’auteur","Atelye otè a"),T("Troubleshoot, words, names and the look: Clavis as you want it","Dépannage, mots, noms et apparence : Clavis comme vous le voulez","Depanaj, mo, non ak aparans: Clavis jan ou vle l"),function(){LV.studio.open();},"mn-studio"):null,
     row("ℹ️",T("About Clavis","À propos de Clavis","Apropo Clavis"),T("Who made it, and its build","Qui l’a fait, et sa version","Ki moun ki fè l, ak vèsyon li"),function(){UI.about();},"mn-about")]);
   list.appendChild(h("div.mn-lang",null,[h("div.eyebrow.mn-h",{text:T("Language","Langue","Lang")}),UI.seg(LV.LANGS,LV.lang(),function(v){UI.closeSheet();UI.setLang(v);},T("Language","Langue","Lang"))]));
   UI.sheet({title:T("Menu","Menu","Meni"),body:list});};
@@ -161,7 +163,7 @@ UI.render=function(){var r=LV.route(),m=$("main"),g=++UI.gen;UI.closeSheet(true)
   if(r.p.m&&r.p.m!==LV.S.mode&&(r.p.m==="everyday"||r.p.m==="scholarly")){LV.S.mode=r.p.m;LV.save();UI.bar();}
   LV.clear(m);document.title="Clavis";
   var view={home:UI.home,search:UI.results,read:UI.reader,paper:UI.paper,author:UI.author,library:UI.library,history:UI.history,travel:UI.travel}[r.path]||UI.home;
-  try{view(m,r.p,g);}catch(e){console.error(e);m.appendChild(h("div.view",null,UI.oops(e)));}
+  try{view(m,r.p,g);}catch(e){console.error(e);if(LV.err)LV.err(e,"page "+r.path);m.appendChild(h("div.view",null,UI.oops(e)));}
   LV.emit("rendered",r);};
 UI.oops=function(e){return h("div.empty",null,[h("p.big",{text:T("Something did not open.","Quelque chose ne s’est pas ouvert.")}),h("p",{text:String(e&&e.message||e)}),UI.key(T("Back to the search","Retour à la recherche"),function(){LV.go("home");})]);};
 UI.stale=function(g){return g!==UI.gen;};

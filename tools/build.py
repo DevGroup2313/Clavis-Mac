@@ -23,9 +23,12 @@ CARRIED = ["wordnet-lex.txt", "scowl-words.txt", "citeproc.js", "pdf.min.js", "p
            # build 130: the Desk's four apps, whole (Ingenium's source/build/apps), Carpe Diem's preparation and dress of them, the family's
            # sanitiser and Ingenium's dialogs for their frames
            "apps/tabula.html", "apps/abacus.html", "apps/slides.html", "apps/scriba.html", "apps/cd_prep.js", "apps/cd_inject.json", "apps/dark.json",
-           "apps/safe_html.js", "apps/dialog_shim.js"]
+           "apps/safe_html.js", "apps/dialog_shim.js",
+           # build 131: every sentence Clavis says, in its three languages, for the Author Studio's Find words (made at each build from
+           # tools/i18n.py's own harvest, so it is never a build behind)
+           "words.json"]
 
-SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "weather.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "status.js", "travel.js", "seal3d.js", "seal_options.js", "support.js", "side.js", "emoji_pics.js", "schedae.js", "edit.js", "tips.js", "dropdown.js", "fontes.js", "desk.js", "panels_lang.js", "edition_app.js", "app.js"]
+SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "weather.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "status.js", "travel.js", "seal3d.js", "seal_options.js", "support.js", "side.js", "emoji_pics.js", "schedae.js", "edit.js", "tips.js", "dropdown.js", "fontes.js", "desk.js", "studio.js", "panels_lang.js", "edition_app.js", "app.js"]
 FACES = [  # family, file, weight, style
     ("Clavis Cormorant", "cormorant-500.woff2", 500, "normal"),
     ("Clavis Cormorant", "cormorant-500i.woff2", 500, "italic"),
@@ -52,12 +55,29 @@ def fonts_css():
     return "\n".join(out)
 
 
+def words_json():
+    """Every sentence Clavis says (tools/i18n.py's harvest of src), as [English, French, Kreyòl, where], for the Author Studio."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("clavis_i18n", os.path.join(HERE, "tools", "i18n.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    lines, ht = mod.catalogue(), mod.dictionary("ht.js")
+    out = []
+    for e in sorted(lines.values(), key=lambda e: e["en"].lower()):
+        if e["kind"] not in ("line", "table"):
+            continue
+        out.append([e["en"], e.get("fr") or "", e.get("ht") or ht.get(e["en"], ""), ", ".join(mod.PLACE.get(w, w) for w in e["where"])])
+    return json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+
 def carried():
     """The vendor files the page carries inside it, each gzipped and written as base64 in a script element the browser
     never runs (type text/plain). core.js (LV.res) unpacks one the first time it is needed."""
     out = []
     for name in CARRIED:
-        if name == "csl.json":
+        if name == "words.json":
+            data = words_json()
+        elif name == "csl.json":
             d = os.path.join(VENDOR, "csl")
             data = json.dumps({f: read(os.path.join(d, f)) for f in sorted(os.listdir(d)) if f.endswith((".csl", ".xml"))}, ensure_ascii=False).encode("utf-8")
         else:

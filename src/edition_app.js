@@ -9,7 +9,7 @@
 (function(){
 "use strict";
 var LV=window.LV,E=LV.ED;
-LV.edAllows=function(what){if(!E)return true;if(what==="backup")return E.key!=="sample";return true;};
+LV.edAllows=function(what){if(!E)return true;if(what==="backup")return E.key!=="sample";if(what==="studio")return false;/* build 131: the Author Studio is hers alone, as in Ingenium */return true;};
 if(!E)return;
 var T=LV.T,h=LV.h,$=LV.$;
 var COMMITTEE=E.key==="committee";
