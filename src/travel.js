@@ -54,14 +54,14 @@ function engines(t){var F=t.from.iata,Tt=t.to?t.to.iata:null,n=t.adults||1,c=t.c
   var sky={economy:"economy",premium:"premiumeconomy",business:"business",first:"first"}[c],flex=t.flex?"-flexible-3days":"";
   var kay=function(host){return "https://www."+host+(host==="kayak.com"?"/flights/":"/flight-search/")+F+"-"+Tt+"/"+dep+flex+(ret?"/"+ret+flex:"")+(c!=="economy"?"/"+(c==="premium"?"premium":c):"")+(n>1?"/"+n+"adults":"")+"?sort=price_a"+(t.nonstop?"&fs=stops=0":"");};
   var list=[["Google Flights","https://www.google.com/travel/flights?q="+encodeURIComponent(words)+"&hl="+(LV.lang()==="en"?"en":"fr"),
-      T("Every airline's fares, the date grid and the price graph, the “cheapest time to book” for this trip, and price tracking","Les tarifs de toutes les compagnies, la grille des dates et le graphique des prix, le « meilleur moment pour réserver » ce voyage, et le suivi des prix","Pri tout konpayi, tablo dat yo ak grafik pri yo, « pi bon moman pou rezève » vwayaj sa a, ak swivi pri")]];
+      T("Every airline's fares, the date grid and the price graph, the “cheapest time to book” for this trip, and price tracking","Les tarifs de toutes les compagnies, la grille des dates et le graphique des prix, le « meilleur moment pour réserver » ce voyage, et le suivi des prix","Pri tout konpayi, tablo dat yo ak grafik pri yo, « pi bon moman pou rezève » vwayaj sa a, ak swivi pri"),T("Date grid, price graph, tracking","Grille des dates, graphique, suivi","Tablo dat, grafik, swivi")]];
   if(Tt){list.push(["Skyscanner","https://www.skyscanner.net/transport/flights/"+F.toLowerCase()+"/"+Tt.toLowerCase()+"/"+yymmdd(dep)+"/"+(ret?yymmdd(ret)+"/":"")+"?adultsv2="+n+"&cabinclass="+sky+"&rtn="+(ret?1:0)+(t.nonstop?"&preferdirects=true":""),
-      T("Compares airlines and agents; choose “book with the airline” where it is offered","Compare compagnies et agences ; choisissez « réserver auprès de la compagnie » quand c’est proposé","Konpare konpayi ak ajans; chwazi « rezève ak konpayi a » lè sa ofri")],
-    ["Kayak",kay("kayak.com"),T("Every airline's fares, with the ±3 days around each date when Flexible is chosen","Les tarifs de toutes les compagnies, avec ±3 jours autour de chaque date si Souple est choisi","Pri tout konpayi, ak ±3 jou alantou chak dat lè w chwazi Fleksib")],
-    ["Momondo",kay("momondo.com"),T("Another view of the same fares, often with smaller carriers","Une autre vue des mêmes tarifs, souvent avec des compagnies plus petites","Yon lòt fason pou wè menm pri yo, souvan ak ti konpayi")]);}
-  else{list.push(["Skyscanner, everywhere","https://www.skyscanner.net/transport/flights-from/"+F.toLowerCase()+"/"+(dep?yymmdd(dep)+"/":""),T("The cheapest places to fly to from here","Les destinations les moins chères au départ d’ici","Kote ki pi bon mache pou w vole soti isit la")],
-    ["Kayak Explore","https://www.kayak.com/explore/"+F+"-anywhere",T("A map of the cheapest fares from here","Une carte des tarifs les moins chers d’ici","Yon kat pri ki pi ba soti isit la")]);}
-  list.push(["ITA Matrix","https://matrix.itasoftware.com/",T("The fare engine behind Google Flights, for the exact fare rules and the routing (enter the trip there)","Le moteur de tarifs de Google Flights, pour les règles exactes et l’itinéraire (saisissez-y le voyage)","Motè pri ki dèyè Google Flights, pou règ egzat yo ak wout la (antre vwayaj la la)")]);
+      T("Compares airlines and agents; choose “book with the airline” where it is offered","Compare compagnies et agences ; choisissez « réserver auprès de la compagnie » quand c’est proposé","Konpare konpayi ak ajans; chwazi « rezève ak konpayi a » lè sa ofri"),T("Airlines and agents","Compagnies et agences","Konpayi ak ajans")],
+    ["Kayak",kay("kayak.com"),T("Every airline's fares, with the ±3 days around each date when Flexible is chosen","Les tarifs de toutes les compagnies, avec ±3 jours autour de chaque date si Souple est choisi","Pri tout konpayi, ak ±3 jou alantou chak dat lè w chwazi Fleksib"),T("±3 days when Flexible","±3 jours si Souple","±3 jou lè Fleksib")],
+    ["Momondo",kay("momondo.com"),T("Another view of the same fares, often with smaller carriers","Une autre vue des mêmes tarifs, souvent avec des compagnies plus petites","Yon lòt fason pou wè menm pri yo, souvan ak ti konpayi"),T("Smaller carriers too","Aussi les petites compagnies","Ti konpayi tou")]);}
+  else{list.push(["Skyscanner, everywhere","https://www.skyscanner.net/transport/flights-from/"+F.toLowerCase()+"/"+(dep?yymmdd(dep)+"/":""),T("The cheapest places to fly to from here","Les destinations les moins chères au départ d’ici","Kote ki pi bon mache pou w vole soti isit la"),T("Cheapest places from here","Destinations les moins chères","Kote ki pi bon mache")],
+    ["Kayak Explore","https://www.kayak.com/explore/"+F+"-anywhere",T("A map of the cheapest fares from here","Une carte des tarifs les moins chers d’ici","Yon kat pri ki pi ba soti isit la"),T("A map of the cheapest fares","Carte des tarifs les plus bas","Kat pri ki pi ba yo")]);}
+  list.push(["ITA Matrix","https://matrix.itasoftware.com/",T("The fare engine behind Google Flights, for the exact fare rules and the routing (enter the trip there)","Le moteur de tarifs de Google Flights, pour les règles exactes et l’itinéraire (saisissez-y le voyage)","Motè pri ki dèyè Google Flights, pou règ egzat yo ak wout la (antre vwayaj la la)"),T("Exact fare rules","Règles tarifaires exactes","Règ pri egzat")]);
   return list;}
 
 /* the airlines' own sites, by the country each calls home (the larger carriers, and those that serve Haiti) */
@@ -157,18 +157,34 @@ function picker(id,ph,val,onPick){var inp=h("input.field",{id:id,type:"text",aut
   inp.addEventListener("keydown",function(e){if(e.key==="Enter"&&!box.hidden&&box.firstChild){e.preventDefault();box.firstChild.dispatchEvent(new MouseEvent("mousedown"));}if(e.key==="Escape")close();});
   inp.addEventListener("blur",function(){setTimeout(close,120);});
   return wrap;}
+/* build 118: the room on one screen. Her words (27 November 2026): "I like the Travel page preview but I think that the page needs to be
+   redesigned, it is too much all at once and makes the page too long. I don't want to keep scrolling". So the trip is asked for in two
+   short lines, the timing is said at a glance in a line of its own, and the rest is in tabs, one at a time: Fares, Airlines, Trains, When
+   to book, Fare diary, Weather. Every comparison opens on Fares. */
+var TABS=[["fares",["Fares","Tarifs","Pri"]],["airlines",["Airlines","Compagnies","Konpayi"]],["trains",["Trains","Trains","Tren"]],
+  ["when",["When to book","Quand réserver","Ki lè pou rezève"]],["diary",["Fare diary","Carnet de tarifs","Kaye pri"]],["weather",["Weather","Météo","Tan"]]];
+function glance(t){var out=[],dom=t.to&&t.to.cc===t.from.cc,ideal=dom?39:89;
+  if(t.dep){var d=new Date(t.dep+"T12:00:00"),days=Math.round((d-new Date())/864e5);
+    if(days>=0)out.push(days>ideal+30?T("In "+days+" days · early: watch the fares","Dans "+days+" jours · en avance : surveillez les tarifs","Nan "+days+" jou · bonè: siveye pri yo")
+      :days<Math.max(14,ideal-40)?T("In "+days+" days · close: book when a fare is low","Dans "+days+" jours · proche : réservez quand un tarif est bas","Nan "+days+" jou · pre: rezève lè yon pri ba")
+      :T("In "+days+" days · a good time to book","Dans "+days+" jours · un bon moment pour réserver","Nan "+days+" jou · bon moman pou rezève"));
+    var wd=d.getDay();if(wd===0||wd===5||wd===6)out.push(T("Leaving at the weekend · Monday to Wednesday is about 13% cheaper","Départ le week-end · du lundi au mercredi, environ 13 % de moins","Depa wikenn · lendi rive mèkredi anviwon 13% mwens"));}
+  else out.push(T("Add a date for advice on when to fly","Ajoutez une date pour savoir quand voler","Mete yon dat pou konnen ki lè pou vole"));
+  if(t.nonstop)out.push(T("Nonstop · one stop is about 22% cheaper","Sans escale · avec une escale, environ 22 % de moins","San eskal · ak yon eskal anviwon 22% mwens"));
+  return out;}
 LV.ui.travel=function(m,p){var UI=LV.ui,v=h("div.view.travel");m.appendChild(v);document.title=T("Travel","Voyages","Vwayaj")+" · Clavis";
-  v.appendChild(h("div.eyebrow",{text:T("Travel","Voyages","Vwayaj")}));
-  v.appendChild(h("h1.h1",{text:T("Find the cheaper fare, from people you can trust","Trouver le tarif le moins cher, auprès de qui l’on peut se fier","Jwenn pri ki pi ba a, nan men moun ou ka fè konfyans")}));
-  v.appendChild(h("p.lede",{text:T("Clavis compares every airline's fares on the trusted fare engines, opens the airlines' own sites to book directly, finds the trains and coaches, tells you when fares have been lowest, and keeps your own fare diary. It shows no price it has not seen: live fares need a fare data source.","Clavis compare les tarifs de toutes les compagnies sur les moteurs de tarifs dignes de confiance, ouvre les sites des compagnies pour réserver directement, trouve les trains et les cars, vous dit quand les tarifs ont été les plus bas et tient votre carnet de tarifs. Il n’affiche aucun prix qu’il n’a pas vu : les tarifs en direct demandent une source de données.","Clavis konpare pri tout konpayi avyasyon sou motè pri ou ka fè konfyans, louvri pwòp sit konpayi yo pou rezève dirèkteman, jwenn tren ak bis yo, di w ki lè pri yo te pi ba, epi kenbe kaye pri ou. Li pa montre okenn pri li pa wè: pri an dirèk bezwen yon sous done.")}));
+  v.appendChild(h("header.tv-top",null,[h("div.eyebrow",{text:T("Travel","Voyages","Vwayaj")}),
+    h("h1.h1",{text:T("Find the cheaper fare, from people you can trust","Trouver le tarif le moins cher, auprès de qui l’on peut se fier","Jwenn pri ki pi ba a, nan men moun ou ka fè konfyans")}),
+    h("p.small.muted.tv-lede",{text:T("Every airline's fares compared, the airline to book with directly, and the right time to book. Clavis shows no price it has not seen.","Les tarifs de toutes les compagnies comparés, la compagnie avec qui réserver directement, et le bon moment pour réserver. Clavis n’affiche aucun prix qu’il n’a pas vu.","Pri tout konpayi konpare, konpayi pou rezève dirèkteman, ak bon moman pou rezève. Clavis pa montre okenn pri li pa wè.")})]));
   var t={from:null,to:null,dep:p.dep||"",ret:p.ret||"",adults:+p.n||1,cabin:p.cabin||"economy",flex:p.flex==="1",nonstop:p.nonstop==="1"};
   var form=h("form.card.tv-form",{on:{submit:function(e){e.preventDefault();go();}}});v.appendChild(form);
-  var fromP=picker("tv-from",T("From: city, airport or code","De : ville, aéroport ou code","Soti: vil, ayewopò oswa kòd"),null,function(a){t.from=a;});
-  var toP=picker("tv-to",T("To: city, airport or code (or leave empty for anywhere)","À : ville, aéroport ou code (ou vide pour n’importe où)","Rive: vil, ayewopò oswa kòd (oswa vid pou nenpòt kote)"),null,function(a){t.to=a;});
+  var fromP=picker("tv-from",T("City, airport or code","Ville, aéroport ou code","Vil, ayewopò oswa kòd"),null,function(a){t.from=a;});
+  var toP=picker("tv-to",T("City, airport or code, or empty for anywhere","Ville, aéroport ou code, ou vide pour n’importe où","Vil, ayewopò oswa kòd, oswa vid pou nenpòt kote"),null,function(a){t.to=a;});
   var dep=h("input.field",{id:"tv-dep",type:"date",value:t.dep}),ret=h("input.field",{id:"tv-ret",type:"date",value:t.ret}),n=h("input.field",{id:"tv-n",type:"number",min:"1",max:"9",value:String(t.adults)});
   var cab=h("select.field",{id:"tv-cabin"},Object.keys(CABIN).map(function(k){return h("option",{value:k,selected:k===t.cabin,text:T(CABIN[k][0],CABIN[k][1],CABIN[k][2])});}));
   var flex=h("input",{id:"tv-flex",type:"checkbox",checked:t.flex}),ns=h("input",{id:"tv-nonstop",type:"checkbox",checked:t.nonstop});
-  form.appendChild(h("div.tv-grid",null,[field("tv-from",T("From","De","Soti"),fromP),field("tv-to",T("To","À","Rive"),toP),field("tv-dep",T("Leave","Départ","Depa"),dep),field("tv-ret",T("Return (optional)","Retour (facultatif)","Retou (si w vle)"),ret),
+  var fF=field("tv-from",T("From","De","Soti"),fromP),fT=field("tv-to",T("To","À","Rive"),toP);fF.classList.add("tv-wide");fT.classList.add("tv-wide");
+  form.appendChild(h("div.tv-grid",null,[fF,fT,field("tv-dep",T("Leave","Départ","Depa"),dep),field("tv-ret",T("Return","Retour","Retou"),ret),
     field("tv-n",T("Adults","Adultes","Granmoun"),n),field("tv-cabin",T("Cabin","Cabine","Kabin"),cab)]));
   form.appendChild(h("div.tv-opts",null,[h("label",null,[flex,T(" Flexible (±3 days)"," Souple (±3 jours)"," Fleksib (±3 jou)")]),h("label",null,[ns,T(" Nonstop only"," Sans escale seulement"," San eskal sèlman")]),
     h("button.key.primary",{type:"submit",id:"tv-go"},T("Compare fares","Comparer les tarifs","Konpare pri yo"))]));
@@ -176,26 +192,42 @@ LV.ui.travel=function(m,p){var UI=LV.ui,v=h("div.view.travel");m.appendChild(v);
   function go(){t.dep=dep.value;t.ret=ret.value;t.adults=Math.max(1,Math.min(9,+n.value||1));t.cabin=cab.value;t.flex=flex.checked;t.nonstop=ns.checked;
     if(!t.from){LV.toast(T("Choose where you leave from.","Choisissez d’où vous partez.","Chwazi kote w ap pati."));var f=document.getElementById("tv-from");if(f)f.focus();return;}
     LV.clear(out);draw(out,t);}
+  function setTrip(a,b){if(a){t.from=a;LV.qs("input",fromP).value=label(a);}if(b){t.to=b;LV.qs("input",toP).value=label(b);}}
+  /* before any trip: what to do, and the routes she keeps a diary for, one press each */
+  function waiting(){LV.clear(out);out.appendChild(h("p.small.muted.tv-empty",{text:T("Choose where you leave from and where you are going, then press Compare fares.","Choisissez d’où vous partez et où vous allez, puis appuyez sur Comparer les tarifs.","Chwazi kote w ap pati ak kote w prale, epi peze Konpare pri yo.")}));
+    var keys=Object.keys(diaryAll()).filter(function(k){return /^[A-Z]{3}-([A-Z]{3}|ANY)$/.test(k)&&AIR&&AIR.by[k.slice(0,3)];});
+    if(keys.length)out.appendChild(h("div.tv-glance",null,[h("span.tv-l",{text:T("Your routes","Vos trajets","Wout ou yo")})].concat(keys.slice(0,8).map(function(k){var a=AIR.by[k.slice(0,3)],b=AIR.by[k.slice(4)]||null;
+      return UI.key(k.slice(0,3)+" → "+(b?k.slice(4):T("anywhere","n’importe où","nenpòt kote")),function(){setTrip(a,b);go();},"small",{"data-tip":label(a)+" → "+(b?label(b):T("anywhere","n’importe où","nenpòt kote"))});}))));}
   /* a trip asked for from a search or a link: filled in, and compared at once */
   airports().then(function(){var a=p.from&&(AIR.by[String(p.from).toUpperCase()]||find(p.from,1)[0]),b=p.to&&(AIR.by[String(p.to).toUpperCase()]||find(p.to,1)[0]);
-    if(a){t.from=a;LV.qs("input",fromP).value=label(a);}if(b){t.to=b;LV.qs("input",toP).value=label(b);}if(a)go();});};
+    setTrip(a,b);if(a)go();else waiting();});};
 function draw(out,t){var UI=LV.ui;
-  out.appendChild(h("section.card.tv-sec",null,[h("h2.h2",{text:T("Compare every airline's fares","Comparer les tarifs de toutes les compagnies","Konpare pri tout konpayi yo")}),
-    h("p.small.muted",{text:T("These engines show the fares of every airline for this trip and send you on to the airline (or, where you choose it, an agent) to book.","Ces moteurs montrent les tarifs de toutes les compagnies pour ce voyage et vous envoient vers la compagnie (ou, si vous le choisissez, une agence) pour réserver.","Motè sa yo montre pri tout konpayi pou vwayaj sa a epi voye w bò kote konpayi a (oswa yon ajans si w chwazi) pou rezève.")}),
-    h("div.tv-links",null,engines(t).map(function(e){return h("a.tv-link",{href:e[1],target:"_blank",rel:"noopener noreferrer","data-tip":e[2]},[h("b",{text:e[0]+" ↗"}),h("span",{text:e[2]})]);}))]));
-  var al=airlinesFor(t);if(al.length)out.appendChild(h("section.card.tv-sec",null,[h("h2.h2",{text:T("Book directly with the airline","Réserver directement auprès de la compagnie","Rezève dirèkteman ak konpayi a")}),
-    h("p.small.muted",{text:T("The airlines that call either end of your trip home. Booking with the airline itself keeps changes, refunds and help in one place.","Les compagnies basées à l’un ou l’autre bout de votre voyage. Réserver auprès de la compagnie garde modifications, remboursements et aide au même endroit.","Konpayi ki baze nan youn oswa lòt bout vwayaj ou. Rezève ak konpayi a menm kenbe chanjman, ranbousman ak èd nan yon sèl kote.")}),
-    h("div.tv-chips",null,al.map(function(a){return h("a.key.small",{href:a[2],target:"_blank",rel:"noopener noreferrer","data-tip":T("Open ","Ouvrir ","Louvri ")+a[1]+" ("+country(a[0])+")"},a[1]+" ↗");}))]));
-  var tr=trainsFor(t);if(tr.length)out.appendChild(h("section.card.tv-sec",null,[h("h2.h2",{text:T("Trains and coaches","Trains et cars","Tren ak bis")}),
-    h("div.tv-chips",null,tr.map(function(x){return h("a.key.small",{href:x[1],target:"_blank",rel:"noopener noreferrer"},x[0]+" ↗");}))]));
-  out.appendChild(h("section.card.tv-sec",null,[h("h2.h2",{text:T("When to book, and when to fly","Quand réserver, et quand voler","Ki lè pou rezève, ak ki lè pou vole")}),
-    h("ul.tv-adv",null,advice(t).map(function(s){return h("li",{text:s});})),
-    h("p.small.muted",null,[T("Averages from Google Flights' own data, published by Google; any one route can differ: ","Moyennes tirées des données de Google Flights, publiées par Google ; un trajet donné peut différer : ","Mwayèn ki soti nan done Google Flights, Google pibliye; yon wout ka diferan: ")].concat(SRC.map(function(s,i){return [i?" · ":"",h("a",{href:s[1],target:"_blank",rel:"noopener noreferrer",text:s[0]})];}).flat()))]));
+  out.appendChild(h("div.tv-glance",{id:"tv-glance"},glance(t).map(function(s){return h("span.tv-g",{text:s});})));
+  var al=airlinesFor(t),tr=trainsFor(t),P={},made={};
+  var tabs=h("div.tabs.tv-tabs",{role:"tablist","aria-label":T("Your trip","Votre voyage","Vwayaj ou")}),panes=h("div.tv-panes");out.appendChild(tabs);out.appendChild(panes);
+  TABS.forEach(function(x){var id=x[0];if((id==="airlines"&&!al.length)||(id==="trains"&&!tr.length)||(id==="weather"&&!(t.to&&LV.weather)))return;
+    tabs.appendChild(h("button.tab",{type:"button",role:"tab",id:"tv-tab-"+id,"aria-selected":"false","aria-controls":"tv-p-"+id,tabindex:"-1",on:{click:function(){show(id);}}},T(x[1][0],x[1][1],x[1][2])));
+    P[id]=h("section.card.tv-pane"+(id==="diary"?".tv-diary":""),{id:"tv-p-"+id,role:"tabpanel","aria-labelledby":"tv-tab-"+id,hidden:true});panes.appendChild(P[id]);});
+  function show(id){LV.qsa(".tab",tabs).forEach(function(b){var on=b.id==="tv-tab-"+id;b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1;});
+    Object.keys(P).forEach(function(k){P[k].hidden=k!==id;});
+    if(id==="weather"&&!made.weather){made.weather=1;LV.weather.show(P.weather,"weather in "+cityOf(t.to)+", "+country(t.to.cc),null);}}
+  /* the arrow keys move along the tabs, as they do in any tab strip */
+  tabs.addEventListener("keydown",function(e){var list=LV.qsa(".tab",tabs),i=list.indexOf(document.activeElement);if(i<0)return;
+    var j=e.key==="ArrowRight"?(i+1)%list.length:e.key==="ArrowLeft"?(i-1+list.length)%list.length:e.key==="Home"?0:e.key==="End"?list.length-1:-1;
+    if(j<0)return;e.preventDefault();list[j].focus();list[j].click();});
+  /* Fares: the trusted engines, each opened at the very trip */
+  P.fares.appendChild(h("div.tv-links",null,engines(t).map(function(e){return h("a.tv-link",{href:e[1],target:"_blank",rel:"noopener noreferrer","data-tip":e[2]},[h("b",{text:e[0]+" ↗"}),h("span",{text:e[3]})]);})));
+  P.fares.appendChild(h("p.small.muted.tv-fine",{text:T("Each opens your trip with every airline's fares on it. Live prices inside Clavis need a fare data source, so Clavis shows none it has not seen.","Chacun ouvre votre voyage avec les tarifs de toutes les compagnies. Les prix en direct dans Clavis demandent une source de données ; Clavis n’en montre aucun qu’il n’a pas vu.","Chak louvri vwayaj ou ak pri tout konpayi yo. Pri an dirèk nan Clavis bezwen yon sous done; Clavis pa montre okenn li pa wè.")}));
+  if(P.airlines){P.airlines.appendChild(h("p.small.muted.tv-fine",{text:T("The airlines that call either end of your trip home. Booking with the airline itself keeps changes, refunds and help in one place.","Les compagnies basées à l’un ou l’autre bout de votre voyage. Réserver auprès de la compagnie garde modifications, remboursements et aide au même endroit.","Konpayi ki baze nan youn oswa lòt bout vwayaj ou. Rezève ak konpayi a menm kenbe chanjman, ranbousman ak èd nan yon sèl kote.")}));
+    P.airlines.appendChild(h("div.tv-chips",null,al.map(function(a){return h("a.key.small",{href:a[2],target:"_blank",rel:"noopener noreferrer","data-tip":T("Open ","Ouvrir ","Louvri ")+a[1]+" ("+country(a[0])+")"},a[1]+" ↗");})));}
+  if(P.trains){P.trains.appendChild(h("p.small.muted.tv-fine",{text:T("Trains and coaches, booked with the operators themselves.","Trains et cars, réservés auprès des transporteurs eux-mêmes.","Tren ak bis, rezève ak konpayi yo menm.")}));
+    P.trains.appendChild(h("div.tv-chips",null,tr.map(function(x){return h("a.key.small",{href:x[1],target:"_blank",rel:"noopener noreferrer"},x[0]+" ↗");})));}
+  P.when.appendChild(h("ul.tv-adv",null,advice(t).map(function(s){return h("li",{text:s});})));
+  P.when.appendChild(h("p.small.muted.tv-fine",null,[T("Averages from Google Flights' own data, published by Google; any one route can differ: ","Moyennes tirées des données de Google Flights, publiées par Google ; un trajet donné peut différer : ","Mwayèn ki soti nan done Google Flights, Google pibliye; yon wout ka diferan: ")].concat(SRC.map(function(s,i){return [i?" · ":"",h("a",{href:s[1],target:"_blank",rel:"noopener noreferrer",text:s[0]})];}).flat())));
   /* the diary */
-  var k=routeKey(t),sec=h("section.card.tv-sec.tv-diary");out.appendChild(sec);
+  var k=routeKey(t),sec=P.diary,all=false;
   function redraw(){LV.clear(sec);var list=diary(k);
-    sec.appendChild(h("h2.h2",{text:T("Your fare diary for ","Votre carnet de tarifs pour ","Kaye pri ou pou ")+label(t.from)+" → "+(t.to?label(t.to):T("anywhere","n’importe où","nenpòt kote"))}));
-    sec.appendChild(h("p.small.muted",{text:T("Note each fare you see (on an engine or the airline's site). Clavis keeps them on this device, judges each new one against the others, and shows where your fares have been cheapest.","Notez chaque tarif que vous voyez (sur un moteur ou le site de la compagnie). Clavis les garde sur cet appareil, juge chaque nouveau tarif par rapport aux autres et montre où vos tarifs ont été les plus bas.","Note chak pri ou wè (sou yon motè oswa sit konpayi a). Clavis kenbe yo sou aparèy sa a, jije chak nouvo pri parapò ak lòt yo, epi montre kote pri ou yo te pi ba.")}));
+    sec.appendChild(h("p.small.muted.tv-fine",{text:T("Note each fare you see for ","Notez chaque tarif que vous voyez pour ","Note chak pri ou wè pou ")+label(t.from)+" → "+(t.to?label(t.to):T("anywhere","n’importe où","nenpòt kote"))+T(". Clavis keeps them on this device and judges each new one against the others.",". Clavis les garde sur cet appareil et juge chaque nouveau tarif par rapport aux autres.",". Clavis kenbe yo sou aparèy sa a epi jije chak nouvo pri parapò ak lòt yo.")}));
     var price=h("input.field",{id:"tv-price",type:"number",min:"0",step:"0.01",placeholder:T("Price","Prix","Pri")}),cur=h("input.field",{id:"tv-cur",type:"text",maxlength:"3",value:(list[list.length-1]||{}).cur||(LV.lang()==="en"&&/US/.test(navigator.language||"")?"USD":"EUR")});
     var who=h("input.field",{id:"tv-who",type:"text",placeholder:T("Airline","Compagnie","Konpayi")}),where=h("input.field",{id:"tv-where",type:"text",placeholder:T("Seen on","Vu sur","Wè sou")});
     sec.appendChild(h("div.tv-note",null,[price,cur,who,where,UI.key(T("Note this fare","Noter ce tarif","Note pri sa a"),function(){var pr=parseFloat(price.value);if(!(pr>0)){price.focus();return;}
@@ -210,13 +242,14 @@ function draw(out,t){var UI=LV.ui;
       if(pt.ahead)lines.push(T("Cheapest when seen ","Le moins cher quand vu ","Pi bon mache lè w wè l ")+pt.ahead.best+" ("+pt.ahead.save+"% "+T("below ","sous ","pi ba pase ")+pt.ahead.worst+")");
       if(pt.month)lines.push(T("Cheapest month to travel by your fares: ","Mois le moins cher pour voyager d’après vos tarifs : ","Mwa ki pi bon mache pou vwayaje dapre pri ou yo: ")+pt.month.best+" ("+pt.month.save+"% "+T("below ","sous ","pi ba pase ")+pt.month.worst+")");
       if(lines.length)sec.appendChild(h("ul.tv-adv",null,lines.map(function(s){return h("li",{text:s});})));}
-    sec.appendChild(h("ol.tv-list",null,list.slice().reverse().slice(0,30).map(function(e){var vd=verdict(list,e);
+    var latest=list.slice().reverse(),shown=all?latest:latest.slice(0,6);
+    sec.appendChild(h("ol.tv-list",null,shown.map(function(e){var vd=verdict(list,e);
       return h("li",null,[h("b",{text:e.price+" "+e.cur}),h("span",{text:" · "+[e.airline,e.site,e.dep&&(T("leaving ","départ ","depa ")+e.dep),UI.when(e.at)].filter(Boolean).join(" · ")}),
         vd?h("span.badge."+(vd==="low"?"high":vd==="high"?"low":"medium"),{text:{low:T("low","bas","ba"),typical:T("typical","habituel","nòmal"),high:T("high","élevé","wo")}[vd]}):null,
-        UI.key("×",function(){drop(k,e.at);redraw();},"tiny ghost",{"aria-label":T("Remove this fare","Retirer ce tarif","Retire pri sa a")})]);})));}
+        UI.key("×",function(){drop(k,e.at);redraw();},"tiny ghost",{"aria-label":T("Remove this fare","Retirer ce tarif","Retire pri sa a")})]);})));
+    if(latest.length>6)sec.appendChild(UI.key(all?T("Show the latest six","Voir les six derniers","Montre sis dènye yo"):T("Show all "+latest.length,"Voir les "+latest.length,"Montre tout "+latest.length),function(){all=!all;redraw();},"small ghost tv-more"));}
   redraw();
-  /* the weather where you are going */
-  if(t.to&&LV.weather){var w=h("div.tv-wx");out.appendChild(w);LV.weather.show(w,"weather in "+cityOf(t.to)+", "+country(t.to.cc),null);}}
+  show("fares");}
 
 /* which searches ask for a trip, and from and to where */
 var TRIP=[/^(?:cheap(?:est)?\s+)?(?:flights?|fares?|plane tickets?|trains?|vols?|billets? d['’]avion|tren|vòl)\s+(?:from|de|depuis|soti)\s+(.+?)\s+(?:to|à|a|pour|vers|rive|nan)\s+(.+?)\??$/i,

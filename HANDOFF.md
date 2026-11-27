@@ -154,8 +154,19 @@ STATE
   Build 116's Windows run failed once in "Open at the size it was closed at" (the app opened, and its test thread never logged its
   resize; the same test passed on 115 and 117). In the source since then, carried at the next build: platforms/desktop/app.py's
   test close has a watchdog that writes where every thread waits into the log the workflow prints, if it ever stalls again.
+- Build 118 (27 November), my words: "The page still looks too tanned and needs to be made lighter, please remove the deep tan shade
+  off the Clavis app on Day mode" and, of Travel, "it is too much all at once and makes the page too long. I don't want to keep
+  scrolling". The lighter day (src/clavis.css, the build 118 sections): the keys, chips and cards stand on a light pearl edge that takes
+  a breath of the Day colour (it was a deep tan, #cbb486); shadows and hairlines are a neutral grey (--fam 32,30,28, was brown); no
+  tan glow at the foot of the page; Gilt is lighter and its results' titles are onyx; the line that keeps what you came for is a pale
+  wash; the index card's top rule (a faded red, which read as peach) and the search's ring take the Day colour. Dusk and Night as
+  they were. Travel on one screen (src/travel.js): the trip in two short lines, the timing at a glance in one line, then tabs, one
+  at a time (Fares, Airlines, Trains, When to book, Fare diary, Weather); every comparison opens on Fares; the routes with a diary
+  are offered before a trip; the diary shows its latest six fares with "Show all". The Colourways page
+  (https://claude.ai/artifact/HTJ9fttzMkGYwTDMdffUmF) was re-photographed on 118, Travel included, its pictures built into the page.
+  Tests: t_smoke 158/158 (the page fits 1440x900 with no scrolling; one panel at a time; no deep tan edge), t_lang all passed.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
-  1. My choice of Day colour and Night colour (build 113's previews): make the pair the default.
+  1. My choice of Day colour and Night colour (the Colourways page, re-photographed on build 118): make the pair the default.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
      coin plate), not the catalogue cabinet ("primitive", "childish"). Its drawing is in no repository: ask me for a picture of it.
   3. Ingenium's sign-in and sign-out, in full parity (modules/r197.js: AES-GCM under a random data key wrapped by the password and a
@@ -185,7 +196,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
 - python3 -I tools/seal_concepts.py OUT -> the seal options (A, B, C and today's), each with its small mark
 - python3 -m http.server 8151, then node tests/t_smoke.js http://127.0.0.1:8151/clavis.html OUT_DIR
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 117.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 118.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

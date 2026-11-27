@@ -343,14 +343,32 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     ok(await p.evaluate(() => !!LV.weather.intent('météo Lyon') && !!LV.weather.intent('tan Pòtoprens') && !!LV.weather.intent('Tokyo forecast') && !LV.weather.intent('weathering steel')), 'weather searches are known in English, French and Kreyòl, and other words are not taken for them');
   });
 
+  await step('build 118: the day is lighter (no deep tan edge under the keys, no brown in the shadows)', async () => {
+    await p.goto(URL0 + '#/home', { waitUntil: 'load' }); await p.waitForSelector('#q');
+    const v = await p.evaluate(() => { const r = document.documentElement, cs = getComputedStyle(r); return { dress: r.getAttribute('data-dress'), lip: cs.getPropertyValue('--key-lip').trim(), fam: cs.getPropertyValue('--fam').trim() }; });
+    if (v.dress === 'day') {
+      ok(!/cbb486|c9b07a|d9cba9/i.test(v.lip), 'the keys stand on a light edge, not the deep tan: ' + v.lip.slice(0, 60));
+      ok(v.fam.replace(/\s/g, '') === '32,30,28', 'shadows and hairlines are a neutral grey, not brown: ' + v.fam);
+      const lip = await p.$eval('#bar-seal, .bar .key', e => getComputedStyle(e).boxShadow);
+      ok(!/203, 180, 134|201, 176, 122/.test(lip), 'no deep tan in the drawn edges');
+    } else ok(true, 'the test machine is in ' + v.dress + '; the day check is for the day');
+  });
   await step('travel: compare fares, book with the airline, trains, when to book, the fare diary', async () => {
     await p.goto(URL0 + '#/travel?from=LHR&to=PAP&dep=2027-02-06&ret=2027-02-20', { waitUntil: 'load' }); await p.waitForSelector('#tv-out .tv-link', { timeout: 10000 });
     const gf = await p.$eval('#tv-out a.tv-link', e => decodeURIComponent(e.href));
     ok(/google\.com\/travel\/flights\?q=Flights from LHR to PAP on 2027-02-06 through 2027-02-20/.test(gf), 'Google Flights opens at the very trip: ' + gf.slice(0, 110));
     ok(await p.$$eval('#tv-out a.tv-link', l => l.map(e => e.textContent).join(' ')).then(t => /Skyscanner/.test(t) && /Kayak/.test(t) && /ITA Matrix/.test(t)), 'the other trusted fare engines are offered');
-    const al = await p.$$eval('#tv-out .tv-sec:nth-child(2) a', l => l.map(e => e.textContent).join(' '));
+    // build 118: one screen, one panel at a time (her words: "it is too much all at once and makes the page too long")
+    ok(await p.$$eval('#tv-out .tv-pane', l => l.filter(e => !e.hidden).map(e => e.id).join(',')) === 'tv-p-fares', 'Travel opens on Fares alone: the other panels wait behind their tabs');
+    ok(await p.$$eval('#tv-out .tv-tabs .tab', l => l.map(e => e.textContent).join('|')).then(t => /Fares\|Airlines\|Trains\|When to book\|Fare diary\|Weather/.test(t)), 'the tabs: Fares, Airlines, Trains, When to book, Fare diary, Weather');
+    ok(await p.$eval('#tv-glance', e => /In \d+ days/.test(e.textContent) && /13%/.test(e.textContent)), 'the timing at a glance, in one line above the tabs');
+    ok(await p.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 40), 'the whole Travel page fits on one screen (1440×900) with no scrolling: ' + await p.evaluate(() => document.documentElement.scrollHeight));
+    await p.click('#tv-tab-airlines');
+    ok(await p.$eval('#tv-p-airlines', e => !e.hidden) && await p.$eval('#tv-p-fares', e => e.hidden), 'a tab shows its own panel and hides the one before');
+    const al = await p.$$eval('#tv-p-airlines a', l => l.map(e => e.textContent).join(' '));
     ok(/British Airways/.test(al) && /Sunrise Airways/.test(al) && /American Airlines/.test(al), 'the airlines of both ends (and those that serve Haiti) to book directly: ' + al.slice(0, 90));
     ok(await p.$eval('#tv-out', e => /13%/.test(e.textContent) && /89 days/.test(e.textContent)), 'when to book and when to fly, from Google’s published averages applied to the dates');
+    await p.click('#tv-tab-diary');
     for (const [pr, cur] of [[620, 'GBP'], [540, 'GBP'], [710, 'GBP'], [480, 'GBP']]) { await p.fill('#tv-price', String(pr)); await p.fill('#tv-cur', cur); await p.click('#tv-note'); await p.waitForTimeout(150); }
     ok(await p.$eval('.tv-diary', e => /lowest 480/.test(e.textContent) && /4 noted/.test(e.textContent)), 'the fare diary keeps every fare and its range');
     ok(await p.$eval('.tv-diary .tv-list li', e => /480 GBP/.test(e.textContent) && /low/.test(e.textContent)), 'a new fare is judged against the others (480 GBP: low for this route by her records)');

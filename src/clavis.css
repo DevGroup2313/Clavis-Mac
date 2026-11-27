@@ -1141,7 +1141,7 @@ html[data-motion="still"] .sticky-note:hover,html[data-motion="still"] .sn-row:h
    plain labels and in the results' titles; a gilt hairline and a warm tan glow at the foot of the page weave the gold back through it.
    By night the tan comes into the second ink and the hairlines, and the gold stays the keys' own; Midnight and Aubergine lay the onyx in
    a blue or a plum dark. */
-html[data-dress="day"]{--t1:#f6efdf;--t2:#ecdfc2;--t3:#c3a46a;--t-ink:#6a4d16}
+html[data-dress="day"]{--t1:#fbf8f0;--t2:#f3ecdc;--t3:#c8ab70;--t-ink:#24232a}  /* Gilt, lightened in build 118: its titles in onyx, not brown */
 html[data-dress="day"][data-tint-day="lapis"]{--t1:#e9f0fa;--t2:#d4e1f3;--t3:#7f9cc8;--t-ink:#2f4c7a;--mark:rgba(127,156,200,.28)}
 html[data-dress="day"][data-tint-day="lavender"]{--t1:#efeafa;--t2:#ddd3f2;--t3:#9a88c8;--t-ink:#4b3c7e;--mark:rgba(154,136,200,.26)}
 html[data-dress="day"][data-tint-day="wisteria"]{--t1:#f5ecf6;--t2:#e8d6ea;--t3:#b48cbb;--t-ink:#61386a;--mark:rgba(180,140,187,.26)}
@@ -1242,3 +1242,70 @@ html[data-dress="night"] .wx-temp{color:var(--ink)}
 .tv-list{margin:0;padding-left:1.2rem;display:grid;gap:.3rem;font-size:.88rem}.tv-list li{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
 .tv-sug li.tv-near{cursor:default;font:600 .68rem/1.2 var(--caps);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink);padding:.6rem .6rem .25rem}
 .tv-sug li.tv-near:hover{background:none}
+
+/* ============ build 118: a lighter day ============
+   Her words (27 November 2026): "The page still looks too tanned and needs to be made lighter, please remove the deep tan shade off the
+   Clavis app on Day mode." The deep tan was the edge every key, chip and card stands on (#cbb486 on the Ivory paper), the warm brown in
+   every shadow and hairline, the gilt glow at the foot of the page and Gilt's tan wash. By day now the keys stand on a light pearl edge
+   that takes a breath of the chosen Day colour; shadows and hairlines are a quiet neutral grey; the page is clean ivory, with the chosen
+   colour's light at its upper edges and nothing tan at its foot. The onyx keys, the seal's gold and the fine gilt line round each key
+   stay. Dusk and Night are as they were. */
+html[data-dress="day"],html[data-dress="day"][data-paper]{
+  --fam:32,30,28;--hair:rgba(32,30,28,.09);--hair-2:rgba(32,30,28,.15);
+  --key-lip:#dedbd4;--key-line:rgba(176,146,84,.24);
+  --key-face:linear-gradient(180deg,#ffffff 0%,#fefefc 52%,#f6f5f1 100%);
+  --key-in:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 3px rgba(60,56,50,.04);
+  --track:#f2f1ed;--wall:#e4e2dc;--gold-soft:rgba(184,134,47,.09)}
+@supports (color:color-mix(in srgb,red,blue)){
+  html[data-dress="day"],html[data-dress="day"][data-paper]{--key-lip:color-mix(in srgb,var(--t2) 40%,#dcd9d2 60%)}
+  html[data-dress="day"] body,html[data-dress="day"][data-paper] body{background:
+    radial-gradient(1400px 640px at -6% -16%,color-mix(in srgb,var(--t2) 62%,transparent),rgba(255,255,255,0) 58%),
+    radial-gradient(1100px 560px at 106% -10%,color-mix(in srgb,var(--t1) 85%,transparent),rgba(255,255,255,0) 56%),var(--bg)}
+}
+html[data-dress="day"] .bar{background-image:linear-gradient(90deg,transparent,rgba(184,134,47,.3) 30%,rgba(184,134,47,.3) 70%,transparent)}
+html[data-dress="day"] .key.gold{--key-lip:#e9dfc6;background:linear-gradient(180deg,#fffdf7,#f9f3e5);border-color:rgba(184,134,47,.3)}
+html[data-dress="day"] .dfront .plate{background:linear-gradient(180deg,#fcf8ee,#f3e9d2);border-color:rgba(176,146,84,.36);box-shadow:0 2px 0 #e2d5b5,inset 0 1px 0 rgba(255,255,255,.8)}
+html[data-dress="day"] .icard.deep .acts .key:hover{box-shadow:0 2px 0 var(--key-lip),0 6px 10px -6px rgba(var(--fam),.3)}
+html[data-dress="day"] .tc-el[data-tc-app="clavis"]{--tc-fam:32,30,28;--tc-wall:#e4e2dc;--tc-rim:rgba(32,30,28,.09);--tc-line:rgba(32,30,28,.08);--tc-menu-hover:#f4f3ef}
+
+/* ============ build 118: Travel on one screen (src/travel.js) ============ */
+.travel{max-width:1040px}
+.tv-top{display:grid;gap:.15rem}
+.travel .tv-top .h1{font-size:clamp(1.55rem,2.9vw,2.1rem);margin:.1rem 0 0;text-wrap:balance}
+.tv-lede{margin:.1rem 0 0;max-width:78ch}
+.tv-form{gap:.6rem;margin:.7rem 0 .8rem;padding:.85rem 1rem .8rem}
+.tv-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1.5fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,.6fr) minmax(0,.95fr);gap:.5rem .6rem}
+@media (max-width:1000px){.tv-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tv-grid .tv-wide{grid-column:span 2}}
+@media (max-width:620px){.tv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-grid .tv-wide{grid-column:1 / -1}}
+.tv-l{font-size:.72rem;letter-spacing:.02em}
+.tv-opts{font-size:.85rem;gap:.4rem 1.1rem}
+.tv-out{gap:.5rem}
+.tv-empty{margin:.2rem 0 0}
+.tv-glance{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.tv-g{display:inline-flex;align-items:center;padding:.28rem .7rem;border-radius:999px;font-size:.8rem;font-weight:600;color:var(--t-ink,var(--ink-2));
+  background:var(--paper-2);box-shadow:0 0 0 1px var(--hair)}
+@supports (color:color-mix(in srgb,red,blue)){.tv-g{background:color-mix(in srgb,var(--paper) 68%,var(--t1,var(--paper-2)) 32%)}}
+html[data-dress="night"] .tv-g{color:var(--ink-2);background:rgba(214,190,140,.08)}
+.tv-tabs{margin-top:0}
+.tv-pane{display:grid;gap:.6rem;padding:.9rem 1rem}
+.tv-pane .tv-links{grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:.5rem}
+.tv-pane .tv-link{padding:.6rem .75rem;gap:.12rem}
+.tv-pane .tv-link span{font-size:.76rem}
+.tv-fine{margin:0}
+.tv-more{justify-self:start}
+.tv-pane .answer.wx{box-shadow:none;padding:0}
+/* the index card's top rule was a faded red (an index card's own), which reads as the peach she asked to be rid of ("remove that awful
+   red-ish peach-like colour"): by day it is a line of the Day colour; the search's ring, when it is being typed in, is the Day colour too */
+html[data-dress="day"] .icard .rl{background:linear-gradient(90deg,rgba(184,134,47,.32),rgba(184,134,47,.08))}
+html[data-dress="day"] .icard.deep .acts{border-top-color:rgba(184,134,47,.16)}
+@supports (color:color-mix(in srgb,red,blue)){
+  html[data-dress="day"] .icard .rl{background:linear-gradient(90deg,color-mix(in srgb,var(--t3) 62%,transparent),color-mix(in srgb,var(--t3) 14%,transparent))}
+  html[data-dress="day"] .icard.deep .acts{border-top-color:color-mix(in srgb,var(--t3) 30%,transparent)}
+  html[data-dress="day"] .qbox:focus-within{border-color:color-mix(in srgb,var(--t3) 80%,transparent);box-shadow:0 0 0 3.5px color-mix(in srgb,var(--t3) 20%,transparent),0 10px 28px -16px rgba(var(--fam),.4)}
+  html[data-dress="day"] .rhead .qbox:focus-within{box-shadow:0 3px 0 var(--key-lip),0 0 0 3.5px color-mix(in srgb,var(--t3) 20%,transparent),0 10px 24px -14px rgba(var(--fam),.4)}
+  html[data-dress="day"] .dfront .qbox:focus-within{border-color:color-mix(in srgb,var(--t3) 80%,transparent);box-shadow:inset 0 2px 5px rgba(var(--fam),.13),0 0 0 3px color-mix(in srgb,var(--t3) 20%,transparent)}
+  html[data-dress="day"][data-depth="flat"] .qbox:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--t3) 20%,transparent)}
+}
+/* the line that keeps what you came for: a pale wash of the Day colour, no gold mixed into it */
+html[data-dress="day"] .intent{background:linear-gradient(90deg,var(--t1),var(--paper))}
+html[data-dress="day"][data-tint-day="gilt"]{--mark:rgba(216,176,92,.2)}
