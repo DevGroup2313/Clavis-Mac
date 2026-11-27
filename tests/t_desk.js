@@ -1,0 +1,96 @@
+/* Clavis build 130: the Desk. Her words (26-27 November 2026): "Scriba (its functions, floating windows, side emoji keys, its key and
+   symbol), Tabula and the family's other mini apps inside Clavis"; "I want the Scriba and Tabula additions and the other app requests".
+   node tests/t_desk.js URL OUT_DIR */
+const { chromium } = require('playwright');
+const mock = require('./mock');
+const url = process.argv[2] || 'http://127.0.0.1:8151/clavis.html', out = process.argv[3] || '.';
+let pass = 0, fail = 0;
+function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++; console.log('  FAIL ' + m); } }
+(async () => {
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: 1400, height: 900 }, acceptDownloads: true });
+  await mock.install(ctx);
+  await ctx.addInitScript(() => { try { if (!localStorage.getItem('clavis_settings')) localStorage.setItem('clavis_settings', JSON.stringify({ door: false })); } catch (e) {} });
+  const p = await ctx.newPage(); const errs = [];
+  p.on('pageerror', e => errs.push('page: ' + String(e)));
+  p.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_|Failed to load resource|net::/.test(m.text())) errs.push('console: ' + m.text().slice(0, 160)); });
+  await p.goto(url + (url.includes('?') ? '&' : '?') + 'nosw');
+  await p.waitForFunction(() => window.__cvReady === true, null, { timeout: 30000 });
+  const app = w => p.frames().find(f => { try { return f.parentFrame() && f.name() === '' && f.url() === 'about:srcdoc' && f._cvApp === w; } catch (e) { return false; } });
+  async function frameOf(sel) { const h = await p.waitForSelector(sel, { timeout: 30000 }); return await h.contentFrame(); }
+
+  // the Menu holds the four apps
+  await p.click('#bar-menu'); await p.waitForSelector('.sheet .mn');
+  const rows = await p.$$eval('.sheet .mn .mn-row b', l => l.map(e => e.textContent).join('|'));
+  ok(/Tabula\|Abacus\|Imago\|Scriba/.test(rows), 'the Menu holds the apps: ' + rows);
+  await p.screenshot({ path: out + '/desk-menu.png' });
+  // Tabula, whole, on the Desk
+  await p.click('#mn-tabula');
+  const tf = await frameOf('#cv-desk iframe[data-app="tabula"]');
+  await tf.waitForLoadState('load'); await p.waitForTimeout(1500);
+  const t = await tf.evaluate(() => ({ safe: !!(window.IngSafe && window.IngSafe.html), editor: !!document.getElementById('editor'), lang: window.__APP_LANG__, host: !!window.__CV_HOST,
+    title: document.title }));
+  ok(t.safe && t.editor && t.host, 'Tabula opens whole on the Desk, its editor there and the sanitiser first in its frame (' + JSON.stringify(t) + ')');
+  ok(await p.evaluate(() => document.getElementById('cv-desk').classList.contains('on') && document.getElementById('cv-deskbar').classList.contains('on')), 'the Desk and its pill are shown');
+  ok(await p.$$eval('#cv-deskbar button[data-tab]', l => l.map(e => e.textContent).join('|')).then(s => /Clavis/.test(s) && /Tabula/.test(s)), 'the pill: Clavis, then Tabula');
+  await p.screenshot({ path: out + '/desk-tabula.png' });
+  // a few words, kept by Tabula's own autosave, survive the float into a window
+  await tf.evaluate(() => { const ed = document.getElementById('editor'); ed.focus(); ed.innerHTML = '<p>The astrolabe finds the hour.</p>'; ed.dispatchEvent(new Event('input', { bubbles: true })); });
+  await p.waitForTimeout(2600);
+  ok(await p.isVisible('#fab-float'), 'the ↗ key stands above the side column while an app is open');
+  await p.click('#fab-float');
+  const ff = await frameOf('.cv-fw iframe[data-app="tabula"]'); await ff.waitForLoadState('load'); await p.waitForTimeout(1800);
+  const kept = await ff.evaluate(() => (document.getElementById('editor') || {}).textContent || '');
+  ok(/astrolabe finds the hour/.test(kept), 'floated into a window, Tabula still holds what was written (' + kept.slice(0, 50) + ')');
+  ok(!(await p.evaluate(() => document.getElementById('cv-desk').classList.contains('on'))), 'the Desk steps aside for the window');
+  await p.screenshot({ path: out + '/desk-window.png' });
+  // fold, bring back, fill, back to the Desk
+  await p.click('.cv-fw [data-k="fold"]');
+  ok(await p.evaluate(() => document.querySelector('.cv-fw').classList.contains('folded')) && await p.$eval('#cv-deskbar button[data-tab="tabula"]', e => e.classList.contains('folded')), 'folded away, its tab stays on the pill, hollow');
+  await p.click('#cv-deskbar button[data-tab="tabula"]');
+  ok(!(await p.evaluate(() => document.querySelector('.cv-fw').classList.contains('folded'))), 'its tab brings it back');
+  await p.click('.cv-fw [data-k="fill"]');
+  ok(await p.evaluate(() => { const r = document.querySelector('.cv-fw').getBoundingClientRect(); return r.width > innerWidth - 30 && r.height > innerHeight - 30; }), 'it fills the screen, and the same key brings it back');
+  await p.click('.cv-fw [data-k="fill"]');
+  // moved by its bar
+  const r0 = await p.$eval('.cv-fw', e => e.getBoundingClientRect().left); const bar = await (await p.$('.cv-fw-title')).boundingBox();
+  await p.mouse.move(bar.x + 20, bar.y + 8); await p.mouse.down(); await p.mouse.move(bar.x - 120, bar.y + 40, { steps: 6 }); await p.mouse.up();
+  ok(Math.abs((await p.$eval('.cv-fw', e => e.getBoundingClientRect().left)) - r0) > 80, 'it moves by its bar');
+  await p.click('.cv-fw [data-k="desk"]');
+  await p.waitForSelector('#cv-desk iframe[data-app="tabula"]'); ok(!(await p.$('.cv-fw')), 'back to the Desk, full width, the window closed');
+  // the Desk's own way back to Clavis
+  await p.click('#cv-deskbar button[data-tab="__desk"]');
+  ok(!(await p.evaluate(() => document.getElementById('cv-desk').classList.contains('on'))), 'the pill’s Clavis brings Clavis back, Tabula kept open on the pill');
+  // a document handed to Tabula, as Fontes hands its bibliography (Carpe Diem's tabula_incoming)
+  await p.click('#cv-deskbar button.x[data-tabx="tabula"]');
+  await p.evaluate(() => localStorage.setItem('tabula_incoming', JSON.stringify({ title: 'Sources', html: '<h2>Bibliography</h2><p>Shannon, C. E. (1948). A Mathematical Theory of Communication.</p>' })));
+  await p.evaluate(() => LV.desk.open('tabula'));
+  const tf2 = await frameOf('#cv-desk iframe[data-app="tabula"]'); await tf2.waitForLoadState('load'); await p.waitForTimeout(1500);
+  ok(/Mathematical Theory of Communication/.test(await tf2.evaluate(() => (document.getElementById('editor') || {}).textContent || '')), 'what is sent to Tabula arrives in it (the bibliography from Fontes)');
+  // a file saved from an app goes out as a file
+  const dl = p.waitForEvent('download', { timeout: 8000 }).catch(() => null);
+  await tf2.evaluate(() => parent.postMessage({ kind: 'carpe-save', name: 'essay.txt', mime: 'text/plain', bytes: new TextEncoder().encode('Clavis').buffer }, '*'));
+  const d = await dl; ok(d && d.suggestedFilename() === 'essay.txt', 'a file saved from an app is handed out as a file (' + (d && d.suggestedFilename()) + ')');
+  // day and night follow Clavis
+  await p.evaluate(() => LV.set('dress', 'night')); await p.waitForTimeout(500);
+  ok(await tf2.evaluate(() => document.documentElement.classList.contains('cd-dark')), 'by night the app wears its night');
+  await p.evaluate(() => LV.set('dress', 'day')); await p.waitForTimeout(300);
+  // Abacus, Imago and Scriba open whole too
+  for (const [w, probe] of [['abacus', '#docTitle'], ['slides', '#deckTitle'], ['scriba', 'body']]) {
+    await p.evaluate(x => LV.desk.open(x), w);
+    const f = await frameOf('#cv-desk iframe[data-app="' + w + '"]'); await f.waitForLoadState('load'); await p.waitForTimeout(1200);
+    const has = await f.evaluate(s => !!document.querySelector(s) && !!(window.IngSafe && window.IngSafe.html), probe);
+    ok(has, (w === 'slides' ? 'Imago' : w[0].toUpperCase() + w.slice(1)) + ' opens whole, with the sanitiser');
+    await p.screenshot({ path: out + '/desk-' + w + '.png' });
+  }
+  ok(await p.$$eval('#cv-deskbar button[data-tab]', l => l.length) >= 4, 'each open app keeps its tab on the pill');
+  // Scriba's own key and symbol on the side column
+  await p.click('#cv-deskbar button[data-tab="__desk"]'); await p.waitForTimeout(300);
+  ok(await p.isVisible('#fab-scriba') && /🎤/.test(await p.$eval('#fab-scriba', e => e.textContent)), 'Scriba’s 🎤 key stands on the side column');
+  await p.click('#fab-scriba'); await p.waitForTimeout(500);
+  ok(await p.evaluate(() => LV.desk.state().active === 'scriba' && LV.desk.state().shown), 'and opens Scriba');
+  ok(errs.length === 0, 'no script errors' + (errs.length ? ': ' + errs.slice(0, 4).join(' | ') : ''));
+  await b.close();
+  console.log(`\n${pass} passed, ${fail} failed`);
+  process.exit(fail ? 1 : 0);
+})();

@@ -10,7 +10,7 @@ fs.mkdirSync(OUT, { recursive: true });
 let pass = 0, fail = 0; const errors = [];
 function ok(cond, what) { if (cond) { pass++; console.log('  ✓ ' + what); } else { fail++; console.log('  ✗ ' + what); } }
 let PAGE = null;
-async function step(name, fn) { console.log('• ' + name); try { await fn(); } catch (e) { fail++; console.log('  ✗ ' + name + ' threw: ' + (e && e.message || e).split('\n')[0]);
+async function step(name, fn) { console.log('• ' + name); try { await fn(); } catch (e) { fail++; console.log('  ✗ ' + name + ' threw: ' + (e && e.message || e).split('\n')[0]); if (process.env.SMOKE_FULL) console.log(String(e && e.message || e).split('\n').slice(0, 16).join('\n'));
   /* what stood on the page when the step failed, to find the cause quickly */
   try { if (PAGE) console.log('      state: ' + JSON.stringify(await PAGE.evaluate(() => ({ mode: LV.S.mode, hash: location.hash, q: !!document.querySelector('.home #q'), online: LV.online(),
     open: ['.sheet', '.veil', '#door', '.fontes-room', '.sticky-panel-back', '.sticky-card-menu-back', '#cd-em-menu', '.dd-menu', '.tour-card', '#nudge', '#clep-guard'].filter(s => document.querySelector(s)) })))); } catch (x) {} } }
@@ -58,7 +58,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     ok(/#net:1/.test(vis) && /#bar-menu:1/.test(vis) && /#bar-library:0/.test(vis) && /#bar-travel:0/.test(vis) && /#bar-display:0/.test(vis), 'only Online, the fold key and the Menu stand on it (' + vis + ')');
     await p.click('#bar-menu'); await p.waitForSelector('.sheet .mn');
     const rows = await p.$$eval('.sheet .mn .mn-row b', l => l.map(e => e.textContent).join('|'));
-    ok(rows === 'Display and settings|Your library|Fontes|Travel|History|Guided tour|About Clavis', 'the Menu holds every room, Display and settings first: ' + rows);
+    ok(rows === 'Display and settings|Your library|Fontes|Travel|History|Tabula|Abacus|Imago|Scriba|Guided tour|About Clavis', 'the Menu holds every room and the Desk’s apps, Display and settings first: ' + rows);
     await shot('26-menu');
     await p.click('#mn-travel'); await p.waitForSelector('#tv-out', { timeout: 6000 });
     ok(true, 'the Menu’s Travel opens Travel');
@@ -276,10 +276,10 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
   await step('build 104: the side column, Schedae, the right-press menu, Clavis’s own lists, Fontes', async () => {
     await p.goto(URL0 + '#/home', { waitUntil: 'load' }); await p.waitForSelector('#fab-notes');
     /* the side column, as Carpe Diem measures it: crisp glyphs with nothing round them, the lowest 52 px above the foot */
-    const col = await p.evaluate(() => { const ids = ['fab-bell', 'fab-quiet', 'fab-thought', 'fab-dress', 'fab-clock', 'fab-notes'];
+    const col = await p.evaluate(() => { const ids = ['fab-bell', 'fab-quiet', 'fab-thought', 'fab-dress', 'fab-clock', 'fab-notes', 'fab-scriba'];  /* build 130: Scriba's 🎤 is the lowest */
       return ids.map(id => { const e = document.getElementById(id), r = e.getBoundingClientRect(), cs = getComputedStyle(e), g = getComputedStyle(e.querySelector('.fg'));
         return { id, w: Math.round(r.width), bottom: Math.round(innerHeight - r.bottom), bg: cs.backgroundImage + cs.backgroundColor, sh: cs.boxShadow, filt: g.filter, wc: g.willChange, fs: g.fontSize }; }); });
-    ok(col.every(c => c.w === 48 && c.fs === '36px'), 'six side keys, 48 px with 36 px glyphs');
+    ok(col.every(c => c.w === 48 && c.fs === '36px'), 'seven side keys (Scriba’s among them), 48 px with 36 px glyphs');
     ok(col[col.length - 1].bottom === 52 && col.every((c, i) => i === 0 || col[i - 1].bottom - c.bottom === 56), 'the lowest 52 px above the foot, 56 px apart (' + col.map(c => c.bottom).join(', ') + ')');
     ok(col.every(c => c.filt === 'none' && c.wc === 'auto' && c.sh === 'none' && /none/.test(c.bg)), 'no circle, no halo and no blur on any glyph');
     await p.hover('#fab-bell'); await p.waitForTimeout(250);

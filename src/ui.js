@@ -87,6 +87,12 @@ UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
     row("⛲",T("Fontes","Fontes","Fontes"),T("The well of sources: cite, sort and export","Le puits des sources : citer, trier, exporter","Pi sous yo: site, klase, ekspòte"),function(){LV.fontes&&LV.fontes.open();},"mn-fontes"),
     row("✈️",T("Travel","Voyages","Vwayaj"),T("Flights, trains and fares","Vols, trains et tarifs","Vòl, tren ak pri"),function(){LV.go("travel");},"mn-travel"),
     row("🕘",T("History","Historique","Istwa"),T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd"),function(){LV.go("history");},"mn-history"),
+    /* build 130: the Desk's apps, whole (src/desk.js), named with no emoji beside them (her word) */
+    h("div.eyebrow.mn-h",{text:T("Apps","Apps","Aplikasyon")}),
+    row("","Tabula",LV.desk.line("tabula"),function(){LV.desk.open("tabula");},"mn-tabula"),
+    row("","Abacus",LV.desk.line("abacus"),function(){LV.desk.open("abacus");},"mn-abacus"),
+    row("","Imago",LV.desk.line("slides"),function(){LV.desk.open("slides");},"mn-imago"),
+    row("","Scriba",LV.desk.line("scriba"),function(){LV.desk.open("scriba");},"mn-scriba"),
     h("div.eyebrow.mn-h",{text:"Clavis"}),
     row("🧭",T("Guided tour","Visite guidée","Vizit gide"),T("A short walk through Clavis","Une courte promenade dans Clavis","Yon ti pwomnad nan Clavis"),function(){LV.tour&&LV.tour.start();},"mn-guide"),
     row("ℹ️",T("About Clavis","À propos de Clavis","Apropo Clavis"),T("Who made it, and its build","Qui l’a fait, et sa version","Ki moun ki fè l, ak vèsyon li"),function(){UI.about();},"mn-about")]);

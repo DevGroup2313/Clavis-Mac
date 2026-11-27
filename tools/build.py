@@ -19,9 +19,13 @@ SRC = os.path.join(HERE, "src")
 FONTS = os.path.join(HERE, "fonts")
 SHARED = os.path.join(HERE, "shared")
 VENDOR = os.path.join(HERE, "vendor")
-CARRIED = ["wordnet-lex.txt", "scowl-words.txt", "citeproc.js", "pdf.min.js", "pdf.worker.min.js", "csl.json", "fontes.html", "airports/airports.json"]
+CARRIED = ["wordnet-lex.txt", "scowl-words.txt", "citeproc.js", "pdf.min.js", "pdf.worker.min.js", "csl.json", "fontes.html", "airports/airports.json",
+           # build 130: the Desk's four apps, whole (Ingenium's source/build/apps), Carpe Diem's preparation and dress of them, the family's
+           # sanitiser and Ingenium's dialogs for their frames
+           "apps/tabula.html", "apps/abacus.html", "apps/slides.html", "apps/scriba.html", "apps/cd_prep.js", "apps/cd_inject.json", "apps/dark.json",
+           "apps/safe_html.js", "apps/dialog_shim.js"]
 
-SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "weather.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "status.js", "travel.js", "seal3d.js", "seal_options.js", "support.js", "side.js", "emoji_pics.js", "schedae.js", "edit.js", "tips.js", "dropdown.js", "fontes.js", "panels_lang.js", "edition_app.js", "app.js"]
+SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "weather.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "status.js", "travel.js", "seal3d.js", "seal_options.js", "support.js", "side.js", "emoji_pics.js", "schedae.js", "edit.js", "tips.js", "dropdown.js", "fontes.js", "desk.js", "panels_lang.js", "edition_app.js", "app.js"]
 FACES = [  # family, file, weight, style
     ("Clavis Cormorant", "cormorant-500.woff2", 500, "normal"),
     ("Clavis Cormorant", "cormorant-500i.woff2", 500, "italic"),
@@ -93,7 +97,10 @@ def icons():
         tile.resize((px, px), Image.LANCZOS).convert("RGB").save(os.path.join(out, name))
 
 
-def build():
+def build(edition=None):
+    """The full Clavis (edition None): writes clavis.html, sw.js and icons/. An edition (tools/editions.py): a dict with its key, its store's
+    prefix, its keep's name, its names in three languages and, for a committee, its copy, who it is lent to and until when; returns the
+    edition's page and its keeper, and writes nothing of the full Clavis's."""
     css = read(os.path.join(SRC, "clavis.css"))
     thoughts = read(os.path.join(SHARED, "thought_cloud.html"))
     quiet = read(os.path.join(SHARED, "quiet_screen.html"))
@@ -139,6 +146,14 @@ r.setAttribute("data-bar",s.bar==="full"?"full":"simple");r.setAttribute("data-p
     # files are, and not written into the page: a copy of the page alone (Ingenium's app library, Fabrica) names nothing that is not
     # there, and Fabrica's test of it finds every file it names. Chromium finds a manifest linked this way as it finds one written in.
     webinstall = r"""(function(){try{if(/^https?:$/.test(location.protocol)){var h=document.head;[["manifest","manifest.webmanifest"],["apple-touch-icon","icons/apple-touch-icon.png"]].forEach(function(x){var l=document.createElement("link");l.rel=x[0];l.href=x[1];h.appendChild(l);});}}catch(e){}})();"""
+    # build 128: an edition stores under its own names before anything else runs (src/edition.js), and names itself in its title and head
+    ed_head, title, ed_meta = "", "Clavis", ""
+    if edition:
+        ed = {k: edition.get(k) for k in ("key", "prefix", "cache", "name", "copy", "who", "until")}
+        ed["build"] = build_no
+        ed_head = '<script id="cv-edition">window.CV_EDITION=' + json.dumps(ed, ensure_ascii=False) + ";\n" + no_close(read(os.path.join(SRC, "edition.js"))) + "</script>\n"
+        title = "Clavis \u00b7 " + edition["name"]["en"]
+        ed_meta = '<meta name="edition" content="' + edition["name"]["en"] + '">\n<meta name="robots" content="' + edition.get("robots", "noai, noimageai") + '">\n<meta name="tdm-reservation" content="1">\n'
     page = f"""<!doctype html>
 <!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. No copying, adaptation,
      redistribution, reverse engineering or commercial use without the author's written permission. The parts carried
@@ -148,8 +163,9 @@ r.setAttribute("data-bar",s.bar==="full"?"full":"simple");r.setAttribute("data-p
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Clavis</title>
+<title>{title}</title>
 <meta name="version" content="{build_no}">
+{ed_meta}{ed_head}
 <meta name="description" content="Clavis, the Offline Project's search engine: the open web and the scholarly record online, everything you keep offline. No AI, no adverts, no tracking.">
 <meta name="theme-color" content="#f5f2ea">
 <meta name="color-scheme" content="light dark">
@@ -187,9 +203,11 @@ r.setAttribute("data-bar",s.bar==="full"?"full":"simple");r.setAttribute("data-p
 """
     fp = hashlib.sha256(page.encode("utf-8")).hexdigest()[:10]
     page = page.replace("{BUILD}", fp)
+    sw = read(os.path.join(SRC, "sw.js")).replace("__BUILD__", fp).replace("__NAME__", edition["cache"] if edition else "clavis")
+    if edition:
+        return page, sw
     with open(os.path.join(HERE, "clavis.html"), "w", encoding="utf-8") as f:
         f.write(page)
-    sw = read(os.path.join(SRC, "sw.js")).replace("__BUILD__", fp).replace("__NAME__", "clavis")
     with open(os.path.join(HERE, "sw.js"), "w", encoding="utf-8") as f:
         f.write(sw)
     print(f"clavis.html {len(page.encode('utf-8')):,} bytes, build {fp}")

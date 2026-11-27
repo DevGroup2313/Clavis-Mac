@@ -85,6 +85,13 @@ LV.shell=function(){try{if(window.pywebview&&window.pywebview.api&&window.pywebv
 function b64utf8(text){var bytes=new TextEncoder().encode(String(text)),bin="";for(var i=0;i<bytes.length;i+=32768)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));return btoa(bin);}
 LV.openUrl=function(u){u=LV.safeUrl(u);if(!u)return;try{if(window.pywebview&&window.pywebview.api&&window.pywebview.api.open_url){window.pywebview.api.open_url(u);return;}
   if(window.CarpeNative&&window.CarpeNative.openUrl){window.CarpeNative.openUrl(u);return;}}catch(e){}window.open(u,"_blank","noopener");};
+/* build 130: a file made of bytes (a Word, Excel, PowerPoint or PDF file from Tabula, Abacus, Imago or Scriba) goes out the same way */
+LV.downloadBytes=function(name,mime,bytes){var u8=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes||[]),sh=LV.shell();mime=mime||"application/octet-stream";
+  if(sh){try{var s="",CH=0x8000;for(var i=0;i<u8.length;i+=CH)s+=String.fromCharCode.apply(null,u8.subarray(i,i+CH));var b64=btoa(s);
+      if(sh==="desktop"){Promise.resolve(window.pywebview.api.save_file(name,mime,b64)).then(function(r){if(r&&r!=="cancelled"&&typeof r==="string")LV.toast(LV.T("Saved: ","Enregistré : ","Anrejistre: ")+r);});}
+      else window.CarpeNative.saveFile(name,mime,b64);return;}catch(e){}}
+  try{var bl=new Blob([u8],{type:mime}),a=LV.h("a",{href:URL.createObjectURL(bl),download:name});document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);}
+  catch(e){LV.toast(LV.T("The file could not be made.","Le fichier n’a pas pu être créé.","Fichye a pa t ka fèt."));}};
 LV.download=function(name,text,type){var sh=LV.shell();
   if(sh){try{var b64=b64utf8(text),mime=type||"text/plain";if(sh==="desktop"){Promise.resolve(window.pywebview.api.save_file(name,mime,b64)).then(function(r){if(r&&r!=="cancelled"&&typeof r==="string")LV.toast(LV.T("Saved: ")+r);});}
     else window.CarpeNative.saveFile(name,mime,b64);return;}catch(e){}}

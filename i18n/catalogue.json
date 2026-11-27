@@ -615,6 +615,15 @@
 "bare": true
 },
 {
+"en": "Apps",
+"fr": "Apps",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Aplikasyon"
+},
+{
 "en": "Archive",
 "fr": "Archives",
 "where": [
@@ -5225,6 +5234,15 @@
 ],
 "kind": "line",
 "ht": "Akademik: atik, liv ak tèz rechèch yo, verifye epi ou ka site yo"
+},
+{
+"en": "Scriba: speak, and it writes",
+"fr": "Scriba : parlez, il écrit",
+"where": [
+"support.js"
+],
+"kind": "line",
+"ht": "Scriba: pale, li ekri"
 },
 {
 "en": "Search",

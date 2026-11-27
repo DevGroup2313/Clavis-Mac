@@ -6,7 +6,11 @@
 */
 package @@ANDROID_ID@@;
 
+import android.Manifest;
 import android.app.Activity;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.webkit.PermissionRequest;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
@@ -32,6 +36,8 @@ public class MainActivity extends Activity {
     private static final String HOME = "appassets.androidplatform.net";
     private WebView web;
     private ValueCallback<Uri[]> filePathCallback;
+    private static final int MIC_REQUEST = 4207;
+    private PermissionRequest pendingMic = null;
     private static final int FILE_CHOOSER_REQUEST = 4711;
     private static final int SAVE_FILE_REQUEST = 4712;
     private String pendingSaveB64;
@@ -53,6 +59,27 @@ public class MainActivity extends Activity {
         web.setHorizontalScrollBarEnabled(false);
         web.addJavascriptInterface(new Bridge(), "CarpeNative");
         web.setWebChromeClient(new WebChromeClient() {
+            // build 130: Scriba listens through the microphone: granted to the app's own page only, and only once the tablet has agreed
+            @Override
+            public void onPermissionRequest(final PermissionRequest request) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        Uri origin = request.getOrigin();
+                        boolean own = origin != null && HOME.equals(origin.getHost());
+                        boolean audioOnly = true;
+                        for (String r : request.getResources()) if (!PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r)) audioOnly = false;
+                        if (!own || !audioOnly) { request.deny(); return; }
+                        if (Build.VERSION.SDK_INT < 23 || checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                            request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                            return;
+                        }
+                        if (pendingMic != null) pendingMic.deny();
+                        pendingMic = request;
+                        requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MIC_REQUEST);
+                    }
+                });
+            }
             @Override
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
                 if (filePathCallback != null) filePathCallback.onReceiveValue(null);
@@ -240,5 +267,16 @@ public class MainActivity extends Activity {
     public void onBackPressed() {
         if (web != null && web.canGoBack()) web.goBack();
         else super.onBackPressed();
+    }
+
+    /** build 130: the tablet's answer about the microphone, passed on to the page that asked (Scriba) */
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode != MIC_REQUEST || pendingMic == null) return;
+        PermissionRequest r = pendingMic;
+        pendingMic = null;
+        if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) r.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+        else r.deny();
     }
 }

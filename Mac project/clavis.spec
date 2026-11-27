@@ -84,5 +84,7 @@ if sys.platform == 'darwin':
             'NSRequiresAquaSystemAppearance': False,
             'LSMinimumSystemVersion': '11.0',
             'LSApplicationCategoryType': 'public.app-category.reference',
+            # build 130: Scriba listens through the microphone; macOS asks with these words, and never without them
+            'NSMicrophoneUsageDescription': 'Scriba writes what you say. What it hears stays on this device.',
         },
     )

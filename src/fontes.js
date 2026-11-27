@@ -37,8 +37,8 @@ var RULES=[
  ["a","color:var(--gold-ink) !important"],
  ["#status","color:var(--gold-ink) !important"],
  ["::selection","background:var(--gold-soft)"],
- /* Carpe Diem's "Send to Tabula" has no Tabula to go to in Clavis, nor does the line about it */
- ["#toTabulaBtn, #footLine","display:none !important"]];
+ /* build 130: Carpe Diem's "Send to Tabula" goes to Clavis's own Tabula now (src/desk.js); only its foot line stays away */
+ ["#footLine","display:none !important"]];
 var NIGHT=[
  ["header h1, h1","color:var(--ink) !important"],
  ["header .mark, .mark, a, #status","color:var(--gold) !important"],

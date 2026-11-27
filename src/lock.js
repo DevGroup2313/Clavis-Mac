@@ -103,7 +103,7 @@ function g0(k){try{return G0.call(LS,k);}catch(e){return null;}}
 function s0(k,v){S0.call(LS,k,v);}
 function r0(k){try{R0.call(LS,k);}catch(e){}}
 var PUBLIC={clavis_lock:1,clavis_look:1,clavis_sysdark:1,clavis_topbar:1,clavis_tuck:1,clavis_tour:1,clavis_wisteria120:1,clavis_aubergine122:1,clavis_bar126:1,lv_door:1};
-function priv(k){k=String(k);return !PUBLIC[k]&&!/\.(sealed|broken)-\d+$/.test(k)&&/^(clavis_|fontes_)/.test(k);}
+function priv(k){k=String(k);return !PUBLIC[k]&&!/\.(sealed|broken)-\d+$/.test(k)&&/^(clavis_|fontes_|tabula_|abacus_|scriba_|carpe_|cd_)/.test(k);}  /* build 130: the Desk's apps' stores too */
 function isSealed(v){return typeof v==="string"&&/^CV1g?\.[A-Za-z0-9+\/=]+\.[A-Za-z0-9+\/=]*$/.test(v);}
 var MEM=new Map(),K={raw:null,key:null,js:null,idk:null},REC=null,RAN=false,BUSY=false;
 function okRec(o){return !!(o&&o.v===1&&o.dek&&o.kdf&&o.check&&o.rec);}

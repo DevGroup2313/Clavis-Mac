@@ -9,6 +9,9 @@
     <!-- the searches go out to the sources you leave switched on; nothing else is sent -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- build 130: Scriba listens through the microphone, for the app's own page only, once the tablet has agreed -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <!-- No adaptive icon, as Carpe Diem: a round seal cannot fill a rounded square, and Fire OS would draw a white
          square behind it. The legacy transparent seal is drawn as it is. -->
     <application

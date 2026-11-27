@@ -297,6 +297,33 @@ STATE
   undone: cards, tiles, answer cards, panels, library entries, the history, Display's and Status's rows and Travel's links are as in build
   127. Only the search results lift (flat at rest on a fine edge, 2 px up over Ingenium's layered shadow under the pointer), and the
   Menu's rows as I asked in 128. RULE: change nothing else in Clavis's depth or 3D unless I explicitly ask.
+- Build 130 (27 November), my words: "I want the Scriba and Tabula additions and the other app requests for clavis, why are you cherry
+  picking??"; "Please remove the emojis next to Tabula's and the other apps headers and titles." THE DESK (src/desk.js):
+  - Tabula, Abacus, Imago and Scriba, whole: the very files Ingenium carries (vendor/apps/*.html, from its source/build/apps), prepared as
+    Carpe Diem prepares them (cd_prep.js, its ingCdPrep), dressed as Carpe Diem dresses them (cd_inject.json; dark.json by night), with
+    the family's sanitiser first in each frame (safe_html.js: nothing from a file, the clipboard or a backup can run as Clavis) and
+    Ingenium's own dialogs in place of the browser's grey boxes (dialog_shim.js, from Ingenium's modules/r216.js).
+  - The Menu has an Apps group (Tabula, Abacus, Imago, Scriba), each with its one line; the names stand alone, with no emoji, in the
+    Menu, on the Desk's pill and on the windows' bars.
+  - They open as Carpe Diem opens them: full width, with the pill at the top (Clavis, then each open app and its ✕). The ↗ key above the
+    side column floats the open app into a window that moves by its bar, sizes from every edge, folds into its tab on the pill, fills
+    the screen and goes back to the Desk; an app's own "new window" opens a second document in a window of its own.
+  - Their requests are answered (Carpe Diem's messages carpe-save, carpe-download, carpe-open, carpe-close, carpe-new-window): a file
+    saved from an app goes out the way every file from Clavis goes (the save box on a Mac or PC, the tablet's, a download on the web);
+    Fontes opens in its own room; Fontes's "Send to Tabula" hands the bibliography to Tabula (tabula_incoming), as in Carpe Diem.
+  - Day and night follow Clavis. The apps keep their own work (Tabula's documents and autosave, Abacus's book, Imago's deck, Scriba's pad,
+    the signatures, marks and letterheads), stored under Clavis's sign-in and an edition's own names and sealed with everything else
+    (src/lock.js seals tabula_, abacus_, scriba_, carpe_ and cd_ too).
+  - Scriba's 🎤 key and symbol stand on the side column (the family's side emoji keys) and open Scriba. The Mac, iPhone/iPad and Fire
+    tablet apps may now ask for the microphone, in Scriba's words ("Scriba writes what you say. What it hears stays on this device."):
+    NSMicrophoneUsageDescription in the Mac bundle and in iOS's Info.plist; RECORD_AUDIO on the tablet, granted to the app's own page
+    only, once the tablet has agreed. Android's web view has no speech engine of its own, so on the Fire tablet Scriba writes with its
+    own engine on the device, as it does in Carpe Diem: fetched once with a connection (about 22 MB, and a voice model of 64 MB for
+    English or 78 MB for the other languages), then offline. Clavis's offline worker lets those fetches through untouched and never
+    clears Scriba's keep.
+  - The guided tour stands above the 💭 thoughts panel (its Next key was hidden under the panel, which now opens higher).
+  Tests: t_desk 23/23 (new: each app whole, the pill, the window's keys, the hand-off to Tabula, a saved file, night), t_smoke 183/183,
+  t_lock 42/42, t_lang all passed, t_auto 13/13.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -307,8 +334,8 @@ STATE
   4. A committee demo and a public sample demo of Clavis (Ingenium's editions.py and demo_recipe.py, Carpe Diem's Public sample).
   6. Live fares in Travel, once I choose a data source (Duffel with my own account, Amadeus Enterprise, or another).
   7. An Author Studio with a troubleshooting page; authorship of Clavis inside Ingenium and the Forge.
-  8. Scriba (its functions, floating windows, side emoji keys, its key and symbol), Tabula and the family's other mini apps inside
-     Clavis (Ingenium carries them whole: source/build/apps/*.html), or at least a path that sends work to Tabula.
+  8. DONE in build 130 (the Desk, see its note): Scriba (its functions, floating windows, side emoji keys, its key and symbol),
+     Tabula and the family's other mini apps inside Clavis, and the path that sends work to Tabula.
   9. Full parity with Google, Google Scholar and DuckDuckGo, and beyond; no caps or limits unless they harm; deep security; Fontes in
      full parity with the other apps' Fontes; everything working as one ecosystem; accurate and trustworthy above all.
   10. Publish Clavis on the live website (its default branch) when I say so.
@@ -329,8 +356,9 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
 - python3 -m http.server 8151, then node tests/t_smoke.js http://127.0.0.1:8151/clavis.html OUT_DIR,
   node tests/t_lock.js http://127.0.0.1:8151/clavis.html OUT_DIR (the sign-in, the seal and the recovery, end to end),
   node tests/t_auto.js http://127.0.0.1:8151/clavis.html OUT_DIR (Auto follows the device)
+  node tests/t_desk.js http://127.0.0.1:8151/clavis.html OUT_DIR (the Desk: Tabula, Abacus, Imago and Scriba)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 129.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 130.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

@@ -87,6 +87,9 @@ function fabs(){var f=$("fabs");LV.clear(f);var tucked=false;try{tucked=localSto
   col.appendChild(fab("fab-dress",LV.night()?"☀️":"🌙",LV.night()?T("Day","Jour"):T("Night","Nuit"),function(){if(LV.flipDress)LV.flipDress();else LV.set("dress",LV.night()?"day":"night");}));  /* build 126: Auto is kept (LV.flipDress) */
   col.appendChild(fab("fab-clock","⏳",T("The Clepsydra: focus clock and the minutes of this search","La Clepsydre : minuteur de concentration et minutes de cette recherche"),function(){SP.clockSheet();},[h("span.clock#fab-clock-n")]));
   col.appendChild(fab("fab-notes","🗒️",T("Schedae: sticky notes","Schedae : notes autocollantes","Schedae: ti nòt"),function(){LV.schedae&&LV.schedae.toggle();},[h("span.fab-n#fab-notes-n",{"aria-hidden":"true"})]));
+  /* build 130: Scriba's own key and symbol on the side column (her words, 26 November 2026: "Scriba (its functions, floating windows, side emoji
+     keys, its key and symbol)"): 🎤 opens Scriba whole, on the Desk (src/desk.js) */
+  col.appendChild(fab("fab-scriba","🎤",T("Scriba: speak, and it writes","Scriba : parlez, il écrit","Scriba: pale, li ekri"),function(){if(LV.desk)LV.desk.open("scriba");}));
   var th=$("fab-thought");if(th)th.title=T("Catch a thought · Ctrl+.","Noter une pensée · Ctrl+.");
   if(TC)try{TC.wireFab();TC.badge();}catch(e){}clock();SP.bellBadge&&SP.bellBadge();LV.schedae&&LV.schedae.badge&&LV.schedae.badge();}
 LV.on("dress",function(){var d=$("fab-dress");if(d){var g=d.querySelector(".fg");if(g)g.textContent=LV.night()?"☀️":"🌙";var l=LV.night()?T("Day","Jour"):T("Night","Nuit");d.setAttribute("aria-label",l);d.title=l;}});

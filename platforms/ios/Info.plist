@@ -20,6 +20,8 @@
 	<string>@@PASS@@</string>
 	<key>CFBundleVersion</key>
 	<string>@@PASS@@</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Scriba writes what you say. What it hears stays on this device.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSRequiresIPhoneOS</key>

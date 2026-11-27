@@ -1694,3 +1694,60 @@ html .res:active{transform:translateY(0);transition-duration:.06s}
 html[data-motion="still"] .res:hover,html[data-depth="flat"] .res:hover{transform:none}
 html[data-depth="flat"] .res:hover{box-shadow:0 0 0 1px var(--hair-2)}
 @media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .res:hover{transform:none}}
+
+/* ============ build 130: the Desk (src/desk.js): Tabula, Abacus, Imago and Scriba, whole ============
+   As Carpe Diem and Ingenium open them: full width over Clavis, with the Desk pill at the top; the ↗ key above the side column floats the
+   open app into a window that moves and sizes from every edge, folds into its tab, fills the screen and comes back to the Desk. In Clavis's
+   dress, by day and by night; the windows stay under the sticky notes and the side keys. */
+#cv-desk{position:fixed;inset:0;z-index:62;display:none;background:var(--bg)}
+#cv-desk.on{display:block}
+#cv-desk iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:#fff}
+#cv-desk iframe.on{display:block}
+html[data-dress="night"] #cv-desk iframe{background:#141210}
+html.cv-desk-on body{overflow:hidden}
+#cv-deskbar{position:fixed;top:max(6px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:96;display:none;align-items:center;gap:2px;padding:3px 6px;
+  border-radius:999px;background:var(--paper);box-shadow:0 0 0 1px var(--hair-2),0 4px 14px -6px rgba(var(--fam),.35);font:600 .74rem/1 var(--sans);letter-spacing:.02em;
+  max-width:calc(100vw - 120px);overflow-x:auto;scrollbar-width:none}
+#cv-deskbar.on{display:flex}
+html:not(.cv-desk-on) #cv-deskbar{top:calc(3.6rem + 4px)}
+#cv-deskbar button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--ink-2);padding:6px 10px;border-radius:999px;cursor:pointer;font:inherit;white-space:nowrap}
+#cv-deskbar button.on{background:var(--gold-soft);color:var(--ink)}
+#cv-deskbar button:hover{color:var(--ink);background:var(--hair)}
+#cv-deskbar button.x{font-size:.62rem;padding:4px 6px;margin-left:-5px;opacity:.75}
+#cv-deskbar button.folded{opacity:.6;font-style:italic}
+#cv-deskbar button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+#cv-deskbar .ic{font-size:.95rem;line-height:1}
+html[data-dress="night"] #cv-deskbar{box-shadow:0 0 0 1px var(--hair-2),0 6px 16px -6px rgba(0,0,0,.7)}
+#fab-float{position:fixed;right:44px;z-index:90;pointer-events:auto}
+#fab-float[hidden]{display:none}
+#fab-float .fg{font-size:26px;font-weight:600;color:var(--ink-2)}
+@media (max-width:720px){#fab-float{right:6px}}
+.cv-fw{position:fixed;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px var(--hair-2),0 2px 4px rgba(var(--fam),.08),0 16px 36px -10px rgba(var(--fam),.32)}
+html[data-dress="night"] .cv-fw{box-shadow:0 0 0 1px var(--hair-2),0 4px 8px rgba(0,0,0,.4),0 18px 40px -10px rgba(0,0,0,.72)}
+.cv-fw.folded{display:none!important}
+.cv-fw-bar{flex:none;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;background:linear-gradient(180deg,var(--paper),var(--paper-2));border-bottom:1px solid var(--hair-2);cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
+.cv-fw-ic{font-size:1rem;line-height:1}
+.cv-fw-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 1rem/1.2 var(--serif);color:var(--ink)}
+.cv-fw-keys{display:flex;gap:4px}
+.cv-fw-keys button{width:28px;height:26px;border-radius:8px;border:1px solid var(--key-line);background:var(--key-face);color:var(--ink-2);cursor:pointer;font:600 .8rem/1 var(--sans);padding:0;
+  display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1.5px 0 var(--key-lip),var(--key-in);transition:transform .12s ease}
+.cv-fw-keys button:hover{transform:translateY(-1px);color:var(--ink)}
+.cv-fw-keys button:active{transform:translateY(1px)}
+.cv-fw-keys button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.cv-fw-body{flex:1;position:relative;min-height:0;background:#fff}
+html[data-dress="night"] .cv-fw-body{background:#141210}
+.cv-fw-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.cv-fw-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:.9rem;background:var(--paper)}
+.cv-fw.moving .cv-fw-body{pointer-events:none}
+.cv-fw.moving{user-select:none;-webkit-user-select:none}
+.cv-fw-edge{position:absolute;z-index:2;touch-action:none}
+.cv-fw-edge.e-n{top:-3px;left:10px;right:10px;height:7px;cursor:ns-resize}.cv-fw-edge.e-s{bottom:-3px;left:10px;right:10px;height:7px;cursor:ns-resize}
+.cv-fw-edge.e-e{right:-3px;top:10px;bottom:10px;width:7px;cursor:ew-resize}.cv-fw-edge.e-w{left:-3px;top:10px;bottom:10px;width:7px;cursor:ew-resize}
+.cv-fw-edge.e-ne{top:-3px;right:-3px;width:14px;height:14px;cursor:nesw-resize}.cv-fw-edge.e-nw{top:-3px;left:-3px;width:14px;height:14px;cursor:nwse-resize}
+.cv-fw-edge.e-se{bottom:-3px;right:-3px;width:18px;height:18px;cursor:nwse-resize}.cv-fw-edge.e-sw{bottom:-3px;left:-3px;width:14px;height:14px;cursor:nesw-resize}
+@media (pointer:coarse){.cv-fw-edge.e-se{width:34px;height:34px}}
+.cv-fw.filled{border-radius:10px}
+/* build 130: the guided tour stands above the thoughts panel (which keeps to the family's top layer), so a thought left open while the tour
+   starts never covers the tour's keys, and nothing written in it is thrown away */
+.tour-ring{z-index:2147482996}
+.tour-card{z-index:2147482997}
