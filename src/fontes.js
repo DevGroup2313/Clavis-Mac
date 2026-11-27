@@ -56,14 +56,82 @@ function paint(){if(!frame)return;var d=null;try{d=frame.contentDocument;}catch(
 function load(){return LV.res("fontes.html").then(function(html){
   var pre='<script>window.__APP_LANG__='+JSON.stringify(lang())+';<\/script>';
   return html.replace(/<head>/i,"<head>"+pre);});}
-function fill(){if(!frame)return;load().then(function(html){html=String(html).replace(/<head[^>]*>/i,function(m){return m+"<script>try{parent.__cvEdition&&parent.__cvEdition.shim(window)}catch(e){}try{parent.__cvLock&&parent.__cvLock.shim(window)}catch(e){}<\/script>";});frame.srcdoc=html;},function(e){var m=$("fontes-oops");if(m)m.textContent=String(e.message||e);});}
+/* build 132: Carpe Diem's pass 1047, in Fontes as in Carpe Diem: a saved source can be corrected (Edit fills the form with it; the main
+   key reads Save changes; Cancel or Escape puts the form back; the source keeps its place, its id, everything the form does not show,
+   and its imported record is kept in step), and the DOI look-up asks the "stay offline" switch first. Laid into the page at load, as
+   Carpe Diem lays it, so the room itself stays Inkwell's file whole; a part whose place is not found is left out, never half laid. */
+function lay1047(html,edit){
+  var rowA='var row = document.createElement("div"); row.className = "src";',
+      btnA='btns.appendChild(b1); btns.appendChild(b2); btns.appendChild(b3);',
+      addA='$("addBtn").onclick = function () {',
+      doiC='/* DOI lookup via CrossRef */',
+      doiA='$("doiBtn").onclick = function(){';
+  var once=function(a){return html.split(a).length===2;};
+  if(edit&&once(rowA)&&once(btnA)&&once(addA)&&once(doiC)){
+    html=html.replace(rowA,rowA+' if (foEdit && foSame(s, foEdit)) row.className += " editing";')
+      .replace(btnA,'var bE = document.createElement("button"); bE.className = "small"; bE.textContent = FR ? "\u270E Modifier" : "\u270E Edit"; bE.title = FR ? "Corriger cette source" : "Correct this source"; bE.onclick = function () { foStartEdit(s); }; btns.appendChild(b1); btns.appendChild(b2); btns.appendChild(bE); btns.appendChild(b3);')
+      .replace(addA,'function foAddNew() {')
+      .replace(doiC,function(){return String(edit).replace(/<\/script/gi,"<\\/script")+"\n"+doiC;});}
+  if(once(doiA))html=html.replace(doiA,'/* PASS 1047: is the online look-up allowed? The host\u2019s switch (Clavis: Display, Stay offline) */\n'+
+    'function foOnline() { try { var P = window.parent; if (P && P !== window && typeof P.cdOnlineLookups === "function") return !!P.cdOnlineLookups(); } catch (e) {} return true; }\n'+
+    doiA+'\n  if (!foOnline()) { say(FR ? "La recherche en ligne est d\u00e9sactiv\u00e9e dans Affichage. Remplissez la source vous-m\u00eame : rien ne quitte cet appareil." : "Online look-up is switched off in Display. Fill in the source yourself: nothing leaves this device."); return; }');
+  return html;}
+function fill(){if(!frame)return;Promise.all([load(),LV.res("fontes_edit_1047.js").catch(function(){return "";})]).then(function(x){var html=lay1047(String(x[0]),x[1]);
+  html=html.replace(/<head[^>]*>/i,function(m){return m+"<script>try{parent.__cvEdition&&parent.__cvEdition.shim(window)}catch(e){}try{parent.__cvLock&&parent.__cvLock.shim(window)}catch(e){}<\/script>";});frame.srcdoc=html;},function(e){var m=$("fontes-oops");if(m)m.textContent=String(e.message||e);});}
 function frameReady(){paint();try{var w=frame.contentWindow;if(LV.editMenu)LV.editMenu(w);if(LV.dropdown&&LV.dropdown.install)LV.dropdown.install(w);
     /* Fontes's exports go out the way every file from Clavis goes: through the app on a Mac, a PC, a tablet or a phone */
     w.downloadText=function(text,name,done){name=String(name||"fontes.txt");
       LV.download(name,String(text==null?"":text),/\.bib$/.test(name)?"application/x-bibtex":/\.ris$/.test(name)?"application/x-research-info-systems":/\.json$/.test(name)?"application/json":/\.docx?$/.test(name)?"application/msword":"text/plain");
       try{if(typeof w.say==="function")w.say(done);}catch(e){}};
-    w.addEventListener("keydown",function(e){if(e.key==="Escape"&&!w.document.getElementById("cd-em-menu")&&!w.document.querySelector(".dd-menu")){e.preventDefault();F.close();}});}catch(e){}
+    w.addEventListener("keydown",function(e){if(e.key==="Escape"&&!e.defaultPrevented&&!w.foEdit&&!w.document.getElementById("cd-em-menu")&&!w.document.querySelector(".dd-menu")){e.preventDefault();F.close();}});}catch(e){}
   F.count();}
+/* build 132: Fontes formats as it does inside Inkwell and Carpe Diem. Her words (26 November 2026): "I want Clavis' Fontes to have full
+   parity with all of the other apps' Fontes and be just as efficient and capable and behave the same everywhere". Inside Inkwell the
+   room formats with the desk's engine (window.INK_FONTES: citeproc-js and the official Citation Style Language styles, as Zotero does,
+   and the import card: a DOI, an ISBN, or BibTeX, RIS or CSL-JSON, which Zotero exports; and export to RIS and CSL-JSON); on its own it
+   keeps a simpler formatting, which is what Clavis gave it until now. Clavis lends it the same engine (Carpe Diem 1091's
+   cd-ink-host-1045, Inkwell 7.36's code), with the citeproc-js and the eleven styles and two locales Clavis already carries for its own
+   Cite, and one choice of style for both (clavis_style), so a reference reads the same in Cite and in Fontes. A look-up that reaches the
+   internet asks Clavis first: with no connection, or Display set to stay offline, nothing leaves the device. */
+window.cdOnlineLookups=function(){return LV.online();};
+var CITE_IDS=["apa","harvard-cite-them-right","chicago-author-date","chicago-notes-bibliography","oscola","oscola-no-ibid","modern-language-association","ieee","nature","mhra-notes"];
+function cslId(){var v="";try{v=localStorage.getItem("clavis_style")||"";}catch(e){}return CITE_IDS.indexOf(v)>=0?v:"apa";}
+function cslLang(id){return /harvard|oscola|mhra/.test(id)?"en-GB":"en-US";}  /* as Clavis's own Cite chooses (src/scholar.js) */
+function cslLoad(){var id=cslId(),lg=cslLang(id);return LV.script("citeproc.js",function(){return !!window.CSL;}).then(function(){
+  return Promise.all([LV.res("csl/"+id+".csl"),LV.res("csl/locales-"+lg+".xml")]);}).then(function(r){return {style:r[0],locale:r[1],lang:lg};});}
+function libRead(){var raw=[];try{raw=JSON.parse(localStorage.getItem(KEY)||"[]");}catch(e){raw=[];}if(!Array.isArray(raw))raw=[];
+  var ch=false,seen={};raw.forEach(function(x,i){if(!x||typeof x!=="object")return;if(!x.id||seen[x.id]){x.id="fo"+Date.now().toString(36)+i;ch=true;}x.id=String(x.id);seen[x.id]=1;});
+  if(ch)try{localStorage.setItem(KEY,JSON.stringify(raw));}catch(e){}return raw.filter(function(x){return x&&(x.title||x.author);});}
+function libMerge(found){var C=window.FONTES,L=libRead(),added=0,dup=0;
+  found.forEach(function(c){var doi=(c.DOI||"").toLowerCase(),key=(c.title||"").toLowerCase().replace(/\W+/g,"")+"|"+C.yearOf(c.issued);
+    if(L.some(function(x){return (doi&&(x.doi||"").toLowerCase()===doi)||((x.title||"").toLowerCase().replace(/\W+/g,"")+"|"+(x.year||""))===key;})){dup++;return;}
+    L.push(C.fromCSL(c));added++;});
+  try{localStorage.setItem(KEY,JSON.stringify(L));}catch(e){}F.count();return {added:added,dup:dup};}
+var FMT={key:"",val:null};
+if(window.FONTES)window.INK_FONTES={
+  styles:function(){return window.FONTES.STYLES.slice();},
+  style:function(){return cslId();},
+  setStyle:function(id){if(CITE_IDS.indexOf(id)<0)return;try{localStorage.setItem("clavis_style",id);}catch(e){}},
+  format:function(){var C=window.FONTES,L=libRead();
+    if(!L.length)return Promise.resolve({ids:[],bib:{},text:{},cite:{},full:[],note:false,numeric:false});
+    var key="";try{key=cslId()+"|"+(localStorage.getItem(KEY)||"");}catch(x){}if(key&&FMT.key===key)return Promise.resolve(FMT.val);
+    var items=L.map(C.toCSL);
+    return cslLoad().then(function(st){var e=C.engine(window.CSL,st.style,st.locale,items,st.lang);e.setOutput("html");
+      var ids=items.map(function(c){return c.id;}),bib={},text={},cite={};
+      var all=e.bibliographyIds(ids),full=all.map(function(x){return {id:x.id,html:C.htmlFlat(x.text),text:C.htmlToText(x.text)};});
+      var bare=function(h){return String(h).replace(/<div class="csl-left-margin">[\s\S]*?<\/div>/,"");};
+      ids.forEach(function(id){var hh="";try{hh=(e.bibliographyIds([id])[0]||{}).text||"";}catch(x){}bib[id]=C.htmlFlat(bare(hh));text[id]=C.htmlToText(bare(hh));});
+      if(!e.isNumeric)ids.forEach(function(id){try{cite[id]=C.htmlToText(e.citeAll([{items:[{id:id}]}],"html")[0]||"");}catch(x){cite[id]="";}});
+      var val={ids:ids,bib:bib,text:text,cite:cite,full:full,note:e.isNote,numeric:e.isNumeric};FMT={key:key,val:val};return val;});},
+  add:function(v){var C=window.FONTES;v=String(v||"").trim();var found=[];
+    if(/^[\[{@]|^TY\s{2}-/m.test(v)){found=C.parseAny(v);return Promise.resolve(Object.assign({found:found.length},libMerge(found)));}
+    var pieces=v.split(/[\s,;]+/).filter(Boolean),chain=Promise.resolve();
+    if(pieces.length&&!LV.online())return Promise.reject(new Error(T("a DOI or an ISBN is looked up on the internet, and Clavis is offline or set to stay offline","un DOI ou un ISBN se cherche sur internet, et Clavis est hors ligne ou réglé pour le rester","yon DOI oswa yon ISBN chèche sou entènèt, e Clavis san entènèt oswa li regle pou l rete konsa")));
+    pieces.forEach(function(piece){chain=chain.then(function(){
+      if(C.cleanDOI(piece))return C.lookupDOI(piece).then(function(c){found.push(c);});
+      if(/^(97[89])?\d{9}[\dXx]$/.test(piece.replace(/-/g,"")))return C.lookupISBN(piece).then(function(c){found.push(c);});});});
+    return chain.then(function(){return Object.assign({found:found.length},libMerge(found));});},
+  exportText:function(kind){var C=window.FONTES,items=libRead().map(C.toCSL);return kind==="bib"?C.toBibTeX(items):kind==="ris"?C.toRIS(items):JSON.stringify(items,null,1);}};
 F.open=function(){if(room){try{frame.focus();}catch(e){}return;}UI.closeSheet&&UI.closeSheet();
   var veil=h("div.veil.fontes-veil",{on:{click:function(){F.close();}}});
   frame=h("iframe.fontes-frame",{title:"Fontes",sandbox:"allow-scripts allow-same-origin allow-downloads allow-modals allow-popups allow-forms"});

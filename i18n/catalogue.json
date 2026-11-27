@@ -364,6 +364,15 @@
 "ht": "Yon pati ki pote pa louvri: "
 },
 {
+"en": "a DOI or an ISBN is looked up on the internet, and Clavis is offline or set to stay offline",
+"fr": "un DOI ou un ISBN se cherche sur internet, et Clavis est hors ligne ou réglé pour le rester",
+"where": [
+"fontes.js"
+],
+"kind": "line",
+"ht": "yon DOI oswa yon ISBN chèche sou entènèt, e Clavis san entènèt oswa li regle pou l rete konsa"
+},
+{
 "en": "A few words Clavis says…",
 "fr": "Quelques mots que dit Clavis…",
 "where": [

@@ -467,7 +467,7 @@ class Api:
         return write_clipboard(text)
 
     def app_info(self):
-        return {"app": "Clavis", "build": "131", "shell": "desktop", "platform": sys.platform}
+        return {"app": "Clavis", "build": "132", "shell": "desktop", "platform": sys.platform}
 
     def system_dark(self):
         """Whether the computer is set to dark, for Display's Auto (build 112: her words, "The app still does not read match my

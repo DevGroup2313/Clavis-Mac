@@ -354,6 +354,22 @@ STATE
   - tools/i18n.py now reads desk.js, studio.js, travel.js and status.js too: every line has its French and Kreyòl.
   Tests: t_studio 39/39 (new), t_smoke 183/183, t_desk 23/23, t_lock 42/42, t_lang all passed, t_auto 13/13.
   STILL TO DO for this request: authorship of Clavis inside Ingenium and the Forge (their own repositories).
+- Build 132 (27 November), my words of 26 November: "I want Clavis' Fontes to have full parity with all of the other apps' Fontes and be just
+  as efficient and capable and behave the same everywhere with no issues and no errors". FONTES IN FULL PARITY:
+  - Compared, part by part: Clavis's Fontes is byte for byte Inkwell's newest (fontes_v729.html); Carpe Diem 1091's (inside Ingenium's
+    builtin/cd.html.gz) is the same room with two things more, both its pass 1047; and inside Inkwell and Carpe Diem the room is lent the
+    desk's engine (window.INK_FONTES), which Clavis had never lent it, so Clavis's Fontes formatted with its own simpler formatting.
+  - Now Clavis lends it (src/fontes.js; src/fontes_core.js, Inkwell 7.36's fontes_core.js as Carpe Diem 1091 carries it, unchanged):
+    references by citeproc-js in the official Citation Style Language styles, as Zotero makes them (APA 7, Harvard Cite Them Right,
+    Chicago author-date and notes, OSCOLA with and without ibid, MLA 9, IEEE, Nature, MHRA), from the engine, styles and locales Clavis
+    already carries for its own Cite, with ONE style for Cite and Fontes (clavis_style), so a reference reads the same in both; the
+    import card (a DOI, an ISBN, or BibTeX, RIS or CSL-JSON, as Zotero exports them, pasted or from a file, with duplicates kept out);
+    Export RIS and Export CSL-JSON beside Export BibTeX (for Zotero, EndNote, Mendeley), every file going out through the app.
+  - Carpe Diem's pass 1047, laid into the room as it opens (vendor/fontes_edit_1047.js, unchanged but that Escape while editing stays in
+    Fontes): each source has Edit; the form fills, the key reads Save changes, Cancel or Escape puts it back; the source keeps its place,
+    its id and its imported record, kept in step. The DOI look-up and the import card ask Clavis first: with no connection, or Display set
+    to stay offline, nothing is looked up and Fontes says so.
+  Tests: t_fontes 17/17 (new), t_smoke 183/183, t_studio 39/39, t_desk 23/23, t_lock 42/42, t_lang all passed, t_auto 13/13.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -367,8 +383,8 @@ STATE
      Ingenium and the Forge.
   8. DONE in build 130 (the Desk, see its note): Scriba (its functions, floating windows, side emoji keys, its key and symbol),
      Tabula and the family's other mini apps inside Clavis, and the path that sends work to Tabula.
-  9. Full parity with Google, Google Scholar and DuckDuckGo, and beyond; no caps or limits unless they harm; deep security; Fontes in
-     full parity with the other apps' Fontes; everything working as one ecosystem; accurate and trustworthy above all.
+  9. Full parity with Google, Google Scholar and DuckDuckGo, and beyond; no caps or limits unless they harm; deep security; everything
+     working as one ecosystem; accurate and trustworthy above all. (Fontes in full parity with the other apps' Fontes: DONE in build 132.)
   10. Publish Clavis on the live website (its default branch) when I say so.
 - The website's copy (Offline-project-forest/clavis) is written by tools/make_apps.py at every build.
 - Open questions for me: the three Clavis repositories are now private (since 26 November), but the Android signing key kept in
@@ -389,8 +405,9 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_auto.js http://127.0.0.1:8151/clavis.html OUT_DIR (Auto follows the device)
   node tests/t_desk.js http://127.0.0.1:8151/clavis.html OUT_DIR (the Desk: Tabula, Abacus, Imago and Scriba)
   node tests/t_studio.js http://127.0.0.1:8151/clavis.html OUT_DIR (the Author Studio and Troubleshoot)
+  node tests/t_fontes.js http://127.0.0.1:8151/clavis.html OUT_DIR (Fontes in parity: the engine, the import, Edit, the offline switch)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 131.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 132.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
