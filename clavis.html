@@ -2,13 +2,13 @@
 <!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. No copying, adaptation,
      redistribution, reverse engineering or commercial use without the author's written permission. The parts carried
      inside under their own licences (WordNet, SCOWL, citeproc-js, the CSL styles, PDF.js and the fonts) keep them; see
-     the vendor and fonts folders. Build aa3fc44655. -->
+     the vendor and fonts folders. Build d1795ee510. -->
 <html lang="en" data-dress="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Clavis</title>
-<meta name="version" content="118">
+<meta name="version" content="119">
 <meta name="description" content="Clavis, the Offline Project's search engine: the open web and the scholarly record online, everything you keep offline. No AI, no adverts, no tracking.">
 <meta name="theme-color" content="#f5f2ea">
 <meta name="color-scheme" content="light dark">
@@ -1172,7 +1172,7 @@ html[data-motion="still"] .sticky-note:hover,html[data-motion="still"] .sn-row:h
    plain labels and in the results' titles; a gilt hairline and a warm tan glow at the foot of the page weave the gold back through it.
    By night the tan comes into the second ink and the hairlines, and the gold stays the keys' own; Midnight and Aubergine lay the onyx in
    a blue or a plum dark. */
-html[data-dress="day"]{--t1:#fbf8f0;--t2:#f3ecdc;--t3:#c8ab70;--t-ink:#24232a}  /* Gilt, lightened in build 118: its titles in onyx, not brown */
+html[data-dress="day"]{--t1:#fdfdfc;--t2:#f2f2f0;--t3:#c8ab70;--t-ink:#24232a}  /* Gilt (build 118): white and pearl, the gold only in its fine lines; titles in onyx */
 html[data-dress="day"][data-tint-day="lapis"]{--t1:#e9f0fa;--t2:#d4e1f3;--t3:#7f9cc8;--t-ink:#2f4c7a;--mark:rgba(127,156,200,.28)}
 html[data-dress="day"][data-tint-day="lavender"]{--t1:#efeafa;--t2:#ddd3f2;--t3:#9a88c8;--t-ink:#4b3c7e;--mark:rgba(154,136,200,.26)}
 html[data-dress="day"][data-tint-day="wisteria"]{--t1:#f5ecf6;--t2:#e8d6ea;--t3:#b48cbb;--t-ink:#61386a;--mark:rgba(180,140,187,.26)}
@@ -1282,22 +1282,25 @@ html[data-dress="night"] .wx-temp{color:var(--ink)}
    colour's light at its upper edges and nothing tan at its foot. The onyx keys, the seal's gold and the fine gilt line round each key
    stay. Dusk and Night are as they were. */
 html[data-dress="day"],html[data-dress="day"][data-paper]{
-  --fam:32,30,28;--hair:rgba(32,30,28,.09);--hair-2:rgba(32,30,28,.15);
-  --key-lip:#dedbd4;--key-line:rgba(176,146,84,.24);
-  --key-face:linear-gradient(180deg,#ffffff 0%,#fefefc 52%,#f6f5f1 100%);
-  --key-in:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 3px rgba(60,56,50,.04);
-  --track:#f2f1ed;--wall:#e4e2dc;--gold-soft:rgba(184,134,47,.09)}
+  --fam:30,30,34;--hair:rgba(30,30,34,.09);--hair-2:rgba(30,30,34,.15);
+  --key-lip:#e0e0dd;--key-line:rgba(176,146,84,.22);
+  --key-face:linear-gradient(180deg,#ffffff 0%,#fefefe 52%,#f7f7f5 100%);
+  --key-in:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 3px rgba(40,40,46,.035);
+  --track:#f2f2f0;--wall:#e3e3e0;--gold-soft:rgba(184,134,47,.07)}
+/* the two papers, both free of tan: Ivory the faintest warmth, Pearl a cooler white */
+html[data-dress="day"][data-paper="ivory"]{--bg:#fcfcfa;--bg-2:#f4f4f1;--paper:#ffffff;--paper-2:#fdfdfc;--paper-3:#f7f7f5}
+html[data-dress="day"][data-paper="pearl"]{--bg:#f9f9fa;--bg-2:#f1f1f3;--paper:#ffffff;--paper-2:#fcfcfd;--paper-3:#f5f5f7;--wall:#e1e1e4;--track:#f0f0f2}
 @supports (color:color-mix(in srgb,red,blue)){
-  html[data-dress="day"],html[data-dress="day"][data-paper]{--key-lip:color-mix(in srgb,var(--t2) 40%,#dcd9d2 60%)}
+  html[data-dress="day"],html[data-dress="day"][data-paper]{--key-lip:color-mix(in srgb,var(--t2) 40%,#dadad8 60%)}
   html[data-dress="day"] body,html[data-dress="day"][data-paper] body{background:
     radial-gradient(1400px 640px at -6% -16%,color-mix(in srgb,var(--t2) 62%,transparent),rgba(255,255,255,0) 58%),
     radial-gradient(1100px 560px at 106% -10%,color-mix(in srgb,var(--t1) 85%,transparent),rgba(255,255,255,0) 56%),var(--bg)}
 }
 html[data-dress="day"] .bar{background-image:linear-gradient(90deg,transparent,rgba(184,134,47,.3) 30%,rgba(184,134,47,.3) 70%,transparent)}
-html[data-dress="day"] .key.gold{--key-lip:#e9dfc6;background:linear-gradient(180deg,#fffdf7,#f9f3e5);border-color:rgba(184,134,47,.3)}
-html[data-dress="day"] .dfront .plate{background:linear-gradient(180deg,#fcf8ee,#f3e9d2);border-color:rgba(176,146,84,.36);box-shadow:0 2px 0 #e2d5b5,inset 0 1px 0 rgba(255,255,255,.8)}
+html[data-dress="day"] .key.gold{--key-lip:var(--key-lip-base,#e0e0dd);background:linear-gradient(180deg,#ffffff,#f8f8f6);border-color:rgba(184,134,47,.28)}
+html[data-dress="day"] .dfront .plate{background:linear-gradient(180deg,#ffffff,#f6f6f4);border-color:rgba(176,146,84,.3);box-shadow:0 2px 0 #e0e0dd,inset 0 1px 0 rgba(255,255,255,.9)}
 html[data-dress="day"] .icard.deep .acts .key:hover{box-shadow:0 2px 0 var(--key-lip),0 6px 10px -6px rgba(var(--fam),.3)}
-html[data-dress="day"] .tc-el[data-tc-app="clavis"]{--tc-fam:32,30,28;--tc-wall:#e4e2dc;--tc-rim:rgba(32,30,28,.09);--tc-line:rgba(32,30,28,.08);--tc-menu-hover:#f4f3ef}
+html[data-dress="day"] .tc-el[data-tc-app="clavis"]{--tc-fam:30,30,34;--tc-wall:#e3e3e0;--tc-rim:rgba(30,30,34,.09);--tc-line:rgba(30,30,34,.08);--tc-menu-hover:#f4f4f2;--tc-face-a:#ffffff;--tc-face-b:#fbfbfa;--tc-sheet:#ffffff;--tc-card:#ffffff;--tc-card-b:#fbfbfa}
 
 /* ============ build 118: Travel on one screen (src/travel.js) ============ */
 .travel{max-width:1040px}
@@ -1319,7 +1322,8 @@ html[data-dress="day"] .tc-el[data-tc-app="clavis"]{--tc-fam:32,30,28;--tc-wall:
 html[data-dress="night"] .tv-g{color:var(--ink-2);background:rgba(214,190,140,.08)}
 .tv-tabs{margin-top:0}
 .tv-pane{display:grid;gap:.6rem;padding:.9rem 1rem}
-.tv-pane .tv-links{grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:.5rem}
+.tv-pane .tv-links{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:.5rem}
+@media (max-width:620px){.tv-pane .tv-links{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-top .h1{font-size:1.45rem}}
 .tv-pane .tv-link{padding:.6rem .75rem;gap:.12rem}
 .tv-pane .tv-link span{font-size:.76rem}
 .tv-fine{margin:0}
@@ -1339,7 +1343,35 @@ html[data-dress="day"] .icard.deep .acts{border-top-color:rgba(184,134,47,.16)}
 }
 /* the line that keeps what you came for: a pale wash of the Day colour, no gold mixed into it */
 html[data-dress="day"] .intent{background:linear-gradient(90deg,var(--t1),var(--paper))}
-html[data-dress="day"][data-tint-day="gilt"]{--mark:rgba(216,176,92,.2)}
+html[data-dress="day"][data-tint-day="gilt"]{--mark:rgba(216,176,92,.18)}
+
+/* ============ build 118: the door and its seal stand at once ============
+   Her words (27 November 2026): "The logo has a weird animation on the introduction door, it has a weird blur on it and gradually
+   layers on and it looks bad, please remove this animation and do it properly." The seal's spring-in is gone (while it grew, its 3D
+   layers were flattened and blurred), the door card no longer rises and scales in under it, and the seal is held out of sight only
+   until its four layers are decoded, then shown whole (src/seal3d.js). It still sways, its rays still turn and its key still floats
+   at rest, and it still plays when pressed. */
+html[data-motion="full"] .seal3d .s3-fx{animation:none}
+.door-card{animation:none}
+.seal3d.s3-wait .s3-fx{visibility:hidden}
+
+/* ============ build 118: the family's signature sway ============
+   Her words (27 November 2026): "I want the logo to have the same signature sway and animation of all of the apps from the Offline
+   Project." So every Clavis seal (the bar, Home, the door, About) sways as Ingenium's seal (r104, islSway) and Carpe Diem's (cdb3lSway)
+   do: a slow seven-second turn in depth, eighteen degrees each way and five of tilt, its layers standing at their own depths so the key
+   and the rete move over the plate as it turns; the perspective is four times the seal's width, as theirs is. Under the pointer the
+   sway pauses and the seal follows the pointer; pressed, it sinks and plays one of the family's flourishes. Calm halves it and slows
+   it; Still, and a device that asks for less motion, keep it still. The old sways (a small pendulum, a slight tilt) give way to it. */
+.seal3d .s3-idle{position:absolute;inset:0;display:block;transform-style:preserve-3d}
+html[data-motion="full"] .seal3d .s3-idle{animation:cvSway 7s ease-in-out infinite}
+html[data-motion="calm"] .seal3d .s3-idle{animation:cvSwayCalm 12s ease-in-out infinite}
+.seal3d.s3-hover .s3-idle,.seal3d.s3-live .s3-idle,.seal3d.s3-down .s3-idle{animation-play-state:paused}
+@keyframes cvSway{0%,100%{transform:rotateY(-18deg) rotateX(5deg)}50%{transform:rotateY(18deg) rotateX(-5deg)}}
+@keyframes cvSwayCalm{0%,100%{transform:rotateY(-9deg) rotateX(2.5deg)}50%{transform:rotateY(9deg) rotateX(-2.5deg)}}
+html[data-motion] .seal3d:not(.s3-live) .s3-tilt,html[data-motion] .seal3d.sopt-instrument:not(.s3-down) .s3-tilt{animation:none;transform-origin:50% 50%}
+.seal-mini{perspective:176px}.seal-home{perspective:320px}.seal-big{perspective:352px}
+@media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .seal3d .s3-idle{animation:none}}
+html[data-motion="still"] .seal3d .s3-idle{animation:none}
 </style>
 </head>
 <body>
@@ -1352,8 +1384,8 @@ html[data-dress="day"][data-tint-day="gilt"]{--mark:rgba(216,176,92,.2)}
    after a long wait offers to start again. Its ring turns on the compositor, so it keeps turning while the page's own work holds the rest
    still. */
 #cv-boot{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;
-  box-sizing:border-box;background:#fbfaf5;color:#1d1c21;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  transition:opacity .3s ease,visibility .3s}
+  box-sizing:border-box;background:#fcfcfa;color:#1d1c21;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  transition:none}  /* build 118: it steps aside in one frame, so its logo never fades over the door's (her words: "a weird blur on it") */
 #cv-boot.cb-night{background:#0f0f12;color:#efe9dc}
 #cv-boot.cb-done{opacity:0;visibility:hidden;pointer-events:none}
 #cv-boot.cb-gone{display:none}
@@ -1379,7 +1411,7 @@ html[data-dress="day"][data-tint-day="gilt"]{--mark:rgba(216,176,92,.2)}
 #cv-boot.cb-night .cb-more{color:#cbc4b4}
 #cv-boot .cb-keys{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:4px}
 #cv-boot .cb-key{cursor:pointer;font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:10px 20px;border-radius:999px;
-  border:1px solid #cdbf9f;background:linear-gradient(#fffdf8,#f4eedf);color:#1d1c21;box-shadow:0 3px 0 #d9c79c}
+  border:1px solid #dcdcd9;background:linear-gradient(#ffffff,#f7f7f5);color:#1d1c21;box-shadow:0 3px 0 #e0e0dd}
 #cv-boot .cb-key.cb-main{background:linear-gradient(#3a3a44,#1d1d23);color:#f6e7bd;border-color:#111;box-shadow:0 3px 0 #b8862f}
 #cv-boot.cb-night .cb-key{background:linear-gradient(#26262c,#1b1b20);color:#efe9dc;border-color:#3a3630;box-shadow:0 3px 0 #050506}
 #cv-boot.cb-night .cb-key.cb-main{background:linear-gradient(#f0d391,#d6ae5c);color:#16130b;border-color:#fff0c4;box-shadow:0 3px 0 #5a4517}
@@ -1435,7 +1467,7 @@ html[data-dress="day"][data-tint-day="gilt"]{--mark:rgba(216,176,92,.2)}
     setTimeout(tick,250);}
   function done(force){if(finished&&!force)return;finished=true;show(100);b.setAttribute("aria-busy","false");
     var raf=window.requestAnimationFrame||function(f){return setTimeout(f,16);},g=gen;
-    raf(function(){raf(function(){if(g!==gen)return;b.classList.add("cb-done");setTimeout(function(){if(g===gen)b.classList.add("cb-gone");},400);});});}
+    raf(function(){raf(function(){if(g!==gen)return;b.classList.add("cb-done");b.classList.add("cb-gone");});});}
   $b("cb-refresh").onclick=function(){try{sessionStorage.setItem("cv_refresh_at",String(Date.now()));}catch(e){}try{location.reload();}catch(e){location.href=location.href;}};
   $b("cb-wait").onclick=function(){if(stage>=3){done(true);return;}stage=1;lastMove=Date.now();say(w.thanks,false);};
   window.__cvBoot={el:b,done:function(){done(true);},look:look,mark:function(n){if(n>step){step=n;stepAt=Date.now();}}};
@@ -3033,7 +3065,7 @@ window.LV_PANELS={
    browser's own Back key always goes back one step. Nothing here sends anything anywhere by itself. */
 (function(){
 "use strict";
-var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"118",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
+var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"119",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
 LV.SEAL_DAY=(window.LV_SEALS||{}).day||"";LV.SEAL_NIGHT=(window.LV_SEALS||{}).night||"";
 
 /* ---------- words: English, French and Haitian Creole ----------
@@ -3182,9 +3214,10 @@ LV.still=function(){var m=LV.S.motion;return m==="still"||(m!=="full"&&!!(mqStil
 LV.dress=function(){var r=document.documentElement,S=LV.S,d=S.dress==="auto"?(deviceDark()?"night":"day"):S.dress;
   r.setAttribute("data-dress",d);r.setAttribute("data-depth",S.depth);r.setAttribute("data-text",S.text);r.setAttribute("data-gap",S.gap);
   r.setAttribute("data-font",S.font);r.setAttribute("data-motion",S.motion);r.setAttribute("data-links",S.links);r.setAttribute("data-snippets",S.calmResults?"short":S.snippets);
-  r.setAttribute("data-thumbs",S.thumbs&&!S.calmResults?"1":"0");r.setAttribute("data-calm-results",S.calmResults?"1":"0");r.setAttribute("data-ruler",S.ruler?"1":"0");r.setAttribute("data-paper",S.paper||"ivory");r.setAttribute("data-tint-day",S.tintDay||"gilt");r.setAttribute("data-tint-night",S.tintNight||"onyx");
+  r.setAttribute("data-thumbs",S.thumbs&&!S.calmResults?"1":"0");r.setAttribute("data-calm-results",S.calmResults?"1":"0");r.setAttribute("data-ruler",S.ruler?"1":"0");r.setAttribute("data-paper",S.paper==="pearl"?"pearl":"ivory");  /* build 118: Parchment, the tan paper, is retired; a stored Parchment opens as Ivory */
+  r.setAttribute("data-tint-day",S.tintDay||"gilt");r.setAttribute("data-tint-night",S.tintNight||"onyx");
   r.lang=LV.lang();
-  var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",d==="night"?"#0e0e11":d==="dusk"?"#e4dfd3":S.paper==="pearl"?"#f9f9f7":S.paper==="parchment"?"#f5f2ea":"#fbfaf5");
+  var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",d==="night"?"#0e0e11":d==="dusk"?"#e4dfd3":S.paper==="pearl"?"#f9f9fa":"#fcfcfa");
   /* the tab's icon follows the dress, as the family's do */
   var ic=document.getElementById("lv-icon"),SL=window.LV_SEALS||{};if(ic){var want=/^https?:$/.test(location.protocol)&&!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?(d==="night"?"icons/seal-night-32.png":"icons/seal-32.png"):(d==="night"?SL.iconNight:SL.iconDay);  /* build 111: on the website, the icon file itself, which every browser (Safari too) reads for its tab */if(want&&ic.getAttribute("href")!==want)ic.setAttribute("href",want);}
   LV.emit("dress",d);};
@@ -4915,7 +4948,7 @@ UI.settings=function(room){var S=LV.S,body=h("div"),rooms=h("div.seg",{role:"tab
   var R={
     look:{name:T("Look","Apparence"),line:T("How Clavis looks: day or night, raised or flat, and its language.","L’apparence de Clavis : jour ou nuit, en relief ou à plat, et sa langue."),opts:[
       opt("🌗",T("Dress","Ambiance"),seg("dress",[["day",T("☀ Day","☀ Jour")],["dusk",T("◖ Dusk","◖ Crépuscule")],["night",T("☾ Night","☾ Nuit")],["auto",T("Auto","Auto")]]),T("Day is ivory paper and onyx ink. Dusk dims the paper for the evening. Night is deep onyx with gold and light ink. Auto follows this device.","Jour : papier ivoire et encre noire. Crépuscule : le papier s’assombrit pour le soir. Nuit : onyx profond, or et encre claire. Auto suit cet appareil."),"theme dark light mode sombre clair"),
-      opt("📜",T("Paper","Papier","Papye"),seg("paper",[["ivory",T("Ivory","Ivoire","Ivwa")],["pearl",T("Pearl","Perle","Pèl")],["parchment",T("Parchment","Parchemin","Pàchemen")]]),T("The colour of the page by day. Ivory is a white warmed with a little cream, Pearl is lighter still, and Parchment is the warmer tan Clavis wore before. The onyx, the gold and the seal stay the same.","La couleur de la page le jour. Ivoire est un blanc réchauffé d’un peu de crème, Perle est plus clair encore, et Parchemin est le beige plus chaud que Clavis portait avant. L’onyx, l’or et le sceau restent les mêmes.","Koulè paj la lajounen. Ivwa se yon blan ki gen yon ti krèm ladan, Pèl pi klè toujou, epi Pàchemen se koulè bèj pi cho Clavis te genyen anvan. Onis la, lò a ak so a rete menm jan."),"ivory pearl parchment tan white colour color paper ivoire perle parchemin"),
+      opt("📜",T("Paper","Papier","Papye"),seg("paper",[["ivory",T("Ivory","Ivoire","Ivwa")],["pearl",T("Pearl","Perle","Pèl")]]),T("The colour of the page by day. Ivory is a clean white with the faintest warmth, Pearl is a cooler white. Neither has any tan; the onyx, the gold and the seal stay the same.","La couleur de la page le jour. Ivoire est un blanc net à peine réchauffé, Perle un blanc plus froid. Aucun des deux n’a de beige ; l’onyx, l’or et le sceau restent les mêmes.","Koulè paj la lajounen. Ivwa se yon blan pwòp ki gen yon ti chalè, Pèl se yon blan ki pi fre. Ni youn ni lòt pa gen koulè tan; onis la, lò a ak so a rete menm jan.")),
       opt("🎨",T("Day colour","Couleur du jour","Koulè lajounen"),seg("tintDay",[["gilt",T("Gilt","Dorure","Dore")],["lapis",T("Lapis","Lapis","Lapis")],["lavender",T("Lavender","Lavande","Lavand")],["wisteria",T("Wisteria","Glycine","Glisin")]]),T("A pastel woven through the Ivory day: in the light at the page's edges, the tabs, the line that keeps what you came for and the results' titles. Gilt keeps Clavis in ivory and gold alone.","Un pastel tissé dans le jour Ivoire : dans la lumière aux bords de la page, les onglets, la ligne de ce que vous cherchez et les titres des résultats. Dorure garde Clavis en ivoire et or seulement.","Yon pastèl ki trese nan jou Ivwa a: nan limyè bò paj la, onglè yo, liy sa w ap chèche a ak tit rezilta yo. Dore kenbe Clavis an ivwa ak lò sèlman."),"colour color couleur pastel blue bleu lavender lavande lilac lilas purple violet"),
       opt("🌌",T("Night colour","Couleur de la nuit","Koulè lannwit"),seg("tintNight",[["onyx",T("Onyx","Onyx","Oniks")],["midnight",T("Midnight","Minuit","Minui")],["aubergine",T("Aubergine","Aubergine","Berejèn")]]),T("The dark the gold stands on by night: onyx, a midnight blue, or a plum aubergine; tan is woven through each.","Le noir sur lequel l’or se tient la nuit : onyx, un bleu minuit ou une aubergine prune ; le beige est tissé dans chacun.","Nwa lò a kanpe sou li lannwit: oniks, yon ble minui oswa yon berejèn prin; bèj trese nan chak."),"night nuit dark sombre midnight minuit plum prune"),
       opt("🗝",T("Logo","Logo","Logo"),seg("seal",[["instrument",T("Astrolabe","Astrolabe","Astwolab")],["cabinet",T("Catalogue cabinet","Meuble à fiches","Kabinè katalòg")]],function(){UI.bar();UI.render();}),T("Clavis's logo is the astrolabe, the scholar's instrument for finding one's way. The catalogue cabinet, a library's first search engine, is kept as a second choice.","Le logo de Clavis est l’astrolabe, l’instrument du savant pour trouver son chemin. Le meuble à fiches, premier moteur de recherche des bibliothèques, est gardé comme second choix.","Logo Clavis se astwolab la, zouti savan an pou jwenn wout li. Kabinè katalòg la, premye motè rechèch bibliyotèk yo, rete kòm dezyèm chwa."),"logo seal astrolabe catalogue cabinet sceau"),
@@ -5266,7 +5299,17 @@ var LV=window.LV,UI=LV.ui,h=LV.h;
 var LAYERS=(window.LV_SEALS&&LV_SEALS.layers)||["plate","rays","key","star"];
 function src(part){var S=window.LV_SEALS||{},d=LV.night()?S.night:S.day;return (d&&d[part])||"";}
 function still(){return LV.S.motion==="still"||(LV.S.motion!=="full"&&window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);}
-function layer(k){return h("img.s3-l.s3-"+k,{src:src(k),alt:"",draggable:"false",decoding:"async"});}
+function layer(k){return h("img.s3-l.s3-"+k,{src:src(k),alt:"",draggable:"false",decoding:"sync"});}
+/* build 118. Her words (27 November 2026): "The logo has a weird animation on the introduction door, it has a weird blur on it and
+   gradually layers on and it looks bad, please remove this animation and do it properly." The seal no longer springs in (the 3D layers
+   were flattened and blurred while it grew), the door no longer rises in under it, and the loading page no longer fades its own logo
+   over it. Its four pictures are decoded first and shown together, so it never builds up layer by layer: a seal is held out of sight
+   only until its layers are ready (once per look, day or night; a moment at most), then stands whole. */
+var READY={};
+function whole(w){var imgs=[].slice.call(w.querySelectorAll("img.s3-l")),key=imgs.map(function(i){return i.src.length+":"+i.src.slice(-24);}).join("|");
+  if(READY[key]||!imgs.length)return;w.classList.add("s3-wait");
+  var done=false;function show(){if(done)return;done=true;READY[key]=true;w.classList.remove("s3-wait");}
+  Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve();})).then(show,show);setTimeout(show,700);}
 
 /* the flourishes, as Ingenium's Home seal plays them (R175, r290's SFL): the same frames, the same timings, the same easings; the
    ring is Clavis's plate with its name and its rays, the star is the key with its star, the heart is the star in the key's bow */
@@ -5296,7 +5339,9 @@ function glow(P,strong){an(P.glow,[{opacity:0,transform:"scale(.82)"},{opacity:s
 function wire(w){var busy=false,again=false,last="",count=0;
   function play(){var P=parts(w);if(still()){glow(P,false);return;}busy=true;count++;
     var O=w.__opt&&LV.sealOpts&&LV.sealOpts[w.__opt];
-    if(O&&O.press){glow(P,true);if(count%7===0)try{FL.hop(P);}catch(e){}O.press(w,function(){busy=false;if(again){again=false;play();}});return;}
+    /* build 118: her words (27 November 2026), "I want the logo to have the same signature sway and animation of all of the apps from the
+       Offline Project": the astrolabe plays the family's flourishes too, then its rule settles quietly on the hour */
+    if(O&&O.settle)setTimeout(function(){try{O.settle(w);}catch(e){}},1250);
     var name=count%7===0?"grand":(function(){var c=ORDER.filter(function(n){return n!==last;});return c[Math.floor(Math.random()*c.length)];})();
     last=name;w.setAttribute("data-flourish",name);try{FL[name](P,Math.random()<.5?-1:1);}catch(e){}
     glow(P,name==="beat"||name==="grand");if(name!=="pulse"&&name!=="grand")ripple(P,0);
@@ -5315,8 +5360,12 @@ UI.seal=function(cls){cls=cls||"seal-mini";
   var ring=h("span.s3-ring",null,[layer("plate"),layer("rays")]);
   var heart=h("span.s3-heart",null,[layer("star")]);
   var turn=h("span.s3-turn",null,[layer("key"),heart]);
-  var tilt=h("span.s3-tilt",null,[h("span.s3-cast",{"aria-hidden":"true"}),ring,turn]);
+  /* build 118: the family's idle layer between the tilt and the drawing, as Ingenium's seal (r104's .isl-idle) and Carpe Diem's carry it:
+     the signature sway (src/clavis.css, cvSway) turns the seal there, so the tilt stays free to follow the pointer */
+  var idle=h("span.s3-idle",null,[h("span.s3-cast",{"aria-hidden":"true"}),ring,turn]);
+  var tilt=h("span.s3-tilt",null,[idle]);
   w.appendChild(h("span.s3-glow",{"aria-hidden":"true"}));w.appendChild(h("span.s3-fx",null,tilt));w.appendChild(h("span.s3-stamp",{"aria-hidden":"true"}));
+  whole(w);
   /* the tilt follows the pointer anywhere over the card or page the seal stands on, never more than 12 degrees */
   var raf=0,tx=0,ty=0;
   function move(e){if(still()||e.pointerType==="touch")return;var r=w.getBoundingClientRect();if(!r.width)return;
@@ -5497,7 +5546,11 @@ OPTS.instrument={name:["The Astrolabe","L’Astrolabe","Astwolab la"],
   swing:function(w,amp,ms,done){var fx=w.querySelector(".s3-fx");if(!fx||!fx.animate){if(done)done();return;}fx.style.transformOrigin=this.pivot;
     var fr=[],n=9;for(var i=0;i<=n;i++){var t=i/n;fr.push({transform:"rotate("+f(amp*Math.exp(-3.2*t)*Math.sin(t*Math.PI*3.2))+"deg)",offset:t});}
     var a=fx.animate(fr,{duration:ms,easing:"linear"});a.onfinish=function(){if(done)done();};},
-  hover:function(w,on){if(on)this.swing(w,3.2,1400);},
+  /* build 118: under the pointer the family's sway simply pauses (no pendulum of its own); a press plays the family's flourishes
+     (src/seal3d.js), after which the rule settles on the hour by the shorter way round */
+  settle:function(w){var k=w.querySelector(".sd-k");if(!k)return;var k0=w.__rule==null?-32:w.__rule;
+    var now=new Date(),target=((now.getHours()%12)+now.getMinutes()/60)*30,k1=target;while(k1-k0>180)k1-=360;while(k0-k1>180)k1+=360;
+    tween(900,function(_,t){var b=ease(seg(t,0,1));k.setAttribute("transform","rotate("+f(k0+(k1-k0)*b)+" 120 148)");},function(){w.__rule=((k1%360)+360)%360;},function(x){return x;});},
   press:function(w,done){var r=w.querySelector(".sd-r"),k=w.querySelector(".sd-k");var r0=+(w.__rete||0),k0=w.__rule==null?-32:w.__rule;
     var now=new Date(),hr=(now.getHours()%12)+now.getMinutes()/60,target=hr*30;var k1=target-360;while(k1>k0-300)k1-=360;
     this.swing(w,9,2000);

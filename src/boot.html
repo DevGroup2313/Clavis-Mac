@@ -7,8 +7,8 @@
    after a long wait offers to start again. Its ring turns on the compositor, so it keeps turning while the page's own work holds the rest
    still. */
 #cv-boot{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;
-  box-sizing:border-box;background:#fbfaf5;color:#1d1c21;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  transition:opacity .3s ease,visibility .3s}
+  box-sizing:border-box;background:#fcfcfa;color:#1d1c21;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  transition:none}  /* build 118: it steps aside in one frame, so its logo never fades over the door's (her words: "a weird blur on it") */
 #cv-boot.cb-night{background:#0f0f12;color:#efe9dc}
 #cv-boot.cb-done{opacity:0;visibility:hidden;pointer-events:none}
 #cv-boot.cb-gone{display:none}
@@ -34,7 +34,7 @@
 #cv-boot.cb-night .cb-more{color:#cbc4b4}
 #cv-boot .cb-keys{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:4px}
 #cv-boot .cb-key{cursor:pointer;font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:10px 20px;border-radius:999px;
-  border:1px solid #cdbf9f;background:linear-gradient(#fffdf8,#f4eedf);color:#1d1c21;box-shadow:0 3px 0 #d9c79c}
+  border:1px solid #dcdcd9;background:linear-gradient(#ffffff,#f7f7f5);color:#1d1c21;box-shadow:0 3px 0 #e0e0dd}
 #cv-boot .cb-key.cb-main{background:linear-gradient(#3a3a44,#1d1d23);color:#f6e7bd;border-color:#111;box-shadow:0 3px 0 #b8862f}
 #cv-boot.cb-night .cb-key{background:linear-gradient(#26262c,#1b1b20);color:#efe9dc;border-color:#3a3630;box-shadow:0 3px 0 #050506}
 #cv-boot.cb-night .cb-key.cb-main{background:linear-gradient(#f0d391,#d6ae5c);color:#16130b;border-color:#fff0c4;box-shadow:0 3px 0 #5a4517}
@@ -90,7 +90,7 @@
     setTimeout(tick,250);}
   function done(force){if(finished&&!force)return;finished=true;show(100);b.setAttribute("aria-busy","false");
     var raf=window.requestAnimationFrame||function(f){return setTimeout(f,16);},g=gen;
-    raf(function(){raf(function(){if(g!==gen)return;b.classList.add("cb-done");setTimeout(function(){if(g===gen)b.classList.add("cb-gone");},400);});});}
+    raf(function(){raf(function(){if(g!==gen)return;b.classList.add("cb-done");b.classList.add("cb-gone");});});}
   $b("cb-refresh").onclick=function(){try{sessionStorage.setItem("cv_refresh_at",String(Date.now()));}catch(e){}try{location.reload();}catch(e){location.href=location.href;}};
   $b("cb-wait").onclick=function(){if(stage>=3){done(true);return;}stage=1;lastMove=Date.now();say(w.thanks,false);};
   window.__cvBoot={el:b,done:function(){done(true);},look:look,mark:function(n){if(n>step){step=n;stepAt=Date.now();}}};

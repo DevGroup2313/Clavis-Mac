@@ -28,6 +28,10 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
   /* a search is settled when the address names it and its page says it is no longer busy */
   /* the page redraws a frame after its address changes: wait for the new drawing, then for its results to settle */
   const settled = async (g0) => p.waitForFunction(g0 => LV.ui.gen > g0 && !!document.querySelector('#results[aria-busy="false"]'), g0, { timeout: 20000 });
+  // build 118: after a move to Home, type only once Home has finished drawing (the test could type into the box of the page it was
+  // leaving, a moment before Home replaced it, and lose the words; no person types that fast after a press)
+  const atHome = async () => { await p.waitForSelector('.home #q'); let g = await p.evaluate(() => LV.ui.gen);
+    for (let i = 0; i < 20; i++) { await p.waitForTimeout(120); const g2 = await p.evaluate(() => LV.ui.gen); if (g2 === g) break; g = g2; } };
   const search = async (q) => { await p.waitForSelector('#q'); const g0 = await p.evaluate(() => LV.ui.gen); await p.fill('#q', q); await p.press('#q', 'Enter');
     await p.waitForFunction(q => window.LV && LV.route().p.q === q, q); await settled(g0); };
 
@@ -223,7 +227,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
   });
 
   await step('no scroll bar anywhere, and everything still scrolls (the owner’s rule for every app)', async () => {
-    await p.click('.brand'); await search('lantern'); await p.waitForSelector('#rlist .res', { timeout: 15000 });
+    await p.click('.brand'); await atHome(); await search('lantern'); await p.waitForSelector('#rlist .res', { timeout: 15000 });
     await p.click('#bar-display'); await p.waitForSelector('.sheet .opt'); await p.click('#set-all');
     const sheet = await p.$eval('.sheet .sb', e => { const before = e.scrollTop; e.scrollTop = 400; return { gutter: e.offsetWidth - e.clientWidth, tall: e.scrollHeight > e.clientHeight, moved: e.scrollTop > before }; });
     ok(sheet.tall && sheet.gutter === 0, 'the Display sheet draws no scroll bar (' + sheet.gutter + 'px)');
@@ -348,10 +352,26 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     const v = await p.evaluate(() => { const r = document.documentElement, cs = getComputedStyle(r); return { dress: r.getAttribute('data-dress'), lip: cs.getPropertyValue('--key-lip').trim(), fam: cs.getPropertyValue('--fam').trim() }; });
     if (v.dress === 'day') {
       ok(!/cbb486|c9b07a|d9cba9/i.test(v.lip), 'the keys stand on a light edge, not the deep tan: ' + v.lip.slice(0, 60));
-      ok(v.fam.replace(/\s/g, '') === '32,30,28', 'shadows and hairlines are a neutral grey, not brown: ' + v.fam);
+      ok(v.fam.replace(/\s/g, '') === '30,30,34', 'shadows and hairlines are a neutral grey, not brown: ' + v.fam);
+      const surf = await p.evaluate(() => { const cs = getComputedStyle(document.documentElement); return ['--bg', '--paper', '--paper-2', '--paper-3', '--bg-2', '--wall', '--track'].map(k => cs.getPropertyValue(k).trim()); });
+      const tanned = surf.filter(c => { const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c); if (!m) return false; const r = parseInt(m[1], 16), b = parseInt(m[3], 16); return r - b > 6; });
+      ok(!tanned.length, 'no surface of the day is tan or cream (each is white or pearl): ' + surf.join(' '));
+      await p.evaluate(() => { LV.S.paper = 'parchment'; LV.dress(); });
+      ok(await p.evaluate(() => document.documentElement.getAttribute('data-paper')) === 'ivory', 'a stored Parchment (the retired tan paper) opens as Ivory');
+      await p.evaluate(() => { LV.S.paper = 'ivory'; LV.dress(); });
       const lip = await p.$eval('#bar-seal, .bar .key', e => getComputedStyle(e).boxShadow);
       ok(!/203, 180, 134|201, 176, 122/.test(lip), 'no deep tan in the drawn edges');
     } else ok(true, 'the test machine is in ' + v.dress + '; the day check is for the day');
+  });
+  await step('build 118: the door and its seal stand at once (no blur, no layer-by-layer entrance)', async () => {
+    const c2 = await b.newContext({ viewport: { width: 1000, height: 760 } }); await mock.install(c2); const q = await c2.newPage();
+    await q.goto(URL0, { waitUntil: 'load' }); await q.waitForSelector('#door .seal3d');
+    const v = await q.evaluate(() => { const s = document.querySelector('#door .seal3d'), fx = s.querySelector('.s3-fx'), card = document.querySelector('.door-card'), boot = document.getElementById('cv-boot');
+      return { fx: getComputedStyle(fx).animationName, card: getComputedStyle(card).animationName, boot: boot ? getComputedStyle(boot).transitionDuration : '0s', wait: s.classList.contains('s3-wait'), layers: s.querySelectorAll('.so-l, img.s3-l').length }; });
+    ok(v.fx === 'none' && v.card === 'none', 'the seal does not spring in and the door does not rise in under it (' + v.fx + ', ' + v.card + ')');
+    ok(/^0s(, 0s)*$/.test(v.boot), 'the loading page steps aside in one frame, never fading its logo over the door’s (' + v.boot + ')');
+    ok(!v.wait && v.layers >= 4, 'the seal stands whole, every layer at once (' + v.layers + ' layers)');
+    await c2.close();
   });
   await step('travel: compare fares, book with the airline, trains, when to book, the fare diary', async () => {
     await p.goto(URL0 + '#/travel?from=LHR&to=PAP&dep=2027-02-06&ret=2027-02-20', { waitUntil: 'load' }); await p.waitForSelector('#tv-out .tv-link', { timeout: 10000 });
@@ -375,7 +395,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     ok(await p.evaluate(() => { const f = LV.travel.find('port au prince'); return f.length && f[0].iata === 'PAP' && LV.travel.find('london')[0].iata === 'LHR'; }), 'the airport finder knows Port-au-Prince (PAP) and London (LHR first), with no connection');
     ok(await p.evaluate(() => LV.travel.nearest(51.752, -1.258, 3).map(x => x.a.iata).indexOf('LHR') >= 0), 'a town with no airport (Oxford) is offered its nearest airports (Heathrow among them)');
     ok(await p.evaluate(() => LV.travel.trainsFor({ from: { cc: 'GB', city: 'London' }, to: { cc: 'FR', city: 'Paris' } }).some(x => /Eurostar/.test(x[0]))), 'trains and coaches from the operators (London to Paris: Eurostar)');
-    await p.goto(URL0 + '#/home', { waitUntil: 'load' }); await search('flights from London to New York'); await p.waitForSelector('#tv-plan', { timeout: 8000 });
+    await p.goto(URL0 + '#/home', { waitUntil: 'load' }); await atHome(); await search('flights from London to New York'); await p.waitForSelector('#tv-plan', { timeout: 8000 });
     await p.click('#tv-plan'); await p.waitForSelector('#tv-out .tv-link', { timeout: 10000 });
     ok(await p.$eval('#tv-from', e => /LHR|LGW|LCY|STN|LTN/.test(e.value)) && await p.$eval('#tv-to', e => /JFK|EWR|LGA/.test(e.value)), 'a search for a trip opens the Travel room with the trip filled in');
   });

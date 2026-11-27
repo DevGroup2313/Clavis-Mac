@@ -165,6 +165,19 @@ STATE
   are offered before a trip; the diary shows its latest six fares with "Show all". The Colourways page
   (https://claude.ai/artifact/HTJ9fttzMkGYwTDMdffUmF) was re-photographed on 118, Travel included, its pictures built into the page.
   Tests: t_smoke 158/158 (the page fits 1440x900 with no scrolling; one panel at a time; no deep tan edge), t_lang all passed.
+- Build 119 (27 November), my words: "You still have the tan shade all over the app, I told you to remove it."; "The logo has a weird
+  animation on the introduction door, it has a weird blur on it and gradually layers on and it looks bad, please remove this animation
+  and do it properly."; "I want the logo to have the same signature sway and animation of all of the apps from the Offline Project."
+  - No tan by day: every surface is white or pearl (Ivory #fcfcfa with white paper; Pearl a cooler white); keys, tabs, folder tabs,
+    the search well and the loading page too; Gilt has no wash at all (its gold only in fine lines, the seal, the date, small labels).
+    Parchment, the tan paper, is retired from Display; a stored Parchment opens as Ivory. Shadows and hairlines are neutral grey.
+  - The door: no spring-in for the seal (its 3D layers blurred while it grew), no rise-in for the card, and the loading page steps
+    aside in one frame (it used to fade its own logo over the door's); the seal's layers are shown together, decoded first.
+  - The family's signature sway (Ingenium r104 islSway, Carpe Diem cdb3lSway): a new idle layer (.s3-idle) turns every seal 18 degrees
+    each way and 5 of tilt over 7 seconds, perspective four times its width; paused under the pointer; Calm halves it; Still stops it.
+    The astrolabe plays the family's flourishes when pressed (as Ingenium's seal), then its rule settles on the hour.
+  - Tests: t_smoke 163/163 (no tan surface; Parchment opens as Ivory; the door and seal stand at once; the test now waits for Home
+    to finish drawing before it types), t_lang all passed. The Colourways page was re-photographed on 119.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. My choice of Day colour and Night colour (the Colourways page, re-photographed on build 118): make the pair the default.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -196,7 +209,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
 - python3 -I tools/seal_concepts.py OUT -> the seal options (A, B, C and today's), each with its small mark
 - python3 -m http.server 8151, then node tests/t_smoke.js http://127.0.0.1:8151/clavis.html OUT_DIR
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 118.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 119.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

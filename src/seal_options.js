@@ -153,7 +153,11 @@ OPTS.instrument={name:["The Astrolabe","L’Astrolabe","Astwolab la"],
   swing:function(w,amp,ms,done){var fx=w.querySelector(".s3-fx");if(!fx||!fx.animate){if(done)done();return;}fx.style.transformOrigin=this.pivot;
     var fr=[],n=9;for(var i=0;i<=n;i++){var t=i/n;fr.push({transform:"rotate("+f(amp*Math.exp(-3.2*t)*Math.sin(t*Math.PI*3.2))+"deg)",offset:t});}
     var a=fx.animate(fr,{duration:ms,easing:"linear"});a.onfinish=function(){if(done)done();};},
-  hover:function(w,on){if(on)this.swing(w,3.2,1400);},
+  /* build 118: under the pointer the family's sway simply pauses (no pendulum of its own); a press plays the family's flourishes
+     (src/seal3d.js), after which the rule settles on the hour by the shorter way round */
+  settle:function(w){var k=w.querySelector(".sd-k");if(!k)return;var k0=w.__rule==null?-32:w.__rule;
+    var now=new Date(),target=((now.getHours()%12)+now.getMinutes()/60)*30,k1=target;while(k1-k0>180)k1-=360;while(k0-k1>180)k1+=360;
+    tween(900,function(_,t){var b=ease(seg(t,0,1));k.setAttribute("transform","rotate("+f(k0+(k1-k0)*b)+" 120 148)");},function(){w.__rule=((k1%360)+360)%360;},function(x){return x;});},
   press:function(w,done){var r=w.querySelector(".sd-r"),k=w.querySelector(".sd-k");var r0=+(w.__rete||0),k0=w.__rule==null?-32:w.__rule;
     var now=new Date(),hr=(now.getHours()%12)+now.getMinutes()/60,target=hr*30;var k1=target-360;while(k1>k0-300)k1-=360;
     this.swing(w,9,2000);

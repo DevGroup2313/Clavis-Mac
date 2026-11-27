@@ -21,7 +21,17 @@ var LV=window.LV,UI=LV.ui,h=LV.h;
 var LAYERS=(window.LV_SEALS&&LV_SEALS.layers)||["plate","rays","key","star"];
 function src(part){var S=window.LV_SEALS||{},d=LV.night()?S.night:S.day;return (d&&d[part])||"";}
 function still(){return LV.S.motion==="still"||(LV.S.motion!=="full"&&window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);}
-function layer(k){return h("img.s3-l.s3-"+k,{src:src(k),alt:"",draggable:"false",decoding:"async"});}
+function layer(k){return h("img.s3-l.s3-"+k,{src:src(k),alt:"",draggable:"false",decoding:"sync"});}
+/* build 118. Her words (27 November 2026): "The logo has a weird animation on the introduction door, it has a weird blur on it and
+   gradually layers on and it looks bad, please remove this animation and do it properly." The seal no longer springs in (the 3D layers
+   were flattened and blurred while it grew), the door no longer rises in under it, and the loading page no longer fades its own logo
+   over it. Its four pictures are decoded first and shown together, so it never builds up layer by layer: a seal is held out of sight
+   only until its layers are ready (once per look, day or night; a moment at most), then stands whole. */
+var READY={};
+function whole(w){var imgs=[].slice.call(w.querySelectorAll("img.s3-l")),key=imgs.map(function(i){return i.src.length+":"+i.src.slice(-24);}).join("|");
+  if(READY[key]||!imgs.length)return;w.classList.add("s3-wait");
+  var done=false;function show(){if(done)return;done=true;READY[key]=true;w.classList.remove("s3-wait");}
+  Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve();})).then(show,show);setTimeout(show,700);}
 
 /* the flourishes, as Ingenium's Home seal plays them (R175, r290's SFL): the same frames, the same timings, the same easings; the
    ring is Clavis's plate with its name and its rays, the star is the key with its star, the heart is the star in the key's bow */
@@ -51,7 +61,9 @@ function glow(P,strong){an(P.glow,[{opacity:0,transform:"scale(.82)"},{opacity:s
 function wire(w){var busy=false,again=false,last="",count=0;
   function play(){var P=parts(w);if(still()){glow(P,false);return;}busy=true;count++;
     var O=w.__opt&&LV.sealOpts&&LV.sealOpts[w.__opt];
-    if(O&&O.press){glow(P,true);if(count%7===0)try{FL.hop(P);}catch(e){}O.press(w,function(){busy=false;if(again){again=false;play();}});return;}
+    /* build 118: her words (27 November 2026), "I want the logo to have the same signature sway and animation of all of the apps from the
+       Offline Project": the astrolabe plays the family's flourishes too, then its rule settles quietly on the hour */
+    if(O&&O.settle)setTimeout(function(){try{O.settle(w);}catch(e){}},1250);
     var name=count%7===0?"grand":(function(){var c=ORDER.filter(function(n){return n!==last;});return c[Math.floor(Math.random()*c.length)];})();
     last=name;w.setAttribute("data-flourish",name);try{FL[name](P,Math.random()<.5?-1:1);}catch(e){}
     glow(P,name==="beat"||name==="grand");if(name!=="pulse"&&name!=="grand")ripple(P,0);
@@ -70,8 +82,12 @@ UI.seal=function(cls){cls=cls||"seal-mini";
   var ring=h("span.s3-ring",null,[layer("plate"),layer("rays")]);
   var heart=h("span.s3-heart",null,[layer("star")]);
   var turn=h("span.s3-turn",null,[layer("key"),heart]);
-  var tilt=h("span.s3-tilt",null,[h("span.s3-cast",{"aria-hidden":"true"}),ring,turn]);
+  /* build 118: the family's idle layer between the tilt and the drawing, as Ingenium's seal (r104's .isl-idle) and Carpe Diem's carry it:
+     the signature sway (src/clavis.css, cvSway) turns the seal there, so the tilt stays free to follow the pointer */
+  var idle=h("span.s3-idle",null,[h("span.s3-cast",{"aria-hidden":"true"}),ring,turn]);
+  var tilt=h("span.s3-tilt",null,[idle]);
   w.appendChild(h("span.s3-glow",{"aria-hidden":"true"}));w.appendChild(h("span.s3-fx",null,tilt));w.appendChild(h("span.s3-stamp",{"aria-hidden":"true"}));
+  whole(w);
   /* the tilt follows the pointer anywhere over the card or page the seal stands on, never more than 12 degrees */
   var raf=0,tx=0,ty=0;
   function move(e){if(still()||e.pointerType==="touch")return;var r=w.getBoundingClientRect();if(!r.width)return;
