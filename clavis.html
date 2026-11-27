@@ -2,13 +2,13 @@
 <!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. No copying, adaptation,
      redistribution, reverse engineering or commercial use without the author's written permission. The parts carried
      inside under their own licences (WordNet, SCOWL, citeproc-js, the CSL styles, PDF.js and the fonts) keep them; see
-     the vendor and fonts folders. Build 360af46155. -->
+     the vendor and fonts folders. Build ab420fe9dd. -->
 <html lang="en" data-dress="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Clavis</title>
-<meta name="version" content="126">
+<meta name="version" content="127">
 <meta name="description" content="Clavis, the Offline Project's search engine: the open web and the scholarly record online, everything you keep offline. No AI, no adverts, no tracking.">
 <meta name="theme-color" content="#f5f2ea">
 <meta name="color-scheme" content="light dark">
@@ -21,7 +21,7 @@
 var r=document.documentElement,d=s.dressHold?"auto":(s.dress||"auto");
 if(d==="auto"){var sd=ls.getItem("clavis_sysdark");d=sd==="1"||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"night":"day";}r.setAttribute("data-dress",d);
 ["depth","text","gap","font","motion"].forEach(function(k){if(s[k])r.setAttribute("data-"+k,s[k]);});
-r.setAttribute("data-paper",s.paper==="pearl"?"pearl":"ivory");r.setAttribute("data-tint-day",s.tintDay||"wisteria");r.setAttribute("data-tint-night",s.tintNight||"aubergine");if(s.lang)r.lang=s.lang;}catch(e){}})();</script>
+r.setAttribute("data-bar",s.bar==="full"?"full":"simple");r.setAttribute("data-paper",s.paper==="pearl"?"pearl":"ivory");r.setAttribute("data-tint-day",s.tintDay||"wisteria");r.setAttribute("data-tint-night",s.tintNight||"aubergine");if(s.lang)r.lang=s.lang;}catch(e){}})();</script>
 <script id="cv-lock">/* CLAVIS · THE LOCK (build 124): Ingenium's sign-in, its sealing and its recovery, in Clavis.
    Her words (26 November 2026): "Clavis should also have Ingenium's sign-in and sign-out system built into the app so that I can have the
    option to protect my searches and my work and sources the same way that I am able to protect my work and encrypt it on Ingenium. Please
@@ -126,7 +126,7 @@ var SP=W_.Storage&&W_.Storage.prototype,G0=SP&&SP.getItem,S0=SP&&SP.setItem,R0=S
 function g0(k){try{return G0.call(LS,k);}catch(e){return null;}}
 function s0(k,v){S0.call(LS,k,v);}
 function r0(k){try{R0.call(LS,k);}catch(e){}}
-var PUBLIC={clavis_lock:1,clavis_look:1,clavis_sysdark:1,clavis_topbar:1,clavis_tuck:1,clavis_tour:1,clavis_wisteria120:1,clavis_aubergine122:1,lv_door:1};
+var PUBLIC={clavis_lock:1,clavis_look:1,clavis_sysdark:1,clavis_topbar:1,clavis_tuck:1,clavis_tour:1,clavis_wisteria120:1,clavis_aubergine122:1,clavis_bar126:1,lv_door:1};
 function priv(k){k=String(k);return !PUBLIC[k]&&!/\.(sealed|broken)-\d+$/.test(k)&&/^(clavis_|fontes_)/.test(k);}
 function isSealed(v){return typeof v==="string"&&/^CV1g?\.[A-Za-z0-9+\/=]+\.[A-Za-z0-9+\/=]*$/.test(v);}
 var MEM=new Map(),K={raw:null,key:null,js:null,idk:null},REC=null,RAN=false,BUSY=false;
@@ -143,7 +143,7 @@ function sealAsync(aad,text){var u8=TE.encode(text);
   var p=(GZ&&u8.length>GZ_MIN)?gz(u8).then(function(z){return {b:z,g:"g"};},function(){return {b:u8,g:""};}):Promise.resolve({b:u8,g:""});
   return p.then(function(x){var iv=rnd(12);return enc(K.key,iv,aad,x.b).then(function(ct){return "CV1"+x.g+"."+b64e(iv)+"."+b64e(ct);});});}
 /* the look of the door, kept plain: only how it looks and in which language it speaks, never what is searched or kept */
-function saveLook(v){try{var s=JSON.parse(v);if(s&&typeof s==="object"){var o={};["dress","dressHold","lang","tintDay","tintNight","text","gap","font","motion","depth","paper"].forEach(function(k){if(s[k]!=null)o[k]=s[k];});s0(LOOKK,JSON.stringify(o));}}catch(e){}}
+function saveLook(v){try{var s=JSON.parse(v);if(s&&typeof s==="object"){var o={};["dress","dressHold","lang","tintDay","tintNight","text","gap","font","motion","depth","paper","bar"].forEach(function(k){if(s[k]!=null)o[k]=s[k];});s0(LOOKK,JSON.stringify(o));}}catch(e){}}
 /* the window's store (and the store of a frame of the same page, as Fontes's) answers with the open values while signed in */
 function shim(win){var sp,ls;try{sp=win.Storage.prototype;ls=win.localStorage;}catch(e){return;}if(!sp||sp.__cv)return;
   var g=sp.getItem,s=sp.setItem,r=sp.removeItem;
@@ -1994,6 +1994,26 @@ html[data-motion="still"] .seal3d.sopt .s3-idle{animation:none}
 @media (max-width:1100px){.bar .cluster .cl-sep{display:none}}
 /* a folder that is only a list writes it from the top of its ruled lines, just under its title's rule */
 .icard.deep.ic-list .acts{margin-top:.35rem;border-top:0}
+
+/* ============ build 126: the simple top bar, the default ============
+   Her words (27 November 2026): "I really liked this simplified look for Clavis' top bar instead of having so many buttons up there, please
+   make the fix and add this display look as an option on the app and make it the default look." With the simple bar the bar holds the logo,
+   the date, the fold key, Online and the Menu; Display, Look, Top bar sets every key out again. */
+html[data-bar="simple"] .bar .cluster .wide,html[data-bar="simple"] .bar .cluster .dd-wide,html[data-bar="simple"] .bar .cluster .dd:has(.dd-wide),
+html[data-bar="simple"] .bar .cluster .cl-sep{display:none}
+html[data-bar="simple"] .bar .cluster .menu-key{display:inline-flex}
+/* the Menu: two groups of rooms and the language, each a key the width of the sheet with its picture and one plain line */
+.mn{display:grid;gap:.42rem}
+.mn .mn-h{margin:.55rem 0 .05rem .2rem}
+.mn .mn-h:first-child{margin-top:0}
+.mn .key.mn-row{display:flex;align-items:center;justify-content:flex-start;gap:.85rem;width:100%;min-height:3.1rem;padding:.5rem 1rem;text-align:left}
+.mn .mn-ico{font-size:1.25rem;line-height:1;width:1.6rem;text-align:center;flex:none}
+.mn .mn-t{display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.mn .mn-t b{font-weight:650;font-size:.95rem;color:var(--ink)}
+.mn .mn-t small{font-size:.78rem;color:var(--ink-3);font-weight:450;white-space:normal}
+.mn .mn-lang{margin-top:.35rem}
+.mn .mn-lang .seg{margin-top:.35rem}
+.mn .key.mn-row{border-radius:16px}
 </style>
 </head>
 <body>
@@ -3687,7 +3707,7 @@ window.LV_PANELS={
    browser's own Back key always goes back one step. Nothing here sends anything anywhere by itself. */
 (function(){
 "use strict";
-var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"126",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
+var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"127",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
 LV.SEAL_DAY=(window.LV_SEALS||{}).day||"";LV.SEAL_NIGHT=(window.LV_SEALS||{}).night||"";
 
 /* ---------- words: English, French and Haitian Creole ----------
@@ -3796,7 +3816,7 @@ LV.hl=function(text,words,max){text=String(text||"");if(max)text=LV.trunc(text,m
 var SKEY="clavis_settings";
 LV.DEFAULTS={lang:(function(l){l=(l||"en").slice(0,2);return l==="fr"||l==="ht"?l:"en";})(navigator.language),dress:"auto",depth:"raised",text:"m",gap:"normal",font:"family",motion:"full",
   links:"plain",snippets:"full",thumbs:true,calmResults:false,perPage:10,ruler:false,
-  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",seal:"instrument",tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,
+  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",seal:"instrument",tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,bar:"simple",
   wikiLang:"auto",safe:true,seSite:"stackoverflow",marginaliaKey:"",openalexKey:"",mailto:"",
   tabs:["all","web","images","books","places"],
   src:{marginalia:true,wikipedia:true,ddg:true,wikidata:true,openlibrary:true,archive:true,stackexchange:true,hn:true,github:true,commons:true,openverse:true,osm:true,gdelt:true,wiktionary:true,
@@ -3812,6 +3832,10 @@ LV.save=function(){try{localStorage.setItem(SKEY,JSON.stringify(LV.S));}catch(e)
 /* build 122. Her words (27 November 2026): "I like the aubergine look for Night mode for Clavis, please make the change and commit and push it
    everywhere." Aubergine is the Night colour, given once to every copy in the same way. */
 (function(){try{if(!localStorage.getItem("clavis_aubergine122")){LV.S.tintNight="aubergine";localStorage.setItem("clavis_aubergine122","1");LV.save();}}catch(e){}})();
+/* build 126. Her words (27 November 2026): "I really liked this simplified look for Clavis' top bar instead of having so many buttons up there,
+   please make the fix and add this display look as an option on the app and make it the default look." The simple bar (the status and the
+   Menu) is the default, given once to every copy already installed; the full bar is a choice in Display, Look, and is kept. */
+(function(){try{if(!localStorage.getItem("clavis_bar126")){LV.S.bar="simple";localStorage.setItem("clavis_bar126","1");LV.save();}}catch(e){}})();
 LV.set=function(k,v){LV.S[k]=v;if(k==="dress")LV.S.dressHold=0;LV.save();LV.dress();LV.emit("settings",k);};
 /* the encyclopaedia follows Clavis, except that a Kreyòl reader is given the French Wikipedia, which holds far more;
    the Kreyòl one is a choice under Search */
@@ -3860,6 +3884,7 @@ LV.dress=function(){var r=document.documentElement,S=LV.S,d=S.dress==="auto"?(de
   r.setAttribute("data-font",S.font);r.setAttribute("data-motion",S.motion);r.setAttribute("data-links",S.links);r.setAttribute("data-snippets",S.calmResults?"short":S.snippets);
   r.setAttribute("data-thumbs",S.thumbs&&!S.calmResults?"1":"0");r.setAttribute("data-calm-results",S.calmResults?"1":"0");r.setAttribute("data-ruler",S.ruler?"1":"0");r.setAttribute("data-paper",S.paper==="pearl"?"pearl":"ivory");  /* build 118: Parchment, the tan paper, is retired; a stored Parchment opens as Ivory */
   r.setAttribute("data-tint-day",S.tintDay||"wisteria");r.setAttribute("data-tint-night",S.tintNight||"aubergine");
+  r.setAttribute("data-bar",S.bar==="full"?"full":"simple");
   r.lang=LV.lang();
   var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",d==="night"?({onyx:"#0e0e11",midnight:"#0c111b"}[S.tintNight]||"#110d14"):d==="dusk"?"#e4dfd3":(S.tintDay||"wisteria")==="wisteria"?"#fdf9fa":S.paper==="pearl"?"#f9f9fa":"#fcfcfa");
   /* the tab's icon follows the dress, as the family's do */
@@ -5045,13 +5070,21 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
      the one that is on top of the search bar". The two index tabs stand on the search, on Home and on the results page (UI.modeTabs). */
   b.appendChild(h("div.brandrow",null,[sm,brand]));b.appendChild(h("div.spacer"));b.appendChild(pills);UI.fold(UI.folded(),true);};
 UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
-  var list=h("div.list",null,[[T("⌂ Your library","⌂ Votre bibliothèque"),go(function(){LV.go("library");})],[T("⛲ Fontes, the well of sources","⛲ Fontes, le puits des sources","⛲ Fontes, pi sous yo"),go(function(){LV.fontes&&LV.fontes.open();})],[T("🕘 History","🕘 Historique"),go(function(){LV.go("history");})],[T("✈️ Travel: flights, trains, fares","✈️ Voyages : vols, trains, tarifs","✈️ Vwayaj: vòl, tren, pri"),go(function(){LV.go("travel");})],
-    [T("🎛 Display and settings","🎛 Affichage et réglages"),go(function(){UI.settings();})],[T("🧭 Guided tour","🧭 Visite guidée"),go(function(){LV.tour&&LV.tour.start();})],
-    [T("ℹ About Clavis","ℹ À propos de Clavis"),go(function(){UI.about();})]]
-    .map(function(r){return UI.key(r[0],r[1],"",{style:{"justify-content":"flex-start",width:"100%"}});}));
-  list.appendChild(h("div",{style:{"margin-top":".4rem"}},[h("div.eyebrow",{text:T("Language","Langue")}),
-    h("div",{style:{"margin-top":".4rem"}},UI.seg(LV.LANGS,LV.lang(),function(v){UI.closeSheet();UI.setLang(v);},T("Language","Langue")))]));
-  UI.sheet({title:T("Menu","Menu"),body:list});};
+  /* build 126: with the simple bar (the default) the Menu holds every room, in the order the full bar sets them out: the rooms, then
+     Clavis's own, then the language; each a key the width of the sheet, with its picture and one plain line */
+  function row(ico,name,line,f,id){return UI.key([h("span.mn-ico",{text:ico,"aria-hidden":"true"}),h("span.mn-t",null,[h("b",{text:name}),h("small",{text:line})])],go(f),"mn-row",id?{id:id}:null);}
+  var list=h("div.mn",null,[
+    h("div.eyebrow.mn-h",{text:T("Rooms","Salles","Sal yo")}),
+    row("📚",T("Your library","Votre bibliothèque","Bibliyotèk ou"),T("Everything kept on this device","Tout ce qui est gardé sur cet appareil","Tout sa ki kenbe sou aparèy sa a"),function(){LV.go("library");},"mn-library"),
+    row("⛲",T("Fontes","Fontes","Fontes"),T("The well of sources: cite, sort and export","Le puits des sources : citer, trier, exporter","Pi sous yo: site, klase, ekspòte"),function(){LV.fontes&&LV.fontes.open();},"mn-fontes"),
+    row("✈️",T("Travel","Voyages","Vwayaj"),T("Flights, trains and fares","Vols, trains et tarifs","Vòl, tren ak pri"),function(){LV.go("travel");},"mn-travel"),
+    row("🕘",T("History","Historique","Istwa"),T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd"),function(){LV.go("history");},"mn-history"),
+    h("div.eyebrow.mn-h",{text:"Clavis"}),
+    row("🎛",T("Display and settings","Affichage et réglages","Afichaj ak reglaj"),T("Day and night, the bar, the text, every setting","Jour et nuit, la barre, le texte, chaque réglage","Jou ak lannwit, ba a, tèks la, chak reglaj"),function(){UI.settings();},"mn-display"),
+    row("🧭",T("Guided tour","Visite guidée","Vizit gide"),T("A short walk through Clavis","Une courte promenade dans Clavis","Yon ti pwomnad nan Clavis"),function(){LV.tour&&LV.tour.start();},"mn-guide"),
+    row("ℹ️",T("About Clavis","À propos de Clavis","Apropo Clavis"),T("Who made it, and its build","Qui l’a fait, et sa version","Ki moun ki fè l, ak vèsyon li"),function(){UI.about();},"mn-about")]);
+  list.appendChild(h("div.mn-lang",null,[h("div.eyebrow.mn-h",{text:T("Language","Langue","Lang")}),UI.seg(LV.LANGS,LV.lang(),function(v){UI.closeSheet();UI.setLang(v);},T("Language","Langue","Lang"))]));
+  UI.sheet({title:T("Menu","Menu","Meni"),body:list});};
 /* the language: English, Français or Kreyòl, the same choice in the bar, the menu and Display */
 UI.setLang=function(l){LV.set("lang",l);UI.bar();UI.render();};
 UI.langPick=function(cls){var s=h("select.langsel"+(cls?"."+cls:""),{id:"bar-lang","aria-label":T("Language","Langue"),title:T("Language","Langue"),
@@ -5612,6 +5645,7 @@ UI.settings=function(room){var S=LV.S,body=h("div"),rooms=h("div.seg",{role:"tab
       opt("🎨",T("Day colour","Couleur du jour","Koulè lajounen"),seg("tintDay",[["wisteria",T("Wisteria","Glycine","Glisin")],["gilt",T("Gilt","Dorure","Dore")],["lapis",T("Lapis","Lapis","Lapis")],["lavender",T("Lavender","Lavande","Lavand")]]),T("The colour woven through the day. Wisteria, a light lilac with a breath of rose, is Clavis's own: the keys' edges, the tabs, the small capitals and the results' titles are tuned to it. Gilt is white and gold alone; Lapis and Lavender are the other pastels.","La couleur tissée dans le jour. Glycine, un lilas clair avec un souffle de rose, est celle de Clavis : le bord des touches, les onglets, les petites capitales et les titres des résultats s’accordent à elle. Dorure est le blanc et l’or seuls ; Lapis et Lavande sont les autres pastels.","Koulè ki trese nan jou a. Glisin, yon lila klè ak yon ti souf woz, se pa Clavis: bò bouton yo, onglè yo, ti lèt majiskil yo ak tit rezilta yo aliyen sou li. Dore se blan ak lò sèlman; Lapis ak Lavand se lòt pastèl yo."),"colour color couleur pastel blue bleu lavender lavande lilac lilas purple violet"),
       opt("🌌",T("Night colour","Couleur de la nuit","Koulè lannwit"),seg("tintNight",[["aubergine",T("Aubergine","Aubergine","Berejèn")],["onyx",T("Onyx","Onyx","Oniks")],["midnight",T("Midnight","Minuit","Minui")]]),T("The dark the gold stands on by night. Aubergine, a plum dark, is Clavis's own; Onyx and Midnight, a midnight blue, are the others.","Le noir sur lequel l’or se tient la nuit. Aubergine, un noir prune, est celui de Clavis ; Onyx et Minuit, un bleu nuit, sont les autres.","Nwa lò a kanpe sou li lannwit. Berejèn, yon nwa prin, se pa Clavis; Oniks ak Minui, yon ble minui, se lòt yo."),"night nuit dark sombre midnight minuit plum prune"),
       opt("🗝",T("Logo","Logo","Logo"),seg("seal",[["instrument",T("Astrolabe","Astrolabe","Astwolab")],["cabinet",T("Catalogue cabinet","Meuble à fiches","Kabinè katalòg")]],function(){UI.bar();UI.render();}),T("Clavis's logo is the astrolabe, the scholar's instrument for finding one's way. The catalogue cabinet, a library's first search engine, is kept as a second choice.","Le logo de Clavis est l’astrolabe, l’instrument du savant pour trouver son chemin. Le meuble à fiches, premier moteur de recherche des bibliothèques, est gardé comme second choix.","Logo Clavis se astwolab la, zouti savan an pou jwenn wout li. Kabinè katalòg la, premye motè rechèch bibliyotèk yo, rete kòm dezyèm chwa."),"logo seal astrolabe catalogue cabinet sceau"),
+      opt("🧭",T("Top bar","Barre du haut","Ba anwo a"),seg("bar",[["simple",T("Simple","Simple","Senp")],["full",T("Every key","Toutes les touches","Tout bouton yo")]],function(){UI.bar();}),T("Simple keeps the bar calm: the logo, the date, Online and one Menu key that holds every room (the library, Fontes, Travel, the history, Display, the Guide, About and the language). Every key sets them all out on the bar itself.","Simple garde la barre calme : le logo, la date, En ligne et une seule touche Menu qui ouvre chaque salle (la bibliothèque, Fontes, Voyages, l’historique, Affichage, le Guide, À propos et la langue). Toutes les touches les pose toutes sur la barre elle-même.","Senp kenbe ba a kalm: logo a, dat la, Sou entènèt ak yon sèl bouton Meni ki gen chak sal (bibliyotèk la, Fontes, Vwayaj, istwa a, Afichaj, Gid la, Apropo ak lang lan). Tout bouton yo mete yo tout sou ba a menm."),"header toolbar menu barre en-tete simple full"),
       opt("🧱",T("Depth","Relief"),seg("depth",[["raised",T("Raised","En relief")],["flat",T("Flat","À plat")]]),T("Raised gives every key and card its small shadow, so the page has depth to hold onto. Flat lays them down with a fine line.","En relief donne à chaque touche et carte sa petite ombre, pour que la page ait de la profondeur. À plat les couche avec un trait fin."),"shadow ombre"),
       opt("🌍",T("Language","Langue"),seg("lang",LV.LANGS,rerender),T("Clavis’s own words. The encyclopaedia’s language is chosen under Search; in Kreyòl it opens in French, which holds far more.","Les mots de Clavis. La langue de l’encyclopédie se choisit sous Recherche ; en kreyòl, elle s’ouvre en français, bien plus fourni."),"english french kreyol creole haitian anglais francais langue lang"),
       opt("🔗",T("Links","Liens"),seg("links",[["plain",T("Plain","Simples")],["underline",T("Underlined","Soulignés")]]),T("Underlined makes every link stand out from the words around it.","Soulignés fait ressortir chaque lien des mots qui l’entourent."),"underline souligne")]},

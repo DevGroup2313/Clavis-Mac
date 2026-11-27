@@ -319,6 +319,15 @@
 "bare": true
 },
 {
+"en": "A short walk through Clavis",
+"fr": "Une courte promenade dans Clavis",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Yon ti pwomnad nan Clavis"
+},
+{
 "en": "A soft band follows the line you are reading",
 "fr": "Une bande douce suit la ligne que vous lisez",
 "where": [
@@ -393,9 +402,11 @@
 "en": "About Clavis",
 "fr": "À propos de Clavis",
 "where": [
+"ui.js",
 "ui2.js"
 ],
 "kind": "line",
+"ht": "Apropo Clavis",
 "bare": true
 },
 {
@@ -1512,6 +1523,15 @@
 "bare": true
 },
 {
+"en": "Day and night, the bar, the text, every setting",
+"fr": "Jour et nuit, la barre, le texte, chaque réglage",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Jou ak lannwit, ba a, tèks la, chak reglaj"
+},
+{
 "en": "Day colour",
 "fr": "Couleur du jour",
 "where": [
@@ -1689,9 +1709,11 @@
 "en": "Display and settings",
 "fr": "Affichage et réglages",
 "where": [
+"ui.js",
 "ui2.js"
 ],
 "kind": "line",
+"ht": "Afichaj ak reglaj",
 "bare": true
 },
 {
@@ -1961,6 +1983,15 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "Every key",
+"fr": "Toutes les touches",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Tout bouton yo"
 },
 {
 "en": "Every result is labelled",
@@ -2243,6 +2274,15 @@
 "bare": true
 },
 {
+"en": "Flights, trains and fares",
+"fr": "Vols, trains et tarifs",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Vòl, tren ak pri"
+},
+{
 "en": "Flights, trains and fares: compare, book with the airline, and see when fares are lowest",
 "fr": "Vols, trains et tarifs : comparer, réserver auprès de la compagnie, et voir quand les tarifs sont les plus bas",
 "where": [
@@ -2268,6 +2308,15 @@
 ],
 "kind": "line",
 "ht": "Sere bouton anlè yo"
+},
+{
+"en": "Fontes",
+"fr": "Fontes",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Fontes"
 },
 {
 "en": "Fontes already holds it.",
@@ -2519,6 +2568,15 @@
 "bare": true
 },
 {
+"en": "Guided tour",
+"fr": "Visite guidée",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Vizit gide"
+},
+{
 "en": "Guided tour · ",
 "fr": "Visite guidée · ",
 "where": [
@@ -2553,7 +2611,8 @@
 "ui2.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Istwa"
 },
 {
 "en": "History is paused: nothing new is written down.",
@@ -3141,6 +3200,7 @@
 "ui2.js"
 ],
 "kind": "line",
+"ht": "Lang",
 "bare": true
 },
 {
@@ -4995,6 +5055,15 @@
 "bare": true
 },
 {
+"en": "Rooms",
+"fr": "Salles",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Sal yo"
+},
+{
 "en": "Roomy",
 "fr": "Aéré",
 "where": [
@@ -5402,6 +5471,24 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Simple",
+"fr": "Simple",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Senp"
+},
+{
+"en": "Simple keeps the bar calm: the logo, the date, Online and one Menu key that holds every room (the library, Fontes, Travel, the history, Display, the Guide, About and the language). Every key sets them all out on the bar itself.",
+"fr": "Simple garde la barre calme : le logo, la date, En ligne et une seule touche Menu qui ouvre chaque salle (la bibliothèque, Fontes, Voyages, l’historique, Affichage, le Guide, À propos et la langue). Toutes les touches les pose toutes sur la barre elle-même.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Senp kenbe ba a kalm: logo a, dat la, Sou entènèt ak yon sèl bouton Meni ki gen chak sal (bibliyotèk la, Fontes, Vwayaj, istwa a, Afichaj, Gid la, Apropo ak lang lan). Tout bouton yo mete yo tout sou ba a menm."
 },
 {
 "en": "Skip",
@@ -6041,6 +6128,15 @@
 "bare": true
 },
 {
+"en": "The well of sources: cite, sort and export",
+"fr": "Le puits des sources : citer, trier, exporter",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Pi sous yo: site, klase, ekspòte"
+},
+{
 "en": "The whole entry on Wiktionary ↗",
 "fr": "Toute l’entrée sur le Wiktionnaire ↗",
 "where": [
@@ -6345,6 +6441,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "Top bar",
+"fr": "Barre du haut",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Ba anwo a"
 },
 {
 "en": "Topic",
@@ -6699,6 +6804,15 @@
 "bare": true
 },
 {
+"en": "Who made it, and its build",
+"fr": "Qui l’a fait, et sa version",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Ki moun ki fè l, ak vèsyon li"
+},
+{
 "en": "Whole abstract",
 "fr": "Tout le résumé",
 "where": [
@@ -6947,11 +7061,13 @@
 "fr": "Votre bibliothèque",
 "where": [
 "search.js",
+"ui.js",
 "ui2.js",
 "support.js"
 ],
 "kind": "table",
-"bare": true
+"bare": true,
+"ht": "Bibliyotèk ou"
 },
 {
 "en": "Your library, history and settings are erased. Export first if you want to keep anything.",
@@ -7062,15 +7178,6 @@
 "bare": true
 },
 {
-"en": "ℹ About Clavis",
-"fr": "ℹ À propos de Clavis",
-"where": [
-"ui.js"
-],
-"kind": "line",
-"bare": true
-},
-{
 "en": "⌂ Library",
 "fr": "⌂ Bibliothèque",
 "where": [
@@ -7078,15 +7185,6 @@
 ],
 "kind": "line",
 "ht": "⌂ Bibliyotèk"
-},
-{
-"en": "⌂ Your library",
-"fr": "⌂ Votre bibliothèque",
-"where": [
-"ui.js"
-],
-"kind": "line",
-"bare": true
 },
 {
 "en": "⏰ Remind me",
@@ -7142,15 +7240,6 @@
 "ht": "⛲ Mete nan Fontes"
 },
 {
-"en": "⛲ Fontes, the well of sources",
-"fr": "⛲ Fontes, le puits des sources",
-"where": [
-"ui.js"
-],
-"kind": "line",
-"ht": "⛲ Fontes, pi sous yo"
-},
-{
 "en": "✈️ Travel",
 "fr": "✈️ Voyages",
 "where": [
@@ -7158,15 +7247,6 @@
 ],
 "kind": "line",
 "ht": "✈️ Vwayaj"
-},
-{
-"en": "✈️ Travel: flights, trains, fares",
-"fr": "✈️ Voyages : vols, trains, tarifs",
-"where": [
-"ui.js"
-],
-"kind": "line",
-"ht": "✈️ Vwayaj: vòl, tren, pri"
 },
 {
 "en": "✓ Done",
@@ -7231,15 +7311,6 @@
 "bare": true
 },
 {
-"en": "🎛 Display and settings",
-"fr": "🎛 Affichage et réglages",
-"where": [
-"ui.js"
-],
-"kind": "line",
-"bare": true
-},
-{
 "en": "💭 A thought came in",
 "fr": "💭 Une pensée est arrivée",
 "where": [
@@ -7275,15 +7346,6 @@
 "bare": true
 },
 {
-"en": "🕘 History",
-"fr": "🕘 Historique",
-"where": [
-"ui.js"
-],
-"kind": "line",
-"bare": true
-},
-{
 "en": "🕘 Search it later",
 "fr": "🕘 À chercher plus tard",
 "where": [
@@ -7299,15 +7361,6 @@
 "support.js"
 ],
 "kind": "table",
-"bare": true
-},
-{
-"en": "🧭 Guided tour",
-"fr": "🧭 Visite guidée",
-"where": [
-"ui.js"
-],
-"kind": "line",
 "bare": true
 }
 ]

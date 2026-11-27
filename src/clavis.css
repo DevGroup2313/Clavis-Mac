@@ -1589,3 +1589,23 @@ html[data-motion="still"] .seal3d.sopt .s3-idle{animation:none}
 @media (max-width:1100px){.bar .cluster .cl-sep{display:none}}
 /* a folder that is only a list writes it from the top of its ruled lines, just under its title's rule */
 .icard.deep.ic-list .acts{margin-top:.35rem;border-top:0}
+
+/* ============ build 126: the simple top bar, the default ============
+   Her words (27 November 2026): "I really liked this simplified look for Clavis' top bar instead of having so many buttons up there, please
+   make the fix and add this display look as an option on the app and make it the default look." With the simple bar the bar holds the logo,
+   the date, the fold key, Online and the Menu; Display, Look, Top bar sets every key out again. */
+html[data-bar="simple"] .bar .cluster .wide,html[data-bar="simple"] .bar .cluster .dd-wide,html[data-bar="simple"] .bar .cluster .dd:has(.dd-wide),
+html[data-bar="simple"] .bar .cluster .cl-sep{display:none}
+html[data-bar="simple"] .bar .cluster .menu-key{display:inline-flex}
+/* the Menu: two groups of rooms and the language, each a key the width of the sheet with its picture and one plain line */
+.mn{display:grid;gap:.42rem}
+.mn .mn-h{margin:.55rem 0 .05rem .2rem}
+.mn .mn-h:first-child{margin-top:0}
+.mn .key.mn-row{display:flex;align-items:center;justify-content:flex-start;gap:.85rem;width:100%;min-height:3.1rem;padding:.5rem 1rem;text-align:left}
+.mn .mn-ico{font-size:1.25rem;line-height:1;width:1.6rem;text-align:center;flex:none}
+.mn .mn-t{display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.mn .mn-t b{font-weight:650;font-size:.95rem;color:var(--ink)}
+.mn .mn-t small{font-size:.78rem;color:var(--ink-3);font-weight:450;white-space:normal}
+.mn .mn-lang{margin-top:.35rem}
+.mn .mn-lang .seg{margin-top:.35rem}
+.mn .key.mn-row{border-radius:16px}

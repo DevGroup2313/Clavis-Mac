@@ -270,6 +270,12 @@ STATE
   - The Windows app's size test (which stalled in builds 116, 122 and 123 with nothing in its log) now sets faulthandler's own watchdog
     (dump_traceback_later, a C thread that writes where every thread waits even when none can run), cancelled as the window closes.
   Tests: t_smoke 172/172, t_lock 42/42, t_lang all passed, t_auto 13/13.
+- Build 127 (27 November), my words: "I really liked this simplified look for Clavis' top bar instead of having so many buttons up there,
+  please make the fix and add this display look as an option on the app and make it the default look." The simple bar (the logo, the date,
+  the fold key, Online and the Menu) is the default, given once to every copy (flag clavis_bar126); Display, Look, Top bar: Simple or Every
+  key. The Menu holds every room in the full bar's order, in two groups and the language: Rooms (Your library, Fontes, Travel, History),
+  Clavis (Display and settings, Guided tour, About Clavis), Language; each a key the width of the sheet with its picture and one line.
+  The tests switch to Every key before pressing the bar's keys; t_smoke has a step for the simple bar and its Menu (177/177).
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -303,7 +309,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_lock.js http://127.0.0.1:8151/clavis.html OUT_DIR (the sign-in, the seal and the recovery, end to end),
   node tests/t_auto.js http://127.0.0.1:8151/clavis.html OUT_DIR (Auto follows the device)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 126.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 127.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

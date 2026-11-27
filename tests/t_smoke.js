@@ -50,6 +50,23 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
 
   /* build 109 (approved on her previews, 22 November 2026): Home is Clavis's own (no great seal or name over the search), the keys stand on
      a solid edge and never brighten, the day paper is Ivory unless chosen otherwise, About is short, and the bar's seal brings the door back */
+  /* build 126: the simple bar is the default (her words, 27 November 2026: "I really liked this simplified look for Clavis' top bar ... make
+     it the default look"): the bar holds Online and the Menu, and the Menu holds every room */
+  await step('build 126: the simple bar by default, and its Menu holds every room', async () => {
+    ok(await p.evaluate(() => document.documentElement.getAttribute('data-bar')) === 'simple', 'the bar is the simple one by default');
+    const vis = await p.evaluate(() => ['#net', '#bar-menu', '#bar-fold', '#bar-library', '#bar-travel', '#bar-display', '#bar-lang-dd'].map(s => { const e = document.querySelector(s); return s + ':' + (e && e.offsetParent !== null ? 1 : 0); }).join(' '));
+    ok(/#net:1/.test(vis) && /#bar-menu:1/.test(vis) && /#bar-library:0/.test(vis) && /#bar-travel:0/.test(vis) && /#bar-display:0/.test(vis), 'only Online, the fold key and the Menu stand on it (' + vis + ')');
+    await p.click('#bar-menu'); await p.waitForSelector('.sheet .mn');
+    const rows = await p.$$eval('.sheet .mn .mn-row b', l => l.map(e => e.textContent).join('|'));
+    ok(rows === 'Your library|Fontes|Travel|History|Display and settings|Guided tour|About Clavis', 'the Menu holds every room, in the bar’s order: ' + rows);
+    await shot('26-menu');
+    await p.click('#mn-travel'); await p.waitForSelector('#tv-out', { timeout: 6000 });
+    ok(true, 'the Menu’s Travel opens Travel');
+    await p.evaluate(() => { location.hash = '#/home'; }); await p.waitForTimeout(400);
+    // Display, Look, Top bar sets every key out again (the steps below press them)
+    await p.evaluate(() => LV.set('bar', 'full'));
+    ok(await p.evaluate(() => document.querySelector('#bar-library').offsetParent !== null && document.querySelector('#bar-travel').offsetParent !== null), 'with Every key, the rooms stand on the bar, Travel among them');
+  });
   await step('build 109: Home, the keys, the paper, About, and the door from the seal', async () => {
     await p.mouse.move(2, 880);
     ok(!(await p.$('.home .seal3d')) && !(await p.$('.home .title')), 'Home has no great seal and no great name over the search');

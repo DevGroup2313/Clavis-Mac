@@ -2,7 +2,7 @@
    page, its manifest and its icons when it is installed is enough for the whole app to open and work with no connection. The pictures of articles you keep are held in their own keep
    ("clavis-pictures"), which a new build never empties. A new build brings a new name, and the old keep is let go.
    Nothing is ever sent anywhere by this file. */
-const CACHE = "clavis-360af46155", MINE = "clavis-", PICS = "clavis-pictures";
+const CACHE = "clavis-ab420fe9dd", MINE = "clavis-", PICS = "clavis-pictures";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/seal-32.png", "icons/seal-night-32.png", "icons/seal-192.png", "icons/seal-512.png",
   "icons/seal-maskable-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });

@@ -91,7 +91,7 @@ const say = (ok, what) => { if (!ok) fails++; console.log((ok ? '  âœ“ ' : '  âœ
     await step('take a topic offline', async () => { await p.click('.tools-take, .card .key.gold').catch(() => {}); await p.waitForSelector('.sheet', { timeout: 4000 }); });
     await p.keyboard.press('Escape');
     await step('history', async () => { await go('#/history'); await p.waitForSelector('.trail li, .empty', { timeout: 5000 }); });
-    await step('display, every setting', async () => { await p.click('#bar-display'); await p.waitForSelector('.sheet .opt'); await p.click('#set-all'); await p.waitForTimeout(300); });
+    await step('display, every setting', async () => { await p.evaluate(() => LV.set('bar', 'full')); await p.click('#bar-display'); await p.waitForSelector('.sheet .opt'); await p.click('#set-all'); await p.waitForTimeout(300); });
     await step('display, a setting found', async () => { await p.fill('.findset', 'zzzz'); await p.waitForTimeout(200); });
     await p.keyboard.press('Escape');
     await step('about', async () => { await p.click('#bar-about'); await p.waitForSelector('.sheet'); });
