@@ -285,16 +285,18 @@ STATE
     box's rim and ring, the keys' fine rim by night, a menu's chosen line and the right press's menu, the A to Z plate's edge, the door's
     lines, the logo's light, the loading page's ring and bar, the quiet screen's circle (--gw and the variables of build 126). The
     lettering keeps its plum and lilac; the logo keeps its own gold; the other colours keep theirs.
-  - The signature raise (Ingenium's sticky notes and Live Preview panels) is Clavis's default: flat at rest on a fine edge, risen 2 px over
-    a deep layered shadow under the pointer (--rest, --raise): cards, results and their tiles, answer cards, panels, library entries, the
-    history's steps, Display's rows, Status's rows, Travel's links, the Menu's rows. Keys keep their own edge; the reading page stays still;
-    Still, Flat depth and less motion keep every surface in place.
+  - (A raise on every surface was tried here and undone in build 129 at my word.)
   - The Menu: Display and settings first, then Rooms (Your library, Fontes, Travel, History), Clavis (Guided tour, About), Language.
   - The editions' parts in the app (src/edition_app.js: the mark, the terms, the sample shelf; LV.ED, LV.edAllows) are in the page and do
     nothing in the full Clavis; their build (tools/editions.py) comes next.
   - The Windows close test prints the app's log when it stalls (build 126's watchdog writes where every thread waits): build 126's
     Windows check stalled so, before any log was shown.
   Tests: t_smoke 181/181 (Champagne by day and by night; the Menu flat until hovered), t_lock 42/42, t_lang all passed, t_auto 13/13.
+- Build 129 (27 November), my words: "No I don't want you to change anything else that is 3D inside of Clavis unless I explicitly tell you,
+  put things back to how they were but give the search results the lifted animation upon hover." Build 128's raise on every surface is
+  undone: cards, tiles, answer cards, panels, library entries, the history, Display's and Status's rows and Travel's links are as in build
+  127. Only the search results lift (flat at rest on a fine edge, 2 px up over Ingenium's layered shadow under the pointer), and the
+  Menu's rows as I asked in 128. RULE: change nothing else in Clavis's depth or 3D unless I explicitly ask.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -328,7 +330,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_lock.js http://127.0.0.1:8151/clavis.html OUT_DIR (the sign-in, the seal and the recovery, end to end),
   node tests/t_auto.js http://127.0.0.1:8151/clavis.html OUT_DIR (Auto follows the device)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 128.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 129.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

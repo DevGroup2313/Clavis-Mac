@@ -435,6 +435,12 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
       const t = await (await q.$('#mn-travel')).boundingBox(); await q.mouse.move(t.x + t.width / 2, t.y + t.height / 2); await q.waitForTimeout(450);
       const up = await q.$eval('#mn-travel', e => getComputedStyle(e).transform);
       ok(rest === 'none|none' && /matrix\(1, 0, 0, 1, 0, -2\)/.test(up), 'the Menu’s rows lie flat at rest and lift 2 px under the pointer (' + rest + ' → ' + up + ')');
+      // build 129: the search results lift under the pointer, and nothing else was changed in depth ("put things back to how they were")
+      await q.keyboard.press('Escape'); await q.waitForTimeout(300);
+      await q.fill('#q', 'lantern'); await q.keyboard.press('Enter'); await q.waitForSelector('.res'); await q.waitForTimeout(600);
+      const rr = await (await q.$$('.res'))[1].boundingBox(); await q.mouse.move(rr.x + rr.width / 2, rr.y + 12); await q.waitForTimeout(450);
+      const rs = await q.$$eval('.res', l => l.slice(0, 2).map(e => getComputedStyle(e).transform).join(' / '));
+      ok(/^none \/ matrix\(1, 0, 0, 1, 0, -2\)$/.test(rs), 'a search result lies flat and lifts 2 px under the pointer (' + rs + ')');
       await c4.close();
     }
   });

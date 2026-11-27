@@ -1677,35 +1677,20 @@ html .mn .key.mn-row:focus-visible{outline:2px solid var(--focus);outline-offset
 html[data-motion="still"] .mn .key.mn-row:hover{transform:none}
 @media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .mn .key.mn-row:hover{transform:none}}
 
-/* ============ build 128: the signature raise, Clavis's default for what you point at ============
-   Her words (27 November 2026): "Please make the raise upon hover look a signature default style inside of Clavis as well so it can be applied
-   to where its appropriate and further elevate the app." Ingenium's sticky notes and Live Preview panels: flat at rest on a fine edge, and
-   under the pointer the surface rises 2 px over a deep, layered shadow; pressed, it settles. It is the default now for the surfaces of Clavis
-   that are pointed at or read: the cards, the search results and their picture tiles, the answer cards (the weather, the encyclopaedia, the
-   dictionary), the panels, the library's entries, the history's steps, Display's rows, Status's rows, Travel's fare engines and airlines,
-   and the Menu's rows (above). The keys keep their own edge (they are keys), the reading page stays still under the eye, and Still, Flat
-   depth and a device that asks for less motion keep every surface in place. */
+/* ============ build 129: the search results lift under the pointer ============
+   Her words (27 November 2026): "No I don't want you to change anything else that is 3D inside of Clavis unless I explicitly tell you, put
+   things back to how they were but give the search results the lifted animation upon hover." Build 128 had given the raise to every surface;
+   everything else is back as it was. A result lies flat on a fine edge and, under the pointer, rises 2 px over the deep layered shadow of
+   Ingenium's sticky notes, as the Menu's rows do; Still, Flat depth and less motion keep it in place. */
 html{--rest:0 0 0 1px var(--hair);
   --raise:inset 0 1px 0 rgba(255,255,255,.72),0 0 0 1px var(--hair),0 4px 6px -1px rgba(var(--fam),.13),0 16px 24px -10px rgba(var(--fam),.3),0 30px 38px -20px rgba(var(--fam),.17)}
 html[data-dress="night"]{--rest:0 0 0 1px var(--hair);
   --raise:inset 0 1px 0 rgba(255,246,228,.06),0 0 0 1px var(--hair-2),0 4px 6px -1px rgba(0,0,0,.45),0 18px 28px -10px rgba(0,0,0,.66),0 30px 38px -20px rgba(0,0,0,.36)}
-html .card:not(.icard),html .res,html .tile,html .answer,html .panel,html .item,html .st-row,html .tv-link{box-shadow:var(--rest);
-  transition:transform .18s cubic-bezier(.3,1.4,.6,1),box-shadow .18s ease,background-color .15s ease}
+html .res{box-shadow:var(--rest);transition:transform .18s cubic-bezier(.3,1.4,.6,1),box-shadow .18s ease}
 html[data-dress="day"] .res{box-shadow:var(--rest),inset 0 2px 0 color-mix(in srgb,var(--t2) 60%,transparent)}
-html .answer.wx{box-shadow:var(--rest),inset 0 2px 0 color-mix(in srgb,var(--t2,var(--gold-soft)) 70%,transparent)}
-html .card:not(.icard):hover{--ly:-2px;box-shadow:var(--raise)}
-html .res:hover,html .tile:hover,html .answer:hover,html .panel:hover,html .item:hover,html .st-row:hover,html .tv-link:hover{transform:translateY(-2px);box-shadow:var(--raise)}
+html .res:hover{transform:translateY(-2px);box-shadow:var(--raise)}
 html[data-dress="day"] .res:hover{box-shadow:var(--raise),inset 0 2px 0 color-mix(in srgb,var(--t2) 60%,transparent)}
-html .answer.wx:hover{box-shadow:var(--raise),inset 0 2px 0 color-mix(in srgb,var(--t2,var(--gold-soft)) 70%,transparent)}
-html .res:active,html .tile:active,html .item:active,html .tv-link:active{transform:translateY(0);transition-duration:.06s}
-/* the history's steps and Display's rows: flat lines that become a raised card under the pointer */
-html .trail li,html .sheet .opt{border-radius:12px;transition:transform .18s cubic-bezier(.3,1.4,.6,1),box-shadow .18s ease,background-color .15s ease}
-html .trail li{padding-right:.6rem}
-html .sheet .opt{padding-left:.6rem;padding-right:.6rem;margin-left:-.6rem;margin-right:-.6rem}
-html .trail li:hover,html .sheet .opt:hover{transform:translateY(-2px);background:linear-gradient(180deg,var(--paper),var(--paper-2));box-shadow:var(--raise)}
-html .sheet .opt:hover + .opt{border-top-color:transparent}
-/* in place, where it is asked for */
-html[data-motion="still"] :is(.card,.res,.tile,.answer,.panel,.item,.st-row,.tv-link,.trail li,.sheet .opt):hover,
-html[data-depth="flat"] :is(.card,.res,.tile,.answer,.panel,.item,.st-row,.tv-link,.trail li,.sheet .opt):hover{transform:none;--ly:0px}
-html[data-depth="flat"] :is(.card,.res,.tile,.answer,.panel,.item,.st-row,.tv-link):hover{box-shadow:0 0 0 1px var(--hair-2)}
-@media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) :is(.card,.res,.tile,.answer,.panel,.item,.st-row,.tv-link,.trail li,.sheet .opt):hover{transform:none;--ly:0px}}
+html .res:active{transform:translateY(0);transition-duration:.06s}
+html[data-motion="still"] .res:hover,html[data-depth="flat"] .res:hover{transform:none}
+html[data-depth="flat"] .res:hover{box-shadow:0 0 0 1px var(--hair-2)}
+@media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .res:hover{transform:none}}
