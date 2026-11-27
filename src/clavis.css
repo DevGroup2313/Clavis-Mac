@@ -1409,3 +1409,55 @@ html[data-dress="night"][data-tint-night="aubergine"] .seal3d .s3-glow{backgroun
 html[data-dress="night"][data-tint-night="aubergine"] .tc-el[data-tc-app="clavis"]{--tc-ink:#f1ebf2;--tc-soft:rgba(216,202,220,.62);--tc-acc:#d4bde2;--tc-acc-hi:#e4d2ee;--tc-acc-lo:#b99acb;--tc-acc-edge:#4a3558;--tc-on-acc:#1a1320;
   --tc-gold:#cdb0dc;--tc-badge:#d4bde2;--tc-badge-hi:#e4d2ee;--tc-badge-ink:#1a1320;--tc-sheet:#1d1622;--tc-card:#221a28;--tc-card-b:#1d1622;--tc-face-a:#221a28;--tc-face-b:#1d1622;
   --tc-line:rgba(220,200,232,.10);--tc-rim:rgba(220,200,232,.12);--tc-menu-hover:#2b2232}
+
+/* ============ build 124: the sign-in door (src/lock.js) and Status (src/status.js) ============
+   The door stands over everything before the app runs, in the dress and the colour of this device's Clavis (the plain look the lock keeps);
+   the Online key is a real key now and opens Status. No red anywhere: a wrong password is said in the plum of a middling source. */
+#cvLockDoor{position:fixed;inset:0;z-index:2147483001;display:flex;align-items:center;justify-content:center;overflow:auto;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  background:var(--bg);background-image:radial-gradient(1300px 640px at 50% -12%,var(--t1,rgba(255,255,255,.7)),rgba(255,255,255,0) 62%)}
+#cvLockDoor[hidden]{display:none}
+html[data-dress="night"] #cvLockDoor{background-image:radial-gradient(1100px 520px at 50% -160px,var(--n-glow,rgba(205,176,220,.08)),rgba(0,0,0,0) 70%)}
+.cvl-card{width:min(440px,100%);margin:auto;padding:1.7rem 1.7rem 1.3rem;border-radius:var(--r-xl);background:linear-gradient(180deg,var(--paper),var(--paper-2));
+  box-shadow:var(--sheet);color:var(--ink);font-family:var(--sans)}
+.cvl-logo{display:block;width:4rem;height:4rem;margin:0 auto .35rem;object-fit:contain}
+.cvl-h{font:600 2.2rem/1 var(--serif);text-align:center;margin:.1rem 0 .35rem;color:var(--ink);letter-spacing:.01em}
+.cvl-sub{text-align:center;color:var(--ink-2);margin:0 0 .9rem;font-size:.95rem}
+.cvl-card p{font-size:.9rem;line-height:1.55;color:var(--ink-2);margin:.5rem 0}
+.cvl-f{display:grid;gap:.3rem;margin:.65rem 0}
+.cvl-f span{font-size:.76rem;font-weight:600;color:var(--ink-3)}
+.cvl-f input{font:inherit;font-size:1rem;padding:.62rem .85rem;border-radius:12px;border:1px solid var(--hair-2);background:var(--paper);color:var(--ink);outline:none;width:100%}
+.cvl-f input:focus{border-color:var(--t3,var(--gold));box-shadow:0 0 0 3px var(--gold-soft)}
+.cvl-keys{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:flex-end;margin-top:1rem}
+.cvl-key{font:600 .84rem/1 var(--sans);padding:.62rem 1.1rem;border-radius:999px;border:1px solid var(--hair-2);background:var(--key-face,var(--paper));color:var(--ink);cursor:pointer;
+  box-shadow:0 2px 0 var(--key-lip,var(--hair-2));transition:transform .15s ease,box-shadow .15s ease}
+.cvl-key:hover:not(:disabled){transform:translateY(-1px)}
+.cvl-key.cvl-main{background:var(--prim-face);color:var(--on-prim);border-color:var(--prim-line);box-shadow:0 2px 0 var(--prim-lip),inset 0 0 0 1px var(--prim-gilt)}
+.cvl-key.cvl-ghost{background:transparent;box-shadow:none}
+.cvl-key.cvl-danger{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:none}
+.cvl-key.cvl-link{background:none;border:0;box-shadow:none;padding:.2rem 0;color:var(--link);text-decoration:underline;text-underline-offset:2px;font-weight:500}
+.cvl-key:disabled{opacity:.55;cursor:default}
+.cvl-key:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.cvl-say{min-height:1.3em;margin:.6rem 0 0;font-size:.85rem;color:var(--ink-2)}
+.cvl-say.cvl-bad{color:var(--fair);font-weight:600}
+.cvl-note{margin:.4rem 0 0;text-align:center}
+.cvl-card .cvl-fine{margin:1rem 0 0;font-size:.76rem;color:var(--ink-3);text-align:center}
+.cvl-words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem 1.4rem;margin:.8rem 0;padding:.9rem 1rem .9rem 2.3rem;border-radius:12px;background:var(--paper-3);
+  font:600 1rem/1.3 var(--mono);color:var(--ink)}
+.cvl-prog{height:.45rem;border-radius:99px;background:var(--hair);overflow:hidden;margin:1rem 0 .3rem}
+.cvl-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--t3,var(--gold)),var(--accent));transition:width .3s ease}
+@media (max-width:480px){.cvl-card{padding:1.3rem 1.1rem 1.1rem}.cvl-words{grid-template-columns:1fr}}
+button.net{font:inherit;font-size:.72rem;font-weight:600;cursor:pointer;border:1px solid var(--key-line,var(--hair-2));background:var(--key-face,var(--paper));color:var(--ink-2)}
+button.net:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.net[data-lock="1"]::after{content:"";width:.5rem;height:.62rem;margin-left:.1rem;border-radius:2px 2px 2px 2px;background:currentColor;opacity:.7;
+  -webkit-mask:radial-gradient(circle at 50% 22%,transparent 26%,#000 27% 44%,transparent 45%) top/100% 60% no-repeat,linear-gradient(#000,#000) bottom/100% 52% no-repeat;
+  mask:radial-gradient(circle at 50% 22%,transparent 26%,#000 27% 44%,transparent 45%) top/100% 60% no-repeat,linear-gradient(#000,#000) bottom/100% 52% no-repeat}
+.st-panel{display:grid;gap:.8rem}
+.st-row{display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:.2rem .7rem;align-items:start;padding:.85rem .95rem;border-radius:14px;background:var(--paper-2);box-shadow:0 0 0 1px var(--hair)}
+.st-i{font-size:1.05rem;line-height:1.5rem;text-align:center;color:var(--t3,var(--gold))}
+.st-b{min-width:0}
+.st-h{margin:0;font:600 .98rem/1.4 var(--sans);color:var(--ink);overflow-wrap:anywhere}
+.st-l{margin:.15rem 0 0;font-size:.85rem;line-height:1.5;color:var(--ink-2)}
+.st-keys{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.st-idle{display:flex;align-items:center;gap:.6rem;margin-top:.6rem;font-size:.84rem;color:var(--ink-2)}
+.st-idle select{width:auto}

@@ -32,7 +32,10 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
   // leaving, a moment before Home replaced it, and lose the words; no person types that fast after a press)
   const atHome = async () => { await p.waitForSelector('.home #q'); let g = await p.evaluate(() => LV.ui.gen);
     for (let i = 0; i < 20; i++) { await p.waitForTimeout(120); const g2 = await p.evaluate(() => LV.ui.gen); if (g2 === g) break; g = g2; } };
-  const search = async (q) => { await p.waitForSelector('#q'); const g0 = await p.evaluate(() => LV.ui.gen); await p.fill('#q', q); await p.press('#q', 'Enter');
+  // build 124: every search waits for the page to stop redrawing before it types (a page drawn twice in a moment can replace the box the
+  // test is typing into, and the words are lost; no person types that fast)
+  const steady = async () => { let g = await p.evaluate(() => LV.ui.gen); for (let i = 0; i < 20; i++) { await p.waitForTimeout(100); const g2 = await p.evaluate(() => LV.ui.gen); if (g2 === g) break; g = g2; } };
+  const search = async (q) => { await p.waitForSelector('#q'); await steady(); const g0 = await p.evaluate(() => LV.ui.gen); await p.fill('#q', q); await p.press('#q', 'Enter');
     await p.waitForFunction(q => window.LV && LV.route().p.q === q, q); await settled(g0); };
 
   await step('opens with the welcome card', async () => {

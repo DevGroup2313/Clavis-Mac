@@ -205,17 +205,32 @@ STATE
   1.5px edge, a soft shadow), day and night. On the Aubergine night the gold gives way to soft wisteria lilac (keys, small capitals and
   date, links, plate, Keep, header line, the seal's light, the shared panels' accents); the second ink and hairlines are lilac-grey. The
   seal stays gold (the logo); Onyx and Midnight keep their gold. Tests: t_smoke 165/165, t_lang all passed.
-- NEXT (under way): Ingenium's sign-in, encryption and recovery (request 3 below). Design, from Ingenium's r197 (studied in
+- (Done in build 124:) Ingenium's sign-in, encryption and recovery (request 3 below). Design, from Ingenium's r197 (studied in
   Offline-project-forest/apps/ingenium.html): a lock record in localStorage (v1; user; PBKDF2-SHA-256 calibrated 600k to 2M; a random
   256-bit data key wrapped by the password and by a ten-word recovery phrase from Ingenium's 512-word list; an AES-GCM check value; the
   phrase sealed under the data key; idle lock after 15 minutes); keys only in memory. For Clavis: the app's scripts are emitted inert and
   run by a loader after sign-in (or at once for a guest); private localStorage keys are served from memory after unlock and sealed on
   write; the IndexedDB stores are sealed record by record with hashed ids.
+- Build 124 (27 November): Ingenium's sign-in, seal and recovery, in full parity (request 3 below, DONE). src/lock.js runs before the
+  app (in the head); the app's own code is emitted inert (<script type="text/plain" id="lv-js">) and run by the lock after the sign-in,
+  or at once for a guest (no profile on the device: unlocked, plain, as before). The lock record (clavis_lock) is Ingenium's r197 record:
+  v1; user; PBKDF2-SHA-256 calibrated 600,000 to 2,000,000 rounds; a random 256-bit data key wrapped with AES-GCM by the password and by
+  a ten-word recovery phrase (Ingenium's 512 words); a check value; the phrase sealed under the data key; idle lock 15 minutes. Keys are
+  held only in memory. Every value under clavis_* and fontes_* (except clavis_lock, clavis_look, clavis_sysdark, the UI marks and the
+  migration flags) is sealed as "CV1.iv.ct" with its name as additional data, sealed at once on write with Ingenium's own JavaScript
+  AES-GCM; the keep (IndexedDB items, cache, history, later, meta) is sealed record by record ("CV1"/"CV1g" gzip) with HMAC-hashed ids.
+  Fontes's frame is given the same store (parent.__cvLock.shim(window), injected at the top of its srcdoc). clavis_look keeps only the
+  door's look and language, plain. The Online key opens Status (src/status.js): connection; guest or signed in (and since when);
+  protection and how; Protect this copy with a sign-in, Lock now, Sign out, Lock after (5/15/30/60 minutes, never), Change the password,
+  Show the recovery phrase, Turn protection off. Door views: sign in, forgot (phrase, then a new password), neither (start again, the
+  sealed kept aside), can't here (no web cryptography). Tests: node tests/t_lock.js URL OUT (29/29: guest, protect, sealed on the device
+  with hashed names, the door, a wrong password, the right one, Status, Lock now, the phrase, a new password, off), t_smoke 165/165,
+  t_lang all passed.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
      coin plate), not the catalogue cabinet ("primitive", "childish"). Its drawing is in no repository: ask me for a picture of it.
-  3. Ingenium's sign-in and sign-out, in full parity (modules/r197.js: AES-GCM under a random data key wrapped by the password and a
+  3. DONE in build 124 (see its note). Ingenium's sign-in and sign-out, in full parity (modules/r197.js: AES-GCM under a random data key wrapped by the password and a
      ten-word recovery phrase; a login page; an unlocked guest page when no profile exists), on the device and the website; the
      "Online" key opens Ingenium's Status panel (connection, sign-in, encryption, recovery).
   4. A committee demo and a public sample demo of Clavis (Ingenium's editions.py and demo_recipe.py, Carpe Diem's Public sample).
@@ -240,9 +255,10 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
 - python3 -I tools/make_apps.py  -> Mac project/ here, the other repos' projects, their workflows, the web copy
 - python3 -I tools/i18n.py       -> i18n/catalogue.json and i18n/review.html; lists any line without its Kreyòl
 - python3 -I tools/seal_concepts.py OUT -> the seal options (A, B, C and today's), each with its small mark
-- python3 -m http.server 8151, then node tests/t_smoke.js http://127.0.0.1:8151/clavis.html OUT_DIR
+- python3 -m http.server 8151, then node tests/t_smoke.js http://127.0.0.1:8151/clavis.html OUT_DIR,
+  node tests/t_lock.js http://127.0.0.1:8151/clavis.html OUT_DIR (the sign-in, the seal and the recovery, end to end)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 123.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 124.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

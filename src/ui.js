@@ -46,7 +46,10 @@ UI.fold=function(shut,quiet){document.documentElement.setAttribute("data-topbar"
   f.textContent=shut?"\u2039":"\u203a";f.title=tip;f.setAttribute("aria-label",tip);f.setAttribute("aria-expanded",shut?"false":"true");};
 UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip");if(sk)sk.textContent=T("Skip to the page","Aller au contenu","Ale nan paj la");
   var brand=h("a.brand",{href:"#/home","aria-label":T("Clavis, home","Clavis, accueil")},h("span",null,[h("b",{text:"Clavis"}),h("small",{text:LV.latinDate(new Date())+" \u00b7 v"+LV.VERSION})]));
-  var net=h("span.net",{id:"net","data-on":LV.online()?"1":"0",role:"status",title:T("Whether this device has a connection","Si cet appareil est connecté")},h("span",{text:LV.online()?T("Online","En ligne"):T("Offline","Hors ligne")}));
+  /* build 124: the Online key opens Status (src/status.js), as Ingenium's Status key does: the connection, the sign-in, the seal */
+  var net=h("button.net",{id:"net",type:"button","data-on":LV.online()?"1":"0","aria-haspopup":"dialog","data-tip":T("Status: the connection, the sign-in and the seal","Statut : la connexion, la connexion au compte et le sceau","Estati: koneksyon an, koneksyon kont lan ak sele a"),
+    on:{click:function(){if(LV.status)LV.status.open();}}},h("span",{text:LV.online()?T("Online","En ligne"):T("Offline","Hors ligne")}));
+  try{var lk=window.__cvLock&&__cvLock.state();if(lk&&lk.on)net.setAttribute("data-lock","1");}catch(e){}
   var fold=UI.key("\u203a",function(){UI.fold(!UI.folded());},"small bar-fold",{id:"bar-fold"});  /* a Clavis key, in Clavis's colours */
   var pills=h("div.cluster",null,[fold,h("div.cl-row",null,[net,
     UI.key(T("⌂ Library","⌂ Bibliothèque"),function(){LV.go("library");},"small wide",{id:"bar-library"}),

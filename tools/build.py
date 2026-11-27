@@ -21,7 +21,7 @@ SHARED = os.path.join(HERE, "shared")
 VENDOR = os.path.join(HERE, "vendor")
 CARRIED = ["wordnet-lex.txt", "scowl-words.txt", "citeproc.js", "pdf.min.js", "pdf.worker.min.js", "csl.json", "fontes.html", "airports/airports.json"]
 
-SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "weather.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "travel.js", "seal3d.js", "seal_options.js", "support.js", "side.js", "emoji_pics.js", "schedae.js", "edit.js", "tips.js", "dropdown.js", "fontes.js", "panels_lang.js", "app.js"]
+SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "weather.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "status.js", "travel.js", "seal3d.js", "seal_options.js", "support.js", "side.js", "emoji_pics.js", "schedae.js", "edit.js", "tips.js", "dropdown.js", "fontes.js", "panels_lang.js", "app.js"]
 FACES = [  # family, file, weight, style
     ("Clavis Cormorant", "cormorant-500.woff2", 500, "normal"),
     ("Clavis Cormorant", "cormorant-500i.woff2", 500, "italic"),
@@ -98,6 +98,7 @@ def build():
     thoughts = read(os.path.join(SHARED, "thought_cloud.html"))
     quiet = read(os.path.join(SHARED, "quiet_screen.html"))
     scripts = "\n".join(f"/* ---- {n} ---- */\n" + read(os.path.join(SRC, n)) for n in SCRIPTS)
+    lock = read(os.path.join(SRC, "lock.js"))  # build 124: runs before everything; the app waits for it
     # the build number the app shows (About) is the one in app.json, never a number left in the source
     build_no = str(json.load(open(os.path.join(HERE, "app.json"), encoding="utf-8"))["pass"])
     scripts = re.sub(r'BUILD:"\d+"', f'BUILD:"{build_no}"', scripts, count=1)
@@ -127,9 +128,12 @@ def build():
     emo = {"\U0001F514": "bell_flat.svg", "\U0001F33F": "herb_flat.svg", "\U0001F4AD": "thought_balloon_flat.svg", "\U0001F319": "crescent_moon_flat.svg",
            "\u2600": "sun_flat.svg", "\u23F3": "hourglass_not_done_flat.svg", "\u231B": "hourglass_not_done_flat.svg", "\U0001F5D2": "spiral_notepad_flat.svg"}
     seals += "window.CV_EMOJI=" + json.dumps({k: uri(os.path.join(emo_dir, v), "image/svg+xml") for k, v in emo.items()}) + ";"
-    early = r"""(function(){try{var s=JSON.parse(localStorage.getItem("clavis_settings")||"{}")||{},r=document.documentElement,d=s.dress||"auto";
-if(d==="auto"){var sd=localStorage.getItem("clavis_sysdark");d=sd==="1"?"night":sd==="0"?"day":window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day";}r.setAttribute("data-dress",d);
-["depth","text","gap","font","motion"].forEach(function(k){if(s[k])r.setAttribute("data-"+k,s[k]);});if(s.lang)r.lang=s.lang;}catch(e){}})();"""
+    # build 124: when the settings are sealed (a profile on this device), the page dresses itself from the plain look the lock keeps
+    early = r"""(function(){try{var ls=localStorage,raw=ls.getItem("clavis_settings")||"{}",s={};try{s=JSON.parse(/^CV1/.test(raw)?(ls.getItem("clavis_look")||"{}"):raw)||{};}catch(e){s={};}
+var r=document.documentElement,d=s.dress||"auto";
+if(d==="auto"){var sd=ls.getItem("clavis_sysdark");d=sd==="1"?"night":sd==="0"?"day":window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day";}r.setAttribute("data-dress",d);
+["depth","text","gap","font","motion"].forEach(function(k){if(s[k])r.setAttribute("data-"+k,s[k]);});
+r.setAttribute("data-paper",s.paper==="pearl"?"pearl":"ivory");r.setAttribute("data-tint-day",s.tintDay||"wisteria");r.setAttribute("data-tint-night",s.tintNight||"aubergine");if(s.lang)r.lang=s.lang;}catch(e){}})();"""
     # build 106: the page names no file it does not carry. Its web manifest and its home-screen icon live beside it only on the website
     # (and in the apps' own folders), so their links are added when the page is served from the web (http or https), where those
     # files are, and not written into the page: a copy of the page alone (Ingenium's app library, Fabrica) names nothing that is not
@@ -155,6 +159,7 @@ if(d==="auto"){var sd=localStorage.getItem("clavis_sysdark");d=sd==="1"?"night":
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Clavis">
 <script>{early}</script>
+<script id="cv-lock">{no_close(lock)}</script>
 <style id="lv-fonts">{fonts_css()}</style>
 <style id="lv-css">{css}</style>
 </head>
@@ -173,9 +178,10 @@ if(d==="auto"){var sd=localStorage.getItem("clavis_sysdark");d=sd==="1"?"night":
 <script>{seals}</script>
 {carried()}
 <script>window.__cvBoot&&__cvBoot.mark(3)</script>
-<script id="lv-js">
+<script type="text/plain" id="lv-js">
 {no_close(scripts)}
 </script>
+<script>(function(){{if(window.__cvLock){{__cvLock.go();return;}}var n=document.getElementById("lv-js");if(n){{var s=document.createElement("script");s.textContent=n.textContent;n.parentNode.removeChild(n);document.body.appendChild(s);}}}})();</script>
 </body>
 </html>
 """

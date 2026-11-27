@@ -56,7 +56,7 @@
   var T0=Date.now(),night=false,nightBg="#110d14",lang="en",stage=0,step=0,stepAt=Date.now(),last=-1,lastMove=Date.now(),finished=false,gen=0;
   /* where the reading has got: each mark is set as the page passes it (the panels, the pictures, the carried parts, the app) */
   var MARKS=[0,.12,.22,.7,.9,1];
-  try{var s=JSON.parse(localStorage.getItem("clavis_settings")||"{}")||{},d=s.dress||"auto",sd=localStorage.getItem("clavis_sysdark");
+  try{var raw0=localStorage.getItem("clavis_settings")||"{}",s=JSON.parse(/^CV1/.test(raw0)?(localStorage.getItem("clavis_look")||"{}"):raw0)||{},d=s.dress||"auto",sd=localStorage.getItem("clavis_sysdark");
     night=d==="night"||(d==="auto"&&(sd==="1"||(sd!=="0"&&!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))));
     lang=s.lang||String(navigator.language||"en").slice(0,2);nightBg={onyx:"#0f0f12",midnight:"#0c111b"}[s.tintNight]||"#110d14";}catch(e){}
   var W={fr:{say:"Préparation. La page est encore en train de se dessiner ; rien n’a planté.",again:"Nouveau départ après Actualiser. La page se dessine ; rien n’a planté.",
