@@ -63,6 +63,7 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
     UI.key(T("History","Historique"),function(){LV.go("history");},"small wide",{id:"bar-history"}),sep(),
     UI.key(T("Display","Affichage"),function(){UI.settings();},"small wide",{id:"bar-display"}),
     UI.key(T("Guide","Guide"),function(){LV.tour&&LV.tour.start();},"small wide",{id:"bar-guide"}),
+    LV.studio&&LV.studio.allowed()?LV.studio.barKey():null,
     UI.key(T("About","À propos"),function(){UI.about();},"small wide",{id:"bar-about"}),
     UI.langPick("wide"),
     UI.key("☰ "+T("Menu","Menu"),function(){UI.menu();},"small menu-key",{id:"bar-menu"})])]);
@@ -74,7 +75,7 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
   /* build 112: her words (26 November 2026), "The search bar already has the Everyday/Scholarly toggle on top of its text box but the same
      toggle buttons are duplicated on Clavis' header ... please remove the Everyday/Scholarly button toggle from Clavis' header and only leave
      the one that is on top of the search bar". The two index tabs stand on the search, on Home and on the results page (UI.modeTabs). */
-  b.appendChild(h("div.brandrow",null,[sm,brand]));b.appendChild(h("div.spacer"));b.appendChild(pills);UI.fold(UI.folded(),true);};
+  b.appendChild(h("div.brandrow",null,[sm,brand]));b.appendChild(h("div.spacer"));b.appendChild(pills);UI.fold(UI.folded(),true);if(LV.studio&&LV.studio.side)LV.studio.side(b);};
 UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
   /* build 126: with the simple bar (the default) the Menu holds every room: Display and settings first (build 128), then the rooms, then
      Clavis's own, then the language; each a key the width of the sheet, with its picture and one plain line */
@@ -97,9 +98,10 @@ UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
     h("div.eyebrow.mn-h",{text:"Clavis"}),
     row("🧭",T("Guided tour","Visite guidée","Vizit gide"),T("A short walk through Clavis","Une courte promenade dans Clavis","Yon ti pwomnad nan Clavis"),function(){LV.tour&&LV.tour.start();},"mn-guide"),
     /* build 131: the Author Studio, before About as in Ingenium's bar (src/studio.js); an edition carries none */
-    LV.studio&&LV.studio.allowed()?row("🖋️",T("Author Studio","Atelier de l’auteur","Atelye otè a"),T("Troubleshoot, words, names and the look: Clavis as you want it","Dépannage, mots, noms et apparence : Clavis comme vous le voulez","Depanaj, mo, non ak aparans: Clavis jan ou vle l"),function(){LV.studio.open();},"mn-studio"):null,
+    LV.studio&&LV.studio.allowed()?row("🖋️",T("Author Studio","Atelier de l’auteur","Atelye otè a"),T("Troubleshoot, words, names, the Menu, the look and your own additions","Dépannage, mots, noms, le Menu, l’apparence et vos propres ajouts","Depanaj, mo, non, Meni an, aparans lan ak pwòp ajou pa w"),function(){LV.studio.open();},"mn-studio"):null,
     row("ℹ️",T("About Clavis","À propos de Clavis","Apropo Clavis"),T("Who made it, and its build","Qui l’a fait, et sa version","Ki moun ki fè l, ak vèsyon li"),function(){UI.about();},"mn-about")]);
   list.appendChild(h("div.mn-lang",null,[h("div.eyebrow.mn-h",{text:T("Language","Langue","Lang")}),UI.seg(LV.LANGS,LV.lang(),function(v){UI.closeSheet();UI.setLang(v);},T("Language","Langue","Lang"))]));
+  if(LV.studio&&LV.studio.side)LV.studio.side(list,go);
   UI.sheet({title:T("Menu","Menu","Meni"),body:list});};
 /* the language: English, Français or Kreyòl, the same choice in the bar, the menu and Display */
 UI.setLang=function(l){LV.set("lang",l);UI.bar();UI.render();};
@@ -165,7 +167,7 @@ UI.door=function(force){if(!force&&(!LV.S.door||sessionStorage.getItem("lv_door"
 UI.render=function(){var r=LV.route(),m=$("main"),g=++UI.gen;UI.closeSheet(true);
   if(r.p.m&&r.p.m!==LV.S.mode&&(r.p.m==="everyday"||r.p.m==="scholarly")){LV.S.mode=r.p.m;LV.save();UI.bar();}
   LV.clear(m);document.title="Clavis";
-  var view={home:UI.home,search:UI.results,read:UI.reader,paper:UI.paper,author:UI.author,library:UI.library,history:UI.history,travel:UI.travel}[r.path]||UI.home;
+  var view={home:UI.home,search:UI.results,read:UI.reader,paper:UI.paper,author:UI.author,library:UI.library,history:UI.history,travel:UI.travel,mine:UI.mine}[r.path]||UI.home;
   try{view(m,r.p,g);}catch(e){console.error(e);if(LV.err)LV.err(e,"page "+r.path);m.appendChild(h("div.view",null,UI.oops(e)));}
   if(r.path!=="home")UI.crumbs(m,r);
   LV.emit("rendered",r);};
@@ -180,7 +182,8 @@ UI.back=function(){if((LV.navDepth||0)>0)history.back();else LV.go("home");};
     if(e.key==="["){e.preventDefault();UI.back();}else if(e.key==="]"){e.preventDefault();history.forward();}});})();
 UI.crumbs=function(m,r){var v=m.querySelector(".view");if(!v)return;
   var here={search:T("Results","Résultats","Rezilta"),read:T("Reading","Lecture","Lekti"),paper:T("A paper","Un article","Yon atik"),author:T("An author","Un auteur","Yon otè"),
-    library:T("Your library","Votre bibliothèque","Bibliyotèk ou"),history:T("History","Historique","Istwa"),travel:T("Travel","Voyages","Vwayaj")}[r.path]||"";
+    library:T("Your library","Votre bibliothèque","Bibliyotèk ou"),history:T("History","Historique","Istwa"),travel:T("Travel","Voyages","Vwayaj"),
+    mine:LV.studio&&LV.studio.pageName?LV.studio.pageName(r.p.p):""}[r.path]||"";
   var nav=h("nav.crumbs",{id:"crumbs","aria-label":T("Where you are","Où vous êtes","Kote ou ye")},[
     UI.key(T("‹ Back","‹ Retour","‹ Retounen"),UI.back,"tiny crumb-back",{id:"crumb-back","data-tip":T("Back to where you were","Retour où vous étiez","Retounen kote ou te ye")}),
     h("a.crumb-home",{href:"#/home",id:"crumb-home","data-tip":T("Home: the search and your folders","Accueil : la recherche et vos dossiers","Akèy: rechèch la ak dosye ou yo"),text:T("Home","Accueil","Akèy")}),
@@ -243,6 +246,8 @@ UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home.h109");m.appendChild(v
     face.appendChild(h("div.acts",null,qs.map(function(e){return UI.key((e.mode==="scholarly"?"🎓 ":"")+e.q,function(){LV.set("mode",e.mode||"everyday");UI.bar();UI.submit(e.q);},"small",
       {"data-tip":(e.mode==="scholarly"?T("Search the scholarly record again for this","Chercher à nouveau ceci dans la recherche savante","Chèche sa ankò nan rechèch akademik"):T("Search for this again","Chercher ceci à nouveau","Chèche sa ankò"))});})));});
   LV.qsa(".icard",v).forEach(UI.lean);
+  /* build 136: each folder has a name of its own (the Author Studio's Additions, Hidden, can set one aside) */
+  LV.qsa(".catalogue > .icard",v).forEach(function(c,i){var n=["recent","desk","kept"][i];if(n)c.setAttribute("data-card",n);});
   setTimeout(function(){var q=$("q");if(q&&!document.getElementById("door")&&window.matchMedia("(min-width:721px)").matches)q.focus({preventScroll:true});},60);};
 
 /* ---------- results ---------- */

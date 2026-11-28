@@ -264,11 +264,14 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
   await step('the supports: thoughts, quiet screen, the Clepsydra, the tour', async () => {
     await p.goto(URL0 + '#/home', { waitUntil: 'load' }); await p.waitForSelector('#fab-thought');
     await p.click('#fab-thought'); await p.waitForSelector('.tc-el textarea, .tc-el [contenteditable]', { timeout: 5000 }); ok(true, 'the thoughts panel opens from 💭');
+    /* build 136: Home puts the cursor in its search a moment after it opens; the words are typed into the thought itself */
+    await p.waitForTimeout(300); await p.focus('.tc-el textarea');
     await p.keyboard.type('Look up storm lanterns later'); await p.keyboard.press('Escape').catch(() => {});
-    /* build 134: Esc on a thought with words asks to keep it (nothing written is thrown away); kept, the panel puts it away, and later steps
-       are not covered by it */
-    await p.click('.tc-el .tc-keep', { timeout: 4000 }); await p.waitForTimeout(900);
-    ok(!(await p.isVisible('.tc-el textarea')), 'Esc asks to keep the thought; Keep puts it away and the panel closes');
+    /* build 134: Esc on a thought with words throws nothing written away: the cloud puts it away (shared/thought_cloud.html, putAway),
+       the 💭 keeps the words as a draft, and later steps are not covered by it. (Build 136: the step had pressed the cloud's Keep while the
+       cloud was already leaving, which held only when the press came first; it now waits for the cloud to go and finds the draft.) */
+    await p.waitForSelector('.tc-cloud', { state: 'detached', timeout: 4000 }); await p.waitForTimeout(300);
+    ok(!(await p.isVisible('.tc-el textarea')) && !!(await p.$('.tc-el.tc-draft')), 'Esc puts the thought away: the panel closes and the 💭 keeps its words');
     await p.click('#fab-quiet'); await p.waitForSelector('.qsc-screen:not([hidden])'); ok(true, 'the quiet screen opens from 🌿');
     await shot('13-quiet'); await p.keyboard.press('Escape'); await p.waitForSelector('.qsc-screen[hidden]', { state: 'attached' }); ok(true, 'Esc brings you back');
     await p.click('#fab-clock'); await p.waitForSelector('.sheet'); ok(await p.$eval('.sheet', e => /Clepsydra/.test(e.textContent)), 'the Clepsydra opens'); await p.keyboard.press('Escape');

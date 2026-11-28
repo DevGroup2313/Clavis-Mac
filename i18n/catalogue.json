@@ -107,6 +107,24 @@
 "kind": "panel"
 },
 {
+"en": " in the Menu",
+"fr": " dans le Menu",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": " nan Meni an"
+},
+{
+"en": " in the Menu and the bar",
+"fr": " dans le Menu et la barre",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": " nan Meni an ak ba a"
+},
+{
 "en": " in your library match",
 "fr": " de votre bibliothèque correspondent",
 "where": [
@@ -150,6 +168,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": " older; the report holds the last ten.",
+"fr": " plus anciennes ; le rapport garde les dix dernières.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": " ki pi ansyen; rapò a kenbe dis dènye yo."
 },
 {
 "en": " rounds); a ten-word recovery phrase opens it too. Your library, history, notes, sources and settings are sealed on this device.",
@@ -196,13 +223,13 @@
 "bare": true
 },
 {
-"en": "(as built)",
-"fr": "(d’origine)",
+"en": "(Clavis’s own)",
+"fr": "(celles de Clavis)",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "(jan li te fèt la)"
+"ht": "(pa Clavis la)"
 },
 {
 "en": "(empty note)",
@@ -240,15 +267,6 @@
 "ht": ", nan fenèt flotan li"
 },
 {
-"en": ", newest first",
-"fr": ", la plus récente d’abord",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": ", dènye a an premye"
-},
-{
 "en": ", of about ",
 "fr": ", sur environ ",
 "where": [
@@ -256,6 +274,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "- Read the abstract first\n- Keep what I cite in Fontes",
+"fr": "- Lire d’abord le résumé\n- Garder ce que je cite dans Fontes",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "- Li rezime a an premye\n- Kenbe sa m site nan Fontes"
 },
 {
 "en": ". All rights reserved.",
@@ -292,6 +319,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": ". Press a line to see why.",
+"fr": ". Appuyez sur une ligne pour voir pourquoi.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": ". Peze yon liy pou wè poukisa."
 },
 {
 "en": ". Send each one where it belongs, or let it go.",
@@ -373,15 +409,6 @@
 "ht": "yon DOI oswa yon ISBN chèche sou entènèt, e Clavis san entènèt oswa li regle pou l rete konsa"
 },
 {
-"en": "A few words Clavis says…",
-"fr": "Quelques mots que dit Clavis…",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": "Kèk mo Clavis di…"
-},
-{
 "en": "a file",
 "fr": "un fichier",
 "where": [
@@ -427,6 +454,15 @@
 "bare": true
 },
 {
+"en": "A hidden room stays: Home’s folders, the Guide and the tour still open it. Display, Home and the Author Studio always stay, so the way back is never hidden.",
+"fr": "Une salle cachée reste : les dossiers de l’Accueil, le Guide et la visite l’ouvrent encore. Affichage, Accueil et l’atelier de l’auteur restent toujours : le chemin du retour n’est jamais caché.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Yon sal ki kache rete: dosye Akèy yo, Gid la ak vizit la louvri l toujou. Afichaj, Akèy ak Atelye otè a toujou rete, konsa chemen retou a pa janm kache."
+},
+{
 "en": "A key to what you are looking for",
 "fr": "Une clé pour ce que vous cherchez",
 "where": [
@@ -434,6 +470,15 @@
 ],
 "kind": "line",
 "ht": "Yon kle pou sa w ap chèche"
+},
+{
+"en": "A look to start from; each part can be changed below. Clavis’s own brings back the look it was built with.",
+"fr": "Une apparence pour commencer ; chaque partie peut être changée plus bas. Celle de Clavis ramène l’apparence d’origine.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Yon aparans pou kòmanse; ou ka chanje chak pati anba a. Pa Clavis la remete aparans li te fèt ak li a."
 },
 {
 "en": "A map of the cheapest fares",
@@ -454,15 +499,6 @@
 "ht": "Yon kat pri ki pi ba soti isit la"
 },
 {
-"en": "A name",
-"fr": "Un nom",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": "Yon non"
-},
-{
 "en": "A one-off summary when reminders wait, shown while the app is open.",
 "fr": "Un résumé unique quand des rappels attendent, montré tant que l’app est ouverte.",
 "where": [
@@ -470,6 +506,33 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "a page of its own, in the Menu",
+"fr": "une page à elle, dans le Menu",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "yon paj pou kont li, nan Meni an"
+},
+{
+"en": "A page of your own",
+"fr": "Une page à vous",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Yon paj pa w"
+},
+{
+"en": "A page of yours runs in a frame of its own, as a preview does: it cannot read your data, and its links open in a new window. Its key is in the Menu, under Your pages.",
+"fr": "Une page à vous tourne dans un cadre à elle, comme un aperçu : elle ne peut pas lire vos données, et ses liens s’ouvrent dans une nouvelle fenêtre. Sa touche est dans le Menu, sous Vos pages.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Yon paj pa w mache nan yon ankadreman pa l, tankou yon apèsi: li pa ka li done ou yo, e lyen li yo louvri nan yon lòt fenèt. Bouton li nan Meni an, anba Paj ou yo."
 },
 {
 "en": "a page opened from a file",
@@ -493,7 +556,8 @@
 "en": "A paper",
 "fr": "Un article",
 "where": [
-"ui.js"
+"ui.js",
+"studio.js"
 ],
 "kind": "line",
 "ht": "Yon atik"
@@ -526,6 +590,42 @@
 "bare": true
 },
 {
+"en": "A quieter Home",
+"fr": "Un Accueil plus calme",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Yon Akèy pi kalm"
+},
+{
+"en": "A script",
+"fr": "Un script",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Yon script"
+},
+{
+"en": "A script runs inside Clavis with all its power: it can read and change what Clavis keeps on this device. Keep only scripts you wrote or understand. If a start ever stops while one of them runs, the next start is without your layers, and says which.",
+"fr": "Un script tourne dans Clavis avec tout son pouvoir : il peut lire et changer ce que Clavis garde sur cet appareil. Ne gardez que des scripts que vous avez écrits ou que vous comprenez. Si un démarrage s’arrête pendant que l’un d’eux tourne, le suivant se fait sans vos ajouts, et dit lequel.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Yon script mache anndan Clavis ak tout pouvwa li: li ka li e chanje sa Clavis kenbe sou aparèy sa a. Kenbe sèlman script ou ekri oswa ou konprann. Si yon demaraj janm kanpe pandan youn ap mache, pwochen an ap fèt san ajou ou yo, e l ap di kilès."
+},
+{
+"en": "A script stopped with an error",
+"fr": "Un script s’est arrêté sur une erreur",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Yon script kanpe ak yon erè"
+},
+{
 "en": "a search",
 "fr": "une recherche",
 "where": [
@@ -533,6 +633,24 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "A section",
+"fr": "Une section",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Yon seksyon"
+},
+{
+"en": "A section of yours",
+"fr": "Une section à vous",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Yon seksyon pa w"
 },
 {
 "en": "A shared copy (check the published version)",
@@ -556,7 +674,8 @@
 "en": "A short walk through Clavis",
 "fr": "Une courte promenade dans Clavis",
 "where": [
-"ui.js"
+"ui.js",
+"studio.js"
 ],
 "kind": "line",
 "ht": "Yon ti pwomnad nan Clavis"
@@ -578,6 +697,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "A style",
+"fr": "Un style",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Yon stil"
 },
 {
 "en": "A thought arrives mid-search? Catch it here (or press Ctrl and the full stop) and carry on. Later, send it to “Search it now” or “Search it later”.",
@@ -627,7 +755,8 @@
 "en": "About",
 "fr": "À propos",
 "where": [
-"ui.js"
+"ui.js",
+"studio.js"
 ],
 "kind": "line",
 "bare": true
@@ -698,6 +827,42 @@
 "ht": "Mete yon dat pou konnen ki lè pou vole"
 },
 {
+"en": "Add a page",
+"fr": "Ajouter une page",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Ajoute yon paj"
+},
+{
+"en": "Add a script",
+"fr": "Ajouter un script",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Ajoute yon script"
+},
+{
+"en": "Add a section",
+"fr": "Ajouter une section",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Ajoute yon seksyon"
+},
+{
+"en": "Add a style",
+"fr": "Ajouter un style",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Ajoute yon stil"
+},
+{
 "en": "Add files to your library",
 "fr": "Ajouter des fichiers à votre bibliothèque",
 "where": [
@@ -707,6 +872,42 @@
 "bare": true
 },
 {
+"en": "Added the page “",
+"fr": "Ajouté la page « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Ajoute paj “"
+},
+{
+"en": "Added the script “",
+"fr": "Ajouté le script « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Ajoute script “"
+},
+{
+"en": "Added the section “",
+"fr": "Ajouté la section « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Ajoute seksyon “"
+},
+{
+"en": "Added the style “",
+"fr": "Ajouté le style « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Ajoute stil “"
+},
+{
 "en": "Added to Fontes, the well of sources.",
 "fr": "Ajoutée à Fontes, le puits des sources.",
 "where": [
@@ -714,6 +915,15 @@
 ],
 "kind": "line",
 "ht": "Ajoute nan Fontes, pi sous yo."
+},
+{
+"en": "Additions",
+"fr": "Ajouts",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Ajou"
 },
 {
 "en": "adult explicit",
@@ -814,6 +1024,15 @@
 "ht": "Pèmèt"
 },
 {
+"en": "Always shown",
+"fr": "Toujours montrée",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Toujou parèt"
+},
+{
 "en": "an answer was accepted",
 "fr": "une réponse a été acceptée",
 "where": [
@@ -826,7 +1045,8 @@
 "en": "An author",
 "fr": "Un auteur",
 "where": [
-"ui.js"
+"ui.js",
+"studio.js"
 ],
 "kind": "line",
 "ht": "Yon otè"
@@ -893,6 +1113,15 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "And ",
+"fr": "Et ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Ak "
 },
 {
 "en": "Another library",
@@ -988,7 +1217,8 @@
 "en": "Apps",
 "fr": "Apps",
 "where": [
-"ui.js"
+"ui.js",
+"studio.js"
 ],
 "kind": "line",
 "ht": "Aplikasyon"
@@ -1055,6 +1285,15 @@
 ],
 "kind": "line",
 "ht": "Jan li te fèt la"
+},
+{
+"en": "as built: ",
+"fr": "d’origine : ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "jan li te fèt la: "
 },
 {
 "en": "As built: ",
@@ -1128,6 +1367,51 @@
 ],
 "kind": "line",
 "ht": "Astwolab"
+},
+{
+"en": "at the foot",
+"fr": "en bas",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "anba"
+},
+{
+"en": "At the foot",
+"fr": "En bas",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Anba"
+},
+{
+"en": "At the top",
+"fr": "En haut",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Anlè"
+},
+{
+"en": "at the top",
+"fr": "en haut",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "anlè"
+},
+{
+"en": "At the top, under its title",
+"fr": "En haut, sous son titre",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Anlè, anba tit li"
 },
 {
 "en": "Aubergine",
@@ -1403,15 +1687,6 @@
 "kind": "panel"
 },
 {
-"en": "Bring back a file made by Export all",
-"fr": "Reprendre un fichier fait par Tout exporter",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": "Reprann yon fichye Ekspòte tout te fè"
-},
-{
 "en": "Bring back your thought",
 "fr": "Rouvrir votre pensée",
 "where": [
@@ -1437,13 +1712,22 @@
 "ht": "Montre bouton anlè yo"
 },
 {
-"en": "Brought in: ",
-"fr": "Importé : ",
+"en": "Brings back an export",
+"fr": "Reprend un export",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Enpòte: "
+"ht": "Remete yon ekspòtasyon"
+},
+{
+"en": "Brought back Home’s folder “",
+"fr": "Ramené le dossier de l’Accueil « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Remete dosye Akèy “"
 },
 {
 "en": "Browsers may clear a site’s storage when space is short, unless asked not to.",
@@ -1601,15 +1885,6 @@
 "bare": true
 },
 {
-"en": "Champagne gold",
-"fr": "Or champagne",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": "Lò chanpay"
-},
-{
 "en": "change",
 "fr": "changement",
 "where": [
@@ -1637,6 +1912,42 @@
 "ht": "Chanje modpas la…"
 },
 {
+"en": "Changed the page “",
+"fr": "Changé la page « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Chanje paj “"
+},
+{
+"en": "Changed the script “",
+"fr": "Changé le script « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Chanje script “"
+},
+{
+"en": "Changed the section “",
+"fr": "Changé la section « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Chanje seksyon “"
+},
+{
+"en": "Changed the style “",
+"fr": "Changé le style « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Chanje stil “"
+},
+{
 "en": "changes",
 "fr": "changements",
 "where": [
@@ -1652,6 +1963,24 @@
 "support.js"
 ],
 "kind": "line",
+"bare": true
+},
+{
+"en": "character of CSS",
+"fr": "caractère de CSS",
+"where": [
+"studio.js"
+],
+"kind": "word",
+"bare": true
+},
+{
+"en": "characters of CSS",
+"fr": "caractères de CSS",
+"where": [
+"studio.js"
+],
+"kind": "word",
 "bare": true
 },
 {
@@ -1700,31 +2029,22 @@
 "ht": "Tcheke tout"
 },
 {
-"en": "Check everything Clavis needs on this device, and make Clavis yours: rewrite any of its words, rename it and its rooms, change its gold thread and its letters. Every change can be undone.",
-"fr": "Contrôlez tout ce dont Clavis a besoin sur cet appareil, et faites de Clavis le vôtre : réécrivez ses mots, renommez-le ainsi que ses salles, changez son fil d’or et ses lettres. Chaque changement peut être annulé.",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"ht": "Tcheke tout sa Clavis bezwen sou aparèy sa a, epi fè Clavis pa w: reekri nenpòt mo li, chanje non li ak non sal li yo, chanje fil lò li ak lèt li yo. Ou ka anile chak chanjman."
-},
-{
-"en": "Check everything Clavis needs, on this device, now: each line unfolds to say why and what to do. Nothing is sent anywhere; the sources are asked once each, with a word of the studio’s own.",
-"fr": "Contrôlez tout ce dont Clavis a besoin, sur cet appareil, maintenant : chaque ligne s’ouvre pour dire pourquoi et quoi faire. Rien n’est envoyé ; les sources sont interrogées une fois chacune, avec un mot de l’atelier.",
+"en": "Check everything asks each source once, tests the stores and reads the rest.",
+"fr": "Tout contrôler interroge chaque source une fois, éprouve les mémoires et lit le reste.",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Tcheke tout sa Clavis bezwen, sou aparèy sa a, kounye a: chak liy louvri pou di poukisa ak kisa pou fè. Yo pa voye anyen okenn kote; yo mande chak sous yon fwa, ak yon mo pa atelye a."
+"ht": "Tcheke tout mande chak sous yon fwa, teste depo yo epi li rès la."
 },
 {
-"en": "Checked ",
-"fr": "Contrôlé ",
+"en": "Checked at ",
+"fr": "Contrôlé à ",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Tcheke "
+"ht": "Tcheke a "
 },
 {
 "en": "Checking",
@@ -1734,6 +2054,15 @@
 ],
 "kind": "line",
 "ht": "Ap tcheke"
+},
+{
+"en": "Checking: each source is asked in turn…",
+"fr": "Contrôle : chaque source est interrogée tour à tour…",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Ap tcheke: yo mande chak sous youn apre lòt…"
 },
 {
 "en": "Checking…",
@@ -1763,6 +2092,15 @@
 "bare": true
 },
 {
+"en": "Choose the kind of change, and the Editor opens the room that makes it. Every room is also in the rail on the left, so when you know where to go, go straight there.",
+"fr": "Choisissez le genre de changement, et l’éditeur ouvre la salle qui le fait. Chaque salle est aussi dans la colonne à gauche : quand vous savez où aller, allez-y directement.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Chwazi kalite chanjman an, e Editè a louvri sal ki fè l la. Chak sal nan kolòn agoch la tou: lè ou konnen kote pou ale, ale dirèk."
+},
+{
 "en": "Choose where you leave from and where you are going, then press Compare fares.",
 "fr": "Choisissez d’où vous partez et où vous allez, puis appuyez sur Comparer les tarifs.",
 "where": [
@@ -1779,6 +2117,15 @@
 ],
 "kind": "line",
 "ht": "Chwazi kote w ap pati."
+},
+{
+"en": "Chose a look: ",
+"fr": "Choisi une apparence : ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Chwazi yon aparans: "
 },
 {
 "en": "Chosen by you: ",
@@ -1909,13 +2256,31 @@
 "ht": "Vil, ayewopò oswa kòd, oswa vid pou nenpòt kote"
 },
 {
-"en": "Clavis as it was built; the log keeps the reset, and its Undo brings everything back",
-"fr": "Clavis tel qu’il a été construit ; le journal garde le rétablissement, et son Annuler ramène tout",
+"en": "Clavis",
+"fr": "Clavis",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Clavis jan li te fèt la; jounal la kenbe retablisman an, e Anile li a remete tout"
+"ht": "Clavis"
+},
+{
+"en": "Clavis as it was built is always one choice away: Reset all.",
+"fr": "Clavis tel qu’il a été construit est toujours à un choix : Tout rétablir.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Clavis jan li te fèt la toujou a yon sèl chwa: Retabli tout."
+},
+{
+"en": "Clavis as it was built; Undo is in the change log",
+"fr": "Clavis tel qu’il a été construit ; Annuler est dans le journal",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Clavis jan li te fèt la; Anile nan jounal la"
 },
 {
 "en": "Clavis asks a source only with a connection, and only when you search; this check asks each one once, with a word of its own (astrolabe), and sends nothing about you.",
@@ -1981,13 +2346,13 @@
 "ht": "Clavis deja jan li te fèt la."
 },
 {
-"en": "Clavis is as it was built. The Change log keeps the reset, and its Undo brings everything back.",
-"fr": "Clavis est tel qu’il a été construit. Le journal garde le rétablissement, et son Annuler ramène tout.",
+"en": "Clavis is as it was built. Undo is in the change log.",
+"fr": "Clavis est tel qu’il a été construit. Annuler est dans le journal.",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Clavis jan li te fèt la. Jounal la kenbe retablisman an, e Anile li a remete tout."
+"ht": "Clavis jan li te fèt la. Anile nan jounal la."
 },
 {
 "en": "Clavis is at night",
@@ -2053,31 +2418,40 @@
 "ht": "Clavis fèmen tèt li apre tan ou chwazi anba a si anyen pa fèt; li louvri ankò ak modpas ou."
 },
 {
-"en": "Clavis never says those words.",
-"fr": "Clavis ne dit jamais ces mots.",
+"en": "Clavis stands beside the studio, and every word you press can be rewritten where it is.",
+"fr": "Clavis se tient à côté de l’atelier, et chaque mot sur lequel vous appuyez peut être réécrit là où il est.",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Clavis pa janm di mo sa yo."
+"ht": "Clavis kanpe bò kote atelye a, e chak mo ou peze ka reekri kote l ye a."
 },
 {
-"en": "Clavis says: ",
-"fr": "Clavis dit : ",
+"en": "Clavis started without your layers: the last start stopped while your script “",
+"fr": "Clavis a démarré sans vos ajouts : le dernier démarrage s’est arrêté pendant que tournait votre script « ",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Clavis di: "
+"ht": "Clavis demare san ajou ou yo: dènye demaraj la te kanpe pandan script ou “"
 },
 {
-"en": "Clavis works; a few things are worth a look.",
-"fr": "Clavis fonctionne ; quelques points méritent un regard.",
+"en": "Clavis started without your layers: this page comes back when you start with them again (Author Studio, Additions).",
+"fr": "Clavis a démarré sans vos ajouts : cette page revient quand vous redémarrez avec eux (Atelier de l’auteur, Ajouts).",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Clavis mache; kèk bagay merite yon gade."
+"ht": "Clavis demare san ajou ou yo: paj sa a ap tounen lè ou demare ak yo ankò (Atelye otè a, Ajou)."
+},
+{
+"en": "Clavis works; a few things are worth a look. ",
+"fr": "Clavis fonctionne ; quelques points méritent un regard. ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Clavis mache; kèk bagay merite yon gade. "
 },
 {
 "en": "Clavis's logo is the astrolabe, the scholar's instrument for finding one's way. The catalogue cabinet, a library's first search engine, is kept as a second choice.",
@@ -2114,6 +2488,42 @@
 ],
 "kind": "line",
 "ht": "Lèt Clavis yo"
+},
+{
+"en": "Clavis’s name",
+"fr": "Le nom de Clavis",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Non Clavis"
+},
+{
+"en": "Clavis’s own",
+"fr": "Celle de Clavis",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Pa Clavis la"
+},
+{
+"en": "Clavis’s own name, and each room’s name in the Menu and the bar, its line in the Menu and its title.",
+"fr": "Le nom de Clavis, et pour chaque salle son nom dans le Menu et la barre, sa ligne dans le Menu et son titre.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Non Clavis li menm, ak pou chak sal non li nan Meni an ak nan ba a, liy li nan Meni an ak tit li."
+},
+{
+"en": "Clavis’s own name, and each room’s name, its line in the Menu and its title.",
+"fr": "Le nom de Clavis, et pour chaque salle son nom, sa ligne dans le Menu et son titre.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Non Clavis li menm, ak pou chak sal non li, liy li nan Meni an ak tit li."
 },
 {
 "en": "Clavis’s own words. The encyclopaedia’s language is chosen under Search; in Kreyòl it opens in French, which holds far more.",
@@ -2202,6 +2612,7 @@
 "where": [
 "ui.js",
 "desk.js",
+"studio.js",
 "shared panels"
 ],
 "kind": "line",
@@ -2270,15 +2681,6 @@
 "kind": "panel"
 },
 {
-"en": "Close the studio",
-"fr": "Fermer l’atelier",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": "Fèmen atelye a"
-},
-{
 "en": "Code",
 "fr": "Code",
 "where": [
@@ -2287,6 +2689,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Colour, gold, letters and depth",
+"fr": "Couleur, or, lettres et profondeur",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Koulè, lò, lèt ak pwofondè"
 },
 {
 "en": "Come back any time",
@@ -2370,6 +2781,24 @@
 "bare": true
 },
 {
+"en": "Copied",
+"fr": "Copié",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Kopye"
+},
+{
+"en": "Copied, with what you ticked: ready to send to Clavis’s author.",
+"fr": "Copié, avec ce que vous avez coché : prêt à envoyer à l’auteur de Clavis.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Kopye, ak sa ou te make: pare pou voye bay otè Clavis la."
+},
+{
 "en": "Copied.",
 "fr": "Copié.",
 "where": [
@@ -2392,13 +2821,13 @@
 "ht": "Kopye"
 },
 {
-"en": "Copy all",
-"fr": "Tout copier",
+"en": "Copy it, with what you tick",
+"fr": "Le copier, avec ce que vous cochez",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Kopye tout"
+"ht": "Kopye l, ak sa ou make"
 },
 {
 "en": "Copy the note",
@@ -2410,6 +2839,15 @@
 "ht": "Kopye nòt la"
 },
 {
+"en": "Copy the report",
+"fr": "Copier le rapport",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Kopye rapò a"
+},
+{
 "en": "Copy the whole field",
 "fr": "Copier tout le champ",
 "where": [
@@ -2417,6 +2855,15 @@
 ],
 "kind": "line",
 "ht": "Kopye tout jaden an"
+},
+{
+"en": "Copy this line",
+"fr": "Copier cette ligne",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Kopye liy sa a"
 },
 {
 "en": "Cormorant, Inter and Cinzel, loaded",
@@ -2542,7 +2989,8 @@
 "en": "Day and night, the bar, the text, every setting",
 "fr": "Jour et nuit, la barre, le texte, chaque réglage",
 "where": [
-"ui.js"
+"ui.js",
+"studio.js"
 ],
 "kind": "line",
 "ht": "Jou ak lannwit, ba a, tèks la, chak reglaj"
@@ -2609,6 +3057,15 @@
 ],
 "kind": "line",
 "ht": "Jou ki rete jiska "
+},
+{
+"en": "Deep",
+"fr": "Profonde",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Fon"
 },
 {
 "en": "Delete note",
@@ -2734,7 +3191,8 @@
 "fr": "Affichage",
 "where": [
 "ui.js",
-"support.js"
+"support.js",
+"studio.js"
 ],
 "kind": "line",
 "bare": true
@@ -2833,6 +3291,24 @@
 "kind": "panel"
 },
 {
+"en": "down",
+"fr": "vers le bas",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "anba"
+},
+{
+"en": "Down",
+"fr": "Descendre",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Desann"
+},
+{
 "en": "Download and install this build again from its release.",
 "fr": "Téléchargez et installez de nouveau cette version depuis sa publication.",
 "where": [
@@ -2903,15 +3379,6 @@
 "ht": "solèy kouche"
 },
 {
-"en": "Each name changes wherever Clavis writes it just so: in the bar, the Menu, the room’s own title and its key. The app’s name changes in the bar, the welcome door, the Menu and the window’s title; the installed app keeps the name it was built with. Names are kept for the language you are using: ",
-"fr": "Chaque nom change partout où Clavis l’écrit ainsi : dans la barre, le Menu, le titre de la salle et sa touche. Le nom de l’app change dans la barre, la porte d’accueil, le Menu et le titre de la fenêtre ; l’app installée garde le nom avec lequel elle a été construite. Les noms sont gardés pour la langue utilisée : ",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": "Chak non chanje toupatou kote Clavis ekri l konsa: nan ba a, nan Meni an, nan tit sal la ak bouton li. Non aplikasyon an chanje nan ba a, pòt akèy la, Meni an ak tit fenèt la; aplikasyon ki enstale a kenbe non li te fèt ak li a. Non yo kenbe pou lang w ap itilize a: "
-},
-{
 "en": "Each opens in its own tab with your words. Where an engine lets its AI be left out, Clavis leaves it out.",
 "fr": "Chacun s’ouvre dans son propre onglet avec vos mots. Quand un moteur permet de laisser son IA de côté, Clavis la laisse de côté.",
 "where": [
@@ -2946,6 +3413,15 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "Each room",
+"fr": "Chaque salle",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Chak sal"
 },
 {
 "en": "Each search and each page you opened, in order, so a long search can be retraced. It never leaves this device.",
@@ -2987,15 +3463,17 @@
 "en": "Edit",
 "fr": "Édition",
 "where": [
-"edit.js"
+"edit.js",
+"studio.js"
 ],
 "kind": "line",
-"ht": "Edisyon"
+"ht": "Modifye"
 },
 {
 "en": "Edit words on the page",
 "fr": "Modifier les mots sur la page",
 "where": [
+"ui2.js",
 "studio.js"
 ],
 "kind": "line",
@@ -3103,24 +3581,6 @@
 "bare": true
 },
 {
-"en": "error kept",
-"fr": "erreur gardée",
-"where": [
-"studio.js"
-],
-"kind": "word",
-"bare": true
-},
-{
-"en": "errors kept",
-"fr": "erreurs gardées",
-"where": [
-"studio.js"
-],
-"kind": "word",
-"bare": true
-},
-{
 "en": "Every airline's fares compared, the airline to book with directly, and the right time to book. Clavis shows no price it has not seen.",
 "fr": "Les tarifs de toutes les compagnies comparés, la compagnie avec qui réserver directement, et le bon moment pour réserver. Clavis n’affiche aucun prix qu’il n’a pas vu.",
 "where": [
@@ -3148,31 +3608,22 @@
 "ht": "Pri tout konpayi, ak ±3 jou alantou chak dat lè w chwazi Fleksib"
 },
 {
-"en": "Every change the studio keeps, in one file",
-"fr": "Chaque changement que garde l’atelier, en un seul fichier",
+"en": "Every change the studio makes is in the Change log, with its Undo.",
+"fr": "Chaque changement de l’atelier est dans le journal, avec son Annuler.",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Chak chanjman atelye a kenbe, nan yon sèl fichye"
+"ht": "Chak chanjman atelye a fè nan Jounal la, ak Anile li."
 },
 {
-"en": "Every change the studio made, newest first. Undo puts back what was there before that change; an undo is kept here too, and can itself be undone.",
-"fr": "Chaque changement fait par l’atelier, le plus récent d’abord. Annuler remet ce qu’il y avait avant ce changement ; une annulation est gardée ici aussi, et peut elle-même être annulée.",
+"en": "Every change, newest first. Each one can be undone; nothing here is lost.",
+"fr": "Chaque changement, le plus récent d’abord. Chacun peut être annulé ; rien ici n’est perdu.",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Chak chanjman atelye a fè, dènye a an premye. Anile remete sa ki te la anvan chanjman sa a; yon anilasyon kenbe isit la tou, e ou ka anile l tou."
-},
-{
-"en": "Every change, newest first, each with Undo.",
-"fr": "Chaque changement, le plus récent d’abord, chacun avec Annuler.",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": "Chak chanjman, dènye a an premye, chak ak Anile."
+"ht": "Chak chanjman, dènye a an premye. Ou ka anile chak grenn; anyen pa pèdi isit la."
 },
 {
 "en": "Every key",
@@ -3193,22 +3644,59 @@
 "bare": true
 },
 {
+"en": "Every rewritten word and name, the Menu’s order and the look go back to how Clavis was built. Your layers stay. The change log keeps the reset, and Undo brings it all back.",
+"fr": "Chaque mot et nom réécrit, l’ordre du Menu et l’apparence reviennent à Clavis tel qu’il a été construit. Vos ajouts restent. Le journal garde le rétablissement, et Annuler ramène tout.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Chak mo ak non ki reekri, lòd Meni an ak aparans lan tounen jan Clavis te fèt la. Ajou ou yo rete. Jounal la kenbe retablisman an, e Anile remete tout."
+},
+{
+"en": "Every rewritten word, name, the Menu, the look and your layers, in one file",
+"fr": "Chaque mot réécrit, nom, le Menu, l’apparence et vos ajouts, en un seul fichier",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Chak mo reekri, non, Meni an, aparans lan ak ajou ou yo, nan yon sèl fichye"
+},
+{
+"en": "Every script error Clavis met, newest first; the last ones are kept across restarts.",
+"fr": "Chaque erreur de script rencontrée par Clavis, la plus récente d’abord ; les dernières sont gardées d’un démarrage à l’autre.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Chak erè script Clavis rankontre, dènye a an premye; dènye yo kenbe menm apre ou rekòmanse."
+},
+{
 "en": "Every search and page, in order",
 "fr": "Chaque recherche et chaque page, dans l’ordre",
 "where": [
-"ui.js"
+"ui.js",
+"studio.js"
 ],
 "kind": "line",
 "ht": "Chak rechèch ak chak paj, nan lòd"
 },
 {
-"en": "every sentence Clavis says, in the language you are using",
-"fr": "chaque phrase que dit Clavis, dans la langue choisie",
+"en": "Every sentence Clavis says, in the language you are using, with where it says it. What is yours (what you type and keep, your notes, your library, the results and the sources’ words) is not searched and never changed.",
+"fr": "Chaque phrase que dit Clavis, dans la langue choisie, avec l’endroit où il la dit. Ce qui est à vous (ce que vous tapez et gardez, vos notes, votre bibliothèque, les résultats et les mots des sources) n’est ni cherché ni changé.",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "chak fraz Clavis di, nan lang ou ap itilize a"
+"ht": "Chak fraz Clavis di, nan lang w ap itilize a, ak kote li di l. Sa ki pou ou (sa ou tape ak kenbe, nòt ou, bibliyotèk ou, rezilta yo ak mo sous yo) pa chèche e pa janm chanje."
+},
+{
+"en": "Every sentence Clavis says: its rooms, its keys, its help. Press them on the page, or find them.",
+"fr": "Chaque phrase que dit Clavis : ses salles, ses touches, son aide. Appuyez dessus sur la page, ou trouvez-les.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Chak fraz Clavis di: sal li yo, bouton li yo, èd li. Peze yo sou paj la, oswa jwenn yo."
 },
 {
 "en": "Every setting at once",
@@ -3247,13 +3735,13 @@
 "ht": "Chak depo li ankò"
 },
 {
-"en": "Every word Clavis says is yours to rewrite. Press Edit words on the page, then press any words in Clavis: a small editor opens beside them, and the press does nothing else.",
-"fr": "Chaque mot que dit Clavis est à vous de réécrire. Appuyez sur Modifier les mots sur la page, puis sur n’importe quels mots de Clavis : un petit éditeur s’ouvre à côté, et l’appui ne fait rien d’autre.",
+"en": "Every word Clavis says is yours to change. Press words on the page and rewrite them, or find them here; restoring always brings back the words it was built with.",
+"fr": "Chaque mot que dit Clavis est à vous de changer. Appuyez sur des mots de la page et réécrivez-les, ou trouvez-les ici ; rétablir ramène toujours les mots d’origine.",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Chak mo Clavis di, se ou ki ka reekri l. Peze Chanje mo sou paj la, epi peze nenpòt mo nan Clavis: yon ti editè louvri bò kote yo, e pèse a pa fè anyen lòt."
+"ht": "Chak mo Clavis di, se ou ki ka chanje l. Peze mo sou paj la epi reekri yo, oswa jwenn yo isit la; retabli toujou remete mo li te fèt ak yo."
 },
 {
 "en": "Everyday",
@@ -3320,13 +3808,13 @@
 "bare": true
 },
 {
-"en": "Everything Clavis needs is in order.",
-"fr": "Tout ce dont Clavis a besoin est en ordre.",
+"en": "Everything Clavis needs is in order. ",
+"fr": "Tout ce dont Clavis a besoin est en ordre. ",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Tout sa Clavis bezwen an lòd."
+"ht": "Tout sa Clavis bezwen an lòd. "
 },
 {
 "en": "Everything grows or shrinks together, the keys too.",
@@ -3350,7 +3838,8 @@
 "en": "Everything kept on this device",
 "fr": "Tout ce qui est gardé sur cet appareil",
 "where": [
-"ui.js"
+"ui.js",
+"studio.js"
 ],
 "kind": "line",
 "ht": "Tout sa ki kenbe sou aparèy sa a"
@@ -3374,13 +3863,22 @@
 "ht": "toupatou"
 },
 {
-"en": "Everywhere",
-"fr": "Partout",
+"en": "Everywhere these exact words appear, on every page",
+"fr": "Partout où ces mots exacts apparaissent, sur chaque page",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Toupatou"
+"ht": "Toupatou kote mo egzak sa yo parèt, sou chak paj"
+},
+{
+"en": "Everywhere they appear",
+"fr": "Partout où ils apparaissent",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Toupatou kote yo parèt"
 },
 {
 "en": "Exact fare rules",
@@ -3585,10 +4083,20 @@
 "en": "Find the cheaper fare, from people you can trust",
 "fr": "Trouver le tarif le moins cher, auprès de qui l’on peut se fier",
 "where": [
+"studio.js",
 "travel.js"
 ],
 "kind": "line",
 "ht": "Jwenn pri ki pi ba a, nan men moun ou ka fè konfyans"
+},
+{
+"en": "Find what is wrong, see why, and what to do, one step at a time. Every check runs on this device; the sources are asked once each, with a word of the studio’s own, and nothing of yours is sent.",
+"fr": "Trouvez ce qui ne va pas, voyez pourquoi et quoi faire, pas à pas. Chaque contrôle se fait sur cet appareil ; les sources sont interrogées une fois chacune, avec un mot de l’atelier, et rien de ce qui est à vous n’est envoyé.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Jwenn sa ki pa bon, wè poukisa ak kisa pou fè, etap pa etap. Chak tès fèt sou aparèy sa a; yo mande chak sous yon fwa, ak yon mo pa atelye a, e yo pa voye anyen ki pou ou."
 },
 {
 "en": "Find words",
@@ -3618,6 +4126,15 @@
 "ht": "BON"
 },
 {
+"en": "fine",
+"fr": "bien",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "bon"
+},
+{
 "en": "Finish",
 "fr": "Terminer",
 "where": [
@@ -3636,6 +4153,15 @@
 "bare": true
 },
 {
+"en": "Fixing safely",
+"fr": "Réparer sans risque",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Ranje san danje"
+},
+{
 "en": "Flat",
 "fr": "À plat",
 "where": [
@@ -3648,7 +4174,8 @@
 "en": "Flights, trains and fares",
 "fr": "Vols, trains et tarifs",
 "where": [
-"ui.js"
+"ui.js",
+"studio.js"
 ],
 "kind": "line",
 "ht": "Vòl, tren ak pri"
@@ -3672,6 +4199,15 @@
 "ht": "Konsantrasyon"
 },
 {
+"en": "Fold",
+"fr": "Replier",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Pliye"
+},
+{
 "en": "Fold away (its tab stays on the pill)",
 "fr": "Ranger (son onglet reste sur la barre)",
 "where": [
@@ -3693,7 +4229,8 @@
 "en": "Fontes",
 "fr": "Fontes",
 "where": [
-"ui.js"
+"ui.js",
+"studio.js"
 ],
 "kind": "line",
 "ht": "Fontes"
@@ -3769,6 +4306,15 @@
 ],
 "kind": "line",
 "ht": "Pou vwayaj sa a menm, Google Flights montre pwòp « pi bon moman pou rezève » li anba premye rezilta li yo, e li ka swiv pri a pou ou."
+},
+{
+"en": "For what a check cannot see.",
+"fr": "Pour ce qu’un contrôle ne peut pas voir.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Pou sa yon tès pa ka wè."
 },
 {
 "en": "Forget this",
@@ -3934,6 +4480,24 @@
 "ht": "Konplè"
 },
 {
+"en": "Gave back ",
+"fr": "Rendu ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Remete "
+},
+{
+"en": "Gave the Menu back its built order, every room shown",
+"fr": "Rendu au Menu son ordre d’origine, chaque salle montrée",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Remete Meni an nan lòd li te fèt la, chak sal parèt"
+},
+{
 "en": "Gentle reminders",
 "fr": "Rappels doux",
 "where": [
@@ -3950,6 +4514,15 @@
 "kind": "panel"
 },
 {
+"en": "Georgia (a serif)",
+"fr": "Georgia (à empattement)",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Georgia (ak seri)"
+},
+{
 "en": "Gilt",
 "fr": "Dorure",
 "where": [
@@ -3957,6 +4530,15 @@
 ],
 "kind": "line",
 "ht": "Dore"
+},
+{
+"en": "Give the page a name.",
+"fr": "Donnez un nom à la page.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Bay paj la yon non."
 },
 {
 "en": "Government or international body",
@@ -3998,7 +4580,8 @@
 "en": "Guide",
 "fr": "Guide",
 "where": [
-"ui.js"
+"ui.js",
+"studio.js"
 ],
 "kind": "line",
 "bare": true
@@ -4041,13 +4624,22 @@
 "bare": true
 },
 {
-"en": "Here: ",
-"fr": "Ici : ",
+"en": "Hid ",
+"fr": "Caché ",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Isit la: "
+"ht": "Kache "
+},
+{
+"en": "Hidden",
+"fr": "Cachés",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Kache"
 },
 {
 "en": "high",
@@ -4126,6 +4718,24 @@
 "ht": "Akèy: rechèch la ak dosye ou yo"
 },
 {
+"en": "Home’s folders set aside:",
+"fr": "Dossiers de l’Accueil mis de côté :",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Dosye Akèy yo ou mete sou kote:"
+},
+{
+"en": "Home’s folders set aside: ",
+"fr": "Dossiers de l’Accueil mis de côté : ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Dosye Akèy sou kote: "
+},
+{
 "en": "hour",
 "fr": "heure",
 "where": [
@@ -4153,6 +4763,15 @@
 "bare": true
 },
 {
+"en": "How it works inside",
+"fr": "Comment il marche dedans",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Jan li mache anndan"
+},
+{
 "en": "How many articles",
 "fr": "Combien d’articles",
 "where": [
@@ -4174,10 +4793,29 @@
 "fr": "Comment vous êtes arrivé ici",
 "where": [
 "ui2.js",
-"support.js"
+"support.js",
+"studio.js"
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "HTML in a frame",
+"fr": "HTML dans un cadre",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "HTML nan yon ankadreman"
+},
+{
+"en": "HTML, in a frame of its own",
+"fr": "HTML, dans un cadre à lui",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "HTML, nan yon ankadreman pa l"
 },
 {
 "en": "Hyperlegible",
@@ -4251,21 +4889,21 @@
 "ht": "Enpòte "
 },
 {
+"en": "Imported. Every change from the file is in place.",
+"fr": "Importé. Chaque changement du fichier est en place.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Enpòte. Chak chanjman ki nan fichye a an plas."
+},
+{
 "en": "In an hour",
 "fr": "Dans une heure",
 "where": [
 "shared panels"
 ],
 "kind": "panel"
-},
-{
-"en": "In my own words:",
-"fr": "Avec mes mots :",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": "Ak pwòp mo pa m:"
 },
 {
 "en": "In Scholarly, Cite gives the reference in APA, MLA, Chicago, Harvard, IEEE and more, made by the same engine and styles as Inkwell, and exports BibTeX and RIS for Fontes.",
@@ -4275,6 +4913,15 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "In the bar",
+"fr": "Dans la barre",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Nan ba a"
 },
 {
 "en": "In the reader only. It moves with the pointer.",
@@ -4338,6 +4985,15 @@
 "kind": "panel"
 },
 {
+"en": "Ink",
+"fr": "Encre",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Lank"
+},
+{
 "en": "Instance of",
 "fr": "Nature",
 "where": [
@@ -4365,6 +5021,24 @@
 "ht": "Li fè pati Offline Project la, ansanm ak Carpe Diem, The Forge, Ingenium ak Inkwell: yon fanmi zouti pou etid ki mache sou pwòp aparèy ou, ki kenbe travay ou la, epi ki kite reflechi a pou ou."
 },
 {
+"en": "It cannot run as written: ",
+"fr": "Il ne peut pas tourner tel qu’il est écrit : ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Li pa ka mache jan l ekri a: "
+},
+{
+"en": "It could not be copied here.",
+"fr": "Impossible de le copier ici.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Li pa t ka kopye isit la."
+},
+{
 "en": "It could not be opened here.",
 "fr": "Elle n’a pas pu s’ouvrir ici.",
 "where": [
@@ -4372,6 +5046,33 @@
 ],
 "kind": "line",
 "ht": "Li pa t ka louvri isit la."
+},
+{
+"en": "It may have been removed in the Author Studio’s Additions.",
+"fr": "Elle a peut-être été retirée dans les Ajouts de l’atelier de l’auteur.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Yo ka retire l nan Ajou Atelye otè a."
+},
+{
+"en": "It ran.",
+"fr": "Il a tourné.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Li mache."
+},
+{
+"en": "It stopped: ",
+"fr": "Il s’est arrêté : ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Li kanpe: "
 },
 {
 "en": "It waits on the home page, for later.",
@@ -4408,6 +5109,87 @@
 "ht": "Italik"
 },
 {
+"en": "Its code (JavaScript, run in Clavis as it starts, once every room is drawn)",
+"fr": "Son code (JavaScript, lancé dans Clavis au démarrage, une fois chaque salle dessinée)",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Kòd li (JavaScript, ki mache nan Clavis lè l demare, yon fwa chak sal fin parèt)"
+},
+{
+"en": "Its colour, its gold thread, its letters and how deep its keys stand, with ready looks to start from.",
+"fr": "Sa couleur, son fil d’or, ses lettres et la profondeur de ses touches, avec des apparences prêtes pour commencer.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Koulè li, fil lò li, lèt li ak jan bouton li yo fon, ak aparans ki pare pou kòmanse."
+},
+{
+"en": "Its CSS (applied at once and at every start, ahead of Clavis’s own)",
+"fr": "Son CSS (appliqué aussitôt et à chaque démarrage, avant celui de Clavis)",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "CSS li (aplike touswit ak nan chak demaraj, devan pa Clavis la)"
+},
+{
+"en": "Its kind",
+"fr": "Son genre",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Kalite li"
+},
+{
+"en": "Its line in the Menu",
+"fr": "Sa ligne dans le Menu",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Liy li nan Meni an"
+},
+{
+"en": "Its Menu",
+"fr": "Son Menu",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Meni li"
+},
+{
+"en": "Its name",
+"fr": "Son nom",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Non li"
+},
+{
+"en": "Its name in the bar, the window’s title, the Menu and the welcome door. Empty brings back Clavis. Names are kept for the language you are using: ",
+"fr": "Son nom dans la barre, le titre de la fenêtre, le Menu et la porte d’accueil. Vide, il redevient Clavis. Les noms sont gardés pour la langue utilisée : ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Non li nan ba a, tit fenèt la, Meni an ak pòt akèy la. Vid, li tounen Clavis. Non yo kenbe pou lang w ap itilize a: "
+},
+{
+"en": "Its name in the Menu",
+"fr": "Son nom dans le Menu",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Non li nan Meni an"
+},
+{
 "en": "Its name, for the key (Find it at …)",
 "fr": "Son nom, pour la touche (Le trouver à …)",
 "where": [
@@ -4417,6 +5199,24 @@
 "ht": "Non li, pou bouton an (Jwenn li nan …)"
 },
 {
+"en": "Its name, wherever Clavis writes it so (the Menu, the bar, its title, the way back); in the bar, where its key is named apart; its line in the Menu; and its title, where it has one of its own. Empty brings back the words it was built with.",
+"fr": "Son nom, partout où Clavis l’écrit ainsi (le Menu, la barre, son titre, le chemin du retour) ; dans la barre, là où sa touche a un nom à part ; sa ligne dans le Menu ; et son titre, là où elle en a un à elle. Vide ramène les mots d’origine.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Non li, toupatou kote Clavis ekri l konsa (Meni an, ba a, tit li, chemen retou a); nan ba a, kote bouton li gen yon non apa; liy li nan Meni an; ak tit li, kote li gen pa l. Vid remete mo li te fèt ak yo."
+},
+{
+"en": "Its names",
+"fr": "Ses noms",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Non li yo"
+},
+{
 "en": "Its OpenURL address (its link resolver), starting https://",
 "fr": "Son adresse OpenURL (son résolveur de liens), en https://",
 "where": [
@@ -4424,6 +5224,51 @@
 ],
 "kind": "line",
 "ht": "Adrès OpenURL li (rezolvè lyen li), ki kòmanse ak https://"
+},
+{
+"en": "Its page (HTML; it runs in a frame of its own, apart from your data)",
+"fr": "Sa page (HTML ; elle tourne dans un cadre à elle, à l’écart de vos données)",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Paj li (HTML; li mache nan yon ankadreman pa l, lwen done ou yo)"
+},
+{
+"en": "Its sign (an emoji or a letter)",
+"fr": "Son signe (un emoji ou une lettre)",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Siy li (yon emoji oswa yon lèt)"
+},
+{
+"en": "Its text",
+"fr": "Son texte",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Tèks li"
+},
+{
+"en": "Its title",
+"fr": "Son titre",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Tit li"
+},
+{
+"en": "Its title, Scholarly",
+"fr": "Son titre, savant",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Tit li, akademik"
 },
 {
 "en": "Ivory",
@@ -4477,12 +5322,10 @@
 "where": [
 "ui.js",
 "ui2.js",
-"studio.js",
 "shared panels"
 ],
 "kind": "line",
-"bare": true,
-"ht": "Kenbe"
+"bare": true
 },
 {
 "en": "Keep history again",
@@ -4492,6 +5335,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Keep it",
+"fr": "Le garder",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Kenbe l"
 },
 {
 "en": "Keep it in the Inbox",
@@ -4540,9 +5392,11 @@
 "en": "Keep them",
 "fr": "Les garder",
 "where": [
+"studio.js",
 "shared panels"
 ],
-"kind": "panel"
+"kind": "line",
+"ht": "Kenbe yo"
 },
 {
 "en": "Keep these words in the Inbox?",
@@ -4682,7 +5536,8 @@
 "fr": "Gardé sur cet appareil",
 "where": [
 "ui.js",
-"ui2.js"
+"ui2.js",
+"studio.js"
 ],
 "kind": "line",
 "bare": true
@@ -4706,13 +5561,13 @@
 "bare": true
 },
 {
-"en": "Kept. Clavis says it your way now.",
-"fr": "Gardé. Clavis le dit à votre façon maintenant.",
+"en": "Kept: the new words are in place.",
+"fr": "Gardé : les nouveaux mots sont en place.",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Kenbe. Clavis di l jan ou vle a kounye a."
+"ht": "Kenbe: nouvo mo yo an plas."
 },
 {
 "en": "Keys of your own (optional)",
@@ -4798,6 +5653,15 @@
 "bare": true
 },
 {
+"en": "Larger headings",
+"fr": "Des titres plus grands",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Tit ki pi gwo"
+},
+{
 "en": "larger than 60 MB",
 "fr": "plus de 60 Mo",
 "where": [
@@ -4814,6 +5678,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Lately",
+"fr": "Dernièrement",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Dènyèman"
 },
 {
 "en": "Later",
@@ -4907,7 +5780,8 @@
 "en": "Library",
 "fr": "Bibliothèque",
 "where": [
-"ui.js"
+"ui.js",
+"studio.js"
 ],
 "kind": "line",
 "ht": "Bibliyotèk"
@@ -5039,6 +5913,33 @@
 "kind": "line",
 "bare": true,
 "ht": "Aparans"
+},
+{
+"en": "LOOK",
+"fr": "À VOIR",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "GADE"
+},
+{
+"en": "Look at the script in Additions, then press Start with your layers again.",
+"fr": "Regardez le script dans Ajouts, puis appuyez sur Redémarrer avec vos ajouts.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Gade script la nan Ajou, epi peze Demare ak ajou ou yo ankò."
+},
+{
+"en": "Look at the script in Additions, Your layers; it can be turned off there.",
+"fr": "Regardez le script dans Ajouts, Vos couches ; on peut l’y désactiver.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Gade script la nan Ajou, Kouch ou yo; ou ka etenn li la."
 },
 {
 "en": "Look at this",
@@ -5275,6 +6176,60 @@
 "ht": "Mouvman"
 },
 {
+"en": "Move ",
+"fr": "Monter ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Monte "
+},
+{
+"en": "Move down ",
+"fr": "Descendre ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Desann "
+},
+{
+"en": "Moved ",
+"fr": "Déplacé ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Deplase "
+},
+{
+"en": "My reading list",
+"fr": "Ma liste de lecture",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Lis lekti mwen"
+},
+{
+"en": "My reminders",
+"fr": "Mes rappels",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Rapèl mwen yo"
+},
+{
+"en": "name",
+"fr": "nom",
+"where": [
+"studio.js"
+],
+"kind": "word",
+"bare": true
+},
+{
 "en": "Named. Clavis says it your way now.",
 "fr": "Nommé. Clavis le dit à votre façon maintenant.",
 "where": [
@@ -5300,6 +6255,15 @@
 ],
 "kind": "line",
 "ht": "Non"
+},
+{
+"en": "names",
+"fr": "noms",
+"where": [
+"studio.js"
+],
+"kind": "word",
+"bare": true
 },
 {
 "en": "Nearest to ",
@@ -5345,15 +6309,6 @@
 ],
 "kind": "line",
 "bare": true
-},
-{
-"en": "New name for ",
-"fr": "Nouveau nom pour ",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": "Nouvo non pou "
 },
 {
 "en": "New note",
@@ -5497,6 +6452,24 @@
 "ht": "Pa gen pati ki pote nan paj sa a"
 },
 {
+"en": "No changes yet.",
+"fr": "Aucun changement pour l’instant.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Pa gen chanjman ankò."
+},
+{
+"en": "No changes yet. Whatever you change will be listed here and in the change log, each with Undo.",
+"fr": "Aucun changement pour l’instant. Ce que vous changerez sera listé ici et dans le journal, chacun avec Annuler.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Pa gen chanjman ankò. Sa ou chanje ap parèt isit la ak nan jounal la, chak ak Anile."
+},
+{
 "en": "no connection",
 "fr": "pas de connexion",
 "where": [
@@ -5587,15 +6560,6 @@
 "bare": true
 },
 {
-"en": "No script error has been kept on this device.",
-"fr": "Aucune erreur de script n’a été gardée sur cet appareil.",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": "Pa gen erè script ki kenbe sou aparèy sa a."
-},
-{
 "en": "No script errors",
 "fr": "Aucune erreur de script",
 "where": [
@@ -5623,13 +6587,13 @@
 "bare": true
 },
 {
-"en": "No words rewritten yet.",
-"fr": "Aucun mot réécrit pour l’instant.",
+"en": "No such page",
+"fr": "Pas de telle page",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Pa gen mo ki reekri ankò."
+"ht": "Pa gen paj konsa"
 },
 {
 "en": "No words there: press on the words themselves.",
@@ -5657,6 +6621,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "None yet. Each rewrite stays here with where it is made; Restore brings back the words Clavis was built with.",
+"fr": "Aucun pour l’instant. Chaque réécriture reste ici avec l’endroit où elle est faite ; Rétablir ramène les mots d’origine de Clavis.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Poko genyen. Chak reekriti rete isit la ak kote li fèt; Retabli remete mo Clavis te fèt ak yo."
 },
 {
 "en": "Nonstop only: a flight with one stop has on average cost about 22% less than a nonstop one.",
@@ -5713,15 +6686,6 @@
 "ht": "Poko tcheke"
 },
 {
-"en": "Not checked yet.",
-"fr": "Pas encore contrôlé.",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": "Poko tcheke."
-},
-{
 "en": "Not found",
 "fr": "Introuvable",
 "where": [
@@ -5738,6 +6702,15 @@
 ],
 "kind": "line",
 "ht": "Pa isit la"
+},
+{
+"en": "not here",
+"fr": "sans objet",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "pa isit la"
 },
 {
 "en": "Not kept on this device, and there is no connection.",
@@ -5921,13 +6894,13 @@
 "bare": true
 },
 {
-"en": "Nothing changed yet: Clavis is as it was built.",
-"fr": "Rien n’a changé : Clavis est tel qu’il a été construit.",
+"en": "Nothing Clavis says has those words.",
+"fr": "Rien de ce que dit Clavis n’a ces mots.",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Anyen pa chanje ankò: Clavis jan li te fèt la."
+"ht": "Anyen Clavis di pa gen mo sa yo."
 },
 {
 "en": "Nothing here in this part of your life.",
@@ -5971,15 +6944,6 @@
 "shared panels"
 ],
 "kind": "panel"
-},
-{
-"en": "nothing kept",
-"fr": "rien de gardé",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": "anyen pa kenbe"
 },
 {
 "en": "Nothing kept on this device matches this yet. When the connection returns, the search will run again.",
@@ -6061,6 +7025,15 @@
 "kind": "panel"
 },
 {
+"en": "Nothing went wrong since Clavis was opened on this device.",
+"fr": "Rien ne s’est mal passé depuis que Clavis a été ouvert sur cet appareil.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Anyen pa mal pase depi Clavis louvri sou aparèy sa a."
+},
+{
 "en": "Nothing yet.",
 "fr": "Rien pour l’instant.",
 "where": [
@@ -6087,15 +7060,6 @@
 ],
 "kind": "line",
 "bare": true
-},
-{
-"en": "Now: ",
-"fr": "Maintenant : ",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": "Kounye a: "
 },
 {
 "en": "Occupation",
@@ -6133,6 +7097,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Off · ",
+"fr": "Désactivée · ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Etenn · "
 },
 {
 "en": "Off: only the number on the 💭",
@@ -6190,13 +7163,41 @@
 "bare": true
 },
 {
+"en": "on ",
+"fr": "sur ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "sou "
+},
+{
+"en": "On ",
+"fr": "Sur ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Sou "
+},
+{
 "en": "On the page",
 "fr": "Sur la page",
 "where": [
-"schedae.js"
+"schedae.js",
+"studio.js"
 ],
 "kind": "line",
 "ht": "Sou paj la"
+},
+{
+"en": "on this device",
+"fr": "sur cet appareil",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "sou aparèy sa a"
 },
 {
 "en": "On your desk",
@@ -6206,6 +7207,15 @@
 ],
 "kind": "line",
 "ht": "Sou biwo ou"
+},
+{
+"en": "On your desk (or Waiting for you)",
+"fr": "Sur votre bureau (ou Ce qui vous attend)",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Sou biwo ou (oswa Sa k ap tann ou)"
 },
 {
 "en": "On: signed in as ",
@@ -6295,15 +7305,18 @@
 "fr": "Ouvrir",
 "where": [
 "ui.js",
-"ui2.js"
+"ui2.js",
+"studio.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Louvri"
 },
 {
 "en": "Open ",
 "fr": "Ouvrir ",
 "where": [
+"studio.js",
 "travel.js"
 ],
 "kind": "line",
@@ -6381,6 +7394,15 @@
 "bare": true
 },
 {
+"en": "Open the Author Studio",
+"fr": "Ouvrir l’atelier de l’auteur",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Louvri Atelye otè a"
+},
+{
 "en": "Open the Inbox",
 "fr": "Ouvrir la Boîte",
 "where": [
@@ -6426,15 +7448,6 @@
 ],
 "kind": "line",
 "bare": true
-},
-{
-"en": "Open the studio",
-"fr": "Ouvrir l’atelier",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"ht": "Louvri atelye a"
 },
 {
 "en": "Open the welcome door",
@@ -6590,6 +7603,16 @@
 "bare": true
 },
 {
+"en": "page",
+"fr": "page",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "paj",
+"bare": true
+},
+{
 "en": "Page ",
 "fr": "Page ",
 "where": [
@@ -6612,9 +7635,20 @@
 "en": "Pages",
 "fr": "Pages",
 "where": [
-"ui.js"
+"ui.js",
+"studio.js"
 ],
 "kind": "line",
+"bare": true,
+"ht": "Paj"
+},
+{
+"en": "pages",
+"fr": "pages",
+"where": [
+"studio.js"
+],
+"kind": "word",
 "bare": true
 },
 {
@@ -6809,7 +7843,8 @@
 "en": "Pick up where you left off",
 "fr": "Reprendre où vous en étiez",
 "where": [
-"ui.js"
+"ui.js",
+"studio.js"
 ],
 "kind": "line",
 "bare": true
@@ -6950,22 +7985,31 @@
 "bare": true
 },
 {
-"en": "Press any words Clavis says and write your own; on that page, in that sheet, or everywhere.",
-"fr": "Appuyez sur n’importe quels mots de Clavis et écrivez les vôtres ; sur cette page, dans cette feuille, ou partout.",
+"en": "Press a line to see why, and what to do.",
+"fr": "Appuyez sur une ligne pour voir pourquoi, et quoi faire.",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Peze nenpòt mo Clavis di epi ekri pa w; sou paj sa a, nan fèy sa a, oswa toupatou."
+"ht": "Peze yon liy pou wè poukisa, ak kisa pou fè."
 },
 {
-"en": "Press any words to rewrite them",
-"fr": "Appuyez sur des mots pour les réécrire",
+"en": "Press any words in Clavis to rewrite them. Esc, or Done, to stop.",
+"fr": "Appuyez sur n’importe quels mots de Clavis pour les réécrire. Échap, ou Terminé, pour arrêter.",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Peze kèk mo pou reekri yo"
+"ht": "Peze nenpòt mo nan Clavis pou reekri yo. Esc, oswa Fini, pou sispann."
+},
+{
+"en": "Press Edit words on the page: Clavis stands beside the studio, and any words you press open here to be rewritten, in that place or everywhere. Or find them below, across every room.",
+"fr": "Appuyez sur Modifier les mots sur la page : Clavis se tient à côté de l’atelier, et les mots sur lesquels vous appuyez s’ouvrent pour être réécrits, à cet endroit ou partout. Ou trouvez-les ci-dessous, dans toutes les salles.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Peze Chanje mo sou paj la: Clavis kanpe bò kote atelye a, e mo ou peze yo louvri pou reekri, kote yo ye a oswa toupatou. Oswa jwenn yo anba a, nan tout sal yo."
 },
 {
 "en": "Press Keep on a result and it will be found here, with or without a connection.",
@@ -7200,6 +8244,24 @@
 "bare": true
 },
 {
+"en": "ran ",
+"fr": "a tourné ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "te mache "
+},
+{
+"en": "Read",
+"fr": "Lire",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Li"
+},
+{
 "en": "Read here",
 "fr": "Lire ici",
 "where": [
@@ -7217,6 +8279,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Read it from a file…",
+"fr": "La lire depuis un fichier…",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Li l nan yon fichye…"
 },
 {
 "en": "Read it in Kreyòl",
@@ -7284,6 +8355,15 @@
 "ht": "pare pwochen fwa li louvri"
 },
 {
+"en": "Ready looks",
+"fr": "Apparences prêtes",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Aparans ki pare"
+},
+{
 "en": "Ready to ask",
 "fr": "Prêt à demander",
 "where": [
@@ -7291,6 +8371,15 @@
 ],
 "kind": "line",
 "ht": "Pare pou mande"
+},
+{
+"en": "Ready to send to Clavis’s author. Nothing leaves this device unless you send it.",
+"fr": "Prêt à envoyer à l’auteur de Clavis. Rien ne quitte cet appareil si vous ne l’envoyez pas.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Pare pou voye bay otè Clavis la. Anyen pa kite aparèy sa a si ou pa voye l."
 },
 {
 "en": "Redo",
@@ -7350,10 +8439,12 @@
 "en": "Remove",
 "fr": "Retirer",
 "where": [
-"ui2.js"
+"ui2.js",
+"studio.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Retire"
 },
 {
 "en": "Remove this fare",
@@ -7372,6 +8463,42 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Removed the page “",
+"fr": "Retiré la page « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Retire paj “"
+},
+{
+"en": "Removed the script “",
+"fr": "Retiré le script « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Retire script “"
+},
+{
+"en": "Removed the section “",
+"fr": "Retiré la section « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Retire seksyon “"
+},
+{
+"en": "Removed the style “",
+"fr": "Retiré le style « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Retire stil “"
 },
 {
 "en": "Research articles",
@@ -7401,13 +8528,22 @@
 "ht": "Retabli tout"
 },
 {
-"en": "Reset all? Press again",
-"fr": "Tout rétablir ? Appuyez encore",
+"en": "Reset all of the studio’s changes?",
+"fr": "Rétablir tous les changements de l’atelier ?",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Retabli tout? Peze ankò"
+"ht": "Retabli tout chanjman atelye a?"
+},
+{
+"en": "Reset all: Clavis as it was built",
+"fr": "Tout rétablir : Clavis tel qu’il a été construit",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Retabli tout: Clavis jan li te fèt la"
 },
 {
 "en": "Resize",
@@ -7435,6 +8571,15 @@
 ],
 "kind": "line",
 "ht": "Retabli"
+},
+{
+"en": "Restore the original",
+"fr": "Rétablir l’original",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Retabli orijinal la"
 },
 {
 "en": "Restored as built.",
@@ -7538,24 +8683,6 @@
 "ht": "Reekri"
 },
 {
-"en": "rewrite",
-"fr": "réécriture",
-"where": [
-"studio.js"
-],
-"kind": "word",
-"bare": true
-},
-{
-"en": "Rewrite everywhere",
-"fr": "Réécrire partout",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": "Reekri toupatou"
-},
-{
 "en": "Rewrite these words",
 "fr": "Réécrire ces mots",
 "where": [
@@ -7565,13 +8692,13 @@
 "ht": "Reekri mo sa yo"
 },
 {
-"en": "rewrites",
-"fr": "réécritures",
+"en": "Rewrite words",
+"fr": "Réécrire des mots",
 "where": [
 "studio.js"
 ],
-"kind": "word",
-"bare": true
+"kind": "line",
+"ht": "Reekri mo"
 },
 {
 "en": "Rewritten: ",
@@ -7595,10 +8722,20 @@
 "en": "Rooms",
 "fr": "Salles",
 "where": [
-"ui.js"
+"ui.js",
+"studio.js"
 ],
 "kind": "line",
 "ht": "Sal yo"
+},
+{
+"en": "Rooms hidden from the Menu and the bar (Display, Home and the Author Studio always stay):",
+"fr": "Salles cachées du Menu et de la barre (Affichage, Accueil et l’atelier de l’auteur restent toujours) :",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Sal ki kache nan Meni an ak ba a (Afichaj, Akèy ak Atelye otè a toujou rete):"
 },
 {
 "en": "Roomy",
@@ -7617,6 +8754,24 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Run it now",
+"fr": "Le lancer maintenant",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Lanse l kounye a"
+},
+{
+"en": "runs as Clavis starts",
+"fr": "tourne au démarrage de Clavis",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "mache lè Clavis demare"
 },
 {
 "en": "Safe search",
@@ -7649,21 +8804,19 @@
 "en": "Save",
 "fr": "Enregistrer",
 "where": [
-"ui2.js",
-"studio.js"
+"ui2.js"
 ],
 "kind": "line",
-"bare": true,
-"ht": "Anrejistre"
+"bare": true
 },
 {
-"en": "Save as a file",
-"fr": "Enregistrer dans un fichier",
+"en": "Save it as a file",
+"fr": "L’enregistrer dans un fichier",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Anrejistre nan yon fichye"
+"ht": "Anrejistre l nan yon fichye"
 },
 {
 "en": "Save the report (below) and keep it with the build number; most errors are harmless once the page is drawn again.",
@@ -7848,6 +9001,16 @@
 "ht": "Scriba: pale, li ekri"
 },
 {
+"en": "script",
+"fr": "script",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "script",
+"bare": true
+},
+{
 "en": "script error",
 "fr": "erreur de script",
 "where": [
@@ -7864,6 +9027,33 @@
 ],
 "kind": "word",
 "bare": true
+},
+{
+"en": "Scripts",
+"fr": "Scripts",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Script"
+},
+{
+"en": "scripts",
+"fr": "scripts",
+"where": [
+"studio.js"
+],
+"kind": "word",
+"bare": true
+},
+{
+"en": "Scripts run at the next start, in the order listed; Run it now runs one at once. A change a script makes to the page lasts until Clavis starts again.",
+"fr": "Les scripts tournent au prochain démarrage, dans l’ordre de la liste ; Le lancer maintenant en lance un tout de suite. Ce qu’un script change à la page dure jusqu’au prochain démarrage.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Script yo mache nan pwochen demaraj la, nan lòd lis la; Lanse l kounye a fè youn mache touswit. Sa yon script chanje sou paj la dire jiskaske Clavis demare ankò."
 },
 {
 "en": "Sealed with AES-256-GCM under a 256-bit key held only in memory; your password is stretched with PBKDF2-SHA-256 (",
@@ -7995,6 +9185,34 @@
 "bare": true
 },
 {
+"en": "section",
+"fr": "section",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "seksyon",
+"bare": true
+},
+{
+"en": "Sections",
+"fr": "Sections",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Seksyon"
+},
+{
+"en": "sections",
+"fr": "sections",
+"where": [
+"studio.js"
+],
+"kind": "word",
+"bare": true
+},
+{
 "en": "seen ",
 "fr": "vu ",
 "where": [
@@ -8058,6 +9276,15 @@
 "ht": "Voye bay Tabula."
 },
 {
+"en": "Sent with it",
+"fr": "Envoyé avec",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Voye avè l"
+},
+{
 "en": "Sessions before a long break",
 "fr": "Séances avant une longue pause",
 "where": [
@@ -8065,6 +9292,24 @@
 ],
 "kind": "line",
 "ht": "Seyans anvan yon gwo poz"
+},
+{
+"en": "Set ",
+"fr": "Choisi ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Chwazi "
+},
+{
+"en": "Set aside Home’s folder “",
+"fr": "Mis de côté le dossier de l’Accueil « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Mete sou kote dosye Akèy “"
 },
 {
 "en": "Set up, still filling",
@@ -8148,6 +9393,15 @@
 "bare": true
 },
 {
+"en": "Show ",
+"fr": "Montrer ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Montre "
+},
+{
 "en": "Show a small picture where a source gives one",
 "fr": "Montrer une petite image quand la source en donne une",
 "where": [
@@ -8227,6 +9481,24 @@
 ],
 "kind": "line",
 "ht": "Montre nòt sa a"
+},
+{
+"en": "Showed ",
+"fr": "Montré ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Montre "
+},
+{
+"en": "Shown",
+"fr": "Montrée",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Parèt"
 },
 {
 "en": "Sign out",
@@ -8373,6 +9645,15 @@
 "bare": true
 },
 {
+"en": "Soft",
+"fr": "Douce",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Dous"
+},
+{
 "en": "some answers kept from ",
 "fr": "des réponses gardées de ",
 "where": [
@@ -8400,13 +9681,13 @@
 "ht": "Yon bagay nan Clavis mal pase pandan ou t ap sèvi ak li; chak grenn nan lis anba a, anba Sa ki mal pase, ak kote sa te rive."
 },
 {
-"en": "Something is wrong: open the lines marked ✕.",
-"fr": "Quelque chose ne va pas : ouvrez les lignes marquées ✕.",
+"en": "Something is wrong: open the lines marked wrong. ",
+"fr": "Quelque chose ne va pas : ouvrez les lignes marquées ne va pas. ",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Gen yon bagay ki pa bon: louvri liy ki make ✕ yo."
+"ht": "Gen yon bagay ki pa bon: louvri liy ki make pa bon yo. "
 },
 {
 "en": "source",
@@ -8508,6 +9789,33 @@
 "bare": true
 },
 {
+"en": "Start with your layers again",
+"fr": "Redémarrer avec vos ajouts",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Demare ak ajou ou yo ankò"
+},
+{
+"en": "Start without your layers",
+"fr": "Démarrer sans vos ajouts",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Demare san ajou ou yo"
+},
+{
+"en": "Starts Clavis again",
+"fr": "Redémarre Clavis",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Demare Clavis ankò"
+},
+{
 "en": "Status",
 "fr": "Statut",
 "where": [
@@ -8599,13 +9907,13 @@
 "bare": true
 },
 {
-"en": "Stop editing words",
-"fr": "Arrêter de modifier les mots",
+"en": "stopped with an error: ",
+"fr": "arrêté par une erreur : ",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Sispann chanje mo"
+"ht": "kanpe ak yon erè: "
 },
 {
 "en": "Storage",
@@ -8662,6 +9970,15 @@
 "bare": true
 },
 {
+"en": "Straight to the page",
+"fr": "Directement sur la page",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Dirèk sou paj la"
+},
+{
 "en": "Strikethrough",
 "fr": "Barré",
 "where": [
@@ -8669,6 +9986,43 @@
 ],
 "kind": "line",
 "ht": "Bare"
+},
+{
+"en": "Studio",
+"fr": "Atelier",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Atelye"
+},
+{
+"en": "style",
+"fr": "style",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "stil",
+"bare": true
+},
+{
+"en": "Styles",
+"fr": "Styles",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Stil"
+},
+{
+"en": "styles",
+"fr": "styles",
+"where": [
+"studio.js"
+],
+"kind": "word",
+"bare": true
 },
 {
 "en": "submitted (preprint)",
@@ -8789,6 +10143,24 @@
 "ht": "Fichye sa a pa Atelye otè a ki fè l."
 },
 {
+"en": "The accent colour",
+"fr": "La couleur d’accent",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Koulè aksan an"
+},
+{
+"en": "The accent’s lighter shade is made from it for the night. Day and night, their palettes and the text’s size stay in Display.",
+"fr": "La teinte plus claire de l’accent en est tirée pour la nuit. Le jour, la nuit, leurs palettes et la taille du texte restent dans Affichage.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Nyans pi klè aksan an fèt avè l pou lannwit. Jou, lannwit, palèt yo ak gwosè tèks la rete nan Afichaj."
+},
+{
 "en": "The address must start with https://",
 "fr": "L’adresse doit commencer par https://",
 "where": [
@@ -8834,13 +10206,13 @@
 "ht": "Non aplikasyon an"
 },
 {
-"en": "The app’s own name, and the name of each room.",
-"fr": "Le nom de l’app, et celui de chaque salle.",
+"en": "The Author Studio: change Clavis’s words, names, Menu and look",
+"fr": "L’atelier de l’auteur : changer les mots, les noms, le Menu et l’apparence de Clavis",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Non aplikasyon an, ak non chak sal."
+"ht": "Atelye otè a: chanje mo, non, Meni ak aparans Clavis"
 },
 {
 "en": "The browser may clear what Clavis keeps when the device runs short of room.",
@@ -8877,15 +10249,6 @@
 ],
 "kind": "line",
 "ht": "Kote ki pi bon mache pou w vole soti isit la"
-},
-{
-"en": "the checks",
-"fr": "les contrôles",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": "tès yo"
 },
 {
 "en": "The checks",
@@ -8942,6 +10305,15 @@
 "ht": "Koulè paj la lajounen. Ivwa se yon blan pwòp ki gen yon ti chalè, Pèl se yon blan ki pi fre. Ni youn ni lòt pa gen koulè tan; onis la, lò a ak so a rete menm jan."
 },
 {
+"en": "The colour that runs through Clavis, its gold thread, the letters it writes in, and how deep its keys stand. Everything changes at once, behind the studio.",
+"fr": "La couleur qui court dans Clavis, son fil d’or, les lettres dans lesquelles il écrit, et la profondeur de ses touches. Tout change aussitôt, derrière l’atelier.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Koulè ki travèse Clavis, fil lò li, lèt li ekri ak yo, ak jan bouton li yo fon. Tout chanje touswit, dèyè atelye a."
+},
+{
 "en": "The colour woven through the day. Wisteria, a light lilac with a breath of rose, is Clavis's own: the keys' edges, the tabs, the small capitals and the results' titles are tuned to it. Gilt is white and gold alone; Lapis and Lavender are the other pastels.",
 "fr": "La couleur tissée dans le jour. Glycine, un lilas clair avec un souffle de rose, est celle de Clavis : le bord des touches, les onglets, les petites capitales et les titres des résultats s’accordent à elle. Dorure est le blanc et l’or seuls ; Lapis et Lavande sont les autres pastels.",
 "where": [
@@ -8994,6 +10366,15 @@
 ],
 "kind": "line",
 "ht": "Jou w rezève a pa konte anpil: jou ki pi bon mache a te sèlman anviwon 1,3 a 1,4% mwens pase jou ki pi chè a (dimanch) an mwayèn."
+},
+{
+"en": "The depth of the keys",
+"fr": "La profondeur des touches",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Pwofondè bouton yo"
 },
 {
 "en": "The Desk’s apps",
@@ -9131,15 +10512,6 @@
 "ht": "Fichye a pa t ka anrejistre: "
 },
 {
-"en": "The file stays with you: Clavis sends nothing. Keep it with the build number, or hand it to whoever helps you.",
-"fr": "Le fichier reste avec vous : Clavis n’envoie rien. Gardez-le avec le numéro de version, ou donnez-le à qui vous aide.",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": "Fichye a rete avè w: Clavis pa voye anyen. Kenbe l ak nimewo vèsyon an, oswa bay moun k ap ede w la."
-},
-{
 "en": "The first 300 are shown; find narrows them.",
 "fr": "Les 300 premiers sont montrés ; la recherche les affine.",
 "where": [
@@ -9185,22 +10557,13 @@
 "bare": true
 },
 {
-"en": "The gold thread by day and by night, and the letters of the headings and the text.",
-"fr": "Le fil d’or le jour et la nuit, et les lettres des titres et du texte.",
+"en": "The full check not run yet",
+"fr": "Le contrôle complet pas encore lancé",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Fil lò a lajounen ak lannwit, ak lèt tit yo ak tèks la."
-},
-{
-"en": "The gold thread that runs through Clavis, by day and by night, and the letters of its headings and its text. Day and night, their palettes and the depth stay in Display; what you choose here changes at once, behind the studio, and As built brings back Clavis’s own.",
-"fr": "Le fil d’or qui court dans Clavis, le jour et la nuit, et les lettres de ses titres et de son texte. Le jour, la nuit, leurs palettes et la profondeur restent dans Affichage ; ce que vous choisissez ici change aussitôt, derrière l’atelier, et D’origine ramène ceux de Clavis.",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": "Fil lò ki travèse Clavis, lajounen ak lannwit, ak lèt tit li yo ak tèks li. Jou, lannwit, palèt yo ak pwofondè a rete nan Afichaj; sa ou chwazi isit la chanje touswit, dèyè atelye a, e Jan li te fèt la remete pa Clavis la."
+"ht": "Tès konplè a poko fèt"
 },
 {
 "en": "The gold thread, by day",
@@ -9291,13 +10654,13 @@
 "ht": "Rezèv la la men li poko gen anyen."
 },
 {
-"en": "the last ten errors",
-"fr": "les dix dernières erreurs",
+"en": "The last start stopped while your script “",
+"fr": "Le dernier démarrage s’est arrêté pendant que tournait votre script « ",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "dis dènye erè yo"
+"ht": "Dènye demaraj la te kanpe pandan script ou “"
 },
 {
 "en": "The last ten errors",
@@ -9345,13 +10708,13 @@
 "ht": "Lis fraz Clavis yo pa t ka louvri isit la."
 },
 {
-"en": "The look",
-"fr": "L’apparence",
+"en": "the look: ",
+"fr": "l’apparence : ",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Aparans lan"
+"ht": "aparans lan: "
 },
 {
 "en": "the Mac app",
@@ -9361,6 +10724,15 @@
 ],
 "kind": "line",
 "ht": "aplikasyon Mac la"
+},
+{
+"en": "the Menu: ",
+"fr": "le Menu : ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Meni an: "
 },
 {
 "en": "The microphone, for Scriba",
@@ -9408,6 +10780,33 @@
 "ht": "Rezèv san entènèt la"
 },
 {
+"en": "The order it was built with, every room shown",
+"fr": "L’ordre d’origine, chaque salle montrée",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Lòd li te fèt la, chak sal parèt"
+},
+{
+"en": "The order of its rooms in each group, and which of them the Menu and the bar show.",
+"fr": "L’ordre de ses salles dans chaque groupe, et celles que montrent le Menu et la barre.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Lòd sal li yo nan chak gwoup, ak kilès Meni an ak ba a montre."
+},
+{
+"en": "The order of the rooms in each of the Menu’s groups, and which of them the Menu and the bar show. Display, Home and the Author Studio always stay.",
+"fr": "L’ordre des salles dans chaque groupe du Menu, et celles que montrent le Menu et la barre. Affichage, Accueil et l’atelier de l’auteur restent toujours.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Lòd sal yo nan chak gwoup Meni an, ak kilès Meni an ak ba a montre. Afichaj, Akèy ak Atelye otè a toujou rete."
+},
+{
 "en": "The page came without some of the Desk’s apps.",
 "fr": "La page est arrivée sans certaines apps du Bureau.",
 "where": [
@@ -9444,6 +10843,15 @@
 "ht": "lektè a"
 },
 {
+"en": "The reader",
+"fr": "La liseuse",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Lektè a"
+},
+{
 "en": "The records did not answer: ",
 "fr": "Les notices n’ont pas répondu : ",
 "where": [
@@ -9460,6 +10868,15 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "The report of the checks",
+"fr": "Le rapport des contrôles",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Rapò tès yo"
 },
 {
 "en": "The rest stay under More…, one press away.",
@@ -9480,6 +10897,33 @@
 "ht": "rezilta yo"
 },
 {
+"en": "The results",
+"fr": "Les résultats",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Rezilta yo"
+},
+{
+"en": "The room behind the rooms. Every word Clavis says, its names, its Menu, its colour and letters, its checks, and your own pages, sections, scripts and styles are yours to change there; every change is kept, listed and undoable.",
+"fr": "La salle derrière les salles. Chaque mot que dit Clavis, ses noms, son Menu, sa couleur et ses lettres, ses contrôles, et vos propres pages, sections, scripts et styles sont à vous d’y changer ; chaque changement est gardé, listé et annulable.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Sal ki dèyè sal yo. Chak mo Clavis di, non li yo, Meni li, koulè li ak lèt li, tès li yo, ak pwòp paj, seksyon, script ak stil pa w, se ou ki ka chanje yo la; chak chanjman kenbe, nan lis, e ou ka anile l."
+},
+{
+"en": "the same as the text",
+"fr": "les mêmes que le texte",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "menm jan ak tèks la"
+},
+{
 "en": "The same styles as Inkwell, made by the same engine. Add to Fontes puts it in Clavis’s well of sources; BibTeX and RIS open in Inkwell and in any reference manager.",
 "fr": "Les mêmes styles qu’Inkwell, produits par le même moteur. Ajouter à Fontes la met dans le puits des sources de Clavis ; BibTeX et RIS s’ouvrent dans Inkwell et dans tout gestionnaire de références.",
 "where": [
@@ -9492,7 +10936,8 @@
 "en": "The search and your folders",
 "fr": "La recherche et vos dossiers",
 "where": [
-"ui.js"
+"ui.js",
+"studio.js"
 ],
 "kind": "line",
 "ht": "Rechèch la ak dosye ou yo"
@@ -9570,6 +11015,15 @@
 "ht": "Sous la refize oswa li pa reponn nan nèf segonn. Rechèch ki mande l montre repons lòt yo e yo di sa a pa louvri."
 },
 {
+"en": "The sources are asked once each, with a word of the studio’s own; it takes a few seconds.",
+"fr": "Les sources sont interrogées une fois chacune, avec un mot de l’atelier ; cela prend quelques secondes.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Yo mande chak sous yon fwa, ak yon mo pa atelye a; sa pran kèk segonn."
+},
+{
 "en": "The sources did not answer just now (they may be busy). Try again in a moment, or search elsewhere below.",
 "fr": "Les sources n’ont pas répondu (elles sont peut-être occupées). Réessayez dans un instant, ou cherchez ailleurs ci-dessous.",
 "where": [
@@ -9597,13 +11051,13 @@
 "ht": "Atelye a pa t ka kenbe chanjman sa a sou aparèy sa a."
 },
 {
-"en": "The studio’s changes, in one file: ",
-"fr": "Les changements de l’atelier, en un seul fichier : ",
+"en": "The studio’s changes and your layers, in one file: ",
+"fr": "Les changements de l’atelier et vos ajouts, en un seul fichier : ",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Chanjman atelye a, nan yon sèl fichye: "
+"ht": "Chanjman atelye a ak ajou ou yo, nan yon sèl fichye: "
 },
 {
 "en": "The studio’s rooms",
@@ -9660,6 +11114,15 @@
 "bare": true
 },
 {
+"en": "The way it looks",
+"fr": "Son apparence",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Jan li parèt"
+},
+{
 "en": "The website’s copy of Clavis keeps itself here so it opens with no connection; a new build replaces it as soon as it is published.",
 "fr": "La copie web de Clavis se garde ici pour s’ouvrir sans connexion ; une nouvelle version la remplace dès sa publication.",
 "where": [
@@ -9690,7 +11153,8 @@
 "en": "The well of sources: cite, sort and export",
 "fr": "Le puits des sources : citer, trier, exporter",
 "where": [
-"ui.js"
+"ui.js",
+"studio.js"
 ],
 "kind": "line",
 "ht": "Pi sous yo: site, klase, ekspòte"
@@ -9703,6 +11167,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "The whole studio",
+"fr": "Tout l’atelier",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Tout atelye a"
 },
 {
 "en": "The whole, on a gauge",
@@ -9730,6 +11203,15 @@
 ],
 "kind": "line",
 "ht": "aplikasyon Windows la"
+},
+{
+"en": "The words it says",
+"fr": "Les mots qu’il dit",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Mo li di yo"
 },
 {
 "en": "Their works",
@@ -9967,15 +11449,6 @@
 "ht": "Aparèy sa a"
 },
 {
-"en": "this device",
-"fr": "cet appareil",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": "aparèy sa a"
-},
-{
 "en": "This device has a connection. Clavis asks only the sources you choose, only when you search, and sends nothing about you.",
 "fr": "Cet appareil est connecté. Clavis n’interroge que les sources que vous choisissez, seulement quand vous cherchez, et n’envoie rien sur vous.",
 "where": [
@@ -10031,6 +11504,15 @@
 "ht": "Aparèy sa a pa t ka kenbe nòt la (espas li ka plen)."
 },
 {
+"en": "This device: the window, the language, the browser",
+"fr": "Cet appareil : la fenêtre, la langue, le navigateur",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Aparèy sa a: fenèt la, lang lan, navigatè a"
+},
+{
 "en": "this device’s sans-serif",
 "fr": "le sans-empattement de cet appareil",
 "where": [
@@ -10075,6 +11557,15 @@
 "ht": "Nòt sa a vid: poko gen anyen pou kenbe."
 },
 {
+"en": "This page is turned off, in the Author Studio’s Additions.",
+"fr": "Cette page est désactivée, dans les Ajouts de l’atelier de l’auteur.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Paj sa a etenn, nan Ajou Atelye otè a."
+},
+{
 "en": "This search",
 "fr": "Cette recherche",
 "where": [
@@ -10083,6 +11574,42 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "This start is without them",
+"fr": "Ce démarrage est sans eux",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Demaraj sa a san yo"
+},
+{
+"en": "this start is without them",
+"fr": "ce démarrage est sans eux",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "demaraj sa a san yo"
+},
+{
+"en": "This start is without your layers, as you asked.",
+"fr": "Ce démarrage est sans vos ajouts, comme vous l’avez demandé.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Demaraj sa a san ajou ou yo, jan ou te mande a."
+},
+{
+"en": "This start is without your layers: the last start stopped while your script “",
+"fr": "Ce démarrage est sans vos ajouts : le dernier s’est arrêté pendant que tournait votre script « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Demaraj sa a san ajou ou yo: dènye a te kanpe pandan script ou “"
 },
 {
 "en": "This window cannot reach a microphone (not a secure page, or the web view is too old).",
@@ -10275,13 +11802,14 @@
 "ht": "Rapò depanaj"
 },
 {
-"en": "Troubleshoot, words, names and the look: Clavis as you want it",
-"fr": "Dépannage, mots, noms et apparence : Clavis comme vous le voulez",
+"en": "Troubleshoot, words, names, the Menu, the look and your own additions",
+"fr": "Dépannage, mots, noms, le Menu, l’apparence et vos propres ajouts",
 "where": [
-"ui.js"
+"ui.js",
+"studio.js"
 ],
 "kind": "line",
-"ht": "Depanaj, mo, non ak aparans: Clavis jan ou vle l"
+"ht": "Depanaj, mo, non, Meni an, aparans lan ak pwòp ajou pa w"
 },
 {
 "en": "Try again",
@@ -10347,6 +11875,24 @@
 "ht": "madi"
 },
 {
+"en": "Turn off",
+"fr": "Désactiver",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Etenn"
+},
+{
+"en": "Turn on",
+"fr": "Activer",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Limen"
+},
+{
 "en": "Turn protection off…",
 "fr": "Désactiver la protection…",
 "where": [
@@ -10354,6 +11900,78 @@
 ],
 "kind": "line",
 "ht": "Retire pwoteksyon an…"
+},
+{
+"en": "Turned off the page “",
+"fr": "Désactivé la page « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Etenn paj “"
+},
+{
+"en": "Turned off the script “",
+"fr": "Désactivé le script « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Etenn script “"
+},
+{
+"en": "Turned off the section “",
+"fr": "Désactivé la section « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Etenn seksyon “"
+},
+{
+"en": "Turned off the style “",
+"fr": "Désactivé le style « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Etenn stil “"
+},
+{
+"en": "Turned on the page “",
+"fr": "Activé la page « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Limen paj “"
+},
+{
+"en": "Turned on the script “",
+"fr": "Activé le script « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Limen script “"
+},
+{
+"en": "Turned on the section “",
+"fr": "Activé la section « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Limen seksyon “"
+},
+{
+"en": "Turned on the style “",
+"fr": "Activé le style « ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Limen stil “"
 },
 {
 "en": "Turning them off makes the results page quieter.",
@@ -10448,15 +12066,6 @@
 "ht": "Anile"
 },
 {
-"en": "Undo something",
-"fr": "Annuler quelque chose",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": "Anile yon bagay"
-},
-{
 "en": "Undo the last change",
 "fr": "Annuler le dernier changement",
 "where": [
@@ -10537,6 +12146,24 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "up",
+"fr": "vers le haut",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "anwo"
+},
+{
+"en": "Up",
+"fr": "Monter",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Monte"
 },
 {
 "en": "Update the browser or the system, or use the Mac, Windows, tablet or iPhone app.",
@@ -10638,19 +12265,20 @@
 "ht": "mèkredi"
 },
 {
-"en": "What are you changing? Each door opens the room that changes it. Everything here is kept on this device, undoable, and leaves alone what is yours: what you type and keep, your notes and thoughts, your library and history, the results and the sources’ words.",
-"fr": "Que changez-vous ? Chaque porte ouvre la salle qui le change. Tout ici est gardé sur cet appareil, annulable, et laisse ce qui est à vous : ce que vous tapez et gardez, vos notes et pensées, votre bibliothèque et votre historique, les résultats et les mots des sources.",
+"en": "What are you changing",
+"fr": "Que changez-vous",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Kisa w ap chanje? Chak pòt louvri sal ki chanje l la. Tout bagay isit la kenbe sou aparèy sa a, ou ka anile l, epi li pa touche sa ki pou ou: sa ou tape ak sa ou kenbe, nòt ou ak panse ou, bibliyotèk ou ak istwa ou, rezilta yo ak mo sous yo."
+"ht": "Kisa w ap chanje"
 },
 {
 "en": "What are you looking for?",
 "fr": "Que cherchez-vous ?",
 "where": [
-"ui.js"
+"ui.js",
+"studio.js"
 ],
 "kind": "line",
 "ht": "Kisa w ap chèche?"
@@ -10659,28 +12287,29 @@
 "en": "What does the scholarship say?",
 "fr": "Que dit la recherche ?",
 "where": [
-"ui.js"
+"ui.js",
+"studio.js"
 ],
 "kind": "line",
 "ht": "Kisa rechèch yo di?"
 },
 {
-"en": "what happened, and what you were doing",
-"fr": "ce qui s’est passé, et ce que vous faisiez",
+"en": "What happened, in my own words:",
+"fr": "Ce qui s’est passé, avec mes mots :",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "sa k te pase, ak sa ou t ap fè"
+"ht": "Sa k te pase, ak pwòp mo pa m:"
 },
 {
-"en": "What happened, in your own words",
-"fr": "Ce qui s’est passé, avec vos mots",
+"en": "What happened?",
+"fr": "Que s’est-il passé ?",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Sa k te pase, ak pwòp mo pa w"
+"ht": "Kisa k te pase?"
 },
 {
 "en": "What is kept under these names is damaged and is no longer read.",
@@ -10708,6 +12337,24 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "What the studio changed",
+"fr": "Ce que l’atelier a changé",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Sa atelye a chanje"
+},
+{
+"en": "What the studio changed, and your layers",
+"fr": "Ce que l’atelier a changé, et vos ajouts",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Sa atelye a chanje, ak ajou ou yo"
 },
 {
 "en": "What this device keeps, and how to take it with you or let it go.",
@@ -10773,6 +12420,15 @@
 "kind": "panel"
 },
 {
+"en": "Where",
+"fr": "Où",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Ki kote"
+},
+{
 "en": "Where it can be read",
 "fr": "Où le lire",
 "where": [
@@ -10782,13 +12438,13 @@
 "bare": true
 },
 {
-"en": "Where the new words stand",
-"fr": "Où se tiennent les nouveaux mots",
+"en": "Where to begin: choose what you are changing, and the Editor hands you the room that changes it.",
+"fr": "Par où commencer : choisissez ce que vous changez, et l’éditeur vous donne la salle qui le change.",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Ki kote nouvo mo yo kanpe"
+"ht": "Kote pou kòmanse: chwazi sa w ap chanje, e Editè a ba ou sal ki chanje l la."
 },
 {
 "en": "Where you are",
@@ -10829,7 +12485,8 @@
 "en": "Who made it, and its build",
 "fr": "Qui l’a fait, et sa version",
 "where": [
-"ui.js"
+"ui.js",
+"studio.js"
 ],
 "kind": "line",
 "ht": "Ki moun ki fè l, ak vèsyon li"
@@ -10853,13 +12510,13 @@
 "bare": true
 },
 {
-"en": "Whole window",
-"fr": "Toute la fenêtre",
+"en": "Why",
+"fr": "Pourquoi",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Tout fenèt la"
+"ht": "Poukisa"
 },
 {
 "en": "Why these results?",
@@ -10869,15 +12526,6 @@
 ],
 "kind": "line",
 "bare": true
-},
-{
-"en": "Why: ",
-"fr": "Pourquoi : ",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": "Poukisa: "
 },
 {
 "en": "Wikipedia has no article by that name.",
@@ -10907,15 +12555,6 @@
 "ht": "Glisin"
 },
 {
-"en": "With ",
-"fr": "Avec ",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": "Avèk "
-},
-{
 "en": "With a connection it opens here; press Keep and it will open with none.",
 "fr": "Avec une connexion, il s’ouvre ici ; appuyez sur Garder et il s’ouvrira sans.",
 "where": [
@@ -10943,6 +12582,24 @@
 "ht": "Avèk yon koneksyon, bibliyotèk, istwa, nòt, sous ak reglaj ou yo sele sou aparèy sa a ak AES-256-GCM, louvri sèlman ak modpas ou oswa fraz rekiperasyon dis mo ou, jan Ingenium sele biwo li."
 },
 {
+"en": "word or name",
+"fr": "mot ou nom",
+"where": [
+"studio.js"
+],
+"kind": "word",
+"bare": true
+},
+{
+"en": "word rewritten",
+"fr": "mot réécrit",
+"where": [
+"studio.js"
+],
+"kind": "word",
+"bare": true
+},
+{
 "en": "WordNet 3.0 (Princeton University) for the dictionary; SCOWL (Kevin Atkinson) for spelling; citeproc-js (Frank Bennett) and the Citation Style Language styles for citations; PDF.js (Mozilla) for reading PDF files; the fonts Cormorant, Cinzel, Inter and Atkinson Hyperlegible (SIL Open Font Licence). Their licences are in the vendor and fonts folders.",
 "fr": "WordNet 3.0 (Université de Princeton) pour le dictionnaire ; SCOWL (Kevin Atkinson) pour l’orthographe ; citeproc-js (Frank Bennett) et les styles Citation Style Language pour les citations ; PDF.js (Mozilla) pour lire les PDF ; les polices Cormorant, Cinzel, Inter et Atkinson Hyperlegible (licence SIL Open Font). Leurs licences sont dans les dossiers vendor et fonts.",
 "where": [
@@ -10961,6 +12618,15 @@
 "ht": "Mo"
 },
 {
+"en": "words and names",
+"fr": "mots et noms",
+"where": [
+"studio.js"
+],
+"kind": "word",
+"bare": true
+},
+{
 "en": "Words of a field or a key",
 "fr": "Mots d’un champ ou d’une touche",
 "where": [
@@ -10970,13 +12636,22 @@
 "ht": "Mo yon chan oswa yon bouton"
 },
 {
-"en": "Words on a page",
-"fr": "Les mots d’une page",
+"en": "words rewritten",
+"fr": "mots réécrits",
+"where": [
+"studio.js"
+],
+"kind": "word",
+"bare": true
+},
+{
+"en": "Words to find, for example: Take a topic offline",
+"fr": "Des mots à trouver, par exemple : Emporter un sujet hors ligne",
 "where": [
 "studio.js"
 ],
 "kind": "line",
-"ht": "Mo sou yon paj"
+"ht": "Mo pou jwenn, pa egzanp: Pran yon sijè san entènèt"
 },
 {
 "en": "work",
@@ -11034,6 +12709,24 @@
 "bare": true
 },
 {
+"en": "Worth a look",
+"fr": "À regarder",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Merite yon gade"
+},
+{
+"en": "worth a look",
+"fr": "à regarder",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "merite yon gade"
+},
+{
 "en": "Write a note…",
 "fr": "Écrire une note…",
 "where": [
@@ -11061,6 +12754,51 @@
 "ht": "Ekri nouvo mo yo anvan."
 },
 {
+"en": "Write the page, or read it from a file.",
+"fr": "Écrivez la page, ou lisez-la depuis un fichier.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Ekri paj la, oswa li l nan yon fichye."
+},
+{
+"en": "Write the script.",
+"fr": "Écrivez le script.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Ekri script la."
+},
+{
+"en": "Write the style.",
+"fr": "Écrivez le style.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Ekri stil la."
+},
+{
+"en": "Write what happened first, in your own words.",
+"fr": "Écrivez d’abord ce qui s’est passé, avec vos mots.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Ekri sa k te pase a anvan, ak pwòp mo pa w."
+},
+{
+"en": "Write what the section says.",
+"fr": "Écrivez ce que dit la section.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Ekri sa seksyon an di."
+},
+{
 "en": "Write: documents, notes, footnotes, Word and PDF",
 "fr": "Écrire : documents, notes, notes de bas de page, Word et PDF",
 "where": [
@@ -11079,6 +12817,24 @@
 "ht": "Ekri epi li ankò"
 },
 {
+"en": "written text",
+"fr": "texte écrit",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "tèks ekri"
+},
+{
+"en": "Written text (Markdown)",
+"fr": "Texte écrit (Markdown)",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Tèks ekri (Markdown)"
+},
+{
 "en": "Wrong",
 "fr": "Ne va pas",
 "where": [
@@ -11095,6 +12851,15 @@
 ],
 "kind": "line",
 "ht": "PA BON"
+},
+{
+"en": "wrong",
+"fr": "ne va pas",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "pa bon"
 },
 {
 "en": "Years",
@@ -11158,6 +12923,15 @@
 "ht": "Ou nan peryòd kote pri yo te pi ba an mwayèn: yon bon moman pou konpare epi rezève."
 },
 {
+"en": "You asked Clavis to start without your layers.",
+"fr": "Vous avez demandé à Clavis de démarrer sans vos ajouts.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Ou te mande Clavis demare san ajou ou yo."
+},
+{
 "en": "You came for:",
 "fr": "Vous cherchiez :",
 "where": [
@@ -11176,15 +12950,6 @@
 ],
 "kind": "line",
 "bare": true
-},
-{
-"en": "Your choices stay on this device, in the studio’s file when you export it, and every one is in the Change log with its Undo.",
-"fr": "Vos choix restent sur cet appareil, dans le fichier de l’atelier quand vous l’exportez, et chacun est dans le journal avec son Annuler.",
-"where": [
-"studio.js"
-],
-"kind": "line",
-"ht": "Chwa ou yo rete sou aparèy sa a, nan fichye atelye a lè ou ekspòte l, e chak grenn nan Jounal la ak Anile li."
 },
 {
 "en": "Your data",
@@ -11230,6 +12995,33 @@
 ],
 "kind": "line",
 "ht": "Dènye kopi ou anrejistre"
+},
+{
+"en": "Your layers",
+"fr": "Vos couches",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Kouch ou yo"
+},
+{
+"en": "Your layers can be set aside at once: Start without your layers, in Additions. A start that stops while one of your scripts runs is followed by one without them, and Clavis says which.",
+"fr": "Vos ajouts peuvent être mis de côté d’un coup : Démarrer sans vos ajouts, dans Ajouts. Un démarrage qui s’arrête pendant qu’un de vos scripts tourne est suivi d’un démarrage sans eux, et Clavis dit lequel.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Ou ka mete tout ajou ou yo sou kote yon sèl kou: Demare san ajou ou yo, nan Ajou. Yon demaraj ki kanpe pandan youn nan script ou yo ap mache gen yon lòt san yo apre l, e Clavis di kilès."
+},
+{
+"en": "Your layers could not be kept on this device: it may be full.",
+"fr": "Vos ajouts n’ont pas pu être gardés sur cet appareil : il est peut-être plein.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Ajou ou yo pa t ka kenbe sou aparèy sa a: li ka plen."
 },
 {
 "en": "your library",
@@ -11299,6 +13091,24 @@
 "bare": true
 },
 {
+"en": "Your own additions, loaded as Clavis starts on this device. Nothing in the built Clavis is changed: turn one off, or start without them all, and Clavis is as it was built.",
+"fr": "Vos propres ajouts, chargés au démarrage de Clavis sur cet appareil. Rien du Clavis d’origine n’est changé : désactivez-en un, ou démarrez sans eux, et Clavis est tel qu’il a été construit.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Pwòp ajou pa w, ki chaje lè Clavis demare sou aparèy sa a. Anyen nan Clavis jan li te fèt la pa chanje: etenn youn, oswa demare san yo tout, e Clavis jan li te fèt la."
+},
+{
+"en": "Your own additions, loaded as Clavis starts on this device; nothing in the built Clavis is changed.",
+"fr": "Vos propres ajouts, chargés au démarrage de Clavis sur cet appareil ; rien du Clavis d’origine n’est changé.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Pwòp ajou pa w, ki chaje lè Clavis demare sou aparèy sa a; anyen nan Clavis jan li te fèt la pa chanje."
+},
+{
 "en": "Your own documents, read into the index: text, Markdown, web pages and PDF.",
 "fr": "Vos propres documents, lus dans l’index : texte, Markdown, pages web et PDF.",
 "where": [
@@ -11306,6 +13116,42 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Your own layers: pages, sections, scripts and styles of your own, and Home’s folders set aside. The checks and the errors are in Troubleshoot.",
+"fr": "Vos propres couches : vos pages, sections, scripts et styles, et les dossiers de l’Accueil mis de côté. Les contrôles et les erreurs sont dans Dépannage.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Pwòp kouch pa w: paj, seksyon, script ak stil pa w, ak dosye Akèy yo ou mete sou kote. Tès yo ak erè yo nan Depanaj."
+},
+{
+"en": "Your own pages, sections, scripts and styles, and Home’s folders set aside; its checks and its errors are in Troubleshoot.",
+"fr": "Vos propres pages, sections, scripts et styles, et les dossiers de l’Accueil mis de côté ; ses contrôles et ses erreurs sont dans Dépannage.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Pwòp paj, seksyon, script ak stil pa w, ak dosye Akèy yo sou kote; tès li yo ak erè li yo nan Depanaj."
+},
+{
+"en": "Your page",
+"fr": "Votre page",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Paj ou"
+},
+{
+"en": "Your pages",
+"fr": "Vos pages",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Paj ou yo"
 },
 {
 "en": "Your recent searches appear here (History can be paused in Display).",
@@ -11324,6 +13170,15 @@
 ],
 "kind": "line",
 "ht": "Wout ou yo"
+},
+{
+"en": "your script ",
+"fr": "votre script ",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "script ou "
 },
 {
 "en": "Your settings, notes, sources, studio and the apps’ work all read back.",
@@ -11422,6 +13277,33 @@
 ],
 "kind": "line",
 "ht": "”"
+},
+{
+"en": "” ran, so Clavis started without your layers.",
+"fr": " », alors Clavis a démarré sans vos ajouts.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "” t ap mache, kidonk Clavis demare san ajou ou yo."
+},
+{
+"en": "” ran. Look at it below, then start with your layers again.",
+"fr": " ». Regardez-le ci-dessous, puis redémarrez avec vos ajouts.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "” t ap mache. Gade l anba a, epi demare ak ajou ou yo ankò."
+},
+{
+"en": "” ran. Look at it in the Author Studio, Additions.",
+"fr": " ». Regardez-le dans l’atelier de l’auteur, Ajouts.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "” t ap mache. Gade l nan Atelye otè a, Ajou."
 },
 {
 "en": "”.",

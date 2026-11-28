@@ -425,8 +425,55 @@ STATE
     page, Tuck it away, Send to Tabula, To your library, Copy, Delete).
   Tests: t_schedae 20/20 (new), t_smoke 184/184 (the approved papers), t_nav 13/13, t_auto 15/15, t_scholar 22/22, t_fontes 17/17,
   t_studio 39/39, t_desk 23/23, t_lock 42/42, t_lang all passed.
-  NEXT, her words (28 November): "The Author Studio looks a little off right now, I want full parity with Ingenium, do not take any
-  shortcuts please"; then the logo, weighted and 3D like the family's.
+  (Build 136 below answers it.)
+- Build 136 (28 November), my words (28 November): "The Author Studio looks a little off right now, I want full parity with Ingenium, do
+  not take any shortcuts please." THE AUTHOR STUDIO (src/studio.js, its block in src/clavis.css), rebuilt as Ingenium's is, part for part,
+  read from Ingenium's own modules (r236 the studio and its measures, r329 Troubleshoot and the rail I approved there, r353 the studio
+  raised, r226 Your layers), in Clavis's own palette, letters and keys:
+  - The shell: over the whole window, or docked at the right (480 px) with Clavis live beside it. Its top bar: the pen's seal (Clavis's
+    primary face) and Author Studio; All changes kept · on this device (the count, a Champagne dot, a flash on every save); Show Clavis
+    beside, Export all, Import all, Reset all (in plum, asked first in the studio's own card: my layers stay), Close (Clavis's primary key).
+    Ingenium's measures: 26 px pills, a 44 px bar, a 200 px rail, a room at most 960 px wide under its kicker (AUTHOR STUDIO), its title
+    and its line.
+  - The rail: Troubleshoot (New), The Editor, Words, Names, Menu, Look, Additions, Change log, each with its mark (Ingenium's own marks) and
+    its count; the room I am in pressed into the rail; under the pointer a room glides and its mark tilts; no white keys. Docked, or in a
+    narrow window, the rail is its 52 px of marks, each named under the pointer.
+  - Raised (Ingenium's r353): the cards are raised slabs that rise in one after another; the Editor's five kinds are raised tiles that lean
+    toward the pointer, each with its room's mark on a disc of Clavis's primary face; rows are raised plates; fields are lit wells (Clavis's
+    own lists stay Clavis's own menus, their keys wells here); the layers' strip is a well whose chosen part slides under the choice. This
+    depth is the studio's alone: the rest of Clavis keeps its depth as it was (build 129's rule; I asked for this room's parity).
+  - Troubleshoot (r329): Check everything with the gauge (fine at the left, worth a look at the top, wrong at the right); the checks in four
+    raised groups, each line unfolding (Why, Fold) to say why and what to do, with Copy this line; a new line for my layers; What went wrong;
+    Say it in your own words with four ticks (the report, the last ten errors, this device, what the studio changed and my layers), copied
+    or saved as a file (Clavis has no model: nothing is sent); Fixing safely. Fine in slate, worth a look in gold, wrong in plum.
+  - The Editor: What are you changing (five kinds), Straight to the page (Edit words on the page), Lately.
+  - Words: Rewrite words; Find words (every sentence Clavis says, each with where it says it); Your words (where, old struck through, new
+    in bold, Rewrite, Restore). Picking: Ingenium's highlight, its pick bar ("Press any words in Clavis to rewrite them. Esc, or Done, to
+    stop."), its small editor (the words as built, Everywhere these exact words appear, on every page; Restore the original, Cancel, Keep
+    it). A rewrite stays in the language it was made in, and never touches what is mine or a source's.
+  - Names: Clavis's name; each room's card: its name (wherever Clavis writes it so), in the bar (where its key is named apart: Display,
+    Library, Guide, About, ☰ Menu), its line in the Menu, and its title where it has one of its own (Home's two, History, Travel).
+  - Menu (Ingenium's Side bar): the order of the rooms in each of the Menu's groups (Rooms, Apps, Clavis) with Up and Down, and which are
+    Shown; the full bar follows; Display, Home and the Author Studio always stay, so the way back is never hidden; The order it was built
+    with, every room shown.
+  - Look: six ready looks made of Clavis's own shades (Clavis's own, Bluebell, Amethyst, Pewter, Ink, Wisteria); the accent colour (its
+    night shade made from it); the gold thread by day and by night; the headings' and the text's letters; the depth of the keys (Clavis's
+    own, Soft, Deep). As built is always Clavis's own, exactly.
+  - Additions (r226, Your layers; kept in clavis_layers, sealed with the rest): Pages (each its own room, #/mine?p=…, in a sandboxed frame
+    apart from my data, its key in the Menu under Your pages, Read it from a file…), Sections (on a page, at the top or the foot, written
+    text or HTML in a frame), Scripts (run as Clavis starts; Run it now; a stop says its error), Styles (they win over Clavis's own), Hidden
+    (rooms, shared with the Menu room, and Home's three folders). Start without your layers; and on its own when the last start stopped
+    while one of my scripts ran (Troubleshoot names it). Every layer change is in the Change log with its Undo.
+  - Change log: every change, newest first, each with Undo; Undo the last change. Export all writes the words, names, look, Menu and layers
+    to one file; Import all reads it (or an older studio file) back.
+  - The doors: Display's Author Studio (Open the Author Studio, Edit words on the page, Troubleshoot); the Menu's row; a Studio key with
+    the pen before About in the full bar (as Ingenium's). Clavis's pointer tips leave the studio's own keys alone.
+  Also: the black discs' marks (my words: "the black keys' symbols are ineligible") in the light of the key's own face, bolder and larger;
+  t_smoke's thought step now types into the thought itself (Home puts the cursor in its search a moment after it opens) and checks what Esc
+  does (the thought is put away and the 💭 keeps its words), where it had pressed a Keep key on a cloud already leaving.
+  Tests: t_studio 90/90 (rewritten for the parity), t_smoke 184/184, t_nav 13/13, t_auto 15/15, t_schedae 20/20, t_scholar 22/22,
+  t_fontes 17/17, t_desk 23/23, t_lock 42/42, t_lang all passed.
+  NEXT: the logo, weighted and 3D like the family's, sharp, whole at once, especially when animated (my words, 27 November).
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -461,13 +508,13 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_lock.js http://127.0.0.1:8151/clavis.html OUT_DIR (the sign-in, the seal and the recovery, end to end),
   node tests/t_auto.js http://127.0.0.1:8151/clavis.html OUT_DIR (Auto follows the device)
   node tests/t_desk.js http://127.0.0.1:8151/clavis.html OUT_DIR (the Desk: Tabula, Abacus, Imago and Scriba)
-  node tests/t_studio.js http://127.0.0.1:8151/clavis.html OUT_DIR (the Author Studio and Troubleshoot)
+  node tests/t_studio.js http://127.0.0.1:8151/clavis.html OUT_DIR (the Author Studio in parity with Ingenium's: Troubleshoot, the rooms, the layers)
   node tests/t_fontes.js http://127.0.0.1:8151/clavis.html OUT_DIR (Fontes in parity: the engine, the import, Edit, the offline switch)
   node tests/t_scholar.js http://127.0.0.1:8151/clavis.html OUT_DIR (Scholar's operators and Find it @ Oxford)
   node tests/t_nav.js http://127.0.0.1:8151/clavis.html OUT_DIR (a way back from every page)
   node tests/t_schedae.js http://127.0.0.1:8151/clavis.html OUT_DIR (Schedae: the papers, the menu, the notes list)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 135.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 136.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

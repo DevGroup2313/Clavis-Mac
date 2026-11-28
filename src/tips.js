@@ -49,7 +49,8 @@ TIPS.forEach(function(t){var en=t[0][0],fr=t[0][1],ht=LV.HT&&LV.HT[en];[en,fr,ht
 function tipFor(el){
   var own=el.getAttribute("data-tip");if(own)return own;
   var ti=el.getAttribute("title");if(ti){el.setAttribute("data-tip",ti);el.removeAttribute("title");return ti;}
-  var words=key(el.textContent),t=words&&BY[words];if(t)return T(t[0],t[1],t[2]);
+  /* build 136: inside the Author Studio only a key's own tip shows (the studio names its rooms itself, as Ingenium's does) */
+  var words=key(el.textContent),t=words&&!(el.closest&&el.closest("#cv-studio,#cv-st-pop,#cv-st-ask,#cv-st-pickbar"))&&BY[words];if(t)return T(t[0],t[1],t[2]);
   var al=el.getAttribute("aria-label");if(al&&!words)return al;   /* a key that shows only a symbol says its name */
   return "";}
 var bubble=null,timer=0,shownFor=null;
