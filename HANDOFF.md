@@ -474,6 +474,51 @@ STATE
   Tests: t_studio 90/90 (rewritten for the parity), t_smoke 184/184, t_nav 13/13, t_auto 15/15, t_schedae 20/20, t_scholar 22/22,
   t_fontes 17/17, t_desk 23/23, t_lock 42/42, t_lang all passed.
   NEXT: the logo, weighted and 3D like the family's, sharp, whole at once, especially when animated (my words, 27 November).
+  (Build 137 below answers my next words.)
+- Build 137 (28 November), my words (28 November): "Please redesign the pages of the Author Studio, they look really plain and boring, just
+  a lot of scrolling and dull info. It needs to look more interactive and inviting to use"; then "I approve of the previews". The same day:
+  "You need to revert whatever you did to my sticky notes RIGHT NOW!"; "my previous 3D design was perfect the way I designed and made them,
+  I just wanted new colours for the Clavis app"; "The Schedae panel is way too big and looks nothing like what I requested"; "replace the
+  tan ugly colour check look with the wisteria colour"; "The language toggle is far too low on the menu panel"; "The menu panel looks
+  really plain and ugly, it needs a redesign as well. I also don't like how the x button is"; "remove the mic emoji from the side emoji
+  buttons and put Scriba where it actually belongs with the other apps"; "I don't want the menu to be flat, I like the new look though just
+  please give the apps buttons their original jewelled gemstone design and colours"; "make the "Pin" and "Send to" buttons as well as the
+  "Delete" buttons wisteria and to match the lively look of the Schedae panel from Carpe Diem and Ingenium"; and then "The apps buttons
+  are way too big on the Menu panel and I did not ask you to change the way they look on the Schedae panel, change them back and do as you
+  are told."
+  - THE AUTHOR STUDIO'S ROOMS, redesigned as in the previews I approved: the Editor's six tiles to start from, with Your Clavis (its
+    counts) and Lately; Words: one card to start (Edit words on the page, in three steps), Find words, Your words; Names: Clavis's name
+    shown as it will read, then every room in one list, each opened beside it with its Menu row, bar key, line and title as they will
+    read; Menu: Clavis's Menu in miniature, each row with a handle (drag it, or ↑ ↓) and a Wisteria switch, the three that always stay
+    locked (Display, Home, the Author Studio), and the bar with every key out; Look: six ready looks as little Clavises, the swatches, the
+    letters shown in themselves, the depth as three real keys, and Clavis in miniature changing as I choose; Additions: five tiles
+    (Pages, Sections, Scripts, Styles, Hidden), each layer a card with its switch, Open, Edit, Run and Remove; Change log: chips by kind,
+    Undo on each line, Undo the last change.
+  - MY STICKY NOTES AS I DESIGNED THEM (build 134's, put back): the 3D note with its lit edges and its casts; under the pointer a 2 px lift
+    that keeps its depth; its papers as they were (Vellum, Gilt, Lapis, Orchil, Pewter, Amethyst; by night Onyx, Old gold, Midnight
+    lapis, Aubergine, Slate, Plum); the menu I approved; the note's own paper ringed in Wisteria, not the faded gold. New colours for
+    Clavis wait for my choice, shown on this same note.
+  - THE NOTES LIST as Ingenium's small card, 300 px at the foot of the side keys (no sheet): Schedae, its count, New note, the search, and
+    each note in two lines (its paper's dot, its first words, its day; then Pin or Unpin, Send to Tabula, Delete). The three keys are
+    Wisteria, raised as Ingenium's are, each rising 3 px under the pointer while its row stays still. No app keys in the card.
+  - WISTERIA CHECKS: a switch that is on, the rings and the chosen lines are Wisteria (#61386a), never the faded gold.
+  - THE MENU: the language first, at the top; Display and settings the one wide card; the rooms as tiles, two by two; the Desk's four
+    apps as Magister's dock holds them in Carpe Diem, a row of small stones 6 px apart, each the exact size of its key there (Tabula 67,
+    Abacus 69.5, Imago 63.9 and Scriba 81.8 px, by 26 px; Georgia 12 px in white), each Carpe Diem's own cut gem (its table, its facets
+    lit above and dark below, a fine gilt line, gold glints, and its sparkles) in its own colour: Tabula onyx, Abacus green, Imago claret,
+    Scriba sapphire with its nib and sound waves; what each app does is its tip. Then Guided tour, Author Studio and About Clavis. Every
+    tile stands raised at rest and rises 2 px under the pointer: my words of 28 November ("I don't want the menu to be flat") replace
+    build 128's flat rest. The sheets' close key is a round raised key with its cross centred, by day and by night.
+  - SCRIBA: no 🎤 on the side keys; Scriba stands with the other apps, in the Menu's Apps.
+  - Found by the tests and fixed: the studio no longer takes the focus back to its room list (40 ms after it opens), nor to a form's first
+    field (30 ms after it opens), once I am already inside: a key pressed at once, or typing begun at once, stays where it is.
+  Tests: t_studio 99/99 (rewritten for the rooms), t_smoke 185/185, t_nav 13/13, t_auto 15/15, t_schedae 23/23, t_scholar 22/22,
+  t_fontes 17/17, t_desk 29/29, t_lock 42/42, t_lang all passed.
+  NEXT (my words of 28 November, in this order unless I say otherwise): new colours for my sticky notes, shown on my 3D note for me to
+  choose (no red, peach, green or tan); Clavis's own browser ("I don't like being redirected to safari to view the results of my
+  searches"); a translator in Clavis, with no AI; closing the gap with Google and making Clavis better and more refined; Ingenium's and
+  Carpe Diem's Author Studios given this makeover, as the standard for all my apps; the Desk's apps in full parity with Carpe Diem's and
+  Ingenium's (their keys' colours and the export key), in Clavis's look; the logo, weighted and 3D like the family's.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -514,7 +559,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_nav.js http://127.0.0.1:8151/clavis.html OUT_DIR (a way back from every page)
   node tests/t_schedae.js http://127.0.0.1:8151/clavis.html OUT_DIR (Schedae: the papers, the menu, the notes list)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 136.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 137.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

@@ -21,7 +21,7 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
 
   // the Menu holds the four apps
   await p.click('#bar-menu'); await p.waitForSelector('.sheet .mn');
-  const rows = await p.$$eval('.sheet .mn .mn-row b', l => l.map(e => e.textContent).join('|'));
+  const rows = await p.$$eval('.sheet .mn .mn-row b, .sheet .mn .mn-app b', l => l.map(e => e.textContent).join('|'));
   ok(/Tabula\|Abacus\|Imago\|Scriba/.test(rows), 'the Menu holds the apps: ' + rows);
   await p.screenshot({ path: out + '/desk-menu.png' });
   // Tabula, whole, on the Desk
@@ -84,10 +84,26 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
     await p.screenshot({ path: out + '/desk-' + w + '.png' });
   }
   ok(await p.$$eval('#cv-deskbar button[data-tab]', l => l.length) >= 4, 'each open app keeps its tab on the pill');
-  // Scriba's own key and symbol on the side column
+  // build 137, her words: "please remove the mic emoji from the side emoji buttons and put Scriba where it actually belongs with the other apps"
   await p.click('#cv-deskbar button[data-tab="__desk"]'); await p.waitForTimeout(300);
-  ok(await p.isVisible('#fab-scriba') && /🎤/.test(await p.$eval('#fab-scriba', e => e.textContent)), 'Scriba’s 🎤 key stands on the side column');
-  await p.click('#fab-scriba'); await p.waitForTimeout(500);
+  ok(!(await p.$('#fab-scriba')), 'no 🎤 on the side column');
+  await p.click('#bar-menu'); await p.waitForSelector('.sheet .mn');
+  ok(await p.$$eval('.sheet .mn-group[data-group="apps"] .mn-app b', l => l.map(e => e.textContent).join('|')) === 'Tabula|Abacus|Imago|Scriba', 'Scriba stands with the other apps, in the Menu’s Apps');
+  /* her words (28 November): "give the apps buttons their original jewelled gemstone design and colours"; then "The apps buttons are way too
+     big on the Menu panel": Magister's dock as Carpe Diem has it, each stone the exact size of its key there (read from Carpe Diem's build in
+     this same browser: Tabula 67, Abacus 69.5, Imago 63.9, Scriba 81.8 by 26 px) */
+  const dock = await p.$$eval('.sheet .mn-group[data-group="apps"] .mn-app', l => l.map(e => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+    return { id: e.id, gem: e.getAttribute('data-gem'), w: r.width, h: r.height, svg: /data:image\/svg\+xml/.test(cs.backgroundImage), font: cs.fontFamily, color: cs.color }; }));
+  const WANT = { 'mn-tabula': 67, 'mn-abacus': 69.5, 'mn-imago': 63.9, 'mn-scriba': 81.8 };
+  ok(dock.length === 4 && dock.every(d => Math.abs(d.w - WANT[d.id]) < 0.6 && d.h === 26), 'each app a stone the exact size of its key in Magister’s dock (' + dock.map(d => d.id.slice(3) + ' ' + Math.round(d.w * 10) / 10 + '×' + d.h).join(', ') + ')');
+  ok(dock.map(d => d.gem).join('|') === 'tabula|abacus|imago|scriba' && dock.every(d => d.svg && /Georgia/.test(d.font) && d.color === 'rgb(255, 255, 255)'), 'each in its own cut stone and colour, lettered in white Georgia');
+  ok(await p.$$eval('.sheet .mn-group[data-group="apps"] .mn-dock', l => l.length === 1 && getComputedStyle(l[0]).display === 'flex' && getComputedStyle(l[0]).columnGap === '6px'), 'a row of stones 6 px apart, as the dock is');
+  ok(!!(await p.$('#mn-scriba .cv-nib svg')), 'Scriba with its nib and sound waves, as in the dock');
+  const ab = await (await p.$('#mn-abacus')).boundingBox(); await p.mouse.move(ab.x + ab.width / 2, ab.y + ab.height / 2); await p.waitForTimeout(400);
+  const abh = await p.$eval('#mn-abacus', e => ({ svg: /data:image\/svg\+xml/.test(getComputedStyle(e).backgroundImage), t: getComputedStyle(e).transform }));
+  ok(abh.svg && /matrix\(1, 0, 0, 1, 0, -1\)/.test(abh.t), 'under the pointer the stone keeps its face and rises (' + abh.t + ')');
+  await p.screenshot({ path: out + '/desk-menu-dock.png' });
+  await p.click('#mn-scriba'); await p.waitForTimeout(500);
   ok(await p.evaluate(() => LV.desk.state().active === 'scriba' && LV.desk.state().shown), 'and opens Scriba');
   ok(errs.length === 0, 'no script errors' + (errs.length ? ': ' + errs.slice(0, 4).join(' | ') : ''));
   await b.close();

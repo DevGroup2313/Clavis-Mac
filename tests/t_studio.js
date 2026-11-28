@@ -1,7 +1,9 @@
 /* Clavis build 131: the Author Studio, with Troubleshoot first. Her words (26 November 2026): "I want an Author Studio with a troubleshooting
    page built into the Clavis app. I want full agency and Authorship over the Clavis app ... in the Clavis app itself through the Author Studio".
    Build 136, her words (28 November 2026): "The Author Studio looks a little off right now, I want full parity with Ingenium, do not take any
-   shortcuts please." Ingenium's studio part for part (its r236, r329, r353 and r226), in Clavis's colours.
+   shortcuts please." Ingenium's studio part for part (its r236, r329, r353 and r226), in Clavis's colours. Build 137, her words: "Please
+   redesign the pages of the Author Studio, they look really plain and boring ... It needs to look more interactive and inviting to use";
+   then "I approve of the previews"; and "replace the tan ugly colour check look with the wisteria colour".
    node tests/t_studio.js URL OUT_DIR */
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -82,13 +84,16 @@ const HEAD = 'What are you looking for?', MINE = 'What shall we find today?';
 
   // the Editor: five kinds, raised tiles with their room's mark, leaning toward the pointer
   await p.click('#st-r-editor'); await p.waitForTimeout(600);
-  ok((await p.$$('.st-kind')).length === 5 && (await p.$$('.st-kind .st-disc svg')).length === 5, 'the Editor asks what is being changed: five kinds, each with its room’s mark on a disc');
+  ok((await p.$$('.st-tile')).length === 6 && (await p.$$('.st-tile .st-disc svg')).length === 6, 'the Editor: six tiles to start from, each with its mark on a disc');
+  ok(!!(await p.$('#st-mine .st-stat')) && !!(await p.$('#st-lately')), 'beside them, Your Clavis and Lately');
   ok(await p.$eval('#cv-studio .st-card', e => getComputedStyle(e).animationName === 'stRaise' && /inset/.test(getComputedStyle(e).boxShadow)), 'its cards are raised slabs that rise in, one after another');
   const kb = await (await p.$('#st-k-look')).boundingBox(); await p.mouse.move(kb.x + kb.width * .85, kb.y + kb.height * .2); await p.waitForTimeout(450);
   const lean = await p.$eval('#st-k-look', e => ({ ry: e.style.getPropertyValue('--st-ry'), tr: getComputedStyle(e).transform }));
-  ok(parseFloat(lean.ry) > 1 && /matrix3d/.test(lean.tr), 'a kind leans toward the pointer and lifts (' + lean.ry + ')');
+  ok(parseFloat(lean.ry) > 1 && /matrix3d/.test(lean.tr), 'a tile leans toward the pointer and lifts (' + lean.ry + ')');
   await p.screenshot({ path: out + '/studio-editor.png' });
-  await p.click('#st-k-words'); ok(await p.evaluate(() => LV.studio.state().room === 'words'), 'its kind opens Words');
+  await p.click('#st-k-names'); ok(await p.evaluate(() => LV.studio.state().room === 'names'), 'a tile opens its room');
+  await p.click('#st-r-words'); await p.waitForSelector('#st-pick');
+  ok(await p.$$eval('#st-pickcard .st-steps li', l => l.length) === 3, 'Words says how, in three steps, beside its key');
 
   // words pressed on the page
   await p.click('#st-pick');
@@ -125,10 +130,16 @@ const HEAD = 'What are you looking for?', MINE = 'What shall we find today?';
   ok(await heading() === HEAD, 'Restore: Clavis says it as built again');
 
   // Names: Clavis's name, and each room's name, its line in the Menu, its title
-  await p.evaluate(() => LV.studio.open('names')); await p.waitForSelector('#st-n-travel');
-  const commit = async (sel, v) => { await p.fill(sel, v); await p.press(sel, 'Enter'); await p.waitForTimeout(150); };
-  await commit('#st-n-travel', 'Journeys'); await commit('#st-n-app', 'Clavis Studium'); await commit('#st-n-library-line', 'All I keep'); await commit('#st-n-history-title', 'The trail');
-  ok((await p.$$('#cv-studio .st-names > .st-card')).length >= 14, 'each room has its own card of names, as each page has in Ingenium’s');
+  await p.evaluate(() => LV.studio.open('names')); await p.waitForSelector('#st-n-app');
+  const commit = async (sel, v) => { await p.fill(sel, v); await p.press(sel, 'Enter'); await p.waitForTimeout(300); };
+  const pickRoom = async (k) => { await p.click('#st-nr-' + k); await p.waitForSelector('#st-roomed[data-room="' + k + '"]'); };
+  ok((await p.$$('#cv-studio .st-roomrow')).length >= 16, 'every room in one list, each opened beside it, one at a time');
+  await commit('#st-n-app', 'Clavis Studium');
+  ok(await p.$eval('#cv-studio .st-brandname', e => e.textContent) === 'Clavis Studium', 'Clavis’s name, shown as it will read');
+  await pickRoom('travel'); await commit('#st-n-travel', 'Journeys');
+  ok(/Journeys/.test(await p.textContent('#st-roomed .st-np-row')) && !!(await p.$('#st-nr-travel .st-dot')), 'its Menu row shows the new name, and the list marks the room renamed');
+  await pickRoom('library'); await commit('#st-n-library-line', 'All I keep');
+  await pickRoom('history'); await commit('#st-n-history-title', 'The trail');
   await p.click('#st-close'); await p.click('#bar-menu'); await p.waitForSelector('#mn-travel');
   ok(/Journeys/.test(await p.textContent('#mn-travel')) && /All I keep/.test(await p.textContent('#mn-library small')), 'a room renamed: the Menu says Journeys, and Your library’s line says All I keep');
   ok(await p.$eval('.brand b', e => e.textContent) === 'Clavis Studium' && /Clavis Studium/.test(await p.title()), 'the app renamed: in the bar and the window’s title (' + await p.title() + ')');
@@ -138,11 +149,17 @@ const HEAD = 'What are you looking for?', MINE = 'What shall we find today?';
   await p.evaluate(() => LV.go('home')); await p.waitForTimeout(300);
 
   // Menu (Ingenium's Side bar): the order of the rooms in each group, and which it shows; the bar follows
-  await p.evaluate(() => LV.studio.open('menu')); await p.waitForSelector('#st-side');
-  ok(await p.$$eval('#st-side .st-srow', l => ['display', 'home', 'studio'].every(r => { const e = l.find(x => x.dataset.room === r); return e && e.querySelector('input').disabled && e.querySelector('input').checked; })), 'Display, Home and the Author Studio always stay, so the way back is never hidden');
-  await p.click('#st-side li[data-room="travel"] .key >> text=Up'); await p.waitForTimeout(150);
-  await p.click('#st-side li[data-room="history"] input[type="checkbox"]'); await p.waitForTimeout(150);
-  ok(await p.$$eval('#st-side ul[data-group="rooms"] .st-srow', l => l.map(e => e.dataset.room).join(',')) === 'home,library,travel,fontes,history', 'Up moves Travel before Fontes, in the room');
+  await p.evaluate(() => LV.studio.open('menu')); await p.waitForSelector('#st-mm');
+  ok(await p.$$eval('#st-mm .st-mm-row', l => ['display', 'home', 'studio'].every(r => { const e = l.find(x => x.dataset.room === r); return e && !!e.querySelector('.st-lockic') && !e.querySelector('.st-switch'); })), 'the Menu in miniature: Display, Home and the Author Studio always stay (locked), so the way back is never hidden');
+  await p.focus('#st-mm .st-mm-row[data-room="travel"] .st-grip'); await p.keyboard.press('ArrowUp'); await p.waitForTimeout(300);
+  ok(await p.$$eval('#st-mm ul[data-group="rooms"] .st-mm-row', l => l.map(e => e.dataset.room).join(',')) === 'home,library,travel,fontes,history', 'its handle and ↑ move Travel before Fontes');
+  ok(await p.evaluate(() => { const a = document.activeElement, r = a && a.closest && a.closest('.st-mm-row'); return !!r && r.dataset.room === 'travel'; }), 'and the handle keeps the focus, to move it again');
+  const hg = await (await p.$('#st-mm .st-mm-row[data-room="history"] .st-grip')).boundingBox(), lg = await (await p.$('#st-mm .st-mm-row[data-room="library"]')).boundingBox();
+  await p.mouse.move(hg.x + hg.width / 2, hg.y + hg.height / 2); await p.mouse.down(); await p.mouse.move(hg.x + hg.width / 2, lg.y + 3, { steps: 14 }); await p.mouse.up(); await p.waitForTimeout(400);
+  ok(await p.$$eval('#st-mm ul[data-group="rooms"] .st-mm-row', l => l.map(e => e.dataset.room).join(',')) === 'home,history,library,travel,fontes', 'dragged by its handle, History goes where it is let go');
+  await p.click('#st-show-history'); await p.waitForTimeout(250);
+  ok(await p.$eval('#st-show-history', e => e.getAttribute('aria-checked') === 'false') && await p.$eval('#st-mm .st-mm-row[data-room="history"]', e => e.classList.contains('off')), 'its switch hides History');
+  ok(/rgb\(125, 79, 134\)|rgb\(97, 56, 106\)/.test(await p.$eval('#st-show-library', e => getComputedStyle(e).backgroundImage)), 'a switch that is on is Wisteria, not the faded gold');
   await p.click('#st-close'); await p.click('#bar-menu'); await p.waitForSelector('#mn-travel');
   const mo = await p.evaluate(() => { const ids = [...document.querySelectorAll('.sheet .mn .mn-row')].map(e => e.id); return { order: ids.indexOf('mn-travel') < ids.indexOf('mn-fontes'), hid: document.getElementById('mn-history').classList.contains('st-hid') && !document.getElementById('mn-history').offsetParent,
     bar: (() => { const t = document.getElementById('bar-travel'), f = document.getElementById('bar-fontes'), hs = document.getElementById('bar-history'); return !!(t && f && hs && (t.compareDocumentPosition(f) & 4) && hs.classList.contains('st-hid')); })() }; });
@@ -154,20 +171,21 @@ const HEAD = 'What are you looking for?', MINE = 'What shall we find today?';
 
   // Look: ready looks, the accent, the gold thread, the letters, the keys' depth
   await p.evaluate(() => LV.studio.open('look')); await p.waitForSelector('#st-l-goldDay');
-  ok((await p.$$('#cv-studio .st-swatch')).length === 6, 'six ready looks, made of Clavis’s own shades');
+  ok((await p.$$('#cv-studio .st-lookcard')).length === 6, 'six ready looks, each a little Clavis, made of Clavis’s own shades');
+  ok(!!(await p.$('#st-preview .st-pv-h')), 'Clavis in miniature beside them, changing as she chooses');
   await p.$eval('#st-l-accent', e => { e.value = '#3b5278'; e.dispatchEvent(new Event('change', { bubbles: true })); }); await p.waitForTimeout(200);
   ok(await cv('--t-ink') === '#3b5278', 'the accent colour takes her shade at once (--t-ink #3b5278)');
-  await p.click('#cv-studio .st-swatch >> text=Pewter'); await p.waitForTimeout(200);
+  await p.click('#st-pre-3'); await p.waitForTimeout(250);
   ok(await cv('--gw') === '154,150,166' && await cv('--t-ink') === '#4f4b5a', 'a ready look sets its parts at once (Pewter: the silver thread, its ink)');
-  await p.click('#cv-studio .st-swatch >> text=Clavis’s own'); await p.waitForTimeout(200);
+  await p.click('#st-pre-0'); await p.waitForTimeout(250);
   ok(await cv('--gw') === '190,156,92' && await cv('--t-ink') === '#61386a', 'Clavis’s own brings back the look it was built with (Champagne, Wisteria)');
   await p.$eval('#st-l-goldDay', e => { e.value = '#a07a3c'; e.dispatchEvent(new Event('change', { bubbles: true })); }); await p.waitForTimeout(200);
   ok(await cv('--gw') === '160,122,60', 'the gold thread by day takes her shade at once (--gw 160,122,60)');
-  await p.selectOption('#st-l-depth', 'deep'); await p.waitForTimeout(150);
+  await p.click('#st-depth-deep'); await p.waitForTimeout(200);
   ok(await p.$eval('#bar-menu', e => getComputedStyle(e).getPropertyValue('--lip').trim()) === '4px', 'Deep: the keys stand deeper (a small key’s lip 4 px)');
-  await p.selectOption('#st-l-head', 'georgia'); await p.waitForTimeout(150);
+  await p.click('#st-f-head-georgia'); await p.waitForTimeout(200);
   ok(/^\s*Georgia/.test(await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--serif'))), 'the headings’ letters change at once (Georgia first)');
-  ok(await p.$eval('#cv-studio .st-pane .dd-btn', e => /inset/.test(getComputedStyle(e).boxShadow)), 'its lists are lit wells, opening Clavis’s own menu');
+  ok(/Cinzel/.test(await p.$eval('#st-f-head-cinzel .st-aa', e => getComputedStyle(e).fontFamily)), 'the letters are shown in themselves');
   await p.screenshot({ path: out + '/studio-look.png' });
 
   // the Change log, and Undo
@@ -198,11 +216,11 @@ const HEAD = 'What are you looking for?', MINE = 'What shall we find today?';
 
   // Additions: her layers (Ingenium's Your layers)
   await p.evaluate(() => LV.studio.open('adds')); await p.waitForSelector('#st-layers');
-  const strip = await p.$$eval('#cv-studio .st-strip button', l => l.map(e => e.textContent));
-  ok(strip.join('|') === 'Pages|Sections|Scripts|Styles|Hidden' && parseFloat(await p.$eval('#cv-studio .st-strip', e => e.style.getPropertyValue('--st-sw'))) > 20, 'her layers: Pages, Sections, Scripts, Styles, Hidden, the chosen one a raised key in its well');
+  const ltiles = await p.$$eval('#cv-studio .st-ltile b', l => l.map(e => e.textContent));
+  ok(ltiles.join('|') === 'Pages|Sections|Scripts|Styles|Hidden' && await p.$eval('#st-lt-pages', e => e.getAttribute('aria-selected') === 'true'), 'her layers: five tiles, Pages, Sections, Scripts, Styles, Hidden, the chosen one pressed in');
   await p.click('#st-add-pages'); await p.fill('#st-lf-name', 'Reading list'); await p.fill('#st-lf-html', '<!doctype html><h1 id="x">My reading list</h1>'); await p.click('#st-lf-keep'); await p.waitForTimeout(200);
   const pid = await p.evaluate(() => { const r = document.querySelector('#cv-studio .st-item[data-item]'); return r ? r.getAttribute('data-item') : ''; });
-  ok(!!pid && /Reading list/.test(await p.textContent('#cv-studio .st-items')), 'Add a page: it is listed, with Open, Edit, Turn off and Remove');
+  ok(!!pid && /Reading list/.test(await p.textContent('#cv-studio .st-lcards')) && (await p.$$('#cv-studio .st-item [data-act]')).length >= 4, 'Add a page: a card with its switch, Open, Edit and Remove');
   await p.click('#st-close'); await p.click('#bar-menu'); await p.waitForSelector('#mn-mine-' + pid);
   ok(/Your pages/.test(await p.textContent('.sheet .mn')), 'its key is in the Menu, under Your pages');
   await p.click('#mn-mine-' + pid); await p.waitForSelector('.st-mine-frame');
@@ -217,16 +235,16 @@ const HEAD = 'What are you looking for?', MINE = 'What shall we find today?';
   await p.click('#st-lt-styles'); await p.click('#st-add-styles'); await p.fill('#st-lf-name', 'Wide titles'); await p.fill('#st-lf-css', '.hq { letter-spacing: 6px; }'); await p.click('#st-lf-keep'); await p.waitForTimeout(200);
   ok(await p.$eval('main h1.hq', e => getComputedStyle(e).letterSpacing) === '6px', 'Add a style: it wins over Clavis’s own at once');
   await p.click('#st-lt-scripts'); await p.click('#st-add-scripts'); await p.fill('#st-lf-name', 'Mark it'); await p.fill('#st-lf-code', 'document.documentElement.setAttribute("data-mine","1");'); await p.click('#st-lf-keep'); await p.waitForTimeout(200);
-  await p.click('#cv-studio .st-item .key >> text=Run it now'); await p.waitForTimeout(200);
+  await p.click('#cv-studio .st-item [data-act="run"]'); await p.waitForTimeout(250);
   ok(await p.evaluate(() => document.documentElement.getAttribute('data-mine') === '1'), 'Add a script, Run it now: it runs inside Clavis');
   await p.click('#st-add-scripts'); await p.fill('#st-lf-name', 'Broken'); await p.fill('#st-lf-code', 'throw new Error("studio boom");'); await p.click('#st-lf-keep'); await p.waitForTimeout(200);
-  await p.click('#cv-studio .st-item[data-item]:last-child .key >> text=Run it now'); await p.waitForTimeout(250);
-  ok(/stopped with an error: studio boom/.test(await p.textContent('#cv-studio .st-items')), 'a script that stops says so, with its error');
-  await p.click('#st-lt-hide'); await p.click('label[for="st-card-kept"]'); await p.waitForTimeout(200);
+  await p.click('#cv-studio .st-lcards .st-item:last-child [data-act="run"]'); await p.waitForTimeout(300);
+  ok(/stopped with an error: studio boom/.test(await p.textContent('#cv-studio .st-lcards')), 'a script that stops says so, with its error');
+  await p.click('#st-lt-hide'); await p.waitForSelector('#st-card-kept'); await p.click('#st-card-kept'); await p.waitForTimeout(250);
   ok(await p.$eval('.catalogue > .icard[data-card="kept"]', e => getComputedStyle(e).display === 'none'), 'Hidden: Home’s folder Kept on this device set aside');
   await p.screenshot({ path: out + '/studio-additions.png' });
   // a layer removed, and brought back from the Change log
-  await p.click('#st-lt-pages'); await p.click('#cv-studio .st-item .key >> text=Remove'); await p.waitForTimeout(150);
+  await p.click('#st-lt-pages'); await p.click('#cv-studio .st-item [data-act="remove"]'); await p.waitForTimeout(200);
   ok(await p.evaluate(() => LV.studio.state().layers.pages === 0), 'Remove: the page goes');
   await p.click('#st-r-log'); await p.click('#st-log .st-row .key'); await p.waitForTimeout(200);
   ok(await p.evaluate(() => LV.studio.state().layers.pages === 1), 'Undo in the Change log brings it back');

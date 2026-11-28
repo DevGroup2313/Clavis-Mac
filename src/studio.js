@@ -254,16 +254,16 @@ function arrange(root,pre,g){var els=[];groupOrder(g).forEach(function(r){var e=
 function side(root,go){root=root||document;if(!root.querySelector)return;var menu=root.classList&&root.classList.contains("mn");
   GROUPS_SIDE().forEach(function(g){arrange(root,"mn-",g[0]);arrange(root,"bar-",g[0]);
     g[2].forEach(function(r){[root.querySelector("#mn-"+r),root.querySelector("#bar-"+r)].forEach(function(e){if(e)e.classList.toggle("st-hid",isHidden(r));});});
-    /* a heading whose rooms are all hidden goes with them */
-    if(menu){var first=null;g[2].forEach(function(r){var e=root.querySelector("#mn-"+r);if(e&&(!first||e.compareDocumentPosition(first)&Node.DOCUMENT_POSITION_FOLLOWING))first=e;});
-      var head=first&&first.previousElementSibling;while(head&&!head.classList.contains("mn-h"))head=head.previousElementSibling;
-      if(head)head.classList.toggle("st-hid",g[2].every(function(r){var e=root.querySelector("#mn-"+r);return !e||isHidden(r);}));}});
+    /* a group whose rooms are all hidden goes with them, its heading too */
+    if(menu){var grp=root.querySelector('.mn-group[data-group="'+g[0]+'"]');
+      if(grp)grp.classList.toggle("st-hid",g[2].every(function(r){var e=root.querySelector("#mn-"+r);return !e||isHidden(r);}));}});
   /* her own pages (Additions, Pages), in the Menu after the Desk's apps */
   if(menu&&!SAFE){LV.qsa(".st-mine",root).forEach(function(e){e.remove();});var pages=Y.pages.filter(function(p){return p.on!==false;});
-    var at=root.querySelector("#mn-guide")||root.querySelector("#mn-studio")||root.querySelector("#mn-about");var before=at&&at.previousElementSibling&&at.previousElementSibling.classList.contains("mn-h")?at.previousElementSibling:at;
-    if(pages.length&&before){var wrap=function(f){return go?go(f):f;};before.parentNode.insertBefore(h("div.eyebrow.mn-h.st-mine",{text:T("Your pages","Vos pages","Paj ou yo")}),before);
-      pages.forEach(function(p){before.parentNode.insertBefore(UI.key([h("span.mn-ico",{text:p.icon||"✦","aria-hidden":"true"}),h("span.mn-t",null,[h("b",{text:p.name}),h("small",{text:T("A page of your own","Une page à vous","Yon paj pa w")})])],
-        wrap(function(){LV.go("mine",{p:p.id});}),"mn-row st-mine",{id:"mn-mine-"+p.id}),before);});}}}
+    var before=root.querySelector('.mn-group[data-group="clavis"]');
+    if(pages.length&&before){var wrap=function(f){return go?go(f):f;},grid=h("div.mn-grid");
+      pages.forEach(function(p){grid.appendChild(UI.key([h("span.mn-ico",{text:p.icon||"✦","aria-hidden":"true"}),h("span.mn-t",null,[h("b",{text:p.name}),h("small",{text:T("A page of your own","Une page à vous","Yon paj pa w")})])],
+        wrap(function(){LV.go("mine",{p:p.id});}),"mn-row st-mine",{id:"mn-mine-"+p.id}));});
+      before.parentNode.insertBefore(h("div.mn-group.st-mine",{"data-group":"mine"},[h("div.eyebrow.mn-h",{text:T("Your pages","Vos pages","Paj ou yo")}),grid]),before);}}}
 function applySide(){side(document);}
 function sideName(r){var e=document.getElementById("mn-"+r),b=e&&e.querySelector("b");if(b)return b.textContent;
   return {home:T("Home","Accueil","Akèy"),library:T("Your library","Votre bibliothèque","Bibliyotèk ou"),fontes:"Fontes",travel:T("Travel","Voyages","Vwayaj"),
@@ -331,14 +331,14 @@ var IC={trouble:'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17v3h3l5.2-5.2a4 4 0 0 0
   look:'<circle cx="12" cy="12" r="8.5"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 20.5a2.5 2.5 0 0 1 0-5h1.5"/>',
   adds:'<path d="M12 5v14M5 12h14"/>',log:'<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/>'};
 function ROOMS(){return [
-  ["trouble",T("Troubleshoot","Dépannage","Depanaj"),T("Find what is wrong, see why, and what to do, one step at a time. Every check runs on this device; the sources are asked once each, with a word of the studio’s own, and nothing of yours is sent.","Trouvez ce qui ne va pas, voyez pourquoi et quoi faire, pas à pas. Chaque contrôle se fait sur cet appareil ; les sources sont interrogées une fois chacune, avec un mot de l’atelier, et rien de ce qui est à vous n’est envoyé.","Jwenn sa ki pa bon, wè poukisa ak kisa pou fè, etap pa etap. Chak tès fèt sou aparèy sa a; yo mande chak sous yon fwa, ak yon mo pa atelye a, e yo pa voye anyen ki pou ou.")],
-  ["editor",T("The Editor","L’éditeur","Editè a"),T("Where to begin: choose what you are changing, and the Editor hands you the room that changes it.","Par où commencer : choisissez ce que vous changez, et l’éditeur vous donne la salle qui le change.","Kote pou kòmanse: chwazi sa w ap chanje, e Editè a ba ou sal ki chanje l la.")],
-  ["words",T("Words","Mots","Mo"),T("Every word Clavis says is yours to change. Press words on the page and rewrite them, or find them here; restoring always brings back the words it was built with.","Chaque mot que dit Clavis est à vous de changer. Appuyez sur des mots de la page et réécrivez-les, ou trouvez-les ici ; rétablir ramène toujours les mots d’origine.","Chak mo Clavis di, se ou ki ka chanje l. Peze mo sou paj la epi reekri yo, oswa jwenn yo isit la; retabli toujou remete mo li te fèt ak yo.")],
-  ["names",T("Names","Noms","Non"),T("Clavis’s own name, and each room’s name in the Menu and the bar, its line in the Menu and its title.","Le nom de Clavis, et pour chaque salle son nom dans le Menu et la barre, sa ligne dans le Menu et son titre.","Non Clavis li menm, ak pou chak sal non li nan Meni an ak nan ba a, liy li nan Meni an ak tit li.")],
-  ["menu",T("Menu","Menu","Meni"),T("The order of the rooms in each of the Menu’s groups, and which of them the Menu and the bar show. Display, Home and the Author Studio always stay.","L’ordre des salles dans chaque groupe du Menu, et celles que montrent le Menu et la barre. Affichage, Accueil et l’atelier de l’auteur restent toujours.","Lòd sal yo nan chak gwoup Meni an, ak kilès Meni an ak ba a montre. Afichaj, Akèy ak Atelye otè a toujou rete.")],
-  ["look",T("Look","Apparence","Aparans"),T("The colour that runs through Clavis, its gold thread, the letters it writes in, and how deep its keys stand. Everything changes at once, behind the studio.","La couleur qui court dans Clavis, son fil d’or, les lettres dans lesquelles il écrit, et la profondeur de ses touches. Tout change aussitôt, derrière l’atelier.","Koulè ki travèse Clavis, fil lò li, lèt li ekri ak yo, ak jan bouton li yo fon. Tout chanje touswit, dèyè atelye a.")],
-  ["adds",T("Additions","Ajouts","Ajou"),T("Your own layers: pages, sections, scripts and styles of your own, and Home’s folders set aside. The checks and the errors are in Troubleshoot.","Vos propres couches : vos pages, sections, scripts et styles, et les dossiers de l’Accueil mis de côté. Les contrôles et les erreurs sont dans Dépannage.","Pwòp kouch pa w: paj, seksyon, script ak stil pa w, ak dosye Akèy yo ou mete sou kote. Tès yo ak erè yo nan Depanaj.")],
-  ["log",T("Change log","Journal des changements","Jounal chanjman yo"),T("Every change, newest first. Each one can be undone; nothing here is lost.","Chaque changement, le plus récent d’abord. Chacun peut être annulé ; rien ici n’est perdu.","Chak chanjman, dènye a an premye. Ou ka anile chak grenn; anyen pa pèdi isit la.")]];}
+  ["trouble",T("Troubleshoot","Dépannage","Depanaj"),T("See what is wrong, why, and what to do. Every check runs here; nothing of yours is sent.","Voyez ce qui ne va pas, pourquoi, et quoi faire. Chaque contrôle se fait ici ; rien de ce qui est à vous n’est envoyé.","Wè sa ki pa bon, poukisa, ak kisa pou fè. Chak tès fèt isit la; yo pa voye anyen ki pou ou.")],
+  ["editor",T("The Editor","L’éditeur","Editè a"),T("Choose what to change. Everything is kept on this device, and every change can be undone.","Choisissez quoi changer. Tout est gardé sur cet appareil, et chaque changement peut être annulé.","Chwazi sa pou chanje. Tout kenbe sou aparèy sa a, e ou ka anile chak chanjman.")],
+  ["words",T("Words","Mots","Mo"),T("Rewrite any words Clavis says: press them on the page, or find them here.","Réécrivez n’importe quels mots de Clavis : appuyez dessus sur la page, ou trouvez-les ici.","Reekri nenpòt mo Clavis di: peze yo sou paj la, oswa jwenn yo isit la.")],
+  ["names",T("Names","Noms","Non"),T("Rename Clavis, and each of its rooms, and see them as they will read.","Renommez Clavis, et chacune de ses salles, et voyez-les comme elles se liront.","Chanje non Clavis, ak chak sal li yo, epi wè yo jan yo pral li.")],
+  ["menu",T("Menu","Menu","Meni"),T("Drag the Menu’s rooms into the order you like, and show or hide them.","Glissez les salles du Menu dans l’ordre qui vous plaît, et montrez-les ou cachez-les.","Trennen sal Meni an nan lòd ou renmen, epi montre yo oswa kache yo.")],
+  ["look",T("Look","Apparence","Aparans"),T("Choose Clavis’s colours, its letters and its keys’ depth, and watch it change.","Choisissez les couleurs de Clavis, ses lettres et la profondeur de ses touches, et regardez-le changer.","Chwazi koulè Clavis, lèt li ak pwofondè bouton li yo, epi gade l chanje.")],
+  ["adds",T("Additions","Ajouts","Ajou"),T("Add pages, sections, scripts and styles of your own, or set things aside.","Ajoutez vos propres pages, sections, scripts et styles, ou mettez des choses de côté.","Ajoute pwòp paj, seksyon, script ak stil pa w, oswa mete bagay sou kote.")],
+  ["log",T("Change log","Journal des changements","Jounal chanjman yo"),T("Every change, day by day, each with its Undo. Nothing here is lost.","Chaque changement, jour après jour, chacun avec son Annuler. Rien ici n’est perdu.","Chak chanjman, jou apre jou, chak ak Anile li. Anyen pa pèdi isit la.")]];}
 function roomOf(k){var R=null;ROOMS().forEach(function(x){if(x[0]===k)R=x;});return R;}
 function narrowWin(){return !!(window.matchMedia&&matchMedia("(max-width:900px)").matches);}
 function iconRail(){return docked||!!(window.matchMedia&&matchMedia("(max-width:820px)").matches);}
@@ -371,7 +371,9 @@ function setDock(on,quiet){docked=!!on&&!!room&&!narrowWin();var d=document.docu
   if(room){room.classList.toggle("st-dock",docked);room.setAttribute("aria-modal",docked?"false":"true");}
   var b=$("st-dock");if(b){b.setAttribute("aria-pressed",docked?"true":"false");b.textContent=docked?T("The whole studio","Tout l’atelier","Tout atelye a"):T("Show Clavis beside","Montrer Clavis à côté","Montre Clavis bò kote");}
   paintRail();if(!quiet&&room)paintRoom();}
-function focusRoom(){setTimeout(function(){var b=railEl&&railEl.querySelector('[aria-selected="true"]');if(b)try{b.focus({preventScroll:true});}catch(e){}},40);}
+/* the room's tab takes the focus, unless she is already inside the room: a key pressed at once stays where she pressed it */
+function focusRoom(){setTimeout(function(){var a=document.activeElement;if(a&&pane&&a!==pane&&pane.contains(a))return;
+  var b=railEl&&railEl.querySelector('[aria-selected="true"]');if(b)try{b.focus({preventScroll:true});}catch(e){}},40);}
 function paintKept(flash){if(!kept)return;var n=changes();LV.clear(kept);kept.appendChild(h("i",{"aria-hidden":"true"}));
   kept.appendChild(h("b",{text:T("All changes kept","Tout est gardé","Tout chanjman kenbe")+(n?" · "+LV.plural(n,"change","changes","changement","changements"):"")}));
   kept.appendChild(h("span",{text:"· "+T("on this device","sur cet appareil","sou aparèy sa a")}));
@@ -396,7 +398,7 @@ function paintRoom(){if(!body)return;var y=pane?pane.scrollTop:0;LV.clear(body);
 
 /* ---------- raised, as Ingenium's studio is (its r353): slabs that rise in one after another, tiles that lean toward the pointer ---------- */
 function still(){try{return (LV.still&&LV.still())||document.documentElement.getAttribute("data-motion")==="still"||!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){return false;}}
-function dress(){if(!body)return;var i=0;LV.qsa(".st-card,.st-kind",body).forEach(function(el){el.style.setProperty("--st-i",String(Math.min(i++,14)));});LV.qsa(".st-strip",body).forEach(placeStrip);}
+function dress(){if(!body)return;var i=0;LV.qsa(".st-card,.st-kind,.st-tile,.st-ltile,.st-lookcard",body).forEach(function(el){el.style.setProperty("--st-i",String(Math.min(i++,14)));});LV.qsa(".st-strip",body).forEach(placeStrip);}
 /* the strip's raised key starts where it stood before the room was drawn again, so it moves only when the choice moves */
 var STRIP=null;
 function stripAt(s,o){s.style.setProperty("--st-sx",o.x+"px");s.style.setProperty("--st-sw",o.w+"px");s.style.setProperty("--st-sy",o.y+"px");s.style.setProperty("--st-sh",o.h+"px");}
@@ -406,52 +408,114 @@ var LEAN=null,leanRaf=0,lx=0,ly=0;
 function leanNow(){leanRaf=0;if(!LEAN||!LEAN.isConnected)return;var r=LEAN.getBoundingClientRect();if(!r.width)return;var x=(lx-r.left)/r.width-.5,y=(ly-r.top)/r.height-.5;
   LEAN.style.setProperty("--st-ry",(x*8).toFixed(2)+"deg");LEAN.style.setProperty("--st-rx",(-y*6).toFixed(2)+"deg");}
 function settle(el){if(el){el.style.removeProperty("--st-rx");el.style.removeProperty("--st-ry");}}
-function wireRaised(r){r.addEventListener("pointermove",function(e){if(still())return;var t=e.target&&e.target.closest&&e.target.closest(".st-pane .st-kind,.st-pane .st-names .st-card");
+function wireRaised(r){r.addEventListener("pointermove",function(e){if(still())return;var t=e.target&&e.target.closest&&e.target.closest(".st-pane .st-kind,.st-pane .st-tile,.st-pane .st-ltile,.st-pane .st-lookcard");
     if(t!==LEAN){settle(LEAN);LEAN=t;}if(!LEAN)return;lx=e.clientX;ly=e.clientY;if(!leanRaf)leanRaf=requestAnimationFrame(leanNow);},{passive:true});
   r.addEventListener("pointerleave",function(){settle(LEAN);LEAN=null;});}
 window.addEventListener("resize",function(){if(body)LV.qsa(".st-strip",body).forEach(placeStrip);if(room)paintRail();});
 
-/* ---------- the Editor: what is being changed, and the room that changes it ---------- */
-function paneEditor(b){var c=card(T("What are you changing","Que changez-vous","Kisa w ap chanje"),T("Choose the kind of change, and the Editor opens the room that makes it. Every room is also in the rail on the left, so when you know where to go, go straight there.","Choisissez le genre de changement, et l’éditeur ouvre la salle qui le fait. Chaque salle est aussi dans la colonne à gauche : quand vous savez où aller, allez-y directement.","Chwazi kalite chanjman an, e Editè a louvri sal ki fè l la. Chak sal nan kolòn agoch la tou: lè ou konnen kote pou ale, ale dirèk."));
-  var g=h("div.st-kinds");
-  [["words",T("The words it says","Les mots qu’il dit","Mo li di yo"),T("Every sentence Clavis says: its rooms, its keys, its help. Press them on the page, or find them.","Chaque phrase que dit Clavis : ses salles, ses touches, son aide. Appuyez dessus sur la page, ou trouvez-les.","Chak fraz Clavis di: sal li yo, bouton li yo, èd li. Peze yo sou paj la, oswa jwenn yo.")],
-   ["names",T("Its names","Ses noms","Non li yo"),T("Clavis’s own name, and each room’s name, its line in the Menu and its title.","Le nom de Clavis, et pour chaque salle son nom, sa ligne dans le Menu et son titre.","Non Clavis li menm, ak pou chak sal non li, liy li nan Meni an ak tit li.")],
-   ["menu",T("Its Menu","Son Menu","Meni li"),T("The order of its rooms in each group, and which of them the Menu and the bar show.","L’ordre de ses salles dans chaque groupe, et celles que montrent le Menu et la barre.","Lòd sal li yo nan chak gwoup, ak kilès Meni an ak ba a montre.")],
-   ["look",T("The way it looks","Son apparence","Jan li parèt"),T("Its colour, its gold thread, its letters and how deep its keys stand, with ready looks to start from.","Sa couleur, son fil d’or, ses lettres et la profondeur de ses touches, avec des apparences prêtes pour commencer.","Koulè li, fil lò li, lèt li ak jan bouton li yo fon, ak aparans ki pare pou kòmanse.")],
-   ["adds",T("How it works inside","Comment il marche dedans","Jan li mache anndan"),T("Your own pages, sections, scripts and styles, and Home’s folders set aside; its checks and its errors are in Troubleshoot.","Vos propres pages, sections, scripts et styles, et les dossiers de l’Accueil mis de côté ; ses contrôles et ses erreurs sont dans Dépannage.","Pwòp paj, seksyon, script ak stil pa w, ak dosye Akèy yo sou kote; tès li yo ak erè li yo nan Depanaj.")]].forEach(function(x){
-    g.appendChild(h("button.st-kind",{type:"button",id:"st-k-"+x[0],on:{click:function(){go(x[0]);}}},[h("span.st-disc",{"aria-hidden":"true",html:svg(IC[x[0]])}),h("b",{text:x[1]}),h("span",{text:x[2]}),
-      h("em",{text:T("Open ","Ouvrir ","Louvri ")+roomOf(x[0])[1]+" ›"})]));});
-  c.appendChild(g);b.appendChild(c);
-  var q=card(T("Straight to the page","Directement sur la page","Dirèk sou paj la"),T("Clavis stands beside the studio, and every word you press can be rewritten where it is.","Clavis se tient à côté de l’atelier, et chaque mot sur lequel vous appuyez peut être réécrit là où il est.","Clavis kanpe bò kote atelye a, e chak mo ou peze ka reekri kote l ye a."));
-  q.appendChild(h("div.st-keys",null,[UI.key(T("Edit words on the page","Modifier les mots sur la page","Chanje mo sou paj la"),function(){pickOn();},"primary",{id:"st-pick"})]));b.appendChild(q);
-  var recent=S.log.slice(0,5),l=card(T("Lately","Dernièrement","Dènyèman"),recent.length?null:T("No changes yet. Whatever you change will be listed here and in the change log, each with Undo.","Aucun changement pour l’instant. Ce que vous changerez sera listé ici et dans le journal, chacun avec Annuler.","Pa gen chanjman ankò. Sa ou chanje ap parèt isit la ak nan jounal la, chak ak Anile."),{id:"st-lately"});
-  recent.forEach(function(e){l.appendChild(logRow(e));});b.appendChild(l);}
-function logRow(e){return h("div.st-row"+(e.undone?".undone":""),{"data-lid":e.lid},[h("div.w",null,[h("div.st-what",{text:e.what}),h("div.when",{text:clock(e.at)+(e.undone?" · "+T("undone","annulé","anile"):"")})]),
-  e.undone?null:UI.key(T("Undo","Annuler","Anile"),function(){undo(e.lid);},"small ghost",{"data-lid":e.lid})]);}
+/* ====================== build 137: the rooms, redesigned ======================
+   Her words (28 November 2026), on build 136's rooms: "Please redesign the pages of the Author Studio, they look really plain and boring,
+   just a lot of scrolling and dull info. It needs to look more interactive and inviting to use. It looks super complex and tedious right now
+   and does[n't] feel very accessible and easy to navigate and understand". So each room now shows what it changes, and lets her change it
+   there, in few words, and fits the window:
+   - The Editor: six tiles to start from (Rewrite words starts picking at once), beside Your Clavis (what she has changed, each a door to
+     its room) and Lately (the last changes, each with Undo);
+   - Words: how picking works in three steps, with its key; Find a sentence beside Your rewrites (before → after, Rewrite, Restore);
+   - Names: Clavis's name over its brand, as it will read; then one room at a time beside the list of rooms, its Menu row, its bar key and
+     its title shown as they will read, its words under them;
+   - Menu: the Menu itself in miniature, its rows dragged into their order by their handle (or moved with the arrow keys), each shown or
+     hidden with a switch, beside the bar as it will stand;
+   - Look: ready looks shown as little Clavises, swatches to press, the letters shown in themselves, the keys' depth as three real keys,
+     and Clavis in miniature beside them, changing as she chooses;
+   - Additions: five tiles open each kind of layer; each layer a card with its switch and its keys; Hidden as switches and Home's folders
+     drawn as folders; the safe start at the foot;
+   - Change log: a timeline by day, with Undo on each change and filters by kind.
+   The rest of what was said before is one press away, under How it works. Every switch is a real switch (role="switch"), every drag has
+   its keys, and still motion keeps it still. */
+var IK={cursor:'<path d="M5.5 3.5l12.5 6.8-5.4 1.6-1.9 5.4z"/><path d="M12.6 11.9l5.4 5.4"/>',
+  eye:'<path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+  eyeOff:'<path d="M3.5 3.5l17 17"/><path d="M10.4 5.7c.5-.1 1-.2 1.6-.2 6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-2.9 3.7"/><path d="M6.6 6.7C4 8.4 2.5 12 2.5 12s3.5 6.5 9.5 6.5c1.6 0 3-.4 4.2-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  lock:'<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  grip:'<path d="M9 6.5h.01M15 6.5h.01M9 12h.01M15 12h.01M9 17.5h.01M15 17.5h.01" stroke-width="3.4"/>',
+  pen:'<path d="M4 20l4.2-1 10.6-10.6a2.1 2.1 0 0 0-3-3L5.2 16 4 20z"/><path d="M14.3 6.9l2.8 2.8"/>',
+  undo:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4 4.5v3.7h3.7"/>',
+  bin:'<path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l1 12.5h9l1-12.5"/><path d="M10 10.5v6M14 10.5v6"/>',
+  open:'<path d="M14 4.5h5.5V10"/><path d="M19.5 4.5L11 13"/><path d="M18 14v5.5H4.5V6H10"/>',
+  run:'<path d="M8 5.5v13l10.5-6.5z"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/>',
+  page:'<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/>',
+  section:'<rect x="4" y="4.5" width="16" height="5.5" rx="1.5"/><rect x="4" y="13" width="16" height="6.5" rx="1.5"/>',
+  script:'<path d="M9 7.5L4.5 12 9 16.5M15 7.5l4.5 4.5-4.5 4.5"/>',
+  style:'<path d="M14.5 4.5l5 5-7 7-5-5z"/><path d="M7.5 11.5L5 14a2.5 2.5 0 0 0 3.5 3.5l2.5-2.5"/>',
+  chev:'<path d="M9.5 5.5L16 12l-6.5 6.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',
+  info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h.01"/>',arrow:'<path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/>'};
+function ico(k){return h("span.st-ic",{"aria-hidden":"true",html:svg(IK[k]||IC[k]||"")});}
+function ibtn(k,label,fn,attrs,cls){var b=h("button.st-ibtn"+(cls?"."+cls:""),Object.assign({type:"button","aria-label":label,"data-tip":label},attrs||{}),[ico(k)]);
+  b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();fn.call(b,e);});return b;}
+/* a switch: a well with a raised knob that slides; on is the gold thread's side */
+function toggle(on,label,fn,attrs){var b=h("button.st-switch",Object.assign({type:"button",role:"switch","aria-checked":on?"true":"false","aria-label":label,"data-tip":label},attrs||{}),[h("span.st-knob",{"aria-hidden":"true"})]);
+  b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();var v=b.getAttribute("aria-checked")!=="true";b.setAttribute("aria-checked",v?"true":"false");fn(v,b);});return b;}
+function tile(id,mark,title,line,fn,cls){return h("button.st-tile"+(cls?"."+cls:""),{type:"button",id:id,on:{click:function(){fn();}}},
+  [h("span.st-disc",{"aria-hidden":"true",html:svg(IK[mark]||IC[mark]||"")}),h("b",{text:title}),line?h("span.st-tl",{text:line}):null,h("span.st-go",{"aria-hidden":"true",html:svg(IK.arrow)})]);}
+function cols(a,b,cls){return h("div.st-cols"+(cls?"."+cls.split(" ").join("."):""),null,[h("div.st-col",null,a.filter(Boolean)),h("div.st-col",null,b.filter(Boolean))]);}
+function head(title,count,acts){return h("div.st-ch",null,[h("h3",{text:title}),count!=null?h("span.st-count",{text:String(count)}):null,h("span.st-sp")].concat(acts||[]));}
+function how(text){return h("details.st-how",null,[h("summary",null,[ico("info"),h("span",{text:T("How it works","Comment ça marche","Kijan sa mache")})]),h("p",{text:text})]);}
+function empty(mark,text,key){return h("div.st-empty",null,[h("span.st-emptyic",{"aria-hidden":"true",html:svg(IK[mark]||IC[mark]||"")}),h("p",{text:text}),key||null]);}
+function logRow(e){var kd=kindOf(e);return h("div.st-row.st-tle"+(e.undone?".undone":""),{"data-lid":e.lid,"data-kind":kd},[h("span.st-tdisc",{"aria-hidden":"true",html:svg(IC[kd==="names"?"names":kd==="look"?"look":kd==="menu"?"menu":kd==="adds"?"adds":kd==="words"?"words":"log"])}),
+  h("div.w",null,[h("div.st-what",{text:e.what}),h("div.when",{text:hhmm(e.at)+(e.undone?" · "+T("undone","annulé","anile"):"")})]),
+  e.undone?null:UI.key(T("Undo","Annuler","Anile"),function(){undo(e.lid);},"small ghost",{"data-lid":e.lid,"data-act":"undo"})]);}
+function kindOf(e){if(e.k==="word"){var r=e.after||e.before;return r&&r.kind==="name"?"names":"words";}if(e.k==="look"||e.k==="lookall")return "look";if(e.k==="side")return "menu";if(e.k==="layer")return "adds";return "all";}
+function layersCount(){return Y.pages.length+Y.sections.length+Y.scripts.length+Y.styles.length+Y.hide.cards.length;}
+
+/* ---------- the Editor: where to begin ---------- */
+function paneEditor(b){var g=h("div.st-tiles",{id:"st-tiles"});
+  [["st-k-pick","cursor",T("Rewrite words","Réécrire des mots","Reekri mo"),T("Press any words in Clavis and write your own","Appuyez sur des mots de Clavis et écrivez les vôtres","Peze nenpòt mo nan Clavis epi ekri pa w"),function(){pickOn();},"st-lead"],
+   ["st-k-names","names",T("Rename","Renommer","Chanje non"),T("Clavis, and each of its rooms","Clavis, et chacune de ses salles","Clavis, ak chak sal li yo"),function(){go("names");}],
+   ["st-k-look","look",T("Colours and letters","Couleurs et lettres","Koulè ak lèt"),T("Its accent, its gold and its fonts","Son accent, son or et ses polices","Aksan li, lò li ak polis li yo"),function(){go("look");}],
+   ["st-k-menu","menu",T("Arrange the Menu","Arranger le Menu","Ranje Meni an"),T("Drag its rooms into order, show or hide them","Glissez ses salles dans l’ordre, montrez-les ou cachez-les","Trennen sal li yo nan lòd, montre yo oswa kache yo"),function(){go("menu");}],
+   ["st-k-adds","adds",T("Add your own","Ajouter les vôtres","Ajoute pa w"),T("Pages, sections, scripts and styles","Pages, sections, scripts et styles","Paj, seksyon, script ak stil"),function(){go("adds");}],
+   ["st-k-trouble","trouble",T("Check Clavis","Contrôler Clavis","Tcheke Clavis"),T("See what is wrong, and what to do","Voir ce qui ne va pas, et quoi faire","Wè sa ki pa bon, ak kisa pou fè"),function(){go("trouble");}]].forEach(function(x){g.appendChild(tile(x[0],x[1],x[2],x[3],x[4],x[5]));});
+  var start=h("div.st-card.st-start",{id:"st-start"},[head(T("What would you like to change?","Que voulez-vous changer ?","Kisa ou ta renmen chanje?")),g]);
+  var nw=S.words.filter(function(w){return w.kind!=="name";}).length,nn=S.words.filter(function(w){return w.kind==="name";}).length;
+  var stats=[["words",nw,nw===1?T("word rewritten","mot réécrit","mo reekri"):T("words rewritten","mots réécrits","mo reekri")],["names",nn,nn===1?T("name","nom","non"):T("names","noms","non")],
+    ["menu",sideCount(),T("in the Menu","dans le Menu","nan Meni an")],["look",Object.keys(S.look).length,T("in the look","dans l’apparence","nan aparans lan")],["adds",layersCount(),T("of your own","à vous","pa w")]];
+  var any=stats.some(function(x){return x[1];}),sg=h("div.st-stats");
+  stats.forEach(function(x){sg.appendChild(h("button.st-stat"+(x[1]?".on":""),{type:"button",id:"st-stat-"+x[0],"aria-label":x[1]+" "+x[2]+" · "+roomOf(x[0])[1],on:{click:function(){go(x[0]);}}},[h("b",{text:String(x[1])}),h("span",{text:x[2]})]));});
+  var mine=h("div.st-card",{id:"st-mine"},[head(T("Your Clavis","Votre Clavis","Clavis pa w")),any?null:h("p.st-note.st-first",{text:T("As it was built: nothing changed yet.","Tel qu’il a été construit : rien de changé pour l’instant.","Jan li te fèt la: anyen poko chanje.")}),sg]);
+  var recent=S.log.slice(0,4),lately=h("div.st-card",{id:"st-lately"},[head(T("Lately","Dernièrement","Dènyèman"),null,S.log.length?[h("button.st-link",{type:"button",id:"st-all-log",on:{click:function(){go("log");}}},[T("Every change","Chaque changement","Chak chanjman"),ico("chev")])]:[])]);
+  if(!recent.length)lately.appendChild(empty("log",T("Whatever you change appears here, each with its Undo.","Ce que vous changez apparaît ici, chacun avec son Annuler.","Sa ou chanje parèt isit la, chak ak Anile li.")));
+  recent.forEach(function(e){lately.appendChild(logRow(e));});
+  b.appendChild(cols([start],[mine,lately],"st-c21"));}
 
 /* ---------- Words ---------- */
 var FINDQ="",WORDS=null;
 function langName(l){return {en:"English",fr:"Français",ht:"Kreyòl"}[l]||l;}
 function fold(s){return LV.fold?LV.fold(String(s)):String(s).toLowerCase();}
-function paneWords(b){var top=card(T("Rewrite words","Réécrire des mots","Reekri mo"),T("Press Edit words on the page: Clavis stands beside the studio, and any words you press open here to be rewritten, in that place or everywhere. Or find them below, across every room.","Appuyez sur Modifier les mots sur la page : Clavis se tient à côté de l’atelier, et les mots sur lesquels vous appuyez s’ouvrent pour être réécrits, à cet endroit ou partout. Ou trouvez-les ci-dessous, dans toutes les salles.","Peze Chanje mo sou paj la: Clavis kanpe bò kote atelye a, e mo ou peze yo louvri pou reekri, kote yo ye a oswa toupatou. Oswa jwenn yo anba a, nan tout sal yo."));
-  top.appendChild(h("div.st-keys",null,[UI.key(T("Edit words on the page","Modifier les mots sur la page","Chanje mo sou paj la"),function(){pickOn();},"primary",{id:"st-pick"})]));b.appendChild(top);
-  var f=card(T("Find words","Trouver des mots","Chèche mo"),T("Every sentence Clavis says, in the language you are using, with where it says it. What is yours (what you type and keep, your notes, your library, the results and the sources’ words) is not searched and never changed.","Chaque phrase que dit Clavis, dans la langue choisie, avec l’endroit où il la dit. Ce qui est à vous (ce que vous tapez et gardez, vos notes, votre bibliothèque, les résultats et les mots des sources) n’est ni cherché ni changé.","Chak fraz Clavis di, nan lang w ap itilize a, ak kote li di l. Sa ki pou ou (sa ou tape ak kenbe, nòt ou, bibliyotèk ou, rezilta yo ak mo sous yo) pa chèche e pa janm chanje."));
-  var inp=h("input.st-search",{type:"search",id:"st-find",placeholder:T("Words to find, for example: Take a topic offline","Des mots à trouver, par exemple : Emporter un sujet hors ligne","Mo pou jwenn, pa egzanp: Pran yon sijè san entènèt"),"aria-label":T("Find words","Trouver des mots","Chèche mo")});inp.value=FINDQ;
+function paneWords(b){
+  var steps=h("ol.st-steps",null,[[T("Press Pick words","Appuyez sur Choisir des mots","Peze Chwazi mo")],[T("Press any words in Clavis","Appuyez sur des mots de Clavis","Peze nenpòt mo nan Clavis")],[T("Write yours, and keep them","Écrivez les vôtres, et gardez-les","Ekri pa w, epi kenbe yo")]].map(function(s,i){return h("li",null,[h("span.st-stepn",{"aria-hidden":"true",text:String(i+1)}),s[0]]);}));
+  b.appendChild(h("div.st-card.st-hero",{id:"st-pickcard"},[h("span.st-disc.st-disc-lg",{"aria-hidden":"true",html:svg(IK.cursor)}),
+    h("div.st-herot",null,[h("h3",{text:T("Rewrite any words, right where they stand","Réécrivez n’importe quels mots, là où ils sont","Reekri nenpòt mo, kote yo ye a")}),steps]),
+    UI.key(T("Pick words on the page","Choisir des mots sur la page","Chwazi mo sou paj la"),function(){pickOn();},"primary",{id:"st-pick"})]));
+  var inp=h("input.st-search",{type:"search",id:"st-find",placeholder:T("A few words Clavis says…","Quelques mots que dit Clavis…","Kèk mo Clavis di…"),"aria-label":T("Find a sentence","Trouver une phrase","Jwenn yon fraz")});inp.value=FINDQ;
   var hits=h("div.st-hits",{id:"st-hits"}),t=0;inp.addEventListener("input",function(){clearTimeout(t);t=setTimeout(function(){FINDQ=inp.value;found(hits);},180);});
-  f.appendChild(inp);f.appendChild(hits);b.appendChild(f);if(FINDQ)found(hits);
+  var find=h("div.st-card",{id:"st-findcard"},[head(T("Find a sentence","Trouver une phrase","Jwenn yon fraz")),h("label.st-searchbox",null,[ico("search"),inp]),hits,
+    how(T("Every sentence Clavis says, in the language you are using, with where it says it. What is yours (what you type and keep, your notes, your library, the results and the sources’ words) is never searched and never changed.","Chaque phrase que dit Clavis, dans la langue choisie, avec l’endroit où il la dit. Ce qui est à vous (ce que vous tapez et gardez, vos notes, votre bibliothèque, les résultats et les mots des sources) n’est jamais cherché ni changé.","Chak fraz Clavis di, nan lang w ap itilize a, ak kote li di l. Sa ki pou ou (sa ou tape ak kenbe, nòt ou, bibliyotèk ou, rezilta yo ak mo sous yo) pa janm chèche e pa janm chanje."))]);
+  if(FINDQ)found(hits);else hits.appendChild(h("p.st-note",{text:T("Type a few words, and every place Clavis says them appears here.","Tapez quelques mots, et chaque endroit où Clavis les dit apparaît ici.","Tape kèk mo, e chak kote Clavis di yo ap parèt isit la.")}));
   var mine=S.words.filter(function(w){return w.kind!=="name";}).sort(function(x,z){return (z.at||0)-(x.at||0);});
-  var y=card(T("Your words","Vos mots","Mo ou yo"),mine.length?null:T("None yet. Each rewrite stays here with where it is made; Restore brings back the words Clavis was built with.","Aucun pour l’instant. Chaque réécriture reste ici avec l’endroit où elle est faite ; Rétablir ramène les mots d’origine de Clavis.","Poko genyen. Chak reekriti rete isit la ak kote li fèt; Retabli remete mo Clavis te fèt ak yo."),{id:"st-yours"});
-  mine.forEach(function(w){y.appendChild(h("div.st-row",{"data-id":w.id},[h("div.w",null,[h("span.where",{text:cap(placeLabel(w.scope))+(w.lang!==LV.lang()?" · "+langName(w.lang):"")}),h("span.from",{text:w.from}),h("span.st-arrow",{text:" → ","aria-hidden":"true"}),h("span.to",{text:w.to})]),
-    UI.key(T("Rewrite","Réécrire","Reekri"),function(){popFor(w.from,w.scope,null,w);},"small ghost",{"data-act":"rewrite"}),
-    UI.key(T("Restore","Rétablir","Retabli"),function(){removeWord(w.id);toast(T("Restored as built.","Rétabli d’origine.","Retabli jan li te fèt la."));paintRoom();},"small ghost",{"data-act":"restore"})]));});
-  b.appendChild(y);}
-function found(out){LV.clear(out);var q=fold(FINDQ.trim());if(q.length<2)return;out.appendChild(h("p.st-note",{text:T("Looking…","Recherche…","Ap chèche…")}));
+  var y=h("div.st-card",{id:"st-yours"},[head(T("Your rewrites","Vos réécritures","Reekriti ou yo"),mine.length)]);
+  if(!mine.length)y.appendChild(empty("words",T("Each rewrite stays here, with where it is made. Restore always brings back the words Clavis was built with.","Chaque réécriture reste ici, avec l’endroit où elle est faite. Rétablir ramène toujours les mots d’origine de Clavis.","Chak reekriti rete isit la, ak kote li fèt. Retabli toujou remete mo Clavis te fèt ak yo.")));
+  mine.forEach(function(w){y.appendChild(h("div.st-row.st-rw",{"data-id":w.id},[h("div.w",null,[h("span.where",{text:cap(placeLabel(w.scope))+(w.lang!==LV.lang()?" · "+langName(w.lang):"")}),
+      h("div.st-ba",null,[h("span.from",{text:w.from}),h("span.st-arrow",{"aria-hidden":"true",html:svg(IK.arrow)}),h("span.to",{text:w.to})])]),
+    ibtn("pen",T("Rewrite","Réécrire","Reekri"),function(){popFor(w.from,w.scope,null,w);},{"data-act":"rewrite"}),
+    ibtn("undo",T("Restore","Rétablir","Retabli"),function(){removeWord(w.id);toast(T("Restored as built.","Rétabli d’origine.","Retabli jan li te fèt la."));paintRoom();},{"data-act":"restore"})]));});
+  b.appendChild(cols([find],[y]));}
+function found(out){LV.clear(out);var q=fold(FINDQ.trim());if(q.length<2){out.appendChild(h("p.st-note",{text:T("Type a few words, and every place Clavis says them appears here.","Tapez quelques mots, et chaque endroit où Clavis les dit apparaît ici.","Tape kèk mo, e chak kote Clavis di yo ap parèt isit la.")}));return;}
+  out.appendChild(h("p.st-note",{text:T("Looking…","Recherche…","Ap chèche…")}));
   sentences().then(function(all){LV.clear(out);var L=LV.lang(),hits=[];
     for(var i=0;i<all.length&&hits.length<80;i++){var s=all[i][L==="fr"?1:L==="ht"?2:0]||"";if(!s||s.length<2||s!==s.trim()||/[:(]$/.test(s))continue;if(fold(s).indexOf(q)>=0)hits.push([s,all[i][3]]);}
-    if(!hits.length){out.appendChild(h("p.st-note",{text:T("Nothing Clavis says has those words.","Rien de ce que dit Clavis n’a ces mots.","Anyen Clavis di pa gen mo sa yo.")}));return;}
+    if(!hits.length){out.appendChild(empty("search",T("Nothing Clavis says has those words.","Rien de ce que dit Clavis n’a ces mots.","Anyen Clavis di pa gen mo sa yo.")));return;}
     hits.forEach(function(x){var s=x[0],w=null;for(var j=0;j<S.words.length;j++){var r=S.words[j];if(r.lang===L&&r.from===s&&r.scope==="*"){w=r;break;}}
-      out.appendChild(h("div.st-row",null,[h("div.w",null,[x[1]?h("span.where",{text:x[1]}):null,h("span.st-said",{text:w?w.to:s}),w?h("span.st-asbuilt",{text:" · "+T("as built: ","d’origine : ","jan li te fèt la: ")+s}):null]),
-        UI.key(T("Rewrite","Réécrire","Reekri"),function(){popFor(s,"*",null,w);},"small ghost")]));});},
+      out.appendChild(h("div.st-row.st-hit",null,[h("div.w",null,[x[1]?h("span.where",{text:x[1]}):null,h("span.st-said",{text:w?w.to:s}),w?h("span.st-asbuilt",{text:" · "+T("as built: ","d’origine : ","jan li te fèt la: ")+s}):null]),
+        ibtn("pen",T("Rewrite everywhere","Réécrire partout","Reekri toupatou"),function(){popFor(s,"*",null,w);},{"data-act":"rewrite"})]));});},
     function(){LV.clear(out);out.appendChild(h("p.st-note",{text:T("The list of Clavis’s sentences could not be opened here.","La liste des phrases de Clavis n’a pas pu s’ouvrir ici.","Lis fraz Clavis yo pa t ka louvri isit la.")}));});}
 function sentences(){if(WORDS)return Promise.resolve(WORDS);
   return LV.res("words.json").then(function(t){var a=JSON.parse(t),L=LV.HT||{};WORDS=a.map(function(x){return [x[0],x[1]||x[0],x[2]||L[x[0]]||x[0],x[3]||""];});return WORDS;});}
@@ -459,6 +523,8 @@ function sentences(){if(WORDS)return Promise.resolve(WORDS);
 /* ---------- Names: Clavis's own, and each room's name, its line in the Menu and its title ---------- */
 /* each as Clavis is built (src/ui.js's Menu and bar, src/ui2.js's and src/travel.js's titles), the same words in the same three languages */
 function MENU_T(){return T("Menu","Menu","Meni");}
+var EMO={display:"🎛",home:"🏠",library:"📚",fontes:"⛲",travel:"✈️",history:"🕘",tour:"🧭",guide:"🧭",studio:"🖋️",about:"ℹ️",menu:"☰",everyday:"Ⅰ",scholarly:"Ⅱ"};
+function emo(k,name){return EMO[k]?h("span.st-emo",{"aria-hidden":"true",text:EMO[k]}):h("span.st-emo.st-mono",{"aria-hidden":"true",text:String(name||k).charAt(0)});}
 function NAMES(){var dl=function(k){try{return LV.desk&&LV.desk.line?LV.desk.line(k):"";}catch(e){return "";}};return [
   {k:"display",n:T("Display and settings","Affichage et réglages","Afichaj ak reglaj"),line:T("Day and night, the bar, the text, every setting","Jour et nuit, la barre, le texte, chaque réglage","Jou ak lannwit, ba a, tèks la, chak reglaj"),bar:T("Display","Affichage")},
   {k:"home",n:T("Home","Accueil","Akèy"),line:T("The search and your folders","La recherche et vos dossiers","Rechèch la ak dosye ou yo"),
@@ -476,59 +542,135 @@ function NAMES(){var dl=function(k){try{return LV.desk&&LV.desk.line?LV.desk.lin
   {k:"menu",n:MENU_T(),bar:"☰ "+T("Menu","Menu")},
   {k:"everyday",n:T("Everyday","Au quotidien")},{k:"scholarly",n:T("Scholarly","Savant")}];}
 function nameRec(key){var L=LV.lang();for(var i=0;i<S.words.length;i++){var w=S.words[i];if(w.kind==="name"&&w.key===key&&w.lang===L)return w;}return null;}
+function named(key,as){var w=nameRec(key);return w?w.to:as;}
 /* a name kept: empty, or the words as built, gives back the words it was built with */
 function keepName(key,as,scope,val){var w=nameRec(key),to=String(val||"").replace(/\s+/g," ").trim();
-  if(!to||to===as){if(w){removeWord(w.id);toast(T("Restored as built.","Rétabli d’origine.","Retabli jan li te fèt la."));}return;}
-  if(w&&w.to===to)return;setWord({kind:"name",key:key,from:as,to:to,scope:scope,lang:LV.lang(),place:placeLabel(scope)},w);
-  toast(T("Named. Clavis says it your way now.","Nommé. Clavis le dit à votre façon maintenant.","Non an chanje. Clavis di l jan ou vle a kounye a."));}
-function nameField(id,label,key,as,scope){var w=nameRec(key),inp=h("input",{type:"text",id:id,placeholder:as,"aria-label":label+" · "+as});inp.value=w?w.to:"";
-  inp.addEventListener("change",function(){keepName(key,as,scope,inp.value);counts();});
-  inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();inp.blur();}});return field(label,inp);}
+  if(!to||to===as){if(w){removeWord(w.id);toast(T("Restored as built.","Rétabli d’origine.","Retabli jan li te fèt la."));return true;}return false;}
+  if(w&&w.to===to)return false;setWord({kind:"name",key:key,from:as,to:to,scope:scope,lang:LV.lang(),place:placeLabel(scope)},w);
+  toast(T("Named. Clavis says it your way now.","Nommé. Clavis le dit à votre façon maintenant.","Non an chanje. Clavis di l jan ou vle a kounye a."));return true;}
+function nameField(id,label,key,as,scope,live){var w=nameRec(key),inp=h("input",{type:"text",id:id,placeholder:as,"aria-label":label+" · "+as});inp.value=w?w.to:"";
+  if(live)inp.addEventListener("input",function(){live(inp.value.replace(/\s+/g," ").trim()||as);});
+  function commit(stay){if(!keepName(key,as,scope,inp.value))return;counts();setTimeout(function(){var a=document.activeElement,fid=stay?id:(a&&a.id);paintRoom();if(fid){var x=$(fid);if(x)try{x.focus();}catch(e){}}},0);}
+  inp.addEventListener("change",function(){commit(false);});
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();commit(true);}});
+  return field(label,inp,w?[ibtn("undo",T("As built: ","D’origine : ","Jan li te fèt la: ")+as,function(){keepName(key,as,scope,"");counts();paintRoom();},{"data-act":"asbuilt"})]:null);}
 function field(label,input,extra){if(!input.id)input.id=LV.uid("st-f");return h("div.st-field",null,[h("label",{"for":input.id,text:label}),h("div.st-fv",null,[input].concat(extra||[]))]);}
-function paneNames(b){var c=card(T("Clavis’s name","Le nom de Clavis","Non Clavis"),T("Its name in the bar, the window’s title, the Menu and the welcome door. Empty brings back Clavis. Names are kept for the language you are using: ","Son nom dans la barre, le titre de la fenêtre, le Menu et la porte d’accueil. Vide, il redevient Clavis. Les noms sont gardés pour la langue utilisée : ","Non li nan ba a, tit fenèt la, Meni an ak pòt akèy la. Vid, li tounen Clavis. Non yo kenbe pou lang w ap itilize a: ")+langName(LV.lang())+".");
-  c.appendChild(nameField("st-n-app",T("The app’s name","Le nom de l’app","Non aplikasyon an"),"app",LV.NAME,"*"));b.appendChild(c);
-  var p=card(T("Each room","Chaque salle","Chak sal"),T("Its name, wherever Clavis writes it so (the Menu, the bar, its title, the way back); in the bar, where its key is named apart; its line in the Menu; and its title, where it has one of its own. Empty brings back the words it was built with.","Son nom, partout où Clavis l’écrit ainsi (le Menu, la barre, son titre, le chemin du retour) ; dans la barre, là où sa touche a un nom à part ; sa ligne dans le Menu ; et son titre, là où elle en a un à elle. Vide ramène les mots d’origine.","Non li, toupatou kote Clavis ekri l konsa (Meni an, ba a, tit li, chemen retou a); nan ba a, kote bouton li gen yon non apa; liy li nan Meni an; ak tit li, kote li gen pa l. Vid remete mo li te fèt ak yo."));
-  var g=h("div.st-names");NAMES().forEach(function(r){var box=h("div.st-card",{"data-room":r.k},[h("h3",{text:r.n})]);
-    box.appendChild(nameField("st-n-"+r.k,T("Its name","Son nom","Non li"),r.k,r.n,"*"));
-    if(r.bar&&r.bar!==r.n)box.appendChild(nameField("st-n-"+r.k+"-bar",T("In the bar","Dans la barre","Nan ba a"),r.k+":bar",r.bar,"bar"));
-    if(r.line)box.appendChild(nameField("st-n-"+r.k+"-line",T("Its line in the Menu","Sa ligne dans le Menu","Liy li nan Meni an"),r.k+":line",r.line,"sheet:"+MENU_T()));
-    (r.titles||[]).forEach(function(t,i){box.appendChild(nameField("st-n-"+r.k+"-title"+(i?i+1:""),t[2],r.k+":title"+(i?i+1:""),t[0],"page:"+t[1]));});
-    g.appendChild(box);});p.appendChild(g);b.appendChild(p);}
+var NSEL="display";
+function paneNames(b){
+  var big=h("span.st-brandname",{text:named("app",LV.NAME)});
+  var app=h("div.st-card.st-brandcard",{id:"st-appcard"},[h("div.st-brandprev",{"aria-hidden":"true"},[h("span.st-brandseal",{html:svg('<circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.6"/><path d="M12 2.8v3.4M12 17.8v3.4M2.8 12h3.4M17.8 12h3.4"/>')}),big]),
+    h("div.st-brandfield",null,[nameField("st-n-app",T("Clavis’s name","Le nom de Clavis","Non Clavis"),"app",LV.NAME,"*",function(v){big.textContent=v;}),
+      h("p.st-note",{text:T("In the bar, the window’s title, the Menu and the welcome door, in ","Dans la barre, le titre de la fenêtre, le Menu et la porte d’accueil, en ","Nan ba a, tit fenèt la, Meni an ak pòt akèy la, an ")+langName(LV.lang())+T(". Empty brings back Clavis.",". Vide, il redevient Clavis.",". Vid, li tounen Clavis.")})])]);
+  b.appendChild(app);
+  var rooms=NAMES(),sel=rooms.filter(function(r){return r.k===NSEL;})[0]||rooms[0];NSEL=sel.k;
+  var filter=h("input",{type:"search",id:"st-n-find",placeholder:T("Find a room","Trouver une salle","Jwenn yon sal"),"aria-label":T("Find a room","Trouver une salle","Jwenn yon sal")});
+  var list=h("div.st-roomlist",{role:"listbox","aria-label":T("The rooms","Les salles","Sal yo")});
+  function changed(k){return !!(nameRec(k)||nameRec(k+":bar")||nameRec(k+":line")||nameRec(k+":title")||nameRec(k+":title2"));}
+  function paintList(){LV.clear(list);var q=fold(filter.value.trim());rooms.forEach(function(r){var nm=named(r.k,r.n);if(q&&fold(nm+" "+r.n).indexOf(q)<0)return;
+    list.appendChild(h("button.st-roomrow",{type:"button",role:"option",id:"st-nr-"+r.k,"aria-selected":r.k===NSEL?"true":"false",on:{click:function(){NSEL=r.k;paintRoom();var x=$("st-nr-"+r.k);if(x)try{x.focus();}catch(e){}}}},
+      [emo(r.k,r.n),h("span.st-rname",{text:nm}),changed(r.k)?h("span.st-dot",{title:T("Renamed","Renommée","Chanje non")}):null,ico("chev")]));});}
+  filter.addEventListener("input",paintList);paintList();
+  var left=h("div.st-card.st-roomsel",null,[head(T("Each room","Chaque salle","Chak sal")),h("label.st-searchbox",null,[ico("search"),filter]),list]);
+  var r=sel,nm=named(r.k,r.n);
+  var pvName=h("b",{text:nm}),pvLine=r.line?h("small",{text:named(r.k+":line",r.line)}):null,pvKey=r.bar&&r.bar!==r.n?h("span.st-np-key",{text:named(r.k+":bar",r.bar)}):null,
+    pvTitle=(r.titles||[]).length?h("span.st-np-h",{text:named(r.k+":title",r.titles[0][0])}):null;
+  var prev=h("div.st-nprev",{"aria-hidden":"true"},[h("div.st-np",null,[h("span.st-np-k",{text:T("In the Menu","Dans le Menu","Nan Meni an")}),h("div.st-np-row",null,[emo(r.k,r.n),h("span.st-np-t",null,[pvName,pvLine])])]),
+    pvKey?h("div.st-np",null,[h("span.st-np-k",{text:T("In the bar","Dans la barre","Nan ba a")}),pvKey]):null,pvTitle?h("div.st-np",null,[h("span.st-np-k",{text:T("Its title","Son titre","Tit li")}),pvTitle]):null]);
+  var ed=h("div.st-card.st-roomed",{id:"st-roomed","data-room":r.k},[h("div.st-ch",null,[emo(r.k,r.n),h("h3",{text:nm}),nm!==r.n?h("span.st-asb",{text:T("as built: ","d’origine : ","jan li te fèt la: ")+r.n}):null]),prev,
+    h("div.st-fields",null,[nameField("st-n-"+r.k,T("Its name","Son nom","Non li"),r.k,r.n,"*",function(v){pvName.textContent=v;}),
+      r.bar&&r.bar!==r.n?nameField("st-n-"+r.k+"-bar",T("In the bar","Dans la barre","Nan ba a"),r.k+":bar",r.bar,"bar",function(v){if(pvKey)pvKey.textContent=v;}):null,
+      r.line?nameField("st-n-"+r.k+"-line",T("Its line in the Menu","Sa ligne dans le Menu","Liy li nan Meni an"),r.k+":line",r.line,"sheet:"+MENU_T(),function(v){if(pvLine)pvLine.textContent=v;}):null].concat((r.titles||[]).map(function(t,i){
+        return nameField("st-n-"+r.k+"-title"+(i?i+1:""),t[2],r.k+":title"+(i?i+1:""),t[0],"page:"+t[1],i?null:function(v){if(pvTitle)pvTitle.textContent=v;});}))),
+    how(T("Its name changes wherever Clavis writes it just so: the Menu, the bar, its title and the way back. Where the bar names its key apart, that key has its own words; its line in the Menu and its title change only there. Empty brings back the words it was built with. Names are kept for the language you are using.","Son nom change partout où Clavis l’écrit ainsi : le Menu, la barre, son titre et le chemin du retour. Là où la barre nomme sa touche à part, cette touche a ses propres mots ; sa ligne dans le Menu et son titre ne changent que là. Vide ramène les mots d’origine. Les noms sont gardés pour la langue utilisée.","Non li chanje toupatou kote Clavis ekri l konsa: Meni an, ba a, tit li ak chemen retou a. Kote ba a bay bouton li yon non apa, bouton sa a gen pwòp mo pa l; liy li nan Meni an ak tit li chanje sèlman la. Vid remete mo li te fèt ak yo. Non yo kenbe pou lang w ap itilize a."))]);
+  b.appendChild(cols([left],[ed],"st-c12"));}
 
-/* ---------- Menu (Ingenium's Side bar) ---------- */
+/* ---------- Menu (Ingenium's Side bar): the Menu itself in miniature ---------- */
 function shownName(r){var w=nameRec(r==="guide"?"tour":r);return w?w.to:sideName(r);}
-function paneMenu(b){var c=card(null,T("A hidden room stays: Home’s folders, the Guide and the tour still open it. Display, Home and the Author Studio always stay, so the way back is never hidden.","Une salle cachée reste : les dossiers de l’Accueil, le Guide et la visite l’ouvrent encore. Affichage, Accueil et l’atelier de l’auteur restent toujours : le chemin du retour n’est jamais caché.","Yon sal ki kache rete: dosye Akèy yo, Gid la ak vizit la louvri l toujou. Afichaj, Akèy ak Atelye otè a toujou rete, konsa chemen retou a pa janm kache."),{id:"st-side"});
-  c.appendChild(h("h4.st-sgh",{text:T("At the top","En haut","Anlè")}));c.appendChild(h("ul.st-side",null,[sideRow("top","display",0,1)]));
-  GROUPS_SIDE().forEach(function(g){c.appendChild(h("h4.st-sgh",{text:g[1]}));var ul=h("ul.st-side",{"data-group":g[0]}),list=groupOrder(g[0]);
-    list.forEach(function(r,i){ul.appendChild(sideRow(g[0],r,i,list.length));});c.appendChild(ul);});
-  c.appendChild(h("div.st-keys",null,[UI.key(T("The order it was built with, every room shown","L’ordre d’origine, chaque salle montrée","Lòd li te fèt la, chak sal parèt"),function(){sideSet({},T("Gave the Menu back its built order, every room shown","Rendu au Menu son ordre d’origine, chaque salle montrée","Remete Meni an nan lòd li te fèt la, chak sal parèt"));paintRoom();},"small",{id:"st-side-reset",disabled:sideCount()?null:""})]));
-  b.appendChild(c);}
-function sideRow(g,r,i,n){var off=isHidden(r),nm=shownName(r),keep=!!KEEP_SHOWN[r],top=g==="top";
-  var cb=h("input",{type:"checkbox","aria-label":T("Show ","Montrer ","Montre ")+nm+T(" in the Menu"," dans le Menu"," nan Meni an")});cb.checked=!off;if(keep){cb.checked=true;cb.disabled=true;}
-  cb.addEventListener("change",function(){sideShow(r,cb.checked);});
-  return h("li.st-srow"+(off?".off":""),{"data-room":r},[h("span.nm",{text:nm}),
-    UI.key(T("Up","Monter","Monte"),function(){sideMove(g,r,-1);},"small ghost",{"aria-label":T("Move ","Monter ","Monte ")+nm,disabled:top||i===0?"":null}),
-    UI.key(T("Down","Descendre","Desann"),function(){sideMove(g,r,1);},"small ghost",{"aria-label":T("Move down ","Descendre ","Desann ")+nm,disabled:top||i===n-1?"":null}),
-    h("label.st-show",{title:keep?T("Always shown","Toujours montrée","Toujou parèt"):null},[cb,h("span",{text:T("Shown","Montrée","Parèt")})])]);}
+var GRIPFOCUS=null,DRAG=null;
+function paneMenu(b){var mm=h("div.st-mm",{id:"st-mm"});
+  mm.appendChild(h("div.st-mm-top",{"aria-hidden":"true"},[h("span",{text:named("menu",MENU_T())}),h("span.st-mm-x",{text:"✕"})]));
+  mm.appendChild(h("ul.st-mm-g",{"data-group":"top"},[mmRow("top","display",0,1)]));
+  GROUPS_SIDE().forEach(function(g){var list=groupOrder(g[0]),ul=h("ul.st-mm-g",{"data-group":g[0],"aria-label":g[1]});
+    list.forEach(function(r,i){ul.appendChild(mmRow(g[0],r,i,list.length));});mm.appendChild(h("div.st-mm-h",{text:g[1]}));mm.appendChild(ul);});
+  var live=h("p.st-live",{id:"st-mm-live",role:"status","aria-live":"polite"});if(GRIPFOCUS&&GRIPFOCUS.say)live.textContent=GRIPFOCUS.say;
+  var left=h("div.st-card",{id:"st-side"},[head(T("Your Menu","Votre Menu","Meni ou"),null,[UI.key(T("As built","D’origine","Jan li te fèt la"),function(){sideSet({},T("Gave the Menu back its built order, every room shown","Rendu au Menu son ordre d’origine, chaque salle montrée","Remete Meni an nan lòd li te fèt la, chak sal parèt"));paintRoom();},"small",{id:"st-side-reset",disabled:sideCount()?null:""})]),
+    h("p.st-tip",null,[ico("grip"),h("span",{text:T("Drag a room by its handle, or press the handle and use ↑ ↓. Its switch shows or hides it.","Glissez une salle par sa poignée, ou appuyez sur la poignée et utilisez ↑ ↓. Son interrupteur la montre ou la cache.","Trennen yon sal pa manch li, oswa peze manch lan epi itilize ↑ ↓. Switch li a montre l oswa kache l.")})]),mm,live]);
+  var bar=h("div.st-mbar",{id:"st-mbar","aria-hidden":"true"});
+  var BAR={library:T("Library","Bibliothèque","Bibliyotèk"),fontes:"Fontes",travel:T("Travel","Voyages","Vwayaj"),history:T("History","Historique","Istwa"),display:T("Display","Affichage"),guide:T("Guide","Guide"),studio:T("Studio","Atelier","Atelye"),about:T("About","À propos")};
+  var keyOf=function(r){var k=r==="guide"?"tour":r,nb=nameRec(k+":bar"),same={fontes:1,travel:1,history:1}[r];return h("span.st-mk"+(isHidden(r)?".off":""),{"data-room":r,text:nb?nb.to:same?named(k,BAR[r]):BAR[r]});};
+  groupOrder("rooms").filter(function(r){return BAR[r];}).forEach(function(r){bar.appendChild(keyOf(r));});bar.appendChild(h("i.st-msep"));bar.appendChild(keyOf("display"));
+  groupOrder("clavis").forEach(function(r){bar.appendChild(keyOf(r));});bar.appendChild(h("span.st-mk.st-mk-menu",{text:"☰ "+named("menu",MENU_T())}));
+  var right=[h("div.st-card",{id:"st-barcard"},[head(T("The bar, with every key out","La barre, toutes touches sorties","Ba a, ak tout bouton yo deyò")),bar,
+      h("p.st-note",{text:T("When the bar shows every key (Display, Look, Top bar), it follows your Menu; a hidden room’s key leaves it too.","Quand la barre montre toutes les touches (Affichage, Apparence, Barre du haut), elle suit votre Menu ; la touche d’une salle cachée la quitte aussi.","Lè ba a montre tout bouton yo (Afichaj, Aparans, Ba anlè a), li swiv Meni ou; bouton yon sal ki kache kite l tou.")})]),
+    h("div.st-card.st-good",null,[head(T("Good to know","Bon à savoir","Bon pou konnen")),h("ul.st-bul",null,[
+      h("li",null,[ico("eyeOff"),h("span",{text:T("A hidden room still opens from Home’s folders, the Guide and the tour.","Une salle cachée s’ouvre encore depuis les dossiers de l’Accueil, le Guide et la visite.","Yon sal ki kache louvri toujou nan dosye Akèy yo, Gid la ak vizit la.")})]),
+      h("li",null,[ico("lock"),h("span",{text:T("Display, Home and the Author Studio always stay, so the way back is never hidden.","Affichage, Accueil et l’atelier de l’auteur restent toujours : le chemin du retour n’est jamais caché.","Afichaj, Akèy ak Atelye otè a toujou rete, konsa chemen retou a pa janm kache.")})]),
+      h("li",null,[ico("undo"),h("span",{text:T("Every change is in the Change log, with its Undo.","Chaque changement est dans le journal, avec son Annuler.","Chak chanjman nan Jounal la, ak Anile li.")})])])])];
+  b.appendChild(cols([left],right,"st-c32"));
+  if(GRIPFOCUS){var gb=b.querySelector('.st-mm-row[data-room="'+GRIPFOCUS.r+'"] .st-grip');GRIPFOCUS=null;if(gb)setTimeout(function(){try{gb.focus({preventScroll:true});}catch(e){}},0);}}
+function mmRow(g,r,i,n){var off=isHidden(r),nm=shownName(r),keep=!!KEEP_SHOWN[r],top=g==="top";
+  var grip=top?h("span.st-grip.st-grip-off",{"aria-hidden":"true",html:svg(IK.grip)})
+    :h("button.st-grip",{type:"button","aria-label":T("Move ","Déplacer ","Deplase ")+nm+T(" (arrow keys)"," (flèches)"," (flèch)"),"data-tip":T("Drag, or press and use ↑ ↓","Glissez, ou appuyez et utilisez ↑ ↓","Trennen, oswa peze epi itilize ↑ ↓"),html:svg(IK.grip)});
+  var row=h("li.st-mm-row"+(off?".off":""),{"data-room":r,"data-group":g},[grip,emo(r==="guide"?"tour":r,nm),h("span.st-mm-n",{text:nm}),
+    keep?h("span.st-lockic",{role:"img","aria-label":T("Always shown","Toujours montrée","Toujou parèt"),"data-tip":T("Always shown","Toujours montrée","Toujou parèt"),html:svg(IK.lock)})
+      :toggle(!off,T("Show ","Montrer ","Montre ")+nm+T(" in the Menu"," dans le Menu"," nan Meni an"),function(v){sideShow(r,v);},{id:"st-show-"+r})]);
+  if(!top){grip.addEventListener("keydown",function(e){if(e.key!=="ArrowUp"&&e.key!=="ArrowDown")return;e.preventDefault();var d=e.key==="ArrowUp"?-1:1;if((d<0&&i===0)||(d>0&&i===n-1))return;
+      GRIPFOCUS={r:r,say:nm+": "+(i+1+d)+T(" of "," sur "," sou ")+n};sideMove(g,r,d);});
+    grip.addEventListener("pointerdown",function(e){dragStart(e,row,g);});}
+  return row;}
+/* dragging a row: it follows the pointer, the others make way, and where it is let go is its place */
+function dragStart(e,row,g){if(e.pointerType==="mouse"&&e.button!==0)return;e.preventDefault();DRAG={row:row,ul:row.parentNode,g:g,y0:e.clientY,moved:false};row.classList.add("st-dragging");
+  document.addEventListener("pointermove",dragMove,true);document.addEventListener("pointerup",dragEnd,true);document.addEventListener("pointercancel",dragEnd,true);}
+function dragMove(e){if(!DRAG)return;var row=DRAG.row,ul=DRAG.ul,y=e.clientY,sib=[].slice.call(ul.children).filter(function(x){return x!==row;}),before=null;
+  for(var i=0;i<sib.length;i++){var rc=sib[i].getBoundingClientRect();if(y<rc.top+rc.height/2){before=sib[i];break;}}
+  if(before!==row.nextElementSibling){var t0=row.getBoundingClientRect().top;ul.insertBefore(row,before);DRAG.y0+=row.getBoundingClientRect().top-t0;DRAG.moved=true;}
+  var dy=y-DRAG.y0;if(Math.abs(dy)>2)DRAG.moved=true;row.style.transform="translateY("+dy+"px)";}
+function dragEnd(){if(!DRAG)return;var d=DRAG;DRAG=null;["pointermove","pointerup","pointercancel"].forEach(function(t){document.removeEventListener(t,t==="pointermove"?dragMove:dragEnd,true);});
+  d.row.classList.remove("st-dragging");d.row.style.transform="";if(!d.moved)return;
+  var order=[].slice.call(d.ul.children).map(function(x){return x.getAttribute("data-room");}),built=[];GROUPS_SIDE().forEach(function(x){if(x[0]===d.g)built=x[2];});
+  if(JSON.stringify(order)===JSON.stringify(groupOrder(d.g)))return;var next=clone(S.side);next.order=next.order||{};
+  if(JSON.stringify(order)===JSON.stringify(built))delete next.order[d.g];else next.order[d.g]=order;
+  sideSet(next,T("Moved ","Déplacé ","Deplase ")+sideName(d.row.getAttribute("data-room"))+T(" in the Menu"," dans le Menu"," nan Meni an"));paintRoom();}
 
-/* ---------- Look ---------- */
-function colorIn(k,built,night){var v=S.look[k]||built,inp=h("input",{type:"color",id:"st-l-"+k,"aria-label":lookName(k)});inp.value=v;
-  inp.addEventListener("change",function(){var x=inp.value.toLowerCase();setLook(k,x===built?null:x);toast(lookName(k)+": "+x);paintRoom();});
-  return field(lookName(k),inp,[h("span.st-note",{text:S.look[k]?T("Yours: ","Le vôtre : ","Pa w: ")+S.look[k]:T("As built: ","D’origine : ","Jan li te fèt la: ")+built}),
-    S.look[k]?UI.key(T("As built","D’origine","Jan li te fèt la"),function(){setLook(k,null);paintRoom();},"small ghost",{id:"st-lr-"+k}):null]);}
-function paneLook(b){var pc=card(T("Ready looks","Apparences prêtes","Aparans ki pare"),T("A look to start from; each part can be changed below. Clavis’s own brings back the look it was built with.","Une apparence pour commencer ; chaque partie peut être changée plus bas. Celle de Clavis ramène l’apparence d’origine.","Yon aparans pou kòmanse; ou ka chanje chak pati anba a. Pa Clavis la remete aparans li te fèt ak li a."));
-  var ps=h("div.st-presets");PRESETS().forEach(function(P,i){var on=JSON.stringify(okLook(P[1]))===JSON.stringify(S.look);
-    ps.appendChild(h("button.st-swatch",{type:"button",id:"st-pre-"+i,"aria-pressed":on?"true":"false",on:{click:function(){lookAll(P[1],T("Chose a look: ","Choisi une apparence : ","Chwazi yon aparans: ")+P[0]);paintRoom();}}},
-      [h("i",{"aria-hidden":"true",style:{background:P[1].accent||builtAccent()}}),P[0]]));});pc.appendChild(ps);b.appendChild(pc);
-  var c=card(T("Colour, gold, letters and depth","Couleur, or, lettres et profondeur","Koulè, lò, lèt ak pwofondè"),null);
-  c.appendChild(colorIn("accent",builtAccent()));c.appendChild(colorIn("goldDay",builtGold(false)));c.appendChild(colorIn("goldNight",builtGold(true)));
-  [["head",HEAD,"cormorant"],["text",TEXT,"inter"]].forEach(function(g){var k=g[0],val=S.look[k]||g[2];
-    var sel=h("select",{id:"st-l-"+k,"aria-label":lookName(k)},Object.keys(g[1]).map(function(o){return h("option",{value:o,text:fontName(k,o)+(o===g[2]?" "+T("(Clavis’s own)","(celles de Clavis)","(pa Clavis la)"):"")});}));sel.value=val;
-    sel.addEventListener("change",function(){setLook(k,sel.value===g[2]?null:sel.value);toast(lookName(k)+": "+fontName(k,sel.value));});c.appendChild(field(lookName(k),sel));});
-  var d=h("select",{id:"st-l-depth","aria-label":lookName("depth")},[["",depthName("")],["soft",depthName("soft")],["deep",depthName("deep")]].map(function(o){return h("option",{value:o[0],text:o[1]});}));d.value=S.look.depth||"";
-  d.addEventListener("change",function(){setLook("depth",d.value||null);});c.appendChild(field(lookName("depth"),d));
-  c.appendChild(h("p.st-note",{text:T("The accent’s lighter shade is made from it for the night. Day and night, their palettes and the text’s size stay in Display.","La teinte plus claire de l’accent en est tirée pour la nuit. Le jour, la nuit, leurs palettes et la taille du texte restent dans Affichage.","Nyans pi klè aksan an fèt avè l pou lannwit. Jou, lannwit, palèt yo ak gwosè tèks la rete nan Afichaj.")}));
-  b.appendChild(c);}
+/* ---------- Look: ready looks, swatches, letters shown in themselves, real keys, and Clavis in miniature ---------- */
+function ACCENTS(){return [["#61386a","Wisteria"],["#3b5278","Bluebell"],["#5b2a6e","Amethyst"],["#4f4b5a","Pewter"],["#26262e",T("Ink","Encre","Lank")],["#7a416f",T("Heather","Bruyère","Bri")]];}
+function GOLDS(night){return night?[["#e2cda0","Champagne"],["#c8a45e",T("Old gold","Vieil or","Vye lò")],["#c9c5d4",T("Silver","Argent","Ajan")]]
+  :[["#be9c5c","Champagne"],["#a07a3c",T("Old gold","Vieil or","Vye lò")],["#9a96a6",T("Silver","Argent","Ajan")]];}
+var FACE={head:{cormorant:"'Clavis Cormorant','Cormorant Garamond',Cormorant,Garamond,Georgia,serif"},text:{inter:"'Clavis Inter',Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"}};
+function faceOf(k,o){var m=k==="head"?HEAD:TEXT;return m[o]||FACE[k][o]||"inherit";}
+function swatches(k,list,built){var cur=(S.look[k]||built).toLowerCase(),row=h("div.st-swatches",{role:"radiogroup","aria-label":lookName(k)});
+  var inList=list.some(function(x){return x[0].toLowerCase()===cur;});
+  list.forEach(function(x){var on=x[0].toLowerCase()===cur;row.appendChild(h("button.st-sw",{type:"button",role:"radio","aria-checked":on?"true":"false","aria-label":x[1]+(x[0].toLowerCase()===built.toLowerCase()?" · "+T("as built","d’origine","jan li te fèt la"):""),
+    "data-tip":x[1]+(x[0].toLowerCase()===built.toLowerCase()?" · "+T("as built","d’origine","jan li te fèt la"):""),"data-sw":x[0],style:{"--sw":x[0]},on:{click:function(){setLook(k,x[0].toLowerCase()===built.toLowerCase()?null:x[0].toLowerCase());paintRoom();}}}));});
+  var inp=h("input",{type:"color",id:"st-l-"+k,"aria-label":lookName(k)+": "+T("your own","le vôtre","pa w")});inp.value=cur;
+  inp.addEventListener("change",function(){var x=inp.value.toLowerCase();setLook(k,x===built.toLowerCase()?null:x);paintRoom();});
+  row.appendChild(h("label.st-sw.st-sw-own",{"aria-checked":inList?"false":"true","data-tip":T("Your own colour","Votre propre couleur","Pwòp koulè pa w"),style:{"--sw":cur}},[inp,h("span",{"aria-hidden":"true",html:svg(IK.plus)})]));return row;}
+function fontTiles(k,map,built){var cur=S.look[k]||built,row=h("div.st-fonts",{role:"radiogroup","aria-label":lookName(k)});
+  Object.keys(map).forEach(function(o){var on=cur===o;row.appendChild(h("button.st-font",{type:"button",role:"radio",id:"st-f-"+k+"-"+o,"aria-checked":on?"true":"false",on:{click:function(){setLook(k,o===built?null:o);paintRoom();}}},
+    [h("span.st-aa",{"aria-hidden":"true",text:"Aa",style:{"font-family":faceOf(k,o)}}),h("span.st-fname",{text:fontName(k,o)})]));});return row;}
+function paneLook(b){var L=S.look;
+  var g=h("div.st-looks");PRESETS().forEach(function(P,i){var on=JSON.stringify(okLook(P[1]))===JSON.stringify(L),acc=P[1].accent||builtAccent(),gold=P[1].goldDay||builtGold(false),hf=P[1].head?faceOf("head",P[1].head):faceOf("head","cormorant");
+    g.appendChild(h("button.st-lookcard",{type:"button",id:"st-pre-"+i,"aria-pressed":on?"true":"false",on:{click:function(){lookAll(P[1],T("Chose a look: ","Choisi une apparence : ","Chwazi yon aparans: ")+P[0]);paintRoom();}}},[
+      h("span.st-lc",{"aria-hidden":"true",style:{"--lc-acc":acc,"--lc-gold":gold}},[h("span.st-lc-aa",{text:"Aa",style:{"font-family":hf}}),h("span.st-lc-rule"),h("span.st-lc-keys",null,[h("i"),h("i")])]),h("span.st-lc-name",{text:P[0]})]));});
+  var ready=h("div.st-card",{id:"st-ready"},[head(T("Ready looks","Apparences prêtes","Aparans ki pare")),g]);
+  var colours=h("div.st-card",{id:"st-colours"},[head(T("Colours","Couleurs","Koulè")),
+    h("div.st-swl",{text:lookName("accent")}),swatches("accent",ACCENTS(),builtAccent()),
+    h("div.st-swl",{text:lookName("goldDay")}),swatches("goldDay",GOLDS(false),builtGold(false)),
+    h("div.st-swl",{text:lookName("goldNight")}),swatches("goldNight",GOLDS(true),builtGold(true))]);
+  var letters=h("div.st-card",{id:"st-letters"},[head(T("Letters","Lettres","Lèt")),h("div.st-swl",{text:lookName("head")}),fontTiles("head",HEAD,"cormorant"),h("div.st-swl",{text:lookName("text")}),fontTiles("text",TEXT,"inter")]);
+  var dr=h("div.st-depths",{role:"radiogroup","aria-label":lookName("depth")});
+  [["soft",depthName("soft")],["",depthName("")],["deep",depthName("deep")]].forEach(function(o){var on=(L.depth||"")===o[0];
+    dr.appendChild(h("button.st-depth",{type:"button",role:"radio",id:"st-depth-"+(o[0]||"own"),"aria-checked":on?"true":"false","data-depth":o[0]||"own",on:{click:function(){setLook("depth",o[0]||null);paintRoom();}}},
+      [h("span.key.small.st-dkey",{"aria-hidden":"true",text:T("Search","Chercher","Chèche")}),h("span.st-dname",{text:o[1]})]));});
+  var depth=h("div.st-card",{id:"st-depthcard"},[head(lookName("depth")),dr]);
+  var pv=h("div.st-card.st-preview",{id:"st-preview"},[head(T("Clavis, as it looks now","Clavis, tel qu’il est maintenant","Clavis, jan li ye kounye a")),
+    h("div.st-pv",{"aria-hidden":"true"},[h("div.st-pv-bar",null,[h("span.st-pv-seal"),h("b.st-pv-name",{text:named("app",LV.NAME)}),h("span.st-sp"),h("span.key.small.st-pv-k",{text:"☰ "+named("menu",MENU_T())})]),
+      h("div.st-pv-body",null,[h("div.st-pv-h",{text:named("home:title",T("What are you looking for?","Que cherchez-vous ?","Kisa w ap chèche?"))}),
+        h("div.st-pv-q",null,[h("span",{text:T("Search the web, or what you keep…","Cherchez sur le web, ou dans ce que vous gardez…","Chèche sou entènèt, oswa nan sa ou kenbe…")}),h("span.key.small.primary.st-pv-go",{text:T("Search","Chercher","Chèche")})]),
+        h("div.st-pv-tab",{text:T("Pick up where you left off","Reprendre où vous en étiez")}),h("div.st-pv-rule"),
+        h("div.st-pv-keys",null,[h("span.key.small",{text:named("library:bar",T("Library","Bibliothèque","Bibliyotèk"))}),h("span.key.small",{text:"Fontes"}),h("span.key.small",{text:named("travel",T("Travel","Voyages","Vwayaj"))})])])]),
+    h("p.st-note",{text:T("Everything you choose changes at once, here and behind the studio. The accent’s lighter shade is made from it for the night.","Tout ce que vous choisissez change aussitôt, ici et derrière l’atelier. La teinte plus claire de l’accent en est tirée pour la nuit.","Tout sa ou chwazi chanje touswit, isit la ak dèyè atelye a. Nyans pi klè aksan an fèt avè l pou lannwit.")})]);
+  b.appendChild(cols([ready,colours,letters],[pv,depth],"st-c32 st-lookcols"));}
 
 /* ---------- Additions: her layers (Ingenium's r226, Your layers) ---------- */
 var LT="pages",LF=null;
@@ -536,47 +678,58 @@ function PLACES(){return [["home",T("Home","Accueil","Akèy")],["search",T("The 
   ["history",T("History","Historique","Istwa")],["travel",T("Travel","Voyages","Vwayaj")],["read",T("The reader","La liseuse","Lektè a")],["paper",T("A paper","Un article","Yon atik")],["author",T("An author","Un auteur","Yon otè")]];}
 function placeName(p){var n=p;PLACES().forEach(function(x){if(x[0]===p)n=x[1];});return n;}
 function cardName(c){return {recent:T("Pick up where you left off","Reprendre où vous en étiez"),desk:T("On your desk (or Waiting for you)","Sur votre bureau (ou Ce qui vous attend)","Sou biwo ou (oswa Sa k ap tann ou)"),kept:T("Kept on this device","Gardé sur cet appareil")}[c]||c;}
-function onOff(it){return it.on===false?T("Turn on","Activer","Limen"):T("Turn off","Désactiver","Etenn");}
-function itemRow(title,sub,acts,bad,id){return h("div.st-row.st-item",{"data-item":id||""},[h("div.w",null,[h("div.st-what",{text:title}),sub?h("div.when"+(bad?".st-bad":""),{text:sub}):null])].concat(acts.map(function(a){return UI.key(a[0],a[1],"small "+(a[2]||"ghost"),a[3]||null);})));}
-function form(fields,onKeep){var f=h("div.st-form",{id:"st-lform"});fields.forEach(function(fl){var inp;
+function LKINDS(){return [["pages","page",T("Pages","Pages","Paj"),T("Rooms of your own, in the Menu","Des salles à vous, dans le Menu","Sal pa w, nan Meni an")],
+  ["sections","section",T("Sections","Sections","Seksyon"),T("Your words on any page","Vos mots sur n’importe quelle page","Mo pa w sou nenpòt paj")],
+  ["scripts","script",T("Scripts","Scripts","Script"),T("Code that runs as Clavis starts","Du code lancé au démarrage de Clavis","Kòd ki mache lè Clavis demare")],
+  ["styles","style",T("Styles","Styles","Stil"),T("Your CSS, over Clavis’s own","Votre CSS, par-dessus celui de Clavis","CSS pa w, sou pa Clavis la")],
+  ["hide","eyeOff",T("Hidden","Cachés","Kache"),T("Rooms and Home’s folders set aside","Salles et dossiers de l’Accueil mis de côté","Sal ak dosye Akèy ou mete sou kote")]];}
+function form(title,fields,onKeep){var f=h("div.st-form",{id:"st-lform"},[h("h4",{text:title})]);fields.forEach(function(fl){var inp;
     if(fl.type==="area")inp=h("textarea.st-code",{spellcheck:"false",rows:String(fl.rows||8)});else if(fl.type==="select")inp=h("select",null,fl.opts.map(function(o){return h("option",{value:o[0],text:o[1]});}));else inp=h("input",{type:"text"});
     inp.value=fl.value==null?"":fl.value;if(fl.ph)inp.placeholder=fl.ph;inp.setAttribute("data-k",fl.k);inp.id="st-lf-"+fl.k;
     f.appendChild(h("label.st-lf",{"for":inp.id},[h("span",{text:fl.label}),inp]));if(fl.after)f.appendChild(fl.after(inp));});
   f.appendChild(h("div.st-keys",null,[UI.key(T("Keep it","Le garder","Kenbe l"),function(){var v={};LV.qsa("[data-k]",f).forEach(function(i){v[i.getAttribute("data-k")]=i.value;});if(onKeep(v)!==false){LF=null;paintRoom();}},"small primary",{id:"st-lf-keep"}),
-    UI.key(T("Cancel","Annuler","Anile"),function(){LF=null;paintRoom();},"small ghost",{id:"st-lf-cancel"})]));return f;}
+    UI.key(T("Cancel","Annuler","Anile"),function(){LF=null;paintRoom();},"small ghost",{id:"st-lf-cancel"})]));
+  /* the first field takes the focus, unless she is already in one of the form's fields: what she types stays where she types it */
+  setTimeout(function(){var a=document.activeElement;if(a&&a!==f&&f.contains(a))return;var x=f.querySelector("input,textarea");if(x)try{x.focus({preventScroll:false});}catch(e){}},30);return f;}
 function fromFile(inp){return h("div.st-keys",null,[UI.key(T("Read it from a file…","La lire depuis un fichier…","Li l nan yon fichye…"),function(){var x=h("input",{type:"file",accept:".html,.htm,text/html",style:{display:"none"}});document.body.appendChild(x);
   x.addEventListener("change",function(){var fl=x.files&&x.files[0];x.remove();if(!fl)return;(fl.text?fl.text():new Response(fl).text()).then(function(t){inp.value=t;});});x.click();},"small ghost",{id:"st-lf-file"})]);}
+/* a layer as a card: its mark, its name, its switch; what it is, in a line; its keys */
+function lcard(kind,it,mark,title,sub,bad,acts,onSwitch){return h("div.st-lcard.st-item"+(it.on===false?".off":""),{"data-item":it.id},[
+  h("div.st-lc-head",null,[h("span.st-tdisc",{"aria-hidden":"true",html:svg(IK[mark])}),h("b.st-what",{text:title}),toggle(it.on!==false,(it.on===false?T("Turn on ","Activer ","Limen "):T("Turn off ","Désactiver ","Etenn "))+title,onSwitch,{"data-act":"switch"})]),
+  h("div.when"+(bad?".st-bad":""),{text:sub}),h("div.st-lc-acts",null,acts)]);}
 function paneAdds(b){
-  if(SAFE)b.appendChild(h("div.st-safe",{id:"st-safe-note"},[h("p",{text:SAFEWHY.indexOf("stopped:")===0?T("This start is without your layers: the last start stopped while your script “","Ce démarrage est sans vos ajouts : le dernier s’est arrêté pendant que tournait votre script « ","Demaraj sa a san ajou ou yo: dènye a te kanpe pandan script ou “")+SAFEWHY.slice(8)+T("” ran. Look at it below, then start with your layers again."," ». Regardez-le ci-dessous, puis redémarrez avec vos ajouts.","” t ap mache. Gade l anba a, epi demare ak ajou ou yo ankò."):T("This start is without your layers, as you asked.","Ce démarrage est sans vos ajouts, comme vous l’avez demandé.","Demaraj sa a san ajou ou yo, jan ou te mande a.")}),
-    h("div.st-keys",null,[UI.key(T("Start with your layers again","Redémarrer avec vos ajouts","Demare ak ajou ou yo ankò"),function(){safeStart(false);},"primary",{id:"st-safe-off"})])]));
-  var c=card(T("Your layers","Vos couches","Kouch ou yo"),T("Your own additions, loaded as Clavis starts on this device. Nothing in the built Clavis is changed: turn one off, or start without them all, and Clavis is as it was built.","Vos propres ajouts, chargés au démarrage de Clavis sur cet appareil. Rien du Clavis d’origine n’est changé : désactivez-en un, ou démarrez sans eux, et Clavis est tel qu’il a été construit.","Pwòp ajou pa w, ki chaje lè Clavis demare sou aparèy sa a. Anyen nan Clavis jan li te fèt la pa chanje: etenn youn, oswa demare san yo tout, e Clavis jan li te fèt la."),{id:"st-layers"});
-  var strip=h("div.st-strip",{role:"tablist","aria-label":T("Your layers","Vos couches","Kouch ou yo")});
-  [["pages",T("Pages","Pages","Paj")],["sections",T("Sections","Sections","Seksyon")],["scripts",T("Scripts","Scripts","Script")],["styles",T("Styles","Styles","Stil")],["hide",T("Hidden","Cachés","Kache")]].forEach(function(t){
-    var n=t[0]==="hide"?Y.hide.cards.length+(S.side.hidden||[]).length:Y[t[0]].length;
-    strip.appendChild(h("button",{type:"button",role:"tab",id:"st-lt-"+t[0],"aria-selected":LT===t[0]?"true":"false",on:{click:function(){LT=t[0];LF=null;paintRoom();}}},[t[1],n?h("span.st-ln",{text:String(n)}):null]));});
-  c.appendChild(strip);var pn=h("div.st-lpane",{role:"tabpanel","aria-labelledby":"st-lt-"+LT});c.appendChild(pn);paintLayer(pn);
-  if(!SAFE)c.appendChild(h("div.st-keys",null,[UI.key(T("Start without your layers","Démarrer sans vos ajouts","Demare san ajou ou yo"),function(){safeStart(true);},"small",{id:"st-safe",title:T("Starts Clavis again","Redémarre Clavis","Demare Clavis ankò")})]));
-  c.appendChild(h("p.st-note",{text:T("A script runs inside Clavis with all its power: it can read and change what Clavis keeps on this device. Keep only scripts you wrote or understand. If a start ever stops while one of them runs, the next start is without your layers, and says which.","Un script tourne dans Clavis avec tout son pouvoir : il peut lire et changer ce que Clavis garde sur cet appareil. Ne gardez que des scripts que vous avez écrits ou que vous comprenez. Si un démarrage s’arrête pendant que l’un d’eux tourne, le suivant se fait sans vos ajouts, et dit lequel.","Yon script mache anndan Clavis ak tout pouvwa li: li ka li e chanje sa Clavis kenbe sou aparèy sa a. Kenbe sèlman script ou ekri oswa ou konprann. Si yon demaraj janm kanpe pandan youn ap mache, pwochen an ap fèt san ajou ou yo, e l ap di kilès.")}));
-  b.appendChild(c);}
-function paintLayer(pn){var items=h("div.st-items");pn.appendChild(items);var F=LF&&LF.k===LT?LF:null;
-  var fresh=function(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);};
-  if(LT==="pages"){Y.pages.forEach(function(p){items.appendChild(itemRow((p.icon||"✦")+" "+p.name,(p.on===false?T("Off · ","Désactivée · ","Etenn · "):"")+T("a page of its own, in the Menu","une page à elle, dans le Menu","yon paj pou kont li, nan Meni an")+" · "+Math.max(1,Math.round(p.html.length/1024))+" KB",
-      [[T("Open","Ouvrir","Louvri"),function(){if(narrowWin())close();else setDock(true);LV.go("mine",{p:p.id});}],[T("Edit","Modifier","Modifye"),function(){LF={k:"pages",id:p.id};paintRoom();}],
-       [onOff(p),function(){var x=clone(p);x.on=p.on===false;layerSet("pages",x,(x.on?T("Turned on the page “","Activé la page « ","Limen paj “"):T("Turned off the page “","Désactivé la page « ","Etenn paj “"))+p.name+T("”"," »","”"));paintRoom();}],
-       [T("Remove","Retirer","Retire"),function(){layerSet("pages",p,T("Removed the page “","Retiré la page « ","Retire paj “")+p.name+T("”"," »","”"),true);paintRoom();}]],false,p.id));});
-    if(F){var p0=F.id?pageOf(F.id)||{}:{};pn.appendChild(form([{k:"name",label:T("Its name in the Menu","Son nom dans le Menu","Non li nan Meni an"),value:p0.name||"",ph:T("My reading list","Ma liste de lecture","Lis lekti mwen")},
+  if(SAFE)b.appendChild(h("div.st-safe",{id:"st-safe-note"},[ico("lock"),h("p",{text:SAFEWHY.indexOf("stopped:")===0?T("This start is without your layers: the last start stopped while your script “","Ce démarrage est sans vos ajouts : le dernier s’est arrêté pendant que tournait votre script « ","Demaraj sa a san ajou ou yo: dènye a te kanpe pandan script ou “")+SAFEWHY.slice(8)+T("” ran. Look at it below, then start with your layers again."," ». Regardez-le ci-dessous, puis redémarrez avec vos ajouts.","” t ap mache. Gade l anba a, epi demare ak ajou ou yo ankò."):T("This start is without your layers, as you asked.","Ce démarrage est sans vos ajouts, comme vous l’avez demandé.","Demaraj sa a san ajou ou yo, jan ou te mande a.")}),
+    UI.key(T("Start with your layers again","Redémarrer avec vos ajouts","Demare ak ajou ou yo ankò"),function(){safeStart(false);},"small primary",{id:"st-safe-off"})]));
+  var tiles=h("div.st-ltiles",{role:"tablist","aria-label":T("Your layers","Vos couches","Kouch ou yo")});
+  LKINDS().forEach(function(x){var n=x[0]==="hide"?Y.hide.cards.length+(S.side.hidden||[]).length:Y[x[0]].length;
+    tiles.appendChild(h("button.st-ltile",{type:"button",role:"tab",id:"st-lt-"+x[0],"aria-selected":LT===x[0]?"true":"false",on:{click:function(){LT=x[0];LF=null;paintRoom();}}},
+      [h("span.st-disc",{"aria-hidden":"true",html:svg(IK[x[1]])}),h("b",{text:x[2]}),h("span.st-tl",{text:x[3]}),h("span.st-ln"+(n?".on":""),{text:String(n)})]));});
+  b.appendChild(tiles);
+  var panel=h("div.st-card.st-lpanel",{role:"tabpanel","aria-labelledby":"st-lt-"+LT,id:"st-layers"});paintLayer(panel);b.appendChild(panel);
+  if(!SAFE)b.appendChild(h("div.st-card.st-safecard",null,[h("span.st-tdisc",{"aria-hidden":"true",html:svg(IK.lock)}),
+    h("div.w",null,[h("b",{text:T("Start without your layers","Démarrer sans vos ajouts","Demare san ajou ou yo")}),h("span.st-tl",{text:T("Clavis starts as it was built; your layers stay, ready to come back. A start that stops while one of your scripts runs is followed by one without them, on its own.","Clavis démarre tel qu’il a été construit ; vos ajouts restent, prêts à revenir. Un démarrage qui s’arrête pendant qu’un de vos scripts tourne est suivi d’un démarrage sans eux, de lui-même.","Clavis demare jan li te fèt la; ajou ou yo rete, pare pou tounen. Yon demaraj ki kanpe pandan youn nan script ou yo ap mache gen yon lòt san yo apre l, pou kont li.")})]),
+    UI.key(T("Start without them","Démarrer sans eux","Demare san yo"),function(){safeStart(true);},"small",{id:"st-safe",title:T("Starts Clavis again","Redémarre Clavis","Demare Clavis ankò")})]));}
+function paintLayer(pn){var F=LF&&LF.k===LT?LF:null,fresh=function(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);};
+  var K=null;LKINDS().forEach(function(x){if(x[0]===LT)K=x;});
+  var addLabel={pages:T("Add a page","Ajouter une page","Ajoute yon paj"),sections:T("Add a section","Ajouter une section","Ajoute yon seksyon"),scripts:T("Add a script","Ajouter un script","Ajoute yon script"),styles:T("Add a style","Ajouter un style","Ajoute yon stil")}[LT];
+  pn.appendChild(head(K[2],LT==="hide"?null:Y[LT].length,addLabel&&!F?[UI.key([ico("plus"),addLabel],function(){LF={k:LT,id:null};paintRoom();},"small primary",{id:"st-add-"+LT})]:[]));
+  var grid=h("div.st-lcards");
+  if(LT==="pages"){Y.pages.forEach(function(p){grid.appendChild(lcard("pages",p,"page",(p.icon||"✦")+" "+p.name,(p.on===false?T("Off · ","Désactivée · ","Etenn · "):"")+T("in the Menu, under Your pages","dans le Menu, sous Vos pages","nan Meni an, anba Paj ou yo")+" · "+Math.max(1,Math.round(p.html.length/1024))+" KB",false,
+      [ibtn("open",T("Open it","L’ouvrir","Louvri l"),function(){if(narrowWin())close();else setDock(true);LV.go("mine",{p:p.id});},{"data-act":"open"}),ibtn("pen",T("Edit","Modifier","Modifye"),function(){LF={k:"pages",id:p.id};paintRoom();},{"data-act":"edit"}),
+       ibtn("bin",T("Remove","Retirer","Retire"),function(){layerSet("pages",p,T("Removed the page “","Retiré la page « ","Retire paj “")+p.name+T("”"," »","”"),true);paintRoom();},{"data-act":"remove"},"st-danger")],
+      function(v){var x=clone(p);x.on=v;layerSet("pages",x,(v?T("Turned on the page “","Activé la page « ","Limen paj “"):T("Turned off the page “","Désactivé la page « ","Etenn paj “"))+p.name+T("”"," »","”"));paintRoom();}));});
+    if(F){var p0=F.id?pageOf(F.id)||{}:{};pn.appendChild(form(p0.id?T("The page “","La page « ","Paj “")+p0.name+T("”"," »","”"):T("A new page","Une nouvelle page","Yon nouvo paj"),[{k:"name",label:T("Its name in the Menu","Son nom dans le Menu","Non li nan Meni an"),value:p0.name||"",ph:T("My reading list","Ma liste de lecture","Lis lekti mwen")},
         {k:"icon",label:T("Its sign (an emoji or a letter)","Son signe (un emoji ou une lettre)","Siy li (yon emoji oswa yon lèt)"),value:p0.icon||"✦"},
         {k:"html",label:T("Its page (HTML; it runs in a frame of its own, apart from your data)","Sa page (HTML ; elle tourne dans un cadre à elle, à l’écart de vos données)","Paj li (HTML; li mache nan yon ankadreman pa l, lwen done ou yo)"),type:"area",rows:12,value:p0.html||"",ph:"<!doctype html>\n<h1>My page</h1>",after:fromFile}],function(v){
         var name=v.name.replace(/\s+/g," ").trim();if(!name){toast(T("Give the page a name.","Donnez un nom à la page.","Bay paj la yon non."));return false;}
         if(!String(v.html||"").trim()){toast(T("Write the page, or read it from a file.","Écrivez la page, ou lisez-la depuis un fichier.","Ekri paj la, oswa li l nan yon fichye."));return false;}
         var rec={id:p0.id||fresh("p"),name:name.slice(0,40),icon:(v.icon||"✦").trim().slice(0,4)||"✦",html:String(v.html),on:p0.on!==false};
         layerSet("pages",rec,(p0.id?T("Changed the page “","Changé la page « ","Chanje paj “"):T("Added the page “","Ajouté la page « ","Ajoute paj “"))+rec.name+T("”"," »","”"));}));}
-    else pn.appendChild(h("div.st-keys",null,[UI.key(T("Add a page","Ajouter une page","Ajoute yon paj"),function(){LF={k:"pages",id:null};paintRoom();},"small",{id:"st-add-pages"})]));
-    pn.appendChild(h("p.st-note",{text:T("A page of yours runs in a frame of its own, as a preview does: it cannot read your data, and its links open in a new window. Its key is in the Menu, under Your pages.","Une page à vous tourne dans un cadre à elle, comme un aperçu : elle ne peut pas lire vos données, et ses liens s’ouvrent dans une nouvelle fenêtre. Sa touche est dans le Menu, sous Vos pages.","Yon paj pa w mache nan yon ankadreman pa l, tankou yon apèsi: li pa ka li done ou yo, e lyen li yo louvri nan yon lòt fenèt. Bouton li nan Meni an, anba Paj ou yo.")}));}
-  if(LT==="sections"){Y.sections.forEach(function(s){items.appendChild(itemRow(s.title||T("A section","Une section","Yon seksyon"),(s.on===false?T("Off · ","Désactivée · ","Etenn · "):"")+T("on ","sur ","sou ")+placeName(s.page)+", "+(s.place==="top"?T("at the top","en haut","anlè"):T("at the foot","en bas","anba"))+" · "+(s.kind==="html"?T("HTML in a frame","HTML dans un cadre","HTML nan yon ankadreman"):T("written text","texte écrit","tèks ekri")),
-      [[T("Edit","Modifier","Modifye"),function(){LF={k:"sections",id:s.id};paintRoom();}],[onOff(s),function(){var x=clone(s);x.on=s.on===false;layerSet("sections",x,(x.on?T("Turned on the section “","Activé la section « ","Limen seksyon “"):T("Turned off the section “","Désactivé la section « ","Etenn seksyon “"))+(s.title||placeName(s.page))+T("”"," »","”"));paintRoom();}],
-       [T("Remove","Retirer","Retire"),function(){layerSet("sections",s,T("Removed the section “","Retiré la section « ","Retire seksyon “")+(s.title||placeName(s.page))+T("”"," »","”"),true);paintRoom();}]],false,s.id));});
-    if(F){var s0=F.id?Y.sections.filter(function(x){return x.id===F.id;})[0]||{}:{};pn.appendChild(form([{k:"page",label:T("On the page","Sur la page","Sou paj la"),type:"select",value:s0.page||"home",opts:PLACES()},
+    if(!Y.pages.length&&!F)grid.appendChild(empty("page",T("A page of your own is a room in the Menu, in a frame of its own, apart from your data.","Une page à vous est une salle dans le Menu, dans un cadre à elle, à l’écart de vos données.","Yon paj pa w se yon sal nan Meni an, nan yon ankadreman pa l, lwen done ou yo.")));}
+  if(LT==="sections"){Y.sections.forEach(function(s){var nm=s.title||placeName(s.page);grid.appendChild(lcard("sections",s,"section",nm,(s.on===false?T("Off · ","Désactivée · ","Etenn · "):"")+placeName(s.page)+", "+(s.place==="top"?T("at the top","en haut","anlè"):T("at the foot","en bas","anba"))+" · "+(s.kind==="html"?T("HTML in a frame","HTML dans un cadre","HTML nan yon ankadreman"):T("written text","texte écrit","tèks ekri")),false,
+      [ibtn("pen",T("Edit","Modifier","Modifye"),function(){LF={k:"sections",id:s.id};paintRoom();},{"data-act":"edit"}),ibtn("bin",T("Remove","Retirer","Retire"),function(){layerSet("sections",s,T("Removed the section “","Retiré la section « ","Retire seksyon “")+nm+T("”"," »","”"),true);paintRoom();},{"data-act":"remove"},"st-danger")],
+      function(v){var x=clone(s);x.on=v;layerSet("sections",x,(v?T("Turned on the section “","Activé la section « ","Limen seksyon “"):T("Turned off the section “","Désactivé la section « ","Etenn seksyon “"))+nm+T("”"," »","”"));paintRoom();}));});
+    if(F){var s0=F.id?Y.sections.filter(function(x){return x.id===F.id;})[0]||{}:{};pn.appendChild(form(s0.id?T("The section “","La section « ","Seksyon “")+(s0.title||placeName(s0.page))+T("”"," »","”"):T("A new section","Une nouvelle section","Yon nouvo seksyon"),[{k:"page",label:T("On the page","Sur la page","Sou paj la"),type:"select",value:s0.page||"home",opts:PLACES()},
         {k:"place",label:T("Where","Où","Ki kote"),type:"select",value:s0.place||"top",opts:[["top",T("At the top, under its title","En haut, sous son titre","Anlè, anba tit li")],["foot",T("At the foot","En bas","Anba")]]},
         {k:"title",label:T("Its title","Son titre","Tit li"),value:s0.title||"",ph:T("My reminders","Mes rappels","Rapèl mwen yo")},
         {k:"kind",label:T("Its kind","Son genre","Kalite li"),type:"select",value:s0.kind||"md",opts:[["md",T("Written text (Markdown)","Texte écrit (Markdown)","Tèks ekri (Markdown)")],["html",T("HTML, in a frame of its own","HTML, dans un cadre à lui","HTML, nan yon ankadreman pa l")]]},
@@ -584,42 +737,57 @@ function paintLayer(pn){var items=h("div.st-items");pn.appendChild(items);var F=
         if(!String(v.body||"").trim()){toast(T("Write what the section says.","Écrivez ce que dit la section.","Ekri sa seksyon an di."));return false;}
         var rec={id:s0.id||fresh("s"),page:v.page,place:v.place==="foot"?"foot":"top",title:v.title.replace(/\s+/g," ").trim().slice(0,80),kind:v.kind==="html"?"html":"md",body:String(v.body),on:s0.on!==false};
         layerSet("sections",rec,(s0.id?T("Changed the section “","Changé la section « ","Chanje seksyon “"):T("Added the section “","Ajouté la section « ","Ajoute seksyon “"))+(rec.title||placeName(rec.page))+T("”"," »","”"));}));}
-    else pn.appendChild(h("div.st-keys",null,[UI.key(T("Add a section","Ajouter une section","Ajoute yon seksyon"),function(){LF={k:"sections",id:null};paintRoom();},"small",{id:"st-add-sections"})]));}
-  if(LT==="scripts"){Y.scripts.forEach(function(s){items.appendChild(itemRow(s.name,(s.on===false?T("Off · ","Désactivé · ","Etenn · "):"")+(s.err?T("stopped with an error: ","arrêté par une erreur : ","kanpe ak yon erè: ")+s.err:s.ranAt?T("ran ","a tourné ","te mache ")+clock(s.ranAt):T("runs as Clavis starts","tourne au démarrage de Clavis","mache lè Clavis demare")),
-      [[T("Run it now","Le lancer maintenant","Lanse l kounye a"),function(){var ok2=runOne(s);lsave();toast(ok2?T("It ran.","Il a tourné.","Li mache."):T("It stopped: ","Il s’est arrêté : ","Li kanpe: ")+s.err,4200);paintRoom();}],
-       [T("Edit","Modifier","Modifye"),function(){LF={k:"scripts",id:s.id};paintRoom();}],[onOff(s),function(){var x=clone(s);x.on=s.on===false;layerSet("scripts",x,(x.on?T("Turned on the script “","Activé le script « ","Limen script “"):T("Turned off the script “","Désactivé le script « ","Etenn script “"))+s.name+T("”"," »","”"));paintRoom();}],
-       [T("Remove","Retirer","Retire"),function(){layerSet("scripts",s,T("Removed the script “","Retiré le script « ","Retire script “")+s.name+T("”"," »","”"),true);paintRoom();}]],!!s.err,s.id));});
-    if(F){var c0=F.id?Y.scripts.filter(function(x){return x.id===F.id;})[0]||{}:{};pn.appendChild(form([{k:"name",label:T("Its name","Son nom","Non li"),value:c0.name||"",ph:T("A quieter Home","Un Accueil plus calme","Yon Akèy pi kalm")},
+    if(!Y.sections.length&&!F)grid.appendChild(empty("section",T("A section is your own words, or HTML, at the top or the foot of any page of Clavis.","Une section, ce sont vos propres mots, ou du HTML, en haut ou en bas de n’importe quelle page de Clavis.","Yon seksyon se pwòp mo pa w, oswa HTML, anlè oswa anba nenpòt paj Clavis.")));}
+  if(LT==="scripts"){Y.scripts.forEach(function(s){grid.appendChild(lcard("scripts",s,"script",s.name,(s.on===false?T("Off · ","Désactivé · ","Etenn · "):"")+(s.err?T("stopped with an error: ","arrêté par une erreur : ","kanpe ak yon erè: ")+s.err:s.ranAt?T("ran ","a tourné ","te mache ")+clock(s.ranAt):T("runs as Clavis starts","tourne au démarrage de Clavis","mache lè Clavis demare")),!!s.err,
+      [ibtn("run",T("Run it now","Le lancer maintenant","Lanse l kounye a"),function(){var ok2=runOne(s);lsave();toast(ok2?T("It ran.","Il a tourné.","Li mache."):T("It stopped: ","Il s’est arrêté : ","Li kanpe: ")+s.err,4200);paintRoom();},{"data-act":"run"}),
+       ibtn("pen",T("Edit","Modifier","Modifye"),function(){LF={k:"scripts",id:s.id};paintRoom();},{"data-act":"edit"}),ibtn("bin",T("Remove","Retirer","Retire"),function(){layerSet("scripts",s,T("Removed the script “","Retiré le script « ","Retire script “")+s.name+T("”"," »","”"),true);paintRoom();},{"data-act":"remove"},"st-danger")],
+      function(v){var x=clone(s);x.on=v;layerSet("scripts",x,(v?T("Turned on the script “","Activé le script « ","Limen script “"):T("Turned off the script “","Désactivé le script « ","Etenn script “"))+s.name+T("”"," »","”"));paintRoom();}));});
+    if(F){var c0=F.id?Y.scripts.filter(function(x){return x.id===F.id;})[0]||{}:{};pn.appendChild(form(c0.id?T("The script “","Le script « ","Script “")+c0.name+T("”"," »","”"):T("A new script","Un nouveau script","Yon nouvo script"),[{k:"name",label:T("Its name","Son nom","Non li"),value:c0.name||"",ph:T("A quieter Home","Un Accueil plus calme","Yon Akèy pi kalm")},
         {k:"code",label:T("Its code (JavaScript, run in Clavis as it starts, once every room is drawn)","Son code (JavaScript, lancé dans Clavis au démarrage, une fois chaque salle dessinée)","Kòd li (JavaScript, ki mache nan Clavis lè l demare, yon fwa chak sal fin parèt)"),type:"area",value:c0.code||"",ph:"// for example\ndocument.title = 'Clavis · my studio';"}],function(v){
         if(!String(v.code||"").trim()){toast(T("Write the script.","Écrivez le script.","Ekri script la."));return false;}
         try{new Function(String(v.code));}catch(e){toast(T("It cannot run as written: ","Il ne peut pas tourner tel qu’il est écrit : ","Li pa ka mache jan l ekri a: ")+(e&&e.message||e),5200);return false;}
         var rec={id:c0.id||fresh("c"),name:(v.name.replace(/\s+/g," ").trim()||T("A script","Un script","Yon script")).slice(0,60),code:String(v.code),on:c0.on!==false,err:"",ranAt:0};
         layerSet("scripts",rec,(c0.id?T("Changed the script “","Changé le script « ","Chanje script “"):T("Added the script “","Ajouté le script « ","Ajoute script “"))+rec.name+T("”"," »","”"));}));}
-    else pn.appendChild(h("div.st-keys",null,[UI.key(T("Add a script","Ajouter un script","Ajoute yon script"),function(){LF={k:"scripts",id:null};paintRoom();},"small",{id:"st-add-scripts"})]));
-    pn.appendChild(h("p.st-note",{text:T("Scripts run at the next start, in the order listed; Run it now runs one at once. A change a script makes to the page lasts until Clavis starts again.","Les scripts tournent au prochain démarrage, dans l’ordre de la liste ; Le lancer maintenant en lance un tout de suite. Ce qu’un script change à la page dure jusqu’au prochain démarrage.","Script yo mache nan pwochen demaraj la, nan lòd lis la; Lanse l kounye a fè youn mache touswit. Sa yon script chanje sou paj la dire jiskaske Clavis demare ankò.")}));}
-  if(LT==="styles"){Y.styles.forEach(function(s){items.appendChild(itemRow(s.name,(s.on===false?T("Off · ","Désactivé · ","Etenn · "):"")+LV.plural(s.css.length,"character of CSS","characters of CSS","caractère de CSS","caractères de CSS"),
-      [[T("Edit","Modifier","Modifye"),function(){LF={k:"styles",id:s.id};paintRoom();}],[onOff(s),function(){var x=clone(s);x.on=s.on===false;layerSet("styles",x,(x.on?T("Turned on the style “","Activé le style « ","Limen stil “"):T("Turned off the style “","Désactivé le style « ","Etenn stil “"))+s.name+T("”"," »","”"));paintRoom();}],
-       [T("Remove","Retirer","Retire"),function(){layerSet("styles",s,T("Removed the style “","Retiré le style « ","Retire stil “")+s.name+T("”"," »","”"),true);paintRoom();}]],false,s.id));});
-    if(F){var y0=F.id?Y.styles.filter(function(x){return x.id===F.id;})[0]||{}:{};pn.appendChild(form([{k:"name",label:T("Its name","Son nom","Non li"),value:y0.name||"",ph:T("Larger headings","Des titres plus grands","Tit ki pi gwo")},
+    if(!Y.scripts.length&&!F)grid.appendChild(empty("script",T("A script runs inside Clavis with all its power, as it starts: keep only scripts you wrote or understand.","Un script tourne dans Clavis avec tout son pouvoir, au démarrage : ne gardez que des scripts que vous avez écrits ou que vous comprenez.","Yon script mache anndan Clavis ak tout pouvwa li, lè l demare: kenbe sèlman script ou ekri oswa ou konprann.")));}
+  if(LT==="styles"){Y.styles.forEach(function(s){grid.appendChild(lcard("styles",s,"style",s.name,(s.on===false?T("Off · ","Désactivé · ","Etenn · "):"")+LV.plural(s.css.length,"character of CSS","characters of CSS","caractère de CSS","caractères de CSS"),false,
+      [ibtn("pen",T("Edit","Modifier","Modifye"),function(){LF={k:"styles",id:s.id};paintRoom();},{"data-act":"edit"}),ibtn("bin",T("Remove","Retirer","Retire"),function(){layerSet("styles",s,T("Removed the style “","Retiré le style « ","Retire stil “")+s.name+T("”"," »","”"),true);paintRoom();},{"data-act":"remove"},"st-danger")],
+      function(v){var x=clone(s);x.on=v;layerSet("styles",x,(v?T("Turned on the style “","Activé le style « ","Limen stil “"):T("Turned off the style “","Désactivé le style « ","Etenn stil “"))+s.name+T("”"," »","”"));paintRoom();}));});
+    if(F){var y0=F.id?Y.styles.filter(function(x){return x.id===F.id;})[0]||{}:{};pn.appendChild(form(y0.id?T("The style “","Le style « ","Stil “")+y0.name+T("”"," »","”"):T("A new style","Un nouveau style","Yon nouvo stil"),[{k:"name",label:T("Its name","Son nom","Non li"),value:y0.name||"",ph:T("Larger headings","Des titres plus grands","Tit ki pi gwo")},
         {k:"css",label:T("Its CSS (applied at once and at every start, ahead of Clavis’s own)","Son CSS (appliqué aussitôt et à chaque démarrage, avant celui de Clavis)","CSS li (aplike touswit ak nan chak demaraj, devan pa Clavis la)"),type:"area",value:y0.css||"",ph:".h1 { font-size: 2.6rem; }"}],function(v){
         if(!String(v.css||"").trim()){toast(T("Write the style.","Écrivez le style.","Ekri stil la."));return false;}
         var rec={id:y0.id||fresh("y"),name:(v.name.replace(/\s+/g," ").trim()||T("A style","Un style","Yon stil")).slice(0,60),css:String(v.css),on:y0.on!==false};
         layerSet("styles",rec,(y0.id?T("Changed the style “","Changé le style « ","Chanje stil “"):T("Added the style “","Ajouté le style « ","Ajoute stil “"))+rec.name+T("”"," »","”"));}));}
-    else pn.appendChild(h("div.st-keys",null,[UI.key(T("Add a style","Ajouter un style","Ajoute yon stil"),function(){LF={k:"styles",id:null};paintRoom();},"small",{id:"st-add-styles"})]));}
-  if(LT==="hide"){items.appendChild(h("p.st-note",{text:T("Rooms hidden from the Menu and the bar (Display, Home and the Author Studio always stay):","Salles cachées du Menu et de la barre (Affichage, Accueil et l’atelier de l’auteur restent toujours) :","Sal ki kache nan Meni an ak ba a (Afichaj, Akèy ak Atelye otè a toujou rete):")}));
-    GROUPS_SIDE().forEach(function(g){g[2].forEach(function(r){if(KEEP_SHOWN[r])return;var cb=h("input",{type:"checkbox",id:"st-hide-"+r});cb.checked=isHidden(r);cb.addEventListener("change",function(){sideShow(r,!cb.checked);});
-      items.appendChild(h("label.st-row.st-check",{"for":cb.id},[cb,h("span.w",{text:shownName(r)+" · "+g[1]})]));});});
-    items.appendChild(h("p.st-note",{text:T("Home’s folders set aside:","Dossiers de l’Accueil mis de côté :","Dosye Akèy yo ou mete sou kote:")}));
-    CARDS.forEach(function(k){var cb=h("input",{type:"checkbox",id:"st-card-"+k});cb.checked=Y.hide.cards.indexOf(k)>=0;
-      cb.addEventListener("change",function(){var next=Y.hide.cards.filter(function(x){return x!==k;});if(cb.checked)next.push(k);
-        layerSet("hide",next,(cb.checked?T("Set aside Home’s folder “","Mis de côté le dossier de l’Accueil « ","Mete sou kote dosye Akèy “"):T("Brought back Home’s folder “","Ramené le dossier de l’Accueil « ","Remete dosye Akèy “"))+cardName(k)+T("”"," »","”"));paintRoom();});
-      items.appendChild(h("label.st-row.st-check",{"for":cb.id},[cb,h("span.w",{text:cardName(k)})]));});}}
+    if(!Y.styles.length&&!F)grid.appendChild(empty("style",T("A style is your own CSS: it wins over Clavis’s own, at once and at every start.","Un style, c’est votre propre CSS : il l’emporte sur celui de Clavis, aussitôt et à chaque démarrage.","Yon stil se pwòp CSS pa w: li genyen sou pa Clavis la, touswit ak nan chak demaraj.")));}
+  if(LT==="hide"){var rg=h("div.st-hgrid",{id:"st-hrooms"});
+    GROUPS_SIDE().forEach(function(g){g[2].forEach(function(r){if(KEEP_SHOWN[r])return;var nm=shownName(r);
+      rg.appendChild(h("div.st-hchip"+(isHidden(r)?".off":""),{"data-room":r},[emo(r==="guide"?"tour":r,nm),h("span.st-hn",null,[h("b",{text:nm}),h("small",{text:g[1]})]),
+        toggle(!isHidden(r),T("Show ","Montrer ","Montre ")+nm+T(" in the Menu"," dans le Menu"," nan Meni an"),function(v){sideShow(r,v);},{id:"st-hide-"+r})]));});});
+    pn.appendChild(h("div.st-swl",{text:T("Rooms in the Menu and the bar","Salles du Menu et de la barre","Sal nan Meni an ak ba a")}));pn.appendChild(rg);
+    var fg=h("div.st-folders",{id:"st-hcards"});
+    CARDS.forEach(function(k){var off=Y.hide.cards.indexOf(k)>=0;
+      fg.appendChild(h("div.st-folder"+(off?".off":""),{"data-card":k},[h("span.st-ftab",{text:cardName(k)}),h("span.st-fface",{"aria-hidden":"true"},[h("i"),h("i"),h("i")]),
+        toggle(!off,T("Show the folder “","Montrer le dossier « ","Montre dosye “")+cardName(k)+T("” on Home"," » sur l’Accueil","” sou Akèy"),function(v){var next=Y.hide.cards.filter(function(x){return x!==k;});if(!v)next.push(k);
+          layerSet("hide",next,(v?T("Brought back Home’s folder “","Ramené le dossier de l’Accueil « ","Remete dosye Akèy “"):T("Set aside Home’s folder “","Mis de côté le dossier de l’Accueil « ","Mete sou kote dosye Akèy “"))+cardName(k)+T("”"," »","”"));paintRoom();},{id:"st-card-"+k})]));});
+    pn.appendChild(h("div.st-swl",{text:T("Home’s folders","Les dossiers de l’Accueil","Dosye Akèy yo")}));pn.appendChild(fg);return;}
+  pn.appendChild(grid);
+  if(LT==="pages")pn.appendChild(how(T("A page of yours runs in a frame of its own, as a preview does: it cannot read your data, and its links open in a new window. Its key is in the Menu, under Your pages.","Une page à vous tourne dans un cadre à elle, comme un aperçu : elle ne peut pas lire vos données, et ses liens s’ouvrent dans une nouvelle fenêtre. Sa touche est dans le Menu, sous Vos pages.","Yon paj pa w mache nan yon ankadreman pa l, tankou yon apèsi: li pa ka li done ou yo, e lyen li yo louvri nan yon lòt fenèt. Bouton li nan Meni an, anba Paj ou yo.")));
+  if(LT==="scripts")pn.appendChild(how(T("Scripts run at the next start, in the order listed; Run it now runs one at once. A change a script makes to the page lasts until Clavis starts again. A script can read and change what Clavis keeps on this device.","Les scripts tournent au prochain démarrage, dans l’ordre de la liste ; Le lancer maintenant en lance un tout de suite. Ce qu’un script change à la page dure jusqu’au prochain démarrage. Un script peut lire et changer ce que Clavis garde sur cet appareil.","Script yo mache nan pwochen demaraj la, nan lòd lis la; Lanse l kounye a fè youn mache touswit. Sa yon script chanje sou paj la dire jiskaske Clavis demare ankò. Yon script ka li e chanje sa Clavis kenbe sou aparèy sa a.")));}
 
-/* ---------- Change log ---------- */
-function paneLog(b){var c=card(null,S.log.length?null:T("No changes yet.","Aucun changement pour l’instant.","Pa gen chanjman ankò."));var last=null;
-  for(var i=0;i<S.log.length;i++)if(!S.log[i].undone){last=S.log[i];break;}
-  if(S.log.length)c.appendChild(h("div.st-keys",null,[UI.key(T("Undo the last change","Annuler le dernier changement","Anile dènye chanjman an"),undoLast,"small",{id:"st-undo-last",disabled:last?null:""})]));
-  var list=h("div",{id:"st-log"});S.log.forEach(function(e){list.appendChild(logRow(e));});c.appendChild(list);b.appendChild(c);}
+/* ---------- Change log: a timeline by day ---------- */
+var LOGF="all";
+function dayName(t){var d=new Date(t),n=new Date(),y=new Date(n.getFullYear(),n.getMonth(),n.getDate()-1);
+  if(d.toDateString()===n.toDateString())return T("Today","Aujourd’hui","Jodi a");if(d.toDateString()===y.toDateString())return T("Yesterday","Hier","Yè");
+  try{return d.toLocaleDateString(LV.loc(),{weekday:"long",day:"numeric",month:"long"});}catch(e){return d.toISOString().slice(0,10);}}
+function paneLog(b){var last=null;for(var i=0;i<S.log.length;i++)if(!S.log[i].undone){last=S.log[i];break;}
+  var chips=h("div.st-chips",{role:"radiogroup","aria-label":T("Show","Montrer","Montre")});
+  [["all",T("Everything","Tout","Tout")],["words",T("Words","Mots","Mo")],["names",T("Names","Noms","Non")],["look",T("Look","Apparence","Aparans")],["menu",T("Menu","Menu","Meni")],["adds",T("Additions","Ajouts","Ajou")]].forEach(function(x){
+    var n=x[0]==="all"?S.log.length:S.log.filter(function(e){return kindOf(e)===x[0];}).length;
+    chips.appendChild(h("button.st-chip",{type:"button",role:"radio","aria-checked":LOGF===x[0]?"true":"false",id:"st-lgf-"+x[0],on:{click:function(){LOGF=x[0];paintRoom();}}},[x[1],n?h("span",{text:String(n)}):null]));});
+  var c=h("div.st-card",{id:"st-logcard"},[h("div.st-ch",null,[chips,h("span.st-sp"),UI.key([ico("undo"),T("Undo the last change","Annuler le dernier changement","Anile dènye chanjman an")],undoLast,"small",{id:"st-undo-last",disabled:last?null:""})])]);
+  var list=h("div.st-timeline",{id:"st-log"}),day="",shown=0;
+  S.log.forEach(function(e){if(LOGF!=="all"&&kindOf(e)!==LOGF)return;var dn=dayName(e.at);if(dn!==day){day=dn;list.appendChild(h("div.st-day",{text:dn}));}list.appendChild(logRow(e));shown++;});
+  if(!shown)list.appendChild(empty("log",S.log.length?T("Nothing of that kind changed yet.","Rien de ce genre n’a encore changé.","Anyen nan kalite sa a poko chanje."):T("No changes yet: Clavis is as it was built.","Aucun changement : Clavis est tel qu’il a été construit.","Pa gen chanjman ankò: Clavis jan li te fèt la.")));
+  c.appendChild(list);b.appendChild(c);}
 
 /* ---------- Export all, Import all, Reset all ---------- */
 function exportAll(){var data={kind:"clavis-author-studio",v:1,app:LV.NAME,build:LV.BUILD,made:new Date().toISOString(),words:S.words,look:S.look,side:S.side,layers:Y,log:S.log.slice(0,100)};

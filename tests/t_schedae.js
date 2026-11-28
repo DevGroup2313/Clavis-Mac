@@ -1,16 +1,17 @@
-/* Clavis build 135: Schedae. Her words (27-28 November 2026): "I want full and exact parity with Ingenium and I want you to give the sticky
-   notes colour swatches their own shades that is entirely customised to complement Clavis' actual colour palette on both Day and Night mode.
-   Also, the side menu for the sticky notes have the popped out look at rest that I hate. I want it to also get Ingenium's signature 3D raised
-   upon hover look"; then "I approve of all of the sticky notes new colour swatches and the new menu panel look with the raised 3D popped out
-   look", and of the notes list: "please redesign it and make it cohesive to the rest of the apps design and layout".
+/* Clavis build 137: Schedae. Her words (28 November 2026): "You need to revert whatever you did to my sticky notes RIGHT NOW! ... You regressed
+   the look of my sticky notes and gave it this messed up light and flat effect when my mouse hovers over it"; "my previous 3D design was
+   perfect the way I designed and made them, I just wanted new colours for the Clavis app"; "the new colour swatches for the sticky notes are
+   freaking ugly and do not fit the app"; "The Schedae panel is way too big and looks nothing like what I requested"; "replace the tan ugly
+   colour check look with the wisteria colour". Her note as she designed it (build 134's), its papers as they were, the menu she approved
+   (28 November: "the new menu panel look with the raised 3D popped out look"), and the notes list as Ingenium's small card.
    node tests/t_schedae.js URL OUT_DIR */
 const { chromium } = require('playwright');
 const mock = require('./mock');
 const url = process.argv[2] || 'http://127.0.0.1:8151/clavis.html', out = process.argv[3] || '.';
 let pass = 0, fail = 0;
 function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++; console.log('  FAIL ' + m); } }
-const DAY = { ivory: 'rgb(252, 248, 245)', gold: 'rgb(247, 238, 220)', sky: 'rgb(232, 236, 249)', rose: 'rgb(243, 230, 244)', sage: 'rgb(239, 237, 243)', violet: 'rgb(233, 224, 247)' };
-const NIGHT = { ivory: 'rgb(42, 35, 48)', gold: 'rgb(58, 46, 41)', sky: 'rgb(36, 39, 65)', rose: 'rgb(54, 37, 60)', sage: 'rgb(45, 42, 54)', violet: 'rgb(48, 36, 74)' };
+const DAY = { ivory: 'rgb(251, 246, 232)', gold: 'rgb(247, 235, 198)', sky: 'rgb(224, 233, 246)', rose: 'rgb(241, 227, 239)', sage: 'rgb(232, 234, 239)', violet: 'rgb(233, 226, 246)' };
+const NIGHT = { ivory: 'rgb(43, 43, 49)', gold: 'rgb(59, 51, 35)', sky: 'rgb(31, 42, 62)', rose: 'rgb(52, 35, 47)', sage: 'rgb(42, 46, 55)', violet: 'rgb(45, 37, 65)' };
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
@@ -25,27 +26,33 @@ const NIGHT = { ivory: 'rgb(42, 35, 48)', gold: 'rgb(58, 46, 41)', sky: 'rgb(36,
   await p.waitForSelector('.sticky-note'); await p.waitForTimeout(400);
   const faces = () => p.$$eval('.sticky-note', l => Object.fromEntries(l.map(e => [e.getAttribute('data-sn-col'), getComputedStyle(e).backgroundColor])));
   let f = await faces();
-  ok(Object.keys(f).every(k => f[k] === DAY[k]), 'Clavis’s own papers by day, as she approved them: ' + Object.keys(f).map(k => k + ' ' + f[k]).join(', '));
+  ok(Object.keys(f).every(k => f[k] === DAY[k]), 'her papers as they were, by day: ' + Object.keys(f).map(k => k + ' ' + f[k]).join(', '));
+  const deep = await p.$eval('.sticky-note[data-sn-col="sky"]', e => getComputedStyle(e).boxShadow);
+  ok((deep.match(/inset/g) || []).length >= 4 && (deep.match(/rgba?\(/g) || []).length >= 7, 'her 3D note: the lit top and left edges, its own darker edge at the right and the foot, and its casts');
+  const nb = await (await p.$('.sticky-note[data-sn-col="sky"]')).boundingBox(); await p.mouse.move(nb.x + 100, nb.y + 90); await p.waitForTimeout(300);
+  const hov = await p.$eval('.sticky-note[data-sn-col="sky"]', e => ({ t: getComputedStyle(e).transform, sh: getComputedStyle(e).boxShadow }));
+  ok(/matrix\(1, 0, 0, 1, 0, -2\)/.test(hov.t) && (hov.sh.match(/inset/g) || []).length >= 4, 'under the hand it lifts 2 px and keeps its depth: no flat, light face (' + hov.t + ')');
+  await p.mouse.move(5, 200);
   await p.evaluate(() => LV.set('dress', 'night')); await p.waitForTimeout(400);
   f = await faces();
-  ok(Object.keys(f).every(k => f[k] === NIGHT[k]), 'and each its own night paper on Aubergine: ' + Object.keys(f).map(k => k + ' ' + f[k]).join(', '));
-  ok(await p.$eval('.sticky-note .sn-body', e => getComputedStyle(e).color) === 'rgb(239, 230, 238)', 'the night ink: pale lilac-ivory');
+  ok(Object.keys(f).every(k => f[k] === NIGHT[k]), 'and its own night papers: ' + Object.keys(f).map(k => k + ' ' + f[k]).join(', '));
+  ok(await p.$eval('.sticky-note .sn-body', e => getComputedStyle(e).color) === 'rgb(232, 220, 192)', 'the night ink as she had it');
+  await p.screenshot({ path: out + '/schedae-night.png' });
   await p.evaluate(() => LV.set('dress', 'day')); await p.waitForTimeout(300);
-  // the note's menu: Ingenium's standard for a side menu
+  // the note's menu: the look she approved
   await p.click('.sticky-note[data-sn-col="rose"] .sn-iconbtn >> nth=3'); await p.waitForSelector('.sn-menu');
   const card = await p.$eval('.sn-menu', e => ({ r: getComputedStyle(e).borderRadius, sh: getComputedStyle(e).boxShadow }));
-  ok(card.r === '16px' && /inset/.test(card.sh), 'the menu is one raised card of solid paper (16 px corners, a light on its top edge)');
+  ok(card.r === '16px' && /inset/.test(card.sh), 'the menu she approved: one raised card of solid paper');
   const rest = await p.$$eval('.sn-menu .sn-mbtn', l => l.map(e => getComputedStyle(e).boxShadow + '|' + getComputedStyle(e).transform + '|' + getComputedStyle(e).backgroundColor));
-  ok(rest.every(x => x === 'none|none|rgba(0, 0, 0, 0)'), 'its rows lie flat at rest: no shadow, no lift, no face (' + rest.length + ' rows)');
+  ok(rest.every(x => x === 'none|none|rgba(0, 0, 0, 0)'), 'its rows lie flat at rest (' + rest.length + ' rows)');
   const rows = await p.$$eval('.sn-menu .sn-mbtn', l => l.map(e => e.textContent));
-  ok(rows.join('|') === 'Minimise note|Unpin note|Notes list|Send to Tabula|To your library|Copy the note|Delete note', 'its rows, as Ingenium’s with Send to Tabula, and Clavis’s own: ' + rows.join(', '));
+  ok(rows.join('|') === 'Minimise note|Unpin note|Notes list|Send to Tabula|To your library|Copy the note|Delete note', 'its rows: ' + rows.join(', '));
   const rb = await (await p.$('.sn-menu .sn-mbtn >> nth=2')).boundingBox(); await p.mouse.move(rb.x + 30, rb.y + rb.height / 2); await p.waitForTimeout(350);
-  const up = await p.$eval('.sn-menu .sn-mbtn >> nth=2', e => getComputedStyle(e).transform + '|' + (getComputedStyle(e).boxShadow !== 'none'));
-  ok(up === 'matrix(1, 0, 0, 1, 0, -1)|true', 'under the pointer a row rises, with its shadow (' + up + ')');
-  const dots = await p.$$eval('.sn-menu .sn-dot', l => l.map(e => getComputedStyle(e).boxShadow));
-  ok(dots.length === 6 && dots.every(s => /inset/.test(s)), 'the six swatches stand as small raised stones');
-  ok(await p.$eval('.sn-menu .sn-dot[aria-pressed="true"]', e => e.getAttribute('data-sn-col')) === 'rose' && /Wisteria/.test(await p.$eval('.sn-menu .sn-dot[data-sn-col="rose"]', e => e.title)), 'the note’s own paper is ringed, and named (Wisteria)');
-  ok(await p.$eval('.sn-menu .sn-mbtn.sn-danger', e => !/rgb\((1\d\d|2\d\d), ([0-6]?\d), ([0-6]?\d)\)/.test(getComputedStyle(e).color)), 'Delete note in Clavis’s plum, never red');
+  ok(await p.$eval('.sn-menu .sn-mbtn >> nth=2', e => getComputedStyle(e).transform + '|' + (getComputedStyle(e).boxShadow !== 'none')) === 'matrix(1, 0, 0, 1, 0, -1)|true', 'under the pointer a row rises, with its shadow');
+  const dots = await p.$$eval('.sn-menu .sn-dot', l => l.map(e => getComputedStyle(e).backgroundColor));
+  ok(dots.join('|') === Object.values(DAY).join('|'), 'its six swatches are her papers');
+  const ring = await p.$eval('.sn-menu .sn-dot[aria-pressed="true"]', e => e.getAttribute('data-sn-col') + '|' + getComputedStyle(e).boxShadow);
+  ok(/^rose\|/.test(ring) && /rgb\(97, 56, 106\)/.test(ring) && !/190, 156, 92/.test(ring), 'the note’s own paper is ringed in Wisteria, not the faded gold');
   await p.screenshot({ path: out + '/schedae-menu.png' });
   await p.keyboard.press('Escape');
   // Send to Tabula
@@ -54,30 +61,33 @@ const NIGHT = { ivory: 'rgb(42, 35, 48)', gold: 'rgb(58, 46, 41)', sky: 'rgb(36,
   const tf = await (await p.waitForSelector('#cv-desk iframe[data-app="tabula"]', { timeout: 20000 })).contentFrame(); await tf.waitForLoadState('load'); await p.waitForTimeout(1500);
   ok(/Note sky: read Shannon/.test(await tf.evaluate(() => (document.getElementById('editor') || {}).textContent || '')), 'Send to Tabula: the note’s words arrive in Tabula, on the Desk');
   await p.evaluate(() => { LV.desk.close('tabula'); LV.go('home'); }); await p.waitForTimeout(500);
-  // the notes list: one of Clavis's sheets
-  await p.click('#fab-notes'); await p.waitForSelector('.sheet.sn-panel'); await p.waitForTimeout(300);
-  ok(/Schedae/.test(await p.textContent('.sheet.sn-panel #sheet-title')), 'the notes list opens as one of Clavis’s own sheets, titled Schedae');
-  const groups = await p.$$eval('.sn-panel .sn-group', l => l.map(g => g.querySelector('.sn-group-h').textContent + ':' + g.querySelectorAll('.sn-row').length));
-  ok(groups.join('|') === 'On the page · 5:5|Tucked away · 1:1', 'the notes in two groups: on the page and tucked away (' + groups.join(', ') + ')');
-  const lr = await p.$$eval('.sn-panel .sn-row', l => l.map(e => getComputedStyle(e).boxShadow + '|' + getComputedStyle(e).transform));
-  ok(lr.every(x => x === 'none|none'), 'its rows lie flat at rest, as the Menu’s');
-  const r0 = await (await p.$('.sn-panel .sn-row >> nth=0')).boundingBox(); await p.mouse.move(r0.x + 60, r0.y + r0.height / 2); await p.waitForTimeout(350);
-  ok(await p.$eval('.sn-panel .sn-row >> nth=0', e => getComputedStyle(e).transform) === 'matrix(1, 0, 0, 1, 0, -2)', 'and lift under the pointer, as the Menu’s');
+  // the notes list: Ingenium's small card at the foot of the side keys
+  await p.click('#fab-notes'); await p.waitForSelector('#sn-panel'); await p.waitForTimeout(400);
+  const box = await (await p.$('#sn-panel')).boundingBox();
+  ok(box.width <= 302 && box.y + box.height >= 860 && box.x + box.width >= 1300 && !(await p.$('.sheet')), 'the notes list is a small card at the foot of the side keys, 300 px, not a sheet (' + Math.round(box.width) + ' × ' + Math.round(box.height) + ')');
+  ok(/Schedae/.test(await p.textContent('#sn-panel .sn-panel-title')) && !!(await p.$('#sn-panel #sn-new')) && !!(await p.$('#sn-panel #sn-search')), 'its title, New note and the search, as Ingenium’s');
+  ok(await p.$$eval('#sn-panel .sn-row', l => l.length) === 6 && await p.$$eval('#sn-panel .sn-row:first-child .sn-row-keys .key', l => l.map(e => e.textContent).join('|')) === 'Unpin|Send to Tabula|Delete', 'each note a row with Pin, Send to Tabula and Delete');
+  /* her words (28 November): "make the "Pin" and "Send to" buttons as well as the "Delete" buttons wisteria and to match the lively look of
+     the Schedae panel from Carpe Diem and Ingenium"; and, of the stones added to the card that day, "I did not ask you to change the way they
+     look on the Schedae panel, change them back" */
+  const kk = await p.$$eval('#sn-panel .sn-row:first-child .sn-row-keys .key', l => l.map(e => { const cs = getComputedStyle(e); return { c: cs.color, bg: cs.backgroundImage, sh: cs.boxShadow }; }));
+  ok(kk.every(k => k.c === 'rgb(97, 56, 106)' && /linear-gradient/.test(k.bg) && (k.sh.match(/inset/g) || []).length >= 2 && (k.sh.match(/rgba?\(/g) || []).length >= 6), 'Pin, Send to Tabula and Delete in Wisteria, raised as Ingenium’s keys are');
+  ok(!(await p.$('#sn-panel .cv-gem')) && !(await p.$('#sn-panel .sn-go')), 'the card as it was: no app stones added to it');
+  const sk = await (await p.$('#sn-panel .sn-row:first-child [data-act="tabula"]')).boundingBox(); await p.mouse.move(sk.x + sk.width / 2, sk.y + sk.height / 2); await p.waitForTimeout(350);
+  const lift = await p.evaluate(() => ({ key: getComputedStyle(document.querySelector('#sn-panel .sn-row:first-child [data-act="tabula"]')).transform, row: getComputedStyle(document.querySelector('#sn-panel .sn-row:first-child')).transform }));
+  ok(/matrix\(1, 0, 0, 1, 0, -3\)/.test(lift.key) && lift.row === 'none', 'under the pointer the key rises 3 px, lively, and its row stays (' + lift.key + ')');
+  await p.mouse.move(5, 200);
   await p.fill('#sn-search', 'violet'); await p.waitForTimeout(200);
-  ok(await p.$$eval('.sn-panel .sn-row', l => l.filter(e => !e.hidden).length) === 1, 'the search finds a note by its words');
+  ok(await p.$$eval('#sn-panel .sn-row', l => l.filter(e => !e.hidden).length) === 1, 'the search finds a note by its words');
   await p.fill('#sn-search', ''); await p.waitForTimeout(150);
   await p.screenshot({ path: out + '/schedae-list.png' });
-  // a tucked-away note, put back on the page from the list
-  await p.click('.sn-panel .sn-row[data-sn-row="sn-5"] .sn-row-main'); await p.waitForTimeout(500);
-  ok(!(await p.$('.sheet.sn-panel')) && !!(await p.$('.sticky-note[data-sn-id="sn-5"]')), 'pressed, a tucked-away note comes back onto the page, and the list closes');
-  // a row's ⋯: the note's own menu
-  await p.click('#fab-notes'); await p.waitForSelector('.sheet.sn-panel');
-  await p.click('.sn-panel .sn-row[data-sn-row="sn-0"] .sn-row-more'); await p.waitForSelector('.sn-menu');
-  const lrows = await p.$$eval('.sn-menu .sn-mbtn', l => l.map(e => e.textContent));
-  ok(lrows.join('|') === 'Show the note|Tuck it away|Send to Tabula|To your library|Copy the note|Delete note', 'a row’s ⋯ opens the note’s own menu: ' + lrows.join(', '));
-  await p.click('.sn-menu .sn-mbtn:has-text("Tuck it away")'); await p.waitForTimeout(400);
-  ok(!(await p.$('.sticky-note[data-sn-id="sn-0"]')) && /Tucked away · 1/.test(await p.textContent('.sn-panel')), 'Tuck it away: off the page, and the list says so');
-  await p.keyboard.press('Escape');
+  await p.click('#sn-panel .sn-row[data-sn-row="sn-5"] .sn-row-main'); await p.waitForTimeout(500);
+  ok(!(await p.$('#sn-panel')) && !!(await p.$('.sticky-note[data-sn-id="sn-5"]')), 'pressed, a tucked-away note comes back onto the page, and the card closes');
+  await p.click('#fab-notes'); await p.waitForSelector('#sn-panel');
+  await p.click('#sn-panel .sn-row[data-sn-row="sn-0"] [data-act="pin"]'); await p.waitForTimeout(400);
+  ok(!(await p.$('.sticky-note[data-sn-id="sn-0"]')) && /tucked away/.test(await p.textContent('#sn-panel .sn-row[data-sn-row="sn-0"]')), 'Unpin: off the page, and its row says so');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+  ok(!(await p.$('#sn-panel')), 'Escape lets it go');
   ok(errs.length === 0, 'no script errors' + (errs.length ? ': ' + errs.slice(0, 4).join(' | ') : ''));
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`);

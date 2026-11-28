@@ -22,7 +22,9 @@ UI.ago=function(t){var m=Math.round((Date.now()-t)/6e4);if(m<1)return T("just no
 /* ---------- sheets: one at a time, Esc to close, focus kept inside and given back after ---------- */
 var openSheet=null;
 UI.sheet=function(o){if(openSheet)openSheet.close(true,true);var from=document.activeElement,veil=h("div.veil",{on:{click:function(){close();}}});
-  var head=h("div.sh",null,[h("h2",{id:"sheet-title",text:o.title}),UI.key("×",function(){close();},"ghost icon",{"aria-label":T("Close","Fermer")})]);
+  /* build 137, her words (28 November 2026): "I also don't like how the x button is, it looks like its not properly fitted to the circle on Night
+     mode and it looks flat and nonexistent on Day mode": a round raised key of Clavis's paper, its × drawn true in the middle */
+  var head=h("div.sh",null,[h("h2",{id:"sheet-title",text:o.title}),UI.key([h("span.sh-xi",{"aria-hidden":"true",html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>'})],function(){close();},"sh-x",{"aria-label":T("Close","Fermer","Fèmen"),"data-tip":T("Close","Fermer","Fèmen")})]);
   var body=h("div.sb",null,o.body),sh=h("section.sheet"+(o.center?".center":""),{role:"dialog","aria-modal":"true","aria-labelledby":"sheet-title"},[head,body,o.foot?h("div.sf",null,o.foot):null]);
   document.body.appendChild(veil);document.body.appendChild(sh);
   function keys(e){if(e.key!=="Tab")return;var f=LV.qsa('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])',sh).filter(function(n){return n.offsetParent!==null&&!n.disabled;});
@@ -77,30 +79,41 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
      the one that is on top of the search bar". The two index tabs stand on the search, on Home and on the results page (UI.modeTabs). */
   b.appendChild(h("div.brandrow",null,[sm,brand]));b.appendChild(h("div.spacer"));b.appendChild(pills);UI.fold(UI.folded(),true);if(LV.studio&&LV.studio.side)LV.studio.side(b);};
 UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
-  /* build 126: with the simple bar (the default) the Menu holds every room: Display and settings first (build 128), then the rooms, then
-     Clavis's own, then the language; each a key the width of the sheet, with its picture and one plain line */
-  function row(ico,name,line,f,id){return UI.key([h("span.mn-ico",{text:ico,"aria-hidden":"true"}),h("span.mn-t",null,[h("b",{text:name}),h("small",{text:line})])],go(f),"mn-row",id?{id:id}:null);}
-  /* her words (27 November 2026): "The display and settings should be at the top of the top menu list" */
-  var list=h("div.mn",null,[
-    row("🎛",T("Display and settings","Affichage et réglages","Afichaj ak reglaj"),T("Day and night, the bar, the text, every setting","Jour et nuit, la barre, le texte, chaque réglage","Jou ak lannwit, ba a, tèks la, chak reglaj"),function(){UI.settings();},"mn-display"),
-    h("div.eyebrow.mn-h",{text:T("Rooms","Salles","Sal yo")}),
-    row("🏠",T("Home","Accueil","Akèy"),T("The search and your folders","La recherche et vos dossiers","Rechèch la ak dosye ou yo"),function(){LV.go("home");},"mn-home"),
-    row("📚",T("Your library","Votre bibliothèque","Bibliyotèk ou"),T("Everything kept on this device","Tout ce qui est gardé sur cet appareil","Tout sa ki kenbe sou aparèy sa a"),function(){LV.go("library");},"mn-library"),
-    row("⛲",T("Fontes","Fontes","Fontes"),T("The well of sources: cite, sort and export","Le puits des sources : citer, trier, exporter","Pi sous yo: site, klase, ekspòte"),function(){LV.fontes&&LV.fontes.open();},"mn-fontes"),
-    row("✈️",T("Travel","Voyages","Vwayaj"),T("Flights, trains and fares","Vols, trains et tarifs","Vòl, tren ak pri"),function(){LV.go("travel");},"mn-travel"),
-    row("🕘",T("History","Historique","Istwa"),T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd"),function(){LV.go("history");},"mn-history"),
-    /* build 130: the Desk's apps, whole (src/desk.js), named with no emoji beside them (her word) */
-    h("div.eyebrow.mn-h",{text:T("Apps","Apps","Aplikasyon")}),
-    row("","Tabula",LV.desk.line("tabula"),function(){LV.desk.open("tabula");},"mn-tabula"),
-    row("","Abacus",LV.desk.line("abacus"),function(){LV.desk.open("abacus");},"mn-abacus"),
-    row("","Imago",LV.desk.line("slides"),function(){LV.desk.open("slides");},"mn-imago"),
-    row("","Scriba",LV.desk.line("scriba"),function(){LV.desk.open("scriba");},"mn-scriba"),
-    h("div.eyebrow.mn-h",{text:"Clavis"}),
-    row("🧭",T("Guided tour","Visite guidée","Vizit gide"),T("A short walk through Clavis","Une courte promenade dans Clavis","Yon ti pwomnad nan Clavis"),function(){LV.tour&&LV.tour.start();},"mn-guide"),
-    /* build 131: the Author Studio, before About as in Ingenium's bar (src/studio.js); an edition carries none */
-    LV.studio&&LV.studio.allowed()?row("🖋️",T("Author Studio","Atelier de l’auteur","Atelye otè a"),T("Troubleshoot, words, names, the Menu, the look and your own additions","Dépannage, mots, noms, le Menu, l’apparence et vos propres ajouts","Depanaj, mo, non, Meni an, aparans lan ak pwòp ajou pa w"),function(){LV.studio.open();},"mn-studio"):null,
-    row("ℹ️",T("About Clavis","À propos de Clavis","Apropo Clavis"),T("Who made it, and its build","Qui l’a fait, et sa version","Ki moun ki fè l, ak vèsyon li"),function(){UI.about();},"mn-about")]);
-  list.appendChild(h("div.mn-lang",null,[h("div.eyebrow.mn-h",{text:T("Language","Langue","Lang")}),UI.seg(LV.LANGS,LV.lang(),function(v){UI.closeSheet();UI.setLang(v);},T("Language","Langue","Lang"))]));
+  /* build 137, her words (28 November 2026): "The language toggle is far too low on the menu panel, it looks hidden when it should be easily
+     found"; "The menu panel looks really plain and ugly, it needs a redesign as well". The language is the first thing in the Menu now; then
+     Display and settings, the one wide card; the rooms as tiles, two by two, each picture on its own soft stone; the Desk's four apps with
+     their own coloured marks (Scriba among them, with the other apps, as she asked); and Clavis's own three keys in a row. Each tile lies on a
+     fine edge and rises under the pointer, as the Menu's rows have done since build 128. */
+  function row(ico,name,line,f,id,cls){return UI.key([h("span.mn-ico",{text:ico,"aria-hidden":"true"}),h("span.mn-t",null,[h("b",{text:name}),line?h("small",{text:line}):null])],go(f),"mn-row"+(cls?" "+cls:""),id?{id:id}:null);}
+  /* build 137 (her words, 28 November): "give the apps buttons their original jewelled gemstone design and colours", and "The apps buttons
+     are way too big on the Menu panel": the Desk's four apps as Magister's dock holds them in Carpe Diem, a row of small stones, each in its
+     own colour and the exact size of its key there; Scriba with its nib and sound waves, as there (src/clavis.css). The line that told
+     what each app does is its tip now. */
+  var NIB='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f0dca6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3.5c2.9 2.2 4.3 4.6 4.3 7.2L13.5 20l-4.3-9.3c0-2.6 1.4-5 4.3-7.2z"/><path d="M13.5 11.6V20"/><circle cx="13.5" cy="10.4" r="1"/><path d="M6 9c-.8.9-1.2 1.9-1.2 3s.4 2.1 1.2 3"/><path d="M3.6 7.2C2.6 8.6 2 10.4 2 12s.6 3.4 1.6 4.8"/></svg>';
+  function app(k,name,line,f,id){return UI.key([k==="scriba"?h("span.cv-nib",{"aria-hidden":"true",html:NIB}):null,h("b",{text:name})],go(f),"mn-app cv-gem cv-dock",
+    {id:id,"data-gem":k==="slides"?"imago":k,"data-tip":line,"aria-label":name+": "+line});}
+  function group(id,title,kids,cls){return h("div.mn-group",{"data-group":id},[h("div.eyebrow.mn-h",{text:title}),h("div."+(cls||"mn-grid"),null,kids.filter(Boolean))]);}
+  var lang=h("div.mn-lang",{id:"mn-lang"},[h("span.mn-lang-l",null,[h("span.mn-globe",{"aria-hidden":"true",html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/></svg>'}),
+    h("span",{text:T("Language","Langue","Lang")})]),UI.seg(LV.LANGS,LV.lang(),function(v){UI.closeSheet();UI.setLang(v);},T("Language","Langue","Lang"))]);
+  var list=h("div.mn",null,[lang,
+    row("🎛",T("Display and settings","Affichage et réglages","Afichaj ak reglaj"),T("Day and night, the bar, the text, every setting","Jour et nuit, la barre, le texte, chaque réglage","Jou ak lannwit, ba a, tèks la, chak reglaj"),function(){UI.settings();},"mn-display","mn-wide"),
+    group("rooms",T("Rooms","Salles","Sal yo"),[
+      row("🏠",T("Home","Accueil","Akèy"),T("The search and your folders","La recherche et vos dossiers","Rechèch la ak dosye ou yo"),function(){LV.go("home");},"mn-home"),
+      row("📚",T("Your library","Votre bibliothèque","Bibliyotèk ou"),T("Everything kept on this device","Tout ce qui est gardé sur cet appareil","Tout sa ki kenbe sou aparèy sa a"),function(){LV.go("library");},"mn-library"),
+      row("⛲",T("Fontes","Fontes","Fontes"),T("The well of sources: cite, sort and export","Le puits des sources : citer, trier, exporter","Pi sous yo: site, klase, ekspòte"),function(){LV.fontes&&LV.fontes.open();},"mn-fontes"),
+      row("✈️",T("Travel","Voyages","Vwayaj"),T("Flights, trains and fares","Vols, trains et tarifs","Vòl, tren ak pri"),function(){LV.go("travel");},"mn-travel"),
+      row("🕘",T("History","Historique","Istwa"),T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd"),function(){LV.go("history");},"mn-history")]),
+    /* build 130: the Desk's apps, whole (src/desk.js), named with no emoji beside them (her word); build 137: each with its own coloured mark */
+    group("apps",T("Apps","Apps","Aplikasyon"),[
+      app("tabula","Tabula",LV.desk.line("tabula"),function(){LV.desk.open("tabula");},"mn-tabula"),
+      app("abacus","Abacus",LV.desk.line("abacus"),function(){LV.desk.open("abacus");},"mn-abacus"),
+      app("slides","Imago",LV.desk.line("slides"),function(){LV.desk.open("slides");},"mn-imago"),
+      app("scriba","Scriba",LV.desk.line("scriba"),function(){LV.desk.open("scriba");},"mn-scriba")],"mn-dock"),
+    group("clavis","Clavis",[
+      row("🧭",T("Guided tour","Visite guidée","Vizit gide"),T("A short walk through Clavis","Une courte promenade dans Clavis","Yon ti pwomnad nan Clavis"),function(){LV.tour&&LV.tour.start();},"mn-guide"),
+      /* build 131: the Author Studio, before About as in Ingenium's bar (src/studio.js); an edition carries none */
+      LV.studio&&LV.studio.allowed()?row("🖋️",T("Author Studio","Atelier de l’auteur","Atelye otè a"),T("Troubleshoot, words, names, the Menu, the look and your own additions","Dépannage, mots, noms, le Menu, l’apparence et vos propres ajouts","Depanaj, mo, non, Meni an, aparans lan ak pwòp ajou pa w"),function(){LV.studio.open();},"mn-studio"):null,
+      row("ℹ️",T("About Clavis","À propos de Clavis","Apropo Clavis"),T("Who made it, and its build","Qui l’a fait, et sa version","Ki moun ki fè l, ak vèsyon li"),function(){UI.about();},"mn-about")])]);
   if(LV.studio&&LV.studio.side)LV.studio.side(list,go);
   UI.sheet({title:T("Menu","Menu","Meni"),body:list});};
 /* the language: English, Français or Kreyòl, the same choice in the bar, the menu and Display */
