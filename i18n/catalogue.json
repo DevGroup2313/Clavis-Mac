@@ -2370,15 +2370,6 @@
 "bare": true
 },
 {
-"en": "Copied ✓",
-"fr": "Copié ✓",
-"where": [
-"schedae.js"
-],
-"kind": "line",
-"ht": "Kopye ✓"
-},
-{
 "en": "Copied.",
 "fr": "Copié.",
 "where": [
@@ -2393,7 +2384,6 @@
 "where": [
 "ui.js",
 "ui2.js",
-"schedae.js",
 "edit.js",
 "studio.js"
 ],
@@ -2619,15 +2609,6 @@
 ],
 "kind": "line",
 "ht": "Jou ki rete jiska "
-},
-{
-"en": "Delete",
-"fr": "Supprimer",
-"where": [
-"schedae.js"
-],
-"kind": "line",
-"ht": "Efase"
 },
 {
 "en": "Delete note",
@@ -4725,15 +4706,6 @@
 "bare": true
 },
 {
-"en": "Kept ✓",
-"fr": "Gardée ✓",
-"where": [
-"schedae.js"
-],
-"kind": "line",
-"ht": "Kenbe ✓"
-},
-{
 "en": "Kept. Clavis says it your way now.",
 "fr": "Gardé. Clavis le dit à votre façon maintenant.",
 "where": [
@@ -5228,6 +5200,15 @@
 "ht": "lendi"
 },
 {
+"en": "More for this note",
+"fr": "Plus pour cette note",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Plis pou nòt sa a"
+},
+{
 "en": "More kinds of result",
 "fr": "Plus de types de résultat",
 "where": [
@@ -5562,13 +5543,13 @@
 "bare": true
 },
 {
-"en": "No notes yet. A new note floats on every page until you unpin it, and its words can be kept in your library or copied anywhere.",
-"fr": "Aucune note pour l’instant. Une nouvelle note flotte sur chaque page jusqu’à ce que vous la détachiez, et ses mots peuvent être gardés dans votre bibliothèque ou copiés n’importe où.",
+"en": "No notes yet. A new note floats on every page until you tuck it away, and its words can go to Tabula, into your library, or be copied anywhere.",
+"fr": "Aucune note pour l’instant. Une nouvelle note flotte sur chaque page jusqu’à ce que vous la rangiez, et ses mots peuvent aller dans Tabula, dans votre bibliothèque, ou être copiés n’importe où.",
 "where": [
 "schedae.js"
 ],
 "kind": "line",
-"ht": "Poko gen nòt. Yon nouvo nòt rete sou chak paj jiskaske ou detache l, epi mo li yo ka kenbe nan bibliyotèk ou oswa kopye nenpòt kote."
+"ht": "Poko gen nòt. Yon nouvo nòt rete sou chak paj jiskaske ou sere l, e mo li yo ka ale nan Tabula, nan bibliyotèk ou, oswa kopye nenpòt kote."
 },
 {
 "en": "No profile on this device: Clavis opens without a sign-in, and what it keeps here is not sealed.",
@@ -6209,6 +6190,15 @@
 "bare": true
 },
 {
+"en": "On the page",
+"fr": "Sur la page",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Sou paj la"
+},
+{
 "en": "On your desk",
 "fr": "Sur votre bureau",
 "where": [
@@ -6843,15 +6833,6 @@
 "bare": true
 },
 {
-"en": "Pin",
-"fr": "Épingler",
-"where": [
-"schedae.js"
-],
-"kind": "line",
-"ht": "Tache"
-},
-{
 "en": "pixel ratio ",
 "fr": "densité ",
 "where": [
@@ -7119,6 +7100,15 @@
 "kind": "panel"
 },
 {
+"en": "Put it on the page",
+"fr": "La remettre sur la page",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Remete l sou paj la"
+},
+{
 "en": "Put the rest aside",
 "fr": "Mettre le reste de côté",
 "where": [
@@ -7135,6 +7125,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "Put this note back on the page",
+"fr": "Remettre cette note sur la page",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Remete nòt sa a sou paj la"
 },
 {
 "en": "Q&A",
@@ -8041,6 +8040,24 @@
 "bare": true
 },
 {
+"en": "Send to Tabula",
+"fr": "Envoyer à Tabula",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Voye bay Tabula"
+},
+{
+"en": "Sent to Tabula.",
+"fr": "Envoyée à Tabula.",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Voye bay Tabula."
+},
+{
 "en": "Sessions before a long break",
 "fr": "Séances avant une longue pause",
 "where": [
@@ -8167,6 +8184,15 @@
 "ht": "Montre sis dènye yo"
 },
 {
+"en": "Show the note",
+"fr": "Montrer la note",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Montre nòt la"
+},
+{
 "en": "Show the recovery phrase…",
 "fr": "Montrer la phrase de récupération…",
 "where": [
@@ -8192,6 +8218,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Show this note",
+"fr": "Montrer cette note",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Montre nòt sa a"
 },
 {
 "en": "Sign out",
@@ -10276,6 +10311,15 @@
 "bare": true
 },
 {
+"en": "Tuck it away",
+"fr": "La ranger",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Sere l"
+},
+{
 "en": "Tuck the side buttons away",
 "fr": "Ranger les boutons",
 "where": [
@@ -10283,6 +10327,15 @@
 ],
 "kind": "line",
 "ht": "Sere bouton yo"
+},
+{
+"en": "Tucked away",
+"fr": "Rangées",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Sere"
 },
 {
 "en": "Tuesday",
@@ -10465,15 +10518,6 @@
 ],
 "kind": "line",
 "ht": "Inivèsite Oxford"
-},
-{
-"en": "Unpin",
-"fr": "Détacher",
-"where": [
-"schedae.js"
-],
-"kind": "line",
-"ht": "Detache"
 },
 {
 "en": "Unpin note",
@@ -11309,6 +11353,15 @@
 "ht": "Sous ou yo, nòt ou yo ak tras sa w te chèche."
 },
 {
+"en": "Your sticky notes. Each floats over every page of Clavis until you tuck it away, and its words can go to Tabula or your library.",
+"fr": "Vos notes. Chacune flotte sur chaque page de Clavis jusqu’à ce que vous la rangiez, et ses mots peuvent aller dans Tabula ou votre bibliothèque.",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Nòt ou yo. Chak grenn rete sou chak paj Clavis jiskaske ou sere l, e mo li yo ka ale nan Tabula oswa nan bibliyotèk ou."
+},
+{
 "en": "Your thought",
 "fr": "Votre pensée",
 "where": [
@@ -11409,15 +11462,6 @@
 ],
 "kind": "line",
 "bare": true
-},
-{
-"en": "⌂ Library",
-"fr": "⌂ Bibliothèque",
-"where": [
-"schedae.js"
-],
-"kind": "line",
-"ht": "⌂ Bibliyotèk"
 },
 {
 "en": "⏰ Remind me",

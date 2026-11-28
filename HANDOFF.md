@@ -403,6 +403,30 @@ STATE
   t_studio 39/39, t_desk 23/23, t_lock 42/42, t_lang all passed.
   NEXT (her words of the same message): the sticky notes (Schedae) in full and exact parity with Ingenium's, their colours made for
   Clavis's day and night, the note's menu flat at rest and raised on hover; the logo weighted and 3D, like the family's.
+- Build 135 (28 November), my words (27 November): "The sticky notes menu panel looks disgusting ... I want full and exact parity with
+  Ingenium and I want you to give the sticky notes colour swatches their own shades that is entirely customised to complement Clavis' actual
+  colour palette on both Day and Night mode. Also, the side menu for the sticky notes have the popped out look at rest that I hate. I want it
+  to also get Ingenium's signature 3D raised upon hover look"; then (28 November): "I approve of all of the sticky notes new colour swatches
+  and the new menu panel look with the raised 3D popped out look", and of the notes list: "please redesign it and make it cohesive to the
+  rest of the apps design and layout". SCHEDAE (src/schedae.js, its block in src/clavis.css):
+  - The note, as Ingenium's (measured from its page: base312 SCHEDAE, R17, R19, the Forge's pass 592): a flat matte face, the floating
+    window's four soft casts in Clavis's plum, a whisper of tilt, 2 px up under the hand, 3 px and a touch larger when picked up.
+  - CLAVIS'S PAPERS, APPROVED (keep them exactly): by day Vellum #fcf8f5, Champagne #f7eedc, Bluebell #e8ecf9, Wisteria #f3e6f4, Pewter
+    #efedf3, Amethyst #e9e0f7, in plum ink #3e2c45; by night Vellum #2a2330, Champagne #3a2e29, Bluebell #242741, Wisteria #36253c, Pewter
+    #2d2a36, Amethyst #30244a, in lilac-ivory ink #efe6ee. The swatches show the day or the night paper (src/clavis.css, --sn-dot).
+  - THE NOTE'S MENU, APPROVED: Ingenium's standard for side menus (its r359): one raised card of solid paper; the six swatches as small
+    raised stones (by night too), the note's own ringed in Champagne; the rows flat at rest, each rising 1 px under the pointer; Minimise,
+    Unpin, Notes list, Send to Tabula (new: the note's words into Tabula on the Desk), To your library, Copy the note, a fine gold line, and
+    Delete note in plum (no red).
+  - The notes list is one of Clavis's own sheets, as the Menu and Display: its title, a line saying what it holds, New note (Clavis's own
+    primary key) and the search; the notes in two groups, On the page and Tucked away, each a row as the Menu's (flat on a fine edge,
+    lifting under the pointer) with its paper's stone, its first words in the note's letters, its paper and its day; pressed, the note
+    comes onto the page and to the front with a soft Champagne light; its ⋯ opens the note's own menu (Show the note or Put it on the
+    page, Tuck it away, Send to Tabula, To your library, Copy, Delete).
+  Tests: t_schedae 20/20 (new), t_smoke 184/184 (the approved papers), t_nav 13/13, t_auto 15/15, t_scholar 22/22, t_fontes 17/17,
+  t_studio 39/39, t_desk 23/23, t_lock 42/42, t_lang all passed.
+  NEXT, her words (28 November): "The Author Studio looks a little off right now, I want full parity with Ingenium, do not take any
+  shortcuts please"; then the logo, weighted and 3D like the family's.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -441,8 +465,9 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_fontes.js http://127.0.0.1:8151/clavis.html OUT_DIR (Fontes in parity: the engine, the import, Edit, the offline switch)
   node tests/t_scholar.js http://127.0.0.1:8151/clavis.html OUT_DIR (Scholar's operators and Find it @ Oxford)
   node tests/t_nav.js http://127.0.0.1:8151/clavis.html OUT_DIR (a way back from every page)
+  node tests/t_schedae.js http://127.0.0.1:8151/clavis.html OUT_DIR (Schedae: the papers, the menu, the notes list)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 134.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 135.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

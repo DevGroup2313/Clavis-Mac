@@ -665,67 +665,84 @@ html[data-motion="still"] .seal3d,html[data-motion="still"] .seal3d.s3-hover,htm
    deep stock (Carpe Diem's: graphite, olive bronze, midnight blue, burgundy, moss, plum) with a lit top edge, a dark
    wall and the night seat; the ink is #e8dcc0. */
 #sticky-pins{position:fixed;inset:0;pointer-events:none;z-index:80}
-.sticky-note{position:fixed;width:202px;min-height:152px;box-sizing:border-box;color:#4a3f1e;border-radius:3px;pointer-events:auto;display:flex;flex-direction:column;resize:none;touch-action:none;
-  --sn-e:#a7a59e;background:#fdfaf0;
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.72),inset 2px 0 0 rgba(255,255,255,.42),inset -2px 0 0 var(--sn-e),inset 0 -3px 0 var(--sn-e),
-    0 2px 3px -1px rgba(40,34,26,.18),0 12px 18px -9px rgba(40,34,26,.4),0 24px 30px -18px rgba(40,34,26,.22);
-  transition:transform .08s ease-out,box-shadow .08s ease}
-.sticky-note[data-sn-col="ivory"]{background:#fbf6e8;--sn-e:#a8a291}
-.sticky-note[data-sn-col="gold"]{background:#f7ebc6;--sn-e:#a99c74}
-.sticky-note[data-sn-col="sky"]{background:#e0e9f6;--sn-e:#939fb1}
-.sticky-note[data-sn-col="rose"]{background:#f1e3ef;--sn-e:#a397a2}
-.sticky-note[data-sn-col="sage"]{background:#e8eaef;--sn-e:#9b9ea6}
-.sticky-note[data-sn-col="violet"]{background:#e9e2f6;--sn-e:#9d95ad}
+/* ============ build 135: SCHEDAE, in full and exact parity with Ingenium's sticky notes, on Clavis's own papers ============
+   Her words (27 November 2026): "The sticky notes menu panel looks disgusting, its all ugly. In fact, I have the entire Schedae panel's
+   display and layout, it looks trash compared to Ingenium's refined look. I want full and exact parity with Ingenium and I want you to give
+   the sticky notes colour swatches their own shades that is entirely customised to complement Clavis' actual colour palette on both Day and
+   Night mode. Also, the side menu for the sticky notes have the popped out look at rest that I hate. I want it to also get Ingenium's
+   signature 3D raised upon hover look and look more refined."
+   Measured from Ingenium's own page (base312: SCHEDAE, R17, R19 and the Forge's pass 592, "the final seating"; modules r303 and r359, "her
+   standard for side menus", 22 November 2026: "I want you to give the sticky notes' side menu panel the same redesign look as the Live
+   Preview panel, it should be made standard"):
+   - the note: a flat, matte face (no sheen), the floating window's four soft casts in the house's own ink, a whisper of tilt; it rises 2 px
+     under the hand and 3 px, straightened and a touch larger, when picked up; its head, keys, body and tools are Ingenium's measures;
+   - its ⋯ menu: one raised card of solid paper; the paper swatches stand in it as small raised stones (by night too); its rows lie quietly
+     in it and rise only under the pointer, as Ingenium's; Delete note in Clavis's plum (Clavis has no red);
+   - the notes list: a solid paper card at the side column's foot, 300 px, with its title, the New note stone, the search, and each note's
+     row with its own keys; nothing under the title (Ingenium took its two keys away at her word).
+   Clavis's six papers are its own (no red, no green, no tan), made from its palette: by day Vellum (pearl white), Champagne (the gold
+   thread's pale), Bluebell (periwinkle), Wisteria (Clavis's own lilac), Pewter (pearl grey with lilac) and Amethyst (lavender); by night
+   each its own dark on Aubergine (plum charcoal, bronze, midnight blue, aubergine, slate plum, deep amethyst), in pale lilac-ivory ink. */
+.sticky-note{position:fixed;width:202px;min-height:152px;box-sizing:border-box;border-radius:3px;pointer-events:auto;display:flex;flex-direction:column;resize:none;touch-action:none;
+  --sn-face:#fcf8f5;--sn-ink:#3e2c45;--sn-ink2:#6d5a73;--sn-line:rgba(74,44,62,.10);background:var(--sn-face);color:var(--sn-ink);
+  box-shadow:0 2px 0 rgba(74,44,62,.24),0 9px 14px rgba(74,44,62,.18),0 22px 38px rgba(74,44,62,.13),0 40px 64px rgba(74,44,62,.08);
+  will-change:transform;transition:transform .08s ease-out,box-shadow .08s ease}
+.sticky-note[data-sn-col="ivory"]{--sn-face:#fcf8f5}
+.sticky-note[data-sn-col="gold"]{--sn-face:#f7eedc}
+.sticky-note[data-sn-col="sky"]{--sn-face:#e8ecf9}
+.sticky-note[data-sn-col="rose"]{--sn-face:#f3e6f4}
+.sticky-note[data-sn-col="sage"]{--sn-face:#efedf3}
+.sticky-note[data-sn-col="violet"]{--sn-face:#e9e0f7}
 .sticky-note:nth-child(odd){transform:rotate(-.25deg)}
 .sticky-note:nth-child(even){transform:rotate(.3deg)}
 @media (hover:hover){.sticky-note:hover{transform:translateY(-2px)}}
 .sticky-note.sn-dragging,.sticky-note:active{transform:translateY(-3px) scale(1.012);
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.72),inset 2px 0 0 rgba(255,255,255,.42),inset -2px 0 0 var(--sn-e),inset 0 -3px 0 var(--sn-e),
-    0 4px 5px -1px rgba(40,34,26,.2),0 18px 26px -10px rgba(40,34,26,.42),0 34px 44px -20px rgba(40,34,26,.26)}
-html[data-motion="still"] .sticky-note,html[data-motion="still"] .sticky-note:hover{transform:none}
-.sticky-note .sn-head{height:22px;cursor:default;display:flex;align-items:center;gap:4px;padding:0 5px;background:rgba(16,42,58,.07);border-radius:3px 3px 0 0;color:#6b5d2e;flex:none}
-.sticky-note .sn-iconbtn{border:none;background:transparent;cursor:pointer;color:#6b5d2e;font:12px/1 Georgia,'Iowan Old Style','Times New Roman',serif;padding:2px 5px;border-radius:4px}
-.sticky-note .sn-iconbtn:hover,.sticky-note .sn-iconbtn:focus-visible{color:#2c2410;background:rgba(0,0,0,.10);outline:none}
-.sticky-note .sn-grip{flex:1;align-self:stretch;cursor:grab;touch-action:none}
-.sticky-note .sn-body{flex:1;overflow-y:auto;border:none;background:transparent;outline:none;padding:8px 10px 4px;font:13px/1.45 Georgia,'Iowan Old Style','Times New Roman',serif;color:#4a3f1e;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 4px 0 rgba(74,44,62,.2),0 12px 22px rgba(74,44,62,.26),0 28px 48px rgba(74,44,62,.2),0 48px 80px rgba(74,44,62,.12)}
+html[data-motion="still"] .sticky-note,html[data-motion="still"] .sticky-note:hover{transform:none;transition:none}
+html[data-depth="flat"] .sticky-note{box-shadow:0 2px 6px rgba(74,44,62,.14)}
+html[data-depth="flat"] .sticky-note:hover{box-shadow:0 5px 12px rgba(74,44,62,.18)}
+.sticky-note .sn-head{min-height:30px;cursor:default;display:flex;align-items:center;gap:4px;padding:0 5px;background:rgba(74,44,62,.06);border-radius:3px 3px 0 0;color:var(--sn-ink2);flex:none}
+.sticky-note .sn-iconbtn{border:none;background:transparent;cursor:pointer;color:var(--sn-ink2);font:14px/1 Georgia,'Iowan Old Style','Times New Roman',serif;padding:6px 9px;border-radius:4px;box-shadow:none}
+.sticky-note .sn-iconbtn:hover,.sticky-note .sn-iconbtn:focus-visible{color:var(--sn-ink);background:rgba(74,44,62,.10);outline:none;transform:none}
+.sticky-note .sn-grip{flex:1;align-self:stretch;min-height:30px;cursor:grab;touch-action:none}
+.sticky-note .sn-grip:active{cursor:grabbing}
+.sticky-note .sn-body{flex:1;overflow-y:auto;border:none;background:transparent;outline:none;padding:8px 10px 4px;font:13px/1.45 Georgia,'Iowan Old Style','Times New Roman',serif;color:var(--sn-ink);
   overflow-wrap:anywhere;scrollbar-width:none;-ms-overflow-style:none;cursor:text;-webkit-user-select:text;user-select:text}
 .sticky-note .sn-body::-webkit-scrollbar{width:0;height:0;display:none}
-.sticky-note .sn-body:empty:before{content:attr(data-ph);color:rgba(74,63,30,.45);pointer-events:none}
+.sticky-note .sn-body:empty:before{content:attr(data-ph);color:rgba(62,44,69,.45);pointer-events:none}
 .sticky-note .sn-body img{max-width:100%;height:auto;border-radius:3px;margin:4px 0;display:block}
 .sticky-note .sn-body ul,.sticky-note .sn-body ol{margin:.2em 0;padding-left:1.3em}
-.sticky-note .sn-tools{display:flex;flex-wrap:wrap;row-gap:2px;gap:1px;align-items:center;padding:3px 20px 5px 6px;border-top:1px solid rgba(0,0,0,.10);flex:none}
-.sticky-note .sn-tool{border:none;background:transparent;cursor:pointer;color:#6b5d2e;min-width:26px;height:22px;border-radius:4px;font:12px/1 Georgia,'Iowan Old Style','Times New Roman',serif;padding:0 4px;
-  display:inline-flex;align-items:center;justify-content:center}
-.sticky-note .sn-tool:hover,.sticky-note .sn-tool:focus-visible{background:rgba(0,0,0,.12);color:#2c2410;outline:none}
+.sticky-note .sn-tools{display:flex;flex-wrap:wrap;row-gap:2px;gap:1px;align-items:center;padding:3px 20px 5px 6px;border-top:1px solid var(--sn-line);flex:none}
+.sticky-note .sn-tool{border:none;background:transparent;cursor:pointer;color:var(--sn-ink2);min-width:26px;height:22px;border-radius:4px;font:12px/1 Georgia,'Iowan Old Style','Times New Roman',serif;padding:0 4px;
+  display:inline-flex;align-items:center;justify-content:center;box-shadow:none}
+.sticky-note .sn-tool:hover,.sticky-note .sn-tool:focus-visible{background:rgba(74,44,62,.12);color:var(--sn-ink);outline:none;transform:none}
 .sticky-note .sn-tool.snb{font-weight:800}.sticky-note .sn-tool.sni{font-style:italic}.sticky-note .sn-tool.snu{text-decoration:underline}.sticky-note .sn-tool.sns{text-decoration:line-through}
 .sticky-note .sn-tool.sn-save{order:-1;margin-right:auto;padding:0 6px}
-.sticky-note .sn-resize{position:absolute;right:1px;bottom:1px;width:20px;height:20px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,rgba(0,0,0,.20) 50%);border-radius:0 0 3px 0}
+.sticky-note .sn-resize{position:absolute;right:1px;bottom:1px;width:20px;height:20px;min-width:26px;min-height:26px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,rgba(74,44,62,.20) 50%);border-radius:0 0 3px 0}
 .cd-sn-edge{position:absolute;z-index:5;background:transparent;touch-action:none}
 .cd-sn-edge-n{top:-4px;left:10px;right:10px;height:8px}.cd-sn-edge-s{bottom:-4px;left:10px;right:24px;height:8px}
 .cd-sn-edge-e{right:-4px;top:10px;bottom:24px;width:8px}.cd-sn-edge-w{left:-4px;top:10px;bottom:10px;width:8px}
 .cd-sn-edge-ne{top:-5px;right:-5px;width:14px;height:14px}.cd-sn-edge-nw{top:-5px;left:-5px;width:14px;height:14px}.cd-sn-edge-sw{bottom:-5px;left:-5px;width:14px;height:14px}
 @media (pointer:coarse){.cd-sn-edge-n{height:16px;top:-14px}.cd-sn-edge-s{height:18px;bottom:-9px}.cd-sn-edge-e{width:18px;right:-9px}.cd-sn-edge-w{width:18px;left:-9px}
-  .cd-sn-edge-ne,.cd-sn-edge-nw,.cd-sn-edge-sw{width:26px;height:26px}.cd-sn-edge-ne,.cd-sn-edge-nw{top:-14px}
-  .sticky-note .sn-resize{min-width:26px;min-height:26px}.sticky-note .sn-grip{min-height:30px}.sticky-note .sn-iconbtn{padding:6px 9px;font-size:14px}}
+  .cd-sn-edge-ne,.cd-sn-edge-nw,.cd-sn-edge-sw{width:26px;height:26px}.cd-sn-edge-ne,.cd-sn-edge-nw{top:-14px}}
 .sticky-note[data-sn-min="1"]{min-height:0;height:auto !important}
 .sticky-note[data-sn-min="1"] .sn-body,.sticky-note[data-sn-min="1"] .sn-tools,.sticky-note[data-sn-min="1"] .sn-resize,.sticky-note[data-sn-min="1"] .cd-sn-edge-s{display:none}
-/* the night papers */
-html[data-dress="night"] .sticky-note{color:#e8dcc0;--sn-e:#1f2124;background:#33363a;
-  box-shadow:inset 0 2px 0 rgba(255,246,228,.10),inset 2px 0 0 rgba(255,246,228,.05),inset -2px 0 0 var(--sn-e),inset 0 -3px 0 var(--sn-e),0 2px 0 rgba(0,0,0,.55),0 9px 14px rgba(0,0,0,.46),0 20px 32px rgba(0,0,0,.34),0 36px 58px rgba(0,0,0,.24)}
-html[data-dress="night"] .sticky-note[data-sn-col="ivory"]{background:#2b2b31;--sn-e:#18181c}
-html[data-dress="night"] .sticky-note[data-sn-col="gold"]{background:#3b3323;--sn-e:#231e14}
-html[data-dress="night"] .sticky-note[data-sn-col="sky"]{background:#1f2a3e;--sn-e:#131a27}
-html[data-dress="night"] .sticky-note[data-sn-col="rose"]{background:#34232f;--sn-e:#20141c}
-html[data-dress="night"] .sticky-note[data-sn-col="sage"]{background:#2a2e37;--sn-e:#191c22}
-html[data-dress="night"] .sticky-note[data-sn-col="violet"]{background:#2d2541;--sn-e:#1b1628}
-html[data-dress="night"] .sticky-note.sn-dragging,html[data-dress="night"] .sticky-note:active{box-shadow:inset 0 2px 0 rgba(255,246,228,.10),inset 2px 0 0 rgba(255,246,228,.05),inset -2px 0 0 var(--sn-e),inset 0 -3px 0 var(--sn-e),0 4px 0 rgba(0,0,0,.55),0 12px 22px rgba(0,0,0,.5),0 28px 48px rgba(0,0,0,.38)}
-html[data-dress="night"] .sticky-note .sn-body,html[data-dress="night"] .sticky-note .sn-body *{color:#e8dcc0;-webkit-text-fill-color:#e8dcc0;background:transparent}
-html[data-dress="night"] .sticky-note .sn-body:empty:before{color:rgba(232,220,192,.42)}
-html[data-dress="night"] .sticky-note .sn-head{background:rgba(255,246,228,.06);color:#c4b795}
-html[data-dress="night"] .sticky-note .sn-iconbtn,html[data-dress="night"] .sticky-note .sn-tool{color:#c4b795}
-html[data-dress="night"] .sticky-note .sn-iconbtn:hover,html[data-dress="night"] .sticky-note .sn-tool:hover{background:rgba(255,246,228,.13);color:#f5eeda}
-html[data-dress="night"] .sticky-note .sn-tools{border-top:1px solid rgba(0,0,0,.36)}
-html[data-dress="night"] .sticky-note .sn-resize{background:linear-gradient(135deg,transparent 50%,rgba(255,246,228,.26) 50%)}
+/* the night papers, each its own dark on Aubergine, in pale lilac-ivory ink; the casts in true black */
+html[data-dress="night"] .sticky-note{--sn-face:#2a2330;--sn-ink:#efe6ee;--sn-ink2:#c9b6cd;--sn-line:rgba(0,0,0,.36);
+  box-shadow:inset 0 1px 0 rgba(255,240,250,.07),0 2px 0 rgba(0,0,0,.55),0 9px 14px rgba(0,0,0,.42),0 22px 38px rgba(0,0,0,.32),0 40px 64px rgba(0,0,0,.22)}
+html[data-dress="night"] .sticky-note[data-sn-col="ivory"]{--sn-face:#2a2330}
+html[data-dress="night"] .sticky-note[data-sn-col="gold"]{--sn-face:#3a2e29}
+html[data-dress="night"] .sticky-note[data-sn-col="sky"]{--sn-face:#242741}
+html[data-dress="night"] .sticky-note[data-sn-col="rose"]{--sn-face:#36253c}
+html[data-dress="night"] .sticky-note[data-sn-col="sage"]{--sn-face:#2d2a36}
+html[data-dress="night"] .sticky-note[data-sn-col="violet"]{--sn-face:#30244a}
+html[data-dress="night"] .sticky-note.sn-dragging,html[data-dress="night"] .sticky-note:active{box-shadow:inset 0 1px 0 rgba(255,240,250,.1),0 4px 0 rgba(0,0,0,.55),0 12px 22px rgba(0,0,0,.5),0 28px 48px rgba(0,0,0,.38),0 48px 80px rgba(0,0,0,.24)}
+html[data-dress="night"][data-depth="flat"] .sticky-note{box-shadow:0 2px 6px rgba(0,0,0,.42)}
+html[data-dress="night"] .sticky-note .sn-body,html[data-dress="night"] .sticky-note .sn-body *{color:var(--sn-ink);-webkit-text-fill-color:var(--sn-ink);background:transparent}
+html[data-dress="night"] .sticky-note .sn-body:empty:before{color:rgba(239,230,238,.42)}
+html[data-dress="night"] .sticky-note .sn-head{background:rgba(255,240,250,.05)}
+html[data-dress="night"] .sticky-note .sn-iconbtn:hover,html[data-dress="night"] .sticky-note .sn-tool:hover{background:rgba(255,240,250,.12);color:#fbf4fb}
+html[data-dress="night"] .sticky-note .sn-resize{background:linear-gradient(135deg,transparent 50%,rgba(255,240,250,.24) 50%)}
 /* a note is born with a little spring, and torn away when deleted */
 @keyframes cdSnBorn{0%{transform:scale(.86) translateY(22px) rotate(-1.5deg);opacity:0}60%{transform:scale(1.03) translateY(-5px) rotate(.4deg);opacity:1}100%{transform:scale(1) translateY(0) rotate(0);opacity:1}}
 @keyframes cdSnRip{0%{transform:rotate(0) translateY(0);opacity:1}25%{transform:rotate(-4deg) translateY(-8px) scale(1.02)}100%{transform:rotate(14deg) translateY(160px) scale(.92);opacity:0}}
@@ -733,49 +750,91 @@ html[data-dress="night"] .sticky-note .sn-resize{background:linear-gradient(135d
 .sticky-note.cd-ripping{animation:cdSnRip .42s cubic-bezier(.4,0,.7,.4) both;pointer-events:none}
 html[data-motion="still"] .sticky-note.cd-born,html[data-motion="still"] .sticky-note.cd-ripping{animation:none}
 @media (prefers-reduced-motion:reduce){.sticky-note.cd-born,.sticky-note.cd-ripping{animation:none}}
-/* a note's ⋯ menu and the notes list: Carpe Diem's frosted glass, in Clavis's paper and gold */
+/* the swatches: Clavis's papers, by day and (after dark) by night */
+.sn-dot,.sn-rowdot{--sn-dot:#fcf8f5}
+.sn-dot[data-sn-col="ivory"],.sn-rowdot[data-sn-col="ivory"]{--sn-dot:#fcf8f5}
+.sn-dot[data-sn-col="gold"],.sn-rowdot[data-sn-col="gold"]{--sn-dot:#f2e3c4}
+.sn-dot[data-sn-col="sky"],.sn-rowdot[data-sn-col="sky"]{--sn-dot:#dde3f6}
+.sn-dot[data-sn-col="rose"],.sn-rowdot[data-sn-col="rose"]{--sn-dot:#ecd8ee}
+.sn-dot[data-sn-col="sage"],.sn-rowdot[data-sn-col="sage"]{--sn-dot:#e5e2eb}
+.sn-dot[data-sn-col="violet"],.sn-rowdot[data-sn-col="violet"]{--sn-dot:#ded0f3}
+html[data-dress="night"] .sn-dot[data-sn-col="ivory"],html[data-dress="night"] .sn-rowdot[data-sn-col="ivory"]{--sn-dot:#3a3141}
+html[data-dress="night"] .sn-dot[data-sn-col="gold"],html[data-dress="night"] .sn-rowdot[data-sn-col="gold"]{--sn-dot:#54423a}
+html[data-dress="night"] .sn-dot[data-sn-col="sky"],html[data-dress="night"] .sn-rowdot[data-sn-col="sky"]{--sn-dot:#33385c}
+html[data-dress="night"] .sn-dot[data-sn-col="rose"],html[data-dress="night"] .sn-rowdot[data-sn-col="rose"]{--sn-dot:#4e3456}
+html[data-dress="night"] .sn-dot[data-sn-col="sage"],html[data-dress="night"] .sn-rowdot[data-sn-col="sage"]{--sn-dot:#413d4d}
+html[data-dress="night"] .sn-dot[data-sn-col="violet"],html[data-dress="night"] .sn-rowdot[data-sn-col="violet"]{--sn-dot:#45346a}
+/* a note's ⋯ menu: Ingenium's standard for a side menu. One raised card of solid paper; the swatches as small raised stones; the rows quiet in
+   it, each rising under the pointer only */
 .sticky-card-menu-back{position:fixed;inset:0;z-index:175}
-.sn-menu{position:fixed;min-width:196px;padding:8px;border-radius:12px;background:rgba(255,253,248,.9);border:.5px solid rgba(40,30,12,.12);box-shadow:0 12px 36px rgba(0,0,0,.26);
-  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
-.sn-dots{display:flex;gap:7px;padding:2px 4px 8px}
-.sn-dot,.sn-rowdot{border-radius:50%;padding:0;box-sizing:border-box;flex:none}
-.sn-dot{width:20px;height:20px;cursor:pointer;border:1px solid rgba(0,0,0,.22)}
-.sn-dot[aria-pressed="true"]{border:2px solid var(--gold)}
-.sn-dot:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.sn-rowdot{width:10px;height:10px;border:1px solid rgba(0,0,0,.15)}
-.sn-dot[data-sn-col="ivory"],.sn-rowdot[data-sn-col="ivory"]{background:linear-gradient(180deg,#fbf6e8,#efe5cb)}
-.sn-dot[data-sn-col="gold"],.sn-rowdot[data-sn-col="gold"]{background:linear-gradient(180deg,#f7ebc6,#ecd9a1)}
-.sn-dot[data-sn-col="sky"],.sn-rowdot[data-sn-col="sky"]{background:linear-gradient(180deg,#e0e9f6,#c3d3ec)}
-.sn-dot[data-sn-col="rose"],.sn-rowdot[data-sn-col="rose"]{background:linear-gradient(180deg,#f1e3ef,#e0c9dd)}
-.sn-dot[data-sn-col="sage"],.sn-rowdot[data-sn-col="sage"]{background:linear-gradient(180deg,#e8eaef,#d3d7e0)}
-.sn-dot[data-sn-col="violet"],.sn-rowdot[data-sn-col="violet"]{background:linear-gradient(180deg,#e9e2f6,#d6c9ef)}
-html[data-dress="night"] .sn-dot,html[data-dress="night"] .sn-rowdot{box-shadow:0 0 0 1px rgba(255,246,228,.22)}
-html[data-dress="night"] .sn-dot[data-sn-col="ivory"],html[data-dress="night"] .sn-rowdot[data-sn-col="ivory"]{background:#2b2b31}
-html[data-dress="night"] .sn-dot[data-sn-col="gold"],html[data-dress="night"] .sn-rowdot[data-sn-col="gold"]{background:#3b3323}
-html[data-dress="night"] .sn-dot[data-sn-col="sky"],html[data-dress="night"] .sn-rowdot[data-sn-col="sky"]{background:#1f2a3e}
-html[data-dress="night"] .sn-dot[data-sn-col="rose"],html[data-dress="night"] .sn-rowdot[data-sn-col="rose"]{background:#34232f}
-html[data-dress="night"] .sn-dot[data-sn-col="sage"],html[data-dress="night"] .sn-rowdot[data-sn-col="sage"]{background:#2a2e37}
-html[data-dress="night"] .sn-dot[data-sn-col="violet"],html[data-dress="night"] .sn-rowdot[data-sn-col="violet"]{background:#2d2541}
-.sn-mbtn{display:block;width:100%;text-align:left;margin-top:4px;padding:.4rem .75rem;border-radius:9px;border:1px solid var(--key-line);background:var(--key-face);color:var(--ink);
-  font:500 .84rem/1.25 var(--sans);cursor:pointer;box-shadow:0 1.5px 0 var(--key-lip),var(--key-drop)}
-.sn-mbtn:hover,.sn-mbtn:focus-visible{border-color:var(--gold);outline:none}
-.sn-mbtn:active{transform:translateY(1px);box-shadow:0 .5px 0 var(--key-lip)}
-.sticky-panel-back{position:fixed;inset:0;z-index:170;background:rgba(0,0,0,.18)}
-.sn-panel{position:fixed;right:16px;bottom:72px;width:300px;max-width:calc(100vw - 32px);max-height:70vh;overflow-y:auto;box-sizing:border-box;padding:12px;border-radius:14px;
-  background:rgba(255,253,248,.9);border:.5px solid rgba(40,30,12,.12);box-shadow:0 14px 44px rgba(0,0,0,.26);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
-  scrollbar-width:none;animation:nudgeIn calc(.3s * var(--dur)) var(--spring)}
-.sn-panel::-webkit-scrollbar{display:none}
-html[data-dress="night"] .sn-menu,html[data-dress="night"] .sn-panel{background:rgba(29,29,34,.9);border-color:rgba(240,220,170,.12)}
-.sn-panel-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:8px}
-.sn-panel-title{margin:0;font-family:var(--serif);font-weight:600;font-size:1.25rem;letter-spacing:.02em;color:var(--ink)}
-.sn-go{display:flex;gap:6px;margin-bottom:8px}.sn-go .key{flex:1}
-.sn-search{width:100%;box-sizing:border-box;margin-bottom:8px;font-size:.8rem}
-.sn-empty{font-size:.8rem;color:var(--ink-3);padding:10px 2px;line-height:1.5;margin:0}
-.sn-row{border-top:.5px solid var(--hair);padding:9px 2px}
-.sn-row-top{display:flex;align-items:center;gap:7px;margin-bottom:6px;min-width:0}
-.sn-rowtext{font-size:.78rem;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.sn-row-keys{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.sn-row-keys .sn-del{margin-left:auto}
+.sn-menu{position:fixed;z-index:176;min-width:206px;padding:8px;border-radius:16px;box-sizing:border-box;
+  background:linear-gradient(180deg,var(--paper),var(--paper-2));border:1px solid var(--hair);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 20px rgba(74,44,62,.16),0 22px 44px rgba(74,44,62,.14);
+  animation:snMenuIn calc(.16s * var(--dur)) ease-out}
+@keyframes snMenuIn{from{opacity:0;transform:translateY(-4px)}}
+html[data-dress="night"] .sn-menu{background:linear-gradient(180deg,#251c2b,#1f1825);border-color:rgba(255,255,255,.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 20px rgba(0,0,0,.45),0 22px 44px rgba(0,0,0,.35)}
+.sn-dots{display:flex;gap:7px;padding:4px 8px 8px}
+.sn-dot{width:20px;height:20px;border-radius:50%;padding:0;box-sizing:border-box;flex:none;cursor:pointer;border:0;background:var(--sn-dot);
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.6),inset 0 -2px 2px rgba(74,44,62,.16),0 0 0 1px rgba(74,44,62,.14),0 2px 0 rgba(74,44,62,.16),0 3px 6px rgba(74,44,62,.12);
+  transition:transform .14s cubic-bezier(.3,.9,.3,1),box-shadow .14s ease}
+.sn-dot:hover{transform:translateY(-2px) scale(1.08);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.65),inset 0 -2px 2px rgba(74,44,62,.14),0 0 0 1px rgba(74,44,62,.14),0 3.5px 0 rgba(74,44,62,.15),0 6px 10px rgba(74,44,62,.14)}
+.sn-dot:active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(0,0,0,.3)}
+.sn-dot[aria-pressed="true"]{box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px rgb(var(--gw,190,156,92)),inset 0 1.5px 1px rgba(255,255,255,.6),0 3px 6px rgba(74,44,62,.12)}
+.sn-dot:focus-visible{outline:2px solid rgb(var(--gw,190,156,92));outline-offset:3px}
+html[data-dress="night"] .sn-dot{background-image:radial-gradient(circle at 34% 28%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 38%,rgba(255,255,255,0) 58%,rgba(0,0,0,.22) 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,246,250,.26),inset 0 1.5px 1px rgba(255,255,255,.38),inset 0 -2px 3px rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.62),0 4px 8px rgba(0,0,0,.5)}
+html[data-dress="night"] .sn-dot:hover{box-shadow:inset 0 0 0 1px rgba(255,246,250,.32),inset 0 1.5px 1px rgba(255,255,255,.42),inset 0 -2px 3px rgba(0,0,0,.4),0 3.5px 0 rgba(0,0,0,.58),0 7px 12px rgba(0,0,0,.52)}
+html[data-dress="night"] .sn-dot:active{box-shadow:inset 0 0 0 1px rgba(255,246,250,.22),inset 0 2px 4px rgba(0,0,0,.6)}
+html[data-dress="night"] .sn-dot[aria-pressed="true"]{box-shadow:0 0 0 2px #1f1825,0 0 0 3.5px rgb(var(--gw,226,205,160)),inset 0 1.5px 1px rgba(255,255,255,.38),inset 0 -2px 3px rgba(0,0,0,.45),0 4px 8px rgba(0,0,0,.5)}
+.sn-mbtn{display:block;width:100%;box-sizing:border-box;text-align:left;margin-top:2px;border:0;background:transparent;box-shadow:none;border-radius:10px;padding:9px 12px;
+  font:600 .8rem/1.35 var(--sans);color:var(--ink);cursor:pointer;
+  transition:transform .2s cubic-bezier(.34,1.3,.64,1),box-shadow .2s ease,background .14s ease,color .14s ease}
+.sn-mbtn:hover,.sn-mbtn:focus-visible{background:linear-gradient(180deg,var(--paper),var(--paper-2));box-shadow:0 1px 1px rgba(74,44,62,.08),0 4px 10px rgba(74,44,62,.10);
+  transform:translateY(-1px);color:var(--t-ink,#61386a);outline:none}
+.sn-mbtn:active{transform:translateY(0);transition-duration:.04s;box-shadow:inset 0 1px 3px rgba(74,44,62,.22)}
+.sn-mbtn.sn-danger,.sn-mbtn.sn-danger:hover{color:#6e2c62}
+html[data-dress="night"] .sn-mbtn{color:#efe6ee}
+html[data-dress="night"] .sn-mbtn:hover,html[data-dress="night"] .sn-mbtn:focus-visible{background:linear-gradient(180deg,#30253a,#291f31);box-shadow:0 1px 1px rgba(0,0,0,.4),0 4px 10px rgba(0,0,0,.3);color:#e6cdec}
+html[data-dress="night"] .sn-mbtn:active{box-shadow:inset 0 1px 3px rgba(0,0,0,.55)}
+html[data-dress="night"] .sn-mbtn.sn-danger,html[data-dress="night"] .sn-mbtn.sn-danger:hover{color:#eab8de}
+.sn-menu-sep{height:1px;margin:6px 10px;background:linear-gradient(90deg,transparent,rgba(var(--gw,190,156,92),.45),transparent)}
+html[data-motion="still"] .sn-mbtn:hover,html[data-motion="still"] .sn-dot:hover{transform:none}
+@media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .sn-mbtn{transition:none}}
+/* the notes list: one of Clavis's own sheets (as the Menu and Display), its rows as the Menu's rows: flat at rest on a fine edge, lifting
+   under the pointer (her words, 28 November 2026: "make it cohesive to the rest of the apps design and layout") */
+.sn-sheet .sn-lede{margin:0 0 .9rem;color:var(--ink-3);font-size:.86rem;line-height:1.5}
+.sn-sheet-top{display:flex;gap:.55rem;align-items:center;margin-bottom:.2rem}
+.sn-sheet-top .sn-search{flex:1 1 auto;min-width:0;margin:0}
+.sn-sheet .sn-empty{font-size:.86rem;color:var(--ink-3);padding:1rem .2rem;line-height:1.5;margin:0}
+.sn-group{margin-top:1rem}
+.sn-group[hidden]{display:none}
+.sn-group-h{margin:0 0 .35rem .25rem}
+.sn-sheet .sn-row{display:flex;align-items:stretch;margin:.4rem 0;border:1px solid var(--hair-2);border-radius:16px;background:transparent;
+  transition:transform .18s cubic-bezier(.3,1.4,.6,1),box-shadow .18s ease,background-color .15s ease,border-color .15s ease}
+.sn-sheet .sn-row[hidden]{display:none}
+.sn-sheet .sn-row:hover{transform:translateY(-2px);background:linear-gradient(180deg,var(--paper),var(--paper-2));border-color:var(--hair);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 4px 6px -1px rgba(var(--fam),.16),0 16px 24px -10px rgba(var(--fam),.36),0 30px 38px -20px rgba(var(--fam),.2)}
+html[data-dress="night"] .sn-sheet .sn-row:hover{background:linear-gradient(180deg,var(--paper-2),var(--paper));
+  box-shadow:inset 0 1px 0 rgba(255,246,228,.07),0 4px 6px -1px rgba(0,0,0,.5),0 18px 28px -10px rgba(0,0,0,.72),0 30px 38px -20px rgba(0,0,0,.4)}
+html[data-motion="still"] .sn-sheet .sn-row:hover,html[data-depth="flat"] .sn-sheet .sn-row:hover{transform:none}
+.sn-row-main{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:.85rem;padding:.7rem .4rem .7rem .95rem;border:0;background:transparent;color:var(--ink);
+  text-align:left;cursor:pointer;font:inherit;border-radius:16px 0 0 16px}
+.sn-row-main:focus-visible,.sn-row-more:focus-visible{outline:2px solid var(--focus,var(--ink-2));outline-offset:-3px}
+.sn-row-t{display:flex;flex-direction:column;min-width:0;gap:.16rem}
+.sn-row-t b{font:400 .95rem/1.3 Georgia,'Iowan Old Style','Times New Roman',serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sn-row-t small{font-size:.74rem;line-height:1.3;color:var(--ink-3)}
+.sn-sheet .sn-rowdot{width:18px;height:18px;border-radius:50%;flex:none;background:var(--sn-dot);
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.6),inset 0 -2px 2px rgba(74,44,62,.16),0 0 0 1px rgba(74,44,62,.14),0 2px 0 rgba(74,44,62,.14),0 3px 6px rgba(74,44,62,.1)}
+html[data-dress="night"] .sn-sheet .sn-rowdot{background-image:radial-gradient(circle at 34% 28%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 38%,rgba(255,255,255,0) 58%,rgba(0,0,0,.22) 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,246,250,.26),inset 0 1.5px 1px rgba(255,255,255,.38),inset 0 -2px 3px rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.6),0 4px 8px rgba(0,0,0,.45)}
+.sn-row-more{flex:none;width:2.6rem;border:0;background:transparent;color:var(--ink-3);font:700 1.05rem/1 var(--sans);letter-spacing:.05em;cursor:pointer;border-radius:0 16px 16px 0;
+  transition:color .15s ease,background-color .15s ease}
+.sn-row-more:hover{color:var(--t-ink,var(--ink));background:rgba(var(--fam),.05)}
+html[data-dress="night"] .sn-row-more:hover{color:#e6cdec;background:rgba(255,255,255,.04)}
+/* a note shown from the list: a soft Champagne light round it, for a moment */
+@keyframes snFlash{0%{box-shadow:0 0 0 0 rgba(var(--gw,190,156,92),.0)}30%{box-shadow:0 0 0 4px rgba(var(--gw,190,156,92),.55),0 12px 30px rgba(74,44,62,.22)}100%{box-shadow:0 0 0 0 rgba(var(--gw,190,156,92),0)}}
+.sticky-note.sn-flash{animation:snFlash 1.2s ease-out 1}
 @media print{#sticky-pins,.sticky-panel-back{display:none !important}}
 
 /* ---------- Fontes, in a room of its own over the search ---------- */
