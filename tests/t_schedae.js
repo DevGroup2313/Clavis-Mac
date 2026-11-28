@@ -10,15 +10,17 @@ const mock = require('./mock');
 const url = process.argv[2] || 'http://127.0.0.1:8151/clavis.html', out = process.argv[3] || '.';
 let pass = 0, fail = 0;
 function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++; console.log('  FAIL ' + m); } }
-const DAY = { ivory: 'rgb(251, 246, 232)', gold: 'rgb(247, 235, 198)', sky: 'rgb(224, 233, 246)', rose: 'rgb(241, 227, 239)', sage: 'rgb(232, 234, 239)', violet: 'rgb(233, 226, 246)' };
-const NIGHT = { ivory: 'rgb(43, 43, 49)', gold: 'rgb(59, 51, 35)', sky: 'rgb(31, 42, 62)', rose: 'rgb(52, 35, 47)', sage: 'rgb(42, 46, 55)', violet: 'rgb(45, 37, 65)' };
+/* build 138, her choice (28 November 2026): "I choose Option B - Wisteria garden but I want the blue colour from option A to also be
+   added and I want the champagne night mode look to be adjusted so it doesn't look like this ugly mustard colour" */
+const DAY = { ivory: 'rgb(250, 246, 242)', gold: 'rgb(244, 231, 200)', sky: 'rgb(217, 227, 245)', hydrangea: 'rgb(223, 224, 246)', rose: 'rgb(241, 220, 239)', sage: 'rgb(232, 227, 238)', violet: 'rgb(228, 214, 243)' };
+const NIGHT = { ivory: 'rgb(43, 39, 48)', gold: 'rgb(66, 56, 51)', sky: 'rgb(29, 42, 69)', hydrangea: 'rgb(36, 38, 63)', rose: 'rgb(56, 33, 58)', sage: 'rgb(44, 40, 51)', violet: 'rgb(49, 35, 74)' };
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
   await mock.install(ctx);
   await ctx.addInitScript(() => { try { if (!localStorage.getItem('clavis_settings')) { localStorage.setItem('clavis_settings', JSON.stringify({ door: false, lang: 'en', dress: 'day' })); localStorage.setItem('clavis_bar126', '1');
-    const cols = ['ivory', 'gold', 'sky', 'rose', 'sage', 'violet'];
-    localStorage.setItem('clavis_schedae', JSON.stringify(cols.map((c, i) => ({ id: 'sn-' + i, doc: ['Note ' + c + ': read Shannon (1948)'], ts: Date.now() - i * 1000, pinned: i !== 5, color: c, x: 30 + i * 232, y: 330 + (i % 2) * 40 })))); } } catch (e) {} });
+    const cols = ['ivory', 'gold', 'sky', 'hydrangea', 'rose', 'sage', 'violet'];
+    localStorage.setItem('clavis_schedae', JSON.stringify(cols.map((c, i) => ({ id: 'sn-' + i, doc: ['Note ' + c + ': read Shannon (1948)'], ts: Date.now() - i * 1000, pinned: i !== 5, color: c, x: 30 + i * 200, y: 330 + (i % 2) * 40 })))); } } catch (e) {} });
   const p = await ctx.newPage(); const errs = [];
   p.on('pageerror', e => errs.push('page: ' + String(e)));
   p.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_|Failed to load resource|net::/.test(m.text())) errs.push('console: ' + m.text().slice(0, 160)); });
@@ -50,7 +52,8 @@ const NIGHT = { ivory: 'rgb(43, 43, 49)', gold: 'rgb(59, 51, 35)', sky: 'rgb(31,
   const rb = await (await p.$('.sn-menu .sn-mbtn >> nth=2')).boundingBox(); await p.mouse.move(rb.x + 30, rb.y + rb.height / 2); await p.waitForTimeout(350);
   ok(await p.$eval('.sn-menu .sn-mbtn >> nth=2', e => getComputedStyle(e).transform + '|' + (getComputedStyle(e).boxShadow !== 'none')) === 'matrix(1, 0, 0, 1, 0, -1)|true', 'under the pointer a row rises, with its shadow');
   const dots = await p.$$eval('.sn-menu .sn-dot', l => l.map(e => getComputedStyle(e).backgroundColor));
-  ok(dots.join('|') === Object.values(DAY).join('|'), 'its six swatches are her papers');
+  ok(dots.join('|') === Object.values(DAY).join('|'), 'its seven swatches are her papers: Pearl, Champagne, Bluebell, Hydrangea, Orchid, Lilac grey, Wisteria');
+  ok(!/58, 49, 34/.test(NIGHT.gold) && NIGHT.gold === 'rgb(66, 56, 51)', 'Champagne by night is a champagne taupe, not the mustard of the preview');
   const ring = await p.$eval('.sn-menu .sn-dot[aria-pressed="true"]', e => e.getAttribute('data-sn-col') + '|' + getComputedStyle(e).boxShadow);
   ok(/^rose\|/.test(ring) && /rgb\(97, 56, 106\)/.test(ring) && !/190, 156, 92/.test(ring), 'the note’s own paper is ringed in Wisteria, not the faded gold');
   await p.screenshot({ path: out + '/schedae-menu.png' });
@@ -66,7 +69,7 @@ const NIGHT = { ivory: 'rgb(43, 43, 49)', gold: 'rgb(59, 51, 35)', sky: 'rgb(31,
   const box = await (await p.$('#sn-panel')).boundingBox();
   ok(box.width <= 302 && box.y + box.height >= 860 && box.x + box.width >= 1300 && !(await p.$('.sheet')), 'the notes list is a small card at the foot of the side keys, 300 px, not a sheet (' + Math.round(box.width) + ' × ' + Math.round(box.height) + ')');
   ok(/Schedae/.test(await p.textContent('#sn-panel .sn-panel-title')) && !!(await p.$('#sn-panel #sn-new')) && !!(await p.$('#sn-panel #sn-search')), 'its title, New note and the search, as Ingenium’s');
-  ok(await p.$$eval('#sn-panel .sn-row', l => l.length) === 6 && await p.$$eval('#sn-panel .sn-row:first-child .sn-row-keys .key', l => l.map(e => e.textContent).join('|')) === 'Unpin|Send to Tabula|Delete', 'each note a row with Pin, Send to Tabula and Delete');
+  ok(await p.$$eval('#sn-panel .sn-row', l => l.length) === 7 && await p.$$eval('#sn-panel .sn-row:first-child .sn-row-keys .key', l => l.map(e => e.textContent).join('|')) === 'Unpin|Send to Tabula|Delete', 'each note a row with Pin, Send to Tabula and Delete');
   /* her words (28 November): "make the "Pin" and "Send to" buttons as well as the "Delete" buttons wisteria and to match the lively look of
      the Schedae panel from Carpe Diem and Ingenium"; and, of the stones added to the card that day, "I did not ask you to change the way they
      look on the Schedae panel, change them back" */

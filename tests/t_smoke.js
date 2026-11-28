@@ -309,7 +309,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     const day = await p.$eval('.sticky-note', e => getComputedStyle(e).backgroundColor);
     await p.evaluate(() => LV.set('dress', 'night')); await p.waitForTimeout(400);
     const night = await p.$eval('.sticky-note', e => [getComputedStyle(e).backgroundColor, getComputedStyle(e.querySelector('.sn-body')).color]);
-    ok(day === 'rgb(251, 246, 232)' && night[0] === 'rgb(43, 43, 49)' && night[1] === 'rgb(232, 220, 192)', 'her papers and her 3D note as she designed them (build 137, restored at her word): Vellum by day, onyx by night, in her night ink');
+    ok(day === 'rgb(250, 246, 242)' && night[0] === 'rgb(43, 39, 48)' && night[1] === 'rgb(232, 220, 192)', 'her 3D note as she designed it, in the papers she chose (build 138): Pearl by day, smoky plum by night, in her night ink');
     await shot('16-note-night'); await p.evaluate(() => LV.set('dress', 'day')); await p.waitForTimeout(300);
     /* the right-press menu, and a paste that reaches the page through the menu */
     const b = await (await p.$('.sticky-note .sn-body')).boundingBox();
@@ -322,8 +322,8 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await p.mouse.click(640, 820, { button: 'right' }); await p.waitForTimeout(200); ok(!(await p.$('#cd-em-menu')), 'and nothing of Clavis’s opens on the plain page');
     await p.click('.sticky-note .sn-iconbtn >> nth=3'); await p.waitForSelector('.sn-menu');
     await p.click('.sn-menu .sn-dot >> nth=2'); await p.waitForTimeout(200);
-    ok(await p.$eval('.sticky-note', e => e.getAttribute('data-sn-col') === 'sky' && getComputedStyle(e).backgroundColor === 'rgb(224, 233, 246)'), 'a note changes its paper (Lapis, her own paper)');
-    ok(await p.$eval('.sn-dot[data-sn-col="sky"]', e => /Lapis/.test(e.getAttribute('data-tip') || e.getAttribute('title') || e.getAttribute('aria-label'))), 'each paper’s swatch names it (Lapis)');
+    ok(await p.$eval('.sticky-note', e => e.getAttribute('data-sn-col') === 'sky' && getComputedStyle(e).backgroundColor === 'rgb(217, 227, 245)'), 'a note changes its paper (Bluebell, her own paper)');
+    ok(await p.$eval('.sn-dot[data-sn-col="sky"]', e => /Bluebell/.test(e.getAttribute('data-tip') || e.getAttribute('title') || e.getAttribute('aria-label'))), 'each paper’s swatch names it (Bluebell)');
     await p.keyboard.press('Escape');
     await p.click('.sticky-note .sn-iconbtn >> nth=4'); await p.waitForTimeout(200); ok(!(await p.$('.sticky-note')), '✕ unpins the note');
     await p.click('#fab-notes'); await p.waitForSelector('.sn-row'); ok(await p.$eval('.sn-row', e => /Schultz/.test(e.textContent)), 'the notes list still holds it'); await p.keyboard.press('Escape');

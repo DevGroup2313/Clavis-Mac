@@ -692,12 +692,13 @@ html[data-motion="still"] .seal3d,html[data-motion="still"] .seal3d.s3-hover,htm
   box-shadow:inset 0 2px 0 rgba(255,255,255,.72),inset 2px 0 0 rgba(255,255,255,.42),inset -2px 0 0 var(--sn-e),inset 0 -3px 0 var(--sn-e),
     0 2px 3px -1px rgba(40,34,26,.18),0 12px 18px -9px rgba(40,34,26,.4),0 24px 30px -18px rgba(40,34,26,.22);
   transition:transform .08s ease-out,box-shadow .08s ease}
-.sticky-note[data-sn-col="ivory"]{background:#fbf6e8;--sn-e:#a8a291}
-.sticky-note[data-sn-col="gold"]{background:#f7ebc6;--sn-e:#a99c74}
-.sticky-note[data-sn-col="sky"]{background:#e0e9f6;--sn-e:#939fb1}
-.sticky-note[data-sn-col="rose"]{background:#f1e3ef;--sn-e:#a397a2}
-.sticky-note[data-sn-col="sage"]{background:#e8eaef;--sn-e:#9b9ea6}
-.sticky-note[data-sn-col="violet"]{background:#e9e2f6;--sn-e:#9d95ad}
+.sticky-note[data-sn-col="ivory"]{background:#faf6f2;--sn-e:#a8a6a4}
+.sticky-note[data-sn-col="gold"]{background:#f4e7c8;--sn-e:#a39b8a}
+.sticky-note[data-sn-col="sky"]{background:#d9e3f5;--sn-e:#9499a4}
+.sticky-note[data-sn-col="hydrangea"]{background:#dfe0f6;--sn-e:#9798a5}
+.sticky-note[data-sn-col="rose"]{background:#f1dcef;--sn-e:#a296a1}
+.sticky-note[data-sn-col="sage"]{background:#e8e3ee;--sn-e:#9d9aa0}
+.sticky-note[data-sn-col="violet"]{background:#e4d6f3;--sn-e:#9a92a3}
 .sticky-note:nth-child(odd){transform:rotate(-.25deg)}
 .sticky-note:nth-child(even){transform:rotate(.3deg)}
 @media (hover:hover){.sticky-note:hover{transform:translateY(-2px)}}
@@ -734,12 +735,13 @@ html[data-motion="still"] .sticky-note,html[data-motion="still"] .sticky-note:ho
 /* the night papers */
 html[data-dress="night"] .sticky-note{color:#e8dcc0;--sn-e:#1f2124;background:#33363a;
   box-shadow:inset 0 2px 0 rgba(255,246,228,.10),inset 2px 0 0 rgba(255,246,228,.05),inset -2px 0 0 var(--sn-e),inset 0 -3px 0 var(--sn-e),0 2px 0 rgba(0,0,0,.55),0 9px 14px rgba(0,0,0,.46),0 20px 32px rgba(0,0,0,.34),0 36px 58px rgba(0,0,0,.24)}
-html[data-dress="night"] .sticky-note[data-sn-col="ivory"]{background:#2b2b31;--sn-e:#18181c}
-html[data-dress="night"] .sticky-note[data-sn-col="gold"]{background:#3b3323;--sn-e:#231e14}
-html[data-dress="night"] .sticky-note[data-sn-col="sky"]{background:#1f2a3e;--sn-e:#131a27}
-html[data-dress="night"] .sticky-note[data-sn-col="rose"]{background:#34232f;--sn-e:#20141c}
-html[data-dress="night"] .sticky-note[data-sn-col="sage"]{background:#2a2e37;--sn-e:#191c22}
-html[data-dress="night"] .sticky-note[data-sn-col="violet"]{background:#2d2541;--sn-e:#1b1628}
+html[data-dress="night"] .sticky-note[data-sn-col="ivory"]{background:#2b2730;--sn-e:#18161a}
+html[data-dress="night"] .sticky-note[data-sn-col="gold"]{background:#423833;--sn-e:#24201d}
+html[data-dress="night"] .sticky-note[data-sn-col="sky"]{background:#1d2a45;--sn-e:#121825}
+html[data-dress="night"] .sticky-note[data-sn-col="hydrangea"]{background:#24263f;--sn-e:#151622}
+html[data-dress="night"] .sticky-note[data-sn-col="rose"]{background:#38213a;--sn-e:#1f1420}
+html[data-dress="night"] .sticky-note[data-sn-col="sage"]{background:#2c2833;--sn-e:#19171c}
+html[data-dress="night"] .sticky-note[data-sn-col="violet"]{background:#31234a;--sn-e:#1c1528}
 html[data-dress="night"] .sticky-note.sn-dragging,html[data-dress="night"] .sticky-note:active{box-shadow:inset 0 2px 0 rgba(255,246,228,.10),inset 2px 0 0 rgba(255,246,228,.05),inset -2px 0 0 var(--sn-e),inset 0 -3px 0 var(--sn-e),0 4px 0 rgba(0,0,0,.55),0 12px 22px rgba(0,0,0,.5),0 28px 48px rgba(0,0,0,.38)}
 html[data-dress="night"] .sticky-note .sn-body,html[data-dress="night"] .sticky-note .sn-body *{color:#e8dcc0;-webkit-text-fill-color:#e8dcc0;background:transparent}
 html[data-dress="night"] .sticky-note .sn-body:empty:before{color:rgba(232,220,192,.42)}
@@ -756,19 +758,21 @@ html[data-dress="night"] .sticky-note .sn-resize{background:linear-gradient(135d
 html[data-motion="still"] .sticky-note.cd-born,html[data-motion="still"] .sticky-note.cd-ripping{animation:none}
 @media (prefers-reduced-motion:reduce){.sticky-note.cd-born,.sticky-note.cd-ripping{animation:none}}
 /* the swatches: Clavis's papers, by day and (after dark) by night */
-.sn-dot,.sn-rowdot{--sn-dot:#fbf6e8}
-.sn-dot[data-sn-col="ivory"],.sn-rowdot[data-sn-col="ivory"]{--sn-dot:#fbf6e8}
-.sn-dot[data-sn-col="gold"],.sn-rowdot[data-sn-col="gold"]{--sn-dot:#f7ebc6}
-.sn-dot[data-sn-col="sky"],.sn-rowdot[data-sn-col="sky"]{--sn-dot:#e0e9f6}
-.sn-dot[data-sn-col="rose"],.sn-rowdot[data-sn-col="rose"]{--sn-dot:#f1e3ef}
-.sn-dot[data-sn-col="sage"],.sn-rowdot[data-sn-col="sage"]{--sn-dot:#e8eaef}
-.sn-dot[data-sn-col="violet"],.sn-rowdot[data-sn-col="violet"]{--sn-dot:#e9e2f6}
-html[data-dress="night"] .sn-dot[data-sn-col="ivory"],html[data-dress="night"] .sn-rowdot[data-sn-col="ivory"]{--sn-dot:#2b2b31}
-html[data-dress="night"] .sn-dot[data-sn-col="gold"],html[data-dress="night"] .sn-rowdot[data-sn-col="gold"]{--sn-dot:#3b3323}
-html[data-dress="night"] .sn-dot[data-sn-col="sky"],html[data-dress="night"] .sn-rowdot[data-sn-col="sky"]{--sn-dot:#1f2a3e}
-html[data-dress="night"] .sn-dot[data-sn-col="rose"],html[data-dress="night"] .sn-rowdot[data-sn-col="rose"]{--sn-dot:#34232f}
-html[data-dress="night"] .sn-dot[data-sn-col="sage"],html[data-dress="night"] .sn-rowdot[data-sn-col="sage"]{--sn-dot:#2a2e37}
-html[data-dress="night"] .sn-dot[data-sn-col="violet"],html[data-dress="night"] .sn-rowdot[data-sn-col="violet"]{--sn-dot:#2d2541}
+.sn-dot,.sn-rowdot{--sn-dot:#faf6f2}
+.sn-dot[data-sn-col="ivory"],.sn-rowdot[data-sn-col="ivory"]{--sn-dot:#faf6f2}
+.sn-dot[data-sn-col="gold"],.sn-rowdot[data-sn-col="gold"]{--sn-dot:#f4e7c8}
+.sn-dot[data-sn-col="sky"],.sn-rowdot[data-sn-col="sky"]{--sn-dot:#d9e3f5}
+.sn-dot[data-sn-col="hydrangea"],.sn-rowdot[data-sn-col="hydrangea"]{--sn-dot:#dfe0f6}
+.sn-dot[data-sn-col="rose"],.sn-rowdot[data-sn-col="rose"]{--sn-dot:#f1dcef}
+.sn-dot[data-sn-col="sage"],.sn-rowdot[data-sn-col="sage"]{--sn-dot:#e8e3ee}
+.sn-dot[data-sn-col="violet"],.sn-rowdot[data-sn-col="violet"]{--sn-dot:#e4d6f3}
+html[data-dress="night"] .sn-dot[data-sn-col="ivory"],html[data-dress="night"] .sn-rowdot[data-sn-col="ivory"]{--sn-dot:#2b2730}
+html[data-dress="night"] .sn-dot[data-sn-col="gold"],html[data-dress="night"] .sn-rowdot[data-sn-col="gold"]{--sn-dot:#423833}
+html[data-dress="night"] .sn-dot[data-sn-col="sky"],html[data-dress="night"] .sn-rowdot[data-sn-col="sky"]{--sn-dot:#1d2a45}
+html[data-dress="night"] .sn-dot[data-sn-col="hydrangea"],html[data-dress="night"] .sn-rowdot[data-sn-col="hydrangea"]{--sn-dot:#24263f}
+html[data-dress="night"] .sn-dot[data-sn-col="rose"],html[data-dress="night"] .sn-rowdot[data-sn-col="rose"]{--sn-dot:#38213a}
+html[data-dress="night"] .sn-dot[data-sn-col="sage"],html[data-dress="night"] .sn-rowdot[data-sn-col="sage"]{--sn-dot:#2c2833}
+html[data-dress="night"] .sn-dot[data-sn-col="violet"],html[data-dress="night"] .sn-rowdot[data-sn-col="violet"]{--sn-dot:#31234a}
 /* a note's ⋯ menu: Ingenium's standard for a side menu. One raised card of solid paper; the swatches as small raised stones; the rows quiet in
    it, each rising under the pointer only */
 .sticky-card-menu-back{position:fixed;inset:0;z-index:175}

@@ -15,15 +15,19 @@ var S=LV.schedae={},KEY="clavis_schedae";
 /* build 112: Clavis's own six papers (her words, 26 November 2026: "I want Clavis to have its own customised names and colour shades if
    possible just like all of my other apps have their own"), named from the scriptorium and the library, in Clavis's ivory, gold and pastel
    colours, with no green and no red; each has its own night paper. The stored ids stay, so a note already written keeps its paper. */
-/* build 137: her papers as they were (build 134), at her word (28 November 2026): "the new colour swatches for the sticky notes are freaking
-   ugly and do not fit the app" */
+/* build 137 had put back her papers as they were (build 134), at her word (28 November 2026): "the new colour swatches for the sticky
+   notes are freaking ugly and do not fit the app"; build 138 gives them the papers she then chose from the previews, below. */
+/* build 138, her papers (28 November 2026): "I choose Option B - Wisteria garden but I want the blue colour from option A to also be
+   added and I want the champagne night mode look to be adjusted so it doesn't look like this ugly mustard colour". The blue notes
+   (sky) keep their place as Bluebell; Hydrangea is the seventh. */
 var PAPERS=[
-  {id:"ivory",name:["Vellum","Vélin","Velen"],day:["ivory","ivoire","ivwa"],night:["onyx","onyx","oniks"]},
-  {id:"gold",name:["Gilt","Dorure","Dore"],day:["pale gold","or pâle","lò pal"],night:["old gold","vieil or","lò ansyen"]},
-  {id:"sky",name:["Lapis","Lapis","Lapis"],day:["lapis blue","bleu lapis","ble lapis"],night:["midnight lapis","lapis de minuit","lapis minui"]},
-  {id:"rose",name:["Orchil","Orseille","Òsèy"],day:["soft mauve","mauve tendre","mov dous"],night:["aubergine","aubergine","berejèn"]},
-  {id:"sage",name:["Pewter","Étain","Etenn"],day:["cool grey","gris clair","gri klè"],night:["slate","ardoise","adwaz"]},
-  {id:"violet",name:["Amethyst","Améthyste","Ametis"],day:["lavender","lavande","lavand"],night:["plum","prune","prin"]}];
+  {id:"ivory",name:["Pearl","Perle","Pèl"],day:["pearl white","blanc perle","blan pèl"],night:["smoky plum","prune fumée","prin fimen"]},
+  {id:"gold",name:["Champagne","Champagne","Chanpay"],day:["pale champagne","champagne pâle","chanpay pal"],night:["champagne taupe","champagne taupe","chanpay tòp"]},
+  {id:"sky",name:["Bluebell","Jacinthe","Jasent"],day:["soft blue","bleu doux","ble dous"],night:["midnight blue","bleu de minuit","ble minui"]},
+  {id:"hydrangea",name:["Hydrangea","Hortensia","Ortansya"],day:["periwinkle","pervenche","pèvank"],night:["deep periwinkle","pervenche profonde","pèvank fon"]},
+  {id:"rose",name:["Orchid","Orchidée","Òkide"],day:["orchid pink","rose orchidée","woz òkide"],night:["dark orchid","orchidée sombre","òkide fonse"]},
+  {id:"sage",name:["Lilac grey","Gris lilas","Gri lila"],day:["lilac grey","gris lilas","gri lila"],night:["slate lilac","lilas ardoise","lila adwaz"]},
+  {id:"violet",name:["Wisteria","Glycine","Glisin"],day:["wisteria","glycine","glisin"],night:["deep wisteria","glycine profonde","glisin fon"]}];
 function paper(id){for(var i=0;i<PAPERS.length;i++)if(PAPERS[i].id===id)return PAPERS[i];return PAPERS[0];}
 function tr(a){return T(a[0],a[1],a[2]);}
 function paperLabel(p){return tr(p.name)+" ("+(LV.night()?tr(p.night):tr(p.day))+")";}

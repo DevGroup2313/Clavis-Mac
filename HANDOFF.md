@@ -519,6 +519,25 @@ STATE
   searches"); a translator in Clavis, with no AI; closing the gap with Google and making Clavis better and more refined; Ingenium's and
   Carpe Diem's Author Studios given this makeover, as the standard for all my apps; the Desk's apps in full parity with Carpe Diem's and
   Ingenium's (their keys' colours and the export key), in Clavis's look; the logo, weighted and 3D like the family's.
+  (Build 138 below answers the first of them.)
+- Build 138 (28 November), my words (28 November), choosing from the previews of three sets of papers shown on my own 3D note: "I choose
+  Option B - Wisteria garden but I want the blue colour from option A to also be added and I want the champagne night mode look to be
+  adjusted so it doesn't look like this ugly mustard colour". MY STICKY NOTES' PAPERS (src/schedae.js PAPERS, src/clavis.css), on my 3D
+  note exactly as I designed it (build 134's), seven of them now, each with its own darker edge and its swatch, by day and by night:
+  Pearl (#faf6f2; by night smoky plum #2b2730), Champagne (#f4e7c8; by night a champagne taupe #423833, no longer the mustard #3a3122 of
+  the preview), Bluebell (option A's blue, #d9e3f5; midnight blue #1d2a45; my blue notes keep their place as it), Hydrangea (#dfe0f6;
+  #24263f), Orchid (#f1dcef; #38213a), Lilac grey (#e8e3ee; #2c2833), Wisteria (#e4d6f3; #31234a). The note's menu holds the seven
+  swatches, the note's own ringed in Wisteria; each is named under the pointer, in English, French and Kreyòl.
+  Tests: t_schedae 24/24 (the seven papers by day and by night, the seven swatches), t_smoke 185/185, t_studio 99/99, t_nav 13/13,
+  t_auto 15/15, t_scholar 22/22, t_fontes 17/17, t_desk 29/29, t_lock 42/42, t_lang all passed.
+  ALSO THIS DAY, IN CARPE DIEM (my words: "Yes, ... also mean Carpe Diem's own Schedae panel"; then "please give it the same design as
+  the Schedae panel from Ingenium and the rest of my other apps instead"): Carpe Diem 1092, made by Carpe-Diem-Gift's
+  source/carpe_diem_1092 (its README): the panel's Tabula and Imago keys taken away, New note Carpe Diem's gold jewelled stone, Pin,
+  Send to Tabula and Delete as Ingenium's raised keys in Carpe Diem's blue; the full edition on Carpe-Diem-Gift and the public sample
+  on Carpe-DIem-Demo, each on the branch claude/offline-search-engine-scholarly-32qvhe (the public sample's live site, its main, waits
+  for my word). The committee demonstration is sealed with my access code and stays at 1090.
+  NEXT: Clavis's own browser; a translator (no AI); the gap with Google; the Author Studios' makeover in Ingenium and Carpe Diem; the
+  Desk's apps; the logo.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -559,7 +578,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_nav.js http://127.0.0.1:8151/clavis.html OUT_DIR (a way back from every page)
   node tests/t_schedae.js http://127.0.0.1:8151/clavis.html OUT_DIR (Schedae: the papers, the menu, the notes list)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 137.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 138.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

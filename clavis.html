@@ -2,13 +2,13 @@
 <!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. No copying, adaptation,
      redistribution, reverse engineering or commercial use without the author's written permission. The parts carried
      inside under their own licences (WordNet, SCOWL, citeproc-js, the CSL styles, PDF.js and the fonts) keep them; see
-     the vendor and fonts folders. Build 3184d08193. -->
+     the vendor and fonts folders. Build ce31d5bc84. -->
 <html lang="en" data-dress="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Clavis</title>
-<meta name="version" content="137">
+<meta name="version" content="138">
 
 <meta name="description" content="Clavis, the Offline Project's search engine: the open web and the scholarly record online, everything you keep offline. No AI, no adverts, no tracking.">
 <meta name="theme-color" content="#f5f2ea">
@@ -1098,12 +1098,13 @@ html[data-motion="still"] .seal3d,html[data-motion="still"] .seal3d.s3-hover,htm
   box-shadow:inset 0 2px 0 rgba(255,255,255,.72),inset 2px 0 0 rgba(255,255,255,.42),inset -2px 0 0 var(--sn-e),inset 0 -3px 0 var(--sn-e),
     0 2px 3px -1px rgba(40,34,26,.18),0 12px 18px -9px rgba(40,34,26,.4),0 24px 30px -18px rgba(40,34,26,.22);
   transition:transform .08s ease-out,box-shadow .08s ease}
-.sticky-note[data-sn-col="ivory"]{background:#fbf6e8;--sn-e:#a8a291}
-.sticky-note[data-sn-col="gold"]{background:#f7ebc6;--sn-e:#a99c74}
-.sticky-note[data-sn-col="sky"]{background:#e0e9f6;--sn-e:#939fb1}
-.sticky-note[data-sn-col="rose"]{background:#f1e3ef;--sn-e:#a397a2}
-.sticky-note[data-sn-col="sage"]{background:#e8eaef;--sn-e:#9b9ea6}
-.sticky-note[data-sn-col="violet"]{background:#e9e2f6;--sn-e:#9d95ad}
+.sticky-note[data-sn-col="ivory"]{background:#faf6f2;--sn-e:#a8a6a4}
+.sticky-note[data-sn-col="gold"]{background:#f4e7c8;--sn-e:#a39b8a}
+.sticky-note[data-sn-col="sky"]{background:#d9e3f5;--sn-e:#9499a4}
+.sticky-note[data-sn-col="hydrangea"]{background:#dfe0f6;--sn-e:#9798a5}
+.sticky-note[data-sn-col="rose"]{background:#f1dcef;--sn-e:#a296a1}
+.sticky-note[data-sn-col="sage"]{background:#e8e3ee;--sn-e:#9d9aa0}
+.sticky-note[data-sn-col="violet"]{background:#e4d6f3;--sn-e:#9a92a3}
 .sticky-note:nth-child(odd){transform:rotate(-.25deg)}
 .sticky-note:nth-child(even){transform:rotate(.3deg)}
 @media (hover:hover){.sticky-note:hover{transform:translateY(-2px)}}
@@ -1140,12 +1141,13 @@ html[data-motion="still"] .sticky-note,html[data-motion="still"] .sticky-note:ho
 /* the night papers */
 html[data-dress="night"] .sticky-note{color:#e8dcc0;--sn-e:#1f2124;background:#33363a;
   box-shadow:inset 0 2px 0 rgba(255,246,228,.10),inset 2px 0 0 rgba(255,246,228,.05),inset -2px 0 0 var(--sn-e),inset 0 -3px 0 var(--sn-e),0 2px 0 rgba(0,0,0,.55),0 9px 14px rgba(0,0,0,.46),0 20px 32px rgba(0,0,0,.34),0 36px 58px rgba(0,0,0,.24)}
-html[data-dress="night"] .sticky-note[data-sn-col="ivory"]{background:#2b2b31;--sn-e:#18181c}
-html[data-dress="night"] .sticky-note[data-sn-col="gold"]{background:#3b3323;--sn-e:#231e14}
-html[data-dress="night"] .sticky-note[data-sn-col="sky"]{background:#1f2a3e;--sn-e:#131a27}
-html[data-dress="night"] .sticky-note[data-sn-col="rose"]{background:#34232f;--sn-e:#20141c}
-html[data-dress="night"] .sticky-note[data-sn-col="sage"]{background:#2a2e37;--sn-e:#191c22}
-html[data-dress="night"] .sticky-note[data-sn-col="violet"]{background:#2d2541;--sn-e:#1b1628}
+html[data-dress="night"] .sticky-note[data-sn-col="ivory"]{background:#2b2730;--sn-e:#18161a}
+html[data-dress="night"] .sticky-note[data-sn-col="gold"]{background:#423833;--sn-e:#24201d}
+html[data-dress="night"] .sticky-note[data-sn-col="sky"]{background:#1d2a45;--sn-e:#121825}
+html[data-dress="night"] .sticky-note[data-sn-col="hydrangea"]{background:#24263f;--sn-e:#151622}
+html[data-dress="night"] .sticky-note[data-sn-col="rose"]{background:#38213a;--sn-e:#1f1420}
+html[data-dress="night"] .sticky-note[data-sn-col="sage"]{background:#2c2833;--sn-e:#19171c}
+html[data-dress="night"] .sticky-note[data-sn-col="violet"]{background:#31234a;--sn-e:#1c1528}
 html[data-dress="night"] .sticky-note.sn-dragging,html[data-dress="night"] .sticky-note:active{box-shadow:inset 0 2px 0 rgba(255,246,228,.10),inset 2px 0 0 rgba(255,246,228,.05),inset -2px 0 0 var(--sn-e),inset 0 -3px 0 var(--sn-e),0 4px 0 rgba(0,0,0,.55),0 12px 22px rgba(0,0,0,.5),0 28px 48px rgba(0,0,0,.38)}
 html[data-dress="night"] .sticky-note .sn-body,html[data-dress="night"] .sticky-note .sn-body *{color:#e8dcc0;-webkit-text-fill-color:#e8dcc0;background:transparent}
 html[data-dress="night"] .sticky-note .sn-body:empty:before{color:rgba(232,220,192,.42)}
@@ -1162,19 +1164,21 @@ html[data-dress="night"] .sticky-note .sn-resize{background:linear-gradient(135d
 html[data-motion="still"] .sticky-note.cd-born,html[data-motion="still"] .sticky-note.cd-ripping{animation:none}
 @media (prefers-reduced-motion:reduce){.sticky-note.cd-born,.sticky-note.cd-ripping{animation:none}}
 /* the swatches: Clavis's papers, by day and (after dark) by night */
-.sn-dot,.sn-rowdot{--sn-dot:#fbf6e8}
-.sn-dot[data-sn-col="ivory"],.sn-rowdot[data-sn-col="ivory"]{--sn-dot:#fbf6e8}
-.sn-dot[data-sn-col="gold"],.sn-rowdot[data-sn-col="gold"]{--sn-dot:#f7ebc6}
-.sn-dot[data-sn-col="sky"],.sn-rowdot[data-sn-col="sky"]{--sn-dot:#e0e9f6}
-.sn-dot[data-sn-col="rose"],.sn-rowdot[data-sn-col="rose"]{--sn-dot:#f1e3ef}
-.sn-dot[data-sn-col="sage"],.sn-rowdot[data-sn-col="sage"]{--sn-dot:#e8eaef}
-.sn-dot[data-sn-col="violet"],.sn-rowdot[data-sn-col="violet"]{--sn-dot:#e9e2f6}
-html[data-dress="night"] .sn-dot[data-sn-col="ivory"],html[data-dress="night"] .sn-rowdot[data-sn-col="ivory"]{--sn-dot:#2b2b31}
-html[data-dress="night"] .sn-dot[data-sn-col="gold"],html[data-dress="night"] .sn-rowdot[data-sn-col="gold"]{--sn-dot:#3b3323}
-html[data-dress="night"] .sn-dot[data-sn-col="sky"],html[data-dress="night"] .sn-rowdot[data-sn-col="sky"]{--sn-dot:#1f2a3e}
-html[data-dress="night"] .sn-dot[data-sn-col="rose"],html[data-dress="night"] .sn-rowdot[data-sn-col="rose"]{--sn-dot:#34232f}
-html[data-dress="night"] .sn-dot[data-sn-col="sage"],html[data-dress="night"] .sn-rowdot[data-sn-col="sage"]{--sn-dot:#2a2e37}
-html[data-dress="night"] .sn-dot[data-sn-col="violet"],html[data-dress="night"] .sn-rowdot[data-sn-col="violet"]{--sn-dot:#2d2541}
+.sn-dot,.sn-rowdot{--sn-dot:#faf6f2}
+.sn-dot[data-sn-col="ivory"],.sn-rowdot[data-sn-col="ivory"]{--sn-dot:#faf6f2}
+.sn-dot[data-sn-col="gold"],.sn-rowdot[data-sn-col="gold"]{--sn-dot:#f4e7c8}
+.sn-dot[data-sn-col="sky"],.sn-rowdot[data-sn-col="sky"]{--sn-dot:#d9e3f5}
+.sn-dot[data-sn-col="hydrangea"],.sn-rowdot[data-sn-col="hydrangea"]{--sn-dot:#dfe0f6}
+.sn-dot[data-sn-col="rose"],.sn-rowdot[data-sn-col="rose"]{--sn-dot:#f1dcef}
+.sn-dot[data-sn-col="sage"],.sn-rowdot[data-sn-col="sage"]{--sn-dot:#e8e3ee}
+.sn-dot[data-sn-col="violet"],.sn-rowdot[data-sn-col="violet"]{--sn-dot:#e4d6f3}
+html[data-dress="night"] .sn-dot[data-sn-col="ivory"],html[data-dress="night"] .sn-rowdot[data-sn-col="ivory"]{--sn-dot:#2b2730}
+html[data-dress="night"] .sn-dot[data-sn-col="gold"],html[data-dress="night"] .sn-rowdot[data-sn-col="gold"]{--sn-dot:#423833}
+html[data-dress="night"] .sn-dot[data-sn-col="sky"],html[data-dress="night"] .sn-rowdot[data-sn-col="sky"]{--sn-dot:#1d2a45}
+html[data-dress="night"] .sn-dot[data-sn-col="hydrangea"],html[data-dress="night"] .sn-rowdot[data-sn-col="hydrangea"]{--sn-dot:#24263f}
+html[data-dress="night"] .sn-dot[data-sn-col="rose"],html[data-dress="night"] .sn-rowdot[data-sn-col="rose"]{--sn-dot:#38213a}
+html[data-dress="night"] .sn-dot[data-sn-col="sage"],html[data-dress="night"] .sn-rowdot[data-sn-col="sage"]{--sn-dot:#2c2833}
+html[data-dress="night"] .sn-dot[data-sn-col="violet"],html[data-dress="night"] .sn-rowdot[data-sn-col="violet"]{--sn-dot:#31234a}
 /* a note's ⋯ menu: Ingenium's standard for a side menu. One raised card of solid paper; the swatches as small raised stones; the rows quiet in
    it, each rising under the pointer only */
 .sticky-card-menu-back{position:fixed;inset:0;z-index:175}
@@ -4785,7 +4789,7 @@ window.LV_PANELS={
    browser's own Back key always goes back one step. Nothing here sends anything anywhere by itself. */
 (function(){
 "use strict";
-var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"137",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
+var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"138",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
 LV.SEAL_DAY=(window.LV_SEALS||{}).day||"";LV.SEAL_NIGHT=(window.LV_SEALS||{}).night||"";
 /* build 128: an edition (the Public sample, the Committee demo: tools/editions.py) names itself here; the full Clavis has none. Its
    pictures' keep has a name of its own, as its store has (src/edition.js) */
@@ -7896,15 +7900,19 @@ var S=LV.schedae={},KEY="clavis_schedae";
 /* build 112: Clavis's own six papers (her words, 26 November 2026: "I want Clavis to have its own customised names and colour shades if
    possible just like all of my other apps have their own"), named from the scriptorium and the library, in Clavis's ivory, gold and pastel
    colours, with no green and no red; each has its own night paper. The stored ids stay, so a note already written keeps its paper. */
-/* build 137: her papers as they were (build 134), at her word (28 November 2026): "the new colour swatches for the sticky notes are freaking
-   ugly and do not fit the app" */
+/* build 137 had put back her papers as they were (build 134), at her word (28 November 2026): "the new colour swatches for the sticky
+   notes are freaking ugly and do not fit the app"; build 138 gives them the papers she then chose from the previews, below. */
+/* build 138, her papers (28 November 2026): "I choose Option B - Wisteria garden but I want the blue colour from option A to also be
+   added and I want the champagne night mode look to be adjusted so it doesn't look like this ugly mustard colour". The blue notes
+   (sky) keep their place as Bluebell; Hydrangea is the seventh. */
 var PAPERS=[
-  {id:"ivory",name:["Vellum","Vélin","Velen"],day:["ivory","ivoire","ivwa"],night:["onyx","onyx","oniks"]},
-  {id:"gold",name:["Gilt","Dorure","Dore"],day:["pale gold","or pâle","lò pal"],night:["old gold","vieil or","lò ansyen"]},
-  {id:"sky",name:["Lapis","Lapis","Lapis"],day:["lapis blue","bleu lapis","ble lapis"],night:["midnight lapis","lapis de minuit","lapis minui"]},
-  {id:"rose",name:["Orchil","Orseille","Òsèy"],day:["soft mauve","mauve tendre","mov dous"],night:["aubergine","aubergine","berejèn"]},
-  {id:"sage",name:["Pewter","Étain","Etenn"],day:["cool grey","gris clair","gri klè"],night:["slate","ardoise","adwaz"]},
-  {id:"violet",name:["Amethyst","Améthyste","Ametis"],day:["lavender","lavande","lavand"],night:["plum","prune","prin"]}];
+  {id:"ivory",name:["Pearl","Perle","Pèl"],day:["pearl white","blanc perle","blan pèl"],night:["smoky plum","prune fumée","prin fimen"]},
+  {id:"gold",name:["Champagne","Champagne","Chanpay"],day:["pale champagne","champagne pâle","chanpay pal"],night:["champagne taupe","champagne taupe","chanpay tòp"]},
+  {id:"sky",name:["Bluebell","Jacinthe","Jasent"],day:["soft blue","bleu doux","ble dous"],night:["midnight blue","bleu de minuit","ble minui"]},
+  {id:"hydrangea",name:["Hydrangea","Hortensia","Ortansya"],day:["periwinkle","pervenche","pèvank"],night:["deep periwinkle","pervenche profonde","pèvank fon"]},
+  {id:"rose",name:["Orchid","Orchidée","Òkide"],day:["orchid pink","rose orchidée","woz òkide"],night:["dark orchid","orchidée sombre","òkide fonse"]},
+  {id:"sage",name:["Lilac grey","Gris lilas","Gri lila"],day:["lilac grey","gris lilas","gri lila"],night:["slate lilac","lilas ardoise","lila adwaz"]},
+  {id:"violet",name:["Wisteria","Glycine","Glisin"],day:["wisteria","glycine","glisin"],night:["deep wisteria","glycine profonde","glisin fon"]}];
 function paper(id){for(var i=0;i<PAPERS.length;i++)if(PAPERS[i].id===id)return PAPERS[i];return PAPERS[0];}
 function tr(a){return T(a[0],a[1],a[2]);}
 function paperLabel(p){return tr(p.name)+" ("+(LV.night()?tr(p.night):tr(p.day))+")";}
