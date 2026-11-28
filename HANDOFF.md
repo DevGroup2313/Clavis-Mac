@@ -554,6 +554,31 @@ STATE
   dressing (the champagne taupe #423833, edge #24201d) (Clavis's reading of my words, to confirm with me); (b) Phaistos: its work in
   progress is in none of my repositories (Phastos-Mac, PPhastos-Mac-Inte-, Phastos-Windows and Phastos-Fire-Tab are empty); I want new
   builds and live interactive previews of a new introduction door to choose from.
+- Build 140 (28 November), my words: "The Clepsydra inside of the Clavis app is all wrong, it does not behave like the one from Carpe
+  Diem and Ingenium and I want full and absolute parity". THE CLEPSYDRA (src/side.js, from its ⏳ heading to the end) is now Ingenium's
+  own (its pomo and its Custodia, which are Carpe Diem's instruments), part for part: the card titled Clepsydra with "Work in focused
+  sprints, with breaks between."; the 188 px ring with the time and the phase; the set's dots; Start (Pause while the water runs), Reset
+  and Skip; "N focus sessions today"; Settings (Focus 1 to 90, Short break 1 to 30, Long break 1 to 60, Sessions before a long break 1
+  to 8; Chime, Auto-start next, Live countdown on the hourglass); "Custodia · the watch" (Guard my focus stretches; Speak after this
+  many minutes, 5 to 240). Start closes the card; the hourglass then carries a 30 px ring round a 24 px bubble with the minutes and
+  seconds (or a dot, with Live countdown off), and pressing it while the water runs stills it (Reset) without opening anything; pressed
+  while still, it opens the card. A finished sprint chimes twice (660 and 880 Hz, quiet in the calm mode), counts towards today and the
+  set, and the break starts by itself; after the set, a long break. Custodia counts the seconds of running water and at the chosen
+  minutes offers "A pause, earned" (a word for the body, Short break, Long break, and once each "Ten more minutes, then ask again" and
+  "Two minutes to finish the thought"). The settings live in Display's store (clepFocus, clepShort, clepLong, clepEvery, clepChime,
+  clepAuto, clepLive, clepGuard, clepGuardMin); today's count in clavis_clep_today. The old card's "This search" block, its time check
+  and its foot keys are gone from the Clepsydra; the time check of a search stays in Display (src/ui2.js) and src/support.js. While the
+  card is open the side keys step away, as Carpe Diem's do (cd-757). In Clavis's colours: the focus arc plum by day and lilac by night,
+  the breaks and the hourglass's ring in the champagne thread. UI.sheet takes a cls now. Tests: t_smoke 191/191 (the card, Start
+  closing it, the ring and bubble, the press that stills it), t_lang, t_schedae 25/25, t_desk 29/29, t_fontes 17/17 all passed.
+  PHAISTOS: I told Claude to stop work on the Phaistos door ("Just stop, you are making it worse"). Do not touch Phaistos again until I
+  ask. Its work in progress is in none of my repositories.
+  ALSO ASKED THIS DAY, FOR INGENIUM, NOT YET DONE: a stop key for the writing model in the Engine panel, where the models load and
+  unload; Ingenium to ask me before a model writes to or updates Ingenia's app folders, so I can pick and choose; the little app logo
+  near "main" on Fabrica's second panel clickable and animated like the engine logo key; the "g" of the "Ingenium" title beside it
+  clipped at the foot; Fabrica's three panels back to their original length and size; the Offline Project shield seal on the Ingenia
+  folders page animated and clickable; no harsh blue ring round Carpe Diem's and the Forge's logo keys there, and no purple one round
+  Ingenium's, keeping everything else.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -594,7 +619,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_nav.js http://127.0.0.1:8151/clavis.html OUT_DIR (a way back from every page)
   node tests/t_schedae.js http://127.0.0.1:8151/clavis.html OUT_DIR (Schedae: the papers, the menu, the notes list)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 139.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 140.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

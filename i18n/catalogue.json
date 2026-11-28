@@ -454,8 +454,8 @@
 "ht": "Yon fichye pwoteje bibliyotèk ou si aparèy la pèdi oswa efase."
 },
 {
-"en": "A focus clock, as Carpe Diem has it: sprints of focus with short and long breaks, and a guard that offers a rest after a long stretch. It also counts the minutes of a search, and can ask after a while whether you found what you came for.",
-"fr": "Un minuteur de concentration, comme celui de Carpe Diem : des séances de concentration avec de courtes et de longues pauses, et une garde qui propose un repos après un long moment. Elle compte aussi les minutes d’une recherche, et peut demander au bout d’un moment si vous avez trouvé.",
+"en": "A focus clock, as Carpe Diem and Ingenium have it: sprints of focus with short and long breaks, and Custodia, a watch that offers a rest after a long stretch. Start it and the hourglass counts down; press the hourglass while the water runs to still it.",
+"fr": "Un minuteur de concentration, comme ceux de Carpe Diem et d’Ingenium : des séances de concentration avec de courtes et de longues pauses, et Custodia, une veille qui propose un repos après un long moment. Lancez-le et le sablier décompte ; touchez le sablier pendant que l’eau coule pour l’arrêter.",
 "where": [
 "support.js"
 ],
@@ -467,15 +467,6 @@
 "fr": "Une carte douce après ce temps de recherche, pour demander si vous avez trouvé, avec un moyen de mettre le reste de côté.",
 "where": [
 "ui2.js"
-],
-"kind": "line",
-"bare": true
-},
-{
-"en": "A gentle card after this long, asking whether you found it.",
-"fr": "Une carte douce après ce temps, pour demander si vous avez trouvé.",
-"where": [
-"side.js"
 ],
 "kind": "line",
 "bare": true
@@ -497,6 +488,15 @@
 ],
 "kind": "line",
 "ht": "Yon kle pou sa w ap chèche"
+},
+{
+"en": "A long stretch of honest focus. Stand, roll the shoulders, and let the spine remember it is not furniture.",
+"fr": "Un long moment de vraie concentration. Levez-vous, roulez les épaules, et rappelez à votre dos qu’il n’est pas un meuble.",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Yon bon bout tan konsantrasyon toutbon. Leve kanpe, woule zepòl ou, epi fè do ou sonje li pa yon mèb."
 },
 {
 "en": "A map of the cheapest fares",
@@ -633,6 +633,15 @@
 ],
 "kind": "line",
 "ht": "Yon pati Clavis pote nan paj li a rive vid: kopi a domaje."
+},
+{
+"en": "A pause, earned",
+"fr": "Une pause bien méritée",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Yon poz ou merite"
 },
 {
 "en": "A quiet minute",
@@ -1668,6 +1677,15 @@
 "ht": "pi ba pase "
 },
 {
+"en": "Blink, look far, breathe once slowly. The screen has no claim on the horizon.",
+"fr": "Clignez des yeux, regardez au loin, respirez une fois lentement. L’écran n’a aucun droit sur l’horizon.",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Bat je ou, gade byen lwen, respire yon fwa dousman. Ekran an pa gen dwa sou orizon an."
+},
+{
 "en": "Bold",
 "fr": "Gras",
 "where": [
@@ -1749,24 +1767,6 @@
 ],
 "kind": "table",
 "bare": true
-},
-{
-"en": "Break over: back to focus.",
-"fr": "Pause terminée : retour à la concentration.",
-"where": [
-"side.js"
-],
-"kind": "line",
-"ht": "Poz la fini: tounen nan konsantrasyon."
-},
-{
-"en": "Break prompt after (minutes of focus)",
-"fr": "Proposer une pause après (minutes de concentration)",
-"where": [
-"side.js"
-],
-"kind": "line",
-"ht": "Pwopoze yon poz apre (minit konsantrasyon)"
 },
 {
 "en": "Breathe in as the circle grows, and out as it shrinks. Stay as long as you like.",
@@ -2715,6 +2715,25 @@
 "bare": true
 },
 {
+"en": "Clepsydra",
+"fr": "Clepsydre",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Klepsid"
+},
+{
+"en": "Clepsydra: the focus clock",
+"fr": "Clepsydre : le minuteur de concentration",
+"where": [
+"support.js",
+"side.js"
+],
+"kind": "line",
+"ht": "Klepsid: revèy konsantrasyon an"
+},
+{
 "en": "Close",
 "fr": "Fermer",
 "where": [
@@ -3026,13 +3045,22 @@
 "kind": "panel"
 },
 {
-"en": "Custodia · break guard",
-"fr": "Custodia · garde des pauses",
+"en": "Custodia watches the clock so you can forget it.",
+"fr": "Custodia surveille l’heure pour que vous puissiez l’oublier.",
 "where": [
 "side.js"
 ],
 "kind": "line",
-"ht": "Custodia · gad poz"
+"ht": "Custodia ap veye lè a pou ou ka bliye l."
+},
+{
+"en": "Custodia · the watch",
+"fr": "Custodia · la veille",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Custodia · siveyans lan"
 },
 {
 "en": "Cut",
@@ -4524,15 +4552,6 @@
 "bare": true
 },
 {
-"en": "Found it",
-"fr": "Trouvé",
-"where": [
-"side.js"
-],
-"kind": "line",
-"bare": true
-},
-{
 "en": "Found. Well searched.",
 "fr": "Trouvé. Bien cherché.",
 "where": [
@@ -4728,6 +4747,15 @@
 ],
 "kind": "line",
 "ht": "Bay paj la yon non."
+},
+{
+"en": "Give your eyes twenty seconds on something far away. They keep their own ledger.",
+"fr": "Accordez à vos yeux vingt secondes sur quelque chose de lointain. Ils tiennent leurs propres comptes.",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Bay je ou ven segonn sou yon bagay ki byen lwen. Yo kenbe pwòp kont pa yo."
 },
 {
 "en": "Good to know",
@@ -5298,6 +5326,15 @@
 ],
 "kind": "line",
 "ht": "Li pa t ka louvri isit la."
+},
+{
+"en": "It is the body that carries the scholar. A proper bite now buys a clearer hour.",
+"fr": "C’est le corps qui porte l’étudiant. Une vraie bouchée maintenant vaut une heure plus claire.",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Se kò a ki pote moun k ap etidye a. Yon bon ti manje kounye a ba ou yon lè pi klè."
 },
 {
 "en": "It may have been removed in the Author Studio’s Additions.",
@@ -6084,13 +6121,13 @@
 "bare": true
 },
 {
-"en": "Live countdown",
-"fr": "Décompte en direct",
+"en": "Live countdown on the hourglass",
+"fr": "Décompte en direct sur le sablier",
 "where": [
 "side.js"
 ],
 "kind": "line",
-"ht": "Kont a rebou an dirèk"
+"ht": "Kont a rebou an dirèk sou sablye a"
 },
 {
 "en": "Lock after",
@@ -6136,6 +6173,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Long break · ",
+"fr": "Longue pause · ",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Gwo poz · "
 },
 {
 "en": "Look",
@@ -6288,6 +6334,15 @@
 "ht": "Minui"
 },
 {
+"en": "Minds run on meals as surely as on method. Eat something real before the next stretch.",
+"fr": "L’esprit vit de repas autant que de méthode. Mangez quelque chose de vrai avant le prochain moment.",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Lespri a bezwen manje osi byen ke metòd. Manje yon bon bagay anvan pwochen moman an."
+},
+{
 "en": "Minimise note",
 "fr": "Réduire la note",
 "where": [
@@ -6300,8 +6355,7 @@
 "en": "minute",
 "fr": "minute",
 "where": [
-"support.js",
-"side.js"
+"support.js"
 ],
 "kind": "word",
 "bare": true
@@ -6310,8 +6364,7 @@
 "en": "minutes",
 "fr": "minutes",
 "where": [
-"support.js",
-"side.js"
+"support.js"
 ],
 "kind": "word",
 "bare": true
@@ -6778,15 +6831,6 @@
 "ht": "Pa gen erè script"
 },
 {
-"en": "No search under way. The clock starts with your next search.",
-"fr": "Aucune recherche en cours. L’horloge démarre à votre prochaine recherche.",
-"where": [
-"side.js"
-],
-"kind": "line",
-"bare": true
-},
-{
 "en": "No setting has those words.",
 "fr": "Aucun réglage n’a ces mots.",
 "where": [
@@ -6943,11 +6987,9 @@
 "en": "Not now",
 "fr": "Pas maintenant",
 "where": [
-"side.js",
 "shared panels"
 ],
-"kind": "line",
-"bare": true
+"kind": "panel"
 },
 {
 "en": "Not offered here",
@@ -8030,6 +8072,15 @@
 "bare": true
 },
 {
+"en": "Pause the page, not the progress. Water first; the paragraph will wait faithfully.",
+"fr": "Mettez la page en pause, pas le progrès. De l’eau d’abord ; le paragraphe attendra fidèlement.",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Kanpe paj la, pa pwogrè a. Dlo anvan; paragraf la ap tann ou fidèlman."
+},
+{
 "en": "PDF (free to read)",
 "fr": "PDF (libre accès)",
 "where": [
@@ -8417,8 +8468,7 @@
 "en": "Put the rest aside",
 "fr": "Mettre le reste de côté",
 "where": [
-"support.js",
-"side.js"
+"support.js"
 ],
 "kind": "line",
 "bare": true
@@ -8841,15 +8891,6 @@
 ],
 "kind": "line",
 "ht": "Chanje gwosè"
-},
-{
-"en": "Rest your eyes for five minutes? Your place will be here when you come back.",
-"fr": "Reposer vos yeux cinq minutes ? Tout restera là à votre retour.",
-"where": [
-"side.js"
-],
-"kind": "line",
-"ht": "Repoze je ou senk minit? Tout ap la lè ou tounen."
 },
 {
 "en": "Restore",
@@ -9730,6 +9771,15 @@
 "bare": true
 },
 {
+"en": "Short break · ",
+"fr": "Courte pause · ",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Ti poz · "
+},
+{
 "en": "Shorter",
 "fr": "Plus court",
 "where": [
@@ -10108,6 +10158,15 @@
 "ht": "Espas"
 },
 {
+"en": "Speak after this many minutes",
+"fr": "Parler après tant de minutes",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Pale apre kantite minit sa a"
+},
+{
 "en": "Speak and it writes: dictation, on this device",
 "fr": "Parlez, il écrit : la dictée, sur cet appareil",
 "where": [
@@ -10133,15 +10192,6 @@
 ],
 "kind": "line",
 "ht": "Kòmanse"
-},
-{
-"en": "Start afresh",
-"fr": "Recommencer",
-"where": [
-"side.js"
-],
-"kind": "line",
-"bare": true
 },
 {
 "en": "Start again",
@@ -10433,15 +10483,6 @@
 "ht": "Tabula, Abacus, Imago ak Scriba, pote"
 },
 {
-"en": "Take a short break",
-"fr": "Faire une courte pause",
-"where": [
-"side.js"
-],
-"kind": "line",
-"ht": "Fè yon ti poz"
-},
-{
 "en": "Take a topic offline",
 "fr": "Emporter un sujet hors ligne",
 "where": [
@@ -10478,6 +10519,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Ten more minutes, then ask again",
+"fr": "Dix minutes de plus, puis redemandez",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Dis minit ankò, epi mande m ankò"
 },
 {
 "en": "Text size",
@@ -10619,24 +10669,6 @@
 "fr": "Le moteur de citation n’a pas pu s’ouvrir.",
 "where": [
 "scholar.js"
-],
-"kind": "line",
-"bare": true
-},
-{
-"en": "The Clepsydra",
-"fr": "La Clepsydre",
-"where": [
-"side.js"
-],
-"kind": "line",
-"bare": true
-},
-{
-"en": "The Clepsydra: focus clock and the minutes of this search",
-"fr": "La Clepsydre : minuteur de concentration et minutes de cette recherche",
-"where": [
-"support.js"
 ],
 "kind": "line",
 "bare": true
@@ -11560,6 +11592,15 @@
 "ht": "aplikasyon Windows la"
 },
 {
+"en": "The work will hold. Fetch a glass of water; hydration is scholarship maintenance.",
+"fr": "Le travail tiendra. Allez chercher un verre d’eau ; boire, c’est entretenir l’esprit d’étude.",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Travay la ap tann ou. Al pran yon vè dlo; bwè dlo se swen lespri etid la."
+},
+{
 "en": "Their works",
 "fr": "Ses travaux",
 "where": [
@@ -11915,8 +11956,7 @@
 "en": "This search",
 "fr": "Cette recherche",
 "where": [
-"ui2.js",
-"side.js"
+"ui2.js"
 ],
 "kind": "line",
 "bare": true
@@ -11997,8 +12037,7 @@
 "en": "Time check",
 "fr": "Point sur le temps",
 "where": [
-"ui2.js",
-"side.js"
+"ui2.js"
 ],
 "kind": "line",
 "bare": true
@@ -12347,6 +12386,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Two minutes to finish the thought",
+"fr": "Deux minutes pour finir l’idée",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "De minit pou fini lide a"
 },
 {
 "en": "Type a few words, and every place Clavis says them appears here.",
@@ -13322,11 +13370,19 @@
 "fr": "Vous étiez venu pour : ",
 "where": [
 "ui2.js",
-"support.js",
-"side.js"
+"support.js"
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "You have earned a pause. Walk to a window and back; thought travels better on moving legs.",
+"fr": "Vous avez mérité une pause. Marchez jusqu’à une fenêtre et revenez ; la pensée voyage mieux sur des jambes en mouvement.",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Ou merite yon poz. Mache rive bò yon fenèt epi tounen; panse yo mache pi byen lè janm yo ap mache."
 },
 {
 "en": "Your Clavis",

@@ -3,9 +3,10 @@
    Inbox, a library this browser may clear, a library with no recent copy), each with "Done, clear it", "Snooze 3d" and
    "Snooze 1w", and Desktop alerts that give one summary while the app is open. A cleared reminder comes back only when
    what it counts has grown.
-   ⏳ The Clepsydra: Carpe Diem's focus clock (sprints of focus with short and long breaks, a chime, the next sprint
-   starting by itself, a live countdown under the button) and its Custodia, the break guard that offers a rest after a
-   long stretch of work; with Clavis's own water clock beside it, the minutes of this search and its time check. */
+   ⏳ The Clepsydra: Carpe Diem's and Ingenium's focus clock (sprints of focus with short and long breaks, a chime, the
+   next sprint starting by itself, a live countdown on the hourglass) and its Custodia, the watch that offers a rest
+   after a long stretch of work. Build 140 carries Ingenium's own, part for part; the time check of a search lives in
+   Display and in src/support.js. */
 (function(){
 "use strict";
 var LV=window.LV,T=LV.T,h=LV.h,$=LV.$,UI=LV.ui,SP=LV.support;
@@ -63,75 +64,158 @@ setTimeout(function(){try{SP.bellBadge();var n=SP.bellCount();if(!n||!LV.S.bellD
 ["later","library"].forEach(function(ev){LV.on(ev,function(){SP.bellBadge();});});
 window.addEventListener("storage",function(e){if(e.key==="clavis_thoughts")SP.bellBadge();});
 
-/* ================= ⏳ THE CLEPSYDRA ================= */
-var CK="clavis_clep";
+/* ================= ⏳ THE CLEPSYDRA, in full parity with Ingenium's and Carpe Diem's =================
+   Her words (28 November 2026): "The Clepsydra inside of the Clavis app is all wrong, it does not behave like the one from Carpe Diem and
+   Ingenium and I want full and absolute parity". This is Ingenium's own Clepsydra (its pomo and its Custodia, which follow Carpe Diem's
+   instruments in look and behaviour), carried part for part, in Clavis's colours and in its three languages:
+   - the card: Clepsydra and its close key; "Work in focused sprints, with breaks between."; the ring with the time and the phase; the
+     set's dots; Start (Pause while the water runs), Reset and Skip; the focus sessions today; Settings (Focus 1 to 90 minutes, Short break 1
+     to 30, Long break 1 to 60, Sessions before a long break 1 to 8; Chime, Auto-start next, Live countdown on the hourglass); Custodia, the
+     watch (Guard my focus stretches; Speak after this many minutes, 5 to 240).
+   - Start closes the card: the water runs and the hourglass carries it. Pressing the hourglass while the water runs stills it (Reset);
+     pressed while still, it opens the card.
+   - The hourglass: still, it turns over now and then; running, a fine gold ring round it empties as the phase runs, with the minutes and
+     seconds in a small bubble at its heart (Live countdown on), or a gold dot at its shoulder (Live countdown off).
+   - A phase that ends chimes twice (660 and 880 Hz) unless Chime is off; a focus sprint counts towards today and towards the set; after
+     the set a long break, else a short one; after a long break the set starts again; the next phase starts by itself (Auto-start next)
+     or waits. Skip moves on without counting the sprint towards today.
+   - Custodia counts the seconds of running water (a gap of five minutes starts the count again, and so does a finished, skipped or reset
+     sprint); at the chosen minutes it offers "A pause, earned", with a word for the body, Short break or Long break, and, once each,
+     "Ten more minutes, then ask again" and "Two minutes to finish the thought". */
 function S(k,d){var v=LV.S[k];return v==null?d:v;}
-function cfg(){return {focus:+S("clepFocus",25),short:+S("clepShort",5),long:+S("clepLong",15),every:+S("clepEvery",4),chime:S("clepChime",true)!==false,auto:S("clepAuto",true)!==false,
-  live:S("clepLive",true)!==false,guard:S("clepGuard",true)!==false,guardMin:+S("clepGuardMin",50)};}
-function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
-function st(){var s=get(CK,null)||{phase:"focus",running:false,endsAt:0,left:0,cycle:0,day:today(),n:0};if(s.day!==today()){s.day=today();s.n=0;}return s;}
-function len(ph){var c=cfg();return (ph==="focus"?c.focus:ph==="short"?c.short:c.long)*6e4;}
-function left(s){return s.running?Math.max(0,s.endsAt-Date.now()):(s.left||len(s.phase));}
-function name(ph){return ph==="focus"?T("Focus","Concentration","Konsantrasyon"):ph==="short"?T("Short break","Courte pause"):T("Long break","Longue pause");}
-function chime(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var a=new A(),t=a.currentTime;[523.25,659.25,783.99].forEach(function(f,i){var o=a.createOscillator(),g=a.createGain();
-  o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.22);g.gain.linearRampToValueAtTime(.16,t+i*.22+.03);g.gain.exponentialRampToValueAtTime(.001,t+i*.22+1.1);o.connect(g);g.connect(a.destination);o.start(t+i*.22);o.stop(t+i*.22+1.2);});
-  setTimeout(function(){try{a.close();}catch(e){}},2200);}catch(e){}}
-function end(s){var c=cfg(),was=s.phase;
-  if(was==="focus"){s.n++;s.cycle++;s.phase=s.cycle%Math.max(1,c.every)===0?"long":"short";active=0;}else s.phase="focus";
-  s.left=len(s.phase);s.running=c.auto;s.endsAt=c.auto?Date.now()+s.left:0;put(CK,s);
-  if(c.chime)chime();
-  LV.toast(was==="focus"?T("Focus done: time for a "+(s.phase==="long"?"long":"short")+" break.","Concentration terminée : place à une "+(s.phase==="long"?"longue":"courte")+" pause.","Konsantrasyon fini: lè pou yon "+(s.phase==="long"?"gwo":"ti")+" poz."):T("Break over: back to focus.","Pause terminée : retour à la concentration.","Poz la fini: tounen nan konsantrasyon."));}
-function tick(){var s=st();if(s.running&&Date.now()>=s.endsAt){end(s);}paint();SP.clockRefresh&&SP.clockRefresh();}
-SP.timerText=function(){var s=st(),c=cfg();if(!s.running||!c.live)return "";var m=Math.ceil(left(s)/6e4);return m+"′";};
-function fmt(ms){var s=Math.ceil(ms/1000),m=Math.floor(s/60);s%=60;return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;}
-var ring=null;
-function paint(){if(!ring||!ring.isConnected){ring=null;return;}var s=st(),l=left(s),f=1-l/len(s.phase);
-  ring.querySelector(".clep-t").textContent=fmt(l);ring.querySelector(".clep-ph").textContent=name(s.phase);
-  ring.querySelector(".clep-arc").style.strokeDashoffset=String(565.5*(1-Math.max(0,Math.min(1,f))));ring.setAttribute("data-phase",s.phase);
-  var go=$("clep-go");if(go)go.textContent=s.running?T("Pause","Pause","Poz"):T("Start","Démarrer","Kòmanse");
-  var d=$("clep-dots");if(d){LV.clear(d);for(var i=0;i<Math.max(1,cfg().every);i++)d.appendChild(h("i"+(i<s.cycle%Math.max(1,cfg().every)?".on":"")));}
-  var n=$("clep-n");if(n)n.textContent=T(s.n+" focus session"+(s.n===1?"":"s")+" today",s.n+" séance"+(s.n>1?"s":"")+" de concentration aujourd’hui",s.n+" seyans konsantrasyon jodi a");}
-setInterval(tick,1000);
-/* Custodia, the break guard: minutes of work counted while Clavis is in front of you and in use; idle five minutes and
-   the count starts again. At the chosen stretch it offers a rest, once, and asks again twenty minutes later. */
-var active=0,lastUse=Date.now(),hiddenAt=0;
-["pointerdown","keydown","wheel","touchstart"].forEach(function(ev){window.addEventListener(ev,function(){lastUse=Date.now();},{passive:true,capture:true});});
-document.addEventListener("visibilitychange",function(){if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>5*6e4)active=0;});
-setInterval(function(){var c=cfg(),s=st();if(document.hidden||Date.now()-lastUse>5*6e4){if(Date.now()-lastUse>5*6e4)active=0;return;}
-  if(s.running&&s.phase!=="focus"){active=0;return;}active+=3e4;
-  if(c.guard&&active>=c.guardMin*6e4&&!$("clep-guard")&&!$("nudge")&&!$("door")){active=c.guardMin*6e4-20*6e4;guard(c.guardMin);}},3e4);
-function guard(m){var n=h("section.nudge#clep-guard",{role:"dialog","aria-labelledby":"clep-guard-t"},[h("h3#clep-guard-t",{text:T("You have been at it for "+m+" minutes","Vous travaillez depuis "+m+" minutes","Sa fè "+m+" minit w ap travay")}),
-  h("p",{text:T("Rest your eyes for five minutes? Your place will be here when you come back.","Reposer vos yeux cinq minutes ? Tout restera là à votre retour.","Repoze je ou senk minit? Tout ap la lè ou tounen.")}),
-  h("div.acts",null,[UI.key(T("Take a short break","Faire une courte pause","Fè yon ti poz"),function(){n.remove();var s=st();s.phase="short";s.left=len("short");s.running=true;s.endsAt=Date.now()+s.left;put(CK,s);active=0;SP.clockSheet();},"small primary"),
-    UI.key(T("Not now","Pas maintenant"),function(){n.remove();},"small")])]);
-  n.addEventListener("keydown",function(e){if(e.key==="Escape")n.remove();});document.body.appendChild(n);}
-function num(k,label,d,min,max){var i=h("input.field.clep-num",{type:"number",min:String(min),max:String(max),value:String(S(k,d)),"aria-label":label,
-  on:{change:function(){var v=Math.max(min,Math.min(max,Math.round(+i.value||d)));i.value=String(v);LV.set(k,v);var s=st();if(!s.running){s.left=len(s.phase);put(CK,s);}paint();}}});
-  return h("label.clep-row",null,[h("span",{text:label}),i]);}
-function sw(k,label,d){var on=S(k,d)!==false;var b=UI.key(on?T("On","Oui"):T("Off","Non"),function(){var v=!(S(k,d)!==false);LV.set(k,v);b.textContent=v?T("On","Oui"):T("Off","Non");b.setAttribute("aria-pressed",v?"true":"false");b.classList.toggle("primary",v);},"small"+(on?" primary":""),{"aria-pressed":on?"true":"false"});
-  return h("div.clep-row",null,[h("span",{text:label}),b]);}
-SP.clockSheet=function(){var s0=LV.session,on=s0&&!s0.found;
-  ring=h("div.clep-ring",null,[h("span",{html:'<svg viewBox="0 0 200 200" aria-hidden="true"><circle class="clep-track" cx="100" cy="100" r="90"/><circle class="clep-arc" cx="100" cy="100" r="90" transform="rotate(-90 100 100)"/></svg>'}),
-    h("div.clep-c",null,[h("div.clep-t"),h("div.clep-ph")])]);
-  var body=[h("p.muted",{text:T("Work in focused sprints, with breaks between.","Travaillez par séances concentrées, avec des pauses entre elles.","Travay pa ti moman konsantrasyon, ak poz ant yo.")}),ring,h("div.clep-dots#clep-dots",{"aria-hidden":"true"}),
-    h("div.clep-acts",null,[UI.key(T("Start","Démarrer","Kòmanse"),function(){var s=st();if(s.running){s.left=Math.max(0,s.endsAt-Date.now());s.running=false;}else{s.running=true;s.endsAt=Date.now()+left(s);}put(CK,s);paint();SP.clockRefresh&&SP.clockRefresh();},"primary",{id:"clep-go"}),
-      UI.key(T("Reset","Réinitialiser","Rekòmanse"),function(){var s=st();s.running=false;s.left=len(s.phase);put(CK,s);paint();SP.clockRefresh&&SP.clockRefresh();}),
-      UI.key(T("Skip","Passer","Sote"),function(){var s=st();end(s);var t=st();if(!cfg().auto){t.running=false;put(CK,t);}paint();})]),
-    h("p.clep-n#clep-n"),
-    h("div.eyebrow.clep-h",{text:T("Settings","Réglages")}),
-    num("clepFocus",T("Focus","Concentration","Konsantrasyon"),25,1,180),num("clepShort",T("Short break","Courte pause"),5,1,60),num("clepLong",T("Long break","Longue pause"),15,1,90),
-    num("clepEvery",T("Sessions before a long break","Séances avant une longue pause","Seyans anvan yon gwo poz"),4,1,12),
-    sw("clepChime",T("Chime","Carillon","Ti son"),true),sw("clepAuto",T("Auto-start next","Enchaîner la suivante","Kòmanse pwochen an otomatikman"),true),sw("clepLive",T("Live countdown","Décompte en direct","Kont a rebou an dirèk"),true),
-    h("div.eyebrow.clep-h",{text:T("Custodia · break guard","Custodia · garde des pauses","Custodia · gad poz")}),
-    sw("clepGuard",T("Guard my focus stretches","Veiller sur mes longues séances","Veye lè m travay twò lontan"),true),
-    num("clepGuardMin",T("Break prompt after (minutes of focus)","Proposer une pause après (minutes de concentration)","Pwopoze yon poz apre (minit konsantrasyon)"),50,10,240),
-    h("div.eyebrow.clep-h",{text:T("This search","Cette recherche")}),
-    on?h("div.answer",null,[h("div.big",{text:LV.plural(SP.mins?SP.mins():0,"minute","minutes","minute","minutes")}),h("p",{style:{margin:".4rem 0 0"}},[T("You came for: ","Vous cherchiez : "),h("b",{text:s0.intent||"…"})])])
-      :h("p.muted",{text:T("No search under way. The clock starts with your next search.","Aucune recherche en cours. L’horloge démarre à votre prochaine recherche.")}),
-    h("div.opt",null,[h("div.ol",null,[h("span.e",{text:"⏳"}),T("Time check","Point sur le temps")]),UI.seg([[0,T("Off","Non")],[15,"15 min"],[25,"25 min"],[45,"45 min"]],LV.S.timeCheck,function(v){LV.set("timeCheck",+v);}),
-      h("p.tip",{text:T("A gentle card after this long, asking whether you found it.","Une carte douce après ce temps, pour demander si vous avez trouvé.")})])];
-  UI.sheet({title:T("The Clepsydra","La Clepsydre"),center:true,body:body,
-    foot:on?[UI.key(T("Found it","Trouvé"),function(){UI.closeSheet();SP.found();},"primary"),UI.key(T("Put the rest aside","Mettre le reste de côté"),function(){UI.closeSheet();SP.aside();},"gold"),
-      UI.key(T("Start afresh","Recommencer"),function(){SP.restart();UI.closeSheet();LV.go("home");})]:null});
-  paint();};
+function clamp(v,lo,hi,d){v=Math.round(+v);if(!isFinite(v))v=d;return Math.max(lo,Math.min(hi,v));}
+function cfg(){return {focusLen:clamp(S("clepFocus",25),1,90,25),shortLen:clamp(S("clepShort",5),1,30,5),longLen:clamp(S("clepLong",15),1,60,15),
+  perSet:clamp(S("clepEvery",4),1,8,4),sound:S("clepChime",true)!==false,autostart:S("clepAuto",true)!==false,fabLive:S("clepLive",true)!==false,
+  guard:S("clepGuard",true)!==false,limit:clamp(S("clepGuardMin",50),5,240,50)};}
+function phaseLen(p){var c=cfg();return (p==="focus"?c.focusLen:(p==="long"?c.longLen:c.shortLen))*60;}
+function fmt(s){s=Math.max(0,s|0);var m=Math.floor(s/60),ss=s%60;return m+":"+(ss<10?"0":"")+ss;}
+function phaseLabel(){return pomo.phase==="focus"?T("Focus","Concentration","Konsantrasyon"):(pomo.phase==="long"?T("Long break","Longue pause"):T("Short break","Courte pause"));}
+var pomo={running:false,phase:"focus",remaining:phaseLen("focus"),done:0,timer:null,endsAt:0};
+/* today's sprints, kept on the device */
+var TK="clavis_clep_today";
+function today(){var t=new Date().toDateString(),o=get(TK,null);if(!o||o.d!==t){o={d:t,n:0};put(TK,o);}return o;}
+function todayText(){var n=today().n;return T(n+" focus session"+(n===1?"":"s")+" today",n+" séance"+(n>1?"s":"")+" de concentration aujourd’hui",n+" seyans konsantrasyon jodi a");}
+/* the chime: two soft notes, as Ingenium's */
+var AC=null;function ac(){if(AC)return AC;try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();}catch(e){return null;}return AC;}
+try{["pointerdown","keydown","touchstart"].forEach(function(ev){window.addEventListener(ev,function(){var a=AC;if(a&&a.state==="suspended"){try{a.resume();}catch(e){}}},{passive:true});});}catch(e){}
+function chime(){if(!cfg().sound||document.documentElement.hasAttribute("data-sc-calm"))return;  /* Ingenium keeps the chime quiet in its calm mode */
+  try{var a=ac();if(!a)return;if(a.state==="suspended"){try{a.resume();}catch(e){}}
+  [660,880].forEach(function(f,i){var o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.value=f;o.connect(g);g.connect(a.destination);var t=a.currentTime+i*0.18;
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.16,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.34);o.start(t);o.stop(t+0.36);});}catch(e){}}
+/* the card's live parts */
+var RING=565.48;
+function render(){
+  var t=$("clep-time");if(t)t.textContent=fmt(pomo.remaining);
+  var ph=$("clep-phase");if(ph)ph.textContent=phaseLabel();
+  var fg=$("clep-ring-fg");if(fg){var total=phaseLen(pomo.phase)||1;fg.setAttribute("stroke-dashoffset",String(RING*(1-pomo.remaining/total)));fg.setAttribute("data-phase",pomo.phase);}
+  var tg=$("clep-go");if(tg)tg.textContent=pomo.running?T("Pause","Pause","Poz"):T("Start","Démarrer","Kòmanse");
+  var dd=$("clep-dots");if(dd){LV.clear(dd);for(var i=0;i<cfg().perSet;i++)dd.appendChild(h("span"+(i<pomo.done?".done":""),{"aria-hidden":"true"}));}
+  var td=$("clep-today");if(td)td.textContent=todayText();}
+/* the hourglass at the foot of the side keys */
+SP.clepPill=function(){var fab=$("fab-clock");if(!fab)return;
+  var title=pomo.running?T("Clepsydra: "+fmt(pomo.remaining)+" left. Tap to still the water.","Clepsydre : "+fmt(pomo.remaining)+" restantes. Touchez pour arrêter l’eau.","Klepsid: "+fmt(pomo.remaining)+" ki rete. Peze pou kanpe dlo a.")
+    :T("Clepsydra: the focus clock","Clepsydre : le minuteur de concentration","Klepsid: revèy konsantrasyon an");
+  fab.title=title;fab.setAttribute("aria-label",title);
+  var mode=pomo.running?(cfg().fabLive?"live":"dot"):"idle";
+  fab.classList.remove("clep-idle","clep-live","clep-dot");fab.classList.add("clep-"+mode);
+  LV.qsa(".horo-ring,.horo-num,.horo-dot",fab).forEach(function(n){n.remove();});
+  if(mode==="live"){var total=phaseLen(pomo.phase)||1;
+    fab.appendChild(h("span.horo-ring",{"aria-hidden":"true",html:'<svg width="30" height="30" viewBox="0 0 46 46"><circle class="track" cx="23" cy="23" r="20" fill="none" stroke-width="3"></circle><circle class="prog" cx="23" cy="23" r="20" fill="none" stroke-width="3" stroke-linecap="round" transform="rotate(-90 23 23)" stroke-dasharray="125.66" stroke-dashoffset="'+(125.66*(1-pomo.remaining/total)).toFixed(2)+'"></circle></svg>'}));
+    fab.appendChild(h("span.horo-num",{"aria-hidden":"true",text:fmt(pomo.remaining)}));}
+  else if(mode==="dot")fab.appendChild(h("span.horo-dot",{"aria-hidden":"true"}));};
+SP.timerText=function(){return "";};
+/* the water's run */
+function advance(auto){chime();
+  if(pomo.phase==="focus"){pomo.done++;var o=today();o.n++;put(TK,o);custodiaReset();pomo.phase=(pomo.done>=cfg().perSet)?"long":"short";}
+  else{if(pomo.phase==="long")pomo.done=0;pomo.phase="focus";}
+  pomo.remaining=phaseLen(pomo.phase);pomo.endsAt=Date.now()+pomo.remaining*1000;
+  if(!(cfg().autostart&&auto))stop();
+  render();SP.clepPill();}
+function tick(){custodiaTick();pomo.remaining=Math.max(0,Math.ceil((pomo.endsAt-Date.now())/1000));if(pomo.remaining<=0){advance(true);return;}render();SP.clepPill();}
+function start(){if(pomo.running)return;pomo.running=true;cw.fresh=true;pomo.endsAt=Date.now()+pomo.remaining*1000;if(pomo.timer)clearInterval(pomo.timer);pomo.timer=setInterval(tick,1000);render();SP.clepPill();}
+function stop(){pomo.running=false;if(pomo.timer){clearInterval(pomo.timer);pomo.timer=null;}render();SP.clepPill();}
+function toggleRun(){if(pomo.running)stop();else start();}
+function reset(){stop();pomo.phase="focus";pomo.done=0;custodiaReset();pomo.remaining=phaseLen("focus");render();SP.clepPill();}
+function skip(){
+  if(pomo.phase==="focus"){pomo.done++;custodiaReset();pomo.phase=(pomo.done>=cfg().perSet)?"long":"short";}
+  else{if(pomo.phase==="long")pomo.done=0;pomo.phase="focus";}
+  pomo.remaining=phaseLen(pomo.phase);pomo.endsAt=Date.now()+pomo.remaining*1000;render();SP.clepPill();}
+SP.clepRunning=function(){return pomo.running;};
+SP.clepReset=reset;
+/* the hourglass pressed: still running water, or open the card */
+SP.clockPress=function(){if(pomo.running)reset();else SP.clockSheet();};
+
+/* Custodia, the watch */
+var cw={acc:0,lastMs:0,snoozed:false,extended:false,open:false,count:0,fresh:false};
+function custodiaReset(){cw.acc=0;cw.snoozed=false;cw.extended=false;}
+/* Ingenium counts one second a tick; a window laid aside can tick slowly, so the seconds are read from the clock, and the
+   first tick after the water starts again counts one, so a pause never counts as focus. A gap of more than five minutes
+   is a rest, and the count starts again, as in Ingenium. */
+function custodiaTick(){var c=cfg();if(!c.guard)return;var now=Date.now(),step=1;
+  if(cw.lastMs){var gap=now-cw.lastMs;if(gap>5*60000)custodiaReset();else if(!cw.fresh)step=Math.max(1,Math.round(gap/1000));}
+  cw.fresh=false;cw.lastMs=now;cw.acc+=step;
+  if(cw.acc>=c.limit*60&&!cw.open)custodiaPrompt();}
+function custodiaMsg(){
+  var M=[
+    ["🧘",T("A long stretch of honest focus. Stand, roll the shoulders, and let the spine remember it is not furniture.","Un long moment de vraie concentration. Levez-vous, roulez les épaules, et rappelez à votre dos qu’il n’est pas un meuble.","Yon bon bout tan konsantrasyon toutbon. Leve kanpe, woule zepòl ou, epi fè do ou sonje li pa yon mèb.")],
+    ["💧",T("The work will hold. Fetch a glass of water; hydration is scholarship maintenance.","Le travail tiendra. Allez chercher un verre d’eau ; boire, c’est entretenir l’esprit d’étude.","Travay la ap tann ou. Al pran yon vè dlo; bwè dlo se swen lespri etid la.")],
+    ["👀",T("Give your eyes twenty seconds on something far away. They keep their own ledger.","Accordez à vos yeux vingt secondes sur quelque chose de lointain. Ils tiennent leurs propres comptes.","Bay je ou ven segonn sou yon bagay ki byen lwen. Yo kenbe pwòp kont pa yo.")],
+    ["🍞",T("Minds run on meals as surely as on method. Eat something real before the next stretch.","L’esprit vit de repas autant que de méthode. Mangez quelque chose de vrai avant le prochain moment.","Lespri a bezwen manje osi byen ke metòd. Manje yon bon bagay anvan pwochen moman an.")],
+    ["🚶",T("You have earned a pause. Walk to a window and back; thought travels better on moving legs.","Vous avez mérité une pause. Marchez jusqu’à une fenêtre et revenez ; la pensée voyage mieux sur des jambes en mouvement.","Ou merite yon poz. Mache rive bò yon fenèt epi tounen; panse yo mache pi byen lè janm yo ap mache.")],
+    ["💧",T("Pause the page, not the progress. Water first; the paragraph will wait faithfully.","Mettez la page en pause, pas le progrès. De l’eau d’abord ; le paragraphe attendra fidèlement.","Kanpe paj la, pa pwogrè a. Dlo anvan; paragraf la ap tann ou fidèlman.")],
+    ["🌅",T("Blink, look far, breathe once slowly. The screen has no claim on the horizon.","Clignez des yeux, regardez au loin, respirez une fois lentement. L’écran n’a aucun droit sur l’horizon.","Bat je ou, gade byen lwen, respire yon fwa dousman. Ekran an pa gen dwa sou orizon an.")],
+    ["🍲",T("It is the body that carries the scholar. A proper bite now buys a clearer hour.","C’est le corps qui porte l’étudiant. Une vraie bouchée maintenant vaut une heure plus claire.","Se kò a ki pote moun k ap etidye a. Yon bon ti manje kounye a ba ou yon lè pi klè.")]];
+  var hh=new Date().getHours();
+  if(hh>=11&&hh<14&&(cw.count%2===1))return (cw.count%4===1)?M[3]:M[7];
+  return M[(cw.count+new Date().getDate())%M.length];}
+function custodiaTakeBreak(kind){pomo.phase=kind;pomo.remaining=phaseLen(kind);custodiaReset();custodiaClose();if(!pomo.running)start();else pomo.endsAt=Date.now()+pomo.remaining*1000;render();SP.clepPill();}
+function custodiaClose(){cw.open=false;var n=$("clep-guard");if(n)n.remove();}
+function custodiaPrompt(){if(cw.open)return;cw.open=true;cw.count++;var m=custodiaMsg(),c=cfg();
+  var back=h("div.cust-back#clep-guard",{on:{click:function(e){if(e.target===back)custodiaClose();}}});
+  var card=h("section.cust-card",{role:"dialog","aria-modal":"true","aria-labelledby":"clep-guard-t"},[
+    h("div.cust-e",{"aria-hidden":"true",text:m[0]}),
+    h("h3#clep-guard-t",{text:T("A pause, earned","Une pause bien méritée","Yon poz ou merite")}),
+    h("p.cust-b",{text:m[1]}),
+    h("div.cust-acts",null,[UI.key(T("Short break · ","Courte pause · ","Ti poz · ")+Math.round(phaseLen("short")/60)+" min",function(){custodiaTakeBreak("short");},"small primary"),
+      UI.key(T("Long break · ","Longue pause · ","Gwo poz · ")+Math.round(phaseLen("long")/60)+" min",function(){custodiaTakeBreak("long");},"small primary")])]);
+  var row2=h("div.cust-acts");
+  if(!cw.snoozed)row2.appendChild(UI.key(T("Ten more minutes, then ask again","Dix minutes de plus, puis redemandez","Dis minit ankò, epi mande m ankò"),function(){cw.snoozed=true;cw.acc=Math.max(0,c.limit*60-600);custodiaClose();},"small ghost"));
+  if(!cw.extended)row2.appendChild(UI.key(T("Two minutes to finish the thought","Deux minutes pour finir l’idée","De minit pou fini lide a"),function(){cw.extended=true;cw.acc=c.limit*60-120;custodiaClose();},"small ghost"));
+  if(row2.childNodes.length)card.appendChild(row2);
+  card.appendChild(h("p.cust-f",{text:T("Custodia watches the clock so you can forget it.","Custodia surveille l’heure pour que vous puissiez l’oublier.","Custodia ap veye lè a pou ou ka bliye l.")}));
+  card.addEventListener("keydown",function(e){if(e.key==="Escape"){e.preventDefault();custodiaClose();}});
+  back.appendChild(card);document.body.appendChild(back);
+  setTimeout(function(){var k=card.querySelector(".key");if(k)try{k.focus({preventScroll:true});}catch(x){}},30);}
+
+/* the card, as Ingenium's: the settings rows */
+function num(key,label,d,min,max){var i=h("input.clep-num",{type:"number",min:String(min),max:String(max),value:String(clamp(S(key,d),min,max,d)),"aria-label":label,
+  on:{change:function(){var v=clamp(i.value,min,max,clamp(S(key,d),min,max,d));i.value=String(v);LV.set(key,v);if(key==="clepGuardMin")custodiaReset();if(!pomo.running)pomo.remaining=phaseLen(pomo.phase);render();SP.clepPill();}}});
+  return h("label.clep-row",null,[h("span.pr-label",{text:label}),i]);}
+function tgl(key,label,d,after){var b=h("button.clep-tgl",{type:"button"});
+  function paint(){var on=S(key,d)!==false;b.textContent=on?T("On","Oui"):T("Off","Non");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");}
+  paint();b.addEventListener("click",function(){LV.set(key,!(S(key,d)!==false));paint();SP.clepPill();if(after)after();});
+  return h("div.clep-row",null,[h("span.pr-label",{text:label}),b]);}
+SP.clockSheet=function(){today();
+  var ring=h("div.clep-ringwrap",{html:'<svg viewBox="0 0 200 200" width="188" height="188" aria-hidden="true"><circle class="clep-track" cx="100" cy="100" r="90" fill="none" stroke-width="9"></circle>'
+    +'<circle id="clep-ring-fg" class="clep-arc" cx="100" cy="100" r="90" fill="none" stroke-width="9" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="'+RING+'" stroke-dashoffset="0"></circle>'
+    +'<text id="clep-time" x="100" y="98" text-anchor="middle" dominant-baseline="central" class="clep-t"></text><text id="clep-phase" x="100" y="134" text-anchor="middle" class="clep-ph"></text></svg>'});
+  var sheet=null;
+  var go=UI.key(pomo.running?T("Pause","Pause","Poz"):T("Start","Démarrer","Kòmanse"),function(){toggleRun();if(pomo.running&&sheet)sheet.close();},"primary clep-flex",{id:"clep-go"});
+  var body=[h("p.clep-tag",{text:T("Work in focused sprints, with breaks between.","Travaillez par séances concentrées, avec des pauses entre elles.","Travay pa ti moman konsantrasyon, ak poz ant yo.")}),ring,
+    h("div.clep-dots#clep-dots"),
+    h("div.clep-ctl",null,[go,UI.key(T("Reset","Réinitialiser","Rekòmanse"),reset,"",{id:"clep-reset"}),UI.key(T("Skip","Passer","Sote"),skip,"",{id:"clep-skip"})]),
+    h("p.clep-today#clep-today"),
+    h("div.clep-rule"),
+    h("div.clep-set-head",{text:T("Settings","Réglages")}),
+    num("clepFocus",T("Focus","Concentration","Konsantrasyon"),25,1,90),num("clepShort",T("Short break","Courte pause"),5,1,30),num("clepLong",T("Long break","Longue pause"),15,1,60),
+    num("clepEvery",T("Sessions before a long break","Séances avant une longue pause","Seyans anvan yon gwo poz"),4,1,8),
+    tgl("clepChime",T("Chime","Carillon","Ti son"),true,function(){if(cfg().sound)chime();}),tgl("clepAuto",T("Auto-start next","Enchaîner la suivante","Kòmanse pwochen an otomatikman"),true),
+    tgl("clepLive",T("Live countdown on the hourglass","Décompte en direct sur le sablier","Kont a rebou an dirèk sou sablye a"),true),
+    h("div.clep-rule"),
+    h("div.clep-set-head",{text:T("Custodia · the watch","Custodia · la veille","Custodia · siveyans lan")}),
+    tgl("clepGuard",T("Guard my focus stretches","Veiller sur mes longues séances","Veye lè m travay twò lontan"),true,function(){if(!cfg().guard)custodiaReset();}),
+    num("clepGuardMin",T("Speak after this many minutes","Parler après tant de minutes","Pale apre kantite minit sa a"),50,5,240)];
+  sheet=UI.sheet({title:T("Clepsydra","Clepsydre","Klepsid"),center:true,cls:"clep-card",body:body,focus:"#clep-go"});
+  render();};
+SP.clepPill();
 })();
