@@ -4252,6 +4252,24 @@
 "ht": "Ranpli ekran an, oswa tounen"
 },
 {
+"en": "Film, in the Internet Archive",
+"fr": "Film, à l’Internet Archive",
+"where": [
+"web.js"
+],
+"kind": "line",
+"bare": true
+},
+{
+"en": "Films and recordings kept by the Internet Archive.",
+"fr": "Films et enregistrements conservés par l’Internet Archive.",
+"where": [
+"web.js"
+],
+"kind": "table",
+"bare": true
+},
+{
 "en": "Filters",
 "fr": "Filtres",
 "where": [
@@ -7845,6 +7863,24 @@
 {
 "en": "Openly licensed pictures from museums, libraries and photographers, with the licence named on each.",
 "fr": "Des images sous licence libre de musées, bibliothèques et photographes, avec la licence de chacune.",
+"where": [
+"web.js"
+],
+"kind": "table",
+"bare": true
+},
+{
+"en": "Openly licensed video",
+"fr": "Vidéo sous licence libre",
+"where": [
+"web.js"
+],
+"kind": "line",
+"bare": true
+},
+{
+"en": "Openly licensed videos from Wikimedia Commons.",
+"fr": "Des vidéos sous licence libre de Wikimedia Commons.",
 "where": [
 "web.js"
 ],
@@ -12689,6 +12725,33 @@
 "bare": true
 },
 {
+"en": "Video, on PeerTube",
+"fr": "Vidéo, sur PeerTube",
+"where": [
+"web.js"
+],
+"kind": "line",
+"bare": true
+},
+{
+"en": "Videos",
+"fr": "Vidéos",
+"where": [
+"search.js"
+],
+"kind": "table",
+"bare": true
+},
+{
+"en": "Videos from PeerTube, the federated video network, found through SepiaSearch.",
+"fr": "Des vidéos de PeerTube, le réseau vidéo fédéré, trouvées par SepiaSearch.",
+"where": [
+"web.js"
+],
+"kind": "table",
+"bare": true
+},
+{
 "en": "vote",
 "fr": "vote",
 "where": [
@@ -14063,5 +14126,14 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "🗣️ Interpres",
+"fr": "🗣️ Interpres",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "🗣️ Interpres"
 }
 ]

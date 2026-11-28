@@ -644,6 +644,56 @@ STATE
   38/38, t_studio 99/99, t_smoke 191/191, t_nav 13/13, t_auto 15/15, t_schedae 25/25, t_scholar 22/22, t_fontes 17/17, t_desk 29/29,
   t_lock 42/42, t_lang all passed (the studio's and the smoke test's lists of rooms and tour cards now hold Interpres).
   NEXT: the gap with Google; the Author Studios' makeover in Ingenium and Carpe Diem; the Desk's apps; the logo.
+- Build 143 (28 November), my words (28 November): "The Interpres button is out of format and badly placed on the "Kept on this device"
+  folder, please redesign it and fix it. Also, the Menu panel still looks plain and basic and its buttons and cards violate a lot of my
+  rules and set ways of working, I don't like bulky, long and wide buttons and cards and even the apps buttons are wider than needed,
+  please redesign it and refine and elevate the look of the Menu panel to better reflect the app and have the Offline Project's sleek and
+  refined display design and animated look and effect but customise it to reflect the Clavis app. After that, please continue working on
+  my requests and proceed with the Google features parity gaps and the rest of my requests. I also want you to start providing me with
+  the Handoff prompt, you stopped doing it but I want you to resume sending them after each new build please."
+  - HOME: Interpres is one of the desk folder's ruled lines, after Travel (build 142 had put a wide key on "Kept on this device").
+  - THE MENU (src/ui.js UI.menu; src/clavis.css, build 143's block), in the manner of the Offline Project's hall (its panel of the four
+    apps: a gold rim, medallions, spaced capitals, a Latin date) and in Clavis's colours: a sheet 404 px wide (520 before) that ends where
+    its contents end, a fine champagne rim inside it; under its title the day in Latin capitals (Clavis · XXVIII · NOVEMBRIS · MMXXVI);
+    the language a slim line under a champagne rule; Display and settings one compact key; the rooms (Home, Your library, Fontes, Travel,
+    Interpres, History) and Clavis's own (Guided tour, Author Studio, About Clavis) as small raised tiles, 117 by 84, three to a row, each a
+    medallion (a champagne rim, a soft lilac face, a line drawn in Wisteria; Fontes keeps the family's mark in its blue) and its name
+    alone; what each holds is its pointer tip (and is read to a screen reader); the headings in small capitals with a fine champagne rule;
+    the apps' stones closer about their names (Tabula 57, Abacus 59, Imago 54, Scriba 72 px, 26 high; 67 to 82 before), centred. Motion:
+    each part rises into place in its turn as the Menu opens; under the pointer a tile keeps Clavis's signature rise, a sheen crosses its
+    medallion and only its drawing sways; Motion Calm slows it, Still stops it. Night: lilac drawings in champagne rims on aubergine. The
+    Author Studio still orders, hides and renames every room (the ids, groups and names are as they were).
+  - THE GAP WITH GOOGLE, first part. Answers at the head of the results, worked out here or read from a named public source, each saying
+    which (src/facts.js; no model, nothing guessed):
+    - money: "100 dollars in euros", "50 euros en gourdes", "100 dola an goud", "exchange rate dollar gourde": the European Central Bank's
+      reference rates (Frankfurter) and, for the currencies the Bank does not publish (the gourde among them), ExchangeRate-API's open
+      rates, credited as they ask; a converter (amount, from, ⇄, into); the date of the rate; the banks' margin said plainly; rates kept
+      on this device for use with no connection, and said to be kept;
+    - the time anywhere and the time difference: the device's clock and time zones (a city or country by name, in English, French and
+      Kreyòl, Haiti's towns in Kreyòl too: Pòtoprens, Okap, Jakmèl...; the countries with several clocks show each); Open-Meteo's gazetteer
+      for any other place; no card when the words name no place ("time in a bottle");
+    - the sun: sunrise, sunset, solar noon and the day's length, by NOAA's sunrise equation, in the place's own time (checked against
+      Paris on 21 June 2024: 05:47 and 21:57, published 05:47 and 21:58);
+    - the moon: tonight's phase, drawn, how much is lit, the next new, first quarter, full and last quarter, by Jean Meeus's equations
+      (checked against four published phases: within a minute);
+    - public holidays of a country and year (Nager.Date), the next one first;
+    - on the device: a coin, dice (their faces drawn), a random number, a colour and its codes with a picker, a timer with a chime, a
+      stopwatch, and a function drawn as a graph by Clavis's own calculator ("graph sin(x)", "y = x^2 - 3"), read under the pointer.
+    - THE VIDEOS TAB (after Images): PeerTube through SepiaSearch, the Internet Archive's films and Wikimedia Commons's videos, each tile
+      its still, its length, its title, who made it and where it plays; a live stream left out; a row of tabs left as built takes it.
+  - The gap, as it stands (Google's features, and Clavis's): web, images, videos (new), news, books, places and maps, Scholar, the
+    dictionary, translation (142), the calculator, conversions, currency (new), dates, the time anywhere (new), weather, flights and
+    travel, the knowledge panel, spelling, history, old copies, safe search, its own browser: matched. Still to do: suggestions from the
+    web as I type (an opt-in, since it sends each letter out; my own searches suggest already), a time filter for news and the web,
+    related searches, nutrition (Open Food Facts), the next public holiday on Home. Left out on purpose: anything only AI does (AI
+    answers, voice search, Lens), and what no open source gives (live stock prices and sports scores without a paid key).
+  Tests: t_menu 22/22 (new: Home's desk line; the sheet, its rim and its Latin day; the tiles' size,
+  medallions and tips; Fontes's blue; the stones; the rise, the lift, the sheen and the sway; Still; night; French and Kreyòl; a phone),
+  t_facts 45/45 (new: 46 ways of asking in three languages and the searches left alone; each answer and its source; the sunrise
+  equation and Meeus's against published times; offline rates; the Videos tab), t_interpres 77/77, t_browser 38/38, t_studio 99/99,
+  t_smoke 191/191, t_nav 13/13, t_auto 15/15, t_schedae 25/25, t_scholar 22/22, t_fontes 17/17, t_desk 29/29 (the stones' new sizes),
+  t_lock 42/42, t_lang all passed.
+  NEXT: the rest of the gap with Google (above); the Author Studios' makeover in Ingenium and Carpe Diem; the Desk's apps; the logo.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -685,8 +735,10 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_schedae.js http://127.0.0.1:8151/clavis.html OUT_DIR (Schedae: the papers, the menu, the notes list)
   node tests/t_browser.js http://127.0.0.1:8151/clavis.html OUT_DIR (Clavis's own browser: the page, and the Mac's and Windows's bar)
   node tests/t_interpres.js http://127.0.0.1:8151/clavis.html OUT_DIR (Interpres, the translator: every source, the search box, offline)
+  node tests/t_facts.js http://127.0.0.1:8151/clavis.html OUT_DIR (the quick answers and the Videos tab)
+  node tests/t_menu.js http://127.0.0.1:8151/clavis.html OUT_DIR (the Menu, and Home's desk folder)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 142.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 143.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

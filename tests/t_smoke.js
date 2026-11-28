@@ -448,6 +448,8 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
         plate: getComputedStyle(document.querySelector('.dfront .plate')).borderTopColor }));
       ok(g.bar.includes(want) && g.rl.includes(want) && g.plate.includes(want), (scheme === 'light' ? 'by day' : 'by night') + ', the bar’s line, the folders’ rule and the A to Z plate are Champagne (' + want + ')');
       await q.click('#bar-menu'); await q.waitForSelector('.sheet .mn'); await q.waitForTimeout(700);
+      /* build 143: the Menu's parts rise into place as it opens; at rest is once they have */
+      await q.waitForFunction(() => !document.getAnimations().some(a => a.animationName === 'mnRise' && a.playState === 'running'), null, { timeout: 4000 }).catch(() => {});
       const rest = await q.$eval('#mn-history', e => getComputedStyle(e).boxShadow + '|' + getComputedStyle(e).transform);
       const t = await (await q.$('#mn-travel')).boundingBox(); await q.mouse.move(t.x + t.width / 2, t.y + t.height / 2); await q.waitForTimeout(450);
       const up = await q.$eval('#mn-travel', e => getComputedStyle(e).transform);

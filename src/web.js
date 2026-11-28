@@ -201,4 +201,31 @@ W.elsewhere=function(q,mode){var e=encodeURIComponent(q);
   return [["Google · "+T("web only, no AI","web seul, sans IA"),"https://www.google.com/search?udm=14&q="+e],["DuckDuckGo · "+T("no AI","sans IA"),"https://noai.duckduckgo.com/?q="+e],["Mojeek","https://www.mojeek.com/search?q="+e],
     ["Marginalia","https://marginalia-search.com/search?query="+e],["Startpage","https://www.startpage.com/do/search?query="+e],["Bing","https://www.bing.com/search?q="+e],
     ["Wikipedia","https://"+LV.wikiLang()+".wikipedia.org/w/index.php?search="+e],["Wayback Machine","https://web.archive.org/web/*/"+e],["OpenStreetMap","https://www.openstreetmap.org/search?query="+e]];};
+/* ---------- build 143: videos, as Google has a Videos tab; three open sources, none of them a platform that tracks ----------
+   PeerTube, the federated video network, through SepiaSearch (Framasoft's index of it); the Internet Archive's films; Wikimedia Commons's
+   videos. Each tile says where it plays; the page opens in Clavis's own browser in the apps. */
+function vdur(s){s=Math.round(+s||0);if(!s)return "";var hh=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=s%60;return (hh?hh+":"+String(mm).padStart(2,"0"):mm)+":"+String(ss).padStart(2,"0");}
+function vwhen(d){if(!d)return "";var t=new Date(d);return isNaN(t)?String(d).slice(0,4):String(t.getFullYear());}
+def("peertube",{name:"PeerTube",about:["Videos from PeerTube, the federated video network, found through SepiaSearch.","Des vidéos de PeerTube, le réseau vidéo fédéré, trouvées par SepiaSearch."],
+  tabs:["videos"],run:function(q,o){var n=o.n||12,off=((o.page||1)-1)*n;
+    return LV.fetch("https://sepiasearch.org/api/v1/search/videos?search="+encodeURIComponent(q)+"&start="+off+"&count="+n+"&sort=-match&nsfw=false",{name:"SepiaSearch"}).then(function(d){
+      return {total:d&&d.total,items:((d&&d.data)||[]).filter(function(v){return v&&v.url&&!v.isLive;}).map(function(v){var ch=v.channel||{},ac=v.account||{};
+        return res({src:"peertube",kind:"video",title:v.name,url:v.url,thumb:v.thumbnailUrl||"",dur:vdur(v.duration),by:ch.displayName||ac.displayName||"",host:ac.host||ch.host||"",when:vwhen(v.publishedAt),
+          snippet:LV.trunc(LV.text(v.truncatedDescription||v.description||""),200),vet:{label:T("Video, on PeerTube","Vidéo, sur PeerTube"),trust:"medium"}});})};});}});
+def("archivevideo",{name:"Internet Archive",about:["Films and recordings kept by the Internet Archive.","Films et enregistrements conservés par l’Internet Archive."],
+  tabs:["videos"],run:function(q,o){var n=o.n||12;
+    return LV.fetch("https://archive.org/advancedsearch.php?q="+encodeURIComponent("("+q+") AND mediatype:(movies)")+"&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=year&fl%5B%5D=runtime&fl%5B%5D=description&rows="+n+"&page="+(o.page||1)+"&output=json",{name:"Internet Archive"})
+      .then(function(d){var r=(d&&d.response)||{};return {total:r.numFound,items:(r.docs||[]).map(function(x){var desc=Array.isArray(x.description)?x.description.join(" "):x.description,rt=String(x.runtime||"");
+        return res({src:"archivevideo",kind:"video",title:Array.isArray(x.title)?x.title[0]:x.title,url:"https://archive.org/details/"+x.identifier,thumb:"https://archive.org/services/img/"+x.identifier,
+          dur:/^\d+(:\d{2}){1,2}$/.test(rt)?rt.replace(/^0(\d:)/,"$1").replace(/^00:/,""):"",by:Array.isArray(x.creator)?x.creator[0]:(x.creator||""),host:"archive.org",when:x.year||vwhen(x.date),
+          snippet:desc?LV.trunc(LV.text(desc),200):"",vet:{label:T("Film, in the Internet Archive","Film, à l’Internet Archive"),trust:"medium"}});})};});}});
+def("commonsvideo",{name:"Wikimedia Commons",about:["Openly licensed videos from Wikimedia Commons.","Des vidéos sous licence libre de Wikimedia Commons."],
+  tabs:["videos"],run:function(q,o){var n=o.n||12,off=((o.page||1)-1)*n;
+    return LV.fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&generator=search&gsrsearch="+encodeURIComponent("filetype:video "+q)+"&gsrnamespace=6&gsrlimit="+n+"&gsroffset="+off+
+      "&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata&iiurlwidth=320&iiextmetadatafilter=Artist%7CLicenseShortName%7CDateTimeOriginal",{name:"Commons",headers:UA}).then(function(d){
+      var pages=(d&&d.query&&d.query.pages)||[];pages.sort(function(a,b){return (a.index||0)-(b.index||0);});
+      return {items:pages.filter(function(p){return p.imageinfo&&p.imageinfo[0];}).map(function(p){var ii=p.imageinfo[0],m=ii.extmetadata||{};
+        return res({src:"commonsvideo",kind:"video",title:p.title.replace(/^File:/,"").replace(/\.[a-z0-9]+$/i,""),url:ii.descriptionurl,thumb:ii.thumburl||"",dur:vdur(ii.duration),
+          by:LV.text(m.Artist&&m.Artist.value).slice(0,60),host:"commons.wikimedia.org",when:vwhen(m.DateTimeOriginal&&LV.text(m.DateTimeOriginal.value)),
+          snippet:m.LicenseShortName&&m.LicenseShortName.value||"",vet:{label:T("Openly licensed video","Vidéo sous licence libre"),trust:"medium"}});})};});}});
 })();

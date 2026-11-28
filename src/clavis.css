@@ -2787,3 +2787,144 @@ html[data-dress="night"] .cust-card{background:var(--paper-2,var(--paper));borde
 .ip-card .ip-sense{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem}
 .ip-card .ip-terms{margin-top:0}
 .ip-card .ip-senses{gap:.4rem}
+
+/* ============ build 143: quick answers, as Google gives them, with no AI (src/facts.js) ============
+   Her words (28 November 2026): "close the gap between Clavis and Google ... but make Clavis better and more refined". Each card is an
+   answer card (the gold edge), with what it is, the answer large, and where it comes from at its foot. */
+.fx-card .fx-big{font-variant-numeric:tabular-nums}
+.fx-card .fx-l{margin-top:.15rem}
+.fx-card .fx-inv{margin-top:.1rem}
+.fx-row{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin-top:.6rem}
+.fx-amt{width:9.5rem;max-width:100%}
+.fx-sel{max-width:15rem;min-width:0}
+.fx-from{margin:.6rem 0 0}
+.fx-from a{color:inherit}
+.fx-body{margin-top:.2rem}
+.fx-place{font-size:.88rem;color:var(--ink-2);margin:.1rem 0 .05rem}
+.fx-zone+.fx-zone{margin-top:.55rem;padding-top:.5rem;border-top:1px solid var(--hair)}
+.fx-mid{font-family:var(--serif);font-size:1.45rem;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.fx-sun2{display:flex;gap:.6rem;flex-wrap:wrap;margin:.35rem 0 .4rem}
+.fx-sunt{display:grid;gap:.05rem;padding:.5rem .8rem;border-radius:12px;background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--hair);min-width:9rem}
+.fx-sunt b{font-family:var(--serif);font-size:1.5rem;font-variant-numeric:tabular-nums;color:var(--ink)}
+.fx-sunt.on{box-shadow:inset 0 0 0 2px #7d4f86;background:linear-gradient(180deg,#f8f1fa,#ecdff1)}
+html[data-dress="night"] .fx-sunt.on{background:linear-gradient(180deg,#3a2c44,#2b2033);box-shadow:inset 0 0 0 2px #c3a6d6}
+.fx-sunl{font-size:.8rem;color:var(--ink-3)}
+.fx-moonrow{display:flex;gap:1rem;align-items:center;margin:.3rem 0 .4rem}
+.fx-moon{width:92px;height:92px;flex:0 0 auto;filter:drop-shadow(0 2px 6px rgba(60,40,80,.18))}
+.fx-moon-dark{fill:#4a3d55}
+.fx-moon-lit{fill:#f7f3fb;stroke:rgba(125,79,134,.25);stroke-width:.6}
+html[data-dress="night"] .fx-moon-dark{fill:#1f1826}
+html[data-dress="night"] .fx-moon-lit{fill:#e9e1f2}
+.fx-list{list-style:none;margin:.45rem 0 0;padding:0;display:grid;gap:.25rem}
+.fx-list li{font-size:.92rem;color:var(--ink-2)}
+.fx-list b{color:var(--ink)}
+.fx-hols{max-height:18rem;overflow:auto;padding-right:.3rem}
+.fx-hols li.past{opacity:.5}
+.fx-hols li.next{color:var(--ink);font-weight:600}
+.fx-hols li.next b::before{content:"› ";color:#7d4f86}
+html[data-dress="night"] .fx-hols li.next b::before{color:#c3a6d6}
+.fx-luckout{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:.3rem 0 .1rem}
+.fx-coin{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;color:#5b4a1f;
+  background:radial-gradient(circle at 35% 30%,#fbf0cf,#e2c77e 55%,#b99a4c);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 3px 8px rgba(60,40,20,.22)}
+.fx-dice{display:flex;gap:.45rem;flex-wrap:wrap}
+.fx-die{width:56px;height:56px}
+.fx-die rect{fill:var(--paper);stroke:var(--ink-3);stroke-width:2}
+.fx-die circle{fill:var(--ink)}
+.fx-dnum{display:grid;place-items:center;min-width:52px;height:52px;padding:0 .4rem;border-radius:11px;box-shadow:inset 0 0 0 2px var(--ink-3);font:600 1.35rem/1 var(--serif);color:var(--ink)}
+.fx-colrow{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin:.35rem 0 .2rem}
+.fx-swatch{width:120px;height:120px;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 4px 12px rgba(60,40,80,.18)}
+.fx-codes{display:grid;gap:.3rem}
+.fx-code{display:flex;gap:.5rem;align-items:center}
+.fx-codel{font-size:.75rem;color:var(--ink-3);min-width:2.4rem;letter-spacing:.05em}
+.fx-code b{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600;font-size:.95rem}
+.fx-pick{width:2.6rem;height:2rem;border:0;background:none;padding:0;cursor:pointer}
+.fx-time{font-size:2.6rem}
+.fx-ring{animation:fxRing 1s ease-in-out 4}
+@keyframes fxRing{50%{color:#7d4f86;transform:scale(1.04)}}
+html[data-dress="night"] .fx-ring{animation-name:fxRingN}
+@keyframes fxRingN{50%{color:#c3a6d6;transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.fx-ring{animation:none}}
+.fx-gex{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1rem;color:var(--ink-2);margin:.2rem 0 .4rem}
+.fx-canvas{display:block;width:100%;height:auto;aspect-ratio:760/360;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--hair);touch-action:none}
+.fx-read{margin-top:.3rem;font-variant-numeric:tabular-nums}
+.fx-canvas{--fx-curve:#7d4f86}
+html[data-dress="night"] .fx-canvas{--fx-curve:#c3a6d6}
+
+/* ============ build 143: the Videos tab ============ */
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem .9rem;margin-top:.3rem}
+.vtile{display:grid;gap:.3rem;color:inherit;text-decoration:none;min-width:0}
+.vthumb{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#4a3d55,#2b2033);box-shadow:0 2px 8px rgba(40,25,55,.18)}
+.vthumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
+.vtile:hover .vthumb img,.vtile:focus-visible .vthumb img{transform:scale(1.03)}
+.vplay{position:absolute;left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%);opacity:.85;transition:opacity .2s}
+.vplay svg{width:100%;height:100%;display:block}
+.vtile:hover .vplay{opacity:1}
+.vdur{position:absolute;right:.4rem;bottom:.4rem;padding:.08rem .38rem;border-radius:6px;background:rgba(20,14,26,.78);color:#fff;font:600 .74rem/1.4 var(--sans);font-variant-numeric:tabular-nums}
+.vtitle{font-weight:600;color:var(--ink);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vmeta,.vsrc{font-size:.8rem;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vtile:focus-visible{outline:2px solid #7d4f86;outline-offset:3px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){.vthumb img{transition:none}}
+
+/* ============ build 143: the Menu, in the Offline Project's manner and Clavis's colours (src/ui.js, UI.menu) ============
+   Her words (28 November 2026): "I don't like bulky, long and wide buttons and cards and even the apps buttons are wider than needed ...
+   refine and elevate the look of the Menu panel ... the Offline Project's sleek and refined display design and animated look and effect but
+   customise it to reflect the Clavis app". As the hall's panel of the four apps: a fine champagne rim inside the sheet, the day in Latin
+   capitals, small raised tiles with their medallions, names alone; the motion of the hall (each in its turn rising into place; a sheen
+   across a medallion; only the drawing sways). */
+.sheet.mn-sheet{width:min(404px,calc(100vw - 1.5rem));
+  background:radial-gradient(130% 55% at 50% -8%,rgba(125,79,134,.09),rgba(125,79,134,0) 62%),linear-gradient(180deg,var(--paper),var(--paper-2))}
+.sheet.mn-sheet::before{content:"";position:absolute;inset:6px;border:1px solid rgba(190,156,92,.42);border-radius:calc(var(--r-xl) - 4px);pointer-events:none;z-index:0}
+.sheet.mn-sheet>*{position:relative;z-index:1}
+html[data-dress="night"] .sheet.mn-sheet{background:radial-gradient(130% 55% at 50% -8%,rgba(195,166,214,.1),rgba(195,166,214,0) 62%),linear-gradient(180deg,var(--paper),var(--paper-2))}
+html[data-dress="night"] .sheet.mn-sheet::before{border-color:rgba(226,205,160,.32)}
+.sheet.mn-sheet .sh{padding:1.05rem 1.25rem .35rem}
+.sheet.mn-sheet .sh h2{font-size:1.5rem;letter-spacing:.04em}
+.sheet.mn-sheet .sb{padding:.1rem 1.15rem 1.2rem}
+.sheet.mn-sheet .mn{gap:.9rem}
+.sheet.mn-sheet .mn-motto{margin:-.2rem 0 -.25rem .1rem;font:600 .6rem/1.3 var(--serif);letter-spacing:.3em;text-transform:uppercase;color:#7d4f86}
+html[data-dress="night"] .sheet.mn-sheet .mn-motto{color:#c3a6d6}
+/* the language, a slim line under a champagne rule */
+html .sheet.mn-sheet .mn .mn-lang{background:none;border:0;box-shadow:none;border-radius:0;padding:.1rem .1rem .8rem;border-bottom:1px solid rgba(190,156,92,.32)}
+html[data-dress="night"] .sheet.mn-sheet .mn .mn-lang{border-bottom-color:rgba(226,205,160,.24)}
+.sheet.mn-sheet .mn-lang-l{font-size:.8rem}
+.sheet.mn-sheet .mn-lang .seg .key{min-height:1.6rem;padding:.12rem .7rem;font-size:.76rem}
+/* the headings: small capitals and a fine champagne rule that fades */
+.sheet.mn-sheet .mn .mn-group .mn-h{display:flex;align-items:center;gap:.6rem;margin:0 0 .05rem .15rem;font-size:.62rem;letter-spacing:.28em}
+.sheet.mn-sheet .mn .mn-group .mn-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(190,156,92,.55),rgba(190,156,92,0))}
+/* Display and settings: one compact key */
+html .sheet.mn-sheet .mn .key.mn-row.mn-wide{width:auto;align-self:flex-start;min-height:0;padding:.2rem .95rem .2rem .25rem;gap:.55rem;border-radius:999px}
+html .sheet.mn-sheet .mn .key.mn-row.mn-wide .mn-t b{font-size:.84rem}
+.sheet.mn-sheet .mn .mn-wide .mn-medal{width:1.75rem;height:1.75rem}
+/* the tiles: three to a row, each its medallion and its name */
+.sheet.mn-sheet .mn .mn-grid,.sheet.mn-sheet .mn .mn-group[data-group="clavis"] .mn-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+html .sheet.mn-sheet .mn .mn-grid .key.mn-row,html .sheet.mn-sheet .mn .mn-group[data-group="clavis"] .key.mn-row{flex-direction:column;align-items:center;justify-content:center;
+  gap:.4rem;min-height:0;width:100%;padding:.68rem .3rem .58rem;border-radius:15px;text-align:center}
+.sheet.mn-sheet .mn .mn-grid .mn-t{align-items:center;max-width:100%}
+.sheet.mn-sheet .mn .mn-grid .mn-t b{font-family:var(--serif);font-weight:600;font-size:.94rem;letter-spacing:.01em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sheet.mn-sheet .mn .mn-t small{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* the medallion: a champagne rim, a soft lilac face, a line in Wisteria (Fontes in its family's blue) */
+.sheet.mn-sheet .mn .mn-ico{position:relative;display:grid;place-items:center;flex:none;width:2.4rem;height:2.4rem;border-radius:50%;overflow:hidden;font-size:1.05rem;color:#7d4f86;
+  background:radial-gradient(circle at 50% 32%,#fffdff 0%,#f6eef8 55%,#e9d8ee 100%);
+  box-shadow:0 0 0 1.5px #be9c5c,0 0 0 3px rgba(255,255,255,.92),0 0 0 4px rgba(190,156,92,.32),0 3px 7px -2px rgba(60,40,80,.35)}
+.sheet.mn-sheet .mn .mn-medal.mn-fontes{color:#145671}
+.sheet.mn-sheet .mn .mn-glyph{display:grid;place-items:center;width:56%;height:56%;font-style:normal;transform-origin:50% 60%}
+.sheet.mn-sheet .mn .mn-glyph svg{width:100%;height:100%;display:block}
+.sheet.mn-sheet .mn .mn-ico::after{content:"";position:absolute;inset:-35%;background:linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.8) 50%,rgba(255,255,255,0) 62%);transform:translateX(-130%);pointer-events:none}
+html[data-dress="night"] .sheet.mn-sheet .mn .mn-ico{color:#d4bde2;background:radial-gradient(circle at 50% 32%,#4b3b58 0%,#34293e 58%,#281f2f 100%);
+  box-shadow:0 0 0 1.5px #e2cda0,0 0 0 3px rgba(22,15,28,.92),0 0 0 4px rgba(226,205,160,.28),0 3px 8px -2px rgba(0,0,0,.6)}
+html[data-dress="night"] .sheet.mn-sheet .mn .mn-medal.mn-fontes{color:#8cc4d8}
+html[data-dress="night"] .sheet.mn-sheet .mn .mn-ico::after{background:linear-gradient(115deg,rgba(255,240,255,0) 38%,rgba(255,240,255,.3) 50%,rgba(255,240,255,0) 62%)}
+/* the motion: under the pointer, a sheen crosses the medallion and only its drawing sways (the tile keeps Clavis's signature rise) */
+.sheet.mn-sheet .mn .key.mn-row:hover .mn-ico::after,.sheet.mn-sheet .mn .key.mn-row:focus-visible .mn-ico::after{animation:mnSheen calc(.9s * var(--dur)) ease forwards}
+.sheet.mn-sheet .mn .key.mn-row:hover .mn-glyph,.sheet.mn-sheet .mn .key.mn-row:focus-visible .mn-glyph{animation:mnSway calc(1.1s * var(--dur)) ease-in-out}
+@keyframes mnSheen{to{transform:translateX(130%)}}
+@keyframes mnSway{0%,100%{transform:rotate(0)}30%{transform:rotate(-8deg)}65%{transform:rotate(6deg)}}
+/* as the Menu opens, each part rises into its place in turn (released when it ends, so the tiles keep their lift) */
+.sheet.mn-sheet .mn-motto,.sheet.mn-sheet .mn-lang,.sheet.mn-sheet .key.mn-row,.sheet.mn-sheet .key.mn-app,.sheet.mn-sheet .mn-h{animation:mnRise calc(.45s * var(--dur)) cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc((var(--i,0) * 22ms + 60ms) * var(--dur))}
+@keyframes mnRise{from{opacity:0;transform:translateY(9px)}}
+/* the apps' stones: closer about their names (her words: "even the apps buttons are wider than needed"), the row centred */
+.sheet.mn-sheet .mn .mn-dock{justify-content:center;gap:7px}
+html[data-dress] .sheet.mn-sheet .key.cv-gem.cv-dock{padding:0 9px}
+/* the Menu ends where its contents end, a card on the page (it scrolls inside itself on a short screen) */
+.sheet.mn-sheet{bottom:auto;max-height:calc(100vh - 1.5rem);max-height:calc(100dvh - 1.5rem)}
+.sheet.mn-sheet .sb{flex:0 1 auto;min-height:0}

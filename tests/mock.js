@@ -148,6 +148,26 @@ const apertium = (url) => {
   const known = /library|biblioth|biblioteca/i.test(q);
   return { responseData: { translatedText: known && T[pair] ? T[pair] : '[' + pair + '] ' + q }, responseDetails: null, responseStatus: 200 };
 };
+// build 143, quick answers: the European Central Bank's rates (Frankfurter), ExchangeRate-API's open rates, Nager.Date's holidays
+const frankfurter = (url) => { const base = new URL(url).searchParams.get('base') || 'EUR';
+  const eur = { USD: 1.0957, GBP: 0.835, CAD: 1.5302, JPY: 163.41, CHF: 0.9402, EUR: 1 };
+  const r = {}; for (const k of Object.keys(eur)) if (k !== base) r[k] = +(eur[k] / eur[base]).toFixed(6);
+  return { amount: 1, base, date: '2026-11-27', rates: r }; };
+const erapi = (url) => { const base = url.split('/latest/')[1] || 'USD';
+  const usd = { USD: 1, EUR: 0.912659, HTG: 131.180875, GBP: 0.762114, DOP: 63.84, JMD: 158.9, CAD: 1.3966 };
+  const r = {}; for (const k of Object.keys(usd)) r[k] = +(usd[k] / usd[base]).toFixed(6);
+  return { result: 'success', provider: 'https://www.exchangerate-api.com', time_last_update_unix: 1795737601, base_code: base, rates: r }; };
+const nager = (url) => { const m = /PublicHolidays\/(\d{4})\/([A-Z]{2})/.exec(url) || []; if (m[2] !== 'HT') return [];
+  const y = m[1]; return [['01-01', 'Jour de l\'Indépendance', 'Independence Day'], ['01-02', 'Jour des Aïeux', 'Ancestry Day'], ['05-01', 'Fête du Travail', 'Labour Day'],
+    ['05-18', 'Fête du Drapeau et de l\'Université', 'Flag and Universities Day'], ['11-18', 'Bataille de Vertières', 'Battle of Vertières Day'], ['12-25', 'Noël', 'Christmas Day'],
+    ['12-28', 'Fête de Test', 'Test Day']].map(x => ({ date: y + '-' + x[0], localName: x[1], name: x[2], countryCode: 'HT', fixed: true, global: true, types: ['Public'] })); };
+// build 143, Videos: PeerTube's videos as SepiaSearch gives them (a live one is left out)
+const sepia = () => ({ total: 3, data: [
+  { uuid: 'a1', name: 'A lantern festival at night', url: 'https://video.example.org/videos/watch/a1', thumbnailUrl: 'https://sepiasearch.org/images-proxy/a1.jpg', duration: 754, publishedAt: '2024-02-10T10:00:00.000Z', isLive: false,
+    truncatedDescription: 'Paper lanterns over the river.', account: { displayName: 'Lumière', host: 'video.example.org' }, channel: { displayName: 'Lumière TV', host: 'video.example.org' } },
+  { uuid: 'a2', name: 'How a storm lantern works', url: 'https://tube.example.net/videos/watch/a2', thumbnailUrl: 'https://sepiasearch.org/images-proxy/a2.jpg', duration: 3725, publishedAt: '2023-06-01T10:00:00.000Z', isLive: false,
+    truncatedDescription: 'The wick, the glass and the air.', account: { displayName: 'Atelier', host: 'tube.example.net' }, channel: { displayName: 'Atelier', host: 'tube.example.net' } },
+  { uuid: 'a3', name: 'Live: lanterns now', url: 'https://tube.example.net/videos/watch/a3', thumbnailUrl: '', duration: 0, isLive: true, account: { displayName: 'Live', host: 'tube.example.net' }, channel: {} }] });
 const wiktionary = () => ({ en: [{ partOfSpeech: 'Noun', language: 'English', definitions: [{ definition: 'A case of <a href="/wiki/translucent">translucent</a> material made to protect a flame.' }, { definition: 'The top part of a lighthouse.' }] }],
   fr: [{ partOfSpeech: 'Noun', language: 'French', definitions: [{ definition: 'lantern' }] }] });
 const commons = () => ({ query: { pages: [1, 2, 3].map(i => ({ pageid: 900 + i, ns: 6, title: `File:Lantern ${i}.jpg`, index: i, imageinfo: [{ url: `https://upload.wikimedia.org/wikipedia/commons/${i}/lantern${i}.jpg`, thumburl: `https://upload.wikimedia.org/wikipedia/commons/thumb/${i}/lantern${i}.jpg/320px.jpg`,
@@ -201,6 +221,10 @@ const ROUTES = [
   [/api\.tatoeba\.org\/unstable\/sentences/, u => tatoeba(u)],
   [/api\.mymemory\.translated\.net\/get/, u => mymemory(u)],
   [/www\.apertium\.org\/apy\/translate/, u => apertium(u)],
+  [/api\.frankfurter\.dev\/v1\/latest/, u => frankfurter(u)],
+  [/open\.er-api\.com\/v6\/latest\//, u => erapi(u)],
+  [/date\.nager\.at\/api\/v3\/PublicHolidays\//, u => nager(u)],
+  [/sepiasearch\.org\/api\/v1\/search\/videos/, () => sepia()],
   [/api\.openalex\.org\//, u => openalex(u)],
   [/api\.crossref\.org\/works\/10\./, () => fx('crossref_work')],
   [/api\.crossref\.org\/works\?/, () => fx('crossref')],

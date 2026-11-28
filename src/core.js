@@ -145,11 +145,13 @@ LV.DEFAULTS={libLink:"",libLinkUrl:"",libLinkName:"",lang:(function(l){l=(l||"en
   pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",seal:"instrument",tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,bar:"simple",
   wikiLang:"auto",safe:true,seSite:"stackoverflow",marginaliaKey:"",openalexKey:"",mailto:"",
   ipFrom:"auto",ipTo:"",ipRecent:[],
-  tabs:["all","web","images","books","places"],
+  tabs:["all","web","images","videos","books","places"],
   src:{marginalia:true,wikipedia:true,ddg:true,wikidata:true,openlibrary:true,archive:true,stackexchange:true,hn:true,github:true,commons:true,openverse:true,osm:true,gdelt:true,wiktionary:true,
-    openalex:true,crossref:true,europepmc:true,pubmed:true,doaj:true,s2:true}};
+    openalex:true,crossref:true,europepmc:true,pubmed:true,doaj:true,s2:true,peertube:true,archivevideo:true,commonsvideo:true}};
 LV.S=(function(){var s={};try{s=JSON.parse(localStorage.getItem(SKEY)||"{}")||{};}catch(e){}
   var o=JSON.parse(JSON.stringify(LV.DEFAULTS));for(var k in s)if(k in o){if(k==="src"&&s.src&&typeof s.src==="object"){for(var j in s.src)if(j in o.src)o.src[j]=!!s.src[j];}else o[k]=s[k];}
+  /* build 143: the Videos tab joins a row of tabs left as it was built */
+  if(JSON.stringify(o.tabs)==='["all","web","images","books","places"]')o.tabs=["all","web","images","videos","books","places"];
   return o;})();
 LV.save=function(){try{localStorage.setItem(SKEY,JSON.stringify(LV.S));}catch(e){}};
 /* build 120. Her words (27 November 2026): "I want you to use the wisteria lane but I want the colours of the app to be adjusted further

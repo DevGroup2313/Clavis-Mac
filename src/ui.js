@@ -85,7 +85,29 @@ UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
      Display and settings, the one wide card; the rooms as tiles, two by two, each picture on its own soft stone; the Desk's four apps with
      their own coloured marks (Scriba among them, with the other apps, as she asked); and Clavis's own three keys in a row. Each tile lies on a
      fine edge and rises under the pointer, as the Menu's rows have done since build 128. */
-  function row(ico,name,line,f,id,cls){return UI.key([h("span.mn-ico",{text:ico,"aria-hidden":"true"}),h("span.mn-t",null,[h("b",{text:name}),line?h("small",{text:line}):null])],go(f),"mn-row"+(cls?" "+cls:""),id?{id:id}:null);}
+  /* build 143, her words (28 November 2026): "the Menu panel still looks plain and basic and its buttons and cards violate a lot of my rules
+     and set ways of working, I don't like bulky, long and wide buttons and cards and even the apps buttons are wider than needed, please
+     redesign it and refine and elevate the look of the Menu panel to better reflect the app and have the Offline Project's sleek and refined
+     display design and animated look and effect but customise it to reflect the Clavis app". The Offline Project's hall, in Clavis's
+     colours: a narrower sheet with a fine champagne rim and the day in Latin capitals under its title, as the hall's cards carry theirs;
+     the language a slim line; Display and settings one compact key; the rooms and Clavis's own as small raised tiles, three to a row, each
+     a medallion (a champagne rim, a line drawn in Wisteria; Fontes keeps the family's mark and its blue) and its name alone, the line that
+     says what it holds its pointer tip; the apps' stones closer about their names. The tiles rise into place one after another as the Menu
+     opens; under the pointer a tile lifts, a sheen crosses its medallion and its drawing sways (Motion: Calm and Still keep it still). */
+  var MI={display:'<path d="M4 7.5h9.5M17.5 7.5H20M4 16.5h3.5M11.5 16.5H20"/><circle cx="15.5" cy="7.5" r="2"/><circle cx="9.5" cy="16.5" r="2"/>',
+    home:'<path d="M3.8 11.2 12 4.3l8.2 6.9"/><path d="M5.9 9.6V19.7h12.2V9.6"/><path d="M10.2 19.7v-5.2h3.6v5.2"/>',
+    library:'<path d="M4.8 4.6h3.4v14.8H4.8z"/><path d="M9.7 4.6h3.4v14.8H9.7z"/><path d="m14.7 5.5 3.2-.8 3.4 14-3.2.8z"/><path d="M4.8 8.2h3.4M9.7 8.2h3.4"/>',
+    fontes:null,
+    travel:'<path d="M20.6 3.6 3.4 10.3l6.9 2.6 2.6 6.9z"/><path d="m10.3 12.9 10.3-9.3"/>',
+    interpres:'<path d="M4.5 4.8h8.6a2 2 0 0 1 2 2v4.8a2 2 0 0 1-2 2H9.3l-3.1 2.8v-2.8H4.5a2 2 0 0 1-2-2V6.8a2 2 0 0 1 2-2z"/><path d="M17.6 9.2h1.9a2 2 0 0 1 2 2v4.6a2 2 0 0 1-2 2h-.9v2.8l-3-2.8h-2.6a2 2 0 0 1-2-1.9"/><path d="M6.6 8.4h4.6M6.6 10.6h3"/>',
+    history:'<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M3.6 3.9v3.8h3.8"/><path d="M12 7.8V12l2.9 1.9"/>',
+    guide:'<circle cx="12" cy="12" r="8.6"/><path d="m15.4 8.6-1.9 4.9-4.9 1.9 1.9-4.9z"/>',
+    studio:'<path d="M12 3.2c2.9 2.2 4.3 4.6 4.3 7.2L12 19.6l-4.3-9.2c0-2.6 1.4-5 4.3-7.2z"/><path d="M12 11.2v8.4"/><circle cx="12" cy="10" r="1"/><path d="M8.5 20.8h7"/>',
+    about:'<circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4"/><path d="M12 7.6v.2"/>'};
+  function medal(k){var inner=k==="fontes"&&LV.fontes&&LV.fontes.SYMBOL?LV.fontes.SYMBOL.replace(/ width="14" height="14"/,""):MI[k]?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+MI[k]+'</svg>':null;
+    return inner?h("span.mn-ico.mn-medal"+(k==="fontes"?".mn-fontes":""),{"aria-hidden":"true",html:'<i class="mn-glyph">'+inner+'</i>'}):null;}
+  function row(ico,name,line,f,id,cls){var k=String(id||"").replace(/^mn-/,"");var m=medal(k);
+    return UI.key([m||h("span.mn-ico",{text:ico,"aria-hidden":"true"}),h("span.mn-t",null,[h("b",{text:name}),line?h("small",{text:line}):null])],go(f),"mn-row"+(cls?" "+cls:""),id?{id:id,"data-tip":line||null}:null);}
   /* build 137 (her words, 28 November): "give the apps buttons their original jewelled gemstone design and colours", and "The apps buttons
      are way too big on the Menu panel": the Desk's four apps as Magister's dock holds them in Carpe Diem, a row of small stones, each in its
      own colour and the exact size of its key there; Scriba with its nib and sound waves, as there (src/clavis.css). The line that told
@@ -118,7 +140,10 @@ UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
       LV.studio&&LV.studio.allowed()?row("🖋️",T("Author Studio","Atelier de l’auteur","Atelye otè a"),T("Troubleshoot, words, names, the Menu, the look and your own additions","Dépannage, mots, noms, le Menu, l’apparence et vos propres ajouts","Depanaj, mo, non, Meni an, aparans lan ak pwòp ajou pa w"),function(){LV.studio.open();},"mn-studio"):null,
       row("ℹ️",T("About Clavis","À propos de Clavis","Apropo Clavis"),T("Who made it, and its build","Qui l’a fait, et sa version","Ki moun ki fè l, ak vèsyon li"),function(){UI.about();},"mn-about")])]);
   if(LV.studio&&LV.studio.side)LV.studio.side(list,go);
-  UI.sheet({title:T("Menu","Menu","Meni"),body:list});};
+  /* the day, in the Latin capitals the bar and the family's cards carry (XXVIII · NOVEMBRIS · MMXXVI), under the Menu's title */
+  list.insertBefore(h("div.mn-motto",{"aria-hidden":"true",text:"Clavis · "+LV.latinDate()}),list.firstChild);
+  var n=0;[].forEach.call(list.querySelectorAll(".mn-lang,.key.mn-row,.key.mn-app,.mn-h"),function(e){e.style.setProperty("--i",String(n++));});
+  var s=UI.sheet({title:T("Menu","Menu","Meni"),body:list});if(s&&s.el)s.el.classList.add("mn-sheet");};
 /* the language: English, Français or Kreyòl, the same choice in the bar, the menu and Display */
 UI.setLang=function(l){LV.set("lang",l);UI.bar();UI.render();};
 UI.langPick=function(cls){var s=h("select.langsel"+(cls?"."+cls:""),{id:"bar-lang","aria-label":T("Language","Langue"),title:T("Language","Langue"),
@@ -249,9 +274,11 @@ UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home.h109");m.appendChild(v
   else cat.appendChild(card(T("On your desk","Sur votre bureau","Sou biwo ou"),[h("p.say",{text:T("Your sources, your notes and the trail of what you have searched.","Vos sources, vos notes et la trace de ce que vous avez cherché.","Sous ou yo, nòt ou yo ak tras sa w te chèche.")}),
     h("div.acts",null,[(LV.fontes&&LV.fontes.key?LV.fontes.key("",{id:"home-fontes"}):UI.key("Fontes",function(){LV.fontes&&LV.fontes.open();},"small")),
       UI.key(T("History","Historique"),function(){LV.go("history");},"small",{"data-tip":T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd")}),
-      UI.key(T("✈️ Travel","✈️ Voyages","✈️ Vwayaj"),function(){LV.go("travel");},"small",{id:"home-travel","data-tip":T("Flights, trains and fares: compare, book with the airline, and see when fares are lowest","Vols, trains et tarifs : comparer, réserver auprès de la compagnie et voir quand les tarifs sont les plus bas","Vòl, tren ak pri: konpare, rezève ak konpayi a epi wè ki lè pri yo pi ba")})])]));
+      UI.key(T("✈️ Travel","✈️ Voyages","✈️ Vwayaj"),function(){LV.go("travel");},"small",{id:"home-travel","data-tip":T("Flights, trains and fares: compare, book with the airline, and see when fares are lowest","Vols, trains et tarifs : comparer, réserver auprès de la compagnie et voir quand les tarifs sont les plus bas","Vòl, tren ak pri: konpare, rezève ak konpayi a epi wè ki lè pri yo pi ba")}),
+      /* build 143, her words (28 November 2026): "The Interpres button is out of format and badly placed on the "Kept on this device"
+         folder": it is one of the desk's ruled lines now, after Travel, as Fontes, History and Travel are */
+      UI.key(T("🗣️ Interpres","🗣️ Interpres","🗣️ Interpres"),function(){LV.go("interpres");},"small",{id:"home-interpres","data-tip":T("Translate words and sentences, from dictionaries and people, with no AI","Traduire mots et phrases, d’après les dictionnaires et les gens, sans IA","Tradui mo ak fraz, dapre diksyonè ak moun, san IA")})])]));
   cat.appendChild(card(T("Kept on this device","Gardé sur cet appareil"),[h("div.big",{text:LV.num(kept)}),
-      UI.key("🗣️ Interpres",function(){LV.go("interpres");},"small",{id:"home-interpres","data-tip":T("Translate words and sentences, from dictionaries and people, with no AI","Traduire mots et phrases, d’après les dictionnaires et les gens, sans IA","Tradui mo ak fraz, dapre diksyonè ak moun, san IA")}),
     h("p.say",{text:kept?T("pages, papers, books and files you can search with no connection","pages, articles, livres et fichiers à chercher sans connexion"):T("Press Keep on any result and it stays here, searchable offline.","Appuyez sur Garder sur un résultat et il reste ici, cherchable hors ligne.")}),
     h("div.acts",null,[UI.key(T("Open the library","Ouvrir la bibliothèque"),function(){LV.go("library");},"small",{"data-tip":T("Everything kept on this device","Tout ce qui est gardé sur cet appareil","Tout sa ki kenbe sou aparèy sa a")}),
       UI.key(T("Take a topic offline","Emporter un sujet hors ligne"),function(){UI.takeOffline();},"small gold",{"data-tip":T("Keep the first encyclopaedia articles on a subject, to read with no connection","Garder les premiers articles d’encyclopédie sur un sujet, à lire sans connexion","Kenbe premye atik ansiklopedi sou yon sijè, pou li san koneksyon")})])]));
@@ -284,7 +311,7 @@ UI.results=function(m,p,g){var mode=p.m==="scholarly"?"scholarly":"everyday",q=p
   if(mode==="scholarly"&&tab.scholar)head.appendChild(UI.filters(p));
   var wrap=h("div.rwrap"),main=h("div.rmain",{id:"results","aria-live":"polite","aria-busy":"true"}),side=h("aside",{id:"side","aria-label":T("About this search","À propos de cette recherche")});
   wrap.appendChild(main);wrap.appendChild(side);v.appendChild(wrap);
-  if(tab.layout==="images"||tab.layout==="places"||tab.layout==="library"||tab.layout==="authors"||mode==="scholarly")wrap.classList.add("single");
+  if(tab.layout==="images"||tab.layout==="videos"||tab.layout==="places"||tab.layout==="library"||tab.layout==="authors"||mode==="scholarly")wrap.classList.add("single");
   LV.hist&&LV.support&&LV.support.inSearch();
   if(tab.layout==="library")return UI.libResults(main,q,tab,page,g);
   if(tab.layout==="authors")return UI.authorResults(main,q,page,g);
@@ -318,6 +345,7 @@ UI.results=function(m,p,g){var mode=p.m==="scholarly"?"scholarly":"everyday",q=p
     else if(page===1&&items.length<3)LV.answers.spell(q).then(function(s){if(s&&!UI.stale(g))list.insertBefore(UI.didYou(s),list.firstChild);});
     if(!items.length){list.appendChild(UI.nothing(q,mode,st));}
     else if(tab.layout==="images")list.appendChild(h("div.imgs",null,items.map(UI.imageTile)));
+    else if(tab.layout==="videos")list.appendChild(h("div.vids",null,items.map(UI.videoTile)));
     else if(tab.layout==="places")UI.places(list,items);
     else items.forEach(function(x,i){list.appendChild(x.kind==="paper"?UI.paperCard(x,q):UI.resultCard(x,q));if(tab.extras&&page===1&&i===2&&LV.search.srcOn("openverse"))list.appendChild(UI.imageStrip(q,g));});
     list.appendChild(UI.pager(st,page,p));
@@ -388,6 +416,12 @@ UI.keptCard=function(r,q){var x=r.item,words=LV.words(q),lib=r.lib;
     r.snippet?h("p.snip",null,LV.hl(r.snippet,words,400)):null,
     h("div.meta",null,[x.vet&&x.vet.label?UI.badge(x.vet.trust,x.vet.label):null,h("span",{text:lib?T("kept ","gardé ")+UI.ago(x.at):T("seen ","vu ")+UI.ago(r.at||Date.now())})]),
     h("div.acts",null,[UI.key(lib&&(x.html||x.text||x.plain)?T("Read here","Lire ici"):T("Open","Ouvrir"),open,"tiny primary"),!lib?UI.keepKey(x,q):null])]);};
+/* build 143: a video's tile: its still, its length, its title, who made it, where it plays */
+UI.videoTile=function(x){var play='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(20,14,26,.55)"/><path d="M9.5 7.5v9l7-4.5z" fill="#fff"/></svg>';
+  var src=x.src==="peertube"?"PeerTube":x.src==="archivevideo"?"Internet Archive":"Wikimedia Commons";
+  return h("a.vtile",{href:x.url,target:"_blank",rel:"noopener noreferrer",title:x.title},[
+    h("div.vthumb",null,[x.thumb?h("img",{src:x.thumb,alt:"",loading:"lazy",referrerpolicy:"no-referrer",on:{error:function(){this.remove();}}}):null,h("span.vplay",{html:play}),x.dur?h("span.vdur",{text:x.dur}):null]),
+    h("div.vtitle",{text:x.title}),h("div.vmeta",{text:[x.by,x.when].filter(Boolean).join(" · ")}),h("div.vsrc",{text:src+(x.host&&x.src==="peertube"?" · "+x.host:"")})]);};
 UI.imageTile=function(x){return h("a.tile",{href:x.url,target:"_blank",rel:"noopener noreferrer",title:x.title},[h("img",{src:x.thumb,alt:x.title,loading:"lazy",referrerpolicy:"no-referrer",on:{error:function(){this.closest(".tile").remove();}}}),h("div.cap",{text:x.title+(x.snippet?" · "+x.snippet:"")})]);};
 UI.imageStrip=function(q,g){var b=h("div.block",null,[h("div.bh",null,[h("h2",{text:T("Pictures","Images")}),UI.key(T("More pictures","Plus d’images"),function(){var r=LV.route();LV.go("search",Object.assign({},r.p,{t:"images",p:1}));},"tiny")])]),s=h("div.strip");b.appendChild(s);b.hidden=true;
   LV.search.imagesFor(q).then(function(items){if(UI.stale(g)||!items.length)return;items.forEach(function(x){s.appendChild(UI.imageTile(x));});b.hidden=false;});return b;};
@@ -398,7 +432,7 @@ UI.places=function(list,items){var map=h("iframe",{title:T("Map","Carte"),style:
   items.forEach(function(x,i){var c=UI.resultCard(x,"");c.querySelector(".acts").prepend(UI.key(T("Show on the map","Voir sur la carte"),function(){show(x);map.scrollIntoView({behavior:LV.still()?"auto":"smooth",block:"center"});},"tiny primary"));
     if(x.place.type)c.querySelector(".meta").appendChild(h("span",{text:"· "+x.place.type}));list.appendChild(c);});
   if(items[0])show(items[0]);};
-UI.answer=function(a){if(a&&a.kind==="translate"&&LV.interpres)return LV.interpres.card(a);var c=h("section.answer",{"aria-label":T("Worked out on this device","Calculé sur cet appareil")});
+UI.answer=function(a){if(a&&a.kind==="translate"&&LV.interpres)return LV.interpres.card(a);if(a&&a.kind==="fact"&&LV.facts)return LV.facts.card(a);var c=h("section.answer",{"aria-label":T("Worked out on this device","Calculé sur cet appareil")});
   if(a.kind==="define"){c.appendChild(h("div.q",{text:T("Dictionary · on this device","Dictionnaire · sur cet appareil")}));c.appendChild(h("div.big",{text:a.word}));
     Object.keys(a.groups).forEach(function(pos){c.appendChild(h("div.pos",{text:pos}));c.appendChild(h("ol",null,a.groups[pos].map(function(s){return h("li",null,[s.gloss,s.also.length?h("div.syn",null,s.also.map(function(w){return h("button",{type:"button",on:{click:function(){UI.submit("define "+w);}}},w);})):null]);})));});
     c.appendChild(h("p.small.muted",{style:{margin:".6rem 0 0"},text:a.source}));return c;}

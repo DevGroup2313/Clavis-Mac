@@ -12,6 +12,7 @@ Q.TABS={
     {id:"web",name:["Web","Web"],ico:"🌐",src:["marginalia","wikipedia","ddg"]},
     {id:"wikipedia",name:["Encyclopaedia","Encyclopédie"],ico:"📖",src:["wikipedia"]},
     {id:"images",name:["Images","Images"],ico:"🖼",src:["openverse","commons"],layout:"images",n:20},
+    {id:"videos",name:["Videos","Vidéos"],ico:"🎬",src:["peertube","archivevideo","commonsvideo"],layout:"videos",n:12},
     {id:"books",name:["Books","Livres"],ico:"📚",src:["openlibrary"]},
     {id:"places",name:["Places","Lieux"],ico:"📍",src:["osm"],layout:"places",n:8,single:true},
     {id:"news",name:["News","Actualités"],ico:"📰",src:["gdelt","hn"]},
