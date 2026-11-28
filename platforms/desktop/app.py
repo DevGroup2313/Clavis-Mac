@@ -244,7 +244,8 @@ def save_bytes(win, name, mime, data_b64):
 
 
 def open_url(url):
-    """A result's page opens in your own browser, never inside the app."""
+    """A page opens in the computer's own browser: Display's "Pages you open" set to your browser, or Clavis's browser's way out
+    (build 139: otherwise a result's page opens in Clavis's own browser, browse below)."""
     url = str(url or "")
     if not (url.startswith("https://") or url.startswith("http://")):
         return False
@@ -254,6 +255,227 @@ def open_url(url):
     except Exception:
         log_problem("open_url")
         return False
+
+
+# ---------------------------------------------------------------- Clavis's own browser (build 139)
+# Her words (28 November 2026): "I want Clavis to have its own browser, please build one for the app. I don't like being redirected
+# to safari to view the results of my searches." A page opened from Clavis (a result, a source, a fare) opens in a window of Clavis's
+# own: the computer's own web view, as Clavis's window is, with Clavis's bar at its foot (back, forward, reload, the page's address,
+# Copy link, and the computer's browser for when it is wanted). One window serves every page; it comes forward with each one.
+# The page in it is given nothing of the app: no bridge, no files, no clipboard, no library. It is a window on the web, nothing more.
+# Display's "Pages you open" sends them to the computer's browser instead (open_url, above).
+BROWSER = {"window": None, "lang": "en"}
+
+# Clavis's bar, drawn into each page the window shows once it has loaded. Every part is made with the page's own DOM calls and its
+# styles set one by one, so a site's Content Security Policy and Trusted Types (which refuse inline styles and markup in strings)
+# cannot keep it out; it sits in a shadow root of its own, so a site's styles cannot reach it. A link that asks for a new window
+# opens in this one, so a page never sends you out of Clavis; Ctrl or Cmd with [ and ], Alt with the arrows, L and R do what a
+# browser's do.
+BAR_JS = r"""
+(function () {
+  if (window.__clavisBar) { try { window.__clavisBar.paint(); } catch (e) {} return; }
+  var LANG = "__CLAVIS_LANG__";
+  var WORDS = {
+    en: { back: "Back", fwd: "Forward", reload: "Reload", addr: "This page’s address: type another, or words to search, and press Enter",
+          copy: "Copy link", copied: "Link copied", out: "Open in your browser", fold: "Fold Clavis’s bar", open: "Clavis’s bar" },
+    fr: { back: "Retour", fwd: "Avancer", reload: "Actualiser", addr: "L’adresse de cette page : tapez-en une autre, ou des mots à chercher, puis Entrée",
+          copy: "Copier le lien", copied: "Lien copié", out: "Ouvrir dans votre navigateur", fold: "Replier la barre de Clavis", open: "La barre de Clavis" },
+    ht: { back: "Retou", fwd: "Avanse", reload: "Rechaje", addr: "Adrès paj sa a: tape yon lòt, oswa mo pou chèche, epi peze Antre",
+          copy: "Kopye lyen an", copied: "Lyen an kopye", out: "Louvri l nan navigatè w", fold: "Pliye ba Clavis la", open: "Ba Clavis la" }
+  };
+  var W = WORDS[LANG] || WORDS.en;
+  var NS = "http://www.w3.org/2000/svg";
+  var D = document, host = D.createElement("div"), root, bar, addr, folded = false;
+  try { folded = sessionStorage.getItem("clavis-bar-folded") === "1"; } catch (e) {}
+  function night() { try { return !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return false; } }
+  function colours() {
+    return night()
+      ? { face: "rgba(31,24,37,0.96)", edge: "rgba(212,189,226,0.24)", ink: "#d4bde2", ink2: "#b9a6c6", hover: "rgba(212,189,226,0.14)",
+          well: "rgba(255,255,255,0.07)", seal: "#d4bde2", sealInk: "#1f1825",
+          shadow: "inset 0 1px 0 rgba(255,255,255,0.07), 0 2px 6px rgba(0,0,0,0.45), 0 12px 28px rgba(0,0,0,0.5)" }
+      : { face: "rgba(251,250,245,0.97)", edge: "rgba(97,56,106,0.18)", ink: "#61386a", ink2: "#7d6684", hover: "rgba(97,56,106,0.10)",
+          well: "rgba(97,56,106,0.06)", seal: "#61386a", sealInk: "#fbfaf5",
+          shadow: "inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 6px rgba(74,44,62,0.14), 0 12px 28px rgba(74,44,62,0.2)" };
+  }
+  function css(el, o) { for (var k in o) { try { el.style[k] = o[k]; } catch (e) {} } return el; }
+  function icon(d, size) {
+    var s = D.createElementNS(NS, "svg"), p = D.createElementNS(NS, "path");
+    s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("width", String(size || 18)); s.setAttribute("height", String(size || 18));
+    s.setAttribute("fill", "none"); s.setAttribute("stroke", "currentColor"); s.setAttribute("stroke-width", "1.9");
+    s.setAttribute("stroke-linecap", "round"); s.setAttribute("stroke-linejoin", "round"); s.setAttribute("aria-hidden", "true");
+    p.setAttribute("d", d); s.appendChild(p); return s;
+  }
+  var C = colours();
+  function key(d, label, fn) {
+    var b = D.createElement("button");
+    b.type = "button"; b.title = label; b.setAttribute("aria-label", label);
+    css(b, { display: "inline-flex", alignItems: "center", justifyContent: "center", width: "34px", height: "34px", margin: "0", padding: "0",
+             border: "0", borderRadius: "999px", background: "transparent", color: C.ink, cursor: "pointer", flex: "none",
+             transition: "background-color .15s ease, transform .15s ease" });
+    b.appendChild(icon(d));
+    b.addEventListener("mouseenter", function () { b.style.background = C.hover; });
+    b.addEventListener("mouseleave", function () { b.style.background = "transparent"; b.style.transform = "none"; });
+    b.addEventListener("mousedown", function () { b.style.transform = "translateY(1px)"; });
+    b.addEventListener("mouseup", function () { b.style.transform = "none"; });
+    b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); fn(b); });
+    return b;
+  }
+  function shortAddress() {
+    var h = location.hostname.replace(/^www\./, "");
+    return h || location.href;
+  }
+  function go(v) {
+    v = String(v || "").trim(); if (!v) return;
+    if (/^https?:\/\//i.test(v)) { location.assign(v); return; }
+    if (!/\s/.test(v) && /^[^\s\/]+\.[a-z]{2,}(\/|$|:|\?)/i.test(v)) { location.assign("https://" + v); return; }
+    location.assign("https://duckduckgo.com/?q=" + encodeURIComponent(v));
+  }
+  function copy(b) {
+    var u = location.href, done = function () { flash(b, W.copied); };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(u).then(done, function () { old(); }); return; } } catch (e) {}
+    old();
+    function old() { try { var t = D.createElement("textarea"); t.value = u; css(t, { position: "fixed", opacity: "0", left: "-9999px" });
+      root.appendChild(t); t.select(); D.execCommand("copy"); t.remove(); done(); } catch (e) {} }
+  }
+  function flash(b, text) {
+    if (!addr) return; var was = addr.textContent; addr.textContent = text; addr.style.color = C.ink;
+    setTimeout(function () { if (addr && addr.textContent === text) addr.textContent = was; }, 1400);
+  }
+  function edit() {
+    var f = D.createElement("input");
+    f.type = "text"; f.value = location.href; f.setAttribute("aria-label", W.addr); f.spellcheck = false;
+    css(f, { width: "100%", boxSizing: "border-box", height: "30px", padding: "0 12px", border: "1px solid " + C.edge, borderRadius: "999px",
+             background: C.well, color: C.ink, font: "500 13px -apple-system, 'Segoe UI', system-ui, sans-serif", outline: "none" });
+    addr.textContent = ""; addr.appendChild(f); f.focus(); f.select();
+    f.addEventListener("keydown", function (e) {
+      e.stopPropagation();
+      if (e.key === "Enter") { e.preventDefault(); go(f.value); }
+      else if (e.key === "Escape") { e.preventDefault(); paint(); }
+    });
+    f.addEventListener("blur", function () { setTimeout(paint, 120); });
+  }
+  function paint() {
+    C = colours();
+    if (!root) return;
+    while (root.firstChild) root.removeChild(root.firstChild);
+    bar = D.createElement("div");
+    bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", W.open);
+    css(bar, { display: "flex", alignItems: "center", gap: "2px", padding: "4px", borderRadius: "999px", background: C.face,
+               border: "1px solid " + C.edge, boxShadow: C.shadow, color: C.ink, boxSizing: "border-box",
+               font: "500 13px/1 -apple-system, 'Segoe UI', system-ui, sans-serif", backdropFilter: "saturate(160%) blur(12px)",
+               webkitBackdropFilter: "saturate(160%) blur(12px)", maxWidth: "min(720px, calc(100vw - 24px))" });
+    var seal = D.createElement("button");
+    seal.type = "button"; seal.title = folded ? W.open : W.fold; seal.setAttribute("aria-label", seal.title);
+    seal.setAttribute("aria-expanded", folded ? "false" : "true");
+    css(seal, { display: "inline-flex", alignItems: "center", justifyContent: "center", width: "30px", height: "30px", margin: "0 2px",
+                padding: "0", border: "0", borderRadius: "999px", background: C.seal, color: C.sealInk, cursor: "pointer", flex: "none",
+                boxShadow: "inset 0 1px 0 rgba(255,255,255,0.22), 0 1px 2px rgba(0,0,0,0.25)" });
+    seal.appendChild(icon("M12 3.2a8.8 8.8 0 1 0 0 17.6a8.8 8.8 0 1 0 0-17.6zM12 7.4a4.6 4.6 0 1 0 0 9.2a4.6 4.6 0 1 0 0-9.2zM12 1.6v3.2M12 19.2v3.2M1.6 12h3.2M19.2 12h3.2", 17));
+    seal.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); folded = !folded;
+      try { sessionStorage.setItem("clavis-bar-folded", folded ? "1" : "0"); } catch (x) {} paint(); });
+    bar.appendChild(seal);
+    if (!folded) {
+      bar.appendChild(key("M14.5 5.5 8 12l6.5 6.5", W.back, function () { history.back(); }));
+      bar.appendChild(key("M9.5 5.5 16 12l-6.5 6.5", W.fwd, function () { history.forward(); }));
+      bar.appendChild(key("M19.2 12a7.2 7.2 0 1 1-2.1-5.1M19.4 4.6v4.2h-4.2", W.reload, function () { location.reload(); }));
+      addr = D.createElement("div");
+      addr.setAttribute("role", "button"); addr.tabIndex = 0; addr.title = W.addr; addr.textContent = shortAddress();
+      css(addr, { flex: "1 1 auto", minWidth: "120px", maxWidth: "360px", height: "30px", lineHeight: "30px", padding: "0 14px", margin: "0 4px",
+                  borderRadius: "999px", background: C.well, color: C.ink2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
+                  cursor: "text", boxSizing: "border-box", textAlign: "center" });
+      addr.addEventListener("click", function (e) { e.stopPropagation(); if (!addr.querySelector("input")) edit(); });
+      addr.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); edit(); } });
+      bar.appendChild(addr);
+      bar.appendChild(key("M10 14a4.5 4.5 0 0 0 6.4 0l2.6-2.6a4.5 4.5 0 0 0-6.4-6.4l-1.1 1.1M14 10a4.5 4.5 0 0 0-6.4 0L5 12.6a4.5 4.5 0 0 0 6.4 6.4l1.1-1.1", W.copy, copy));
+      bar.appendChild(key("M14 4.5h5.5V10M19.5 4.5 11 13M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10", W.out,
+                          function () { window.open(location.href, "_blank", "noopener"); }));
+    } else { addr = null; }
+    root.appendChild(bar);
+  }
+  host.id = "clavis-browser-bar";
+  css(host, { position: "fixed", left: "50%", bottom: "14px", transform: "translateX(-50%)", zIndex: "2147483647", margin: "0", padding: "0",
+              border: "0", background: "transparent", display: "block", width: "auto", height: "auto", pointerEvents: "auto" });
+  root = host.attachShadow ? host.attachShadow({ mode: "open" }) : host;
+  paint();
+  (D.documentElement || D.body).appendChild(host);
+  /* a link that asks for a new window opens here, so a page never sends you out of Clavis */
+  D.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var t = (a.getAttribute("target") || "").toLowerCase();
+    if (!t || t === "_self" || t === "_parent" || t === "_top" || a.hasAttribute("download")) return;
+    var u = a.href || "";
+    if (!/^https?:\/\//i.test(u)) return;
+    e.preventDefault(); location.assign(u);
+  }, true);
+  D.addEventListener("keydown", function (e) {
+    var mod = e.metaKey || e.ctrlKey, k = (e.key || "").toLowerCase();
+    if ((mod && k === "[") || (e.altKey && k === "arrowleft")) { e.preventDefault(); history.back(); }
+    else if ((mod && k === "]") || (e.altKey && k === "arrowright")) { e.preventDefault(); history.forward(); }
+    else if (mod && k === "l") { e.preventDefault(); if (folded) { folded = false; paint(); } if (addr) edit(); }
+    else if (mod && k === "r") { e.preventDefault(); location.reload(); }
+  }, true);
+  try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paint); } catch (e) {}
+  window.__clavisBar = { paint: paint, host: host };
+})();
+"""
+
+
+def browse(url, lang="en"):
+    """A page opens in Clavis's own browser window (her words, 28 November 2026); the computer's browser if that cannot be."""
+    url = str(url or "")
+    if not (url.startswith("https://") or url.startswith("http://")) or len(url) > 8192:
+        return False
+    BROWSER["lang"] = lang if lang in ("en", "fr", "ht") else "en"
+    try:
+        import webview
+    except Exception:
+        log_problem("browse: no web view here; the computer's browser opens the page")
+        return open_url(url)
+    w = BROWSER.get("window")
+    if w is not None:
+        try:
+            w.load_url(url)
+            for step in ("restore", "show"):
+                try:
+                    getattr(w, step)()
+                except Exception:
+                    pass
+            return True
+        except Exception:
+            log_problem("browse: the open window did not take the page; a new one opens")
+            BROWSER["window"] = None
+    try:
+        width, height = last_window_size()
+        w = webview.create_window(WINDOW_TITLE, url, width=max(900, width - 60), height=max(640, height - 40),
+                                  min_size=(MIN_WIDTH, MIN_HEIGHT), background_color=BACKGROUND, text_select=True)
+    except Exception:
+        log_problem("browse: the window could not be made; the computer's browser opens the page", sys.exc_info())
+        return open_url(url)
+    BROWSER["window"] = w
+
+    def loaded():
+        try:
+            w.evaluate_js(BAR_JS.replace("__CLAVIS_LANG__", BROWSER.get("lang", "en")))
+        except Exception:
+            log_problem("browse: the bar was not drawn on this page")
+        try:
+            t = " ".join(str(w.evaluate_js("document.title") or "").split())[:120]
+            w.set_title(("%s · %s" % (t, WINDOW_TITLE)) if t else WINDOW_TITLE)
+        except Exception:
+            pass
+
+    def closed():
+        if BROWSER.get("window") is w:
+            BROWSER["window"] = None
+
+    try:
+        w.events.loaded += loaded
+        w.events.closed += closed
+    except Exception:
+        log_problem("browse: the window's events")
+    return True
 
 
 # ---------------------------------------------------------------- the clipboard, for the page's right-press menu
@@ -457,6 +679,10 @@ class Api:
 
     def open_url(self, url):
         return open_url(url)
+
+    def browse(self, url, lang="en"):
+        """build 139: a page opens in Clavis's own browser window (browse, above)."""
+        return browse(url, lang)
 
     def read_clipboard(self):
         """The right-press menu's Paste reads the computer's clipboard through the app."""

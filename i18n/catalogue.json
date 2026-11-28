@@ -1820,6 +1820,15 @@
 "ht": "Remete dosye Akèy “"
 },
 {
+"en": "browser safari edge chrome pages links window",
+"fr": "navigateur safari edge chrome pages liens fenêtre",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "navigatè safari edge chrome paj lyen fenèt"
+},
+{
 "en": "Browsers may clear a site’s storage when space is short, unless asked not to.",
 "fr": "Les navigateurs peuvent vider le stockage d’un site quand l’espace manque, sauf si on le leur demande.",
 "where": [
@@ -5113,6 +5122,24 @@
 "kind": "panel"
 },
 {
+"en": "In Clavis",
+"fr": "Dans Clavis",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Nan Clavis"
+},
+{
+"en": "In Clavis, a result’s page opens in Clavis’s own browser, with back, forward, reload, its address, Copy link and a way out to your browser. In your browser, it opens in Safari, Edge, Chrome or the device’s own.",
+"fr": "Dans Clavis, la page d’un résultat s’ouvre dans le navigateur de Clavis, avec retour, avance, actualiser, son adresse, Copier le lien et un chemin vers votre navigateur. Dans votre navigateur, elle s’ouvre dans Safari, Edge, Chrome ou celui de l’appareil.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Nan Clavis, paj yon rezilta louvri nan navigatè Clavis la, ak retou, avanse, rechaje, adrès li, Kopye lyen an ak yon chemen pou ale nan navigatè w. Nan navigatè w, li louvri nan Safari, Edge, Chrome oswa pa aparèy la."
+},
+{
 "en": "In Scholarly, Cite gives the reference in APA, MLA, Chicago, Harvard, IEEE and more, made by the same engine and styles as Inkwell, and exports BibTeX and RIS for Fontes.",
 "fr": "En mode Savant, Citer donne la référence en APA, MLA, Chicago, Harvard, IEEE et d’autres, faite par le même moteur et les mêmes styles qu’Inkwell, et exporte BibTeX et RIS pour Fontes.",
 "where": [
@@ -5200,6 +5227,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "In your browser",
+"fr": "Dans votre navigateur",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Nan navigatè w"
 },
 {
 "en": "in your library",
@@ -7893,6 +7929,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Pages you open",
+"fr": "Pages que vous ouvrez",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Paj ou louvri"
 },
 {
 "en": "pages, papers, books and files you can search with no connection",

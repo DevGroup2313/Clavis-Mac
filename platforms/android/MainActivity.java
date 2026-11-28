@@ -24,14 +24,28 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import java.io.OutputStream;
+import android.content.res.Configuration;
+import android.text.TextUtils;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import androidx.webkit.WebViewAssetLoader;
 import androidx.webkit.WebViewClientCompat;
 
 /* @@NAME@@ for Fire tablet and Android, made the way Carpe Diem's tablet app is: one web view holding the page the app
    carries (assets/@@FILE@@.html), served from the app itself at a fixed secure address
    (https://appassets.androidplatform.net), so the library you keep persists on the tablet and the online sources
-   answer as they do in a browser. Other sites open in the tablet's browser, never inside the app. Saving a file
-   (BibTeX, RIS, the library) asks where to put it. */
+   answer as they do in a browser. Saving a file (BibTeX, RIS, the library) asks where to put it.
+   Build 139, her words (28 November 2026): "I want Clavis to have its own browser, please build one for the app. I don't like being
+   redirected to safari to view the results of my searches." Other sites open in Clavis's own browser, a view of its own over the
+   app with its toolbar (close, back, forward, reload, the page's title, share, the tablet's browser); the tablet's Back goes back a
+   page in it, then closes it. Display's "Pages you open" sends them to the tablet's browser instead. The page in it is given
+   nothing of the app: no bridge, no files. */
 public class MainActivity extends Activity {
     private static final String HOME = "appassets.androidplatform.net";
     private WebView web;
@@ -41,6 +55,13 @@ public class MainActivity extends Activity {
     private static final int FILE_CHOOSER_REQUEST = 4711;
     private static final int SAVE_FILE_REQUEST = 4712;
     private String pendingSaveB64;
+    private FrameLayout root;
+    private LinearLayout browserBox;
+    private WebView browserWeb;
+    private TextView browserTitle;
+    private Button browserBack, browserFwd;
+    private boolean pagesInside = true;
+    private String browserLang = "en";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -104,18 +125,189 @@ public class MainActivity extends Activity {
                 return loader.shouldInterceptRequest(request.getUrl());
             }
 
-            /* a link to another site goes to the tablet's browser; the app's own pages stay here */
+            /* a link to another site opens in Clavis's own browser (build 139), or the tablet's if Display says so; the app's own
+               pages stay here */
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri u = request.getUrl();
                 if (u != null && HOME.equals(u.getHost())) return false;
-                openOutside(u);
+                if (pagesInside && isWeb(u)) openBrowser(u.toString());
+                else openOutside(u);
                 return true;
             }
         });
         if (savedInstanceState != null) web.restoreState(savedInstanceState);
         else web.loadUrl("https://" + HOME + "/assets/@@FILE@@.html");
-        setContentView(web);
+        root = new FrameLayout(this);
+        root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        setContentView(root);
+    }
+
+    /* ------------------------------------------------ Clavis's own browser (build 139) */
+
+    private static boolean isWeb(Uri u) {
+        if (u == null) return false;
+        String sc = u.getScheme();
+        return sc != null && (sc.equals("https") || sc.equals("http"));
+    }
+
+    private int dp(int v) {
+        return Math.round(v * getResources().getDisplayMetrics().density);
+    }
+
+    private boolean night() {
+        int m = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+        return m == Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    private String words(String en, String fr, String ht) {
+        return "fr".equals(browserLang) ? fr : "ht".equals(browserLang) ? ht : en;
+    }
+
+    private Button browserKey(String glyph, String label, int ink, View.OnClickListener l) {
+        Button b = new Button(this);
+        b.setText(glyph);
+        b.setContentDescription(label);
+        b.setTextColor(ink);
+        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+        b.setAllCaps(false);
+        b.setBackgroundColor(Color.TRANSPARENT);
+        b.setMinWidth(dp(44));
+        b.setMinimumWidth(dp(44));
+        b.setMinHeight(dp(44));
+        b.setMinimumHeight(dp(44));
+        b.setPadding(dp(8), 0, dp(8), 0);
+        b.setOnClickListener(l);
+        return b;
+    }
+
+    private void buildBrowser() {
+        boolean n = night();
+        int face = Color.parseColor(n ? "#1f1825" : "#fbfaf5");
+        int ink = Color.parseColor(n ? "#d4bde2" : "#61386a");
+        int rule = Color.parseColor(n ? "#3a2f42" : "#e6dde7");
+        browserBox = new LinearLayout(this);
+        browserBox.setOrientation(LinearLayout.VERTICAL);
+        browserBox.setBackgroundColor(face);
+        browserBox.setClickable(true);
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setPadding(dp(4), dp(2), dp(4), dp(2));
+        bar.setBackgroundColor(face);
+        bar.addView(browserKey("\u2715", words("Close", "Fermer", "Fèmen"), ink, new View.OnClickListener() {
+            @Override public void onClick(View v) { closeBrowser(); }
+        }));
+        browserBack = browserKey("\u2039", words("Back", "Retour", "Retou"), ink, new View.OnClickListener() {
+            @Override public void onClick(View v) { if (browserWeb != null && browserWeb.canGoBack()) browserWeb.goBack(); }
+        });
+        browserFwd = browserKey("\u203A", words("Forward", "Avancer", "Avanse"), ink, new View.OnClickListener() {
+            @Override public void onClick(View v) { if (browserWeb != null && browserWeb.canGoForward()) browserWeb.goForward(); }
+        });
+        bar.addView(browserBack);
+        bar.addView(browserFwd);
+        bar.addView(browserKey("\u21BB", words("Reload", "Actualiser", "Rechaje"), ink, new View.OnClickListener() {
+            @Override public void onClick(View v) { if (browserWeb != null) browserWeb.reload(); }
+        }));
+        browserTitle = new TextView(this);
+        browserTitle.setSingleLine(true);
+        browserTitle.setEllipsize(TextUtils.TruncateAt.END);
+        browserTitle.setTextColor(ink);
+        browserTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        browserTitle.setTypeface(android.graphics.Typeface.SERIF);
+        browserTitle.setGravity(Gravity.CENTER);
+        browserTitle.setPadding(dp(6), 0, dp(6), 0);
+        bar.addView(browserTitle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        bar.addView(browserKey("\u2934", words("Share", "Partager", "Pataje"), ink, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (browserWeb == null || browserWeb.getUrl() == null) return;
+                try {
+                    Intent send = new Intent(Intent.ACTION_SEND);
+                    send.setType("text/plain");
+                    send.putExtra(Intent.EXTRA_TEXT, browserWeb.getUrl());
+                    startActivity(Intent.createChooser(send, words("Share", "Partager", "Pataje")));
+                } catch (Exception ignored) {
+                }
+            }
+        }));
+        bar.addView(browserKey("\u2197", words("Open in your browser", "Ouvrir dans votre navigateur", "Louvri l nan navigatè w"), ink,
+                new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (browserWeb != null && browserWeb.getUrl() != null) openOutside(Uri.parse(browserWeb.getUrl()));
+            }
+        }));
+        View line = new View(this);
+        line.setBackgroundColor(rule);
+        browserWeb = new WebView(this);
+        WebSettings s = browserWeb.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setAllowFileAccess(false);
+        s.setSupportMultipleWindows(false);
+        s.setBuiltInZoomControls(true);
+        s.setDisplayZoomControls(false);
+        s.setLoadWithOverviewMode(true);
+        s.setUseWideViewPort(true);
+        browserWeb.setBackgroundColor(Color.WHITE);
+        browserWeb.setWebViewClient(new WebViewClientCompat() {
+            /* a page's links stay in Clavis's browser; mail and other kinds go to the tablet */
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                Uri u = request.getUrl();
+                if (isWeb(u)) return false;
+                openOutside(u);
+                return true;
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                paintBrowserBar();
+            }
+        });
+        browserWeb.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onReceivedTitle(WebView view, String title) {
+                paintBrowserBar();
+            }
+        });
+        browserBox.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        browserBox.addView(line, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, dp(1) / 2)));
+        browserBox.addView(browserWeb, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        root.addView(browserBox, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+
+    private void paintBrowserBar() {
+        if (browserWeb == null || browserTitle == null) return;
+        String t = browserWeb.getTitle(), u = browserWeb.getUrl(), host = "";
+        try { if (u != null) host = Uri.parse(u).getHost(); } catch (Exception ignored) { }
+        browserTitle.setText(t != null && t.length() > 0 && !t.equals(u) ? t : (host == null ? "" : host));
+        boolean b = browserWeb.canGoBack(), f = browserWeb.canGoForward();
+        browserBack.setEnabled(b);
+        browserBack.setAlpha(b ? 1f : 0.35f);
+        browserFwd.setEnabled(f);
+        browserFwd.setAlpha(f ? 1f : 0.35f);
+    }
+
+    private void openBrowser(String url) {
+        if (root == null) return;
+        if (browserBox == null) buildBrowser();
+        browserBox.setVisibility(View.VISIBLE);
+        browserBox.bringToFront();
+        browserWeb.loadUrl(url);
+        paintBrowserBar();
+    }
+
+    private void closeBrowser() {
+        if (browserBox == null) return;
+        root.removeView(browserBox);
+        try {
+            browserWeb.stopLoading();
+            browserWeb.destroy();
+        } catch (Exception ignored) {
+        }
+        browserBox = null;
+        browserWeb = null;
+        browserTitle = null;
     }
 
     private void openOutside(Uri u) {
@@ -155,6 +347,26 @@ public class MainActivity extends Activity {
                 }
             });
             return true;
+        }
+
+        /* build 139: a page opens in Clavis's own browser (above) */
+        @JavascriptInterface
+        public boolean browse(final String url, final String lang) {
+            final Uri u = Uri.parse(url == null ? "" : url);
+            if (!isWeb(u)) return false;
+            runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    browserLang = "fr".equals(lang) || "ht".equals(lang) ? lang : "en";
+                    openBrowser(u.toString());
+                }
+            });
+            return true;
+        }
+
+        /* Display's "Pages you open": in Clavis, or in the tablet's browser */
+        @JavascriptInterface
+        public void pages(final String mode) {
+            pagesInside = !"outside".equals(mode);
         }
 
         @JavascriptInterface
@@ -262,9 +474,15 @@ public class MainActivity extends Activity {
         if (web != null) web.saveState(out);
     }
 
-    /* Back goes back a page inside the app (the search's own Back), and leaves only from the first page */
+    /* Back goes back a page inside the app (the search's own Back), and leaves only from the first page; in Clavis's browser it
+       goes back a page there, then closes it (build 139) */
     @Override
     public void onBackPressed() {
+        if (browserBox != null && browserWeb != null) {
+            if (browserWeb.canGoBack()) browserWeb.goBack();
+            else closeBrowser();
+            return;
+        }
         if (web != null && web.canGoBack()) web.goBack();
         else super.onBackPressed();
     }

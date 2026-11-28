@@ -292,6 +292,13 @@ UI.settings=function(room){var S=LV.S,body=h("div"),rooms=h("div.seg",{role:"tab
       opt("⚠",T("Start again","Tout recommencer"),function(){var k=UI.key(T("Erase everything on this device","Tout effacer sur cet appareil"),function(){if(k.dataset.sure!=="1"){k.dataset.sure="1";k.textContent=T("Erase everything? Press again","Tout effacer ? Appuyez encore");return;}
         Promise.all(["items","cache","history","later","meta"].map(function(s){return LV.db.clear(s);})).then(function(){try{localStorage.removeItem("clavis_settings");}catch(e){}location.reload();});},"small ghost");return k;},
         T("Your library, history and settings are erased. Export first if you want to keep anything.","Votre bibliothèque, votre historique et vos réglages sont effacés. Exportez d’abord si vous voulez garder quelque chose."),"reset erase delete")]}};
+  /* build 139: Clavis's own browser, or the device's (her words, 28 November 2026: "I want Clavis to have its own browser") */
+  if(LV.browser())R.search.opts.unshift(opt("🖥",T("Pages you open","Pages que vous ouvrez","Paj ou louvri"),seg("pages",[["clavis",T("In Clavis","Dans Clavis","Nan Clavis")],
+      ["outside",T("In your browser","Dans votre navigateur","Nan navigatè w")]]),
+    T("In Clavis, a result’s page opens in Clavis’s own browser, with back, forward, reload, its address, Copy link and a way out to your browser. In your browser, it opens in Safari, Edge, Chrome or the device’s own.",
+      "Dans Clavis, la page d’un résultat s’ouvre dans le navigateur de Clavis, avec retour, avance, actualiser, son adresse, Copier le lien et un chemin vers votre navigateur. Dans votre navigateur, elle s’ouvre dans Safari, Edge, Chrome ou celui de l’appareil.",
+      "Nan Clavis, paj yon rezilta louvri nan navigatè Clavis la, ak retou, avanse, rechaje, adrès li, Kopye lyen an ak yon chemen pou ale nan navigatè w. Nan navigatè w, li louvri nan Safari, Edge, Chrome oswa pa aparèy la."),
+    T("browser safari edge chrome pages links window","navigateur safari edge chrome pages liens fenêtre","navigatè safari edge chrome paj lyen fenèt")));
   /* build 133: your university library, as Google Scholar's library links: "Find it @ Oxford" on every paper, or another library's */
   R.search.opts.splice(1,0,opt("🏛",T("Your university library","Votre bibliothèque universitaire","Bibliyotèk inivèsite w"),function(){var box=h("div",{style:{display:"grid",gap:".45rem"}});
       function draw(){LV.clear(box);var cur=S.libLink||"";

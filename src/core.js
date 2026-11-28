@@ -83,8 +83,25 @@ LV.copy=function(text){var done=function(){LV.toast(T("Copied.","Copié."));};
    the family's bridge name); in a browser, by a download */
 LV.shell=function(){try{if(window.pywebview&&window.pywebview.api&&window.pywebview.api.save_file)return "desktop";if(window.CarpeNative&&window.CarpeNative.saveFile)return "mobile";}catch(e){}return "";};
 function b64utf8(text){var bytes=new TextEncoder().encode(String(text)),bin="";for(var i=0;i<bytes.length;i+=32768)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));return btoa(bin);}
-LV.openUrl=function(u){u=LV.safeUrl(u);if(!u)return;try{if(window.pywebview&&window.pywebview.api&&window.pywebview.api.open_url){window.pywebview.api.open_url(u);return;}
+/* build 139, her words (28 November 2026): "I want Clavis to have its own browser, please build one for the app. I don't like being
+   redirected to safari to view the results of my searches." Inside the apps a page opens in Clavis's own browser: on the Mac and
+   Windows a window of Clavis's own with its bar (back, forward, reload, the address, copy, the device's browser), on the iPhone, iPad
+   and tablet a view of its own with its toolbar. Display's "Pages you open" can send them to the device's browser instead. In a web
+   browser a page opens in a new tab, as before: the browser is already there. */
+LV.browser=function(){try{if(window.pywebview&&window.pywebview.api&&window.pywebview.api.browse)return "desktop";if(window.CarpeNative&&window.CarpeNative.browse)return "mobile";}catch(e){}return "";};
+LV.browse=function(u){u=LV.safeUrl(u);if(!u)return false;try{
+    if(window.pywebview&&window.pywebview.api&&window.pywebview.api.browse){window.pywebview.api.browse(u,LV.lang());return true;}
+    if(window.CarpeNative&&window.CarpeNative.browse)return window.CarpeNative.browse(u,LV.lang())!==false;}catch(e){}return false;};
+LV.openUrl=function(u){u=LV.safeUrl(u);if(!u)return;if(LV.S.pages!=="outside"&&LV.browse(u))return;
+  try{if(window.pywebview&&window.pywebview.api&&window.pywebview.api.open_url){window.pywebview.api.open_url(u);return;}
   if(window.CarpeNative&&window.CarpeNative.openUrl){window.CarpeNative.openUrl(u);return;}}catch(e){}window.open(u,"_blank","noopener");};
+/* every link to another site, wherever Clavis draws it (a result, a source, a map, a fare), goes the same way inside the apps; a link
+   opened on purpose elsewhere (with a modifier key, or a middle press) is left to the device */
+document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a||!LV.browser())return;var href=a.getAttribute("href")||"";
+  if(!/^https?:\/\//i.test(href)||a.hasAttribute("download"))return;e.preventDefault();LV.openUrl(href);},true);
+/* the apps' own fallback for a page that leaves without a link (a script's window.open) follows the same choice */
+LV.tellPages=function(){try{if(window.CarpeNative&&window.CarpeNative.pages)window.CarpeNative.pages(LV.S.pages==="outside"?"outside":"clavis");}catch(e){}};
 /* build 130: a file made of bytes (a Word, Excel, PowerPoint or PDF file from Tabula, Abacus, Imago or Scriba) goes out the same way */
 LV.downloadBytes=function(name,mime,bytes){var u8=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes||[]),sh=LV.shell();mime=mime||"application/octet-stream";
   if(sh){try{var s="",CH=0x8000;for(var i=0;i<u8.length;i+=CH)s+=String.fromCharCode.apply(null,u8.subarray(i,i+CH));var b64=btoa(s);
@@ -125,7 +142,7 @@ LV.hl=function(text,words,max){text=String(text||"");if(max)text=LV.trunc(text,m
 var SKEY="clavis_settings";
 LV.DEFAULTS={libLink:"",libLinkUrl:"",libLinkName:"",lang:(function(l){l=(l||"en").slice(0,2);return l==="fr"||l==="ht"?l:"en";})(navigator.language),dress:"auto",depth:"raised",text:"m",gap:"normal",font:"family",motion:"full",
   links:"plain",snippets:"full",thumbs:true,calmResults:false,perPage:10,ruler:false,
-  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",seal:"instrument",tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,bar:"simple",
+  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",seal:"instrument",tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,bar:"simple",
   wikiLang:"auto",safe:true,seSite:"stackoverflow",marginaliaKey:"",openalexKey:"",mailto:"",
   tabs:["all","web","images","books","places"],
   src:{marginalia:true,wikipedia:true,ddg:true,wikidata:true,openlibrary:true,archive:true,stackexchange:true,hn:true,github:true,commons:true,openverse:true,osm:true,gdelt:true,wiktionary:true,
@@ -155,6 +172,8 @@ LV.wikiLang=function(){var w=LV.S.wikiLang;return w&&w!=="auto"?w:LV.lang()==="h
 /* events, kept small */
 var subs={};LV.on=function(ev,f){(subs[ev]=subs[ev]||[]).push(f);};
 LV.emit=function(ev,a){(subs[ev]||[]).forEach(function(f){try{f(a);}catch(e){console.error(e);if(LV.err)LV.err(e,"on "+ev);}});};
+/* build 139: the apps hear the "Pages you open" choice whenever it changes (Display, the Author Studio's import, a reset) */
+LV.on("settings",function(k){if(k==="pages")LV.tellPages();});
 /* build 131: what went wrong, kept for the Author Studio's Troubleshoot (src/studio.js): the last fifty script errors, on this device only
    (sealed with the rest when the sign-in is on), each with when, where and the first lines of its trace; a picture that did not load or a
    search a person stopped is not an error */

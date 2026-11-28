@@ -538,6 +538,34 @@ STATE
   for my word). The committee demonstration is sealed with my access code and stays at 1090.
   NEXT: Clavis's own browser; a translator (no AI); the gap with Google; the Author Studios' makeover in Ingenium and Carpe Diem; the
   Desk's apps; the logo.
+  (Build 139 below answers the first.)
+- Build 139 (28 November), my words (28 November): "I want Clavis to have its own browser, please build one for the app. I don't like
+  being redirected to safari to view the results of my searches." CLAVIS'S OWN BROWSER, in every app; the rule "other sites open in
+  the device's browser, never inside the app" is mine no longer:
+  - The page (src/core.js LV.browse, LV.openUrl; one listener for every link to another site Clavis draws): inside the apps a page
+    goes to Clavis's own browser, with Clavis's language; a link opened on purpose elsewhere (Ctrl or Cmd, a middle press) is left to
+    the device. Display, Search: "Pages you open", In Clavis (the default) or In your browser; the apps hear the choice as Clavis
+    starts and whenever it changes. In a web browser a page opens in a new tab, as before, and Display offers no choice there.
+  - Mac and Windows (platforms/desktop/app.py: browse, BAR_JS): one window of Clavis's own serves every page and comes forward with
+    each; the computer's own web view, as Clavis's window is; Clavis's bar at the foot of each page, a capsule in Wisteria by day and
+    aubergine by night: its seal (folds it, kept while the window lives), back, forward, reload, the address (press to edit: an
+    address, or words, which search DuckDuckGo), Copy link, and Open in your browser; Ctrl or Cmd with [ ], Alt with the arrows, L
+    and R. A link asking for a new window opens in this one. The bar is made with DOM calls alone in a shadow root, so a site's
+    Content Security Policy and Trusted Types cannot keep it out. The page in the window is given nothing of the app (no bridge, no
+    files, no clipboard). The window's title is the page's, then Clavis.
+  - Fire tablet (platforms/android/MainActivity.java): a view of Clavis's own over the app: close, back, forward, reload, the page's
+    title, Share, the tablet's browser; Clavis's paper and Wisteria (aubergine and lilac by night); pinch to zoom; Back goes back a
+    page, then closes it; links stay in it, mail goes to its app.
+  - iPhone and iPad (platforms/ios/DeskView.swift, BrowserViewController): presented over the app: Done, back, forward, reload, the
+    page's title in Georgia, Share, Safari; a fine Wisteria line that fills as the page loads; the swipe back and forward; alerts and
+    confirms answered; links stay in it.
+  Tests: t_browser 38/38 (new: the page in a web browser, in the Mac and Windows app and on the iPhone, iPad and tablet, with the
+  bridges stood in for; the Mac's and Windows's bar drawn into pages as the app draws it, a site with the strictest CSP and Trusted
+  Types among them), t_studio 99/99, t_smoke 185/185, t_nav 13/13, t_auto 15/15, t_schedae 24/24, t_scholar 22/22, t_fontes 17/17,
+  t_desk 29/29, t_lock 42/42, t_lang all passed. The tablet's Java and the iPhone's Swift are compiled by GitHub's builds (no Android
+  SDK or Swift here); the Mac's and Windows's Python compiles here, and their builds start the app.
+  NEXT: a translator in Clavis (no AI); the gap with Google; the Author Studios' makeover in Ingenium and Carpe Diem; the Desk's apps;
+  the logo.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -577,8 +605,9 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_scholar.js http://127.0.0.1:8151/clavis.html OUT_DIR (Scholar's operators and Find it @ Oxford)
   node tests/t_nav.js http://127.0.0.1:8151/clavis.html OUT_DIR (a way back from every page)
   node tests/t_schedae.js http://127.0.0.1:8151/clavis.html OUT_DIR (Schedae: the papers, the menu, the notes list)
+  node tests/t_browser.js http://127.0.0.1:8151/clavis.html OUT_DIR (Clavis's own browser: the page, and the Mac's and Windows's bar)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 138.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 139.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
