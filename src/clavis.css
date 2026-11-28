@@ -2928,3 +2928,22 @@ html[data-dress] .sheet.mn-sheet .key.cv-gem.cv-dock{padding:0 9px}
 /* the Menu ends where its contents end, a card on the page (it scrolls inside itself on a short screen) */
 .sheet.mn-sheet{bottom:auto;max-height:calc(100vh - 1.5rem);max-height:calc(100dvh - 1.5rem)}
 .sheet.mn-sheet .sb{flex:0 1 auto;min-height:0}
+
+/* ============ build 144: the gap with Google, second part ============ */
+/* the news by when */
+.when{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:.5rem 0 .1rem}
+.when .seg .key{min-height:1.6rem;padding:.12rem .75rem;font-size:.78rem}
+/* related searches, at the foot of the first page */
+.related{margin:1.1rem 0 .4rem}
+.related .bh h2{font-family:var(--serif);font-size:1.12rem;margin:0 0 .45rem}
+.relchips{display:flex;flex-wrap:wrap;gap:.4rem}
+.relchips .key{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* a suggestion from Wikipedia says so, quietly */
+.suggest li[data-from="wiki"] small{color:#7d4f86}
+html[data-dress="night"] .suggest li[data-from="wiki"] small{color:#c3a6d6}
+/* the calculator: the sum above, the answer large, the keys in a grid of four */
+.fx-calc{outline:none}
+.fx-calcin{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;color:var(--ink-3);min-height:1.3rem;text-align:right;overflow-wrap:anywhere}
+.fx-calcout{text-align:right}
+.fx-pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;margin-top:.55rem;max-width:22rem;margin-left:auto}
+.fx-pad .key.fx-ck{min-height:2.3rem;font-size:1rem;justify-content:center}

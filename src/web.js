@@ -94,12 +94,12 @@ def("osm",{name:"OpenStreetMap",about:["The free map of the world, drawn by the 
         vet:{label:T("Map","Carte"),trust:"medium"}});})};});}});
 
 def("gdelt",{name:"GDELT",about:["An open index of news articles from around the world (it asks for one search every few seconds).","Un index ouvert d’articles de presse du monde entier (il demande une recherche toutes les quelques secondes)."],
-  tabs:["news"],run:function(q,o){return LV.fetch("https://api.gdeltproject.org/api/v2/doc/doc?query="+encodeURIComponent(q.length<4?q+" news":q)+"&mode=artlist&format=json&sort=datedesc&maxrecords="+(o.n||15)+"&timespan=3months",{name:"GDELT",timeout:15000})
+  tabs:["news"],run:function(q,o){return LV.fetch("https://api.gdeltproject.org/api/v2/doc/doc?query="+encodeURIComponent(q.length<4?q+" news":q)+"&mode=artlist&format=json&sort=datedesc&maxrecords="+(o.n||15)+"&timespan="+({d:"1d",w:"1w",m:"1m"}[o.f&&o.f.when]||"3months"),{name:"GDELT",timeout:15000})
     .then(function(d){return {items:((d&&d.articles)||[]).filter(function(a){return !LV.S.safe||!/porn|xxx/i.test(a.url);}).map(function(a){var dt=a.seendate?a.seendate.replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d).*/,"$1-$2-$3T$4:$5:00Z"):"";
       return res({src:"gdelt",kind:"news",title:a.title,url:a.url,snippet:[a.domain,a.sourcecountry,a.language].filter(Boolean).join(" · "),date:dt,thumb:a.socialimage,vet:{label:T("News","Presse"),trust:"low"}});})};});}});
 
 def("hn",{name:"Hacker News",about:["Links and discussions about technology and science, gathered by Hacker News.","Liens et discussions sur la technologie et les sciences, réunis par Hacker News."],
-  tabs:["news"],run:function(q,o){return LV.fetch("https://hn.algolia.com/api/v1/search?query="+encodeURIComponent(q)+"&tags=story&hitsPerPage="+(o.n||10)+"&page="+((o.page||1)-1),{name:"Hacker News"})
+  tabs:["news"],run:function(q,o){return LV.fetch("https://hn.algolia.com/api/v1/search?query="+encodeURIComponent(q)+"&tags=story&hitsPerPage="+(o.n||10)+"&page="+((o.page||1)-1)+(o.f&&o.f.when?"&numericFilters="+encodeURIComponent("created_at_i>"+Math.floor(Date.now()/1000-{d:86400,w:604800,m:2592000}[o.f.when])):""),{name:"Hacker News"})
     .then(function(d){return {total:d&&d.nbHits,items:((d&&d.hits)||[]).map(function(h){var disc="https://news.ycombinator.com/item?id="+h.objectID;
       return res({src:"hn",kind:"news",title:h.title,url:h.url||disc,snippet:LV.plural(h.points||0,"point","points","point","points")+" · "+LV.plural(h.num_comments||0,"comment","comments","commentaire","commentaires"),
         date:h.created_at,also:{label:T("Discussion","Discussion"),url:disc},vet:{label:T("Link shared on Hacker News","Lien partagé sur Hacker News"),trust:"low"}});})};});}});

@@ -144,6 +144,9 @@ A.spell=function(q){if(LV.lang()!=="en"&&LV.wikiLang()!=="en")return Promise.res
     return changed?out:null;}).catch(function(){return null;});};
 
 /* which answer, if any, this query asks for (the dictionary only when asked, or for one plain word) */
+/* build 144: an expression worked out as it stands, for the calculator's keys (src/facts.js), and the number as Clavis writes it */
+A.eval=function(s){var tk=tokens(String(s||"").replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-"));if(!tk||!tk.length)return null;try{var v=parse(tk);return isFinite(v)?v:null;}catch(e){return null;}};
+A.fmt=function(v){return fmt(v);};
 /* build 143: a function of x, for the graphs (src/facts.js): the calculator's own parser, with x standing for a number */
 A.fn=function(expr){var tk=tokens(String(expr||"").toLowerCase());if(!tk||!tk.length||!tk.some(function(t){return t.t==="?"&&t.v==="x";}))return null;
   if(tk.some(function(t){return t.t==="?"&&t.v!=="x";}))return null;

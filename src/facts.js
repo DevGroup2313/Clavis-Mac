@@ -364,9 +364,52 @@ function graphCard(q){var c=shell("fx-graph",T("Graph","Graphique","Grafik")),fn
 /* a graph takes the new colours when the dress changes */
 LV.on("settings",function(k){if(k==="dress")setTimeout(function(){[].forEach.call(document.querySelectorAll("#fx-graph"),function(c){if(c.__draw)c.__draw();});},60);});
 
+/* =================== DIRECTIONS (build 144): the road between two places, by OSRM on OpenStreetMap's roads =================== */
+function dirAsk(f,s){var m,P=[/^(?:directions?|route|the way|driving|drive|how (?:do i|to|can i) get) from (.+?) to (.+)$/,/^(?:how far is|how far from|distance (?:from|between)) (.+?) (?:from|to|and) (.+)$/,
+    /^(?:itineraire|trajet|route|chemin|comment aller) (?:de |d'|du |des |depuis )(.+?) (?:a|au|aux|jusqu'a|vers) (.+)$/,/^(?:la )?distance (?:entre|de) (.+?) (?:et|a) (.+)$/,
+    /^(?:wout|chemen|kijan pou ale) (?:soti )?(?:nan |an |o )?(.+?) (?:rive|pou|ale) (?:nan |an |o )?(.+)$/,/^distans (?:ant|soti) (.+?) (?:ak|rive) (.+)$/];
+  for(var i=0;i<P.length;i++)if((m=P[i].exec(f))){var a=f.indexOf(m[1]),b=f.lastIndexOf(m[2]);return {type:"dir",a:s.substr(a,m[1].length),b:s.substr(b,m[2].length)};}
+  return null;}
+function placeAt(raw){var n=placeName(raw);return cached(["geo3",fold(n)],function(){return LV.weather.geocode(n).then(function(list){var x=(list||[])[0];return x?{name:x.name,country:x.country,lat:x.lat,lon:x.lon,tz:x.tz}:null;});},30*24*HOUR).catch(function(){return null;});}
+function crow(a,b){var dl=(b.lat-a.lat)*R,dn=(b.lon-a.lon)*R,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a.lat*R)*Math.cos(b.lat*R)*Math.sin(dn/2)*Math.sin(dn/2);return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
+function km(v){return v<10?fmtNum(v,1):fmtNum(Math.round(v),0);}
+function dirCard(q){var c=shell("fx-dir",T("Directions","Itinéraire","Wout")),body=h("div.fx-body",null,h("p.small.muted",{text:T("Finding the places…","Recherche des lieux…","N ap chèche kote yo…")}));c.appendChild(body);
+  if(!LV.weather||!LV.weather.geocode){c.remove();return c;}
+  Promise.all([placeAt(q.a),placeAt(q.b)]).then(function(r){var a=r[0],b=r[1];if(!a||!b){c.remove();return;}LV.clear(body);
+    body.appendChild(h("div.fx-place",{text:a.name+(a.country?", "+a.country:"")+" → "+b.name+(b.country?", "+b.country:"")}));
+    var big=h("div.big.fx-big",{text:"…"}),sub=h("div.small.muted",{text:T("As the crow flies: ","À vol d’oiseau : ","An liy dwat: ")+km(crow(a,b))+" km"});body.appendChild(big);body.appendChild(sub);
+    var map="https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route="+a.lat+"%2C"+a.lon+"%3B"+b.lat+"%2C"+b.lon;
+    body.appendChild(h("div.fx-row",null,[h("a.key.small",{href:map,target:"_blank",rel:"noopener noreferrer",id:"fx-map",text:T("The road on the map ↗","La route sur la carte ↗","Wout la sou kat la ↗")})]));
+    var from=src(T("The road by OSRM, on OpenStreetMap's roads, by car; the time is the road's, with no traffic.","La route par OSRM, sur les routes d’OpenStreetMap, en voiture ; le temps est celui de la route, sans circulation.","Wout la pa OSRM, sou wout OpenStreetMap yo, an machin; tan an se pa wout la, san trafik."),"https://www.openstreetmap.org/");body.appendChild(from);
+    cached(["osrm",a.lat,a.lon,b.lat,b.lon],function(){return LV.fetch("https://router.project-osrm.org/route/v1/driving/"+a.lon+","+a.lat+";"+b.lon+","+b.lat+"?overview=false",{name:"OSRM",timeout:12000}).then(function(d){var rt=d&&d.code==="Ok"&&d.routes&&d.routes[0];if(!rt)throw new Error("no road");return {m:rt.distance,s:rt.duration};});},7*24*HOUR)
+      .then(function(rt){var mins=Math.round(rt.s/60);big.textContent=km(rt.m/1000)+" km · "+(mins>=60?Math.floor(mins/60)+" h "+String(mins%60).padStart(2,"0"):mins+" min")+" "+T("by road","par la route","pa wout");},
+        function(){big.textContent=T("No road found between them","Aucune route trouvée entre eux","Pa jwenn wout ant yo");});});
+  return c;}
+
+/* =================== A CALCULATOR WITH KEYS (build 144), Clavis's own calculator behind it =================== */
+function calcAsk(f){return /^(?:calculator|calculatrice|calculette|kalkilatris|kalkilatè|kalkilate)$/.test(f)?{type:"calcpad"}:null;}
+function calcCard(){var c=shell("fx-calc",T("Calculator","Calculatrice","Kalkilatris")),expr="",shown=h("div.fx-calcin",{id:"fx-calcin","aria-live":"polite"}),res=h("div.big.fx-big.fx-calcout",{id:"fx-calcout",text:"0"});
+  function paint(){shown.textContent=expr||" ";}
+  function eq(){var v=LV.answers.eval(expr||"0");if(v!=null){res.textContent=LV.answers.fmt(v);expr=String(+v.toPrecision(12));}else res.textContent=T("Not a sum","Pas un calcul","Se pa yon kalkil");paint();}
+  function put(k){if(k==="C"){expr="";res.textContent="0";}else if(k==="⌫"){expr=expr.slice(0,-1);}else if(k==="="){eq();return;}else expr+=k;paint();
+    var v=/[+\-*/^%(]$/.test(expr)?null:LV.answers.eval(expr);if(v!=null)res.textContent=LV.answers.fmt(v);}
+  var rows=[["(",")","%","C"],["7","8","9","/"],["4","5","6","*"],["1","2","3","-"],["0",".","⌫","+"],["^","√","π","="]],lab={"/":"÷","*":"×","-":"−","√":"√"};
+  var pad=h("div.fx-pad",{role:"group","aria-label":T("Calculator keys","Touches de la calculatrice","Bouton kalkilatris yo")});
+  rows.forEach(function(r){r.forEach(function(k){var v=k==="√"?"sqrt(":k==="π"?"pi":k;pad.appendChild(key(lab[k]||k,function(){put(v);},"small fx-ck"+(k==="="?" primary":""),{"data-k":k}));});});
+  c.appendChild(shown);c.appendChild(res);c.appendChild(pad);paint();
+  c.tabIndex=0;c.addEventListener("keydown",function(e){var k=e.key;if(/^[0-9.+\-*/^%()]$/.test(k)){put(k);e.preventDefault();}else if(k==="Enter"||k==="="){eq();e.preventDefault();}else if(k==="Backspace"){put("⌫");e.preventDefault();}else if(k==="Escape"&&expr){put("C");e.preventDefault();}});
+  c.appendChild(src(T("Worked out on this device, by Clavis's own calculator.","Calculé sur cet appareil, par la calculatrice de Clavis.","Kalkile sou aparèy sa a, ak kalkilatris Clavis la."),""));return c;}
+
+/* =================== A BREATHING EXERCISE (build 144): Clavis's quiet screen, its slow breathing circle =================== */
+function breatheAsk(f){return /^(?:breathing exercises?|breathe|breathing|exercices? de respiration|respirer|respiration|egzesis respirasyon|respire|respirasyon)$/.test(f)?{type:"breathe"}:null;}
+function breatheCard(){var c=shell("fx-breathe",T("Breathe","Respirer","Respire"));
+  c.appendChild(h("p",{text:T("One still screen and a slow circle: breathe in as it grows, out as it shrinks.","Un écran calme et un cercle lent : inspirez quand il grandit, expirez quand il rétrécit.","Yon ekran kalm ak yon sèk dousman: respire lè l ap grandi, soufle lè l ap piti.")}));
+  c.appendChild(h("div.fx-row",null,[key(T("Begin","Commencer","Kòmanse"),function(){if(LV.support&&LV.support.quiet)LV.support.quiet();},"small primary",{id:"fx-breathe-go"})]));
+  c.appendChild(src(T("Clavis's quiet screen, on this device.","L’écran calme de Clavis, sur cet appareil.","Ekran kalm Clavis la, sou aparèy sa a."),""));return c;}
+
 /* =================== the search box =================== */
 function ask(q){var s=nfc(q).trim().replace(/\s+/g," "),f=fold(s);if(!s||s.length>200)return null;var g=f.replace(/[?!]+$/,"").trim(),gs=s.replace(/[?!]+$/,"").trim();
-  return moneyAsk(g)||clockAsk(g,gs)||sunAsk(g,gs)||moonAsk(g)||holAsk(g)||luckAsk(g)||colourAsk(g)||timeAsk(g)||graphAsk(g,gs);}
-function card(a){var q=a.f;return ({money:moneyCard,clock:clockCard,diff:diffCard,sun:sunCard,moon:moonCard,holidays:holCard,coin:luckCard,dice:luckCard,random:luckCard,colour:colourCard,timer:timeCard,stopwatch:timeCard,graph:graphCard}[q.type]||function(){return h("div");})(q);}
+  return moneyAsk(g)||clockAsk(g,gs)||sunAsk(g,gs)||moonAsk(g)||holAsk(g)||dirAsk(g,gs)||calcAsk(g)||breatheAsk(g)||luckAsk(g)||colourAsk(g)||timeAsk(g)||graphAsk(g,gs);}
+function card(a){var q=a.f;return ({money:moneyCard,clock:clockCard,diff:diffCard,sun:sunCard,moon:moonCard,holidays:holCard,coin:luckCard,dice:luckCard,random:luckCard,colour:colourCard,timer:timeCard,stopwatch:timeCard,graph:graphCard,dir:dirCard,calcpad:calcCard,breathe:breatheCard}[q.type]||function(){return h("div");})(q);}
 LV.facts={ask:ask,card:card,_:{amount:amount,curOf:curOf,moonPhase:moonPhase,moonNow:moonNow,sunDay:sunDay,offsetMin:offsetMin,findPlace:findPlace,nextPhase:nextPhase}};
 })();

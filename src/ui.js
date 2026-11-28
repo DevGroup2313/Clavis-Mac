@@ -163,14 +163,21 @@ UI.form=function(q,o){o=o||{};var mode=LV.S.mode;
   var box=h("div.qbox",null,[glass,input,clearK,go]),sug=h("ul.suggest",{role:"listbox",id:"sug",hidden:true});
   var f=h("form.qform",{role:"search",on:{submit:function(e){e.preventDefault();sug.hidden=true;UI.submit(input.value,o.tab);}}},[box,sug]);
   input.setAttribute("aria-controls","sug");input.setAttribute("aria-autocomplete","list");
-  /* suggestions come only from what is already on this device: your earlier searches and your library's titles */
+  /* suggestions come first from what is already on this device: your earlier searches and your library's titles. Build 143's gap with
+     Google: Google suggests as you type from the web; Clavis does too if you choose it (Display, Search: "Suggestions as you type"),
+     from Wikipedia's titles only, and then each letter you type is sent to Wikipedia; by default nothing leaves the device. */
   var pick=-1,opts=[];
-  input.addEventListener("input",LV.debounce(function(){clearK.hidden=!input.value;var v=LV.fold(input.value.trim());if(v.length<2){sug.hidden=true;return;}
-    LV.hist.all().then(function(hs){var seen={},out=[];hs.forEach(function(e){if(e.kind==="q"&&e.q&&LV.fold(e.q).indexOf(v)===0&&!seen[e.q]&&out.length<5){seen[e.q]=1;out.push({t:e.q,k:T("searched before","déjà cherché")});}});
-      LV.lib.items.forEach(function(it){if(out.length<8&&it.title&&LV.fold(it.title).indexOf(v)>=0&&!seen[it.title]){seen[it.title]=1;out.push({t:it.title,k:T("in your library","dans votre bibliothèque")});}});
-      opts=out;pick=-1;LV.clear(sug);if(!out.length||document.activeElement!==input){sug.hidden=true;return;}
-      out.forEach(function(s,i){sug.appendChild(h("li",{role:"option",id:"sug-"+i,"aria-selected":"false",on:{mousedown:function(e){e.preventDefault();input.value=s.t;sug.hidden=true;UI.submit(s.t,o.tab);}}},[s.t,h("small",{text:s.k})]));});
-      sug.hidden=false;});},120));
+  function drawSug(out){opts=out;pick=-1;LV.clear(sug);if(!out.length||document.activeElement!==input){sug.hidden=true;return;}
+    out.forEach(function(s,i){sug.appendChild(h("li",{role:"option",id:"sug-"+i,"aria-selected":"false","data-from":s.from||"",on:{mousedown:function(e){e.preventDefault();input.value=s.t;sug.hidden=true;UI.submit(s.t,o.tab);}}},[s.t,h("small",{text:s.k})]));});
+    sug.hidden=false;}
+  input.addEventListener("input",LV.debounce(function(){clearK.hidden=!input.value;var raw=input.value.trim(),v=LV.fold(raw);if(v.length<2){sug.hidden=true;return;}
+    LV.hist.all().then(function(hs){var seen={},out=[];hs.forEach(function(e){if(e.kind==="q"&&e.q&&LV.fold(e.q).indexOf(v)===0&&!seen[LV.fold(e.q)]&&out.length<5){seen[LV.fold(e.q)]=1;out.push({t:e.q,k:T("searched before","déjà cherché")});}});
+      LV.lib.items.forEach(function(it){if(out.length<8&&it.title&&LV.fold(it.title).indexOf(v)>=0&&!seen[LV.fold(it.title)]){seen[LV.fold(it.title)]=1;out.push({t:it.title,k:T("in your library","dans votre bibliothèque")});}});
+      drawSug(out);
+      if(LV.S.suggestWeb!=="wiki"||!LV.online()||out.length>=8)return;
+      LV.fetch("https://"+LV.wikiLang()+".wikipedia.org/w/api.php?action=opensearch&format=json&origin=*&namespace=0&limit=6&search="+encodeURIComponent(raw),{name:"Wikipedia",timeout:4000}).then(function(d){
+        if(input.value.trim()!==raw)return;var more=out.slice();((d&&d[1])||[]).forEach(function(t){if(more.length<10&&!seen[LV.fold(t)]){seen[LV.fold(t)]=1;more.push({t:t,k:"Wikipedia",from:"wiki"});}});
+        if(more.length>out.length)drawSug(more);},function(){});});},120));
   input.addEventListener("keydown",function(e){if(sug.hidden)return;var lis=LV.qsa("li",sug);
     if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();pick=(pick+(e.key==="ArrowDown"?1:-1)+lis.length+1)%(lis.length+1)-0;if(pick===lis.length)pick=-1;
       lis.forEach(function(l,i){l.setAttribute("aria-selected",i===pick?"true":"false");});input.setAttribute("aria-activedescendant",pick>=0?"sug-"+pick:"");if(pick>=0)input.value=opts[pick].t;}
@@ -316,6 +323,10 @@ UI.results=function(m,p,g){var mode=p.m==="scholarly"?"scholarly":"everyday",q=p
   if(tab.layout==="library")return UI.libResults(main,q,tab,page,g);
   if(tab.layout==="authors")return UI.authorResults(main,q,page,g);
   var f={};if(mode==="scholarly"){["from","to","sort","type","lang"].forEach(function(k){if(p[k])f[k]=p[k];});if(p.oa)f.oa=true;if(p.peer)f.peer=true;}
+  /* build 144: the news by when, as Google's tools give it: any time, the past day, the past week, the past month */
+  if(mode==="everyday"&&tab.id==="news"){if(/^[dwm]$/.test(p.when||""))f.when=p.when;
+    head.appendChild(h("div.when",{id:"news-when"},[h("span.small.muted",{text:T("When","Quand","Kilè")}),UI.seg([["",T("Any time","N’importe quand","Nenpòt ki lè")],["d",T("Past day","Dernières 24 heures","Dènye 24 èdtan")],["w",T("Past week","Semaine passée","Semèn pase")],["m",T("Past month","Mois passé","Mwa pase")]],
+      f.when||"",function(v){LV.go("search",Object.assign({},p,{when:v,p:1}));},T("When","Quand","Kilè"))]));}
   var st=LV.search.stream(mode,tab.id,q,f),chips=h("div.srcline",{"aria-label":T("Sources asked","Sources interrogées")}),stat=h("div.rstat");
   main.appendChild(stat);main.appendChild(chips);var answerSlot=h("div"),libSlot=h("div"),list=h("div",{id:"rlist"});main.appendChild(answerSlot);main.appendChild(libSlot);main.appendChild(list);
   function drawChips(){LV.clear(chips);st.srcs.forEach(function(s){var x=st.status[s]||{};var lab=LV.search.srcName(s)+(x.state==="ok"||x.state==="kept"?" "+x.n:"");
@@ -348,6 +359,8 @@ UI.results=function(m,p,g){var mode=p.m==="scholarly"?"scholarly":"everyday",q=p
     else if(tab.layout==="videos")list.appendChild(h("div.vids",null,items.map(UI.videoTile)));
     else if(tab.layout==="places")UI.places(list,items);
     else items.forEach(function(x,i){list.appendChild(x.kind==="paper"?UI.paperCard(x,q):UI.resultCard(x,q));if(tab.extras&&page===1&&i===2&&LV.search.srcOn("openverse"))list.appendChild(UI.imageStrip(q,g));});
+    /* build 144: related searches, as Google ends its first page: the encyclopaedia's other articles for these words */
+    if(page===1&&mode==="everyday"&&(tab.id==="all"||tab.id==="web")){var rel=UI.related(q,st.items);if(rel)list.appendChild(rel);}
     list.appendChild(UI.pager(st,page,p));
     list.appendChild(UI.elsewhere(q,mode));
     if(tab.extras&&page===1)LV.search.panelFor(st).then(function(pn){if(UI.stale(g))return;if(pn)side.appendChild(UI.panel(pn));else if(st.extras.ddg&&st.extras.ddg.abstract)side.appendChild(UI.ddgPanel(st.extras.ddg));});
@@ -451,6 +464,11 @@ UI.panel=function(p){var dl=h("dl");(p.facts||[]).forEach(function(f){dl.appendC
 UI.ddgPanel=function(d){return h("section.panel",null,[d.image?h("img.hero",{src:d.image,alt:"",loading:"lazy",referrerpolicy:"no-referrer"}):null,h("div.in",null,[d.heading?h("h2",{text:d.heading}):null,h("p",{text:d.abstract}),
   d.infobox&&d.infobox.length?h("dl",null,d.infobox.map(function(r){return [h("dt",{text:r[0]}),h("dd",{text:r[1]})];}).flat()):null,d.url?h("p.small",null,h("a",{href:LV.safeUrl(d.url),target:"_blank",rel:"noopener noreferrer",text:(d.source||LV.host(d.url))+" ↗"})):null,
   h("div.from",{text:T("Instant answer from DuckDuckGo","Réponse instantanée de DuckDuckGo")+(d.source?" ("+d.source+")":"")})])]);};
+UI.related=function(q,items){var seen={},out=[];seen[LV.fold(q)]=1;
+  (items||[]).forEach(function(x){if(x.src!=="wikipedia"||!x.title||out.length>=8)return;var k=LV.fold(x.title);if(seen[k])return;seen[k]=1;out.push(x.title);});
+  if(out.length<2)return null;
+  return h("div.block.related",{id:"related"},[h("div.bh",null,h("h2",{text:T("Related searches","Recherches associées","Rechèch ki gen rapò")})),
+    h("div.relchips",null,out.map(function(t){return UI.key(t,function(){UI.submit(t);},"small",{"data-tip":T("Search it","Le chercher","Chèche l")});}))]);};
 UI.didYou=function(s){return h("p.didyou",null,[T("Did you mean ","Vouliez-vous dire "),h("button",{type:"button",on:{click:function(){UI.submit(s);}}},s),"?"]);};
 UI.nothing=function(q,mode,st){var errs=st.srcs.filter(function(s){return st.status[s]&&st.status[s].state==="err";});
   return h("div.empty",null,[h("p.big",{text:T("Nothing came back for this.","Rien n’est revenu pour cela.")}),

@@ -694,6 +694,27 @@ STATE
   t_smoke 191/191, t_nav 13/13, t_auto 15/15, t_schedae 25/25, t_scholar 22/22, t_fontes 17/17, t_desk 29/29 (the stones' new sizes),
   t_lock 42/42, t_lang all passed.
   NEXT: the rest of the gap with Google (above); the Author Studios' makeover in Ingenium and Carpe Diem; the Desk's apps; the logo.
+- Build 144 (28 November), my words (28 November): "proceed with the Google features parity gaps and the rest of my requests". THE GAP WITH
+  GOOGLE, second part:
+  - SUGGESTIONS AS I TYPE from the web, my choice (Display, Search: "Suggestions as you type": From this device only, the default, or Also
+    from Wikipedia): Wikipedia's titles join my own searches and my library's, each saying "Wikipedia"; the choice says plainly that each
+    letter is then sent to Wikipedia. (DuckDuckGo's suggestions do not let a page read them; Wikipedia's do.)
+  - THE NEWS BY WHEN: the News tab's own line: Any time, Past day, Past week, Past month; GDELT and Hacker News are asked for it.
+  - RELATED SEARCHES at the foot of the first page (All and Web): the encyclopaedia's other articles for the words, one press each.
+  - DIRECTIONS: "directions from Paris to Oxford", "how far is ... from ...", "itinéraire de ... à ...", "distance entre ... et ...",
+    "wout soti ... rive ...": the road's length and time by car (OSRM, on OpenStreetMap's roads; no traffic), as the crow flies, and the
+    road on OpenStreetMap's map; places no one can find bring no card.
+  - A CALCULATOR WITH KEYS: "calculator", "calculatrice", "kalkilatris": Clavis's own calculator behind keys and the keyboard (a long
+    number is a sum there, never taken for a telephone number).
+  - A BREATHING EXERCISE: "breathing exercise", "respiration", "respire": Clavis's quiet screen and its slow circle, one press away.
+  - The gap now: what Google does that Clavis does not is what only AI does (AI answers, voice search, Lens) and what no open source
+    gives without a paid key (live stock prices, sports scores, parcels). Left for later if I ask: nutrition (Open Food Facts).
+  Tests: t_gap 19/19 (new: nothing typed leaves the device by default; Wikipedia's titles when chosen; the
+  choice's own words; related searches; the news by when, each source asked for it; directions in English and French, the road on
+  the map, no card for places no one finds; the calculator's keys and keyboard; the breathing exercise; Kreyòl), t_menu 22/22,
+  t_facts 45/45, t_interpres 77/77, t_browser 38/38, t_studio 99/99, t_smoke 191/191, t_nav 13/13, t_auto 15/15, t_schedae 25/25,
+  t_scholar 22/22, t_fontes 17/17, t_desk 29/29, t_lock 42/42, t_lang all passed.
+  NEXT: the Author Studios' makeover in Ingenium and Carpe Diem, as the standard for all my apps; the Desk's apps; the logo.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -737,8 +758,9 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_interpres.js http://127.0.0.1:8151/clavis.html OUT_DIR (Interpres, the translator: every source, the search box, offline)
   node tests/t_facts.js http://127.0.0.1:8151/clavis.html OUT_DIR (the quick answers and the Videos tab)
   node tests/t_menu.js http://127.0.0.1:8151/clavis.html OUT_DIR (the Menu, and Home's desk folder)
+  node tests/t_gap.js http://127.0.0.1:8151/clavis.html OUT_DIR (suggestions, the news by when, related searches, directions, the calculator)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 143.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 144.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

@@ -201,6 +201,9 @@ const ROUTES = [
   [/geocoding-api\.open-meteo\.com\/v1\/search/, wxPlaces],
   [/api\.open-meteo\.com\/v1\/forecast/, wxForecast],
   [/wikipedia\.org\/w\/api\.php.*action=parse/, u => wikiParse(u)],
+  // build 144: Wikipedia's titles as she types (only when she chose them), and OSRM's road between two places
+  [/wikipedia\.org\/w\/api\.php.*action=opensearch/, u => { const s = new URL(u).searchParams.get('search') || ''; return [s, /^lan/i.test(s) ? ['Lantern', 'Lantern festival', 'Lantern slide', 'Lanterne rouge'] : [], [], []]; }],
+  [/router\.project-osrm\.org\/route\/v1\/driving\//, () => ({ code: 'Ok', routes: [{ distance: 457312.4, duration: 20520, weight: 20520, legs: [] }], waypoints: [] })],
   [/wikipedia\.org\/w\/api\.php.*prop=langlinks/, () => ({ query: { pages: [{ pageid: 1, ns: 0, title: 'Lanterne', langlinks: [{ lang: 'ht', title: 'Lantèn' }] }] } })],
   [/wikipedia\.org\/w\/api\.php/, u => wikiSearch(u)],
   [/wikipedia\.org\/api\/rest_v1\/page\/summary\//, u => wikiSummary(u)],

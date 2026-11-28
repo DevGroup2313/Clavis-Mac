@@ -1114,6 +1114,15 @@
 "ht": "Pèmèt"
 },
 {
+"en": "Also from Wikipedia",
+"fr": "Aussi de Wikipédia",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Ak Wikipedya tou"
+},
+{
 "en": "Always shown",
 "fr": "Toujours montrée",
 "where": [
@@ -1284,6 +1293,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Any time",
+"fr": "N’importe quand",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Nenpòt ki lè"
 },
 {
 "en": "anywhere",
@@ -4666,6 +4684,15 @@
 ],
 "kind": "line",
 "ht": "Soti"
+},
+{
+"en": "From this device only",
+"fr": "De cet appareil seulement",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Sou aparèy sa a sèlman"
 },
 {
 "en": "From Wikipedia",
@@ -8117,6 +8144,33 @@
 "bare": true
 },
 {
+"en": "Past day",
+"fr": "Dernières 24 heures",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Dènye 24 èdtan"
+},
+{
+"en": "Past month",
+"fr": "Mois passé",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Mwa pase"
+},
+{
+"en": "Past week",
+"fr": "Semaine passée",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Semèn pase"
+},
+{
 "en": "Paste",
 "fr": "Coller",
 "where": [
@@ -8827,6 +8881,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Related searches",
+"fr": "Recherches associées",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Rechèch ki gen rapò"
 },
 {
 "en": "Reminders off",
@@ -9575,6 +9638,15 @@
 ],
 "kind": "line",
 "ht": "Chèche sa ankò"
+},
+{
+"en": "Search it",
+"fr": "Le chercher",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Chèche l"
 },
 {
 "en": "Search it now",
@@ -10544,6 +10616,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "Suggestions as you type",
+"fr": "Suggestions pendant la frappe",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Sijesyon pandan w ap tape"
 },
 {
 "en": "Sunday",
@@ -12971,6 +13052,15 @@
 "ht": "Sa ou chanje parèt isit la, chak ak Anile li."
 },
 {
+"en": "When",
+"fr": "Quand",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Kilè"
+},
+{
 "en": "When it is all too much: one still screen, a slow breathing circle, and one way back.",
 "fr": "Quand tout est de trop : un écran immobile, un cercle qui respire lentement, et un seul chemin de retour.",
 "where": [
@@ -13739,6 +13829,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Your own searches and your library always suggest. With Wikipedia, each letter you type is also sent to Wikipedia, to suggest its articles.",
+"fr": "Vos recherches et votre bibliothèque suggèrent toujours. Avec Wikipédia, chaque lettre tapée est aussi envoyée à Wikipédia, pour suggérer ses articles.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Pwòp rechèch ou ak bibliyotèk ou toujou sijere. Ak Wikipedya, chak lèt ou tape voye bay Wikipedya tou, pou l sijere atik li yo."
 },
 {
 "en": "Your page",
