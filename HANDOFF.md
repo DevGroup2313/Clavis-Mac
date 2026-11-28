@@ -538,8 +538,50 @@ STATE
   for my word). The committee demonstration is sealed with my access code and stays at 1090.
   NEXT: Clavis's own browser; a translator (no AI); the gap with Google; the Author Studios' makeover in Ingenium and Carpe Diem; the
   Desk's apps; the logo.
-  (Build 139 below answers the first.)
-- Build 139 (28 November), my words (28 November): "I want Clavis to have its own browser, please build one for the app. I don't like
+- Build 139 (28 November), my words: "Clavis' sticky notes right click copy/paste panel still have the old tan look on both Day and
+  Night mode, I want you to change and adjust their colours to match the colour palette of the rest of the app", then "The shades and
+  colour paletts still look a little off for Clavis, please adjust and fix that". THE RIGHT-PRESS MENU (src/edit.js) now reads Clavis's own
+  colours instead of its old ivory-and-tan paper and grey night: the paper, ink, plum hairlines and plum shadows of the Wisteria day, a
+  wisteria tint with plum letters on the line under the pointer; the plum paper, lilac ink and a lilac light of the Aubergine night; the
+  champagne thread for its two rules; each with the Wisteria or Aubergine value as a fallback for a window that does not carry Clavis's
+  colours (Fontes now carries --t1, --t2, --t3, --t-ink and --accent-hi too). THE NOTE'S TRIM (src/clavis.css, the build 139 block):
+  the seven papers stay exactly as I chose them in build 138; what was still Carpe Diem's (the blue-grey head, the olive-tan little keys,
+  tool row, Save and hint, the olive-brown ink, the brown cast; by night the cream ink and tan keys) is now Clavis's: plum by day,
+  lilac by night, a plum cast, a lilac light on the top edge by night. Tests: t_schedae 25/25 (the night ink and keys now checked in
+  lilac), t_smoke 185/185, t_fontes 17/17, t_desk 29/29, t_lang all passed.
+  ALSO ASKED THIS DAY, NOT YET DONE: (a) my sticky notes' palette as the family's standard: in every other app keep its established
+  papers, add the new wisteria shades (Hydrangea, Orchid, Lilac grey, Wisteria) and give its mustard-yellow night paper Clavis's night
+  dressing (the champagne taupe #423833, edge #24201d) (Clavis's reading of my words, to confirm with me); (b) Phaistos: its work in
+  progress is in none of my repositories (Phastos-Mac, PPhastos-Mac-Inte-, Phastos-Windows and Phastos-Fire-Tab are empty); I want new
+  builds and live interactive previews of a new introduction door to choose from.
+- Build 140 (28 November), my words: "The Clepsydra inside of the Clavis app is all wrong, it does not behave like the one from Carpe
+  Diem and Ingenium and I want full and absolute parity". THE CLEPSYDRA (src/side.js, from its ⏳ heading to the end) is now Ingenium's
+  own (its pomo and its Custodia, which are Carpe Diem's instruments), part for part: the card titled Clepsydra with "Work in focused
+  sprints, with breaks between."; the 188 px ring with the time and the phase; the set's dots; Start (Pause while the water runs), Reset
+  and Skip; "N focus sessions today"; Settings (Focus 1 to 90, Short break 1 to 30, Long break 1 to 60, Sessions before a long break 1
+  to 8; Chime, Auto-start next, Live countdown on the hourglass); "Custodia · the watch" (Guard my focus stretches; Speak after this
+  many minutes, 5 to 240). Start closes the card; the hourglass then carries a 30 px ring round a 24 px bubble with the minutes and
+  seconds (or a dot, with Live countdown off), and pressing it while the water runs stills it (Reset) without opening anything; pressed
+  while still, it opens the card. A finished sprint chimes twice (660 and 880 Hz, quiet in the calm mode), counts towards today and the
+  set, and the break starts by itself; after the set, a long break. Custodia counts the seconds of running water and at the chosen
+  minutes offers "A pause, earned" (a word for the body, Short break, Long break, and once each "Ten more minutes, then ask again" and
+  "Two minutes to finish the thought"). The settings live in Display's store (clepFocus, clepShort, clepLong, clepEvery, clepChime,
+  clepAuto, clepLive, clepGuard, clepGuardMin); today's count in clavis_clep_today. The old card's "This search" block, its time check
+  and its foot keys are gone from the Clepsydra; the time check of a search stays in Display (src/ui2.js) and src/support.js. While the
+  card is open the side keys step away, as Carpe Diem's do (cd-757). In Clavis's colours: the focus arc plum by day and lilac by night,
+  the breaks and the hourglass's ring in the champagne thread. UI.sheet takes a cls now. Tests: t_smoke 191/191 (the card, Start
+  closing it, the ring and bubble, the press that stills it), t_lang, t_schedae 25/25, t_desk 29/29, t_fontes 17/17 all passed.
+  PHAISTOS: I told Claude to stop work on the Phaistos door ("Just stop, you are making it worse"). Do not touch Phaistos again until I
+  ask. Its work in progress is in none of my repositories.
+  ALSO ASKED THIS DAY, FOR INGENIUM, DONE IN INGENIUM 8.14 (its four repositories, branch claude/festive-einstein-sjyhuk, built on
+  claude/tender-fermat-3f415n's 8.13; its record is in Ingenium's source/README.md and modules/r421.js): a stop key for the writing model in the Engine panel, where the models load and
+  unload; Ingenium to ask me before a model writes to or updates Ingenia's app folders, so I can pick and choose; the little app logo
+  near "main" on Fabrica's second panel clickable and animated like the engine logo key; the "g" of the "Ingenium" title beside it
+  clipped at the foot; Fabrica's three panels back to their original length and size; the Offline Project shield seal on the Ingenia
+  folders page animated and clickable; no harsh blue ring round Carpe Diem's and the Forge's logo keys there, and no purple one round
+  Ingenium's, keeping everything else.
+  (Build 141, after the other session's 139 and 140 above, answers the first: Clavis's own browser.)
+- Build 141 (28 November), my words (28 November): "I want Clavis to have its own browser, please build one for the app. I don't like
   being redirected to safari to view the results of my searches." CLAVIS'S OWN BROWSER, in every app; the rule "other sites open in
   the device's browser, never inside the app" is mine no longer:
   - The page (src/core.js LV.browse, LV.openUrl; one listener for every link to another site Clavis draws): inside the apps a page
@@ -561,8 +603,9 @@ STATE
     confirms answered; links stay in it.
   Tests: t_browser 38/38 (new: the page in a web browser, in the Mac and Windows app and on the iPhone, iPad and tablet, with the
   bridges stood in for; the Mac's and Windows's bar drawn into pages as the app draws it, a site with the strictest CSP and Trusted
-  Types among them), t_studio 99/99, t_smoke 185/185, t_nav 13/13, t_auto 15/15, t_schedae 24/24, t_scholar 22/22, t_fontes 17/17,
-  t_desk 29/29, t_lock 42/42, t_lang all passed. The tablet's Java and the iPhone's Swift are compiled by GitHub's builds (no Android
+  Types among them), t_studio 99/99 (its build check now reads app.json), t_smoke 191/191, t_nav 13/13, t_auto 15/15, t_schedae
+  25/25, t_scholar 22/22, t_fontes 17/17, t_desk 29/29, t_lock 42/42, t_lang all passed, on this build with the other session's 139
+  (the right-press menu and the note's trim) and 140 (the Clepsydra) merged in. The tablet's Java and the iPhone's Swift are compiled by GitHub's builds (no Android
   SDK or Swift here); the Mac's and Windows's Python compiles here, and their builds start the app.
   NEXT: a translator in Clavis (no AI); the gap with Google; the Author Studios' makeover in Ingenium and Carpe Diem; the Desk's apps;
   the logo.
@@ -607,7 +650,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_schedae.js http://127.0.0.1:8151/clavis.html OUT_DIR (Schedae: the papers, the menu, the notes list)
   node tests/t_browser.js http://127.0.0.1:8151/clavis.html OUT_DIR (Clavis's own browser: the page, and the Mac's and Windows's bar)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 139.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 141.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

@@ -23,7 +23,7 @@ window.LV_HT={
 ". Did you find it?":". Ou jwenn li?",
 ": not a research article":" : se pa yon atik rechèch",
 "; peer review not independently confirmed":"; evalyasyon pa lòt espesyalis pa konfime pa yon sous endepandan",
-"A focus clock, as Carpe Diem has it: sprints of focus with short and long breaks, and a guard that offers a rest after a long stretch. It also counts the minutes of a search, and can ask after a while whether you found what you came for.":"Yon revèy konsantrasyon, jan Carpe Diem genyen l: ti moman konsantrasyon ak ti poz ak gwo poz, ak yon gad ki pwopoze w repoze apre yon bon bout tan. Li konte minit yon rechèch tou, epi li ka mande w apre yon ti tan si ou jwenn sa ou te vin chèche a.",
+"A focus clock, as Carpe Diem and Ingenium have it: sprints of focus with short and long breaks, and Custodia, a watch that offers a rest after a long stretch. Start it and the hourglass counts down; press the hourglass while the water runs to still it.":"Yon revèy konsantrasyon, jan Carpe Diem ak Ingenium genyen l: ti moman konsantrasyon ak ti poz ak gwo poz, ak Custodia, yon siveyans ki pwopoze w repoze apre yon bon bout tan. Lanse l epi sablye a ap konte a rebou; peze sablye a pandan dlo a ap koule pou kanpe l.",
 "A gentle card after this long of searching, asking whether you found it, with a way to put the rest aside.":"Yon kat dous apre tout tan rechèch sa a, pou mande w si ou jwenn li, ak yon fason pou mete rès la sou kote.",
 "A gentle card after this long, asking whether you found it.":"Yon ti kat dous apre tan sa a, pou mande w si ou jwenn li.",
 "A one-off summary when reminders wait, shown while the app is open.":"Yon sèl rezime lè rapèl ap tann, ki parèt pandan aplikasyon an louvri.",

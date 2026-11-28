@@ -296,10 +296,18 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     ok(await p.evaluate(() => document.querySelector('.fabs').classList.contains('tucked') && localStorage.getItem('clavis_tuck') === '1'), 'the chevron lays the keys away, remembered');
     await p.click('#fab-tuck'); await p.waitForTimeout(400);
     await p.click('#fab-bell'); await p.waitForSelector('.sheet .bell'); ok(await p.$eval('.sheet', e => /Notifications/.test(e.textContent)), 'the bell opens Notifications & reminders'); await p.keyboard.press('Escape');
-    await p.click('#fab-clock'); await p.waitForSelector('.clep-ring');
-    await p.click('#clep-go'); await p.waitForTimeout(300);
-    ok(await p.evaluate(() => JSON.parse(localStorage.getItem('clavis_clep') || '{}').running === true), 'the focus clock starts');
-    await p.click('#clep-go'); await p.keyboard.press('Escape');
+    /* build 140: the Clepsydra, as Ingenium's and Carpe Diem's: Start closes the card and the hourglass carries the countdown; pressed while
+       the water runs, the hourglass stills it */
+    await p.click('#fab-clock'); await p.waitForSelector('.sheet.clep-card #clep-ring-fg');
+    ok(await p.$eval('.sheet.clep-card', e => /Work in focused sprints/.test(e.textContent) && /Custodia/.test(e.textContent) && e.querySelectorAll('.clep-num').length === 5 && e.querySelectorAll('.clep-tgl').length === 4 && e.querySelectorAll('#clep-dots span').length === 4), "the card is Ingenium's: ring, dots, settings and Custodia");
+    ok(await p.$eval('.sheet.clep-card', e => Math.round(e.getBoundingClientRect().width) <= 400), 'the card is 400 px wide at most');
+    ok(await p.evaluate(() => getComputedStyle(document.querySelector('.fabs')).visibility === 'hidden'), 'the side keys step away while the card is open');
+    await p.click('#clep-go'); await p.waitForTimeout(400);
+    ok(await p.evaluate(() => !document.querySelector('.sheet') && LV.support.clepRunning() === true), 'Start closes the card and the water runs');
+    ok(await p.evaluate(() => { const f = document.getElementById('fab-clock'); const n = f.querySelector('.horo-num'); return f.classList.contains('clep-live') && !!f.querySelector('.horo-ring svg') && !!n && /^[0-9]+:[0-9][0-9]$/.test(n.textContent) && /still the water/.test(f.title); }), 'the hourglass carries the ring and the countdown');
+    ok(await p.$eval('#fab-clock .horo-num', e => { const r = e.getBoundingClientRect(); return Math.round(r.width) === 24 && Math.round(r.height) === 24; }), 'the countdown sits in a 24 px bubble');
+    await p.click('#fab-clock'); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => !document.querySelector('.sheet') && LV.support.clepRunning() === false && document.getElementById('fab-clock').classList.contains('clep-idle') && !document.querySelector('#fab-clock .horo-num')), 'pressed while the water runs, the hourglass stills it and opens nothing');
     /* Schedae */
     await p.evaluate(() => { try { localStorage.removeItem('clavis_schedae'); } catch (e) {} });
     await p.click('#fab-notes'); await p.waitForSelector('.sn-panel'); ok(true, 'the 🗒️ key opens Schedae');
@@ -309,7 +317,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     const day = await p.$eval('.sticky-note', e => getComputedStyle(e).backgroundColor);
     await p.evaluate(() => LV.set('dress', 'night')); await p.waitForTimeout(400);
     const night = await p.$eval('.sticky-note', e => [getComputedStyle(e).backgroundColor, getComputedStyle(e.querySelector('.sn-body')).color]);
-    ok(day === 'rgb(250, 246, 242)' && night[0] === 'rgb(43, 39, 48)' && night[1] === 'rgb(232, 220, 192)', 'her 3D note as she designed it, in the papers she chose (build 138): Pearl by day, smoky plum by night, in her night ink');
+    ok(day === 'rgb(250, 246, 242)' && night[0] === 'rgb(43, 39, 48)' && night[1] === 'rgb(239, 230, 239)', 'her 3D note as she designed it, in the papers she chose (build 138): Pearl by day, smoky plum by night, in Clavis’s lilac-ivory ink (build 139)');
     await shot('16-note-night'); await p.evaluate(() => LV.set('dress', 'day')); await p.waitForTimeout(300);
     /* the right-press menu, and a paste that reaches the page through the menu */
     const b = await (await p.$('.sticky-note .sn-body')).boundingBox();

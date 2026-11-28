@@ -25,7 +25,7 @@ UI.sheet=function(o){if(openSheet)openSheet.close(true,true);var from=document.a
   /* build 137, her words (28 November 2026): "I also don't like how the x button is, it looks like its not properly fitted to the circle on Night
      mode and it looks flat and nonexistent on Day mode": a round raised key of Clavis's paper, its × drawn true in the middle */
   var head=h("div.sh",null,[h("h2",{id:"sheet-title",text:o.title}),UI.key([h("span.sh-xi",{"aria-hidden":"true",html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>'})],function(){close();},"sh-x",{"aria-label":T("Close","Fermer","Fèmen"),"data-tip":T("Close","Fermer","Fèmen")})]);
-  var body=h("div.sb",null,o.body),sh=h("section.sheet"+(o.center?".center":""),{role:"dialog","aria-modal":"true","aria-labelledby":"sheet-title"},[head,body,o.foot?h("div.sf",null,o.foot):null]);
+  var body=h("div.sb",null,o.body),sh=h("section.sheet"+(o.center?".center":"")+(o.cls?"."+o.cls.split(" ").join("."):""),{role:"dialog","aria-modal":"true","aria-labelledby":"sheet-title"},[head,body,o.foot?h("div.sf",null,o.foot):null]);
   document.body.appendChild(veil);document.body.appendChild(sh);
   function keys(e){if(e.key!=="Tab")return;var f=LV.qsa('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])',sh).filter(function(n){return n.offsetParent!==null&&!n.disabled;});
     if(!f.length)return;var i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}}

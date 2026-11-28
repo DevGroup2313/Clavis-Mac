@@ -546,11 +546,6 @@ textarea.field{min-height:6rem;font-family:var(--read)}
 .fab-n{position:absolute;top:-3px;right:-3px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:rgb(178,59,59);color:#fff;
   font:700 10px/16px var(--sans);text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 1.5px var(--bg);pointer-events:none}
 .fab-n:empty{display:none}
-.fab .clock{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);font:700 10px/14px var(--sans);color:var(--ink-2);background:var(--paper);padding:0 5px;border-radius:7px;
-  box-shadow:0 0 0 1px var(--hair);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
-.fab .clock.focus{color:var(--gold-ink);box-shadow:0 0 0 1px var(--gold-soft),0 0 0 1px var(--hair)}
-html[data-dress="night"] .fab .clock.focus{color:var(--gold)}
-.fab .clock:empty{display:none}
 .fab-tuck{width:30px;height:30px;border:0;background:transparent;cursor:pointer;padding:0;margin:0 0 6px;opacity:.55;font:600 20px/1 Georgia,'Times New Roman',serif;color:var(--gold-ink);
   -webkit-tap-highlight-color:transparent;transition:opacity .15s ease}
 html[data-dress="night"] .fab-tuck{color:var(--gold)}
@@ -558,7 +553,7 @@ html[data-dress="night"] .fab-tuck{color:var(--gold)}
 .fab-tuck:focus-visible{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
 /* the glyphs' own life, as Carpe Diem's: the bell rings while something waits, the hourglass and the notepad turn */
 html[data-motion="full"] #fab-bell.ringing .fg{animation:cvBellRing 2.4s ease-in-out infinite;transform-origin:50% 8%}
-html[data-motion="full"] #fab-clock .fg{animation:cvHourTurn 14s ease-in-out infinite}
+html[data-motion="full"] #fab-clock.clep-idle .fg{animation:cvHourTurn 14s ease-in-out infinite}  /* build 140: it turns only while still, as Ingenium's */
 html[data-motion="full"] #fab-notes .fg{animation:cvHourTurn 12s ease-in-out infinite}
 @media (hover:hover){html[data-motion="full"] .fab:hover .fg{animation-play-state:paused}}
 @keyframes cvHourTurn{0%,89%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
@@ -2628,3 +2623,103 @@ html[data-dress="night"] .sn-panel .sn-row-keys .key:active{box-shadow:inset 0 2
 html[data-motion="still"] .sn-panel .sn-row-keys .key:hover{transform:none}
 /* inside the notes card a row stays in place; its preview line and its keys rise under the pointer (build 112's whole-row lift was the old list's) */
 .sn-panel .sn-row:hover,.sn-panel .sn-row:active{transform:none;background:none;box-shadow:none}
+
+/* ============ build 139: the note's trim in Clavis's own colours ============
+   Her words (28 November 2026): "The shades and colour paletts still look a little off for Clavis, please adjust and fix that", after
+   "Clavis' sticky notes right click copy/paste panel still have the old tan look on both Day and Night mode". The seven papers stay exactly
+   as she chose them (build 138); what was still Carpe Diem's is now Clavis's: the note's head and its little keys, the tool row, the Save
+   key, the words and the hint in an empty note, and the corner that grows it. By day a plum ink and a plum tint (the Wisteria day's own,
+   --fam and --gold-ink); by night a lilac ink and a lilac tint (the Aubergine night's); the light along the note's top edge by night is
+   lilac, not cream. */
+.sticky-note{color:#3a2b39}
+.sticky-note .sn-head{background:rgba(var(--fam,74,44,62),.07);color:var(--gold-ink,#7a416f)}
+.sticky-note .sn-iconbtn,.sticky-note .sn-tool{color:var(--gold-ink,#7a416f)}
+.sticky-note .sn-iconbtn:hover,.sticky-note .sn-iconbtn:focus-visible,.sticky-note .sn-tool:hover,.sticky-note .sn-tool:focus-visible{color:#4e2a4b;background:rgba(var(--fam,74,44,62),.11)}
+.sticky-note .sn-body{color:#3a2b39}
+.sticky-note .sn-body:empty:before{color:rgba(97,56,106,.45)}
+.sticky-note .sn-tools{border-top-color:rgba(var(--fam,74,44,62),.12)}
+.sticky-note .sn-resize{background:linear-gradient(135deg,transparent 50%,rgba(var(--fam,74,44,62),.22) 50%)}
+html[data-dress="night"] .sticky-note{color:#efe6ef}
+html[data-dress="night"] .sticky-note .sn-body,html[data-dress="night"] .sticky-note .sn-body *{color:#efe6ef;-webkit-text-fill-color:#efe6ef}
+html[data-dress="night"] .sticky-note .sn-body:empty:before{color:rgba(239,230,239,.42)}
+html[data-dress="night"] .sticky-note .sn-head{background:rgba(220,200,232,.07);color:#d4bde2}
+html[data-dress="night"] .sticky-note .sn-iconbtn,html[data-dress="night"] .sticky-note .sn-tool{color:#cdb8da}
+html[data-dress="night"] .sticky-note .sn-iconbtn:hover,html[data-dress="night"] .sticky-note .sn-iconbtn:focus-visible,
+html[data-dress="night"] .sticky-note .sn-tool:hover,html[data-dress="night"] .sticky-note .sn-tool:focus-visible{background:rgba(220,200,232,.14);color:#f1ebf2}
+html[data-dress="night"] .sticky-note .sn-resize{background:linear-gradient(135deg,transparent 50%,rgba(220,200,232,.26) 50%)}
+html[data-dress="night"] .sticky-note{box-shadow:inset 0 2px 0 rgba(236,224,244,.10),inset 2px 0 0 rgba(236,224,244,.05),inset -2px 0 0 var(--sn-e),inset 0 -3px 0 var(--sn-e),0 2px 0 rgba(0,0,0,.55),0 9px 14px rgba(0,0,0,.46),0 20px 32px rgba(0,0,0,.34),0 36px 58px rgba(0,0,0,.24)}
+/* the note's cast: plum like every other surface of Clavis, never Carpe Diem's brown (at rest, under the pointer, carried) */
+.sticky-note{box-shadow:inset 0 2px 0 rgba(255,255,255,.72),inset 2px 0 0 rgba(255,255,255,.42),inset -2px 0 0 var(--sn-e),inset 0 -3px 0 var(--sn-e),
+  0 2px 3px -1px rgba(var(--fam,74,44,62),.18),0 12px 18px -9px rgba(var(--fam,74,44,62),.36),0 24px 30px -18px rgba(var(--fam,74,44,62),.22)}
+.sticky-note:hover:not(.sn-dragging):not(:active){box-shadow:inset 0 2px 0 rgba(255,255,255,.72),inset 2px 0 0 rgba(255,255,255,.42),inset -2px 0 0 var(--sn-e),inset 0 -3px 0 var(--sn-e),
+  0 4px 6px -1px rgba(var(--fam,74,44,62),.2),0 16px 24px -10px rgba(var(--fam,74,44,62),.4),0 30px 38px -20px rgba(var(--fam,74,44,62),.26)}
+.sticky-note.sn-dragging,.sticky-note:active{box-shadow:inset 0 2px 0 rgba(255,255,255,.72),inset 2px 0 0 rgba(255,255,255,.42),inset -2px 0 0 var(--sn-e),inset 0 -3px 0 var(--sn-e),
+  0 4px 5px -1px rgba(var(--fam,74,44,62),.22),0 18px 26px -10px rgba(var(--fam,74,44,62),.42),0 34px 44px -20px rgba(var(--fam,74,44,62),.26)}
+html[data-dress="night"] .sticky-note:hover:not(.sn-dragging):not(:active){box-shadow:inset 0 2px 0 rgba(236,224,244,.10),inset -2px 0 0 var(--sn-e),inset 0 -3px 0 var(--sn-e),
+  0 4px 6px -1px rgba(0,0,0,.5),0 18px 28px -10px rgba(0,0,0,.7)}
+html[data-dress="night"] .sticky-note.sn-dragging,html[data-dress="night"] .sticky-note:active{box-shadow:inset 0 2px 0 rgba(236,224,244,.10),inset 2px 0 0 rgba(236,224,244,.05),inset -2px 0 0 var(--sn-e),inset 0 -3px 0 var(--sn-e),0 4px 0 rgba(0,0,0,.55),0 12px 22px rgba(0,0,0,.5),0 28px 48px rgba(0,0,0,.38)}
+
+/* ---------- build 140: the Clepsydra, part for part as Ingenium's and Carpe Diem's ----------
+   Her words (28 November 2026): "The Clepsydra inside of the Clavis app is all wrong, it does not behave like the one from Carpe Diem and
+   Ingenium and I want full and absolute parity". Ingenium's card (400 px wide; its ring of 188 px with the time in 42 px figures and the phase
+   beneath; the set's dots; Start, Reset and Skip; its settings rows with their number boxes and their On and Off keys) and its hourglass (a
+   30 px ring round a 24 px bubble holding the minutes and seconds in tiny figures, or a dot at its shoulder), which are Carpe Diem's dial
+   (cd-756, cd-759). In Clavis's colours: the focus arc in its plum by day and lilac by night, the breaks and the hourglass's ring in its
+   champagne thread, as the family's gold is the sand's. While the card is open the side keys step away, as in Carpe Diem (cd-757). */
+.clep-card,.cust-card{--clep-focus:var(--t-ink,var(--accent));--clep-soft:var(--t2,var(--accent-soft));--clep-on-bg:var(--t1,var(--accent-soft));--clep-on-ink:var(--t-ink,var(--accent))}
+html[data-dress="night"] .clep-card,html[data-dress="night"] .cust-card{--clep-focus:var(--accent);--clep-soft:var(--accent-soft);--clep-on-bg:rgba(212,189,226,.15);--clep-on-ink:var(--accent-hi,var(--accent))}
+.sheet.center.clep-card{width:min(400px,calc(100vw - 1.5rem))}
+.clep-tag{margin:0;padding:0 2px 4px;font-size:12.5px;line-height:1.45;color:var(--ink-3)}
+.clep-ringwrap{display:flex;justify-content:center;margin:6px 0 2px}
+.clep-ringwrap svg{display:block;overflow:visible}
+.clep-track{stroke:var(--clep-soft)}
+.clep-arc{stroke:var(--clep-focus);transition:stroke-dashoffset .95s linear,stroke .3s ease}
+.clep-arc[data-phase="short"],.clep-arc[data-phase="long"]{stroke:rgb(var(--gw,184,134,47))}
+.clep-t{fill:var(--ink);font-family:var(--serif);font-size:42px;font-variant-numeric:tabular-nums}
+.clep-ph{fill:var(--ink-3);font-family:var(--sans);font-size:12.5px;letter-spacing:.4px}
+.clep-dots{text-align:center;margin:2px 0 12px;min-height:8px;line-height:8px}
+.clep-dots span{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 3px;background:var(--clep-soft);vertical-align:top}
+.clep-dots span.done{background:var(--clep-focus)}
+.clep-ctl{display:flex;gap:8px;align-items:center}
+.clep-ctl .clep-flex{flex:1}
+.clep-today{text-align:center;font-size:12px;color:var(--ink-3);margin:12px 0 2px}
+.clep-rule{height:1px;background:var(--hair);margin:12px 0 6px}
+.clep-set-head{font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--ink-3);margin:2px 0}
+.clep-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;margin:0}
+.clep-row .pr-label{flex:1;min-width:0;padding-right:12px;font-size:13px;color:var(--ink-2)}
+.clep-num{width:60px;flex:0 0 60px;box-sizing:border-box;text-align:center;border:1px solid var(--hair-2);border-radius:7px;padding:6px;font:13px var(--sans);
+  background:var(--paper);color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.clep-num:focus-visible{outline:2px solid var(--focus,var(--accent));outline-offset:1px}
+.clep-tgl{border:1px solid var(--hair-2);border-radius:7px;padding:6px 14px;cursor:pointer;font:600 12.5px/1 var(--sans);color:var(--ink-2);background:var(--paper);
+  box-shadow:0 1px 0 rgba(var(--fam,74,44,62),.08);transition:background .14s ease,transform .12s ease,box-shadow .12s ease;-webkit-tap-highlight-color:transparent}
+.clep-tgl:hover{transform:translateY(-1px);box-shadow:0 2px 4px rgba(var(--fam,74,44,62),.12)}
+.clep-tgl.on{background:var(--clep-on-bg);color:var(--clep-on-ink)}
+html[data-dress="night"] .clep-num,html[data-dress="night"] .clep-tgl{background:var(--paper-3,var(--paper));border-color:rgba(220,200,232,.18)}
+html[data-dress="night"] .clep-tgl{box-shadow:0 1px 0 rgba(0,0,0,.35)}
+html[data-dress="night"] .clep-tgl.on{background:var(--clep-on-bg);color:var(--clep-on-ink)}
+html[data-motion="still"] .clep-arc,html[data-motion="still"] #fab-clock .horo-ring .prog{transition:none}
+html:has(.sheet.clep-card) .fabs{visibility:hidden}
+/* the hourglass while the water runs */
+#fab-clock .horo-ring{position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%);z-index:2;overflow:visible;pointer-events:none;line-height:0}
+#fab-clock .horo-ring svg{display:block;overflow:visible}
+#fab-clock .horo-ring .track{stroke:rgb(var(--gw,184,134,47));stroke-opacity:.28}
+#fab-clock .horo-ring .prog{stroke:rgb(var(--gw,184,134,47));transition:stroke-dashoffset .95s linear}
+html[data-dress="night"] #fab-clock .horo-ring .track{stroke-opacity:.34}
+#fab-clock .horo-num{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;box-sizing:border-box;border-radius:50%;padding:0;
+  display:flex;align-items:center;justify-content:center;font:800 8px/1 var(--mono);letter-spacing:0;font-variant-numeric:tabular-nums;
+  color:var(--t-ink,#61386a);background:rgba(255,255,255,.96);box-shadow:0 1px 3px rgba(var(--fam,74,44,62),.28);z-index:3;pointer-events:none}
+html[data-dress="night"] #fab-clock .horo-num{color:#3a2440;background:rgba(241,235,242,.96);box-shadow:0 1px 3px rgba(0,0,0,.55)}
+#fab-clock .horo-dot{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:rgb(var(--gw,184,134,47));z-index:2;pointer-events:none}
+/* Custodia's word, as Ingenium's */
+.cust-back{position:fixed;inset:0;z-index:600;background:rgba(12,8,22,.55);display:flex;align-items:center;justify-content:center;padding:22px;
+  animation:fade calc(.25s * var(--dur,1)) ease-out}
+.cust-card{max-width:430px;width:100%;box-sizing:border-box;border-radius:14px;padding:22px 24px;background:var(--paper);color:var(--ink);
+  border:1px solid rgba(var(--fam,74,44,62),.12);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+html[data-dress="night"] .cust-card{background:var(--paper-2,var(--paper));border-color:rgba(255,255,255,.08)}
+.cust-e{font-size:26px;line-height:1.2;text-align:center;margin-bottom:4px}
+.cust-card h3{margin:0 0 8px;font-family:var(--serif);font-size:17px;font-weight:600;text-align:center;color:var(--ink)}
+.cust-b{margin:0 0 14px;font-size:13.5px;line-height:1.55;text-align:center;color:var(--ink-2)}
+.cust-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.cust-acts+.cust-acts{margin-top:8px}
+.cust-acts .key{font-size:12.5px}
+.cust-f{margin:12px 0 0;font-size:11px;text-align:center;color:var(--ink-3)}
