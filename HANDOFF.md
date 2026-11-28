@@ -715,6 +715,49 @@ STATE
   t_facts 45/45, t_interpres 77/77, t_browser 38/38, t_studio 99/99, t_smoke 191/191, t_nav 13/13, t_auto 15/15, t_schedae 25/25,
   t_scholar 22/22, t_fontes 17/17, t_desk 29/29, t_lock 42/42, t_lang all passed.
   NEXT: the Author Studios' makeover in Ingenium and Carpe Diem, as the standard for all my apps; the Desk's apps; the logo.
+- Build 145 (28 November), my words (28 November): "I want you to redesign the Online Status panel and truly expand and deepen its features
+  and capabilities to better support the app and improve Clavis as an app and ecosystem overall ... Most of all, I want it to be completely
+  secure on the web and offer top notch state of the art end-to-end sealed encryption and security system"; and "Also please make sure that
+  the flat surfaces get the signature animated popped out raised look upon hover in the app." (I approved the previews.)
+  - THE STATUS PANEL (src/status.js, rewritten; src/clavis.css, build 145's block), in the Menu's manner: a sheet 440 px wide with a fine
+    champagne rim, the state of things in spaced capitals under its title (Online · Guest · Not sealed; Private session when on), six small
+    raised tiles with medallions (Connection, Sources, Privacy, Protection, Backups, This copy), each with a word of its state, and the chosen
+    one's part below, one at a time (Protection first). No green: a source that answers is Wisteria, a slow one champagne, a silent one garnet.
+    - CONNECTION: online or not, what the network says of itself (where the browser tells), the last question's time; STAY OFFLINE, a setting
+      that lasts (LV.S.offlineOnly, now saved): Clavis asks no source at all, the Online key says Offline.
+    - SOURCES: the 29 sources Clavis asks, in eight groups (the web, encyclopaedia and words, scholarly, news, pictures and videos, places,
+      money and holidays, translation); never asked on their own: "Check every source" asks each once with the word astrolabe (four at a
+      time, 9 s each), and says how fast each answered, or that it refused, or that it is turned off in Display.
+    - PRIVACY: what has left the device since Clavis opened, source by source (every question, through window.fetch, named by LV.fetch; every
+      picture or map drawn from the web, by the browser's own record): hosts, counts and times only, in memory, never the words; the ten
+      busiest first, "Show every one"; the promises (no account, no tracking, no cookies with its questions, the page's address cut to its
+      origin, https); a PRIVATE SESSION (nothing searched kept in History or in the result keep; memory only; the Online key says "· Private");
+      suggestions as I type (this device only, or also Wikipedia, saying what it sends).
+    - PROTECTION: build 124's sign-in, seal and recovery, keys and ids as they were (tests/t_lock.js still passes).
+    - BACKUPS: what is kept (the library, History, the waiting list, answers kept for offline), the room it takes and the browser's quota, a
+      request that the browser never clear it (navigator.storage.persist), and a SEALED BACKUP: everything Clavis keeps under its own names (as
+      the lock's priv(), less the lock record, the door's look and the error log) and its keep's records (items, history, later, meta; not the
+      result cache) in one .clavis file, sealed with AES-256-GCM under a key stretched from my own phrase (12 characters or more) or ten words
+      given there (the lock's 512 words), by PBKDF2-SHA-256, 600,000 rounds, a fresh 16-byte salt and 12-byte nonce each time, gzip first; the
+      file's own description (its kind, build, date, the stretching and the counts) is bound in as the additional data, so it cannot be altered
+      unseen. Opened with its phrase anywhere, it is either added to what is there (Add what is missing) or put in place of it (a second press
+      confirms); Clavis then opens again. The Public sample cannot make or open one.
+    - THIS COPY: the build, where it runs, the offline keep, script errors since it opened, web cryptography, the copyright line, and the
+      Author Studio's Troubleshoot one press away.
+  - THE FLAT SURFACES RISE (src/clavis.css, the second build 145 block): build 129 had kept the raise for the search results alone (my words of
+    27 November); now every flat surface takes it: the cards (the knowledge panel, the quick answers, Elsewhere, the library's card and drop,
+    Interpres's and Travel's forms, Interpres's best answer), the image tiles, the citation box and the Status panel's part and form: at rest
+    on a fine edge, under the pointer 2 px up over Ingenium's deep layered shadow (--raise); Still, Flat depth and less motion keep them still.
+  Tests (the page opened from its file; this session could not start a local server): t_status 54/54 (new: the sheet, its tiles and state
+  line; the sources asked only on request, each once, a refusal said, no green; the ledger and Show every one; a private session keeps
+  nothing; Stay offline asks nothing and is kept; the sealed backup: too short a phrase refused, ten words, the file's cipher and stretching,
+  nothing readable in it, an altered description and a wrong phrase refused, the right phrase opening it and putting a page back; This copy
+  and Troubleshoot; French and Kreyòl; night; a phone; the surfaces rising, kept still by Still and Flat), t_lock 42/42, t_smoke 191/191,
+  t_menu 22/22, t_gap 19/19, t_facts 45/45, t_nav 13/13, t_schedae 25/25, t_scholar 22/22, t_fontes 17/17, t_desk 29/29, t_interpres 77/77,
+  t_auto 15/15, t_lang all passed. t_studio 97/99 and t_browser 21/23: their remaining checks need the local server at 127.0.0.1 (the
+  same two Studio checks fail on build 144's page opened from its file; the browser's expects the address 127.0.0.1); run them served.
+  NEXT: the deeper pass I asked for (the search engine and browser further, security, AuDHD and scholarly needs), in verified builds; a
+  strict Content Security Policy for the page (connect-src to the sources it asks), proposed as its own build since it touches every room.
 - STOPPED BY ME (28 November), my words: "Stop this, looks absolutely horrible." This was a preview only (never built or pushed): Carpe
   Diem's Author Studio restyled toward Clavis's studio (a nib mark, a flat rail with line icons, capsule keys, an eyebrow over a serif
   title, white step cards). Do not take up the Author Studios' makeover for Carpe Diem or Ingenium again, in this design or another,
@@ -763,8 +806,9 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_facts.js http://127.0.0.1:8151/clavis.html OUT_DIR (the quick answers and the Videos tab)
   node tests/t_menu.js http://127.0.0.1:8151/clavis.html OUT_DIR (the Menu, and Home's desk folder)
   node tests/t_gap.js http://127.0.0.1:8151/clavis.html OUT_DIR (suggestions, the news by when, related searches, directions, the calculator)
+  node tests/t_status.js http://127.0.0.1:8151/clavis.html OUT_DIR (the Status panel: sources, privacy, Stay offline, the sealed backup; the surfaces rising)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 144.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 145.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

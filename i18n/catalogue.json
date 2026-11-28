@@ -90,6 +90,15 @@
 "bare": true
 },
 {
+"en": " from ",
+"fr": " de ",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": " ki soti nan "
+},
+{
 "en": " in ",
 "fr": " dans ",
 "where": [
@@ -179,6 +188,15 @@
 "ht": " sou "
 },
 {
+"en": " of about ",
+"fr": " sur environ ",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": " sou anviwon "
+},
+{
 "en": " of searching",
 "fr": " de recherche",
 "where": [
@@ -213,6 +231,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": " to ",
+"fr": " à ",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": " bay "
 },
 {
 "en": " waiting",
@@ -403,7 +430,8 @@
 "en": "a browser",
 "fr": "un navigateur",
 "where": [
-"studio.js"
+"studio.js",
+"status.js"
 ],
 "kind": "line",
 "ht": "yon navigatè"
@@ -592,7 +620,8 @@
 "en": "a page opened from a file",
 "fr": "une page ouverte depuis un fichier",
 "where": [
-"studio.js"
+"studio.js",
+"status.js"
 ],
 "kind": "line",
 "ht": "yon paj louvri nan yon fichye"
@@ -644,6 +673,15 @@
 "ht": "Yon poz ou merite"
 },
 {
+"en": "A phrase of your own (12 characters or more)",
+"fr": "Une phrase à vous (12 caractères ou plus)",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Yon fraz pa w (12 karaktè oswa plis)"
+},
+{
 "en": "A quiet minute",
 "fr": "Une minute au calme",
 "where": [
@@ -687,6 +725,15 @@
 ],
 "kind": "line",
 "ht": "Yon script kanpe ak yon erè"
+},
+{
+"en": "A sealed backup",
+"fr": "Une sauvegarde scellée",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Yon sovgad sele"
 },
 {
 "en": "a search",
@@ -843,6 +890,15 @@
 "ht": "Anviwon "
 },
 {
+"en": "about ",
+"fr": "environ ",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "anviwon "
+},
+{
 "en": "About Clavis",
 "fr": "À propos de Clavis",
 "where": [
@@ -951,6 +1007,24 @@
 ],
 "kind": "line",
 "ht": "Ajoute pwòp paj, seksyon, script ak stil pa w, oswa mete bagay sou kote."
+},
+{
+"en": "Add what is missing",
+"fr": "Ajouter ce qui manque",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Ajoute sa ki manke"
+},
+{
+"en": "Add what is missing keeps everything here and adds what this device lacks. Put it in place replaces what is here with the backup (a second press confirms). Clavis then opens again.",
+"fr": "Ajouter ce qui manque garde tout ce qui est ici et ajoute ce qui manque à cet appareil. La mettre en place remplace ce qui est ici par la sauvegarde (un second appui confirme). Clavis s’ouvre ensuite de nouveau.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Ajoute sa ki manke kenbe tout sa ki isit la e ajoute sa aparèy sa a pa genyen. Mete l an plas ranplase sa ki isit la ak sovgad la (yon dezyèm peze konfime). Apre sa Clavis louvri ankò."
 },
 {
 "en": "Add your own",
@@ -1079,6 +1153,15 @@
 "bare": true
 },
 {
+"en": "All rights reserved.",
+"fr": "Tous droits réservés.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Tout dwa rezève."
+},
+{
 "en": "All you keep, newest first.",
 "fr": "Tout ce que vous gardez, le plus récent d’abord.",
 "where": [
@@ -1121,6 +1204,24 @@
 ],
 "kind": "line",
 "ht": "Ak Wikipedya tou"
+},
+{
+"en": "Also Wikipedia",
+"fr": "Aussi Wikipédia",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Wikipedya tou"
+},
+{
+"en": "Also Wikipedia: each letter you type is sent to Wikipedia for its titles. This device only: nothing you type leaves until you search.",
+"fr": "Aussi Wikipédia : chaque lettre tapée est envoyée à Wikipédia pour ses titres. Cet appareil seulement : rien de ce que vous tapez ne sort avant la recherche.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Wikipedya tou: chak lèt ou tape ale bay Wikipedya pou tit li yo. Aparèy sa a sèlman: anyen ou tape pa soti anvan ou chèche."
 },
 {
 "en": "Always shown",
@@ -1217,7 +1318,8 @@
 "en": "And ",
 "fr": "Et ",
 "where": [
-"studio.js"
+"studio.js",
+"status.js"
 ],
 "kind": "line",
 "ht": "Ak "
@@ -1244,10 +1346,12 @@
 "en": "answer",
 "fr": "réponse",
 "where": [
-"web.js"
+"web.js",
+"status.js"
 ],
 "kind": "word",
-"bare": true
+"bare": true,
+"ht": "reponn"
 },
 {
 "en": "Answered",
@@ -1275,6 +1379,15 @@
 ],
 "kind": "word",
 "bare": true
+},
+{
+"en": "Answers kept for offline",
+"fr": "Réponses gardées hors ligne",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Repons kenbe pou san entènèt"
 },
 {
 "en": "Answers kept from searches",
@@ -1480,10 +1593,12 @@
 "en": "Asking…",
 "fr": "Je demande…",
 "where": [
-"ui2.js"
+"ui2.js",
+"status.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "N ap mande…"
 },
 {
 "en": "Astrolabe",
@@ -1615,6 +1730,15 @@
 "ht": "Oto: swiv jou ak lannwit aparèy sa a"
 },
 {
+"en": "available: sealing works here",
+"fr": "disponible : le scellement fonctionne ici",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "disponib: sele mache isit la"
+},
+{
 "en": "Averages from Google Flights' own data, published by Google; any one route can differ: ",
 "fr": "Moyennes tirées des données de Google Flights, publiées par Google ; un trajet donné peut différer : ",
 "where": [
@@ -1684,6 +1808,15 @@
 ],
 "kind": "line",
 "ht": "Retounen kote ou te ye"
+},
+{
+"en": "Backups",
+"fr": "Sauvegardes",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Sovgad"
 },
 {
 "en": "below ",
@@ -1859,7 +1992,8 @@
 "en": "Build ",
 "fr": "Version ",
 "where": [
-"studio.js"
+"studio.js",
+"status.js"
 ],
 "kind": "line",
 "ht": "Vèsyon "
@@ -1868,7 +2002,8 @@
 "en": "build ",
 "fr": "version ",
 "where": [
-"studio.js"
+"studio.js",
+"status.js"
 ],
 "kind": "line",
 "ht": "vèsyon "
@@ -1881,6 +2016,15 @@
 ],
 "kind": "line",
 "ht": "Lis ak pwen"
+},
+{
+"en": "bytes",
+"fr": "octets",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "okte"
 },
 {
 "en": "Cabin",
@@ -1934,7 +2078,8 @@
 "en": "Cancel",
 "fr": "Annuler",
 "where": [
-"studio.js"
+"studio.js",
+"status.js"
 ],
 "kind": "line",
 "ht": "Anile"
@@ -2137,6 +2282,15 @@
 "ht": "Pi bon mache lè w wè l "
 },
 {
+"en": "Check again",
+"fr": "Contrôler de nouveau",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Tcheke ankò"
+},
+{
 "en": "Check Clavis",
 "fr": "Contrôler Clavis",
 "where": [
@@ -2144,6 +2298,24 @@
 ],
 "kind": "line",
 "ht": "Tcheke Clavis"
+},
+{
+"en": "Check every part of Clavis…",
+"fr": "Contrôler chaque partie de Clavis…",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Tcheke chak pati Clavis…"
+},
+{
+"en": "Check every source",
+"fr": "Contrôler chaque source",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Tcheke chak sous"
 },
 {
 "en": "Check everything",
@@ -2194,10 +2366,11 @@
 "en": "Checking…",
 "fr": "Contrôle…",
 "where": [
-"studio.js"
+"studio.js",
+"status.js"
 ],
 "kind": "line",
-"ht": "Ap tcheke…"
+"ht": "N ap tcheke…"
 },
 {
 "en": "Chime",
@@ -2517,6 +2690,15 @@
 "ht": "Clavis regle pou l rete san entènèt"
 },
 {
+"en": "Clavis is set to stay offline: it asks no source at all, and searches only what you keep on this device.",
+"fr": "Clavis est réglé pour rester hors ligne : il n’interroge aucune source, et ne cherche que dans ce que vous gardez sur cet appareil.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Clavis regle pou l rete san entènèt: li pa mande okenn sous, e li chèche sèlman nan sa ou kenbe sou aparèy sa a."
+},
+{
 "en": "Clavis is using most of the room this browser gives it.",
 "fr": "Clavis utilise presque toute la place que lui donne ce navigateur.",
 "where": [
@@ -2553,6 +2735,24 @@
 "ht": "Clavis fèmen tèt li apre tan ou chwazi anba a si anyen pa fèt; li louvri ankò ak modpas ou."
 },
 {
+"en": "Clavis may ask its sources again.",
+"fr": "Clavis peut de nouveau interroger ses sources.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Clavis ka mande sous li yo ankò."
+},
+{
+"en": "Clavis opens again…",
+"fr": "Clavis s’ouvre de nouveau…",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Clavis ap louvri ankò…"
+},
+{
 "en": "Clavis started without your layers: the last start stopped while your script “",
 "fr": "Clavis a démarré sans vos ajouts : le dernier démarrage s’est arrêté pendant que tournait votre script « ",
 "where": [
@@ -2578,6 +2778,24 @@
 ],
 "kind": "line",
 "ht": "Clavis demare jan li te fèt la; ajou ou yo rete, pare pou tounen. Yon demaraj ki kanpe pandan youn nan script ou yo ap mache gen yon lòt san yo apre l, pou kont li."
+},
+{
+"en": "Clavis stays offline, so no source is asked.",
+"fr": "Clavis reste hors ligne : aucune source n’est interrogée.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Clavis rete san entènèt, kidonk yo pa mande okenn sous."
+},
+{
+"en": "Clavis stays offline: it asks no source.",
+"fr": "Clavis reste hors ligne : il n’interroge aucune source.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Clavis rete san entènèt: li pa mande okenn sous."
 },
 {
 "en": "Clavis works; a few things are worth a look. ",
@@ -2943,6 +3161,15 @@
 "bare": true
 },
 {
+"en": "Connection",
+"fr": "Connexion",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Koneksyon"
+},
+{
 "en": "Contents",
 "fr": "Sommaire",
 "where": [
@@ -3097,6 +3324,15 @@
 ],
 "kind": "line",
 "ht": "Koupe"
+},
+{
+"en": "Data saver",
+"fr": "Économie de données",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Ekonomi done"
 },
 {
 "en": "Dataset",
@@ -3604,6 +3840,15 @@
 "ht": "solèy kouche"
 },
 {
+"en": "Each is asked only when you search, for its own part of the answer. A check asks each one once, with the word astrolabe, and sends nothing about you.",
+"fr": "Chacune n’est interrogée que lorsque vous cherchez, pour sa part de la réponse. Un contrôle interroge chacune une fois, avec le mot astrolabe, et n’envoie rien sur vous.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Yo mande chak sèlman lè w ap chèche, pou pati pa l nan repons lan. Yon kontwòl mande chak youn yon fwa, ak mo astrolab, e li pa voye anyen sou ou."
+},
+{
 "en": "Each opens in its own tab with your words. Where an engine lets its AI be left out, Clavis leaves it out.",
 "fr": "Chacun s’ouvre dans son propre onglet avec vos mots. Quand un moteur permet de laisser son IA de côté, Clavis la laisse de côté.",
 "where": [
@@ -3767,6 +4012,15 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "Encyclopaedia and words",
+"fr": "Encyclopédie et mots",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Ansiklopedi ak mo"
 },
 {
 "en": "Encyclopaedia language",
@@ -4041,6 +4295,24 @@
 "kind": "line",
 "bare": true,
 "ht": "Tout"
+},
+{
+"en": "Everything Clavis keeps (your library, history, waiting list, notes, Fontes, the Desk's work and your settings) in one file. Choose a phrase, or take ten words: only they open it.",
+"fr": "Tout ce que Clavis garde (votre bibliothèque, l’historique, la liste d’attente, les notes, Fontes, le travail du Bureau et vos réglages) en un seul fichier. Choisissez une phrase, ou prenez dix mots : eux seuls l’ouvrent.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Tout sa Clavis kenbe (bibliyotèk ou, istwa, lis datant, nòt, Fontes, travay Biwo a ak reglaj ou) nan yon sèl fichye. Chwazi yon fraz, oswa pran dis mo: se sèlman yo ki louvri l."
+},
+{
+"en": "Everything Clavis keeps stays on this device. A sealed backup carries all of it to another device, or keeps it safe from a lost one, and only your phrase opens it.",
+"fr": "Tout ce que Clavis garde reste sur cet appareil. Une sauvegarde scellée en emporte tout vers un autre appareil, ou le met à l’abri d’un appareil perdu, et seule votre phrase l’ouvre.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Tout sa Clavis kenbe rete sou aparèy sa a. Yon sovgad sele pote tout bay yon lòt aparèy, oswa pwoteje l si yon aparèy pèdi, e se sèlman fraz ou ki louvri l."
 },
 {
 "en": "Everything Clavis needs is in order. ",
@@ -4588,6 +4860,15 @@
 "bare": true
 },
 {
+"en": "Forget this record",
+"fr": "Oublier ce relevé",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Bliye kont sa a"
+},
+{
 "en": "Found in ",
 "fr": "Trouvé dans ",
 "where": [
@@ -4794,6 +5075,15 @@
 "ht": "Dore"
 },
 {
+"en": "Give me ten words",
+"fr": "Donnez-moi dix mots",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Ban m dis mo"
+},
+{
 "en": "Give the page a name.",
 "fr": "Donnez un nom à la page.",
 "where": [
@@ -4837,6 +5127,15 @@
 ],
 "kind": "line",
 "ht": "Veye lè m travay twò lontan"
+},
+{
+"en": "Guest",
+"fr": "Invité",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Envite"
 },
 {
 "en": "Guest: no sign-in",
@@ -4954,7 +5253,8 @@
 "where": [
 "ui.js",
 "ui2.js",
-"studio.js"
+"studio.js",
+"status.js"
 ],
 "kind": "line",
 "bare": true,
@@ -5050,6 +5350,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "How it is sealed: AES-256-GCM, under a key stretched from your phrase by PBKDF2-SHA-256 (600,000 rounds), with a fresh salt and nonce for every file; what the file says of itself is bound into the seal. Without the phrase, no one can open it, not even Clavis.",
+"fr": "Comment elle est scellée : AES-256-GCM, sous une clé étirée de votre phrase par PBKDF2-SHA-256 (600 000 tours), avec un sel et un nonce neufs pour chaque fichier ; ce que le fichier dit de lui-même est lié au sceau. Sans la phrase, personne ne peut l’ouvrir, pas même Clavis.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Kijan li sele: AES-256-GCM, anba yon kle yo etire nan fraz ou ak PBKDF2-SHA-256 (600 000 tou), ak yon sèl ak yon nonce tou nèf pou chak fichye; sa fichye a di sou tèt li mare nan sele a. San fraz la, pèsonn pa ka louvri l, menm Clavis."
 },
 {
 "en": "How it works",
@@ -5418,6 +5727,24 @@
 "ht": "Li pa t ka louvri isit la."
 },
 {
+"en": "It could not be put back.",
+"fr": "Elle n’a pas pu être remise.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Li pa t ka remete."
+},
+{
+"en": "It could not be sealed: ",
+"fr": "Elle n’a pas pu être scellée : ",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Li pa t ka sele: "
+},
+{
 "en": "It is the body that carries the scholar. A proper bite now buys a clearer hour.",
 "fr": "C’est le corps qui porte l’étudiant. Une vraie bouchée maintenant vaut une heure plus claire.",
 "where": [
@@ -5587,6 +5914,15 @@
 "ht": "Paj li (HTML; li mache nan yon ankadreman pa l, lwen done ou yo)"
 },
 {
+"en": "Its phrase",
+"fr": "Sa phrase",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Fraz li"
+},
+{
 "en": "Its sign (an emoji or a letter)",
 "fr": "Son signe (un emoji ou une lettre)",
 "where": [
@@ -5712,6 +6048,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "Keep it safe from clean-ups",
+"fr": "Le mettre à l’abri des nettoyages",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Pwoteje l kont netwayaj"
 },
 {
 "en": "Keep puts a result in your library, searchable with no connection; a Wikipedia article is kept whole. Later puts it aside on the home page. Read here opens an article inside Clavis, calm and without adverts.",
@@ -6032,6 +6377,33 @@
 "bare": true
 },
 {
+"en": "Last library file",
+"fr": "Dernier fichier de bibliothèque",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Dènye fichye bibliyotèk"
+},
+{
+"en": "Last question",
+"fr": "Dernière question",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Dènye kesyon"
+},
+{
+"en": "Last sealed backup",
+"fr": "Dernière sauvegarde scellée",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Dènye sovgad sele"
+},
+{
 "en": "Lately",
 "fr": "Dernièrement",
 "where": [
@@ -6164,6 +6536,15 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "like ",
+"fr": "comme ",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "tankou "
 },
 {
 "en": "Line spacing",
@@ -6348,6 +6729,24 @@
 "ht": "pi ba "
 },
 {
+"en": "Made",
+"fr": "Faite",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Fèt"
+},
+{
+"en": "Made by",
+"fr": "Conçu par",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Fèt pa"
+},
+{
 "en": "Map",
 "fr": "Carte",
 "where": [
@@ -6476,6 +6875,15 @@
 ],
 "kind": "line",
 "ht": "lendi"
+},
+{
+"en": "Money and holidays",
+"fr": "Argent et jours fériés",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Lajan ak jou ferye"
 },
 {
 "en": "More kinds of result",
@@ -6696,10 +7104,12 @@
 "where": [
 "web.js",
 "scholar.js",
-"search.js"
+"search.js",
+"status.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Nouvèl"
 },
 {
 "en": "Next week",
@@ -6768,6 +7178,15 @@
 "bare": true
 },
 {
+"en": "No account, no advertising, no tracking: Clavis has no server of its own and keeps nothing of yours anywhere but here.",
+"fr": "Aucun compte, aucune publicité, aucun pistage : Clavis n’a pas de serveur à lui et ne garde rien de vous ailleurs qu’ici.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Pa gen kont, pa gen piblisite, pa gen swivi: Clavis pa gen sèvè pa l e li pa kenbe anyen pou ou okenn lòt kote ke isit la."
+},
+{
 "en": "No advertising, no tracking",
 "fr": "Ni publicité ni pistage",
 "where": [
@@ -6793,6 +7212,24 @@
 ],
 "kind": "line",
 "ht": "Pa gen IA"
+},
+{
+"en": "No answer",
+"fr": "Pas de réponse",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Pa reponn"
+},
+{
+"en": "No answer in 9 s",
+"fr": "Pas de réponse en 9 s",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Pa reponn nan 9 s"
 },
 {
 "en": "No author by that name in OpenAlex.",
@@ -6850,6 +7287,15 @@
 "bare": true
 },
 {
+"en": "No connection: the sources can be checked once it returns.",
+"fr": "Pas de connexion : les sources pourront être contrôlées à son retour.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Pa gen koneksyon: ou ka tcheke sous yo lè li tounen."
+},
+{
 "en": "No connection: these come from what this device keeps.",
 "fr": "Pas de connexion : ces résultats viennent de ce que cet appareil garde.",
 "where": [
@@ -6857,6 +7303,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "No cookies go out with its questions, and the address of this page is cut to its origin before a source sees it.",
+"fr": "Aucun cookie ne part avec ses questions, et l’adresse de cette page est réduite à son origine avant qu’une source la voie.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Pa gen kouki ki soti ak kesyon li yo, e yo koupe adrès paj sa a jis orijin li anvan yon sous wè l."
 },
 {
 "en": "No DOI",
@@ -6966,6 +7421,15 @@
 "bare": true
 },
 {
+"en": "none yet",
+"fr": "aucune encore",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "poko genyen"
+},
+{
 "en": "Nonstop only: a flight with one stop has on average cost about 22% less than a nonstop one.",
 "fr": "Sans escale seulement : un vol avec une escale a en moyenne coûté environ 22 % de moins qu’un vol direct.",
 "where": [
@@ -6993,6 +7457,15 @@
 "bare": true
 },
 {
+"en": "not asked yet",
+"fr": "pas encore demandé",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "poko mande"
+},
+{
 "en": "Not asked: Clavis is set to stay offline",
 "fr": "Pas interrogé : Clavis est réglé pour rester hors ligne",
 "where": [
@@ -7002,13 +7475,41 @@
 "ht": "Pa mande: Clavis regle pou l rete san entènèt"
 },
 {
+"en": "Not asked: Clavis stays offline",
+"fr": "Pas interrogée : Clavis reste hors ligne",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Pa mande: Clavis rete san entènèt"
+},
+{
 "en": "Not asked: no connection",
 "fr": "Pas interrogé : pas de connexion",
 "where": [
-"studio.js"
+"studio.js",
+"status.js"
 ],
 "kind": "line",
 "ht": "Pa mande: pa gen koneksyon"
+},
+{
+"en": "not available here",
+"fr": "non disponible ici",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "pa disponib isit la"
+},
+{
+"en": "Not checked",
+"fr": "Non contrôlées",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Poko tcheke"
 },
 {
 "en": "Not checked yet",
@@ -7074,6 +7575,15 @@
 "ht": "Pa chaje: "
 },
 {
+"en": "not needed: the page carries everything inside it",
+"fr": "inutile : la page porte tout en elle",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "pa nesesè: paj la pote tout anndan l"
+},
+{
 "en": "Not now",
 "fr": "Pas maintenant",
 "where": [
@@ -7089,6 +7599,15 @@
 ],
 "kind": "line",
 "ht": "Pa disponib isit la"
+},
+{
+"en": "not offered here",
+"fr": "non proposé ici",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "pa disponib isit la"
 },
 {
 "en": "Not reachable in this window",
@@ -7109,13 +7628,22 @@
 "ht": "pa fèt"
 },
 {
-"en": "Not sealed: how the sign-in looks (day or night, its colours, its language) and whether this device is set to dark, so the door can greet you before it opens; the lock record itself, which holds only keys sealed by your password and your phrase; and files you save out of Clavis (citations, exports), which are yours to keep where you choose.",
-"fr": "Non scellés : l’apparence de la connexion (jour ou nuit, ses couleurs, sa langue) et le réglage sombre de cet appareil, pour que la porte puisse vous accueillir avant de s’ouvrir ; l’enregistrement du verrou lui-même, qui ne contient que des clés scellées par votre mot de passe et votre phrase ; et les fichiers que vous enregistrez hors de Clavis (citations, exports), que vous gardez où vous voulez.",
+"en": "Not sealed",
+"fr": "Non scellé",
 "where": [
 "status.js"
 ],
 "kind": "line",
-"ht": "Pa sele: jan koneksyon an parèt (jou oswa lannwit, koulè li, lang li) ak si aparèy sa a mete sou nwa, pou pòt la ka resevwa w anvan li louvri; anrejistreman kadna a li menm, ki genyen sèlman kle ki sele ak modpas ou ak fraz ou; ak fichye ou anrejistre deyò Clavis (sitasyon, ekspòtasyon), ou kenbe yo kote ou vle."
+"ht": "Pa sele"
+},
+{
+"en": "Not sealed: how the sign-in looks (day or night, its colours, its language) and whether this device is set to dark, so the door can greet you before it opens; the lock record itself, which holds only keys sealed by your password and your phrase; and files you save out of Clavis (citations, exports), which are yours to keep where you choose. A sealed backup (Backups) is sealed by its own phrase.",
+"fr": "Non scellés : l’apparence de la connexion (jour ou nuit, ses couleurs, sa langue) et le réglage sombre de cet appareil, pour que la porte puisse vous accueillir avant de s’ouvrir ; l’enregistrement du verrou lui-même, qui ne contient que des clés scellées par votre mot de passe et votre phrase ; et les fichiers que vous enregistrez hors de Clavis (citations, exports), que vous gardez où vous voulez. Une sauvegarde scellée (Sauvegardes) est scellée par sa propre phrase.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Pa sele: jan koneksyon an parèt (jou oswa lannwit, koulè li, lang li) ak si aparèy sa a mete sou nwa, pou pòt la ka resevwa w anvan li louvri; anrejistreman kadna a li menm, ki genyen sèlman kle ki sele ak modpas ou ak fraz ou; ak fichye ou anrejistre deyò Clavis (sitasyon, ekspòtasyon), ou kenbe yo kote ou vle. Yon sovgad sele (Sovgad) sele ak pwòp fraz pa l."
 },
 {
 "en": "Not set up yet",
@@ -7125,6 +7653,15 @@
 ],
 "kind": "line",
 "ht": "Poko an plas"
+},
+{
+"en": "not set up yet",
+"fr": "pas encore en place",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "poko an plas"
 },
 {
 "en": "Not told here",
@@ -7235,6 +7772,15 @@
 "ht": "Anyen Clavis di pa gen mo sa yo."
 },
 {
+"en": "Nothing has left this device since Clavis opened at ",
+"fr": "Rien n’a quitté cet appareil depuis l’ouverture de Clavis à ",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Anyen pa kite aparèy sa a depi Clavis louvri a "
+},
+{
 "en": "Nothing here in this part of your life.",
 "fr": "Rien ici dans cette part de votre vie.",
 "where": [
@@ -7340,6 +7886,15 @@
 "bare": true
 },
 {
+"en": "Nothing sent",
+"fr": "Rien d’envoyé",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Anyen pa soti"
+},
+{
 "en": "Nothing to do in Clavis; try again later. When a source is slow, Clavis shows what the others found first.",
 "fr": "Rien à faire dans Clavis ; réessayez plus tard. Quand une source est lente, Clavis montre d’abord ce que les autres ont trouvé.",
 "where": [
@@ -7364,6 +7919,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "nothing went wrong",
+"fr": "rien ne s’est mal passé",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "anyen pa mal pase"
 },
 {
 "en": "Nothing went wrong since Clavis was opened on this device.",
@@ -7434,10 +7998,12 @@
 "fr": "Non",
 "where": [
 "ui2.js",
-"side.js"
+"side.js",
+"status.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Non"
 },
 {
 "en": "Off opens straight to the search.",
@@ -7478,6 +8044,15 @@
 "ht": "San entènèt"
 },
 {
+"en": "Offline keep",
+"fr": "Réserve hors ligne",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Rezèv san entènèt"
+},
+{
 "en": "Often: about every hour",
 "fr": "Souvent : environ toutes les heures",
 "where": [
@@ -7516,10 +8091,12 @@
 "en": "On",
 "fr": "Oui",
 "where": [
-"side.js"
+"side.js",
+"status.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Wi"
 },
 {
 "en": "On ",
@@ -7565,6 +8142,42 @@
 ],
 "kind": "line",
 "ht": "Sou biwo ou (oswa Sa k ap tann ou)"
+},
+{
+"en": "On: Clavis asks no source, even with a connection; you search what you keep, and nothing leaves for a search. It lasts until you turn it off.",
+"fr": "Oui : Clavis n’interroge aucune source, même connecté ; vous cherchez dans ce que vous gardez, et rien ne sort pour une recherche. Cela dure jusqu’à ce que vous le désactiviez.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Wi: Clavis pa mande okenn sous, menm avèk koneksyon; ou chèche nan sa ou kenbe, e anyen pa soti pou yon rechèch. Sa dire jiskaske ou retire l."
+},
+{
+"en": "on: Clavis keeps its pictures small",
+"fr": "activée : Clavis garde ses images petites",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "aktive: Clavis kenbe foto li yo piti"
+},
+{
+"en": "on: Clavis opens with no connection",
+"fr": "active : Clavis s’ouvre sans connexion",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "aktive: Clavis louvri san koneksyon"
+},
+{
+"en": "On: nothing you search is kept, neither in History nor in the answers kept to reopen offline. It ends when Clavis closes; what you keep on purpose stays kept.",
+"fr": "Oui : rien de ce que vous cherchez n’est gardé, ni dans l’historique ni dans les réponses gardées pour rouvrir hors ligne. Elle prend fin à la fermeture de Clavis ; ce que vous gardez exprès reste gardé.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Wi: anyen ou chèche pa kenbe, ni nan Istwa ni nan repons yo kenbe pou relouvri san entènèt. Li fini lè Clavis fèmen; sa ou kenbe espre rete kenbe."
 },
 {
 "en": "On: signed in as ",
@@ -7669,6 +8282,15 @@
 "ht": "Louvri "
 },
 {
+"en": "Open a sealed backup…",
+"fr": "Ouvrir une sauvegarde scellée…",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Louvri yon sovgad sele…"
+},
+{
 "en": "Open access",
 "fr": "Libre accès",
 "where": [
@@ -7727,6 +8349,7 @@
 "fr": "L’ouvrir",
 "where": [
 "studio.js",
+"status.js",
 "shared panels"
 ],
 "kind": "line",
@@ -7861,6 +8484,15 @@
 "ht": "Louvri nan yon fichye: pa itilize"
 },
 {
+"en": "Opened: what it holds",
+"fr": "Ouverte : ce qu’elle contient",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Louvri: sa li genyen"
+},
+{
 "en": "Opening ",
 "fr": "Ouverture de ",
 "where": [
@@ -7873,10 +8505,12 @@
 "en": "Opening…",
 "fr": "Ouverture…",
 "where": [
-"ui2.js"
+"ui2.js",
+"status.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "N ap louvri…"
 },
 {
 "en": "Openly licensed picture",
@@ -8288,6 +8922,15 @@
 "bare": true
 },
 {
+"en": "Pictures and videos",
+"fr": "Images et vidéos",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Foto ak videyo"
+},
+{
 "en": "Pictures beside results",
 "fr": "Images à côté des résultats",
 "where": [
@@ -8331,6 +8974,15 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "Places, maps and weather",
+"fr": "Lieux, cartes et météo",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Kote, kat ak meteyo"
 },
 {
 "en": "Plain",
@@ -8432,6 +9084,15 @@
 "ht": "Peze yon liy pou wè poukisa, ak kisa pou fè."
 },
 {
+"en": "Press again to replace",
+"fr": "Appuyez encore pour remplacer",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Peze ankò pou ranplase"
+},
+{
 "en": "Press any words in Clavis",
 "fr": "Appuyez sur des mots de Clavis",
 "where": [
@@ -8504,6 +9165,60 @@
 "ht": "Pri"
 },
 {
+"en": "Privacy",
+"fr": "Confidentialité",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Vi prive"
+},
+{
+"en": "Private",
+"fr": "Privé",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Prive"
+},
+{
+"en": "Private session",
+"fr": "Session privée",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Sesyon prive"
+},
+{
+"en": "private session",
+"fr": "session privée",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "sesyon prive"
+},
+{
+"en": "Private session ended.",
+"fr": "Session privée terminée.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Sesyon prive a fini."
+},
+{
+"en": "Private session: nothing you search now is kept.",
+"fr": "Session privée : rien de ce que vous cherchez maintenant n’est gardé.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Sesyon prive: anyen ou chèche kounye a pa kenbe."
+},
+{
 "en": "Professional",
 "fr": "Professionnel",
 "where": [
@@ -8519,6 +9234,15 @@
 ],
 "kind": "line",
 "ht": "Pwoteje kopi sa a ak yon koneksyon…"
+},
+{
+"en": "Protection",
+"fr": "Protection",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Pwoteksyon"
 },
 {
 "en": "Protection: off.",
@@ -8598,6 +9322,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "Put it in place…",
+"fr": "La mettre en place…",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Mete l an plas…"
 },
 {
 "en": "Put it on the page",
@@ -8804,7 +9537,8 @@
 "en": "ready from the next opening",
 "fr": "prête à la prochaine ouverture",
 "where": [
-"studio.js"
+"studio.js",
+"status.js"
 ],
 "kind": "line",
 "ht": "pare pwochen fwa li louvri"
@@ -8872,6 +9606,15 @@
 ],
 "kind": "line",
 "ht": "Refize"
+},
+{
+"en": "Refused (",
+"fr": "Refusée (",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Refize ("
 },
 {
 "en": "Related",
@@ -9076,7 +9819,8 @@
 "en": "Restored: ",
 "fr": "Rétabli : ",
 "where": [
-"studio.js"
+"studio.js",
+"status.js"
 ],
 "kind": "line",
 "ht": "Retabli: "
@@ -9228,6 +9972,15 @@
 "ht": "Ase plas, e sa Clavis kenbe rete."
 },
 {
+"en": "Room it takes",
+"fr": "Place occupée",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Plas li pran"
+},
+{
 "en": "Rooms",
 "fr": "Salles",
 "where": [
@@ -9301,6 +10054,15 @@
 "ht": "mache lè Clavis demare"
 },
 {
+"en": "Safe from clean-ups",
+"fr": "À l’abri des nettoyages",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Pwoteje kont netwayaj"
+},
+{
 "en": "Safe search",
 "fr": "Recherche sûre",
 "where": [
@@ -9335,6 +10097,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Save a sealed backup…",
+"fr": "Enregistrer une sauvegarde scellée…",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Anrejistre yon sovgad sele…"
 },
 {
 "en": "Save it as a file",
@@ -9414,10 +10185,12 @@
 "fr": "Savant",
 "where": [
 "ui.js",
-"studio.js"
+"studio.js",
+"status.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Akademik"
 },
 {
 "en": "Scholarly books",
@@ -9574,6 +10347,51 @@
 "ht": "Script yo mache nan pwochen demaraj la, nan lòd lis la; Lanse l kounye a fè youn mache touswit. Sa yon script chanje sou paj la dire jiskaske Clavis demare ankò. Yon script ka li e chanje sa Clavis kenbe sou aparèy sa a."
 },
 {
+"en": "Seal and save",
+"fr": "Sceller et enregistrer",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Sele epi anrejistre"
+},
+{
+"en": "Sealed",
+"fr": "Scellé",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Sele"
+},
+{
+"en": "Sealed ",
+"fr": "Scellée ",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Sele "
+},
+{
+"en": "Sealed backup saved: ",
+"fr": "Sauvegarde scellée enregistrée : ",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Sovgad sele anrejistre: "
+},
+{
+"en": "Sealed with",
+"fr": "Scellée avec",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Sele ak"
+},
+{
 "en": "Sealed with AES-256-GCM under a 256-bit key held only in memory; your password is stretched with PBKDF2-SHA-256 (",
 "fr": "Scellé avec AES-256-GCM sous une clé de 256 bits gardée seulement en mémoire ; votre mot de passe est étiré avec PBKDF2-SHA-256 (",
 "where": [
@@ -9599,6 +10417,15 @@
 ],
 "kind": "line",
 "ht": "Sele, avèk yon koneksyon: reglaj ou; bibliyotèk ou (paj ak travay ou kenbe); istwa ou ak lis datant ou; paj ou kenbe pou li san entènèt; nòt, panse, rapèl ak revèy ou; kaye pri ou ak kote meteyo ou kenbe; sous Fontes ou. Chak sele ak AES-256-GCM anba yon kle se sèlman modpas ou oswa fraz rekiperasyon ou ki louvri l, e menm non yo klase l anba yo kache."
+},
+{
+"en": "Sealing…",
+"fr": "Scellement…",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "N ap sele…"
 },
 {
 "en": "Search",
@@ -9879,6 +10706,15 @@
 "bare": true
 },
 {
+"en": "Settings and stores",
+"fr": "Réglages et réserves",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Reglaj ak rezèv"
+},
+{
 "en": "Settings that match.",
 "fr": "Réglages correspondants.",
 "where": [
@@ -9985,6 +10821,15 @@
 ],
 "kind": "line",
 "ht": "Montre Clavis bò kote"
+},
+{
+"en": "Show every one",
+"fr": "Les montrer toutes",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Montre yo tout"
 },
 {
 "en": "Show on the map",
@@ -10131,6 +10976,24 @@
 "ht": "Depi Clavis louvri"
 },
 {
+"en": "Since Clavis opened at ",
+"fr": "Depuis l’ouverture de Clavis à ",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Depi Clavis louvri a "
+},
+{
+"en": "Since it opened",
+"fr": "Depuis son ouverture",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Depi li louvri"
+},
+{
 "en": "Skip",
 "fr": "Passer",
 "where": [
@@ -10156,6 +11019,15 @@
 ],
 "kind": "line",
 "ht": "Diapozitiv: yon prezantasyon pou montre oswa enprime"
+},
+{
+"en": "Slow: ",
+"fr": "Lente : ",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Lan: "
 },
 {
 "en": "Slow: answered in ",
@@ -10282,6 +11154,15 @@
 ],
 "kind": "word",
 "bare": true
+},
+{
+"en": "Sources",
+"fr": "Sources",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Sous yo"
 },
 {
 "en": "Sources and credits",
@@ -10443,6 +11324,33 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "Stay offline",
+"fr": "Rester hors ligne",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Rete san entènèt"
+},
+{
+"en": "Staying offline",
+"fr": "Reste hors ligne",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Rete san entènèt"
+},
+{
+"en": "staying offline",
+"fr": "reste hors ligne",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "rete san entènèt"
 },
 {
 "en": "step in the history",
@@ -10621,7 +11529,8 @@
 "en": "Suggestions as you type",
 "fr": "Suggestions pendant la frappe",
 "where": [
-"ui2.js"
+"ui2.js",
+"status.js"
 ],
 "kind": "line",
 "ht": "Sijesyon pandan w ap tape"
@@ -10728,6 +11637,15 @@
 "ht": "Fichye sa a pa Atelye otè a ki fè l."
 },
 {
+"en": "That phrase does not open this file, or the file was changed.",
+"fr": "Cette phrase n’ouvre pas ce fichier, ou le fichier a été modifié.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Fraz sa a pa louvri fichye sa a, oswa yo chanje fichye a."
+},
+{
 "en": "The accent colour",
 "fr": "La couleur d’accent",
 "where": [
@@ -10791,6 +11709,15 @@
 "ht": "Ba a, ak tout bouton yo deyò"
 },
 {
+"en": "The browser declined; a sealed backup keeps it safe all the same.",
+"fr": "Le navigateur a refusé ; une sauvegarde scellée le protège tout de même.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Navigatè a refize; yon sovgad sele pwoteje l kanmenm."
+},
+{
 "en": "The browser may clear what Clavis keeps when the device runs short of room.",
 "fr": "Le navigateur peut effacer ce que garde Clavis quand l’appareil manque de place.",
 "where": [
@@ -10798,6 +11725,15 @@
 ],
 "kind": "line",
 "ht": "Navigatè a ka efase sa Clavis kenbe lè aparèy la manke plas."
+},
+{
+"en": "The browser will keep it.",
+"fr": "Le navigateur le gardera.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Navigatè a ap kenbe l."
 },
 {
 "en": "The browser’s database (IndexedDB) refused to open.",
@@ -10875,7 +11811,8 @@
 "en": "the computer app",
 "fr": "l’app pour ordinateur",
 "where": [
-"studio.js"
+"studio.js",
+"status.js"
 ],
 "kind": "line",
 "ht": "aplikasyon òdinatè a"
@@ -11269,7 +12206,8 @@
 "en": "the Mac app",
 "fr": "l’app pour Mac",
 "where": [
-"studio.js"
+"studio.js",
+"status.js"
 ],
 "kind": "line",
 "ht": "aplikasyon Mac la"
@@ -11291,6 +12229,15 @@
 ],
 "kind": "line",
 "ht": "Mikwofòn nan, pou Scriba"
+},
+{
+"en": "The network",
+"fr": "Le réseau",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Rezo a"
 },
 {
 "en": "The new words",
@@ -11363,6 +12310,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "The phrase needs 12 characters or more.",
+"fr": "La phrase doit avoir 12 caractères ou plus.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Fraz la bezwen 12 karaktè oswa plis."
 },
 {
 "en": "the reader",
@@ -11462,6 +12418,15 @@
 ],
 "kind": "line",
 "ht": "menm jan ak tèks la"
+},
+{
+"en": "The same phrase again",
+"fr": "La même phrase encore",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Menm fraz la ankò"
 },
 {
 "en": "The same styles as Inkwell, made by the same engine. Add to Fontes puts it in Clavis’s well of sources; BibTeX and RIS open in Inkwell and in any reference manager.",
@@ -11582,6 +12547,15 @@
 "ht": "Yo mande chak sous yon fwa, ak yon mo pa atelye a; sa pran kèk segonn."
 },
 {
+"en": "The sources Clavis asks",
+"fr": "Les sources que Clavis interroge",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Sous Clavis mande yo"
+},
+{
 "en": "The sources did not answer just now (they may be busy). Try again in a moment, or search elsewhere below.",
 "fr": "Les sources n’ont pas répondu (elles sont peut-être occupées). Réessayez dans un instant, ou cherchez ailleurs ci-dessous.",
 "where": [
@@ -11639,7 +12613,8 @@
 "en": "the tablet app",
 "fr": "l’app pour tablette",
 "where": [
-"studio.js"
+"studio.js",
+"status.js"
 ],
 "kind": "line",
 "ht": "aplikasyon tablèt la"
@@ -11672,6 +12647,15 @@
 "ht": "ba anlè a"
 },
 {
+"en": "The two phrases differ.",
+"fr": "Les deux phrases diffèrent.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "De fraz yo pa menm."
+},
+{
 "en": "The United States National Library of Medicine’s index of biomedical literature.",
 "fr": "L’index de la littérature biomédicale de la Bibliothèque nationale de médecine des États-Unis.",
 "where": [
@@ -11679,6 +12663,15 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "The web",
+"fr": "Le web",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Entènèt la"
 },
 {
 "en": "The website’s copy of Clavis keeps itself here so it opens with no connection; a new build replaces it as soon as it is published.",
@@ -11757,10 +12750,20 @@
 "en": "the Windows app",
 "fr": "l’app pour Windows",
 "where": [
-"studio.js"
+"studio.js",
+"status.js"
 ],
 "kind": "line",
 "ht": "aplikasyon Windows la"
+},
+{
+"en": "The words you search go only to the sources that answer them, over an encrypted connection (https).",
+"fr": "Les mots que vous cherchez ne vont qu’aux sources qui y répondent, par une connexion chiffrée (https).",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Mo ou chèche yo ale sèlman bay sous ki reponn yo, sou yon koneksyon chifre (https)."
 },
 {
 "en": "The work will hold. Fetch a glass of water; hydration is scholarship maintenance.",
@@ -11898,6 +12901,15 @@
 "bare": true
 },
 {
+"en": "this browser does not say",
+"fr": "ce navigateur ne le dit pas",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "navigatè sa a pa di l"
+},
+{
 "en": "This browser does not say how much room Clavis uses.",
 "fr": "Ce navigateur n’indique pas la place utilisée par Clavis.",
 "where": [
@@ -11914,6 +12926,15 @@
 ],
 "kind": "line",
 "ht": "Navigatè sa a pa di l."
+},
+{
+"en": "This browser gives no web cryptography here, so a sealed backup cannot be made in it.",
+"fr": "Ce navigateur n’offre pas ici la cryptographie du web, donc une sauvegarde scellée ne peut pas y être faite.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Navigatè sa a pa bay kriptografi entènèt la isit la, kidonk yo pa ka fè yon sovgad sele ladan l."
 },
 {
 "en": "This browser gives no web cryptography here, so a sign-in cannot be set up in it.",
@@ -11974,7 +12995,8 @@
 "en": "This copy",
 "fr": "Cette copie",
 "where": [
-"studio.js"
+"studio.js",
+"status.js"
 ],
 "kind": "line",
 "ht": "Kopi sa a"
@@ -11996,6 +13018,15 @@
 ],
 "kind": "line",
 "ht": "Kopi sa a li diksyonè l, estil sitasyon l ak aplikasyon l bò kote paj la."
+},
+{
+"en": "This copy runs in ",
+"fr": "Cette copie tourne dans ",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Kopi sa a mache nan "
 },
 {
 "en": "This device",
@@ -12041,6 +13072,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "This device only",
+"fr": "Cet appareil seulement",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Aparèy sa a sèlman"
 },
 {
 "en": "This device would not keep it (its storage may be full).",
@@ -12095,6 +13135,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "This file is not a sealed backup of Clavis.",
+"fr": "Ce fichier n’est pas une sauvegarde scellée de Clavis.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Fichye sa a pa yon sovgad sele Clavis."
 },
 {
 "en": "This is not in your library any more.",
@@ -12367,6 +13416,15 @@
 "ht": "Tradui, ak mo moun te ekri"
 },
 {
+"en": "Translation",
+"fr": "Traduction",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Tradiksyon"
+},
+{
 "en": "Travel",
 "fr": "Voyages",
 "where": [
@@ -12495,6 +13553,15 @@
 ],
 "kind": "line",
 "ht": "Retire pwoteksyon an…"
+},
+{
+"en": "Turned off in Display",
+"fr": "Désactivée dans Affichage",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Fèmen nan Afichaj"
 },
 {
 "en": "Turned off the page “",
@@ -12860,6 +13927,15 @@
 "bare": true
 },
 {
+"en": "Waiting list",
+"fr": "Liste d’attente",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Lis datant"
+},
+{
 "en": "Web",
 "fr": "Web",
 "where": [
@@ -12867,6 +13943,15 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "Web cryptography",
+"fr": "Cryptographie du web",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Kriptografi entènèt"
 },
 {
 "en": "web only, no AI",
@@ -12943,6 +14028,24 @@
 "ht": "Kisa k te pase?"
 },
 {
+"en": "What has left this device",
+"fr": "Ce qui a quitté cet appareil",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Sa ki kite aparèy sa a"
+},
+{
+"en": "What is kept here",
+"fr": "Ce qui est gardé ici",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Sa ki kenbe isit la"
+},
+{
 "en": "What is kept under these names is damaged and is no longer read.",
 "fr": "Ce qui est gardé sous ces noms est abîmé et n’est plus lu.",
 "where": [
@@ -12968,6 +14071,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "What leaves this device",
+"fr": "Ce qui quitte cet appareil",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Sa ki kite aparèy sa a"
 },
 {
 "en": "What the studio changed",
@@ -13432,6 +14544,15 @@
 "ht": "Ekri stil la."
 },
 {
+"en": "Write these ten words down and keep them apart from the file: ",
+"fr": "Écrivez ces dix mots et gardez-les loin du fichier : ",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Ekri dis mo sa yo e kenbe yo lwen fichye a: "
+},
+{
 "en": "Write what happened first, in your own words.",
 "fr": "Écrivez d’abord ce qui s’est passé, avec vos mots.",
 "where": [
@@ -13546,6 +14667,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "yes: the browser will not clear it on its own",
+"fr": "oui : le navigateur ne l’effacera pas de lui-même",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "wi: navigatè a p ap efase l pou kont li"
 },
 {
 "en": "Yesterday",
@@ -13735,7 +14865,8 @@
 "ui.js",
 "ui2.js",
 "support.js",
-"studio.js"
+"studio.js",
+"status.js"
 ],
 "kind": "table",
 "bare": true,
