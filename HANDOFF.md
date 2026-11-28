@@ -573,7 +573,8 @@ STATE
   closing it, the ring and bubble, the press that stills it), t_lang, t_schedae 25/25, t_desk 29/29, t_fontes 17/17 all passed.
   PHAISTOS: I told Claude to stop work on the Phaistos door ("Just stop, you are making it worse"). Do not touch Phaistos again until I
   ask. Its work in progress is in none of my repositories.
-  ALSO ASKED THIS DAY, FOR INGENIUM, NOT YET DONE: a stop key for the writing model in the Engine panel, where the models load and
+  ALSO ASKED THIS DAY, FOR INGENIUM, DONE IN INGENIUM 8.14 (its four repositories, branch claude/festive-einstein-sjyhuk, built on
+  claude/tender-fermat-3f415n's 8.13; its record is in Ingenium's source/README.md and modules/r421.js): a stop key for the writing model in the Engine panel, where the models load and
   unload; Ingenium to ask me before a model writes to or updates Ingenia's app folders, so I can pick and choose; the little app logo
   near "main" on Fabrica's second panel clickable and animated like the engine logo key; the "g" of the "Ingenium" title beside it
   clipped at the foot; Fabrica's three panels back to their original length and size; the Offline Project shield seal on the Ingenia
