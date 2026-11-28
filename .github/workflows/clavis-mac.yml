@@ -133,6 +133,56 @@ jobs:
           if grep -q "Traceback" "$LOG" "$HOME/clavis_crash.log" 2>/dev/null; then cat "$LOG" "$HOME/clavis_crash.log" 2>/dev/null; echo "a fault was recorded"; exit 1; fi
           rm -f "$LOG"
 
+      - name: An older copy still holding the app's address gives way
+        # Build 137. Her words (28 November 2026): "I keep on downloading Clavis version 111 but it still shows Build 108 in the
+        # About panel and the old logo keeps on showing up on the app no matter what". An older copy left running kept the app's
+        # address (127.0.0.1:42071), and the new copy's window showed the old copy's page. Here an older copy (this very app,
+        # its page marked build 99) is opened first and holds the address; then the app is opened beside it
+        # (CLAVIS_TEST_STALE=1 lets the guard run in a test). The older copy must be ended, and the page at the address
+        # must then be the app's own build. A program with another name holding the address must never be ended.
+        run: |
+          cd "$PROJ"
+          APP="dist/Clavis.app/Contents/MacOS/Clavis"
+          LOG="dist/Clavis.app/Contents/MacOS/clavis_crash.log"
+          OWN=$(grep -m1 '^Pass:' BUILD_INFO.txt | tr -dc '0-9')
+          OLD="$RUNNER_TEMP/old"; rm -rf "$OLD"; mkdir -p "$OLD/page"
+          ditto "dist/Clavis.app" "$OLD/Clavis.app"
+          find "$OLD/Clavis.app" -name "clavis.html" -type f -exec sed -i '' 's/<meta name="version" content="[0-9]*">/<meta name="version" content="99">/' {} \;
+          codesign --force --deep --sign - --timestamp=none "$OLD/Clavis.app" > /dev/null 2>&1 || true
+          served() { curl -s --max-time 3 "http://127.0.0.1:42071/clavis.html" | grep -o '<meta name="version" content="[0-9]*">' | tr -dc '0-9'; }
+          # 1. an older Clavis holds the address: it gives way, and the window shows build $OWN
+          CLAVIS_TEST_CLOSE=120 "$OLD/Clavis.app/Contents/MacOS/Clavis" > "$RUNNER_TEMP/old.txt" 2>&1 &
+          SPID=$!
+          for i in $(seq 1 120); do [ "$(served)" = "99" ] && break; sleep 0.5; done
+          [ "$(served)" = "99" ] || { echo "THE OLDER COPY DID NOT OPEN"; cat "$RUNNER_TEMP/old.txt" "$OLD/Clavis.app/Contents/MacOS/clavis_crash.log" 2>/dev/null; kill -9 $SPID; exit 1; }
+          echo "the older copy (process $SPID, $(ps -o comm= -p $SPID)) serves build $(served)"
+          rm -f "$LOG" "$HOME/clavis_crash.log"
+          CLAVIS_TEST_CLOSE=25 CLAVIS_TEST_STALE=1 "$APP" > "$RUNNER_TEMP/stale.txt" 2>&1 &
+          PID=$!; T=0
+          while [ $T -lt 80 ] && kill -0 $PID 2>/dev/null; do sleep 1; T=$((T+1)); done
+          if kill -0 $PID 2>/dev/null; then kill -9 $PID; fi
+          cat "$LOG" "$HOME/clavis_crash.log" 2>/dev/null | grep -E "address:|test close: the page|start: the page" || true
+          if kill -0 $SPID 2>/dev/null; then kill -9 $SPID; echo "THE OLDER COPY WAS NOT ENDED"; cat "$LOG" "$HOME/clavis_crash.log" 2>/dev/null; exit 1; fi
+          cat "$LOG" "$HOME/clavis_crash.log" 2>/dev/null | grep -q "test close: the page at the address names build $OWN" || { echo "THE WINDOW DID NOT SHOW BUILD $OWN"; cat "$LOG" "$HOME/clavis_crash.log" 2>/dev/null; exit 1; }
+          echo "the older copy gave way, and the window showed build $OWN"
+          # 2. a program with another name holds the address: it is left alone, and the app opens no window over its page
+          printf '<!doctype html><html><head><meta charset="utf-8"><title>another program</title></head><body>another program</body></html>' > "$OLD/page/clavis.html"
+          python3 -m http.server 42071 --bind 127.0.0.1 --directory "$OLD/page" > /dev/null 2>&1 &
+          SPID=$!
+          for i in $(seq 1 40); do curl -s -o /dev/null --max-time 2 "http://127.0.0.1:42071/clavis.html" && break; sleep 0.25; done
+          rm -f "$LOG" "$HOME/clavis_crash.log"
+          CLAVIS_TEST_CLOSE=25 CLAVIS_TEST_STALE=1 "$APP" > "$RUNNER_TEMP/foreign.txt" 2>&1 &
+          PID=$!; T=0
+          while [ $T -lt 40 ] && kill -0 $PID 2>/dev/null; do sleep 1; T=$((T+1)); done
+          if kill -0 $PID 2>/dev/null; then kill -9 $PID; echo "THE APP OPENED OVER ANOTHER PROGRAM'S PAGE"; kill -9 $SPID; exit 1; fi
+          kill -0 $SPID 2>/dev/null || { echo "ANOTHER PROGRAM WAS ENDED"; exit 1; }
+          kill -9 $SPID
+          cat "$LOG" "$HOME/clavis_crash.log" 2>/dev/null | grep -E "address:" || true
+          cat "$LOG" "$HOME/clavis_crash.log" 2>/dev/null | grep -q "which is not Clavis; nothing was ended" || { echo "THE APP DID NOT SAY ANOTHER PROGRAM HELD ITS ADDRESS"; cat "$LOG" "$HOME/clavis_crash.log" 2>/dev/null; exit 1; }
+          echo "another program holding the address was left alone, and the app said so"
+          if grep -q "Traceback" "$LOG" "$HOME/clavis_crash.log" 2>/dev/null; then cat "$LOG" "$HOME/clavis_crash.log" 2>/dev/null; echo "a fault was recorded"; exit 1; fi
+          rm -rf "$LOG" "$OLD"
+
       - name: Open at the size it was closed at
         # Build 109. Her words (22 November 2026): "I also want for Clavis to remember the last size that its recently closed window
         # was open on the same way that Ingenium does". The app is opened, its window set to 860 by 560 as a person would drag it

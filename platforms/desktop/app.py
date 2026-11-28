@@ -552,6 +552,10 @@ def close_for_test(window, after):
             except Exception:
                 log_problem("test close: the window would not resize", sys.exc_info())
         time.sleep(1.0)
+        try:  # build 137's test: the page at the app's address must be this copy's own
+            log_problem("test close: the page at the address names build %s" % (build_served_at(APP_PORT)[1] or "none"))
+        except Exception:
+            log_problem("test close: the page at the address could not be read", sys.exc_info())
         log_problem("test close: closing the window")
         try:
             import faulthandler
@@ -783,6 +787,250 @@ def testing():
 
 
 # ---------------------------------------------------------------------------------------------------------------
+# build 137: an older @@NAME@@ still holding the app's own address. Her words (28 November 2026): "I keep on downloading Clavis
+# version 111 but it still shows Build 108 in the About panel and the old logo keeps on showing up on the app no matter what.
+# I deleted the old version of Clavis and deleted the recent history but it still showing the old app ... please make the fix
+# and sort this out once and for all".
+# The cause, read in pywebview 6.2.1 (webview/http.py, BottleServer.start_server): the page server starts in a thread of its
+# own, and the window is pointed at 127.0.0.1:@@PORT@@ whatever happens to that server. An older copy that is still running
+# (its program left running after its window closed, or a copy from before an update; deleting an app does not end a program
+# that is running) keeps that address. The new copy's server cannot take it and stops without a word, and the new window shows
+# what the old copy serves: its old page, its old build number and its old logo. Deleting the app or the history cannot change
+# that; only ending the old program does. The address itself stays fixed on purpose: the library belongs to it.
+# Now, before its window opens, a copy asks whatever answers at its address which build it serves (the page's own
+# <meta name="version">):
+#  - its own build: that is this app, already open, so its window is brought forward and this copy ends;
+#  - another build, or a page that is not @@NAME@@'s: the program holding the address is found (lsof on a Mac, netstat on
+#    Windows). When it is a copy of @@NAME@@ it is asked to end, then made to, and this copy opens once the address is free.
+#    A program that is not @@NAME@@ is never ended: the app says which program holds its address and opens no window that
+#    would show that program's page.
+# Once its window is open, the copy checks that its own page answers at the address, and says so plainly when it does not.
+# ---------------------------------------------------------------------------------------------------------------
+_VERSION_RE = re.compile(r'<meta\s+name="version"\s+content="([^"]*)"', re.I)
+_NO_WINDOW = 0x08000000   # CREATE_NO_WINDOW: the system tools run on Windows without a console flashing up
+
+
+def stale_test():
+    """The build's own test of this guard on GitHub's machines (never set on your computers): the guard runs although the test
+    variables are set, and says what it does in the log instead of in a dialog."""
+    return os.environ.get("@@NAME_UPPER@@_TEST_STALE") == "1"
+
+
+def own_build(app_html):
+    """The build this copy's own page names (its <meta name="version">), read from the start of the page."""
+    try:
+        with open(app_html, "rb") as fh:
+            m = _VERSION_RE.search(fh.read(16384).decode("utf-8", "replace"))
+        return m.group(1).strip() if m else ""
+    except Exception:
+        return ""
+
+
+def build_served_at(port, timeout=2.0):
+    """What answers at the app's address: (False, "") when nothing does; (True, build) when a page answers that names its build;
+    (True, "") when something answers that names none (another program, or a copy too old to name one)."""
+    import http.client
+    import socket
+    try:
+        socket.create_connection(("127.0.0.1", port), timeout=0.6).close()
+    except OSError:
+        return False, ""
+    try:
+        conn = http.client.HTTPConnection("127.0.0.1", port, timeout=timeout)
+        conn.request("GET", "/@@FILE@@.html", headers={"Range": "bytes=0-16383", "Cache-Control": "no-cache"})
+        resp = conn.getresponse()
+        head = resp.read(16384).decode("utf-8", "replace")
+        conn.close()
+    except Exception:
+        return True, ""
+    m = _VERSION_RE.search(head)
+    return True, (m.group(1).strip() if m else "")
+
+
+def _run(args, timeout=10):
+    """A system tool's output as text (never raising)."""
+    try:
+        kw = {"creationflags": _NO_WINDOW} if sys.platform.startswith("win") else {}
+        out = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=timeout, **kw).stdout
+        return out.decode("utf-8", "replace") if out else ""
+    except Exception:
+        return ""
+
+
+def holders_of(port):
+    """The programs listening at the app's address, as the system shows them: [(process id, program name)], never this one."""
+    me, found, pids = os.getpid(), [], set()
+    if sys.platform.startswith("win"):
+        # netstat names the state in the PC's own language, so a listening socket is told by its address alone (no remote end)
+        for line in _run(["netstat", "-ano", "-p", "TCP"]).splitlines():
+            parts = line.split()
+            if (len(parts) >= 5 and parts[0].upper() == "TCP" and parts[1].endswith(":%d" % port)
+                    and parts[2] in ("0.0.0.0:0", "[::]:0", "*:*") and parts[-1].isdigit()):
+                pids.add(int(parts[-1]))
+        for pid in sorted(pids - {me, 0}):
+            row = _run(["tasklist", "/FI", "PID eq %d" % pid, "/FO", "CSV", "/NH"]).strip()
+            found.append((pid, row.split('","')[0].strip('"') if row.startswith('"') else ""))
+    else:
+        lsof = "/usr/sbin/lsof" if os.path.exists("/usr/sbin/lsof") else "lsof"
+        for word in _run([lsof, "-nP", "-iTCP:%d" % port, "-sTCP:LISTEN", "-t"]).split():
+            if word.isdigit():
+                pids.add(int(word))
+        for pid in sorted(pids - {me}):
+            found.append((pid, _run(["/bin/ps", "-o", "comm=", "-p", str(pid)], timeout=5).strip()))
+    return found
+
+
+def is_this_app(name):
+    """Whether a program's name is one of this app's own (Clavis on a Mac, Clavis.exe on Windows), whatever its folder."""
+    base = os.path.basename((name or "").replace("\\", "/")).lower()
+    return base in ("@@FILE@@", "@@FILE@@.exe") or base.startswith("@@FILE@@ ")
+
+
+def _alive(pid):
+    if sys.platform.startswith("win"):
+        try:
+            import ctypes
+            from ctypes import wintypes
+            k = ctypes.WinDLL("kernel32", use_last_error=True)
+            k.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+            k.OpenProcess.restype = wintypes.HANDLE
+            k.GetExitCodeProcess.argtypes = (wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD))
+            k.GetExitCodeProcess.restype = wintypes.BOOL
+            k.CloseHandle.argtypes = (wintypes.HANDLE,)
+            h = k.OpenProcess(0x1000, False, pid)   # PROCESS_QUERY_LIMITED_INFORMATION
+            if not h:
+                return False
+            code = wintypes.DWORD(0)
+            ok = k.GetExitCodeProcess(h, ctypes.byref(code))
+            k.CloseHandle(h)
+            return bool(ok) and code.value == 259   # STILL_ACTIVE
+        except Exception:
+            return True
+    try:
+        os.kill(pid, 0)   # (on a Mac this only asks; on Windows os.kill would end the program, so it is never used there)
+        return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    except Exception:
+        return False
+
+
+def end_program(pid):
+    """Ask a program to end, wait a moment, then make it end; True once it has gone, or has let go of the app's address (a
+    program that has ended can stay listed for a moment until the system collects it)."""
+    def gone(seconds):
+        end = time.monotonic() + seconds
+        while time.monotonic() < end:
+            if not _alive(pid) or port_is_free(APP_PORT):
+                return True
+            time.sleep(0.2)
+        return not _alive(pid) or port_is_free(APP_PORT)
+    try:
+        if sys.platform.startswith("win"):
+            _run(["taskkill", "/PID", str(pid), "/T"])
+            if gone(4):
+                return True
+            _run(["taskkill", "/PID", str(pid), "/T", "/F"])
+        else:
+            import signal
+            os.kill(pid, signal.SIGTERM)
+            if gone(4):
+                return True
+            os.kill(pid, signal.SIGKILL)
+    except Exception as exc:
+        log_problem("address: program %d would not end (%s)" % (pid, exc))
+    return gone(4)
+
+
+def bring_open_copy_forward(pid):
+    """This same build is already open: bring its window forward. False when no window of it could be found."""
+    try:
+        if sys.platform.startswith("win"):
+            return _bring_window_forward(wait_s=6.0)
+        if sys.platform == "darwin":
+            from AppKit import NSRunningApplication
+            app = NSRunningApplication.runningApplicationWithProcessIdentifier_(pid)
+            if app is None:
+                return False
+            return bool(app.activateWithOptions_(1 << 1))   # NSApplicationActivateIgnoringOtherApps
+    except Exception as exc:
+        log_problem("address: the open copy could not be brought forward (%s)" % (exc,))
+    return False
+
+
+def settle_the_address(app_html):
+    """Before the window opens: make sure what answers at the app's address will be this copy's own page.
+    Returns "open" when this same build is already open (its window brought forward: this copy ends), "stop" when another
+    program holds the address and was not ended (said plainly: this copy ends), or "go"."""
+    mine = own_build(app_html)
+    held, theirs = build_served_at(APP_PORT)
+    if not held:
+        return "go"
+    quiet = stale_test()
+    holders = holders_of(APP_PORT)
+    log_problem("address: 127.0.0.1:%d answers with %s (this copy is build %s); held by %s" % (
+        APP_PORT, ("build " + theirs) if theirs else "a page that names no build", mine or "unknown",
+        ", ".join("%s (%d)" % (n or "a program", p) for p, n in holders) or "a program the system did not name"))
+    ours = [(p, n) for p, n in holders if is_this_app(n)]
+    if theirs and mine and theirs == mine and ours and len(ours) == len(holders):
+        if bring_open_copy_forward(ours[0][0]):
+            log_problem("start: this build is already open; brought its window forward")
+            return "open"
+        log_problem("address: this build answers but shows no window; ending it so this copy can open")
+    others = [(p, n) for p, n in holders if not is_this_app(n)]
+    if others or not holders:
+        who = ", ".join("%s (process %d)" % (n or "a program", p) for p, n in others) or "a program the system did not name"
+        log_problem("address: held by %s, which is not @@NAME@@; nothing was ended" % who)
+        if not quiet:
+            tell_user("@@NAME@@ cannot open, because another program is using its address on this computer "
+                      "(127.0.0.1:%d): %s.\n\nQuit that program, or restart the computer, then open @@NAME@@ again. "
+                      "Your library is safe: it stays where it is." % (APP_PORT, who))
+        return "stop"
+    for pid, name in ours:
+        log_problem("address: an older @@NAME@@ (%s, build %s, process %d) still held it; ending it" % (name, theirs or "unknown", pid))
+        if not end_program(pid):
+            log_problem("address: the older @@NAME@@ (process %d) would not end" % pid)
+            if not quiet:
+                tell_user("An older copy of @@NAME@@ is still running and would not close, so this copy cannot show its own "
+                          "page.\n\nQuit it from the Dock or the Task Manager (or restart the computer), then open @@NAME@@ "
+                          "again. Your library is safe: it stays where it is.")
+            return "stop"
+    for _ in range(40):
+        if port_is_free(APP_PORT):
+            log_problem("address: free again; opening build %s" % (mine or "unknown"))
+            return "go"
+        time.sleep(0.25)
+    log_problem("address: still answering after the older copy ended")
+    return "go"
+
+
+def check_own_page_later(mine, wait_s=25.0):
+    """Once the window has opened: the page at the app's address must be this copy's own. Said plainly when it is not."""
+    import threading
+
+    def go():
+        end = time.monotonic() + wait_s
+        theirs = ""
+        while time.monotonic() < end:
+            held, theirs = build_served_at(APP_PORT)
+            if held and theirs:
+                break
+            time.sleep(0.5)
+        if theirs == mine:
+            log_problem("start: the page at the address is this copy's own (build %s)" % mine)
+            return
+        log_problem("start: the page at the address is %s, not this copy's build %s" % (("build " + theirs) if theirs else "not @@NAME@@'s", mine))
+        if not (testing() or stale_test()):
+            tell_user("@@NAME@@ is showing a page that is not its own (%s instead of build %s), because another program took its "
+                      "address first.\n\nClose @@NAME@@ and open it again." % (("build " + theirs) if theirs else "another page", mine))
+
+    if mine:
+        threading.Thread(target=go, daemon=True).start()
+
+
+# ---------------------------------------------------------------------------------------------------------------
 # build 112: the Mac's icon, as Ingenium gives its own (R102). Her words (26 November 2026): "The Mac mini ... versions of the
 # Clavis app have this weird shrink effect to the app's logo and also add this grey-ish white square around the app's logo
 # design. I want that removed ... Ingenium has found and implemented a fix for this particular problem for the mac mini".
@@ -890,12 +1138,18 @@ def unfixed_for_test():
 
 
 def main():
+    app_html = find_app_html()
+    if app_html and (not testing() or stale_test()):
+        try:
+            if settle_the_address(app_html) != "go":   # build 137: an older copy never shows its page in this one's window
+                return
+        except Exception:
+            log_problem("address: could not be checked; opening as usual", sys.exc_info())
     if not testing() and another_copy_is_open():
         return
     skip_server_name_lookup()
     if not unfixed_for_test():
         let_go_of_idle_connections()
-    app_html = find_app_html()
     if not app_html:
         tell_user("Could not find @@FILE@@.html, the page that is the whole app.\n\n"
                   "Keep @@FILE@@.html beside this program, or open it on its own: it is the whole app.")
@@ -946,6 +1200,7 @@ def main():
                                        min_size=(MIN_WIDTH, MIN_HEIGHT), background_color=BACKGROUND, text_select=True)
         api.window = window
         remember_window_size(window)
+        check_own_page_later(own_build(app_html))   # build 137
     except BaseException:
         log_problem("create_window failed", sys.exc_info())
         if open_in_browser(app_html):

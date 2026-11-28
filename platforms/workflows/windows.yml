@@ -175,6 +175,49 @@ jobs:
           python -m PyInstaller --noconfirm --clean --distpath dist_installed @@FILE@@_onedir.spec 2>&1 | Tee-Object -FilePath "$env:RUNNER_TEMP\build-onedir-log.txt"
           if (-not (Test-Path "dist_installed\@@NAME@@\@@NAME@@.exe")) { Get-Content "$env:RUNNER_TEMP\build-onedir-log.txt" -Tail 60; Write-Error "No folder build was produced."; exit 1 }
 
+      - name: An older copy still holding the app's address gives way
+        # Build 137. Her words (28 November 2026): "I keep on downloading Clavis version 111 but it still shows Build 108 in the
+        # About panel and the old logo keeps on showing up on the app no matter what". An older copy left running kept the app's
+        # address (127.0.0.1:@@PORT@@), and the new copy's window showed the old copy's page. Here an older copy (the folder build
+        # just made, its page marked build 99) is opened first and holds the address; then the single program is opened beside
+        # it (@@NAME_UPPER@@_TEST_STALE=1 lets the guard run in a test). The older copy must be ended, and the page at the
+        # address must then be the app's own build.
+        run: |
+          $own = ((Get-Content "$env:PROJ\BUILD_INFO.txt" | Select-String -Pattern '^Pass:' | Select-Object -First 1).Line -replace '\D', '')
+          $old = Join-Path $env:RUNNER_TEMP "old"
+          Remove-Item -Recurse -Force $old -ErrorAction SilentlyContinue
+          Copy-Item -Recurse "$env:PROJ\dist_installed\@@NAME@@" $old
+          Get-ChildItem -Path $old -Recurse -Filter "@@FILE@@.html" | ForEach-Object {
+            $t = [IO.File]::ReadAllText($_.FullName)
+            [IO.File]::WriteAllText($_.FullName, ($t -replace '<meta name="version" content="\d+">', '<meta name="version" content="99">'))
+          }
+          function Served() { try { $r = Invoke-WebRequest -UseBasicParsing -TimeoutSec 3 "http://127.0.0.1:@@PORT@@/@@FILE@@.html"; if ($r.Content -match '<meta name="version" content="(\d+)">') { return $Matches[1] } } catch { }; return "" }
+          Get-Process -Name "@@NAME@@" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          for ($i = 0; $i -lt 30 -and (Get-Process -Name "@@NAME@@" -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Milliseconds 500 }
+          $env:@@NAME_UPPER@@_TEST_CLOSE = "150"
+          $o = Start-Process -FilePath "$old\@@NAME@@.exe" -PassThru
+          Remove-Item Env:\@@NAME_UPPER@@_TEST_CLOSE -ErrorAction SilentlyContinue
+          for ($i = 0; $i -lt 120 -and (Served) -ne "99"; $i++) { Start-Sleep -Milliseconds 500 }
+          if ((Served) -ne "99") { Write-Host "THE OLDER COPY DID NOT OPEN"; Get-Content "$old\@@FILE@@_crash.log" -ErrorAction SilentlyContinue; & taskkill /PID $o.Id /T /F | Out-Null; exit 1 }
+          Write-Host "the older copy (process $($o.Id)) serves build $(Served)"
+          Set-Location "$env:PROJ\dist"
+          Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
+          $env:@@NAME_UPPER@@_TEST_CLOSE = "25"; $env:@@NAME_UPPER@@_TEST_STALE = "1"
+          $p = Start-Process -FilePath ".\@@NAME@@.exe" -PassThru
+          Remove-Item Env:\@@NAME_UPPER@@_TEST_CLOSE, Env:\@@NAME_UPPER@@_TEST_STALE -ErrorAction SilentlyContinue
+          $t = 0
+          while ($t -lt 90 -and -not $p.HasExited) { Start-Sleep -Seconds 1; $t++ }
+          if (-not $p.HasExited) { & taskkill /PID $p.Id /T /F | Out-Null }
+          Write-Host "--- what the app recorded ---"
+          Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue | Select-String -Pattern "address:|test close: the page|start: the page"
+          $still = Get-Process -Id $o.Id -ErrorAction SilentlyContinue
+          if ($still) { & taskkill /PID $o.Id /T /F | Out-Null; Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "THE OLDER COPY WAS NOT ENDED"; exit 1 }
+          if (-not (Select-String -Path @@FILE@@_crash.log -Pattern "test close: the page at the address names build $own" -Quiet)) { Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "THE WINDOW DID NOT SHOW BUILD $own"; exit 1 }
+          Write-Host "the older copy gave way, and the window showed build $own"
+          if (Select-String -Path @@FILE@@_crash.log -Pattern "Traceback" -Quiet) { Get-Content @@FILE@@_crash.log; Write-Error "A fault was recorded."; exit 1 }
+          Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
+          Remove-Item -Recurse -Force $old -ErrorAction SilentlyContinue
+
       - name: Make the installer
         run: |
           $iscc = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"

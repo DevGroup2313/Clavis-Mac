@@ -19,6 +19,11 @@ REPOSITORIES (clone all four side by side in one folder, as clavis (or Clavis-Ma
   website repository's default branch, claude/magical-darwin-ppq4pn, which does not carry clavis/ yet: publishing Clavis
   there waits on my word. Ship in verifiable stages: after each stage, commit, push, and give me a short release note
   plus an updated handoff prompt in the chat (and update HANDOFF.md here).
+- Build 137 (28 November 2026) was made on claude/tender-fermat-3f415n, fast-forwarded from 136 in the three Clavis
+  repositories and the website's: an older copy still holding the app's address (127.0.0.1:42071) now gives way, so a
+  new copy never shows the old copy's page (platforms/desktop/app.py: settle_the_address, check_own_page_later; the
+  test "An older copy still holding the app's address gives way" in both desktop workflows). Merge it into the branch
+  you build on before the next build.
 - Reference (clone read-only): DevGroup2313/Ingenium-Mac-Mini (source/build/thoughts = the shared thoughts panel and
   quiet screen; source/build/jewels = the family's cut-stone keys; source/offline_project/french = the family's French
   toolkit), DevGroup2313/Carpe-Diem-Gift (its French: tr(key, english) + UI_FR, fr_engine.js, the harvest test),
