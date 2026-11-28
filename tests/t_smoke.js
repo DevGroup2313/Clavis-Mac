@@ -58,7 +58,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     ok(/#net:1/.test(vis) && /#bar-menu:1/.test(vis) && /#bar-library:0/.test(vis) && /#bar-travel:0/.test(vis) && /#bar-display:0/.test(vis), 'only Online, the fold key and the Menu stand on it (' + vis + ')');
     await p.click('#bar-menu'); await p.waitForSelector('.sheet .mn');
     const rows = await p.$$eval('.sheet .mn .mn-row b, .sheet .mn .mn-app b', l => l.map(e => e.textContent).join('|'));
-    ok(rows === 'Display and settings|Home|Your library|Fontes|Travel|History|Tabula|Abacus|Imago|Scriba|Guided tour|Author Studio|About Clavis', 'the Menu holds Home (build 134), every room, the Desk’s apps and the Author Studio, Display and settings first: ' + rows);
+    ok(rows === 'Display and settings|Home|Your library|Fontes|Travel|Interpres|History|Tabula|Abacus|Imago|Scriba|Guided tour|Author Studio|About Clavis', 'the Menu holds Home (build 134), every room, the Desk’s apps and the Author Studio, Display and settings first: ' + rows);
     await shot('26-menu');
     await p.click('#mn-travel'); await p.waitForSelector('#tv-out', { timeout: 6000 });
     ok(true, 'the Menu’s Travel opens Travel');
@@ -276,7 +276,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await shot('13-quiet'); await p.keyboard.press('Escape'); await p.waitForSelector('.qsc-screen[hidden]', { state: 'attached' }); ok(true, 'Esc brings you back');
     await p.click('#fab-clock'); await p.waitForSelector('.sheet'); ok(await p.$eval('.sheet', e => /Clepsydra/.test(e.textContent)), 'the Clepsydra opens'); await p.keyboard.press('Escape');
     await p.click('#bar-guide'); await p.waitForSelector('.tour-card'); for (let i = 0; i < 3; i++) await p.click('#tour-next');
-    ok(await p.$eval('.tour-card', e => /4 \/ 16/.test(e.textContent)), 'the tour moves card by card'); await shot('14-tour');
+    ok(await p.$eval('.tour-card', e => /4 \/ 17/.test(e.textContent)), 'the tour moves card by card (17 cards with Interpres\'s)'); await shot('14-tour');
     await p.keyboard.press('Escape'); ok(!(await p.$('.tour-card')), 'Esc ends the tour');
   });
 

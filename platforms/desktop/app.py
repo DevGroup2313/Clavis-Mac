@@ -672,10 +672,14 @@ class Api:
     """What the page may ask of the app (window.pywebview.api)."""
 
     def __init__(self):
-        self.window = None
+        # build 142: the window is kept under a name with an underscore. pywebview builds the page's window.pywebview.api by walking
+        # every public attribute of this object, and a public `window` led it into the window itself, whose properties wait on the
+        # page: Windows's start then stalled in webview/util.py get_functions now and then (builds 138 and 141 in GitHub's builds).
+        # pywebview leaves names that begin with an underscore alone.
+        self._window = None
 
     def save_file(self, name, mime, data_b64):
-        return save_bytes(self.window, name, mime, data_b64)
+        return save_bytes(self._window, name, mime, data_b64)
 
     def open_url(self, url):
         return open_url(url)
@@ -1170,7 +1174,7 @@ def main():
         log_problem("start: window opened at %dx%d" % (width, height))
         window = webview.create_window(WINDOW_TITLE, app_html, js_api=api, width=width, height=height,
                                        min_size=(MIN_WIDTH, MIN_HEIGHT), background_color=BACKGROUND, text_select=True)
-        api.window = window
+        api._window = window
         remember_window_size(window)
     except BaseException:
         log_problem("create_window failed", sys.exc_info())

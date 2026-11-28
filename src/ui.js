@@ -62,6 +62,7 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
     UI.key(T("Library","Bibliothèque","Bibliyotèk"),function(){LV.go("library");},"small wide",{id:"bar-library"}),
     LV.fontes&&LV.fontes.key?LV.fontes.key("wide",{id:"bar-fontes"}):UI.key("Fontes",function(){LV.fontes&&LV.fontes.open();},"small wide",{id:"bar-fontes"}),
     UI.key(T("Travel","Voyages","Vwayaj"),function(){LV.go("travel");},"small wide",{id:"bar-travel","data-tip":T("Flights, trains and fares: compare, book with the airline, and see when fares are lowest","Vols, trains et tarifs : comparer, réserver auprès de la compagnie, et voir quand les tarifs sont les plus bas","Vòl, tren ak pri: konpare, rezève ak konpayi a, epi wè kilè pri yo pi ba")}),
+    UI.key("Interpres",function(){LV.go("interpres");},"small wide",{id:"bar-interpres","data-tip":T("Translate words and sentences, from dictionaries and people, with no AI","Traduire mots et phrases, d’après les dictionnaires et les gens, sans IA","Tradui mo ak fraz, dapre diksyonè ak moun, san IA")}),
     UI.key(T("History","Historique"),function(){LV.go("history");},"small wide",{id:"bar-history"}),sep(),
     UI.key(T("Display","Affichage"),function(){UI.settings();},"small wide",{id:"bar-display"}),
     UI.key(T("Guide","Guide"),function(){LV.tour&&LV.tour.start();},"small wide",{id:"bar-guide"}),
@@ -102,6 +103,8 @@ UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
       row("📚",T("Your library","Votre bibliothèque","Bibliyotèk ou"),T("Everything kept on this device","Tout ce qui est gardé sur cet appareil","Tout sa ki kenbe sou aparèy sa a"),function(){LV.go("library");},"mn-library"),
       row("⛲",T("Fontes","Fontes","Fontes"),T("The well of sources: cite, sort and export","Le puits des sources : citer, trier, exporter","Pi sous yo: site, klase, ekspòte"),function(){LV.fontes&&LV.fontes.open();},"mn-fontes"),
       row("✈️",T("Travel","Voyages","Vwayaj"),T("Flights, trains and fares","Vols, trains et tarifs","Vòl, tren ak pri"),function(){LV.go("travel");},"mn-travel"),
+      /* build 142: Interpres, the translator (src/interpres.js) */
+      row("🗣️","Interpres",T("Translate words and sentences, from dictionaries and people","Traduire mots et phrases, d’après les dictionnaires et les gens","Tradui mo ak fraz, dapre diksyonè ak moun"),function(){LV.go("interpres");},"mn-interpres"),
       row("🕘",T("History","Historique","Istwa"),T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd"),function(){LV.go("history");},"mn-history")]),
     /* build 130: the Desk's apps, whole (src/desk.js), named with no emoji beside them (her word); build 137: each with its own coloured mark */
     group("apps",T("Apps","Apps","Aplikasyon"),[
@@ -180,7 +183,7 @@ UI.door=function(force){if(!force&&(!LV.S.door||sessionStorage.getItem("lv_door"
 UI.render=function(){var r=LV.route(),m=$("main"),g=++UI.gen;UI.closeSheet(true);
   if(r.p.m&&r.p.m!==LV.S.mode&&(r.p.m==="everyday"||r.p.m==="scholarly")){LV.S.mode=r.p.m;LV.save();UI.bar();}
   LV.clear(m);document.title="Clavis";
-  var view={home:UI.home,search:UI.results,read:UI.reader,paper:UI.paper,author:UI.author,library:UI.library,history:UI.history,travel:UI.travel,mine:UI.mine}[r.path]||UI.home;
+  var view={home:UI.home,search:UI.results,read:UI.reader,paper:UI.paper,author:UI.author,library:UI.library,history:UI.history,travel:UI.travel,interpres:UI.interpres,mine:UI.mine}[r.path]||UI.home;
   try{view(m,r.p,g);}catch(e){console.error(e);if(LV.err)LV.err(e,"page "+r.path);m.appendChild(h("div.view",null,UI.oops(e)));}
   if(r.path!=="home")UI.crumbs(m,r);
   LV.emit("rendered",r);};
@@ -195,7 +198,7 @@ UI.back=function(){if((LV.navDepth||0)>0)history.back();else LV.go("home");};
     if(e.key==="["){e.preventDefault();UI.back();}else if(e.key==="]"){e.preventDefault();history.forward();}});})();
 UI.crumbs=function(m,r){var v=m.querySelector(".view");if(!v)return;
   var here={search:T("Results","Résultats","Rezilta"),read:T("Reading","Lecture","Lekti"),paper:T("A paper","Un article","Yon atik"),author:T("An author","Un auteur","Yon otè"),
-    library:T("Your library","Votre bibliothèque","Bibliyotèk ou"),history:T("History","Historique","Istwa"),travel:T("Travel","Voyages","Vwayaj"),
+    library:T("Your library","Votre bibliothèque","Bibliyotèk ou"),history:T("History","Historique","Istwa"),travel:T("Travel","Voyages","Vwayaj"),interpres:"Interpres",
     mine:LV.studio&&LV.studio.pageName?LV.studio.pageName(r.p.p):""}[r.path]||"";
   var nav=h("nav.crumbs",{id:"crumbs","aria-label":T("Where you are","Où vous êtes","Kote ou ye")},[
     UI.key(T("‹ Back","‹ Retour","‹ Retounen"),UI.back,"tiny crumb-back",{id:"crumb-back","data-tip":T("Back to where you were","Retour où vous étiez","Retounen kote ou te ye")}),
@@ -248,6 +251,7 @@ UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home.h109");m.appendChild(v
       UI.key(T("History","Historique"),function(){LV.go("history");},"small",{"data-tip":T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd")}),
       UI.key(T("✈️ Travel","✈️ Voyages","✈️ Vwayaj"),function(){LV.go("travel");},"small",{id:"home-travel","data-tip":T("Flights, trains and fares: compare, book with the airline, and see when fares are lowest","Vols, trains et tarifs : comparer, réserver auprès de la compagnie et voir quand les tarifs sont les plus bas","Vòl, tren ak pri: konpare, rezève ak konpayi a epi wè ki lè pri yo pi ba")})])]));
   cat.appendChild(card(T("Kept on this device","Gardé sur cet appareil"),[h("div.big",{text:LV.num(kept)}),
+      UI.key("🗣️ Interpres",function(){LV.go("interpres");},"small",{id:"home-interpres","data-tip":T("Translate words and sentences, from dictionaries and people, with no AI","Traduire mots et phrases, d’après les dictionnaires et les gens, sans IA","Tradui mo ak fraz, dapre diksyonè ak moun, san IA")}),
     h("p.say",{text:kept?T("pages, papers, books and files you can search with no connection","pages, articles, livres et fichiers à chercher sans connexion"):T("Press Keep on any result and it stays here, searchable offline.","Appuyez sur Garder sur un résultat et il reste ici, cherchable hors ligne.")}),
     h("div.acts",null,[UI.key(T("Open the library","Ouvrir la bibliothèque"),function(){LV.go("library");},"small",{"data-tip":T("Everything kept on this device","Tout ce qui est gardé sur cet appareil","Tout sa ki kenbe sou aparèy sa a")}),
       UI.key(T("Take a topic offline","Emporter un sujet hors ligne"),function(){UI.takeOffline();},"small gold",{"data-tip":T("Keep the first encyclopaedia articles on a subject, to read with no connection","Garder les premiers articles d’encyclopédie sur un sujet, à lire sans connexion","Kenbe premye atik ansiklopedi sou yon sijè, pou li san koneksyon")})])]));
@@ -394,7 +398,7 @@ UI.places=function(list,items){var map=h("iframe",{title:T("Map","Carte"),style:
   items.forEach(function(x,i){var c=UI.resultCard(x,"");c.querySelector(".acts").prepend(UI.key(T("Show on the map","Voir sur la carte"),function(){show(x);map.scrollIntoView({behavior:LV.still()?"auto":"smooth",block:"center"});},"tiny primary"));
     if(x.place.type)c.querySelector(".meta").appendChild(h("span",{text:"· "+x.place.type}));list.appendChild(c);});
   if(items[0])show(items[0]);};
-UI.answer=function(a){var c=h("section.answer",{"aria-label":T("Worked out on this device","Calculé sur cet appareil")});
+UI.answer=function(a){if(a&&a.kind==="translate"&&LV.interpres)return LV.interpres.card(a);var c=h("section.answer",{"aria-label":T("Worked out on this device","Calculé sur cet appareil")});
   if(a.kind==="define"){c.appendChild(h("div.q",{text:T("Dictionary · on this device","Dictionnaire · sur cet appareil")}));c.appendChild(h("div.big",{text:a.word}));
     Object.keys(a.groups).forEach(function(pos){c.appendChild(h("div.pos",{text:pos}));c.appendChild(h("ol",null,a.groups[pos].map(function(s){return h("li",null,[s.gloss,s.also.length?h("div.syn",null,s.also.map(function(w){return h("button",{type:"button",on:{click:function(){UI.submit("define "+w);}}},w);})):null]);})));});
     c.appendChild(h("p.small.muted",{style:{margin:".6rem 0 0"},text:a.source}));return c;}

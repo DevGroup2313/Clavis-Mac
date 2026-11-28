@@ -609,6 +609,41 @@ STATE
   SDK or Swift here); the Mac's and Windows's Python compiles here, and their builds start the app.
   NEXT: a translator in Clavis (no AI); the gap with Google; the Author Studios' makeover in Ingenium and Carpe Diem; the Desk's apps;
   the logo.
+  (Build 142 below answers the first.)
+- Build 142 (28 November), my words (28 November): "I also want a translator added into Clavis"; and Clavis's first words, mine: "I
+  basically want my own alternative to Google without AI." INTERPRES, CLAVIS'S TRANSLATOR (src/interpres.js), with no model of any
+  kind: it generates nothing and guesses nothing; every answer is one people wrote, and says who:
+  - the dictionary: Wiktionary's translation tables, in its English and French editions: each sense with its words, their gender and
+    their register ("bonne matinée f. (formal)"); its translations pages; a form followed to its word ("houses" is a form of "house",
+    "maisons" of "maison"); and the meanings its editors give a word of another language (Kreyòl, Spanish, Portuguese, Italian,
+    German, Latin); where no entry joins two languages, through French or English, and said so;
+  - names and things: Wikidata's labels (a place, a person, a work, a thing: "Eiffel Tower", "tour Eiffel", "Tou Eyfèl");
+  - sentences people translated: Tatoeba, each translation joined to its sentence by hand and signed by its author (a translation
+    joined only through another language is left out), under CC BY 2.0 FR;
+  - translation memory: MyMemory, people's translations only (it is asked with mt=0, and any machine translation left out);
+  - a draft by rules: Apertium (dictionaries and grammar rules written by hand by linguists, no model), for English, French, Spanish,
+    Portuguese and Italian, through Spanish where it has no direct rules; always called a draft, and set last;
+  - word by word: each word of a sentence, one press each.
+  The room (Menu, Rooms, after Travel; Home's desk folder; the bar with every key; the Guide): From (Find the language, which offers
+  the other languages a word could be in, one press each) and Into; ⇄ swaps them and takes the translation back; the box (Enter
+  translates); the best answer first, with Copy and Back the other way; each source's card in its place as it comes, a person's own
+  translation first; the recent translations; the address keeps what it shows. In the search box: "translate house into French",
+  "house in French", "how do you say … in …", "the German word for …", "traduire maison en anglais", "comment dit-on … en …",
+  "maison en anglais", "tradui kay an angle", "kijan yo di … an …": the answer heads the results and opens Interpres with all of it;
+  words already in the language asked for bring none. Eight languages: English, French, Haitian Creole, Spanish, Portuguese, Italian,
+  German, Latin. All it sees is kept on this device (Clavis's cache), so a translation looked up once comes back with no connection.
+  - Found by its tests and fixed: Clavis's database answered a record that is not there with an empty one, which the cache took for a
+    hit (src/core.js). Offline, a search never made had come back as an empty "kept" page instead of saying there is no connection.
+  - Mac and Windows (platforms/desktop/app.py): the app's window was kept on the page's bridge object in plain sight, and pywebview,
+    walking it to build window.pywebview.api, now and then stalled there: Windows's builds 138 and 141 hung as the app opened (the
+    watchdog's dump: webview/util.py get_functions). It is kept as Api._window, which pywebview leaves alone.
+  - QUESTION FOR ME (28 November): Interpres has no machine translation, since that is AI. Should Clavis offer it as a switch I turn on
+    myself, labelled as such? Until I say so, it does not.
+  Tests: t_interpres 77/77 (new: every source answered as each service answers, Wiktionary's pages as captured; the
+  search box's phrasings in three languages; a machine's translation never shown; offline; the address; night; a phone), t_browser
+  38/38, t_studio 99/99, t_smoke 191/191, t_nav 13/13, t_auto 15/15, t_schedae 25/25, t_scholar 22/22, t_fontes 17/17, t_desk 29/29,
+  t_lock 42/42, t_lang all passed (the studio's and the smoke test's lists of rooms and tour cards now hold Interpres).
+  NEXT: the gap with Google; the Author Studios' makeover in Ingenium and Carpe Diem; the Desk's apps; the logo.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -649,8 +684,9 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_nav.js http://127.0.0.1:8151/clavis.html OUT_DIR (a way back from every page)
   node tests/t_schedae.js http://127.0.0.1:8151/clavis.html OUT_DIR (Schedae: the papers, the menu, the notes list)
   node tests/t_browser.js http://127.0.0.1:8151/clavis.html OUT_DIR (Clavis's own browser: the page, and the Mac's and Windows's bar)
+  node tests/t_interpres.js http://127.0.0.1:8151/clavis.html OUT_DIR (Interpres, the translator: every source, the search box, offline)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 141.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 142.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

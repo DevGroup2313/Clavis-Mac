@@ -146,6 +146,8 @@ A.spell=function(q){if(LV.lang()!=="en"&&LV.wikiLang()!=="en")return Promise.res
 /* which answer, if any, this query asks for (the dictionary only when asked, or for one plain word) */
 A.detect=function(q,tab){var s=String(q||"").trim();if(!s)return Promise.resolve(null);
   var r=A.convert(s)||A.dates(s)||A.calc(s);if(r)return Promise.resolve(r);
+  /* build 142: "translate house into French", "maison en anglais", "kijan yo di kay an angle": Interpres answers (src/interpres.js) */
+  if(LV.interpres&&tab!=="dictionary"&&LV.interpres.ask(s))return LV.interpres.answer(s);
   var asks=/^(define|definition of|meaning of|définir|définition de|sens de)\s+/i.test(s)||/^what does .+ mean\??$/i.test(s);
   if(asks||tab==="dictionary")return A.define(s).catch(function(){return null;});
   return Promise.resolve(null);};

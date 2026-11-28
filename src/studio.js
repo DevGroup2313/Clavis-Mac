@@ -51,7 +51,7 @@ var TEXT={inter:null,atkinson:"'Clavis Atkinson','Atkinson Hyperlegible',Verdana
   helvetica:"'Helvetica Neue',Helvetica,Arial,sans-serif",verdana:"Verdana,Tahoma,Geneva,sans-serif",georgia:"Georgia,'Times New Roman',serif",
   sans:"system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"};
 /* the Menu's groups as built (src/ui.js, UI.menu), each room by its key's name (mn-…, and bar-… where the bar carries it too) */
-function GROUPS_SIDE(){return [["rooms",T("Rooms","Salles","Sal yo"),["home","library","fontes","travel","history"]],["apps",T("Apps","Apps","Aplikasyon"),["tabula","abacus","imago","scriba"]],
+function GROUPS_SIDE(){return [["rooms",T("Rooms","Salles","Sal yo"),["home","library","fontes","travel","interpres","history"]],["apps",T("Apps","Apps","Aplikasyon"),["tabula","abacus","imago","scriba"]],
   ["clavis","Clavis",["guide","studio","about"]]];}
 var KEEP_SHOWN={display:1,home:1,studio:1};
 function sideKnown(){var k={};GROUPS_SIDE().forEach(function(g){g[2].forEach(function(r){k[r]=g[0];});});return k;}
@@ -107,7 +107,7 @@ function placeOf(n){var el=n.nodeType===1?n:n.parentElement;if(!el||!el.closest)
   if(el.closest(".bar"))return "bar";if(el.closest(".fabs"))return "side";if(el.closest(".door"))return "door";if(el.closest("#cv-deskbar"))return "desk";
   if(el.closest(".fontes-room"))return "fontes";if(el.closest("main"))return "page:"+LV.route().path;return "*";}
 var PAGES=function(){return {home:T("Home","Accueil","Akèy"),search:T("the results","les résultats","rezilta yo"),library:T("Your library","Votre bibliothèque","Bibliyotèk ou"),
-  history:T("History","Historique","Istwa"),travel:T("Travel","Voyages","Vwayaj"),read:T("the reader","la liseuse","lektè a"),paper:T("a paper","un article","yon atik"),author:T("an author","un auteur","yon otè")};};
+  history:T("History","Historique","Istwa"),travel:T("Travel","Voyages","Vwayaj"),interpres:"Interpres",read:T("the reader","la liseuse","lektè a"),paper:T("a paper","un article","yon atik"),author:T("an author","un auteur","yon otè")};};
 function placeLabel(p){if(!p||p==="*")return T("everywhere","partout","toupatou");
   if(p.indexOf("sheet:")===0)return T("the sheet “","la feuille « ","fèy “")+p.slice(6)+T("”"," »","”");
   if(p.indexOf("page:")===0){var k=p.slice(5);return (PAGES()[k]||k);}
@@ -266,7 +266,7 @@ function side(root,go){root=root||document;if(!root.querySelector)return;var men
       before.parentNode.insertBefore(h("div.mn-group.st-mine",{"data-group":"mine"},[h("div.eyebrow.mn-h",{text:T("Your pages","Vos pages","Paj ou yo")}),grid]),before);}}}
 function applySide(){side(document);}
 function sideName(r){var e=document.getElementById("mn-"+r),b=e&&e.querySelector("b");if(b)return b.textContent;
-  return {home:T("Home","Accueil","Akèy"),library:T("Your library","Votre bibliothèque","Bibliyotèk ou"),fontes:"Fontes",travel:T("Travel","Voyages","Vwayaj"),
+  return {home:T("Home","Accueil","Akèy"),library:T("Your library","Votre bibliothèque","Bibliyotèk ou"),fontes:"Fontes",travel:T("Travel","Voyages","Vwayaj"),interpres:"Interpres",
     history:T("History","Historique","Istwa"),tabula:"Tabula",abacus:"Abacus",imago:"Imago",scriba:"Scriba",guide:T("Guided tour","Visite guidée","Vizit gide"),
     studio:T("Author Studio","Atelier de l’auteur","Atelye otè a"),about:T("About Clavis","À propos de Clavis","Apropo Clavis"),display:T("Display and settings","Affichage et réglages","Afichaj ak reglaj")}[r]||r;}
 function sideMove(g,r,dir){var list=groupOrder(g),i=list.indexOf(r),j=i+dir;if(i<0||j<0||j>=list.length)return;list.splice(j,0,list.splice(i,1)[0]);
@@ -523,7 +523,7 @@ function sentences(){if(WORDS)return Promise.resolve(WORDS);
 /* ---------- Names: Clavis's own, and each room's name, its line in the Menu and its title ---------- */
 /* each as Clavis is built (src/ui.js's Menu and bar, src/ui2.js's and src/travel.js's titles), the same words in the same three languages */
 function MENU_T(){return T("Menu","Menu","Meni");}
-var EMO={display:"🎛",home:"🏠",library:"📚",fontes:"⛲",travel:"✈️",history:"🕘",tour:"🧭",guide:"🧭",studio:"🖋️",about:"ℹ️",menu:"☰",everyday:"Ⅰ",scholarly:"Ⅱ"};
+var EMO={display:"🎛",home:"🏠",library:"📚",fontes:"⛲",travel:"✈️",interpres:"🗣️",history:"🕘",tour:"🧭",guide:"🧭",studio:"🖋️",about:"ℹ️",menu:"☰",everyday:"Ⅰ",scholarly:"Ⅱ"};
 function emo(k,name){return EMO[k]?h("span.st-emo",{"aria-hidden":"true",text:EMO[k]}):h("span.st-emo.st-mono",{"aria-hidden":"true",text:String(name||k).charAt(0)});}
 function NAMES(){var dl=function(k){try{return LV.desk&&LV.desk.line?LV.desk.line(k):"";}catch(e){return "";}};return [
   {k:"display",n:T("Display and settings","Affichage et réglages","Afichaj ak reglaj"),line:T("Day and night, the bar, the text, every setting","Jour et nuit, la barre, le texte, chaque réglage","Jou ak lannwit, ba a, tèks la, chak reglaj"),bar:T("Display","Affichage")},
@@ -533,6 +533,8 @@ function NAMES(){var dl=function(k){try{return LV.desk&&LV.desk.line?LV.desk.lin
   {k:"fontes",n:T("Fontes","Fontes","Fontes"),line:T("The well of sources: cite, sort and export","Le puits des sources : citer, trier, exporter","Pi sous yo: site, klase, ekspòte")},
   {k:"travel",n:T("Travel","Voyages","Vwayaj"),line:T("Flights, trains and fares","Vols, trains et tarifs","Vòl, tren ak pri"),
     titles:[[T("Find the cheaper fare, from people you can trust","Trouver le tarif le moins cher, auprès de qui l’on peut se fier","Jwenn pri ki pi ba a, nan men moun ou ka fè konfyans"),"travel",T("Its title","Son titre","Tit li")]]},
+  {k:"interpres",n:"Interpres",line:T("Translate words and sentences, from dictionaries and people","Traduire mots et phrases, d’après les dictionnaires et les gens","Tradui mo ak fraz, dapre diksyonè ak moun"),
+    titles:[[T("Translate, with the words people wrote","Traduire, avec les mots que des gens ont écrits","Tradui, ak mo moun te ekri"),"interpres",T("Its title","Son titre","Tit li")]]},
   {k:"history",n:T("History","Historique","Istwa"),line:T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd"),
     titles:[[T("How you got here","Comment vous êtes arrivé ici"),"history",T("Its title","Son titre","Tit li")]]},
   {k:"tabula",n:"Tabula",line:dl("tabula")},{k:"abacus",n:"Abacus",line:dl("abacus")},{k:"imago",n:"Imago",line:dl("slides")},{k:"scriba",n:"Scriba",line:dl("scriba")},
@@ -596,8 +598,8 @@ function paneMenu(b){var mm=h("div.st-mm",{id:"st-mm"});
   var left=h("div.st-card",{id:"st-side"},[head(T("Your Menu","Votre Menu","Meni ou"),null,[UI.key(T("As built","D’origine","Jan li te fèt la"),function(){sideSet({},T("Gave the Menu back its built order, every room shown","Rendu au Menu son ordre d’origine, chaque salle montrée","Remete Meni an nan lòd li te fèt la, chak sal parèt"));paintRoom();},"small",{id:"st-side-reset",disabled:sideCount()?null:""})]),
     h("p.st-tip",null,[ico("grip"),h("span",{text:T("Drag a room by its handle, or press the handle and use ↑ ↓. Its switch shows or hides it.","Glissez une salle par sa poignée, ou appuyez sur la poignée et utilisez ↑ ↓. Son interrupteur la montre ou la cache.","Trennen yon sal pa manch li, oswa peze manch lan epi itilize ↑ ↓. Switch li a montre l oswa kache l.")})]),mm,live]);
   var bar=h("div.st-mbar",{id:"st-mbar","aria-hidden":"true"});
-  var BAR={library:T("Library","Bibliothèque","Bibliyotèk"),fontes:"Fontes",travel:T("Travel","Voyages","Vwayaj"),history:T("History","Historique","Istwa"),display:T("Display","Affichage"),guide:T("Guide","Guide"),studio:T("Studio","Atelier","Atelye"),about:T("About","À propos")};
-  var keyOf=function(r){var k=r==="guide"?"tour":r,nb=nameRec(k+":bar"),same={fontes:1,travel:1,history:1}[r];return h("span.st-mk"+(isHidden(r)?".off":""),{"data-room":r,text:nb?nb.to:same?named(k,BAR[r]):BAR[r]});};
+  var BAR={library:T("Library","Bibliothèque","Bibliyotèk"),fontes:"Fontes",travel:T("Travel","Voyages","Vwayaj"),interpres:"Interpres",history:T("History","Historique","Istwa"),display:T("Display","Affichage"),guide:T("Guide","Guide"),studio:T("Studio","Atelier","Atelye"),about:T("About","À propos")};
+  var keyOf=function(r){var k=r==="guide"?"tour":r,nb=nameRec(k+":bar"),same={fontes:1,travel:1,interpres:1,history:1}[r];return h("span.st-mk"+(isHidden(r)?".off":""),{"data-room":r,text:nb?nb.to:same?named(k,BAR[r]):BAR[r]});};
   groupOrder("rooms").filter(function(r){return BAR[r];}).forEach(function(r){bar.appendChild(keyOf(r));});bar.appendChild(h("i.st-msep"));bar.appendChild(keyOf("display"));
   groupOrder("clavis").forEach(function(r){bar.appendChild(keyOf(r));});bar.appendChild(h("span.st-mk.st-mk-menu",{text:"☰ "+named("menu",MENU_T())}));
   var right=[h("div.st-card",{id:"st-barcard"},[head(T("The bar, with every key out","La barre, toutes touches sorties","Ba a, ak tout bouton yo deyò")),bar,
@@ -675,7 +677,7 @@ function paneLook(b){var L=S.look;
 /* ---------- Additions: her layers (Ingenium's r226, Your layers) ---------- */
 var LT="pages",LF=null;
 function PLACES(){return [["home",T("Home","Accueil","Akèy")],["search",T("The results","Les résultats","Rezilta yo")],["library",T("Your library","Votre bibliothèque","Bibliyotèk ou")],
-  ["history",T("History","Historique","Istwa")],["travel",T("Travel","Voyages","Vwayaj")],["read",T("The reader","La liseuse","Lektè a")],["paper",T("A paper","Un article","Yon atik")],["author",T("An author","Un auteur","Yon otè")]];}
+  ["history",T("History","Historique","Istwa")],["travel",T("Travel","Voyages","Vwayaj")],["interpres","Interpres"],["read",T("The reader","La liseuse","Lektè a")],["paper",T("A paper","Un article","Yon atik")],["author",T("An author","Un auteur","Yon otè")]];}
 function placeName(p){var n=p;PLACES().forEach(function(x){if(x[0]===p)n=x[1];});return n;}
 function cardName(c){return {recent:T("Pick up where you left off","Reprendre où vous en étiez"),desk:T("On your desk (or Waiting for you)","Sur votre bureau (ou Ce qui vous attend)","Sou biwo ou (oswa Sa k ap tann ou)"),kept:T("Kept on this device","Gardé sur cet appareil")}[c]||c;}
 function LKINDS(){return [["pages","page",T("Pages","Pages","Paj"),T("Rooms of your own, in the Menu","Des salles à vous, dans le Menu","Sal pa w, nan Meni an")],

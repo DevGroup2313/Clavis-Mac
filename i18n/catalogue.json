@@ -5328,6 +5328,15 @@
 "bare": true
 },
 {
+"en": "Interpres, the translator",
+"fr": "Interpres, le traducteur",
+"where": [
+"support.js"
+],
+"kind": "table",
+"bare": true
+},
+{
 "en": "It belongs to the Offline Project, with Carpe Diem, The Forge, Ingenium and Inkwell: a family of study tools that run on your own device, keep your work there, and leave the thinking to you.",
 "fr": "Il appartient à l’Offline Project, avec Carpe Diem, The Forge, Ingenium et Inkwell : une famille d’outils d’étude qui fonctionnent sur votre propre appareil, y gardent votre travail et vous laissent la réflexion.",
 "where": [
@@ -12202,6 +12211,43 @@
 ],
 "kind": "line",
 "ht": "Tren ak bis, rezève ak konpayi yo menm."
+},
+{
+"en": "Translate a word or a sentence. Every answer comes from a dictionary or from people, with no AI, and says who wrote it. You can ask in the search box too: “house in French”.",
+"fr": "Traduisez un mot ou une phrase. Chaque réponse vient d’un dictionnaire ou de personnes, sans IA, et dit qui l’a écrite. Vous pouvez aussi demander dans la boîte de recherche : « maison en anglais ».",
+"where": [
+"support.js"
+],
+"kind": "table",
+"bare": true
+},
+{
+"en": "Translate words and sentences, from dictionaries and people",
+"fr": "Traduire mots et phrases, d’après les dictionnaires et les gens",
+"where": [
+"ui.js",
+"studio.js"
+],
+"kind": "line",
+"ht": "Tradui mo ak fraz, dapre diksyonè ak moun"
+},
+{
+"en": "Translate words and sentences, from dictionaries and people, with no AI",
+"fr": "Traduire mots et phrases, d’après les dictionnaires et les gens, sans IA",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Tradui mo ak fraz, dapre diksyonè ak moun, san IA"
+},
+{
+"en": "Translate, with the words people wrote",
+"fr": "Traduire, avec les mots que des gens ont écrits",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Tradui, ak mo moun te ekri"
 },
 {
 "en": "Travel",

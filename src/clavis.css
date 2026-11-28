@@ -2723,3 +2723,67 @@ html[data-dress="night"] .cust-card{background:var(--paper-2,var(--paper));borde
 .cust-acts+.cust-acts{margin-top:8px}
 .cust-acts .key{font-size:12.5px}
 .cust-f{margin:12px 0 0;font-size:11px;text-align:center;color:var(--ink-3)}
+
+/* ============ build 142: Interpres, the translator (src/interpres.js) ============
+   Her words (28 November 2026): "I also want a translator added into Clavis". Laid out as the Travel room is: the languages and the box in
+   one card, then the best answer, then each source's own card, each saying who wrote what it shows. */
+.interpres{max-width:980px}
+.ip-top{display:grid;gap:.15rem}
+.interpres .ip-top .h1{font-size:clamp(1.55rem,2.9vw,2.1rem);margin:.1rem 0 0;text-wrap:balance}
+.ip-lede{margin:.1rem 0 0;max-width:78ch}
+.ip-form{display:grid;gap:.6rem;margin:.7rem 0 .6rem;padding:.85rem 1rem .8rem}
+.ip-langs{display:flex;align-items:flex-end;gap:.5rem;flex-wrap:wrap}
+.ip-l{display:grid;gap:.2rem;flex:0 1 auto;min-width:0}
+.ip-sel{min-width:0}
+.ip-swap{align-self:flex-end;min-width:2.6rem;font-size:1.05rem}
+.ip-text{width:100%;box-sizing:border-box;min-height:5.2rem;resize:vertical;font:400 1.05rem/1.5 var(--read);padding:.6rem .75rem}
+.ip-row{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.ip-found{margin:.2rem 0 .5rem}
+.ip-wait{margin:.4rem 0}
+.ip-best{margin:.2rem 0 .9rem;padding:1rem 1.2rem;border-radius:var(--r-lg);background:linear-gradient(180deg,var(--paper),var(--paper-2));box-shadow:var(--card);border-left:4px solid var(--gold)}
+.ip-best-t{display:inline;font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:600;line-height:1.25;color:var(--ink);overflow-wrap:anywhere;white-space:pre-wrap}
+.ip-best .ip-g{color:var(--ink-3);font-style:italic;margin-left:.35rem;font-size:1.05rem}
+.ip-best-s{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;margin-top:.55rem}
+.ip-secs{display:grid;gap:.8rem}
+.ip-sec{padding:.85rem 1.1rem .8rem}
+.ip-h{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;margin-bottom:.35rem}
+.ip-t{font-family:var(--serif);font-size:1.12rem;font-weight:600;margin:0;color:var(--ink)}
+.ip-src{font-size:.78rem;color:var(--ink-3);letter-spacing:.02em}
+.ip-word{font-family:var(--serif);font-size:1.3rem;margin:0 0 .3rem}
+.ip-senses{display:grid;gap:.55rem}
+.ip-sense-h{display:flex;gap:.45rem;align-items:baseline;flex-wrap:wrap;font-size:.88rem;color:var(--ink-2)}
+.ip-pos{font-variant:small-caps;letter-spacing:.04em;color:var(--ink-3)}
+.ip-gloss{font-style:italic}
+.ip-terms{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.3rem}
+.ip-terms .ip-g{font-style:italic;opacity:.75;font-size:.85em}
+.ip-defs{margin:.25rem 0 0;padding-left:1.3rem;font-family:var(--read)}
+.ip-defs li{margin:.15rem 0}
+.ip-note{margin:.5rem 0 0}
+.ip-from{margin:.6rem 0 0}
+.ip-from a{color:inherit}
+.ip-name{display:grid;gap:.2rem;padding:.35rem 0;border-top:1px solid var(--hair)}
+.ip-name:first-child{border-top:0}
+.ip-name-b{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+.ip-name-b a{color:var(--ink-3);text-decoration:none}
+.ip-pair{padding:.45rem 0;border-top:1px solid var(--hair)}
+.ip-pair:first-child{border-top:0}
+.ip-pair p{margin:0}
+.ip-a{font-family:var(--read);color:var(--ink-2)}
+.ip-a a{color:inherit;text-decoration:none}
+.ip-a a:hover{text-decoration:underline}
+.ip-b p{font-family:var(--read);font-size:1.05rem;color:var(--ink);margin:.15rem 0 0}
+.ip-exact .ip-b p:first-child{font-weight:600}
+.ip-draft{font-family:var(--read);font-size:1.05rem;margin:0 0 .4rem;white-space:pre-wrap}
+.ip-wk.on{outline:2px solid var(--gold);outline-offset:1px}
+.ip-spot{margin-top:.5rem}
+.ip-glance{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:.3rem 0}
+.ip-gl{font-size:.8rem;color:var(--ink-3);margin-right:.2rem}
+.ip-card .ip-cbody{margin-top:.45rem}
+.ip-card .ip-cbest{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;font-family:var(--serif);font-size:1.25rem}
+.ip-card .ip-row{margin-top:.55rem}
+@media (max-width:620px){.ip-langs{gap:.35rem}.ip-l{flex-basis:130px}.ip-sec{padding:.75rem .85rem}}
+.ip-terms .ip-q{font-style:italic;opacity:.7;font-size:.82em}
+/* in the answer at the head of the results, each sense on one line: its part of speech, its meaning, its words */
+.ip-card .ip-sense{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem}
+.ip-card .ip-terms{margin-top:0}
+.ip-card .ip-senses{gap:.4rem}

@@ -144,6 +144,7 @@ LV.DEFAULTS={libLink:"",libLinkUrl:"",libLinkName:"",lang:(function(l){l=(l||"en
   links:"plain",snippets:"full",thumbs:true,calmResults:false,perPage:10,ruler:false,
   pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",seal:"instrument",tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,bar:"simple",
   wikiLang:"auto",safe:true,seSite:"stackoverflow",marginaliaKey:"",openalexKey:"",mailto:"",
+  ipFrom:"auto",ipTo:"",ipRecent:[],
   tabs:["all","web","images","books","places"],
   src:{marginalia:true,wikipedia:true,ddg:true,wikidata:true,openlibrary:true,archive:true,stackexchange:true,hn:true,github:true,commons:true,openverse:true,osm:true,gdelt:true,wiktionary:true,
     openalex:true,crossref:true,europepmc:true,pubmed:true,doaj:true,s2:true}};
@@ -246,8 +247,9 @@ function openDB(){if(dbp)return dbp;dbp=new Promise(function(res){if(!window.ind
     rq.onupgradeneeded=function(){var db=rq.result;STORES.forEach(function(s){if(!db.objectStoreNames.contains(s))db.createObjectStore(s,{keyPath:"id"});});};
     rq.onsuccess=function(){res(rq.result);};rq.onerror=function(){res(null);};rq.onblocked=function(){res(null);};}catch(e){res(null);}});return dbp;}
 function tx(store,mode,fn){return openDB().then(function(db){if(!db)return fn(null);return new Promise(function(res,rej){
-  try{var t=db.transaction(store,mode),st=t.objectStore(store),out=fn(st);t.oncomplete=function(){res(out&&out.__r!==undefined?out.__r:out);};t.onerror=function(){rej(t.error);};t.onabort=function(){rej(t.error);};}
+  try{var t=db.transaction(store,mode),st=t.objectStore(store),out=fn(st);t.oncomplete=function(){res(out&&typeof out==="object"&&("__r" in out)?out.__r:out);};t.onerror=function(){rej(t.error);};t.onabort=function(){rej(t.error);};}
   catch(e){rej(e);}});});}
+/* build 142: a record that is not there is answered as nothing (it had been answered with the empty box, which every caller took for a record) */
 function req(r,box){r.onsuccess=function(){box.__r=r.result;};return box;}
 LV.db={
   get:function(s,id){return tx(s,"readonly",function(st){if(!st)return {__r:mem[s].get(id)};return req(st.get(id),{});});},

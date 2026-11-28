@@ -47,6 +47,13 @@ const wikiSummary = (url) => {
 };
 const wikidata = (url) => {
   const u = new URL(url);
+  // build 142, Interpres: a thing's names in each language
+  if (u.searchParams.get('action') === 'wbsearchentities') return { search: /^eiffel tower$/i.test(u.searchParams.get('search') || '') ? [
+    { id: 'Q243', label: 'Eiffel Tower', description: 'tower in Paris, France', match: { type: 'label', language: 'en', text: 'Eiffel Tower' } },
+    { id: 'Q11111', label: 'Eiffel Tower', description: 'Wikimedia disambiguation page', match: { type: 'label', language: 'en', text: 'Eiffel Tower' } }] : [] };
+  if (/Q243/.test(u.searchParams.get('ids') || '')) return { entities: { Q243: { id: 'Q243',
+    labels: { en: { language: 'en', value: 'Eiffel Tower' }, fr: { language: 'fr', value: 'tour Eiffel' }, ht: { language: 'ht', value: 'Tou Eyfèl' } },
+    descriptions: { en: { language: 'en', value: 'tower in Paris, France' }, fr: { language: 'fr', value: 'tour de fer à Paris' } } } } };
   if (u.searchParams.get('props') === 'claims') return { entities: { Q862454: { claims: {
     P31: [{ rank: 'normal', mainsnak: { datavalue: { type: 'wikibase-entityid', value: { id: 'Q1305' } } } }],
     P575: [{ rank: 'normal', mainsnak: { datavalue: { type: 'time', value: { time: '-0400-00-00T00:00:00Z', precision: 9 } } } }],
@@ -93,6 +100,54 @@ const s2 = (url) => {
 const gdelt = () => ({ articles: [
   { url: 'https://news.example.com/lantern-festival', title: 'Thousands gather for the lantern festival', seendate: '20261118T120000Z', socialimage: '', domain: 'news.example.com', language: 'English', sourcecountry: 'United Kingdom' },
   { url: 'https://journal.example.fr/lanternes', title: 'Les lanternes de la ville', seendate: '20261117T090000Z', socialimage: '', domain: 'journal.example.fr', language: 'French', sourcecountry: 'France' } ] });
+// build 142, Interpres: Wiktionary's pages, as its action API gives them (tests/fixtures/wikt_en.json and wikt_fr.json: captured from
+// Wiktionary, CC BY-SA 4.0, on 28 November 2026, with a few small pages written in the same shape)
+const wiktPages = (url) => {
+  const u = new URL(url), book = fx(/fr\.wiktionary/.test(url) ? 'wikt_fr' : 'wikt_en');
+  const titles = (u.searchParams.get('titles') || '').split('|').filter(Boolean);
+  return { batchcomplete: true, query: { pages: titles.map((t, i) => book[t] != null
+    ? { pageid: 1000 + i, ns: 0, title: t, revisions: [{ slots: { main: { contentmodel: 'wikitext', contentformat: 'text/x-wiki', content: book[t] } } }] }
+    : { ns: 0, title: t, missing: true }) } };
+};
+// the meanings the English Wiktionary gives a word of each language; any other word keeps the lantern's
+const REST_WORDS = {
+  maison: { fr: [{ partOfSpeech: 'Noun', language: 'French', definitions: [{ definition: '<a href="/wiki/house">house</a>, <a href="/wiki/home">home</a>' }, { definition: '(<i>figuratively</i>) family, household' }] }] },
+  maisons: { fr: [{ partOfSpeech: 'Noun', language: 'French', definitions: [{ definition: 'plural of <a href="/wiki/maison#French">maison</a>' }] }] },
+  kay: { ht: [{ partOfSpeech: 'Noun', language: 'Haitian Creole', definitions: [{ definition: '<a href="/wiki/house">house</a>' }] }],
+    en: [{ partOfSpeech: 'Noun', language: 'English', definitions: [{ definition: 'A small low island; a cay.' }] }] },
+  bonjou: { ht: [{ partOfSpeech: 'Interjection', language: 'Haitian Creole', definitions: [{ definition: '<a href="/wiki/good_morning">good morning</a>, <a href="/wiki/hello">hello</a>' }] }] },
+  house: { en: [{ partOfSpeech: 'Noun', language: 'English', definitions: [{ definition: 'A structure built or serving as an abode of human beings.' }] }] },
+};
+const restWord = (url) => { const w = decodeURIComponent(url.split('/page/definition/')[1] || '').split('?')[0].replace(/_/g, ' '); return REST_WORDS[w] || null; };
+// Tatoeba: sentences people wrote, with the translations people joined to them (an indirect one too, which Interpres leaves out)
+const tatoeba = (url) => {
+  const u = new URL(url), q = (u.searchParams.get('q') || '').toLowerCase();
+  if (u.searchParams.get('lang') === 'eng' && u.searchParams.get('trans:lang') === 'fra' && /good morning/.test(q)) return { data: [
+    { id: 329713, text: 'Good morning, everyone!', lang: 'eng', owner: 'nickyeow', is_unapproved: false, translations: [
+      { id: 13716, text: 'Bonjour à tous !', lang: 'fra', owner: 'sysko', is_direct: true, is_unapproved: false }] },
+    { id: 2258234, text: 'Good morning.', lang: 'eng', owner: '_undertoad', is_unapproved: false, translations: [
+      { id: 373345, text: 'Bonjour !', lang: 'fra', owner: 'Aiji', is_direct: true, is_unapproved: false },
+      { id: 2507856, text: 'Bonne nuit.', lang: 'fra', owner: 'cris', is_direct: false, is_unapproved: false }] }] };
+  return { data: [] };
+};
+// MyMemory: a translation people made, and the machine's, which Interpres never shows; and its answer when the day's share is spent
+const mymemory = (url) => {
+  const u = new URL(url), q = (u.searchParams.get('q') || '').toLowerCase();
+  if (/quota test/.test(q)) return { responseData: { translatedText: 'MYMEMORY WARNING: YOU USED ALL AVAILABLE FREE TRANSLATIONS FOR TODAY.' }, quotaFinished: null, responseDetails: 'MYMEMORY WARNING: YOU USED ALL AVAILABLE FREE TRANSLATIONS FOR TODAY. NEXT AVAILABLE IN 24 HOURS', responseStatus: 429, matches: '' };
+  if (q === 'good morning') return { responseData: { translatedText: 'Bon matin', match: 0.85 }, responseStatus: 200, matches: [
+    { id: '445566', segment: 'good morning', translation: 'Bonjour', source: 'en-GB', target: 'fr-FR', quality: '74', reference: null, 'usage-count': 2, subject: 'All', 'created-by': 'MateCat', 'last-updated-by': 'MateCat', match: 1 },
+    { id: 0, segment: 'good morning', translation: 'Bon matin', source: 'en-GB', target: 'fr-FR', quality: 70, reference: 'Machine Translation provided by Google, Microsoft, Worldlingo or MyMemory customized engine.', 'created-by': 'MT!', 'last-updated-by': 'MT!', match: 0.85 }] };
+  if (/the library opens/.test(q)) return { responseData: { translatedText: 'La bibliothèque machinale' }, responseStatus: 200, matches: [
+    { id: 0, segment: 'The library opens at nine.', translation: 'La bibliothèque machinale', 'created-by': 'MT!', reference: 'Machine Translation provided by Google, Microsoft, Worldlingo or MyMemory customized engine.', match: 0.85 }] };
+  return { responseData: { translatedText: '' }, responseStatus: 200, matches: [] };
+};
+// Apertium: its rules, English to Spanish and Spanish to French, and back
+const apertium = (url) => {
+  const u = new URL(url), pair = u.searchParams.get('langpair'), q = u.searchParams.get('q') || '';
+  const T = { 'eng|spa': 'La biblioteca abre a las nueve.', 'spa|fra': 'La bibliothèque ouvre à neuf heures.', 'fra|spa': 'La biblioteca abre a las nueve.', 'spa|eng': 'The library opens at nine.' };
+  const known = /library|biblioth|biblioteca/i.test(q);
+  return { responseData: { translatedText: known && T[pair] ? T[pair] : '[' + pair + '] ' + q }, responseDetails: null, responseStatus: 200 };
+};
 const wiktionary = () => ({ en: [{ partOfSpeech: 'Noun', language: 'English', definitions: [{ definition: 'A case of <a href="/wiki/translucent">translucent</a> material made to protect a flame.' }, { definition: 'The top part of a lighthouse.' }] }],
   fr: [{ partOfSpeech: 'Noun', language: 'French', definitions: [{ definition: 'lantern' }] }] });
 const commons = () => ({ query: { pages: [1, 2, 3].map(i => ({ pageid: 900 + i, ns: 6, title: `File:Lantern ${i}.jpg`, index: i, imageinfo: [{ url: `https://upload.wikimedia.org/wikipedia/commons/${i}/lantern${i}.jpg`, thumburl: `https://upload.wikimedia.org/wikipedia/commons/thumb/${i}/lantern${i}.jpg/320px.jpg`,
@@ -141,7 +196,11 @@ const ROUTES = [
   [/hn\.algolia\.com\/api\/v1\/search/, () => fx('hn')],
   [/api\.stackexchange\.com\/2\.3\/search/, () => fx('stackexchange')],
   [/api\.github\.com\/search\/repositories/, () => fx('github')],
-  [/wiktionary\.org\/api\/rest_v1\/page\/definition\//, () => wiktionary()],
+  [/wiktionary\.org\/api\/rest_v1\/page\/definition\//, u => restWord(u) || wiktionary()],
+  [/wiktionary\.org\/w\/api\.php/, u => wiktPages(u)],
+  [/api\.tatoeba\.org\/unstable\/sentences/, u => tatoeba(u)],
+  [/api\.mymemory\.translated\.net\/get/, u => mymemory(u)],
+  [/www\.apertium\.org\/apy\/translate/, u => apertium(u)],
   [/api\.openalex\.org\//, u => openalex(u)],
   [/api\.crossref\.org\/works\/10\./, () => fx('crossref_work')],
   [/api\.crossref\.org\/works\?/, () => fx('crossref')],
