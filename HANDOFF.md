@@ -538,6 +538,22 @@ STATE
   for my word). The committee demonstration is sealed with my access code and stays at 1090.
   NEXT: Clavis's own browser; a translator (no AI); the gap with Google; the Author Studios' makeover in Ingenium and Carpe Diem; the
   Desk's apps; the logo.
+- Build 139 (28 November), my words: "Clavis' sticky notes right click copy/paste panel still have the old tan look on both Day and
+  Night mode, I want you to change and adjust their colours to match the colour palette of the rest of the app", then "The shades and
+  colour paletts still look a little off for Clavis, please adjust and fix that". THE RIGHT-PRESS MENU (src/edit.js) now reads Clavis's own
+  colours instead of its old ivory-and-tan paper and grey night: the paper, ink, plum hairlines and plum shadows of the Wisteria day, a
+  wisteria tint with plum letters on the line under the pointer; the plum paper, lilac ink and a lilac light of the Aubergine night; the
+  champagne thread for its two rules; each with the Wisteria or Aubergine value as a fallback for a window that does not carry Clavis's
+  colours (Fontes now carries --t1, --t2, --t3, --t-ink and --accent-hi too). THE NOTE'S TRIM (src/clavis.css, the build 139 block):
+  the seven papers stay exactly as I chose them in build 138; what was still Carpe Diem's (the blue-grey head, the olive-tan little keys,
+  tool row, Save and hint, the olive-brown ink, the brown cast; by night the cream ink and tan keys) is now Clavis's: plum by day,
+  lilac by night, a plum cast, a lilac light on the top edge by night. Tests: t_schedae 25/25 (the night ink and keys now checked in
+  lilac), t_smoke 185/185, t_fontes 17/17, t_desk 29/29, t_lang all passed.
+  ALSO ASKED THIS DAY, NOT YET DONE: (a) my sticky notes' palette as the family's standard: in every other app keep its established
+  papers, add the new wisteria shades (Hydrangea, Orchid, Lilac grey, Wisteria) and give its mustard-yellow night paper Clavis's night
+  dressing (the champagne taupe #423833, edge #24201d) (Clavis's reading of my words, to confirm with me); (b) Phaistos: its work in
+  progress is in none of my repositories (Phastos-Mac, PPhastos-Mac-Inte-, Phastos-Windows and Phastos-Fire-Tab are empty); I want new
+  builds and live interactive previews of a new introduction door to choose from.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -578,7 +594,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_nav.js http://127.0.0.1:8151/clavis.html OUT_DIR (a way back from every page)
   node tests/t_schedae.js http://127.0.0.1:8151/clavis.html OUT_DIR (Schedae: the papers, the menu, the notes list)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 138.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 139.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

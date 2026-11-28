@@ -38,7 +38,8 @@ const NIGHT = { ivory: 'rgb(43, 39, 48)', gold: 'rgb(66, 56, 51)', sky: 'rgb(29,
   await p.evaluate(() => LV.set('dress', 'night')); await p.waitForTimeout(400);
   f = await faces();
   ok(Object.keys(f).every(k => f[k] === NIGHT[k]), 'and its own night papers: ' + Object.keys(f).map(k => k + ' ' + f[k]).join(', '));
-  ok(await p.$eval('.sticky-note .sn-body', e => getComputedStyle(e).color) === 'rgb(232, 220, 192)', 'the night ink as she had it');
+  ok(await p.$eval('.sticky-note .sn-body', e => getComputedStyle(e).color) === 'rgb(239, 230, 239)', 'the night ink in Clavis’s lilac-ivory (build 139), not Carpe Diem’s cream');
+  ok(await p.$eval('.sticky-note .sn-iconbtn', e => getComputedStyle(e).color) === 'rgb(205, 184, 218)', 'the note’s little keys in lilac by night (build 139), not tan');
   await p.screenshot({ path: out + '/schedae-night.png' });
   await p.evaluate(() => LV.set('dress', 'day')); await p.waitForTimeout(300);
   // the note's menu: the look she approved

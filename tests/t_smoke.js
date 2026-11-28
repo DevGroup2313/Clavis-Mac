@@ -309,7 +309,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     const day = await p.$eval('.sticky-note', e => getComputedStyle(e).backgroundColor);
     await p.evaluate(() => LV.set('dress', 'night')); await p.waitForTimeout(400);
     const night = await p.$eval('.sticky-note', e => [getComputedStyle(e).backgroundColor, getComputedStyle(e.querySelector('.sn-body')).color]);
-    ok(day === 'rgb(250, 246, 242)' && night[0] === 'rgb(43, 39, 48)' && night[1] === 'rgb(232, 220, 192)', 'her 3D note as she designed it, in the papers she chose (build 138): Pearl by day, smoky plum by night, in her night ink');
+    ok(day === 'rgb(250, 246, 242)' && night[0] === 'rgb(43, 39, 48)' && night[1] === 'rgb(239, 230, 239)', 'her 3D note as she designed it, in the papers she chose (build 138): Pearl by day, smoky plum by night, in Clavis’s lilac-ivory ink (build 139)');
     await shot('16-note-night'); await p.evaluate(() => LV.set('dress', 'day')); await p.waitForTimeout(300);
     /* the right-press menu, and a paste that reaches the page through the menu */
     const b = await (await p.$('.sticky-note .sn-body')).boundingBox();
