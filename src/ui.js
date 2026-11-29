@@ -197,7 +197,13 @@ UI.submit=function(q,tab){q=String(q||"").trim();if(!q)return;var mode=LV.S.mode
 
 /* ---------- the door: the first card, as Inkwell's ---------- */
 UI.door=function(force){if(!force&&(!LV.S.door||sessionStorage.getItem("lv_door")))return;try{sessionStorage.setItem("lv_door","1");}catch(e){}
-  var d=h("div.door",{id:"door",role:"dialog","aria-modal":"true","aria-labelledby":"door-title"});
+  var d=h("div.door.door157",{id:"door",role:"dialog","aria-modal":"true","aria-labelledby":"door-title"});
+  /* build 157, her words (29 November 2026): "I also don't love the small size of the introduction door of the app and I think that it should be
+     expanded to fill the entire page the same way that Ingenium's and Phaistos' introduction doors are without having seeing the app's
+     homepage in the background of the introduction door, please redesign the Clavis introduction door and give it its own unique design".
+     The door is a page of its own: Clavis's paper fills the screen, an engraved planisphere (the astrolabe's own plate) lies faint and still
+     behind it, and the three things Clavis does stand side by side as three raised cards. */
+  d.appendChild(h("div.door-plate",{"aria-hidden":"true",html:UI.doorPlate()}));
   /* build 155: the door goes softly (its veil fades), then is taken away */
   function shut(then){document.removeEventListener("keydown",esc,true);if(d.__leaving)return;d.__leaving=true;
     function gone(){d.remove();if(then)then();else{var q=$("q");if(q)q.focus();}}
@@ -219,9 +225,14 @@ UI.door=function(force){if(!force&&(!LV.S.door||sessionStorage.getItem("lv_door"
   var M={search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>',
     browse:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 9h17M7 7h.01M9.5 7h.01"/></svg>',
     keep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5h10v15l-5-3.4-5 3.4z"/></svg>'};
-  var card=h("div.door-card.door148",null,[dress,UI.seal("seal-big"),h("h1",{id:"door-title",tabindex:"-1",text:"Clavis"}),
+  var tour=h("p.door-tour",null,[T("New here? ","Nouveau ici ? ","Nouvo isit la? "),h("a",{href:"#",on:{click:function(e){e.preventDefault();shut(function(){LV.tour&&LV.tour.start();});}},style:{"font-weight":"650"}},T("Take the guided tour","Faire la visite guidée","Fè vizit gide a"))]);
+  d.appendChild(dress);
+  var card=h("div.door-card.door148",null,[UI.seal("seal-big"),h("h1",{id:"door-title",tabindex:"-1",text:"Clavis"}),
     h("div.strap",null,h("span",{text:T("Search · Browse · Keep","Chercher · Naviguer · Garder","Chèche · Navige · Kenbe")})),
     h("p.motto",{text:T("A key to what you are looking for.","Une clé pour ce que vous cherchez.","Yon kle pou sa w ap chèche.")}),
+    /* build 157, her words: "The 'New here? Take the Guided Tour' prompt looks off being placed so low on the introduction door ... it should be
+       moved up to be placed higher on the introduction door, possibly under the A key to what you are looking for." */
+    tour,
     h("ul.door-lines",null,[
       line(M.search,T("It searches","Il cherche","Li chèche"),T("The open web and the scholarly record, every result saying where it came from. No AI writes your answers.","Le web ouvert et les travaux savants, chaque résultat disant d’où il vient. Aucune IA n’écrit vos réponses.","Entènèt ouvè a ak travay akademik yo, chak rezilta di ki kote li soti. Pa gen IA k ap ekri repons ou.")),
       line(M.browse,T("It browses","Il navigue","Li navige"),T("Its own browser: every page opens in a tab of Clavis, with your notes and side buttons by you, and nothing of yours handed to the site.","Son propre navigateur : chaque page s’ouvre dans un onglet de Clavis, avec vos notes et vos boutons latéraux, sans rien donner de vous au site.","Pwòp navigatè li: chak paj louvri nan yon onglè Clavis, ak nòt ou ak bouton akote ou yo, san yo pa bay sit la anyen ki pou ou.")),
@@ -229,10 +240,22 @@ UI.door=function(force){if(!force&&(!LV.S.door||sessionStorage.getItem("lv_door"
     h("div.acts",null,[UI.key(T("Open the search","Ouvrir la recherche","Louvri rechèch la"),function(){LV.set("mode","everyday");UI.bar();shut();if(LV.route().path!=="home")LV.go("home");else UI.render();},"primary",{id:"door-open"}),
       tabs?UI.key(T("Open a new tab","Ouvrir un nouvel onglet","Louvri yon nouvo onglè"),function(){shut(function(){LV.tabs.newTab();});},"",{id:"door-browse"})
         :UI.key(T("Browse the web","Naviguer sur le web","Navige sou entènèt la"),function(){LV.set("mode","browse");UI.bar();shut();if(LV.route().path!=="home")LV.go("home");else UI.render();},"",{id:"door-browse"})]),
-    h("p.door-tour",null,[T("New here? ","Nouveau ici ? ","Nouvo isit la? "),h("a",{href:"#",on:{click:function(e){e.preventDefault();shut(function(){LV.tour&&LV.tour.start();});}},style:{"font-weight":"650"}},T("Take the guided tour","Faire la visite guidée","Fè vizit gide a"))]),
     h("label.switch",null,[straight,h("span.track",{"aria-hidden":"true"}),T("Open straight to the search from now on","Ouvrir directement la recherche désormais","Louvri rechèch la tou dwat apati kounye a")]),
     h("hr.rule"),h("div.sign",{text:T("Designed and built by ","Conçu et réalisé par ","Konsepsyon ak fabrikasyon pa ")+LV.AUTHOR}),h("div.copy",{text:"© "+LV.YEAR+" "+LV.AUTHOR+T(". All rights reserved.",". Tous droits réservés.",". Tout dwa rezève.")})]);
   d.appendChild(card);document.body.appendChild(d);document.addEventListener("keydown",esc,true);setTimeout(function(){var t=$("door-title");if(t)t.focus({preventScroll:true});},50);};
+
+/* build 157: the door's engraving, the astrolabe's own plate (its almucantars, the hour lines, the tropics and the ecliptic, the rete's star
+   pointers), drawn once in gold lines and laid faint behind the door; still (nothing turns at rest) */
+UI.doorPlate=function(){var c=500,o='<svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="currentColor">';
+  o+='<circle cx="500" cy="500" r="470" stroke-width="2.2"/><circle cx="500" cy="500" r="452" stroke-width=".8"/>';
+  for(var i=0;i<72;i++){var a=i*5*Math.PI/180,r1=i%6===0?420:436;o+='<line x1="'+(c+r1*Math.cos(a)).toFixed(1)+'" y1="'+(c+r1*Math.sin(a)).toFixed(1)+'" x2="'+(c+452*Math.cos(a)).toFixed(1)+'" y2="'+(c+452*Math.sin(a)).toFixed(1)+'" stroke-width="'+(i%6===0?1.4:.7)+'"/>';}
+  [380,300,215].forEach(function(r,i){o+='<circle cx="500" cy="500" r="'+r+'" stroke-width="'+(i===0?1.2:.8)+'"/>';});
+  for(var k=0;k<9;k++){var rr=330-k*34,cy=560-k*30;o+='<circle cx="500" cy="'+cy+'" r="'+rr+'" stroke-width=".7" stroke-dasharray="'+(k%2?"3 7":"none")+'"/>';}
+  o+='<line x1="30" y1="500" x2="970" y2="500" stroke-width=".8"/><line x1="500" y1="30" x2="500" y2="970" stroke-width=".8"/>';
+  o+='<circle cx="500" cy="430" r="262" stroke-width="1.6"/><circle cx="500" cy="430" r="250" stroke-width=".6"/>';
+  [[28,330],[74,300],[121,350],[166,280],[214,342],[259,300],[305,356],[350,312]].forEach(function(s){var a=s[0]*Math.PI/180,x=c+s[1]*Math.cos(a),y=c+s[1]*Math.sin(a);
+    o+='<path d="M'+x.toFixed(1)+' '+y.toFixed(1)+' l-9 -18 l9 6 l9 -6 z" fill="currentColor" stroke="none" transform="rotate('+(s[0]+90)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.4" fill="currentColor" stroke="none"/>';});
+  return o+'</g></svg>';};
 
 /* ---------- the router's rooms ---------- */
 UI.render=function(){var r=LV.route(),m=$("main"),g=++UI.gen;UI.closeSheet(true);
@@ -505,7 +528,14 @@ UI.related=function(q,items){var seen={},out=[];seen[LV.fold(q)]=1;
   if(out.length<2)return null;
   return h("div.block.related",{id:"related"},[h("div.bh",null,h("h2",{text:T("Related searches","Recherches associées","Rechèch ki gen rapò")})),
     h("div.relchips",null,out.map(function(t){return UI.key(t,function(){UI.submit(t);},"small",{"data-tip":T("Search it","Le chercher","Chèche l")});}))]);};
-UI.didYou=function(s){return h("p.didyou",null,[T("Did you mean ","Vouliez-vous dire "),h("button",{type:"button",on:{click:function(){UI.submit(s);}}},s),"?"]);};
+/* build 157, her words (29 November 2026): "The 'Did you mean what i keep?' needs to be written in correct grammar and should have the proper
+   letters capitalised and corrected." The suggestion is written as a sentence would write it (its first letter capital, "I" a capital
+   wherever it stands alone), between quotation marks, with each language's own punctuation. */
+UI.tidyQ=function(s){s=String(s||"").replace(/\s+/g," ").trim();
+  s=s.replace(/(^|[\s"“(])i(?=$|[\s,.;:!?"”)]|['’](?:m|ve|d|ll)\b)/g,function(m,a){return a+"I";});
+  return s.charAt(0).toUpperCase()+s.slice(1);};
+UI.didYou=function(s){var t=UI.tidyQ(s);
+  return h("p.didyou",null,[T("Did you mean ","Vouliez-vous dire ","Èske ou te vle di "),T("“","« ","« "),h("button",{type:"button",on:{click:function(){UI.submit(t);}}},t),T("”?"," » ?"," »?")]);};
 UI.nothing=function(q,mode,st){var errs=st.srcs.filter(function(s){return st.status[s]&&st.status[s].state==="err";});
   return h("div.empty",null,[h("p.big",{text:T("Nothing came back for this.","Rien n’est revenu pour cela.")}),
     h("p",{text:errs.length===st.srcs.length&&errs.length?T("The sources did not answer just now (they may be busy). Try again in a moment, or search elsewhere below.","Les sources n’ont pas répondu (elles sont peut-être occupées). Réessayez dans un instant, ou cherchez ailleurs ci-dessous.")

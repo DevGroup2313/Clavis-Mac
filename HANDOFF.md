@@ -1106,6 +1106,24 @@ STATE
   Tests: every suite on this very page (fingerprint dd8dea4e07): t_browser155 23/23, t_seal153 24/24, t_smoke 191/191, t_browser150 28/28,
   t_browser152 10/10, t_tabs 48/48, t_browser148 60/60, t_pages151 10/10, t_status 54/54, t_nav 13/13, t_menu 22/22, t_lock 42/42, t_lang all,
   t_tabs_host.py 33/33, t_icons150.py 29/29, t_icons153.py 12/12, t_icons155.py 18/18, t_web_get.py 11/11; pyflakes clean.
+- Build 157 (29 November): the introduction door, the "Did you mean" line, and a rest for the animations. My words: "the introduction
+  door … expanded to fill the entire page the same way that Ingenium's and Phaistos' introduction doors are without having seeing the
+  app's homepage in the background … give it its own unique design", and the Guided Tour prompt "moved up … possibly under the A key".
+  The door now fills the window on its own: a faint gold planisphere engraving behind it, the seal and the title, the motto, the tour
+  prompt straight under the motto, then its cards in three columns; it fits a 1280×800 window without scrolling. "Did you mean" is
+  written properly: "Did you mean “What I keep”?", with the first letter and a lone "i" capitalised (UI.tidyQ), in French and Kreyòl too.
+  Heat: decorative animations pause (html.cv-rest) after 40 seconds without input, when the window loses focus, or when it is hidden;
+  anything that shows work in progress (a loading tab, a waiting source, a busy download, the bell) keeps moving. Any input wakes it.
+  Tests on this very page (fingerprint 98f523627d): t_smoke 191/191, t_seal153 24/24, t_browser155 23/23, t_tabs 48/48, t_browse 39/39,
+  t_status 54/54, t_nav 13/13, t_menu 22/22, t_lock 42/42, t_lang all, t_auto 15/15, t_facts 45/45, t_browser152 10/10, t_tabs_host.py
+  33/33, t_icons150.py 29/29, t_icons153.py 12/12, t_icons155.py 18/18, t_web_get.py 11/11. t_gap 18/19 or 19/19: its "related searches"
+  check is flaky and older than these builds (it has failed on builds 152 and 157's pages and passed on both on other runs).
+- MY REQUESTS OF 29 NOVEMBER FOR CLAVIS STILL TO DO: the live time as a third key on the top bar, opening the Sky panel; the Sky page;
+  a reworked Vesta page with no mention of Ingenium; the full "At the desk" status bar and panel inside the Online panel, with Custodia's
+  and Clepsydra's whole systems; the sign-in and sign-out settings wired into the Online panel; Clavis's own Custodia and Settings pages
+  at full parity; the homepage's "Browse" tab opening the browser's new tab page, with the search engine and the browser kept apart;
+  autocorrect in US and UK English, French and Kreyòl (later Spanish, Italian, Portuguese); imports from other engines and browsers,
+  encrypted end to end; maximum security.
 - STOPPED BY ME (28 November), my words: "Stop this, looks absolutely horrible." This was a preview only (never built or pushed): Carpe
   Diem's Author Studio restyled toward Clavis's studio (a nib mark, a flat rail with line icons, capsule keys, an eyebrow over a serif
   title, white step cards). Do not take up the Author Studios' makeover for Carpe Diem or Ingenium again, in this design or another,

@@ -227,6 +227,19 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)LV.a
 setInterval(LV.askDevice,60000);setTimeout(LV.askDevice,0);
 var mqStill=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
 LV.night=function(){return document.documentElement.getAttribute("data-dress")==="night";};
+/* build 157, her words (29 November 2026): "I think that Phaistos or Ingenium might be overheating my devices again, please find the issue and
+   fix it at the root so that it doesn't happen again". Measured at rest, Clavis's page does almost nothing, but four or five of its
+   animations never end (the logo's sway, the hours turning, Home's rosette), and an animation that never ends has the computer draw the
+   window again 60 to 120 times a second, for as long as the app is open. Now the decorative motion plays while she uses Clavis; when she has
+   left it alone for 40 seconds, or another window is in front, or Clavis is hidden, it rests where it stands, and it comes back at her first
+   move. What says Clavis is working (a page loading, a source being asked, a download, a bell that rings) never rests. */
+(function(){var de=document.documentElement,t=0,last=0,IDLE=40000;
+  function rest(on){if(de.classList.contains("cv-rest")!==on)de.classList.toggle("cv-rest",on);}
+  function wake(){var n=Date.now();if(de.classList.contains("cv-rest"))rest(false);if(n-last<1000)return;last=n;clearTimeout(t);t=setTimeout(function(){rest(true);},IDLE);}
+  ["pointermove","pointerdown","keydown","wheel","touchstart","focus"].forEach(function(e){window.addEventListener(e,wake,{passive:true,capture:true});});
+  window.addEventListener("blur",function(){clearTimeout(t);rest(true);});
+  document.addEventListener("visibilitychange",function(){if(document.hidden){clearTimeout(t);rest(true);}else wake();});
+  LV.rest=function(){return de.classList.contains("cv-rest");};LV.wake=wake;wake();})();
 LV.still=function(){var m=LV.S.motion;return m==="still"||(m!=="full"&&!!(mqStill&&mqStill.matches))||document.documentElement.hasAttribute("data-sc-calm");};
 LV.dress=function(){var r=document.documentElement,S=LV.S;if(S.dress==="dusk")S.dress="auto";var d=S.dress==="auto"?(deviceDark()?"night":"day"):S.dress;
   r.setAttribute("data-dress",d);r.setAttribute("data-depth",S.depth);r.setAttribute("data-text",S.text);r.setAttribute("data-gap",S.gap);

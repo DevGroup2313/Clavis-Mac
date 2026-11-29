@@ -3469,3 +3469,46 @@ html[data-motion="full"] .door,html[data-motion="calm"] .door{animation:cvDoorVe
 @keyframes cvDoorVeil{from{opacity:0}}
 .door.door-leaving{opacity:0;transition:opacity calc(.22s * var(--dur)) ease-in;pointer-events:none}
 html[data-motion="still"] .door.door-leaving{transition:none}
+
+/* ============ build 157: the door, a page of its own ============
+   Her words (29 November 2026): "I also don't love the small size of the introduction door ... it should be expanded to fill the entire page
+   the same way that Ingenium's and Phaistos' introduction doors are without having seeing the app's homepage in the background". Clavis's
+   paper fills the screen, the astrolabe's plate lies engraved and faint behind it (still: nothing turns at rest), the three things Clavis does
+   stand side by side as three raised cards, and the guided tour stands under the motto. */
+.door.door157{padding:0;display:block;overflow:auto;-webkit-backdrop-filter:none;backdrop-filter:none;
+  background:radial-gradient(130% 90% at 50% 0%,var(--paper) 0%,var(--paper) 38%,var(--paper-2) 100%)}
+html[data-dress="night"] .door.door157{background:radial-gradient(130% 90% at 50% 0%,color-mix(in srgb,var(--paper) 88%,#ffffff 12%) 0%,var(--paper) 45%,var(--bg) 100%)}
+.door157 .door-plate{position:fixed;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;color:var(--gold);opacity:.16;overflow:hidden}
+html[data-dress="night"] .door157 .door-plate{opacity:.13}
+.door157 .door-plate svg{width:max(118vmin,880px);height:max(118vmin,880px);flex:none;translate:0 -6vh}
+html[data-motion="full"] .door157 .door-plate svg,html[data-motion="calm"] .door157 .door-plate svg{animation:doorPlateIn calc(1.4s * var(--dur)) var(--ease) both}
+@keyframes doorPlateIn{from{opacity:0;rotate:-8deg;scale:.97}}
+.door157 > .dress3{position:fixed;top:clamp(.9rem,2.2vh,1.4rem);right:clamp(.9rem,2.2vw,1.6rem);z-index:2}
+.door157 > .dress3 .key{min-height:1.7rem;width:2.3rem;font-size:.86rem}
+.door157 .door-card.door148{position:relative;z-index:1;width:min(1080px,100%);min-height:100%;box-sizing:border-box;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:clamp(1.6rem,4.2vh,4rem) clamp(1.2rem,4vw,3rem) clamp(1.1rem,2.6vh,2.2rem);background:none;box-shadow:none;border-radius:0}
+.door157 .door-card .seal-big{width:6.4rem;height:6.4rem;margin:0 auto clamp(.6rem,1.8vh,1.3rem)}
+.door157 .door-card h1{font-size:clamp(3.1rem,6.4vh,4.2rem);margin:0 0 clamp(.6rem,1.6vh,.95rem)}
+.door157 .door-card .strap{margin:0 0 clamp(.9rem,2.2vh,1.35rem)}
+.door157 .door-card .strap::before,.door157 .door-card .strap::after{max-width:110px}
+.door157 .door148 .motto{margin:0 0 .55rem;font-size:1.28rem}
+.door157 .door-card .door-tour{margin:0 0 clamp(1.1rem,3.2vh,2.4rem);font-size:.95rem;color:var(--ink-3)}
+.door157 .door148 .door-lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;max-width:none;width:100%;text-align:left}
+.door157 .door148 .dl{flex-direction:column;gap:.55rem;padding:1rem 1.15rem 1.1rem;border:0;border-radius:var(--r-lg,18px);
+  background:linear-gradient(180deg,var(--paper),var(--paper-2));box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 0 0 1px var(--hair),0 10px 26px -14px rgba(var(--fam),.35),0 2px 5px -2px rgba(var(--fam),.18)}
+.door157 .door148 .dl:first-child{border-top:0}
+.door157 .door148 .dl-t b{font-size:1.16rem}
+.door157 .door148 .dl-t span{font-size:.9rem;line-height:1.55}
+.door157 .door148 .acts{margin:clamp(1.1rem,3.2vh,2.3rem) 0 clamp(.8rem,2.2vh,1.4rem)}
+.door157 .door-card .switch{margin:0 auto}
+.door157 .door-card hr.rule{width:min(560px,80%);max-width:none;margin:clamp(.9rem,2.6vh,2rem) auto clamp(.6rem,1.6vh,1.1rem)}
+@media (max-width:820px){.door157 .door148 .door-lines{grid-template-columns:1fr;max-width:32rem}}
+@media (max-width:600px){.door157 > .dress3{position:absolute}.door157 .door-card .seal-big{width:5rem;height:5rem}.door157 .door-card.door148{padding-top:3.6rem}}
+html[data-motion="still"] .door157 .door-plate svg{animation:none}
+
+/* build 157: at rest (40 seconds untouched, another window in front, or hidden) every decorative animation rests where it stands (src/core.js);
+   what says Clavis is working keeps moving */
+html.cv-rest *,html.cv-rest *::before,html.cv-rest *::after{animation-play-state:paused !important}
+html.cv-rest .srcchip[data-s="wait"]::before,html.cv-rest #fab-bell.ringing .fg,html.cv-rest #st-ts .ts-st.wait,html.cv-rest .cs-src[data-s="wait"] .cs-dot,
+html.cv-rest #tabstrip .tab-load,html.cv-rest .cv-site .cv-dlkey.busy svg,html.cv-rest .nt-grid.editing .nt-tile,html.cv-rest [aria-busy="true"] *{animation-play-state:running !important}
+
