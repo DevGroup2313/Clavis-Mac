@@ -93,7 +93,76 @@ m._public_ip = real_public
 ok(m.fetch_icon([{"href": B + "/day.png"}], B + "/j") == {"light": "", "dark": ""}, "with the app's own rule: this computer's addresses are never asked")
 ok(not m._icon_safe("http://192.168.1.1/x.png") and not m._icon_safe("http://localhost/x.png"), "nor the home network's")
 
-print("4. each site's logos are fetched once")
+print("4. build 151: an .ico is sent on as the PNG it holds (her site's: seven PNGs in one file, which her tab did not draw)")
+import struct, zlib
+def png_of(w, h, rgba):
+    return m._png_of(w, h, [bytes(rgba) * w for _ in range(h)])
+def ico_of(entries):
+    """entries: (width, bits, blob); an .ico file holding them"""
+    head = struct.pack("<HHH", 0, 1, len(entries)); pos = 6 + 16 * len(entries); dirs = b""; body = b""
+    for w, bpp, blob in entries:
+        dirs += struct.pack("<BBBBHHII", w % 256, w % 256, 0, 0, 1, bpp, len(blob), pos + len(body)); body += blob
+    return head + dirs + body
+def png_size(b):
+    return struct.unpack(">II", b[16:24]) if b[:8] == b"\x89PNG\r\n\x1a\n" else None
+def png_pixel(b, x, y):
+    """one pixel of a PNG written by _png_of (8-bit RGBA, no filter)"""
+    w, h = png_size(b); i = 8; data = b""
+    while i < len(b):
+        n = struct.unpack(">I", b[i:i + 4])[0]; t = b[i + 4:i + 8]
+        if t == b"IDAT": data += b[i + 8:i + 8 + n]
+        i += 12 + n
+    raw = zlib.decompress(data); row = 1 + 4 * w; o = y * row + 1 + 4 * x
+    return tuple(raw[o:o + 4])
+sizes = [16, 32, 64, 128, 256]
+multi = ico_of([(z, 32, png_of(z, z, (z % 250, 20, 30, 255))) for z in sizes])
+got = m._ico_png(multi)
+ok(png_size(got) == (64, 64), "of seven PNGs in one .ico, the one nearest the strip's size is taken (%s)" % (png_size(got),))
+def dib(w, bpp, pixel, mask_clear=None, alpha=True, pal=None):
+    """a bitmap entry: header, palette, colours (bottom row first), then the mask"""
+    hdr = struct.pack("<IiiHHIIiiII", 40, w, w * 2, 1, bpp, 0, 0, 0, 0, len(pal or []), 0)
+    pals = b"".join(bytes((c[2], c[1], c[0], 0)) for c in (pal or []))
+    row = ((w * bpp + 31) // 32) * 4; mrow = ((w + 31) // 32) * 4; px = b""; mk = b""
+    for y in range(w):
+        line = b""
+        for x in range(w):
+            if bpp == 32: r, g, b, a = pixel(x, y); line += bytes((b, g, r, a if alpha else 0))
+            elif bpp == 24: r, g, b, a = pixel(x, y); line += bytes((b, g, r))
+        if bpp == 8: line = bytes(pixel(x, y) for x in range(w))
+        px = line.ljust(row, b"\0") + px
+        bits = 0; mline = bytearray(mrow)
+        for x in range(w):
+            if mask_clear and mask_clear(x, y): mline[x // 8] |= 0x80 >> (x % 8)
+        mk = bytes(mline) + mk
+    return hdr + pals + px + mk
+b32 = ico_of([(16, 32, dib(16, 32, lambda x, y: (10, 200, 30, 255 if x < 8 else 0)))])
+p = m._ico_png(b32)
+ok(png_size(p) == (16, 16) and png_pixel(p, 2, 3) == (10, 200, 30, 255) and png_pixel(p, 12, 3)[3] == 0, "a 32-bit bitmap keeps its colours and its own clearness")
+b32m = ico_of([(16, 32, dib(16, 32, lambda x, y: (90, 40, 160, 0), mask_clear=lambda x, y: y < 4, alpha=False))])
+p = m._ico_png(b32m)
+ok(png_pixel(p, 5, 10) == (90, 40, 160, 255) and png_pixel(p, 5, 1)[3] == 0, "a 32-bit bitmap with no clearness of its own takes it from the mask (the top rows clear)")
+b24 = ico_of([(16, 24, dib(16, 24, lambda x, y: (250, 250, 20, 255), mask_clear=lambda x, y: x == 0))])
+p = m._ico_png(b24)
+ok(png_pixel(p, 4, 4) == (250, 250, 20, 255) and png_pixel(p, 0, 4)[3] == 0, "a 24-bit bitmap, its mask's clear column clear")
+b8 = ico_of([(16, 8, dib(16, 8, lambda x, y: 1 if (x + y) % 2 else 0, pal=[(0, 0, 0), (255, 128, 0)]))])
+p = m._ico_png(b8)
+ok(png_pixel(p, 1, 0) == (255, 128, 0, 255) and png_pixel(p, 0, 0) == (0, 0, 0, 255), "a 256-colour bitmap reads its palette")
+ok(m._ico_png(b"not an icon at all") is None and m._ico_png(b"\0\0\1\0\5\0" + b"\0" * 10) is None, "something that is not an .ico gives nothing")
+m._public_ip = lambda host: host == "127.0.0.1"   # this computer stands in for the open internet again
+fresh()
+ROUTES["/favicon.ico"] = ("image/x-icon", multi)
+got = m.fetch_icon([{"href": B + "/favicon.ico", "sizes": "48x48"}], B + "/m")
+ok(got["light"].startswith("data:image/png;base64,") and png_size(data_of(got["light"])) == (64, 64), "an .ico fetched from a site comes to the tab as a PNG")
+fresh()
+ROUTES["/small.png"] = ("image/png", png_of(32, 32, (1, 2, 3, 255)))
+got = m.fetch_icon([{"href": B + "/favicon.ico", "sizes": "48x48"}, {"href": B + "/small.png", "sizes": "32x32", "type": "image/png"}], B + "/n")
+ok(png_size(data_of(got["light"])) == (32, 32), "a site's own PNG comes before its .ico of much the same size")
+fresh()
+inline = "data:image/x-icon;base64," + base64.b64encode(multi).decode()
+got = m.fetch_icon([{"href": inline}], B + "/o")
+ok(got["light"].startswith("data:image/png;base64,"), "an .ico written into the page is read and sent on as PNG too")
+
+print("5. each site's logos are fetched once")
 m._public_ip = lambda host: host == "127.0.0.1"
 fresh()
 a = m.fetch_icon([{"href": B + "/day.png"}], B + "/k")

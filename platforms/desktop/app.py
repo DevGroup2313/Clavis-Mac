@@ -811,20 +811,32 @@ document.addEventListener("DOMContentLoaded",put);}catch(e){}})();"""
 # Display; "As each site offers" leaves out the second part; "As they are" neither. build 149: a page with no background of its own
 # takes the web view's (example.com: color-scheme light dark), so light words mean it is dark already; and the first look waits a
 # moment, for the web view's change of Day and Night to reach the page.
-DARK_JS = r"""(function(on){try{var ID="__clavis_dark",s=document.getElementById(ID);
-if(!on){if(s)s.remove();return "off";}
+# build 151, her words (29 November 2026): "the app still ignores the Day/Night settings", with Carpe Diem's demo in its own Night inside
+# Clavis by Day. Pages follow Clavis both ways: by Day a page that stays dark (its site's own dark choice) is lightened with the same
+# care, as by Night a light page is darkened. The page is always measured as its site made it (Clavis's own sheet taken off first).
+# mode: "dark" (Night), "light" (Day), anything else leaves the page as its site made it.
+DARK_JS = r"""(function(mode){try{var ID="__clavis_dark",s=document.getElementById(ID);
+if(mode!=="dark"&&mode!=="light"){if(s)s.remove();return "off";}
 function lum(x){var m=/rgba?\(([^)]+)\)/.exec(x||"");if(!m)return null;var p=m[1].split(",").map(parseFloat);if(p.length>3&&p[3]<0.12)return null;
   return (0.2126*p[0]+0.7152*p[1]+0.0722*p[2])/255;}
-function light(){var d=document.documentElement,b=document.body;if(!d)return false;var l=b?lum(getComputedStyle(b).backgroundColor):null;
+function ground(){var d=document.documentElement,b=document.body;if(!d)return null;var l=b?lum(getComputedStyle(b).backgroundColor):null;
   if(l==null)l=lum(getComputedStyle(d).backgroundColor);
   if(l==null){var c=lum(getComputedStyle(b||d).color);l=(c!=null&&c>0.6)?0:1;}
-  return l>0.55;}
-function apply(){s=document.getElementById(ID);if(s&&s.getAttribute("data-on")==="1"){s.remove();s=null;if(!light()){var t=document.createElement("style");t.id=ID;t.setAttribute("data-on","0");(document.head||document.documentElement).appendChild(t);return;}}
-  if(s)return;if(!light())return;s=document.createElement("style");s.id=ID;s.setAttribute("data-on","1");
-  s.textContent="html{filter:invert(1) hue-rotate(180deg)!important;background:#fff!important}"+
-    "img,video,picture,canvas,iframe,embed,object,svg image,[style*='background-image'],[data-clavis-keep]{filter:invert(1) hue-rotate(180deg)!important}";
-  (document.head||document.documentElement).appendChild(s);}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply);else setTimeout(apply,150);setTimeout(apply,1500);return "on";}catch(e){return "error";}})(__ON__)"""
+  return l;}
+var KEEP="img,video,picture,canvas,iframe,embed,object,svg image,[style*='background-image'],[data-clavis-keep]{filter:invert(1) hue-rotate(180deg)!important}";
+function put(tag){var t=document.createElement("style");t.id=ID;t.setAttribute("data-on",tag);
+  if(tag==="1")t.textContent="html{filter:invert(1) hue-rotate(180deg)!important;background:#fff!important}"+KEEP;
+  else if(tag==="L")t.textContent="html{filter:invert(1) hue-rotate(180deg)!important;background:#111!important}"+KEEP;
+  (document.head||document.documentElement).appendChild(t);s=t;}
+function apply(){s=document.getElementById(ID);if(s){s.remove();s=null;}var l=ground();if(l==null)return;
+  if(mode==="dark"&&l>0.55)put("1");else if(mode==="light"&&l<0.3)put("L");else put("0");}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply);else setTimeout(apply,150);setTimeout(apply,1500);return mode;}catch(e){return "error";}})(__MODE__)"""
+
+
+def dark_js(mode):
+    """the darkening script for a page, by Night ("dark") or by Day ("light"), or to take Clavis's sheet off ("")"""
+    return DARK_JS.replace("__MODE__", _json.dumps(mode or ""))
+
 
 # The site's own logo: the links the page itself gives (largest first), else /favicon.ico. The app fetches it, without the site's cookies.
 # build 150: each link's media too, so a logo the site gives for the night (media="(prefers-color-scheme: dark)") is found.
@@ -899,6 +911,104 @@ def _icon_safe(url):
             and _public_ip(p.hostname))
 
 
+def _png_of(w, h, rows):
+    """A picture of w by h points (rows of red, green, blue and clearness, top first) written as a PNG, with zlib alone."""
+    import struct
+    import zlib
+
+    def chunk(t, d):
+        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
+    raw = b"".join(b"\x00" + bytes(r) for r in rows)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw, 9))
+            + chunk(b"IEND", b""))
+
+
+def _dib_png(blob):
+    """A bitmap kept inside an .ico (its colours, then the mask of what is clear) written as a PNG; None for a kind it cannot read."""
+    import struct
+    hs, bw, bh, planes, bpp, comp = struct.unpack_from("<IiiHHI", blob, 0)
+    if hs < 40 or comp not in (0, 3) or not 0 < bw <= 512 or bpp not in (1, 4, 8, 24, 32):
+        return None
+    w, h = bw, abs(bh) // 2
+    if not 0 < h <= 512:
+        return None
+    ncol = struct.unpack_from("<I", blob, 32)[0]
+    off = hs + (12 if comp == 3 and hs == 40 else 0)
+    pal = []
+    if bpp <= 8:
+        ncol = ncol or (1 << bpp)
+        for i in range(ncol):
+            q = off + 4 * i
+            pal.append((blob[q + 2], blob[q + 1], blob[q]))
+        off += 4 * ncol
+    row, mrow = ((w * bpp + 31) // 32) * 4, ((w + 31) // 32) * 4
+    moff = off + row * h
+    if moff > len(blob):
+        return None
+    rows, seen_alpha = [], False
+    for y in range(h):
+        r0 = off + (h - 1 - y if bh > 0 else y) * row
+        line = bytearray(w * 4)
+        for x in range(w):
+            if bpp == 32:
+                b, g, r, a = blob[r0 + 4 * x:r0 + 4 * x + 4]
+                seen_alpha = seen_alpha or a > 0
+            elif bpp == 24:
+                b, g, r = blob[r0 + 3 * x:r0 + 3 * x + 3]
+                a = 255
+            else:
+                bit = x * bpp
+                idx = (blob[r0 + bit // 8] >> (8 - bpp - bit % 8)) & ((1 << bpp) - 1)
+                r, g, b = pal[idx] if idx < len(pal) else (0, 0, 0)
+                a = 255
+            line[4 * x:4 * x + 4] = bytes((r, g, b, a))
+        rows.append(line)
+    if bpp == 32 and not seen_alpha:
+        for line in rows:
+            line[3::4] = b"\xff" * w
+    # the mask: what it marks is clear (a picture with its own clearness keeps that)
+    if moff + mrow * h <= len(blob) and (bpp != 32 or not seen_alpha):
+        for y in range(h):
+            m0 = moff + (h - 1 - y if bh > 0 else y) * mrow
+            line = rows[y]
+            for x in range(w):
+                if (blob[m0 + x // 8] >> (7 - x % 8)) & 1:
+                    line[4 * x + 3] = 0
+    return _png_of(w, h, rows)
+
+
+def _ico_png(data):
+    """The picture an .ico holds nearest the strip's size, as a PNG, which every web view draws (build 151: her site's .ico, seven
+    PNGs in one file, drew nothing in her tab, the letter stood in its place): an embedded PNG is taken as it is, a bitmap is written
+    out as PNG. None when none can be read."""
+    import struct
+    try:
+        zero, kind, count = struct.unpack_from("<HHH", data, 0)
+    except Exception:
+        return None
+    if zero != 0 or kind != 1 or not 0 < count <= 64:
+        return None
+    entries = []
+    for i in range(count):
+        try:
+            w, h, _c, _r, _p, bpp, size, pos = struct.unpack_from("<BBBBHHII", data, 6 + 16 * i)
+        except Exception:
+            break
+        if size >= 8 and pos + size <= len(data):
+            entries.append((w or 256, bpp, bytes(data[pos:pos + size])))
+    entries.sort(key=lambda e: (abs(e[0] - 64), -e[1]))   # nearest 64 points, then the richest colour
+    for w, bpp, blob in entries:
+        if blob[:8] == b"\x89PNG\r\n\x1a\n":
+            return blob
+        try:
+            png = _dib_png(blob)
+        except Exception:
+            png = None
+        if png:
+            return png
+    return None
+
+
 def _icon_bytes(href):
     """One logo as (kind, bytes); None when it cannot be had or is not a picture. A picture written into the page itself (data:image/...)
     is read from the address; another is fetched with no cookies, 256 KB and 6 seconds at most, and a redirect is followed only to an
@@ -934,6 +1044,9 @@ def _icon_bytes(href):
     if not data or len(data) > ICON_MAX:
         return None
     mime = _sniff_image(data)
+    if mime == "image/x-icon":                      # build 151: an .ico is sent on as the PNG it holds
+        png = _ico_png(bytes(data))
+        return ("image/png", png) if png else None
     return (mime, bytes(data)) if mime else None
 
 
@@ -982,7 +1095,9 @@ def fetch_icon(candidates, page_url):
                     n = max(n, 64)
         if "svg" in t or str(c.get("href", "")).lower().split("?")[0].endswith(".svg"):
             n = max(n, 60)
-        return -abs(min(n, 256) - 64) if n else -200
+        # build 151: a PNG or an SVG before an .ico of much the same size (the .ico is the one a web view may not draw)
+        ico = "icon" in t or str(c.get("href", "")).lower().split("?")[0].endswith(".ico")
+        return (-abs(min(n, 256) - 64) if n else -200) - (30 if ico else 0)
 
     def scheme(c):
         m = str(c.get("media") or "")
@@ -1190,11 +1305,15 @@ class TabHost:
         return True
 
     def dark_now(self):
-        """(the web view dark, the page darkened by Clavis): what night asks of a page in a tab now"""
+        """(the web view dark, what Clavis does to a page that has no look of its own for the hour): by Night "dark" (a light page
+        darkened with care), by Day "light" (build 151: a page that stays dark lightened with care), when Pages follow Clavis"""
         t = self.theme
-        if not t.get("night") or t.get("pages") == "off":
-            return (False, False)
-        return (True, t.get("pages") == "auto")
+        night, pages = bool(t.get("night")), t.get("pages")
+        if pages == "off":
+            return (False, "")
+        if pages == "site":
+            return (night, "")
+        return (night, "dark" if night else "light")
 
     def clear(self, o):
         o = o if isinstance(o, dict) else {}
@@ -1933,8 +2052,8 @@ class _MacTabs:
         try:
             ucc.removeAllUserScripts()
             start, end = WebKit.WKUserScriptInjectionTimeAtDocumentStart, WebKit.WKUserScriptInjectionTimeAtDocumentEnd
-            dark, darken = self.host.dark_now()
-            for src, when in ((NOBAR_JS, start), (DARK_JS.replace("__ON__", "true" if darken else "false"), end)):
+            dark, mode = self.host.dark_now()
+            for src, when in ((NOBAR_JS, start), (dark_js(mode), end)):
                 ucc.addUserScript_(WebKit.WKUserScript.alloc().initWithSource_injectionTime_forMainFrameOnly_(src, when, False))
         except Exception:
             _tab_note("a tab's own sheet (no scroll bar, night)", True)
@@ -1942,7 +2061,7 @@ class _MacTabs:
     def _appearance(self, wv):
         import AppKit
         try:
-            dark, darken = self.host.dark_now()
+            dark, mode = self.host.dark_now()
             name = AppKit.NSAppearanceNameDarkAqua if dark else AppKit.NSAppearanceNameAqua
             wv.setAppearance_(AppKit.NSAppearance.appearanceNamed_(name))
         except Exception:
@@ -1950,8 +2069,8 @@ class _MacTabs:
 
     def theme(self, t):
         def run():
-            dark, darken = self.host.dark_now()
-            js = DARK_JS.replace("__ON__", "true" if darken else "false")
+            dark, mode = self.host.dark_now()
+            js = dark_js(mode)
             for i, (wv, d) in list(self.host.views.items()):
                 self._appearance(wv)
                 try:
@@ -2550,10 +2669,11 @@ class _WinTabs:
 
     # ---- build 148: night, the sites' logos, find, print, clearing
     def _dark(self, tid, wv):
-        """The site's own dark look when the computer's night is asked for; by Darkened, a light page darkened with care."""
+        """The site's own dark look when the computer's night is asked for; by Night a light page darkened with care, by Day a dark
+        page lightened with care (build 151)."""
         try:
             from Microsoft.Web.WebView2.Core import CoreWebView2PreferredColorScheme as PCS
-            dark, darken = self.host.dark_now()
+            dark, mode = self.host.dark_now()
             core = wv.CoreWebView2
             core.Profile.PreferredColorScheme = PCS.Dark if dark else PCS.Light
             old = self.dark_ids.pop(tid, None)
@@ -2562,7 +2682,7 @@ class _WinTabs:
                     core.RemoveScriptToExecuteOnDocumentCreated(old)
                 except Exception:
                     pass
-            js = DARK_JS.replace("__ON__", "true" if darken else "false")
+            js = dark_js(mode)
             from System import Action, String
             from System.Threading.Tasks import Task
 
@@ -2919,6 +3039,15 @@ def tabs_test(window, api, folder):
         on = tab_js(tid, "(function(){var s=document.getElementById('__clavis_dark');return s?s.getAttribute('data-on'):'';})()")
         ok(on == "1", "build 148: by night a page that stays light is darkened with care (%s)" % (on,))
         tab_js(tid, "(function(){var s=document.getElementById('__t_light');if(s)s.remove();return true;})()")
+        # build 151: by Day a page that stays dark (its site's own dark choice) is lightened with care, as Clavis's Day asks
+        tab_js(tid, "(function(){var s=document.createElement('style');s.id='__t_dark';s.textContent='html,body{background:#111!important;color:#eee!important}';"
+                    "(document.head||document.documentElement).appendChild(s);return true;})()")
+        host.set_theme({"night": False, "pages": "auto"})
+        time.sleep(2.5)
+        on = tab_js(tid, "(function(){var s=document.getElementById('__clavis_dark');return s?s.getAttribute('data-on'):'';})()")
+        ok(on == "L", "build 151: by Day a page that stays dark is lightened with care (%s)" % (on,))
+        shot("tabs-shot5")
+        tab_js(tid, "(function(){var s=document.getElementById('__t_dark');if(s)s.remove();return true;})()")
         host.set_theme({"night": False, "pages": "auto"})
         time.sleep(2.0)
         off = tab_js(tid, "!document.getElementById('__clavis_dark')||document.getElementById('__clavis_dark').getAttribute('data-on')!=='1'")
@@ -2999,6 +3128,54 @@ def tabs_test(window, api, folder):
         if wid:
             js("LV.tabs.close(%s);0" % wid)
             time.sleep(1.0)
+        ico_checks()
+
+    def ico_checks():
+        """build 151: a site whose logo is an .ico (her Carpe Diem demo's: seven PNGs in one file) shows it in its tab"""
+        import base64
+        import http.server
+        import struct
+        import threading
+        png = _png_of(16, 16, [bytes((200, 60, 40, 255)) * 16 for _ in range(16)])
+        ico = struct.pack("<HHH", 0, 1, 1) + struct.pack("<BBBBHHII", 16, 16, 0, 0, 1, 32, len(png), 22) + png
+        uri = "data:image/x-icon;base64," + base64.b64encode(ico).decode("ascii")
+        drawn = js("(function(){var i=new Image();i.src=%s;window.__icoTry=i;return true;})()" % _json.dumps(uri))
+        time.sleep(1.0)
+        drawn = js("(window.__icoTry&&window.__icoTry.complete&&window.__icoTry.naturalWidth)||0")
+        say("NOTE build 151: this web view draws an .ico picture by itself: %s" % ("yes" if drawn else "no"))
+        page = ('<!doctype html><html><head><title>An ico logo</title><link rel="icon" href="%s"></head><body style="background:#fff">'
+                '<p>A page whose only logo is an .ico.</p></body></html>' % uri).encode("utf-8")
+
+        class H(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def do_GET(self):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(page)
+        try:
+            srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+        except Exception:
+            say("NOTE build 151: no page server for the .ico check")
+            return
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        url = "http://127.0.0.1:%d/ico.html" % srv.server_address[1]
+        js("LV.tabs.open(%s,{active:false});0" % _json.dumps(url))
+        look = ("(function(){var t=LV.tabs.list().filter(function(t){return /ico\\.html/.test(t.url||'');})[0];if(!t)return 'no tab';"
+                "var i=document.querySelector('#tabstrip .ctab[data-id=\"'+t.id+'\"] img.tab-fav');if(!i)return 'the letter';"
+                "return i.complete&&i.naturalWidth>0?'drawn '+i.naturalWidth:'not drawn';})()")
+        t0 = time.time()
+        v = js(look)
+        while time.time() - t0 < 25 and not (isinstance(v, str) and v.startswith("drawn")):
+            time.sleep(0.5)
+            v = js(look)
+        ok(isinstance(v, str) and v.startswith("drawn"), "build 151: a site whose only logo is an .ico shows it in its tab (%s)" % (v,))
+        tid2 = js("(LV.tabs.list().filter(function(t){return /ico\\.html/.test(t.url||'');})[0]||{}).id||0")
+        if tid2:
+            js("LV.tabs.close(%s);0" % tid2)
+        srv.shutdown()
 
     try:
         say("TABS-TEST on %s" % sys.platform)

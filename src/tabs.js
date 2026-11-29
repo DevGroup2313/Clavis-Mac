@@ -23,7 +23,7 @@
    - every page visited goes into the History (src/offline.js's, sealed with the library when Clavis is signed in; nothing in a private
      session), with its logo; the tabs open are kept, so pinned tabs come back and the last ones can be reopened from the New tab;
    - night is the page's too: the app tells each tab's web view (sites with a dark look of their own show it; the others are darkened
-     with care, pictures kept true), and Display, Search, "Pages at night" chooses;
+     with care, pictures kept true), and Display, Search, "Pages by Day and Night" chooses (build 151: by Day a page that stays dark is lightened);
    - on the Mac, Clavis's page lies over the tab's web view and is clear where the page shows (the app passes the pointer through to the
      page wherever Clavis has nothing): the side buttons stand on the page itself, the notes float over it wherever she puts them, and the
      sheets, menus and panels open over the live page. On Windows, where one web view cannot be seen through another, the side buttons

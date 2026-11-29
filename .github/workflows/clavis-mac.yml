@@ -225,7 +225,7 @@ jobs:
           while [ $S -lt 300 ] && kill -0 $PID 2>/dev/null; do
             sleep 1; S=$((S+1))
             # build 148: more than one photograph (the page by night, a note floating over the page)
-            for N in "" 2 3 4; do
+            for N in "" 2 3 4 5; do
               if [ -f "$T/tabs-shot$N" ] && [ ! -f "$T/tabs-shot$N-done" ]; then screencapture -x "$RUNNER_TEMP/shots/mac-tabs$N.png" 2>/dev/null || true; touch "$T/tabs-shot$N-done"; fi
             done
           done

@@ -147,9 +147,9 @@ const L = (p) => p ? (0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]) / 255 : -1;
     const found = await p.evaluate((want) => [...document.querySelectorAll('.sheet *')].some(e => (e.getAttribute('title') || '').includes(want) ||
       (e.childElementCount === 0 && (e.textContent || '').includes(want)) || (e.getAttribute('aria-label') || '').includes(want)), want);
     await p.click('.sheet .sh-x').catch(() => {}); await p.waitForTimeout(250); return found; };
-  ok(await tipOf('The tabs follow Clavis’s Dress: on Auto, your device’s Day and Night'), 'in English: the tabs follow Clavis’s Dress, the device’s on Auto');
+  ok(await tipOf('Follow Clavis: the pages take Clavis’s Dress, on Auto your device’s Day and Night'), 'in English: the pages follow Clavis’s Dress, the device’s on Auto');
   await p.evaluate(() => LV.set('lang', 'ht')); await p.waitForTimeout(300);
-  ok(await tipOf('Onglè yo swiv Limyè Clavis'), 'in Kreyòl, with the name Display gives the Dress (Limyè)');
+  ok(await tipOf('Swiv Clavis: paj yo pran Limyè Clavis'), 'in Kreyòl, with the name Display gives the Dress (Limyè)');
   await p.evaluate(() => LV.set('lang', 'en')); await p.waitForTimeout(200);
   ok(errs.length === 0, 'no page error (' + errs.join(' | ') + ')');
   await b.close();

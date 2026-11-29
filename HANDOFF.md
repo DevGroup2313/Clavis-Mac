@@ -24,7 +24,7 @@ REPOSITORIES (clone all four side by side in one folder, as clavis (or Clavis-Ma
   new copy never shows the old copy's page (platforms/desktop/app.py: settle_the_address, check_own_page_later; the
   test "An older copy still holding the app's address gives way" in both desktop workflows). Merge it into the branch
   you build on before the next build.
-- Builds 148 and 149 (29 November 2026) were made on claude/tender-fermat-3f415n, with build 147 (claude/festive-einstein-sjyhuk) merged
+- Builds 148 to 151 (29 November 2026) were made on claude/tender-fermat-3f415n, with build 147 (claude/festive-einstein-sjyhuk) merged
   in, in the three Clavis repositories and the website's. Merge them into the branch you build on before the next build.
 - Reference (clone read-only): DevGroup2313/Ingenium-Mac-Mini (source/build/thoughts = the shared thoughts panel and
   quiet screen; source/build/jewels = the family's cut-stone keys; source/offline_project/french = the family's French
@@ -973,6 +973,28 @@ STATE
   the device, Day holding, a non-picture refused, old logos upgraded, Display in English and Kreyòl).
   NEXT: build 151, the astrolabe truly 3D by the Vocatio compass's recipe; then Ingenium's own browser (every edition and Phaistos) from
   this one; then Clavis Cloud.
+  GitHub on build 150: Mac TABS-TEST 28/28 (Wikipedia's logo in its tab with its own night look), Windows passed.
+- Build 151 (29 November): logos that show, and pages that follow Day too. Her words on build 150, with her pictures of Carpe Diem's demo in
+  a tab: "Your apps logo Night mode fix did not take, in fact I still can't see any logos on the browser and the app still ignores the
+  Day/Night settings. Nothing was changed or fixed."
+  - WHY NO LOGOS: Wikipedia's tab had its logo on GitHub's Mac because Wikipedia names a PNG first. Her demo (carpediemoffline.com) names
+    a 48-point favicon.ico first (seven PNGs in one .ico file), and every site with no logo link falls back to /favicon.ico. The tab
+    showed the letter in its place, as it does when a picture cannot be drawn. Now an .ico never reaches a tab: the app sends on the PNG
+    it holds nearest 64 points, or writes a bitmap entry out as PNG (_ico_png, _dib_png, _png_of: zlib alone), and a site's own PNG or
+    SVG comes before its .ico of much the same size. Her demo now gives its 32-point PNG by day and its own dark PNG by night.
+  - WHY THE DARK PAGE BY DAY: Clavis told the page Day, but her demo keeps its own Night inside the site (a plain browser opens it light,
+    whatever the computer says). Pages now follow Clavis both ways: by Day a page that stays dark is lightened with the same care as a
+    light page is darkened by Night (DARK_JS with a mode, "dark" or "light"; dark_now returns it); the page is always measured as its
+    site made it. Display: "Pages by Day and Night", Follow Clavis (was Darkened), As each site offers, As they are.
+  - GitHub's Mac and PC now report whether their web view draws an .ico by itself (a NOTE line), open a page whose only logo is an .ico
+    and check its tab shows it drawn, and check a dark page is lightened by Day (photographed, tabs-shot5).
+  - THE GOLD ASTROLABE (her request after build 150, "use Phaistos' curved gold Phi as reference"): a renderer after the Phi's painter
+    (medal_render.py: the compass's room reflected in champagne gold, relief, enamel plate) was drawn and shown to her as pictures. Her
+    words: "This makes the logo looks fake and weird. The gold looks cheap and it does not look right." It was never built in or pushed;
+    the draft is in the session's scratchpad only. The logo stays as build 150 has it until a new approach is shown to her and approved.
+  Tests: t_icons150.py 27/27 (new: .ico of seven PNGs, 32-bit with and without its own clearness, 24-bit, 256-colour, not an .ico, an
+  .ico fetched, PNG before .ico, an .ico written into the page), t_pages151 10/10 (new: the shipped script on pages of each kind, by Night
+  and by Day, the hour changing, the sheet taken off).
 - STOPPED BY ME (28 November), my words: "Stop this, looks absolutely horrible." This was a preview only (never built or pushed): Carpe
   Diem's Author Studio restyled toward Clavis's studio (a nib mark, a flat rail with line icons, capsule keys, an eyebrow over a serif
   title, white step cards). Do not take up the Author Studios' makeover for Carpe Diem or Ingenium again, in this design or another,

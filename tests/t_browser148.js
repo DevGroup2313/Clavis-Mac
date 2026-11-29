@@ -173,7 +173,7 @@ const BRIDGE = (float) => {
   ok((await calls('tabs_theme')).some(c => c[1].night === true && c[1].pages === 'auto'), 'Night: the app is told, so the page is dark too');
   await p.evaluate(() => LV.tabs.show(0)); await p.evaluate(() => LV.ui.settings()); await p.waitForTimeout(400); await p.click('#set-all').catch(() => {}); await p.waitForTimeout(300);
   const seg = await p.evaluate(() => { const g = [...document.querySelectorAll('.sheet .seg')].find(x => /As each site offers/.test(x.textContent)); return g ? [...g.querySelectorAll('button')].map(b => b.textContent.trim()) : null; });
-  ok(seg && seg.join('|') === 'Darkened|As each site offers|As they are', 'Display: Pages at night (' + seg + ')');
+  ok(seg && seg.join('|') === 'Follow Clavis|As each site offers|As they are', 'Display: Pages by Day and Night (' + seg + ')');
   await clear(); await p.evaluate(() => { const g = [...document.querySelectorAll('.sheet .seg')].find(x => /As each site offers/.test(x.textContent)); g.querySelectorAll('button')[1].click(); }); await p.waitForTimeout(300);
   ok((await calls('tabs_theme')).some(c => c[1].night === true && c[1].pages === 'site'), 'As each site offers: the app is told');
   await p.click('.sheet .sh-x'); await p.waitForTimeout(250);
