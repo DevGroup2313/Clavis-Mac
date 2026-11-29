@@ -93,6 +93,8 @@ function b64utf8(text){var bytes=new TextEncoder().encode(String(text)),bin="";f
    browser a page opens in a new tab, as before: the browser is already there. */
 LV.browser=function(){try{if(window.pywebview&&window.pywebview.api&&window.pywebview.api.browse)return "desktop";if(window.CarpeNative&&window.CarpeNative.browse)return "mobile";}catch(e){}return "";};
 LV.browse=function(u){u=LV.safeUrl(u);if(!u)return false;try{
+    /* build 147: on the Mac and Windows a page opens in a tab of this window, with the offer of a window of its own (src/tabs.js) */
+    if(LV.tabs&&LV.tabs.able()){if(LV.S.pages==="window")LV.tabs.window(u);else LV.tabs.open(u,{offer:true});return true;}
     if(window.pywebview&&window.pywebview.api&&window.pywebview.api.browse){window.pywebview.api.browse(u,LV.lang());return true;}
     if(window.CarpeNative&&window.CarpeNative.browse)return window.CarpeNative.browse(u,LV.lang())!==false;}catch(e){}return false;};
 LV.openUrl=function(u){u=LV.safeUrl(u);if(!u)return;if(LV.S.pages!=="outside"&&LV.browse(u))return;
@@ -145,7 +147,7 @@ LV.hl=function(text,words,max){text=String(text||"");if(max)text=LV.trunc(text,m
 var SKEY="clavis_settings";
 LV.DEFAULTS={libLink:"",libLinkUrl:"",libLinkName:"",lang:(function(l){l=(l||"en").slice(0,2);return l==="fr"||l==="ht"?l:"en";})(navigator.language),dress:"auto",depth:"raised",text:"m",gap:"normal",font:"family",motion:"full",
   links:"plain",snippets:"full",thumbs:true,calmResults:false,perPage:10,ruler:false,
-  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",seal:"instrument",tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,bar:"simple",
+  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",tabOffer:true,tabDock:"open",seal:"instrument",tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,bar:"simple",
   wikiLang:"auto",safe:true,seSite:"stackoverflow",marginaliaKey:"",openalexKey:"",mailto:"",
   ipFrom:"auto",ipTo:"",ipRecent:[],suggestWeb:"off",offlineOnly:false,braveKey:"",searxUrl:"",adLinks:"down",
   tabs:["all","web","images","videos","books","places"],

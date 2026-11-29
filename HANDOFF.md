@@ -807,6 +807,51 @@ STATE
   NEXT: build 147, native tabs in the Mac and Windows apps (a result opens in a tab of the same window, with the offer of a new window; the
   header bar and the side buttons in every tab and window); build 148, Clavis Cloud (my Mac minis and a cloud-drive folder), sealed end to
   end in build 145's backup format.
+- Build 147 (29 November), my words (29 November): "Clavis must look like a complete browser that can be used like any other web browser.
+  When search results are opened they should open in a tab within the same window with a request pop-up offering to open in a nwe window
+  instead. Also Clavis needs to have the header bar available in all windows and tabs."; and "The side buttons need to also be built into
+  the browser so that they appear in every tab in every window. they must appear and work in every page." I chose native tabs.
+  - THE FRAME (src/tabs.js; src/clavis.css, build 147's block): in the Mac and Windows apps only (the page asks the app, tabs_hello), a tab
+    strip above the bar: Clavis first, with its seal, then a tab for each page (its title, a letter of the site's own name in a tinted
+    square, no picture fetched from the site; a turning mark while it loads; × to close, a middle press too), + for a new search, ↺ to bring
+    back a closed tab, ⧉ for a new window. The chosen tab is cut from the bar's own colour, whatever the tint. In a page's tab the bar stays
+    whole (the seal, Online, Menu) with a row of the page's own: back, forward, reload (stop while it loads, with its progress under the
+    address), the address (typed address: the page goes there; typed words: Clavis searches them in its own tab), "Not secure" for a page
+    without https, Copy link, Browser ↗ (the computer's browser).
+  - THE PAGE ITSELF is a real web view of its own (platforms/desktop/app.py, TabHost): on the Mac a WKWebView laid in Clavis's window over
+    the hole the page leaves (_MacTabs: Clavis's page and the tabs in one view of the window's own; back and forward by two fingers; a
+    page's own file chooser, alerts and questions; full screen for video asked of WebKit by a preference's name, TO CHECK on
+    my Mac); on Windows a WebView2 in the form (_WinTabs, sharing Clavis's
+    WebView2 environment; its own find, print and zoom keys). Every site works as in a browser, signed in or not. The page in a tab is given
+    nothing of Clavis: no bridge, none of Clavis's storage or notes; it may not load Clavis's own address, a file, a script or data as a
+    page. A page that opens another (a link with a target, a sign-in window) opens it as a tab of the same window, still tied to it. On the
+    Mac a file a page offers to download is handed to the computer's browser (it fetches it again: one behind a sign-in may ask there).
+  - THE OFFER: a result (any link to another site Clavis draws) opens in a new tab here, and a bar under Clavis's bar says "This page opened
+    in a new tab." with "Open it in a new window instead", "Keep it here" and "Don't ask again"; it goes by itself after ten seconds, and
+    the page stays live beneath it. Display, Search, "Pages you open": In a tab, In a new window, In your browser.
+  - WINDOWS: ⧉, Ctrl or ⌘ N, or the offer opens a Clavis window of its own (Clavis's page again, without its welcome door, with its own
+    tabs, the strip, the bar and the side buttons); the app ends when the last window closes. A new window is a new copy of the page: when
+    Clavis is sealed with the sign-in, it may ask for it again (the key stays in the window that opened it).
+  - CLAVIS OVER A PAGE: a sheet, a menu, a panel or a side button's card laid over a page's tab: the app takes a still picture of the page,
+    the page stands aside, and the live page comes back when Clavis's part closes (tabs_lower).
+  - THE SIDE BUTTONS stand in a column of their own at the right of every tab, in every window, and work there. Pinned notes stand beside the
+    page in a column of their own (the page makes room for them; "Notes · n" in the bar folds the column away and back, remembered); they
+    are not dragged there, and keep their places on Clavis's own tab.
+  - THE KEYS, as a browser's: Ctrl or ⌘ T (a new search), W (close the tab), Shift T (the closed tab back), N (new window), L (the address),
+    R (reload), [ and ] (back, forward; ⌘ Shift [ and ] change tabs on the Mac), 1 to 8 (that tab; 9 the last), Ctrl Tab and Ctrl Shift Tab;
+    ⌘ = - 0 zoom a page on the Mac. On the Mac the app hears them itself, so a page cannot fake them; on Windows a page's own script passes
+    them on and the app takes only the harmless ones from it (never a new window, never a closed tab back).
+  - Not yet: open tabs are not restored when Clavis opens again; dragging a tab to reorder it or into a window of its own; a tab's own
+    right-press menu; the Fire tablet, the iPhone, the iPad and the website copy keep build 141's browser views.
+  Tests: t_tabs 48/48 (new: the strip; a result in a tab; the offer and its three answers; the bar's row; the hole told to the app; Display
+  over a still picture of the page; the side buttons and the notes beside the page; the keys; what the app tells; Pages you open; French,
+  Kreyòl and night; the page without the app), t_tabs_host.py 33/33 (new: the app's tabs with its web views stood in for: which pages a tab
+  may open; open, show, close, layout, the still picture, a page's own windows and keys, a reload, a new window; the Mac's keys), and on
+  GitHub's Mac and PC the app itself opens example.com in a tab, checks its web view fills the hole, lays Display over it, opens a second tab
+  and a new window, and photographs the screen ("Open pages in tabs"; CLAVIS_TEST_TABS). t_smoke 191/191, t_status 54/54,
+  t_browse 39/39, t_schedae 25/25, t_menu 22/22, t_nav 13/13, t_lock 42/42, t_gap 19/19, t_facts 45/45, t_scholar 22/22, t_fontes 17/17,
+  t_desk 29/29, t_interpres 77/77, t_auto 15/15, t_web_get.py 11/11, t_lang all passed; t_browser 21/23 (its two need the local server).
+  NEXT: build 148, Clavis Cloud (my Mac minis and a cloud-drive folder), sealed end to end in build 145's backup format.
 - STOPPED BY ME (28 November), my words: "Stop this, looks absolutely horrible." This was a preview only (never built or pushed): Carpe
   Diem's Author Studio restyled toward Clavis's studio (a nib mark, a flat rail with line icons, capsule keys, an eyebrow over a serif
   title, white step cards). Do not take up the Author Studios' makeover for Carpe Diem or Ingenium again, in this design or another,

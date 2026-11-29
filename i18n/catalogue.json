@@ -1879,9 +1879,11 @@
 "en": "Back",
 "fr": "Retour",
 "where": [
+"tabs.js",
 "shared panels"
 ],
-"kind": "panel"
+"kind": "line",
+"ht": "Retou"
 },
 {
 "en": "Back online.",
@@ -2142,6 +2144,24 @@
 ],
 "kind": "line",
 "ht": "navigatè safari edge chrome paj lyen fenèt"
+},
+{
+"en": "browser safari edge chrome pages links window tabs",
+"fr": "navigateur safari edge chrome pages liens fenêtre onglets",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "navigatè safari edge chrome paj lyen fenèt onglè"
+},
+{
+"en": "Browser ↗",
+"fr": "Navigateur ↗",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Navigatè ↗"
 },
 {
 "en": "Browsers may clear a site’s storage when space is short, unless asked not to.",
@@ -3016,6 +3036,15 @@
 "ht": "Clavis: louvri pòt akèy la"
 },
 {
+"en": "Clavis: your searches, your library and your rooms",
+"fr": "Clavis : vos recherches, votre bibliothèque et vos salles",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Clavis: rechèch ou yo, bibliyotèk ou ak sal ou yo"
+},
+{
 "en": "Clavis’s letters",
 "fr": "Les lettres de Clavis",
 "where": [
@@ -3214,6 +3243,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "Close this tab",
+"fr": "Fermer cet onglet",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Fèmen onglè sa a"
 },
 {
 "en": "Code",
@@ -3417,6 +3455,15 @@
 ],
 "kind": "line",
 "ht": "Kopye l, ak sa ou make"
+},
+{
+"en": "Copy link",
+"fr": "Copier le lien",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Kopye lyen an"
 },
 {
 "en": "Copy the note",
@@ -3915,6 +3962,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "Don’t ask again",
+"fr": "Ne plus demander",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Pa mande ankò"
 },
 {
 "en": "down",
@@ -5079,6 +5135,15 @@
 "ht": "Bliye kont sa a"
 },
 {
+"en": "Forward",
+"fr": "Avancer",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Avanse"
+},
+{
 "en": "Found in ",
 "fr": "Trouvé dans ",
 "where": [
@@ -5715,6 +5780,33 @@
 "ht": "Enpòte. Chak chanjman ki nan fichye a an plas."
 },
 {
+"en": "In a new window",
+"fr": "Dans une nouvelle fenêtre",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Nan yon nouvo fenèt"
+},
+{
+"en": "In a tab",
+"fr": "Dans un onglet",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Nan yon onglè"
+},
+{
+"en": "In a tab, a result’s page opens beside Clavis in this window, and Clavis offers to give it a window of its own. In a new window, each page opens in a Clavis window of its own. Either way it keeps Clavis’s bar and side buttons. In your browser, it opens in Safari, Edge, Chrome or the device’s own.",
+"fr": "Dans un onglet, la page d’un résultat s’ouvre à côté de Clavis dans cette fenêtre, et Clavis propose de lui donner une fenêtre à elle. Dans une nouvelle fenêtre, chaque page s’ouvre dans une fenêtre de Clavis à elle. Dans les deux cas, elle garde la barre et les boutons latéraux de Clavis. Dans votre navigateur, elle s’ouvre dans Safari, Edge, Chrome ou celui de l’appareil.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Nan yon onglè, paj yon rezilta louvri bò kote Clavis nan fenèt sa a, epi Clavis ofri l yon fenèt pa l. Nan yon nouvo fenèt, chak paj louvri nan yon fenèt Clavis pa l. Kèlkeswa jan an, li kenbe ba Clavis la ak bouton akote yo. Nan navigatè w, li louvri nan Safari, Edge, Chrome oswa pa aparèy la."
+},
+{
 "en": "In an hour",
 "fr": "Dans une heure",
 "where": [
@@ -6260,6 +6352,15 @@
 ],
 "kind": "line",
 "ht": "Kenbe l"
+},
+{
+"en": "Keep it here",
+"fr": "La garder ici",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Kenbe l isit la"
 },
 {
 "en": "Keep it in the Inbox",
@@ -6811,6 +6912,15 @@
 "bare": true
 },
 {
+"en": "Link copied",
+"fr": "Lien copié",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Lyen an kopye"
+},
+{
 "en": "Link shared on Hacker News",
 "fr": "Lien partagé sur Hacker News",
 "where": [
@@ -6854,6 +6964,15 @@
 ],
 "kind": "line",
 "ht": "Kont a rebou an dirèk sou sablye a"
+},
+{
+"en": "Loading…",
+"fr": "Chargement…",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "N ap chaje…"
 },
 {
 "en": "Lock after",
@@ -7342,6 +7461,33 @@
 ],
 "kind": "line",
 "ht": "Nouvo nòt"
+},
+{
+"en": "New search (Ctrl or ⌘ T)",
+"fr": "Nouvelle recherche (Ctrl ou ⌘ T)",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Nouvo rechèch (Ctrl oswa ⌘ T)"
+},
+{
+"en": "New tab",
+"fr": "Nouvel onglet",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Nouvo onglè"
+},
+{
+"en": "New window (Ctrl or ⌘ N)",
+"fr": "Nouvelle fenêtre (Ctrl ou ⌘ N)",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Nouvo fenèt (Ctrl oswa ⌘ N)"
 },
 {
 "en": "Newest",
@@ -7928,6 +8074,15 @@
 "ht": "Pa sele: jan koneksyon an parèt (jou oswa lannwit, koulè li, lang li) ak si aparèy sa a mete sou nwa, pou pòt la ka resevwa w anvan li louvri; anrejistreman kadna a li menm, ki genyen sèlman kle ki sele ak modpas ou ak fraz ou; ak fichye ou anrejistre deyò Clavis (sitasyon, ekspòtasyon), ou kenbe yo kote ou vle. Yon sovgad sele (Sovgad) sele ak pwòp fraz pa l."
 },
 {
+"en": "Not secure",
+"fr": "Non sécurisé",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Pa an sekirite"
+},
+{
 "en": "Not set up yet",
 "fr": "Pas encore en place",
 "where": [
@@ -8009,6 +8164,15 @@
 "ht": "Note. Apati twa pri, Clavis jije chak nouvo pri."
 },
 {
+"en": "Notes",
+"fr": "Notes",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Nòt"
+},
+{
 "en": "Notes and shelves are searched too, with or without a connection.",
 "fr": "Les notes et les étagères sont cherchées aussi, avec ou sans connexion.",
 "where": [
@@ -8016,6 +8180,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Notes beside the page",
+"fr": "Notes à côté de la page",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Nòt bò kote paj la"
 },
 {
 "en": "Notes list",
@@ -8627,6 +8800,15 @@
 "ht": "Louvri Fontes"
 },
 {
+"en": "Open in your browser",
+"fr": "Ouvrir dans votre navigateur",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Louvri l nan navigatè w"
+},
+{
 "en": "Open it",
 "fr": "L’ouvrir",
 "where": [
@@ -8636,6 +8818,15 @@
 ],
 "kind": "line",
 "ht": "Louvri l"
+},
+{
+"en": "Open it in a new window instead",
+"fr": "L’ouvrir plutôt dans une nouvelle fenêtre",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Louvri l nan yon nouvo fenèt pito"
 },
 {
 "en": "Open straight to the search from now on",
@@ -9935,6 +10126,15 @@
 "ht": "Rechèch ki gen rapò"
 },
 {
+"en": "Reload",
+"fr": "Actualiser",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Rechaje"
+},
+{
 "en": "Reminders off",
 "fr": "Rappels désactivés",
 "where": [
@@ -10033,6 +10233,15 @@
 ],
 "kind": "line",
 "ht": "Chanje non"
+},
+{
+"en": "Reopen the tab you closed (Ctrl or ⌘ Shift T)",
+"fr": "Rouvrir l’onglet fermé (Ctrl ou ⌘ Maj T)",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Relouvri onglè ou te fèmen an (Ctrl oswa ⌘ Shift T)"
 },
 {
 "en": "Research articles",
@@ -11161,6 +11370,15 @@
 "bare": true
 },
 {
+"en": "Show or fold your pinned notes beside the page",
+"fr": "Montrer ou replier vos notes épinglées à côté de la page",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Montre oswa pliye nòt ou kole yo bò kote paj la"
+},
+{
 "en": "Show the folder “",
 "fr": "Montrer le dossier « ",
 "where": [
@@ -11720,6 +11938,15 @@
 "bare": true
 },
 {
+"en": "Stop loading",
+"fr": "Arrêter le chargement",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Sispann chaje"
+},
+{
 "en": "stopped with an error: ",
 "fr": "arrêté par une erreur : ",
 "where": [
@@ -11863,6 +12090,15 @@
 ],
 "kind": "line",
 "ht": "dimanch"
+},
+{
+"en": "Tabs",
+"fr": "Onglets",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Onglè"
 },
 {
 "en": "Tabs on the results",
@@ -12514,6 +12750,15 @@
 "ht": "Baz done bibliyotèk la"
 },
 {
+"en": "The link could not be copied.",
+"fr": "Le lien n’a pas pu être copié.",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Lyen an pa t ka kopye."
+},
+{
 "en": "the list for later",
 "fr": "la liste pour plus tard",
 "where": [
@@ -12630,6 +12875,15 @@
 ],
 "kind": "line",
 "ht": "Paj la rive san kèk aplikasyon Biwo a."
+},
+{
+"en": "The page rests under Clavis’s panel; it comes back when the panel closes.",
+"fr": "La page attend sous le panneau de Clavis ; elle revient quand il se ferme.",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Paj la ap tann anba panno Clavis la; l ap tounen lè panno a fèmen."
 },
 {
 "en": "The page “",
@@ -13520,6 +13774,33 @@
 "ht": "Nòt sa a vid: poko gen anyen pou kenbe."
 },
 {
+"en": "This page",
+"fr": "Cette page",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Paj sa a"
+},
+{
+"en": "This page came without encryption (http): what you type on it can be read on the way.",
+"fr": "Cette page arrive sans chiffrement (http) : ce que vous y tapez peut être lu en chemin.",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Paj sa a vini san chifreman (http): sa ou tape ladan l ka li sou wout la."
+},
+{
+"en": "This page could not be reached.",
+"fr": "Cette page est injoignable.",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Paj sa a pa ka jwenn."
+},
+{
 "en": "This page is turned off, in the Author Studio’s Additions.",
 "fr": "Cette page est désactivée, dans les Ajouts de l’atelier de l’auteur.",
 "where": [
@@ -13527,6 +13808,24 @@
 ],
 "kind": "line",
 "ht": "Paj sa a etenn, nan Ajou Atelye otè a."
+},
+{
+"en": "This page opened in a new tab.",
+"fr": "Cette page s’est ouverte dans un nouvel onglet.",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Paj sa a louvri nan yon nouvo onglè."
+},
+{
+"en": "This page’s address: type another, or words to search with Clavis, and press Enter",
+"fr": "L’adresse de cette page : tapez-en une autre, ou des mots à chercher avec Clavis, puis Entrée",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Adrès paj sa a: tape yon lòt, oswa mo pou chèche ak Clavis, epi peze Antre"
 },
 {
 "en": "This search",

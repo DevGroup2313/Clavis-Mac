@@ -716,7 +716,7 @@ def web_get(url, headers=None):
     url = str(url or "")
     if len(url) > 4096 or not web_allowed(url):
         return {"status": 0, "error": "not allowed"}
-    h = {"Accept": "application/json", "User-Agent": "Clavis/146 (The Offline Project)"}
+    h = {"Accept": "application/json", "User-Agent": "Clavis/147 (The Offline Project)"}
     for k, v in (headers or {}).items():
         if k in ("X-Subscription-Token", "Accept-Language", "Accept") and isinstance(v, str) and len(v) < 400 and "\n" not in v and "\r" not in v:
             h[k] = v
@@ -736,6 +736,1241 @@ def web_get(url, headers=None):
         return {"status": 0, "error": str(e)[:200]}
 
 
+# ---------------------------------------------------------------- tabs and windows (build 147)
+# Her words (29 November 2026): "Clavis must look like a complete browser that can be used like any other web browser. When search
+# results are opened they should open in a tab within the same window with a request pop-up offering to open in a nwe window instead.
+# Also Clavis needs to have the header bar available in all windows and tabs." She chose native tabs: each tab a real web view inside
+# Clavis's window, with Clavis's top bar, the tab strip and the side buttons drawn around it (src/tabs.js draws them).
+# Each Clavis window has a TabHost. The page tells it where the hole is (tabs_layout), which tab to show (tabs_show) and when Clavis
+# lies over the page (tabs_lower: a still picture of the page, then the page's view hidden until Clavis's sheet or menu closes). On the
+# Mac each tab is a WKWebView of its own in the window (_MacTabs); on Windows a WebView2 of its own in the form (_WinTabs). A page in a
+# tab is given nothing of the app: no bridge, no message handler but the browser's own keys, no files. It may not load Clavis's own
+# address. What happens in a tab (its address, title, loading, back and forward) is told to the page through one queue, by a thread of
+# its own, never on the window's own thread (a call into the page from there would wait for itself: Inkwell 7.53).
+import json as _json
+import queue as _queue
+import threading as _threading
+
+TAB_MAX_URL = 8192
+_TAB_PUSH = _queue.Queue()
+_TAB_STATE = {"pusher": None, "hosts": [], "next": 1, "lock": _threading.Lock(), "monitor": None, "warned": set()}
+
+
+def _tab_note(tag, exc=False):
+    """A tab's trouble is written to the app's log once per kind, so a busy page cannot fill it."""
+    if tag in _TAB_STATE["warned"]:
+        return
+    _TAB_STATE["warned"].add(tag)
+    log_problem("tabs: " + tag, sys.exc_info() if exc else None)
+
+
+def tab_url_ok(url):
+    """A tab opens a page on the web: http or https, of a sane length, never Clavis's own address."""
+    url = str(url or "")
+    if len(url) > TAB_MAX_URL or not (url.startswith("https://") or url.startswith("http://")):
+        return False
+    try:
+        from urllib.parse import urlsplit
+        p = urlsplit(url)
+        host = (p.hostname or "").lower()
+        if not host or p.username or p.password:
+            return False
+        if host in ("127.0.0.1", "localhost", "::1", "[::1]") and (p.port or 80) == APP_PORT:
+            return False
+    except Exception:
+        return False
+    return True
+
+
+# the browser's keys, as a page in a tab may press them (Windows: a page's own script tells the app; on the Mac the app hears the keys
+# itself). A page can send these words too, so only the harmless ones are taken from it: never a new window, never a closed tab back.
+TAB_KEYS_FROM_PAGE = ("close", "next", "prev", "newtab", "addr") + tuple("nth%d" % i for i in range(1, 10))
+TAB_KEYS_JS = r"""(function(){if(window.__clavisKeys)return;window.__clavisKeys=1;
+document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase(),c="";
+if(e.ctrlKey&&k==="tab")c=e.shiftKey?"prev":"next";
+else if(e.ctrlKey&&!e.altKey&&!e.metaKey){if(k==="t"&&!e.shiftKey)c="newtab";else if(k==="w")c="close";else if(k==="l")c="addr";else if(/^[1-9]$/.test(k))c="nth"+k;}
+if(!c)return;e.preventDefault();e.stopPropagation();try{window.chrome.webview.postMessage("clavis-key:"+c);}catch(x){}},true);})();"""
+
+
+def _tab_pusher():
+    while True:
+        window, ev = _TAB_PUSH.get()
+        try:
+            window.run_js("window.LV&&LV.tabs&&LV.tabs.native(%s);void 0" % _json.dumps(ev, ensure_ascii=True))
+        except Exception:
+            _tab_note("the page did not hear what a tab did", True)
+
+
+def tab_push(window, ev):
+    if _TAB_STATE["pusher"] is None:
+        with _TAB_STATE["lock"]:
+            if _TAB_STATE["pusher"] is None:
+                t = _threading.Thread(target=_tab_pusher, name="clavis-tabs", daemon=True)
+                t.start()
+                _TAB_STATE["pusher"] = t
+    _TAB_PUSH.put((window, ev))
+
+
+class TabHost:
+    """One Clavis window's tabs: the page holds their order and their names; this holds their web views."""
+
+    def __init__(self, window, number=1):
+        self.window = window
+        self.number = number
+        self.views = {}         # id -> what the platform keeps for the tab
+        self.info = {}          # id -> {"url", "title", "loading", "back", "fwd", "progress", "err"}
+        self.active = 0         # 0: Clavis's own page
+        self.rect = None        # the hole, in the page's pixels: (x, y, w, h, dpr)
+        self.lowered = False
+        self.pending = ""       # a page to open once a new window's page says hello
+        self.native = None
+        self.failed = False
+        _TAB_STATE["hosts"].append(self)
+        try:
+            window.events.loaded += self.page_loaded
+            window.events.closing += self.window_closing
+        except Exception:
+            _tab_note("the window's events")
+
+    # ---- the platform
+    def ensure(self):
+        if self.native is not None or self.failed:
+            return self.native is not None
+        try:
+            if sys.platform == "darwin":
+                n = _MacTabs(self)
+            elif sys.platform == "win32":
+                n = _WinTabs(self)
+            else:
+                self.failed = True
+                return False
+            if n.setup():
+                self.native = n
+                return True
+        except Exception:
+            _tab_note("tabs could not be set up on this computer; pages open in their own window", True)
+        self.failed = True
+        return False
+
+    # ---- what the page asks
+    def hello(self):
+        ok = self.ensure()
+        out = {"ok": ok, "platform": sys.platform, "win": self.number, "active": 0,
+               "tabs": [dict(self.info[i], id=i) for i in sorted(self.info)]}
+        if ok and self.pending:
+            out["open"], self.pending = self.pending, ""
+        if ok and self.active and self.active in self.info:
+            out["active"] = self.active
+        return out
+
+    def open(self, url, active=True):
+        if not tab_url_ok(url) or not self.ensure():
+            return 0
+        with _TAB_STATE["lock"]:
+            tid = _TAB_STATE["next"]
+            _TAB_STATE["next"] += 1
+        self.info[tid] = {"url": url, "title": "", "loading": True, "back": False, "fwd": False, "progress": 0, "err": ""}
+        self.native.create(tid, url)
+        if active:
+            self.show(tid)
+        return tid
+
+    def close(self, tid, next_active=0):
+        tid = int(tid or 0)
+        if tid in self.info and self.native:
+            self.native.destroy(tid)
+        self.info.pop(tid, None)
+        if self.active == tid or next_active:
+            self.show(next_active if next_active in self.info else 0)
+        return True
+
+    def show(self, tid):
+        tid = int(tid or 0)
+        if tid and tid not in self.info:
+            tid = 0
+        self.active = tid
+        if self.native:
+            self.native.show(tid, hidden=self.lowered)
+        self.title()
+        return True
+
+    def go(self, tid, what):
+        tid = int(tid or 0)
+        if tid in self.info and what in ("back", "forward", "reload", "stop") and self.native:
+            self.native.go(tid, what)
+        return True
+
+    def load(self, tid, url):
+        tid = int(tid or 0)
+        if tid in self.info and tab_url_ok(url) and self.native:
+            self.native.load(tid, url)
+            return True
+        return False
+
+    def layout(self, rect):
+        try:
+            r = (float(rect.get("x", 0)), float(rect.get("y", 0)), max(0.0, float(rect.get("w", 0))), max(0.0, float(rect.get("h", 0))),
+                 max(0.5, min(4.0, float(rect.get("dpr", 1) or 1))))
+        except Exception:
+            return False
+        self.rect = r
+        if self.native:
+            self.native.place(r)
+        return True
+
+    def lower(self, on):
+        """Clavis lays a sheet, a menu or a panel over the page: a still picture of the page first, then its view is set aside."""
+        on = bool(on)
+        self.lowered = on
+        tid = self.active
+        if not self.native or not tid or tid not in self.info:
+            return True
+        if not on:
+            self.native.show(tid, hidden=False)
+            return True
+
+        def pictured(src):
+            if src:
+                tab_push(self.window, {"t": "snap", "id": tid, "src": src})
+
+            def aside():
+                if self.lowered and self.active == tid and self.native:
+                    self.native.show(tid, hidden=True)
+            _threading.Timer(0.09 if src else 0.0, lambda: self.native and self.native.on_ui(aside)).start()
+        self.native.snapshot(tid, pictured)
+        return True
+
+    # ---- what a tab tells
+    def told(self, tid, **state):
+        if tid not in self.info:
+            return
+        i = self.info[tid]
+        i.update({k: v for k, v in state.items() if k in ("url", "title", "loading", "back", "fwd", "progress", "err")})
+        tab_push(self.window, dict(i, t="tab", id=tid))
+        if tid == self.active and ("title" in state or "url" in state):
+            self.title()
+
+    def adopted(self, tid, url, active=True):
+        """A page in a tab opened another (a link with a target, or its script): it is a tab of this window too."""
+        self.info[tid] = {"url": url or "", "title": "", "loading": True, "back": False, "fwd": False, "progress": 0, "err": ""}
+        tab_push(self.window, {"t": "new", "id": tid, "url": url or "", "active": bool(active), "loading": True})
+        if active:
+            self.active = tid
+            self.native.show(tid, hidden=self.lowered)
+
+    def closed_by_page(self, tid):
+        """A page closed itself (window.close): its tab goes."""
+        order = sorted(self.info)
+        nxt = 0
+        if tid in order:
+            i = order.index(tid)
+            rest = order[:i] + order[i + 1:]
+            nxt = rest[min(i, len(rest) - 1)] if rest else 0
+        was = self.active == tid
+        if self.native:
+            self.native.destroy(tid)
+        self.info.pop(tid, None)
+        tab_push(self.window, {"t": "close", "id": tid, "active": nxt if was else self.active})
+        if was:
+            self.show(nxt)
+
+    def key(self, cmd, trusted=False):
+        if not trusted and cmd not in TAB_KEYS_FROM_PAGE:
+            return
+        tab_push(self.window, {"t": "key", "cmd": cmd})
+
+    def title(self):
+        try:
+            i = self.info.get(self.active) if self.active else None
+            t = " ".join(str((i or {}).get("title") or "").split())[:120]
+            if i and not t:
+                from urllib.parse import urlsplit
+                t = urlsplit(i.get("url") or "").hostname or ""
+            text = ("%s · %s" % (t, WINDOW_TITLE)) if t else WINDOW_TITLE
+            _threading.Thread(target=lambda: self.window.set_title(text), daemon=True).start()
+        except Exception:
+            _tab_note("the window's title")
+
+    # ---- the window
+    def page_loaded(self):
+        """Clavis's page (re)loaded, after a lock or a reload: Clavis alone shows until the page asks for a tab again."""
+        self.lowered = False
+        if self.active and self.native:
+            self.active = 0
+            self.native.on_ui(lambda: self.native and self.native.show(0, hidden=False))
+
+    def window_closing(self):
+        try:
+            if self.native:
+                n = self.native
+                for tid in list(self.views):
+                    n.on_ui(lambda tid=tid: n.destroy(tid))
+        except Exception:
+            _tab_note("the tabs were not all put away")
+        if self in _TAB_STATE["hosts"]:
+            _TAB_STATE["hosts"].remove(self)
+
+
+def new_window(url="", first=None):
+    """A Clavis window of its own (build 147): Clavis's page again, at the same address, opening the page given in its first tab."""
+    try:
+        import webview
+    except Exception:
+        return False
+    try:
+        main = first or (webview.windows[0] if webview.windows else None)
+        base = (getattr(main, "real_url", None) or "") if main else ""
+        if not base.startswith("http"):
+            base = "http://127.0.0.1:%d/clavis.html" % APP_PORT
+        base = base.split("#")[0].split("?")[0]
+        with _TAB_STATE["lock"]:
+            n = len(_TAB_STATE["hosts"]) + 1
+        api = Api()
+        width, height = last_window_size()
+        w = webview.create_window(WINDOW_TITLE, "%s?cvwin=%d" % (base, n), js_api=api, width=width, height=height,
+                                  min_size=(MIN_WIDTH, MIN_HEIGHT), background_color=BACKGROUND, text_select=True)
+        api._window = w
+        api._host = TabHost(w, n)
+        if url and tab_url_ok(url):
+            api._host.pending = url
+        return True
+    except Exception:
+        _tab_note("a new window could not be opened", True)
+        return False
+
+
+# ------------------------------------------------ the Mac: a WKWebView of its own for each tab, in Clavis's window
+_MAC = {}
+
+
+def _mac_classes():
+    if _MAC:
+        return _MAC
+    import AppKit
+    import WebKit
+    import objc
+
+    class ClavisTabFrame(AppKit.NSView):
+        """The window's content: Clavis's page fills it; the tabs' views lie over it, where the page leaves its hole."""
+
+        def isFlipped(self):
+            return True
+
+    class ClavisTabDelegate(AppKit.NSObject):
+        """A tab's navigation, its dialogs and what it becomes (its title, address, loading, back and forward)."""
+
+        def initWithTabs_id_(self, tabs, tid):
+            self = objc.super(ClavisTabDelegate, self).init()
+            if self is None:
+                return None
+            self.tabs = tabs
+            self.tid = tid
+            self.last = 0.0
+            return self
+
+        # -- where a tab may go
+        def webView_decidePolicyForNavigationAction_decisionHandler_(self, wv, action, handler):
+            policy = WebKit.WKNavigationActionPolicyAllow
+            try:
+                u = action.request().URL()
+                s = str(u.absoluteString()) if u is not None else ""
+                scheme = (str(u.scheme()) if u is not None and u.scheme() else "").lower()
+                frame = action.targetFrame()
+                main = frame is None or bool(frame.isMainFrame())
+                if scheme in ("http", "https"):
+                    if main and not tab_url_ok(s):
+                        policy = WebKit.WKNavigationActionPolicyCancel
+                    elif (action.navigationType() == WebKit.WKNavigationTypeLinkActivated and frame is not None
+                          and (int(action.modifierFlags()) & int(AppKit.NSEventModifierFlagCommand) or int(action.buttonNumber()) == 2)):
+                        policy = WebKit.WKNavigationActionPolicyCancel
+                        self.tabs.from_page(s, active=False)
+                elif scheme in ("about", "blob", "data"):
+                    if scheme == "data" and main:
+                        policy = WebKit.WKNavigationActionPolicyCancel
+                elif scheme in ("mailto", "tel", "facetime", "sms"):
+                    policy = WebKit.WKNavigationActionPolicyCancel
+                    AppKit.NSWorkspace.sharedWorkspace().openURL_(u)
+                else:
+                    policy = WebKit.WKNavigationActionPolicyCancel
+            except Exception:
+                _tab_note("a tab's navigation could not be judged", True)
+            handler(policy)
+
+        def webView_decidePolicyForNavigationResponse_decisionHandler_(self, wv, response, handler):
+            try:
+                if response.canShowMIMEType():
+                    handler(WebKit.WKNavigationResponsePolicyAllow)
+                    return
+                u = response.response().URL()
+                handler(WebKit.WKNavigationResponsePolicyCancel)
+                if u is not None:
+                    open_url(str(u.absoluteString()))  # a file to keep: the computer's browser downloads it
+            except Exception:
+                _tab_note("a tab's answer could not be judged", True)
+                handler(WebKit.WKNavigationResponsePolicyAllow)
+
+        def webView_didStartProvisionalNavigation_(self, wv, nav):
+            self.tabs.tell(self.tid, wv, err="")
+
+        def webView_didCommitNavigation_(self, wv, nav):
+            self.tabs.tell(self.tid, wv)
+
+        def webView_didFinishNavigation_(self, wv, nav):
+            self.tabs.tell(self.tid, wv)
+
+        def webView_didFailNavigation_withError_(self, wv, nav, error):
+            self.tabs.failed(self.tid, wv, error)
+
+        def webView_didFailProvisionalNavigation_withError_(self, wv, nav, error):
+            self.tabs.failed(self.tid, wv, error)
+
+        def webViewWebContentProcessDidTerminate_(self, wv):
+            try:
+                wv.reload()
+            except Exception:
+                pass
+
+        # -- what a page opens or closes
+        def webView_createWebViewWithConfiguration_forNavigationAction_windowFeatures_(self, wv, config, action, features):
+            try:
+                u = action.request().URL()
+                s = str(u.absoluteString()) if u is not None else ""
+                if s and not s.startswith("about:") and not tab_url_ok(s):
+                    return None
+                return self.tabs.adopt(config, s)
+            except Exception:
+                _tab_note("a page's new window could not become a tab", True)
+                return None
+
+        def webViewDidClose_(self, wv):
+            self.tabs.host.closed_by_page(self.tid)
+
+        # -- a page's own questions
+        def webView_runJavaScriptAlertPanelWithMessage_initiatedByFrame_completionHandler_(self, wv, message, frame, handler):
+            try:
+                _mac_alert(_mac_who(frame), str(message), None)
+            finally:
+                handler()
+
+        def webView_runJavaScriptConfirmPanelWithMessage_initiatedByFrame_completionHandler_(self, wv, message, frame, handler):
+            ok = False
+            try:
+                ok = _mac_alert(_mac_who(frame), str(message), "confirm") is True
+            finally:
+                handler(ok)
+
+        def webView_runJavaScriptTextInputPanelWithPrompt_defaultText_initiatedByFrame_completionHandler_(self, wv, prompt, default, frame, handler):
+            out = None
+            try:
+                out = _mac_alert(_mac_who(frame), str(prompt), "prompt", str(default or ""))
+            finally:
+                handler(out)
+
+        def webView_runOpenPanelWithParameters_initiatedByFrame_completionHandler_(self, wv, params, frame, handler):
+            urls = None
+            try:
+                panel = AppKit.NSOpenPanel.openPanel()
+                panel.setAllowsMultipleSelection_(bool(params.allowsMultipleSelection()))
+                try:
+                    panel.setCanChooseDirectories_(bool(params.allowsDirectories()))
+                except Exception:
+                    pass
+                panel.setCanChooseFiles_(True)
+                if panel.runModal() == AppKit.NSModalResponseOK:
+                    urls = panel.URLs()
+            except Exception:
+                _tab_note("a page's file chooser", True)
+            handler(urls)
+
+        # -- what it becomes
+        def observeValueForKeyPath_ofObject_change_context_(self, path, obj, change, context):
+            import time as _t
+            if path == "estimatedProgress":
+                now = _t.time()
+                if now - self.last < 0.15:
+                    return
+                self.last = now
+            self.tabs.tell(self.tid, obj)
+
+    _MAC.update(Frame=ClavisTabFrame, Delegate=ClavisTabDelegate)
+    return _MAC
+
+
+def _mac_who(frame):
+    try:
+        o = frame.securityOrigin()
+        return str(o.host()) or "This page"
+    except Exception:
+        return "This page"
+
+
+def _mac_alert(title, text, kind, default=""):
+    import AppKit
+    a = AppKit.NSAlert.alloc().init()
+    a.setMessageText_(str(title)[:120])
+    a.setInformativeText_(str(text)[:4000])
+    a.addButtonWithTitle_("OK")
+    field = None
+    if kind in ("confirm", "prompt"):
+        a.addButtonWithTitle_("Cancel")
+    if kind == "prompt":
+        field = AppKit.NSTextField.alloc().initWithFrame_(AppKit.NSMakeRect(0, 0, 320, 24))
+        field.setStringValue_(default)
+        a.setAccessoryView_(field)
+    r = a.runModal()
+    ok = r == AppKit.NSAlertFirstButtonReturn
+    if kind == "prompt":
+        return str(field.stringValue()) if ok else None
+    return ok
+
+
+def _mac_host_of(win):
+    """Which Clavis window a key was pressed in."""
+    if win is None:
+        return None
+    for h in list(_TAB_STATE["hosts"]):
+        w = getattr(h.native, "win", None)
+        if w is not None and (w is win or w == win):
+            return h
+    return None
+
+
+def _mac_key_cmd(event):
+    """The browser's keys, read from the key itself (a page cannot make these)."""
+    import AppKit
+    f = int(event.modifierFlags())
+    cmd, ctrl = f & int(AppKit.NSEventModifierFlagCommand), f & int(AppKit.NSEventModifierFlagControl)
+    shift, alt = f & int(AppKit.NSEventModifierFlagShift), f & int(AppKit.NSEventModifierFlagOption)
+    ch = str(event.charactersIgnoringModifiers() or "").lower()
+    code = int(event.keyCode())
+    if ctrl and code == 48:  # Tab
+        return "prev" if shift else "next"
+    if not cmd or ctrl:
+        return ""
+    if alt and code in (123, 124):  # the arrows, as Chrome has them
+        return "prev" if code == 123 else "next"
+    if alt:
+        return ""
+    if ch == "t":
+        return "reopen" if shift else "newtab"
+    if ch == "w" and not shift:
+        return "close"
+    if ch == "n" and not shift:
+        return "newwin"
+    if ch == "l":
+        return "addr"
+    if ch == "r":
+        return "reload"
+    if ch in ("[", "{"):
+        return "prev" if shift else "back"
+    if ch in ("]", "}"):
+        return "next" if shift else "forward"
+    if ch in ("=", "+"):
+        return "zoomin"
+    if ch == "-":
+        return "zoomout"
+    if ch == "0":
+        return "zoom0"
+    if len(ch) == 1 and ch in "123456789":
+        return "nth" + ch
+    return ""
+
+
+class _MacTabs:
+    """The Mac's tabs: a WKWebView each, laid over Clavis's page in the window (build 147)."""
+
+    KVO = ("title", "URL", "loading", "canGoBack", "canGoForward", "estimatedProgress")
+
+    def __init__(self, host):
+        self.host = host
+        self.box = None
+        self.page = None
+        self.win = None
+
+    def on_ui(self, fn):
+        from PyObjCTools import AppHelper
+        AppHelper.callAfter(fn)
+
+    def _sync(self, fn, wait=6.0):
+        done, out = _threading.Event(), {}
+
+        def run():
+            try:
+                out["v"] = fn()
+            except Exception:
+                _tab_note("the Mac's tabs", True)
+                out["v"] = None
+            finally:
+                done.set()
+        self.on_ui(run)
+        done.wait(wait)
+        return out.get("v")
+
+    def setup(self):
+        return bool(self._sync(self._setup))
+
+    def _setup(self):
+        import AppKit
+        from webview.platforms.cocoa import BrowserView
+        inst = BrowserView.instances.get(self.host.window.uid)
+        if inst is None or inst.webview is None:
+            return False
+        win, page = inst.window, inst.webview
+        content = win.contentView()
+        C = _mac_classes()
+        if content is not None and content.isKindOfClass_(C["Frame"]):
+            box = content
+        else:
+            box = C["Frame"].alloc().initWithFrame_(content.frame() if content is not None else win.contentRectForFrameRect_(win.frame()))
+            box.setAutoresizesSubviews_(True)
+            win.setContentView_(box)
+            page.removeFromSuperview()
+            page.setFrame_(box.bounds())
+            page.setAutoresizingMask_(AppKit.NSViewWidthSizable | AppKit.NSViewHeightSizable)
+            box.addSubview_(page)
+            win.makeFirstResponder_(page)
+        self.box, self.page, self.win = box, page, win
+        self._keys()
+        return True
+
+    def _keys(self):
+        if _TAB_STATE["monitor"] is not None:
+            return
+        import AppKit
+
+        def heard(event):
+            try:
+                cmd = _mac_key_cmd(event)
+                if not cmd:
+                    return event
+                host = _mac_host_of(event.window())
+                if host is None or not host.native:
+                    return event
+                if host.active == 0 and cmd in ("close", "reload", "back", "forward", "zoomin", "zoomout", "zoom0"):
+                    return event  # Clavis's own page: its keys as they were
+                if cmd in ("zoomin", "zoomout", "zoom0"):
+                    host.native.zoom(host.active, cmd)
+                    return None
+                host.key(cmd, trusted=True)
+                return None
+            except Exception:
+                _tab_note("a key", True)
+                return event
+        mask = getattr(AppKit, "NSEventMaskKeyDown", None) or AppKit.NSKeyDownMask
+        _TAB_STATE["monitor"] = AppKit.NSEvent.addLocalMonitorForEventsMatchingMask_handler_(mask, heard)
+
+    def _view(self, tid, config=None):
+        import AppKit
+        import WebKit
+        C = _mac_classes()
+        if config is None:
+            config = WebKit.WKWebViewConfiguration.alloc().init()
+            config.setWebsiteDataStore_(WebKit.WKWebsiteDataStore.defaultDataStore())
+        try:
+            config.setApplicationNameForUserAgent_("Version/18.0 Safari/605.1.15")
+        except Exception:
+            pass
+        prefs = config.preferences()
+        for key, val in (("elementFullscreenEnabled", True), ("fullScreenEnabled", True)):
+            try:
+                prefs.setValue_forKey_(val, key)
+                break
+            except Exception:
+                continue
+        r = self.frame_rect()
+        wv = WebKit.WKWebView.alloc().initWithFrame_configuration_(r, config)
+        wv.setAutoresizingMask_(AppKit.NSViewWidthSizable | AppKit.NSViewHeightSizable)
+        try:
+            wv.setAllowsBackForwardNavigationGestures_(True)
+            wv.setAllowsMagnification_(True)
+        except Exception:
+            pass
+        d = C["Delegate"].alloc().initWithTabs_id_(self, tid)
+        wv.setNavigationDelegate_(d)
+        wv.setUIDelegate_(d)
+        for k in self.KVO:
+            wv.addObserver_forKeyPath_options_context_(d, k, 0, None)
+        wv.setHidden_(True)
+        self.box.addSubview_(wv)
+        self.host.views[tid] = (wv, d)
+        return wv
+
+    def frame_rect(self):
+        import AppKit
+        r = self.host.rect
+        if not r:
+            b = self.box.bounds()
+            return AppKit.NSMakeRect(0, 96, max(0, b.size.width - 64), max(0, b.size.height - 96))
+        return AppKit.NSMakeRect(r[0], r[1], r[2], r[3])
+
+    def create(self, tid, url):
+        def make():
+            import Foundation
+            wv = self._view(tid)
+            wv.loadRequest_(Foundation.NSURLRequest.requestWithURL_(Foundation.NSURL.URLWithString_(url)))
+        self.on_ui(make)
+
+    def adopt(self, config, url):
+        """Called by WebKit on the main thread: the new view must be made with WebKit's own configuration and handed back."""
+        with _TAB_STATE["lock"]:
+            tid = _TAB_STATE["next"]
+            _TAB_STATE["next"] += 1
+        wv = self._view(tid, config)
+        self.host.adopted(tid, url, active=True)
+        return wv
+
+    def from_page(self, url, active=False):
+        tid = self.host.open(url, active=active)
+        if tid:
+            tab_push(self.host.window, {"t": "new", "id": tid, "url": url, "active": bool(active), "loading": True})
+
+    def destroy(self, tid):
+        def put_away():
+            v = self.host.views.pop(tid, None)
+            if not v:
+                return
+            wv, d = v
+            for k in self.KVO:
+                try:
+                    wv.removeObserver_forKeyPath_(d, k)
+                except Exception:
+                    pass
+            try:
+                wv.stopLoading()
+                wv.setNavigationDelegate_(None)
+                wv.setUIDelegate_(None)
+                wv.loadHTMLString_baseURL_("", None)
+                wv.removeFromSuperview()
+            except Exception:
+                _tab_note("a tab was not put away", True)
+        self.on_ui(put_away)
+
+    def show(self, tid, hidden=False):
+        def run():
+            for i, (wv, d) in list(self.host.views.items()):
+                wv.setHidden_(not (i == tid and not hidden))
+            if tid and not hidden and tid in self.host.views:
+                wv = self.host.views[tid][0]
+                wv.setFrame_(self.frame_rect())
+                if self.win is not None:
+                    self.win.makeFirstResponder_(wv)
+            elif self.page is not None and self.win is not None:
+                self.win.makeFirstResponder_(self.page)
+        self.on_ui(run)
+
+    def place(self, r):
+        def run():
+            f = self.frame_rect()
+            for wv, d in self.host.views.values():
+                wv.setFrame_(f)
+        self.on_ui(run)
+
+    def go(self, tid, what):
+        def run():
+            v = self.host.views.get(tid)
+            if v:
+                getattr(v[0], {"back": "goBack", "forward": "goForward", "reload": "reload", "stop": "stopLoading"}[what])()
+        self.on_ui(run)
+
+    def load(self, tid, url):
+        def run():
+            import Foundation
+            v = self.host.views.get(tid)
+            if v:
+                v[0].loadRequest_(Foundation.NSURLRequest.requestWithURL_(Foundation.NSURL.URLWithString_(url)))
+        self.on_ui(run)
+
+    def zoom(self, tid, how):
+        def run():
+            v = self.host.views.get(tid)
+            if not v:
+                return
+            try:
+                z = float(v[0].pageZoom())
+                z = 1.0 if how == "zoom0" else max(0.5, min(3.0, z * (1.1 if how == "zoomin" else 1 / 1.1)))
+                v[0].setPageZoom_(z)
+            except Exception:
+                _tab_note("a page's zoom (macOS 11 and later)")
+        self.on_ui(run)
+
+    def snapshot(self, tid, done):
+        def run():
+            import base64
+            import AppKit
+            import WebKit
+            v = self.host.views.get(tid)
+            if not v:
+                done(None)
+                return
+
+            def taken(image, error):
+                try:
+                    if image is None:
+                        done(None)
+                        return
+                    rep = AppKit.NSBitmapImageRep.imageRepWithData_(image.TIFFRepresentation())
+                    jpeg = getattr(AppKit, "NSBitmapImageFileTypeJPEG", None)
+                    if jpeg is None:
+                        jpeg = AppKit.NSJPEGFileType
+                    data = rep.representationUsingType_properties_(jpeg, {AppKit.NSImageCompressionFactor: 0.62})
+                    done("data:image/jpeg;base64," + base64.b64encode(bytes(data)).decode("ascii"))
+                except Exception:
+                    _tab_note("a page's picture", True)
+                    done(None)
+            try:
+                v[0].takeSnapshotWithConfiguration_completionHandler_(WebKit.WKSnapshotConfiguration.alloc().init(), taken)
+            except Exception:
+                _tab_note("a page's picture could not be taken", True)
+                done(None)
+        self.on_ui(run)
+
+    # what a tab tells, on the main thread
+    def tell(self, tid, wv, **more):
+        try:
+            u = wv.URL()
+            self.host.told(tid, url=str(u.absoluteString()) if u is not None else "", title=str(wv.title() or ""),
+                           loading=bool(wv.isLoading()), back=bool(wv.canGoBack()), fwd=bool(wv.canGoForward()),
+                           progress=round(float(wv.estimatedProgress()), 2), **more)
+        except Exception:
+            _tab_note("what a tab became", True)
+
+    def failed(self, tid, wv, error):
+        try:
+            code = int(error.code())
+            if code == -999:  # a load replaced by another: not a failure
+                return
+            msg = str(error.localizedDescription() or "")
+        except Exception:
+            msg = ""
+        self.tell(tid, wv, err=msg[:200] or "failed")
+        try:
+            if not wv.URL() or str(wv.URL().absoluteString()) in ("", "about:blank"):
+                wv.loadHTMLString_baseURL_(_tab_error_page(msg), None)
+        except Exception:
+            pass
+
+
+def _tab_error_page(msg):
+    import html as _h
+    return ("<!doctype html><meta charset=utf-8><title>Clavis</title><body style=\"font:15px -apple-system,'Segoe UI',sans-serif;"
+            "color:#45434b;background:#fbfaf5;display:grid;place-items:center;height:90vh;margin:0\"><div style=\"max-width:30rem;"
+            "text-align:center\"><p style=\"font:600 1.4rem Georgia,serif;color:#61386a;margin:0 0 .6rem\">This page could not be reached."
+            "</p><p>%s</p></div>" % _h.escape(msg or "Check the address and the connection, then reload."))
+
+
+# ------------------------------------------------ Windows: a WebView2 of its own for each tab, in Clavis's form
+class _WinTabs:
+    """Windows's tabs: a WebView2 control each, laid over Clavis's page in the form (build 147). The page's pixels are scaled by
+    its own devicePixelRatio, as the form counts the screen's pixels."""
+
+    def __init__(self, host):
+        self.host = host
+        self.form = None
+        self.page = None
+        self.full = None
+
+    def on_ui(self, fn):
+        from System import Action
+        try:
+            self.form.BeginInvoke(Action(fn))
+        except Exception:
+            _tab_note("Windows's tabs could not reach the window", True)
+
+    def _sync(self, fn):
+        from System import Func, Type
+        out = {}
+
+        def run():
+            try:
+                out["v"] = fn()
+            except Exception:
+                _tab_note("Windows's tabs", True)
+                out["v"] = None
+        self.form.Invoke(Func[Type](run))
+        return out.get("v")
+
+    def setup(self):
+        self.form = self.host.window.native
+        if self.form is None:
+            return False
+        return bool(self._sync(self._setup))
+
+    def _setup(self):
+        browser = getattr(self.form, "browser", None)
+        page = getattr(browser, "webview", None)
+        if page is None or page.CoreWebView2 is None:
+            return False
+        self.page = page
+        return True
+
+    def px(self):
+        import System.Drawing as D
+        r, cs = self.host.rect, self.form.ClientSize
+        if not r:
+            return D.Rectangle(0, 96, max(0, cs.Width - 64), max(0, cs.Height - 96))
+        k = r[4]
+        return D.Rectangle(int(round(r[0] * k)), int(round(r[1] * k)), int(round(r[2] * k)), int(round(r[3] * k)))
+
+    def create(self, tid, url, args=None, deferral=None):
+        def make():
+            from Microsoft.Web.WebView2.WinForms import WebView2
+            import System.Drawing as D
+            wv = WebView2()
+            wv.DefaultBackgroundColor = D.Color.White
+            wv.Bounds = self.px()
+            try:
+                import System
+                import System.Windows.Forms as WF
+                wv.Anchor = System.Enum.ToObject(WF.AnchorStyles, 15)  # top, bottom, left and right
+            except Exception:
+                pass
+            self.form.Controls.Add(wv)
+            wv.BringToFront()
+            wv.Visible = (tid == self.host.active and not self.host.lowered)
+            self.host.views[tid] = (wv, None)
+            wv.CoreWebView2InitializationCompleted += lambda s, e: self._ready(tid, wv, url, e, args, deferral)
+            wv.EnsureCoreWebView2Async(self.page.CoreWebView2.Environment)
+        self.on_ui(make)
+
+    def _ready(self, tid, wv, url, e, args, deferral):
+        try:
+            if not e.IsSuccess:
+                _tab_note("a tab's web view did not start: %s" % e.InitializationException)
+                self.host.told(tid, loading=False, err="WebView2")
+                return
+            core = wv.CoreWebView2
+            s = core.Settings
+            s.AreDevToolsEnabled = False
+            s.IsStatusBarEnabled = True
+            s.AreBrowserAcceleratorKeysEnabled = True
+            s.AreDefaultContextMenusEnabled = True
+            s.IsZoomControlEnabled = True
+            core.NavigationStarting += lambda c, a: self._starting(tid, a)
+            core.NavigationCompleted += lambda c, a: self._done(tid, wv, a)
+            core.SourceChanged += lambda c, a: self.tell(tid, wv)
+            core.DocumentTitleChanged += lambda c, a: self.tell(tid, wv)
+            core.HistoryChanged += lambda c, a: self.tell(tid, wv)
+            core.NewWindowRequested += lambda c, a: self._new(a)
+            core.WindowCloseRequested += lambda c, a: self.host.closed_by_page(tid)
+            core.ContainsFullScreenElementChanged += lambda c, a: self._fullscreen(tid, wv)
+            core.WebMessageReceived += lambda c, a: self._message(a)
+            core.AddScriptToExecuteOnDocumentCreatedAsync(TAB_KEYS_JS)
+            if args is not None:
+                args.NewWindow = core
+                args.Handled = True
+                deferral.Complete()
+            elif url:
+                core.Navigate(url)
+        except Exception:
+            _tab_note("a tab's web view could not be prepared", True)
+            try:
+                if deferral is not None:
+                    deferral.Complete()
+            except Exception:
+                pass
+
+    def _starting(self, tid, a):
+        try:
+            u = str(a.Uri or "")
+            low = u.lower()
+            if low.startswith("http://") or low.startswith("https://"):
+                if not tab_url_ok(u):
+                    a.Cancel = True
+            elif low.startswith("mailto:"):
+                a.Cancel = True
+                import webbrowser
+                webbrowser.open(u)
+            elif not (low.startswith("about:") or low.startswith("blob:") or low.startswith("data:")):
+                a.Cancel = True
+            elif low.startswith("data:"):
+                a.Cancel = True
+            if not a.Cancel:
+                self.host.told(tid, loading=True, err="")
+        except Exception:
+            _tab_note("a tab's navigation could not be judged", True)
+
+    def _done(self, tid, wv, a):
+        err = ""
+        try:
+            if not a.IsSuccess:
+                err = str(a.WebErrorStatus)
+                if err in ("OperationCanceled", "Unknown"):
+                    err = ""
+        except Exception:
+            pass
+        self.tell(tid, wv, loading=False, err=err)
+
+    def _new(self, a):
+        """A page asks for a window (a link with a target, its script): a tab of this window, still tied to the page that asked."""
+        try:
+            u = str(a.Uri or "")
+            if u and not u.startswith("about:") and not tab_url_ok(u):
+                a.Handled = True
+                return
+            deferral = a.GetDeferral()
+            with _TAB_STATE["lock"]:
+                tid = _TAB_STATE["next"]
+                _TAB_STATE["next"] += 1
+            self.host.info[tid] = {"url": u, "title": "", "loading": True, "back": False, "fwd": False, "progress": 0, "err": ""}
+            self.host.active = tid
+            self.create(tid, "", a, deferral)
+            tab_push(self.host.window, {"t": "new", "id": tid, "url": u, "active": True, "loading": True})
+            self.show(tid)
+        except Exception:
+            _tab_note("a page's new window could not become a tab", True)
+
+    def _message(self, a):
+        try:
+            m = str(a.TryGetWebMessageAsString() or "")
+        except Exception:
+            return
+        if m.startswith("clavis-key:"):
+            self.host.key(m[11:], trusted=False)
+
+    def _fullscreen(self, tid, wv):
+        try:
+            if wv.CoreWebView2.ContainsFullScreenElement:
+                self.full = tid
+                wv.Bounds = self.form.ClientRectangle
+                wv.BringToFront()
+            else:
+                self.full = None
+                wv.Bounds = self.px()
+        except Exception:
+            _tab_note("a page's full screen", True)
+
+    def tell(self, tid, wv, **more):
+        try:
+            core = wv.CoreWebView2
+            if core is None:
+                return
+            self.host.told(tid, url=str(core.Source or ""), title=str(core.DocumentTitle or ""), back=bool(core.CanGoBack),
+                           fwd=bool(core.CanGoForward), **more)
+        except Exception:
+            _tab_note("what a tab became", True)
+
+    def destroy(self, tid):
+        def put_away():
+            v = self.host.views.pop(tid, None)
+            if not v:
+                return
+            try:
+                self.form.Controls.Remove(v[0])
+                v[0].Dispose()
+            except Exception:
+                _tab_note("a tab was not put away", True)
+        self.on_ui(put_away)
+
+    def show(self, tid, hidden=False):
+        def run():
+            for i, (wv, d) in list(self.host.views.items()):
+                on = i == tid and not hidden
+                if on:
+                    if self.full != i:
+                        wv.Bounds = self.px()
+                    wv.Visible = True
+                    wv.BringToFront()
+                else:
+                    wv.Visible = False
+            if not tid or hidden:
+                try:
+                    self.page.Focus()
+                except Exception:
+                    pass
+        self.on_ui(run)
+
+    def place(self, r):
+        def run():
+            b = self.px()
+            for i, (wv, d) in self.host.views.items():
+                if self.full != i:
+                    wv.Bounds = b
+        self.on_ui(run)
+
+    def go(self, tid, what):
+        def run():
+            v = self.host.views.get(tid)
+            core = v[0].CoreWebView2 if v else None
+            if core is not None:
+                {"back": core.GoBack, "forward": core.GoForward, "reload": core.Reload, "stop": core.Stop}[what]()
+        self.on_ui(run)
+
+    def load(self, tid, url):
+        def run():
+            v = self.host.views.get(tid)
+            core = v[0].CoreWebView2 if v else None
+            if core is not None:
+                core.Navigate(url)
+        self.on_ui(run)
+
+    def zoom(self, tid, how):
+        pass  # WebView2 has its own (Ctrl with + and -)
+
+    def snapshot(self, tid, done):
+        def run():
+            try:
+                from System import Action, Convert
+                from System.IO import MemoryStream
+                from System.Threading.Tasks import Task
+                from Microsoft.Web.WebView2.Core import CoreWebView2CapturePreviewImageFormat as Fmt
+                v = self.host.views.get(tid)
+                core = v[0].CoreWebView2 if v else None
+                if core is None:
+                    done(None)
+                    return
+                ms = MemoryStream()
+
+                def taken(task):
+                    try:
+                        done("data:image/jpeg;base64," + str(Convert.ToBase64String(ms.ToArray())) if not task.IsFaulted else None)
+                    except Exception:
+                        done(None)
+                core.CapturePreviewAsync(Fmt.Jpeg, ms).ContinueWith(Action[Task](taken))
+            except Exception:
+                _tab_note("a page's picture could not be taken", True)
+                done(None)
+        self.on_ui(run)
+
+
+# ------------------------------------------------ GitHub's own check of the tabs, on its Mac and its PC (CLAVIS_TEST_TABS)
+def tabs_test(window, api, folder):
+    """Drives the page as she would: a page in a tab, where the hole is; Display over it and the still picture; a second tab; a new
+    window. Writes what it found to tabs-result.txt in the folder given, and asks for a photograph of the screen halfway."""
+    import time
+    lines, passed = [], [0, 0]
+    path = os.path.join(folder, "tabs-result.txt")
+
+    def say(text):
+        lines.append(text)
+        try:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("\n".join(lines) + "\n")
+        except Exception:
+            pass
+
+    def ok(cond, what):
+        passed[0 if cond else 1] += 1
+        say(("PASS " if cond else "FAIL ") + what)
+
+    def js(code):
+        try:
+            return window.evaluate_js(code)
+        except Exception as e:
+            return "error: %s" % e
+
+    def wait(code, want, secs):
+        t0 = time.time()
+        v = js(code)
+        while time.time() - t0 < secs and v != want:
+            time.sleep(0.5)
+            v = js(code)
+        return v
+
+    def native_of(tid):
+        host = api._host
+        if host is None or host.native is None:
+            return None
+        n = host.native
+
+        def read():
+            v = host.views.get(tid)
+            if not v:
+                return None
+            if sys.platform == "darwin":
+                f = v[0].frame()
+                return (round(f.origin.x), round(f.origin.y), round(f.size.width), round(f.size.height), not v[0].isHidden())
+            b = v[0].Bounds
+            return (b.X, b.Y, b.Width, b.Height, bool(v[0].Visible))
+        return n._sync(read)
+
+    def expected():
+        host = api._host
+        r = host.rect if host else None
+        if not r:
+            return None
+        k = r[4] if sys.platform == "win32" else 1.0
+        return tuple(int(round(v * k)) for v in r[:4])
+
+    try:
+        say("TABS-TEST on %s" % sys.platform)
+        ok(wait("!!(window.LV&&LV.tabs&&LV.tabs.able())", True, 60) is True, "the page has native tabs")
+        js("var d=document.getElementById('door-open');if(d)d.click();0")  # the welcome door, as she would pass it
+        time.sleep(2.0)
+        ok(js("!!document.getElementById('tabstrip')") is True, "the tab strip is drawn above the bar")
+        js("LV.tabs.open('https://example.com/',{offer:true});0")
+        t = wait("(LV.tabs.list()[0]||{}).title||''", "Example Domain", 40)
+        ok(t == "Example Domain", "a page opens in a tab and its title reaches the strip (%s)" % t)
+        tid = js("(LV.tabs.list()[0]||{}).id||0")
+        ok(js("LV.tabs.active()===%s&&document.body.classList.contains('cv-frame')" % tid) is True, "the page's tab is the one shown, in the frame")
+        ok(js("!!document.getElementById('tab-offer')") is True, "the offer of a window of its own stands under the bar")
+        time.sleep(1.5)
+        got, want = native_of(tid), expected()
+        ok(bool(got) and bool(want) and all(abs(a - b) <= 2 for a, b in zip(got[:4], want)) and got[4],
+           "the page's own web view fills the hole and shows (%s, the hole %s)" % (got, want))
+        ok(js("!!document.querySelector('.cv-site .cv-addr')&&document.querySelector('.cv-site .cv-addr').value.indexOf('example.com')>=0") is True,
+           "the bar keeps Clavis's keys and shows the page's address")
+        ok(js("(function(){var f=document.getElementById('fabs'),h=document.getElementById('tab-hole');if(!f||!h)return false;"
+              "var a=f.getBoundingClientRect(),b=h.getBoundingClientRect();return a.left>=b.right-1&&a.width>0;})()") is True,
+           "the side buttons stand beside the page, outside the hole")
+        js("document.getElementById('tab-offer-keep')&&document.getElementById('tab-offer-keep').click();0")
+        time.sleep(1.0)
+        try:
+            open(os.path.join(folder, "tabs-shot"), "w").close()
+            t0 = time.time()
+            while time.time() - t0 < 25 and not os.path.exists(os.path.join(folder, "tabs-shot-done")):
+                time.sleep(0.5)
+        except Exception:
+            pass
+        js("LV.ui.settings();0")
+        lowered = wait("LV.tabs.lowered()", True, 6)
+        time.sleep(1.5)
+        got = native_of(tid)
+        ok(lowered is True and api._host.lowered and got is not None and not got[4],
+           "Display over the page: the page's view is set aside (%s)" % (got,))
+        ok(js("!!document.querySelector('#tab-snap[src^=\"data:image\"]')") is True, "and a still picture of the page stands in its place")
+        js("var c=document.querySelector('.sheet .sh-x');if(c)c.click();0")
+        up = wait("LV.tabs.lowered()", False, 8)
+        time.sleep(1.0)
+        got = native_of(tid)
+        ok(up is False and got is not None and got[4], "Display closed: the live page is back (%s)" % (got,))
+        js("LV.tabs.open('https://example.org/');0")
+        n = wait("LV.tabs.list().length", 2, 20)
+        time.sleep(3)
+        tid2 = js("(LV.tabs.list()[1]||{}).id||0")
+        js("LV.tabs.show(%s);0" % tid)
+        time.sleep(1.2)
+        a, b = native_of(tid), native_of(tid2)
+        ok(n == 2 and a is not None and b is not None and a[4] and not b[4], "two tabs: the one chosen shows, the other waits (%s, %s)" % (a, b))
+        js("LV.tabs.close(%s);0" % tid2)
+        time.sleep(1.2)
+        ok(js("LV.tabs.list().length") == 1 and native_of(tid2) is None, "a tab closed is gone, its web view with it")
+        js("LV.tabs.show(0);0")
+        time.sleep(1.0)
+        a = native_of(tid)
+        ok(a is not None and not a[4] and js("document.body.classList.contains('cv-frame')") is False, "Clavis's own tab: the page waits, hidden")
+        before = len(_TAB_STATE["hosts"])
+        js("LV.tabs.window('https://example.net/');0")
+        t0 = time.time()
+        while time.time() - t0 < 40 and len(_TAB_STATE["hosts"]) <= before:
+            time.sleep(0.5)
+        h2 = _TAB_STATE["hosts"][-1] if len(_TAB_STATE["hosts"]) > before else None
+        t0 = time.time()
+        while h2 is not None and time.time() - t0 < 40 and not any((i.get("title") or "") == "Example Domain" for i in h2.info.values()):
+            time.sleep(0.5)
+        ok(h2 is not None and any((i.get("title") or "") == "Example Domain" for i in h2.info.values()),
+           "a new window: Clavis again, the page in its first tab")
+    except Exception:
+        say("FAIL the test itself: %s" % traceback_text())
+    say("TABS-TEST: %s %d/%d" % ("PASS" if passed[1] == 0 and passed[0] > 0 else "FAIL", passed[0], passed[0] + passed[1]))
+    time.sleep(1.0)
+    end_now(0)
+
+
+def traceback_text():
+    import traceback
+    return traceback.format_exc()[-1500:]
+
+
 class Api:
     """What the page may ask of the app (window.pywebview.api)."""
 
@@ -745,6 +1980,40 @@ class Api:
         # page: Windows's start then stalled in webview/util.py get_functions now and then (builds 138 and 141 in GitHub's builds).
         # pywebview leaves names that begin with an underscore alone.
         self._window = None
+        self._host = None  # build 147: this window's tabs (TabHost), made when the page first asks
+
+    def _tabs(self):
+        if self._host is None:
+            self._host = TabHost(self._window, 1)
+        return self._host
+
+    # build 147: the page's tabs (src/tabs.js); each opens a page in a web view of its own inside this window
+    def tabs_hello(self):
+        return self._tabs().hello()
+
+    def tabs_open(self, url, active=True):
+        return self._tabs().open(str(url or ""), bool(active))
+
+    def tabs_close(self, tid, next_active=0):
+        return self._tabs().close(int(tid or 0), int(next_active or 0))
+
+    def tabs_show(self, tid):
+        return self._tabs().show(int(tid or 0))
+
+    def tabs_go(self, tid, what):
+        return self._tabs().go(int(tid or 0), str(what or ""))
+
+    def tabs_load(self, tid, url):
+        return self._tabs().load(int(tid or 0), str(url or ""))
+
+    def tabs_layout(self, rect):
+        return self._tabs().layout(rect if isinstance(rect, dict) else {})
+
+    def tabs_lower(self, on):
+        return self._tabs().lower(bool(on))
+
+    def tabs_window(self, url=""):
+        return new_window(str(url or ""), self._window)
 
     def save_file(self, name, mime, data_b64):
         return save_bytes(self._window, name, mime, data_b64)
@@ -765,7 +2034,7 @@ class Api:
         return write_clipboard(text)
 
     def app_info(self):
-        return {"app": "Clavis", "build": "146", "shell": "desktop", "platform": sys.platform}
+        return {"app": "Clavis", "build": "147", "shell": "desktop", "platform": sys.platform}
 
     def web_get(self, url, headers=None):
         """build 146: Brave Search and her SearXNG, asked for the page (web_get, above); nothing else."""
@@ -1081,7 +2350,8 @@ def port_is_free(port):
 
 def testing():
     """The build's own tests on GitHub's machines set these, and make copies that hang on purpose: the guards stand aside for them."""
-    return any(os.environ.get(k) for k in ("CLAVIS_TEST_CLOSE", "CLAVIS_TEST_UNFIXED", "CLAVIS_TEST_RESIZE"))
+    return any(os.environ.get(k) for k in ("CLAVIS_TEST_CLOSE", "CLAVIS_TEST_UNFIXED", "CLAVIS_TEST_RESIZE",
+                                           "CLAVIS_TEST_TABS"))
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -1269,6 +2539,9 @@ def main():
         after = 0
     if after > 0:
         close_for_test(window, after)
+    tabs_folder = os.environ.get("CLAVIS_TEST_TABS") or ""
+    if tabs_folder and os.path.isdir(tabs_folder):  # build 147: GitHub's own check of the tabs
+        _threading.Thread(target=tabs_test, args=(window, api, tabs_folder), daemon=True).start()
     store = storage_dir()
     try:
         # private_mode=False and storage_path are what keep your library between openings

@@ -1,0 +1,139 @@
+"""Clavis build 147: the Mac and Windows apps' tabs (platforms/desktop/app.py: TabHost, tab_url_ok, new_window, the Mac's keys).
+The platform's own web views are stood in for here (GitHub's Mac and PC run the real ones: @@NAME_UPPER@@_TEST_TABS in the builds).
+python3 -I tests/t_tabs_host.py"""
+import json, os, re, subprocess, sys, tempfile, threading, time, types
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+src = open(os.path.join(HERE, "..", "platforms", "desktop", "app.py"), encoding="utf-8").read()
+src = re.sub(r"@@(\w+)@@", lambda m: "42071" if m.group(1) == "PORT" else "147" if m.group(1) == "PASS" else "clavis" if m.group(1) == "FILE" else "Clavis", src)
+m = types.ModuleType("clavisapp"); m.__file__ = os.path.join(HERE, "x.py")
+exec(compile(src, "app.py", "exec"), m.__dict__)
+m.log_problem = lambda *a, **k: None
+passed = failed = 0
+def ok(c, msg):
+    global passed, failed
+    print(("PASS " if c else "FAIL ") + msg); passed += bool(c); failed += (not c)
+
+print("1. which pages a tab may open")
+U = m.tab_url_ok
+ok(U("https://example.com/a?b=c") and U("http://example.org/"), "a page on the web, by https or http")
+ok(not U("http://127.0.0.1:42071/clavis.html") and not U("http://localhost:42071/") and not U("http://[::1]:42071/x"), "never Clavis's own address")
+ok(U("http://127.0.0.1:8888/search"), "another address on this computer (her own SearXNG, say) is a page like any other")
+ok(not U("https://user:pw@example.com/") and not U("javascript:alert(1)") and not U("file:///etc/passwd") and not U("data:text/html,hi"),
+   "no name and password in an address, no script, no file, no data")
+ok(not U("https://example.com/" + "a" * 9000), "nothing longer than a browser keeps")
+
+class Ev:
+    def __init__(self): self.h = []
+    def __iadd__(self, f): self.h.append(f); return self
+    def fire(self):
+        for f in self.h: f()
+class Win:
+    def __init__(self):
+        self.events = types.SimpleNamespace(loaded=Ev(), closing=Ev()); self.js = []; self.titles = []; self.uid = "master"; self.real_url = "http://127.0.0.1:42071/clavis.html"
+    def run_js(self, code): self.js.append(code)
+    def set_title(self, t): self.titles.append(t)
+class Native:
+    def __init__(self, host): self.host = host; self.calls = []
+    def on_ui(self, fn): fn()
+    def _sync(self, fn): return fn()
+    def create(self, tid, url): self.calls.append(("create", tid, url)); self.host.views[tid] = ("view", None)
+    def destroy(self, tid): self.calls.append(("destroy", tid)); self.host.views.pop(tid, None)
+    def show(self, tid, hidden=False): self.calls.append(("show", tid, hidden))
+    def place(self, r): self.calls.append(("place", r))
+    def go(self, tid, what): self.calls.append(("go", tid, what))
+    def load(self, tid, url): self.calls.append(("load", tid, url))
+    def snapshot(self, tid, done): self.calls.append(("snap", tid)); done("data:image/jpeg;base64,AAAA")
+def pushed(w, wait=1.0):
+    t0 = time.time()
+    while time.time() - t0 < wait:
+        time.sleep(0.05)
+    out = []
+    for code in w.js:
+        mm = re.match(r"window\.LV&&LV\.tabs&&LV\.tabs\.native\((.*)\);void 0$", code, re.S)
+        if mm: out.append(json.loads(mm.group(1)))
+    return out
+
+print("2. a window's tabs")
+w = Win(); host = m.TabHost(w, 1); n = Native(host); host.native = n
+s = host.hello()
+ok(s["ok"] is True and s["tabs"] == [] and s["active"] == 0 and s["win"] == 1, "hello: tabs are here, none open, Clavis shown")
+a = host.open("https://example.com/", True)
+ok(a > 0 and ("create", a, "https://example.com/") in n.calls and ("show", a, False) in n.calls and host.active == a, "a page opens in a tab of its own and shows")
+ok(host.open("http://127.0.0.1:42071/clavis.html", True) == 0 and host.open("javascript:x", True) == 0, "Clavis's own page and scripts are refused")
+b = host.open("https://example.org/", False)
+ok(b > a and host.active == a and ("show", b, False) not in n.calls, "a tab opened behind waits, unseen")
+ok(host.show(999) and host.active == 0, "an unknown tab shows Clavis")
+host.show(b); ok(host.active == b, "a chosen tab shows")
+host.layout({"x": 0, "y": 98.4, "w": 1180, "h": 742, "dpr": 2})
+ok(host.rect == (0.0, 98.4, 1180.0, 742.0, 2.0) and n.calls[-1][0] == "place", "the hole is kept and the views laid there")
+host.layout({"x": 0, "y": 0, "w": -5, "h": 10, "dpr": 99}); ok(host.rect[2] == 0 and host.rect[4] == 4.0, "a hole is never negative, its scale kept sane")
+host.close(b, a); ok(b not in host.info and ("destroy", b) in n.calls and host.active == a, "a tab closed goes, its neighbour shows")
+host.go(a, "reload"); host.go(a, "format c:"); ok(("go", a, "reload") in n.calls and ("go", a, "format c:") not in n.calls, "back, forward, reload, stop, and nothing else")
+ok(host.load(a, "https://example.net/") and not host.load(a, "file:///x"), "a typed address loads in the tab; a file does not")
+
+print("3. Clavis over the page")
+n.calls.clear(); host.lower(True); time.sleep(0.3)
+ok(("snap", a) in n.calls and ("show", a, True) in n.calls and host.lowered, "a still picture first, then the page set aside")
+ok(any(e.get("t") == "snap" and e.get("id") == a and e["src"].startswith("data:image/jpeg") for e in pushed(w, 0.3)), "the picture reaches the page")
+n.calls.clear(); host.lower(False); ok(("show", a, False) in n.calls and not host.lowered, "the live page comes back")
+host.show(a); host.lower(True); host.show(0); n.calls.clear(); host.show(a); ok(("show", a, True) in n.calls, "while lowered, a tab chosen stays set aside")
+host.lower(False)
+
+print("4. what a tab tells, and its keys")
+w.js.clear(); w.titles.clear()
+host.told(a, title="Example Domain", url="https://example.com/", loading=False, back=True, evil="x")
+ev = [e for e in pushed(w, 0.4) if e.get("t") == "tab"]
+ok(ev and ev[-1]["title"] == "Example Domain" and ev[-1]["back"] is True and "evil" not in ev[-1], "title, address and history reach the strip; nothing else")
+time.sleep(0.2); ok(any("Example Domain · Clavis" == t for t in w.titles), "the window takes the page's title")
+w.js.clear(); host.key("newwin"); host.key("reopen"); host.key("close"); host.key("nth3"); host.key("newwin", trusted=True)
+k = [e["cmd"] for e in pushed(w, 0.4) if e.get("t") == "key"]
+ok(k == ["close", "nth3", "newwin"], "a page may press close or a tab's number; only the app's own keys open a window (%s)" % k)
+c = host.open("https://example.edu/", True); w.js.clear(); host.closed_by_page(c)
+e = [x for x in pushed(w, 0.4) if x.get("t") == "close"]
+ok(e and e[0]["id"] == c and e[0]["active"] == a and host.active == a, "a page that closes itself: its tab goes, the one before shows")
+host.show(a); host.page_loaded(); ok(host.active == 0 and ("show", 0, False) in n.calls, "Clavis's page reloads (the lock): Clavis alone shows")
+s = host.hello(); ok([t["id"] for t in s["tabs"]] == [a] and s["tabs"][0]["title"] == "Example Domain", "hello again: the open tabs come back to the page")
+
+print("5. a new window")
+made = []
+fake = types.ModuleType("webview")
+def create_window(title, url, **kw): made.append((title, url, kw)); return Win()
+fake.create_window = create_window; fake.windows = [w]
+sys.modules["webview"] = fake
+ok(m.new_window("https://example.net/", w) and made and made[-1][1].startswith("http://127.0.0.1:42071/clavis.html?cvwin="), "Clavis's page again, marked as a window of its own")
+h2 = m._TAB_STATE["hosts"][-1]
+ok(h2.pending == "https://example.net/" and made[-1][2].get("js_api") is not None and made[-1][2]["js_api"]._host is h2, "its page is opened in its first tab once it says hello")
+ok(m.new_window("file:///etc/passwd", w) and m._TAB_STATE["hosts"][-1].pending == "", "a window asked for with a file opens Clavis alone")
+
+print("6. the Mac's keys (read from the key, not from the page)")
+fakeAK = types.ModuleType("AppKit"); fakeAK.NSEventModifierFlagCommand = 1 << 20; fakeAK.NSEventModifierFlagControl = 1 << 18
+fakeAK.NSEventModifierFlagShift = 1 << 17; fakeAK.NSEventModifierFlagOption = 1 << 19; sys.modules["AppKit"] = fakeAK
+class K:
+    def __init__(self, ch, code=0, cmd=False, ctrl=False, shift=False, alt=False):
+        self.f = (cmd and 1 << 20) | (ctrl and 1 << 18) | (shift and 1 << 17) | (alt and 1 << 19); self.ch = ch; self.code = code
+    def modifierFlags(self): return self.f
+    def charactersIgnoringModifiers(self): return self.ch
+    def keyCode(self): return self.code
+C = m._mac_key_cmd
+got = [C(K("t", cmd=True)), C(K("t", cmd=True, shift=True)), C(K("w", cmd=True)), C(K("n", cmd=True)), C(K("l", cmd=True)), C(K("r", cmd=True)),
+       C(K("[", cmd=True)), C(K("]", cmd=True)), C(K("{", cmd=True, shift=True)), C(K("}", cmd=True, shift=True)), C(K("\t", 48, ctrl=True)),
+       C(K("\t", 48, ctrl=True, shift=True)), C(K("1", cmd=True)), C(K("9", cmd=True)), C(K("=", cmd=True)), C(K("-", cmd=True)), C(K("0", cmd=True))]
+ok(got == ["newtab", "reopen", "close", "newwin", "addr", "reload", "back", "forward", "prev", "next", "next", "prev", "nth1", "nth9", "zoomin", "zoomout", "zoom0"],
+   "⌘T, ⌘⇧T, ⌘W, ⌘N, ⌘L, ⌘R, ⌘[ ⌘], ⌘⇧[ ⌘⇧], ⌃Tab, ⌃⇧Tab, ⌘1 to ⌘9, ⌘= ⌘- ⌘0 (%s)" % got)
+ok([C(K("t")), C(K("c", cmd=True)), C(K("v", cmd=True)), C(K("t", ctrl=True)), C(K("w", cmd=True, alt=True))] == ["", "", "", "", ""],
+   "typing, copy and paste, and other keys pass on untouched")
+
+print("7. the page's own key script on Windows")
+with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:
+    f.write(m.TAB_KEYS_JS); jsf = f.name
+try:
+    r = subprocess.run(["node", "--check", jsf], capture_output=True, text=True, timeout=30)
+    ok(r.returncode == 0, "it is valid JavaScript")
+except Exception as e:
+    ok(False, "node could not check it: %s" % e)
+finally:
+    os.unlink(jsf)
+ok("newwin" not in m.TAB_KEYS_FROM_PAGE and "reopen" not in m.TAB_KEYS_FROM_PAGE and "close" in m.TAB_KEYS_FROM_PAGE, "it can ask only harmless things")
+
+print("%d passed, %d failed" % (passed, failed)); sys.exit(1 if failed else 0)
