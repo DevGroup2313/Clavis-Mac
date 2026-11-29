@@ -14,12 +14,23 @@ Q.TABS={
     {id:"images",name:["Images","Images"],ico:"🖼",src:["openverse","commons"],layout:"images",n:20},
     {id:"videos",name:["Videos","Vidéos"],ico:"🎬",src:["peertube","archivevideo","commonsvideo"],layout:"videos",n:12},
     {id:"books",name:["Books","Livres"],ico:"📚",src:["openlibrary"]},
-    {id:"places",name:["Places","Lieux"],ico:"📍",src:["osm"],layout:"places",n:8,single:true},
+    {id:"places",name:["Places","Lieux"],ico:"📍",src:["osm","photon"],layout:"places",n:8,single:true},
     {id:"news",name:["News","Actualités"],ico:"📰",src:["gdelt","hn"]},
     {id:"qa",name:["Q&A","Q&R"],ico:"💬",src:["stackexchange"]},
     {id:"code",name:["Code","Code"],ico:"⌨",src:["github"]},
     {id:"dictionary",name:["Dictionary","Dictionnaire"],ico:"🔤",src:["wiktionary"],layout:"dictionary",single:true},
     {id:"archive",name:["Archive","Archives"],ico:"🏛",src:["archive"]},
+    {id:"library",name:["Your library","Votre bibliothèque"],ico:"⌂",src:[],layout:"library"}],
+  /* build 146, her words (29 November 2026): "The current layout's only change should be an added button next to everyday and scholarly buttons
+     for browsing". Browse searches the whole web as Google and DuckDuckGo do (Brave Search and her own SearXNG, with the open indexes beside
+     them), ten at a time, and an address typed in it opens the page itself (src/ui.js UI.submit). */
+  browse:[
+    {id:"all",name:["All","Tout"],ico:"✦",src:["brave","searxng","wikipedia","marginalia"],extras:true,web:true},
+    {id:"web",name:["Web","Web"],ico:"🌐",src:["brave","searxng","marginalia","wikipedia","ddg"],web:true},
+    {id:"images",name:["Images","Images"],ico:"🖼",src:["openverse","commons"],layout:"images",n:20},
+    {id:"videos",name:["Videos","Vidéos"],ico:"🎬",src:["peertube","archivevideo","commonsvideo"],layout:"videos",n:12},
+    {id:"news",name:["News","Actualités"],ico:"📰",src:["gdelt","hn"]},
+    {id:"places",name:["Places","Lieux"],ico:"📍",src:["osm","photon"],layout:"places",n:8,single:true},
     {id:"library",name:["Your library","Votre bibliothèque"],ico:"⌂",src:[],layout:"library"}],
   scholarly:[
     {id:"articles",name:["Articles","Articles"],ico:"📄",src:["openalex","crossref","europepmc","pubmed","doaj","s2"],scholar:true},
@@ -27,7 +38,9 @@ Q.TABS={
     {id:"authors",name:["Authors","Auteurs"],ico:"👤",src:[],layout:"authors"},
     {id:"library",name:["Your library","Votre bibliothèque"],ico:"⌂",src:[],layout:"library",kind:"paper"}]};
 Q.tab=function(mode,id){var l=Q.TABS[mode]||Q.TABS.everyday;for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return l[0];};
-Q.srcOn=function(id){return LV.S.src[id]!==false;};
+Q.srcOn=function(id){if(LV.S.src[id]===false)return false;var s=LV.web.sources[id]||LV.scholar.sources[id];return !(s&&s.ready&&!s.ready());};  /* build 146: a source that needs a key or an address waits for it */
+/* build 146: whether the whole web is connected (Brave Search or her own SearXNG) */
+Q.wholeWeb=function(){return ["brave","searxng"].filter(Q.srcOn);};
 Q.srcName=function(id){var s=LV.web.sources[id]||LV.scholar.sources[id];return s?s.name:id;};
 
 /* ---------- a stream: the batches of one search ---------- */
@@ -75,8 +88,13 @@ function mergeWeb(lists,st){var by={},out=[],words=LV.words(st.q);
     x.score=sc;x.key=k;by[k]=x;out.push(x);});});
   out.forEach(function(x){var t=LV.fold(x.title),n=0;words.forEach(function(w){if(t.indexOf(w)>=0)n++;});x.score+=words.length?(n/words.length)*.04:0;
     if(x.src==="wikipedia"&&words.length&&LV.fold(x.title).replace(/[^\p{L}\p{N}]+/gu," ").trim()===words.join(" "))x.score+=.5;
-    if(LV.S.safe&&/\b(porn|xxx|nsfw)\b/i.test(x.title+" "+x.url))x.score=-1;});
-  out=out.filter(function(x){return x.score>=0;});out.sort(function(a,b){return b.score-a.score;});out.forEach(function(x){st.urls[x.key]=1;});return out;}
+    if(LV.S.safe&&/\b(porn|xxx|nsfw)\b/i.test(x.title+" "+x.url))x.score=-1;
+    /* build 146: a reliable source counts a little more; an ad-like link comes after the rest, or is left out (Display, Search) */
+    var tr=x.vet&&x.vet.trust;x.ad=tr==="ad";if(tr==="high")x.score+=.03;else if(tr==="medium")x.score+=.015;else if(x.ad&&LV.S.adLinks==="hide")x.score=-1;
+    /* build 146: a place whose name is the words asked comes first */
+    if(x.kind==="place"&&words.length&&LV.fold(x.title).replace(/[^\p{L}\p{N}]+/gu," ").trim()===words.join(" "))x.score+=.2;});
+  st.hidden=(st.hidden||0)+out.filter(function(x){return x.score<0&&x.vet&&x.vet.trust==="ad";}).length;
+  out=out.filter(function(x){return x.score>=0;});out.sort(function(a,b){return (a.ad?1:0)-(b.ad?1:0)||b.score-a.score;});out.forEach(function(x){st.urls[x.key]=1;});return out;}
 /* make sure the stream holds what page p shows */
 Q.page=function(st,p,onStep){var per=st.tab.n||LV.perPage(),need=p*per;
   function step(){if(st.items.length>=need)return Promise.resolve(st);if(st.srcs.every(function(s){return st.done[s];}))return Promise.resolve(st);
@@ -97,11 +115,54 @@ Q.imagesFor=function(q){var srcs=["openverse","commons"].filter(Q.srcOn);if(!src
   return ask("everyday",srcs[0],q,{},1,8).then(function(r){return (r.items||[]).slice(0,6);},function(){return [];});};
 
 /* ---------- scholarly authors (OpenAlex) ---------- */
+/* build 146, her words (29 November 2026): "The authors page should have more directories than OpenAlex that can comprehensively confirm search
+   results." Four more directories are asked with OpenAlex, each for the name: ORCID (the researchers' own register of themselves), Semantic
+   Scholar, DBLP (computer science) and Wikidata. An author is CONFIRMED by a directory when an identifier ties them (the same ORCID iD, or a
+   directory's own record of the other's identifier: Wikidata's ORCID, DBLP, Semantic Scholar and OpenAlex numbers, Semantic Scholar's ORCID and
+   DBLP names), and LIKELY when only the name and the institution or the number of works agree; nothing else is claimed. */
+function orcidQ(name){var w=name.trim().split(/\s+/).filter(Boolean);if(w.length<2)return 'family-name:"'+name.trim()+'"';
+  return 'given-names:"'+w.slice(0,-1).join(" ")+'" AND family-name:"'+w[w.length-1]+'"';}
+Q.authorDirs=function(q){var name=String(q||"").trim(),key=LV.cache.key(["authordirs",name]);
+  return LV.cache.get(key).then(function(hit){if(hit&&(Date.now()-hit.at<FRESH||!LV.online()))return hit.data;if(!LV.online())return {orcid:[],s2:[],dblp:[],wd:[],err:{all:"offline"}};
+    var err={};function safe(p,k){return p.catch(function(e){err[k]=String(e&&e.message||e);return [];});}
+    var orcid=safe(LV.fetch("https://pub.orcid.org/v3.0/expanded-search/?q="+encodeURIComponent(orcidQ(name))+"&rows=20",{name:"ORCID",headers:{"Accept":"application/json"}}).then(function(d){
+      return ((d&&d["expanded-result"])||[]).map(function(r){return {id:r["orcid-id"],name:[r["given-names"],r["family-names"]].filter(Boolean).join(" "),inst:(r["institution-name"]||[])[0]||""};});}),"orcid");
+    var s2=safe(LV.fetch("https://api.semanticscholar.org/graph/v1/author/search?query="+encodeURIComponent(name)+"&limit=20&fields=name,affiliations,paperCount,citationCount,hIndex,externalIds,url",{name:"Semantic Scholar"}).then(function(d){
+      return ((d&&d.data)||[]).filter(function(a){return a&&a.authorId&&a.name;}).map(function(a){var x=a.externalIds||{};return {id:String(a.authorId),name:a.name,inst:(a.affiliations||[])[0]||"",works:a.paperCount,cites:a.citationCount,h:a.hIndex,
+        orcid:String(x.ORCID||""),dblp:String((x.DBLP||[])[0]||""),url:a.url||("https://www.semanticscholar.org/author/"+a.authorId)};});}),"s2");
+    var dblp=safe(LV.fetch("https://dblp.org/search/author/api?q="+encodeURIComponent(name)+"&format=json&h=20",{name:"DBLP"}).then(function(d){
+      var hit=(d&&d.result&&d.result.hits&&d.result.hits.hit)||[];return hit.map(function(x){var i=x.info||{},notes=i.notes&&i.notes.note;notes=Array.isArray(notes)?notes:notes?[notes]:[];
+        return {id:String(i.url||""),name:String(i.author||""),inst:(notes.filter(function(n){return n&&n["@type"]==="affiliation";})[0]||{}).text||"",url:String(i.url||"")};}).filter(function(a){return a.name;});}),"dblp");
+    var wd=safe(LV.fetch("https://www.wikidata.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(name+" haswbstatement:P31=Q5")+"&srlimit=10&format=json&origin=*",{name:"Wikidata"}).then(function(d){
+      var ids=((d&&d.query&&d.query.search)||[]).map(function(x){return x.title;}).filter(function(t){return /^Q\d+$/.test(t);});if(!ids.length)return [];
+      return LV.fetch("https://www.wikidata.org/w/api.php?action=wbgetentities&ids="+ids.join("|")+"&props=labels|descriptions|claims&languages=en|fr&format=json&origin=*",{name:"Wikidata"}).then(function(e){var ents=(e&&e.entities)||{};
+        return ids.map(function(id){var en=ents[id]||{},cl=en.claims||{};function v(pp){var c=(cl[pp]||[])[0];var x=c&&c.mainsnak&&c.mainsnak.datavalue?c.mainsnak.datavalue.value:"";return typeof x==="string"?x:"";}
+          var lab=en.labels||{},des=en.descriptions||{};return {id:id,name:(lab.en||lab.fr||{}).value||id,desc:(des.en||des.fr||{}).value||"",orcid:v("P496"),dblp:v("P2456"),s2:v("P4012"),oa:v("P10283"),url:"https://www.wikidata.org/wiki/"+id};});});}),"wd");
+    return Promise.all([orcid,s2,dblp,wd]).then(function(r){var out={orcid:r[0],s2:r[1],dblp:r[2],wd:r[3],err:err};if(Object.keys(err).length<4)LV.cache.put(key,out);return out;});});};
+/* a name in the shape the directories share: folded, its initials and its family name */
+function nm(s){var w=LV.fold(String(s||"")).replace(/\b\d{4}\b/g," ").replace(/[^\p{L}\s-]+/gu," ").split(/[\s-]+/).filter(Boolean);return {w:w,last:w[w.length-1]||"",first:(w[0]||"").charAt(0),full:w.join(" ")};}
+function sameName(a,b){var x=nm(a),y=nm(b);if(!x.last||x.last!==y.last)return false;return x.full===y.full||x.first===y.first;}
+function near(a,b){a=LV.fold(a||"");b=LV.fold(b||"");if(!a||!b)return false;var wa=a.split(/\W+/).filter(function(w){return w.length>3&&!/^(university|universite|universidad|institute|institut|college|school|department|centre|center)$/.test(w);});
+  return wa.some(function(w){return b.indexOf(w)>=0;});}
+/* how far each directory confirms one OpenAlex author: "yes" (an identifier ties them), "likely" (the name and something else agree), or "" */
+Q.confirm=function(a,d){var out={},orc=a.orcid||"",oaid=a.id||"";
+  var w=(d.wd||[]).filter(function(x){return (orc&&x.orcid===orc)||(oaid&&x.oa===oaid);})[0]||(d.wd||[]).filter(function(x){return sameName(x.name,a.name)&&/(research|scien|professor|historian|scholar|chercheu|profess|universit|academ|physic|chemist|biolog|economist|philosoph|mathemat|engineer|writer|author)/i.test(x.desc);})[0];
+  out.wd=w?{s:((orc&&w.orcid===orc)||(oaid&&w.oa===oaid))?"yes":"likely",url:w.url,name:w.name,why:w.desc}:null;
+  var s=(d.s2||[]).filter(function(x){return (orc&&x.orcid===orc)||(w&&w.s2&&x.id===w.s2);})[0]||(d.s2||[]).filter(function(x){return sameName(x.name,a.name)&&(near(x.inst,a.inst)||(x.works&&a.works&&Math.abs(x.works-a.works)<=Math.max(5,a.works*.35)));})[0];
+  out.s2=s?{s:((orc&&s.orcid===orc)||(w&&w.s2&&s.id===w.s2))?"yes":"likely",url:s.url,name:s.name,why:s.inst}:null;
+  var o=(d.orcid||[]).filter(function(x){return orc&&x.id===orc;})[0]||(!orc?(d.orcid||[]).filter(function(x){return sameName(x.name,a.name)&&near(x.inst,a.inst);})[0]:null);
+  out.orcid=o?{s:orc&&o.id===orc?"yes":"likely",url:"https://orcid.org/"+o.id,name:o.name,why:o.inst}:(orc?{s:"yes",url:"https://orcid.org/"+orc,name:a.name,why:T("OpenAlex gives this ORCID iD","OpenAlex donne cet identifiant ORCID","OpenAlex bay idantifyan ORCID sa a")}:null);
+  var dbn=(s&&s.dblp)||(w&&w.dblp)||"";
+  var b=(d.dblp||[]).filter(function(x){return dbn&&(x.name===dbn||x.url.indexOf(dbn)>=0);})[0]||(d.dblp||[]).filter(function(x){return sameName(x.name,a.name)&&near(x.inst,a.inst);})[0];
+  out.dblp=b?{s:dbn&&(b.name===dbn||b.url.indexOf(dbn)>=0)?"yes":"likely",url:b.url,name:b.name,why:b.inst}:null;
+  out.n=["orcid","s2","dblp","wd"].filter(function(k){return out[k]&&out[k].s==="yes";}).length+1;out.likely=["orcid","s2","dblp","wd"].filter(function(k){return out[k]&&out[k].s==="likely";}).length;
+  return out;};
 Q.authors=function(q,page){var key=LV.cache.key(["authors",q,page]);
   return LV.cache.get(key).then(function(hit){if(hit&&(Date.now()-hit.at<FRESH||!LV.online()))return hit.data;
-    return LV.fetch("https://api.openalex.org/authors?search="+encodeURIComponent(q)+"&per-page=10&page="+page+"&select=id,display_name,works_count,cited_by_count,summary_stats,last_known_institutions,topics"+
+    return LV.fetch("https://api.openalex.org/authors?search="+encodeURIComponent(q)+"&per-page=10&page="+page+"&select=id,display_name,orcid,works_count,cited_by_count,summary_stats,last_known_institutions,topics"+
       (LV.S.openalexKey?"&api_key="+encodeURIComponent(LV.S.openalexKey):""),{name:"OpenAlex"}).then(function(d){
       var r={total:d&&d.meta&&d.meta.count,items:((d&&d.results)||[]).map(function(a){return {id:String(a.id).replace(/^https:\/\/openalex\.org\//,""),name:a.display_name,works:a.works_count,cites:a.cited_by_count,
-        h:(a.summary_stats||{}).h_index,inst:((a.last_known_institutions||[])[0]||{}).display_name||"",topics:(a.topics||[]).slice(0,3).map(function(t){return t.display_name;})};})};
+        h:(a.summary_stats||{}).h_index,inst:((a.last_known_institutions||[])[0]||{}).display_name||"",topics:(a.topics||[]).slice(0,3).map(function(t){return t.display_name;}),
+        orcid:String(a.orcid||"").replace(/^https?:\/\/orcid\.org\//,"")};})};
       LV.cache.put(key,r);return r;},function(e){if(hit)return hit.data;throw e;});});};
 })();

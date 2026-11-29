@@ -71,7 +71,10 @@ LV.trunc=function(s,n){s=String(s||"").replace(/\s+/g," ").trim();return s.lengt
 LV.host=function(u){try{return new URL(u).hostname.replace(/^www\./,"");}catch(e){return "";}};
 /* the tracking bits some links carry are taken off before a link is shown or kept */
 LV.cleanUrl=function(u){try{var x=new URL(u);if(!/^https?:$/.test(x.protocol))return "";
-  ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","utm_id","fbclid","gclid","dclid","msclkid","mc_cid","mc_eid","igshid","ref_src","_hsenc","_hsmi","yclid","spm"].forEach(function(k){x.searchParams.delete(k);});
+  ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","utm_id","fbclid","gclid","dclid","msclkid","mc_cid","mc_eid","igshid","ref_src","_hsenc","_hsmi","yclid","spm",
+   /* build 146: the trackers and affiliate marks of the shops' and ad networks' links, taken off before a page is opened or kept */
+   "gbraid","wbraid","twclid","ttclid","li_fat_id","irclickid","clickid","click_id","cjevent","sscid","awc","ranMID","ranEAID","ranSiteID","_branch_match_id","mkt_tok","oly_enc_id","oly_anon_id","vero_id","__hstc","__hssc","__hsfp","s_cid","epik","rb_clickid","affid","aff_id","affiliate_id"].forEach(function(k){x.searchParams.delete(k);});
+  if(/(^|\.)amazon\.[a-z.]+$/.test(x.hostname)){["tag","linkCode","linkId","ascsubtag","creative","creativeASIN","camp","ref_"].forEach(function(k){x.searchParams.delete(k);});}
   return x.toString();}catch(e){return "";}};
 LV.safeUrl=function(u){u=String(u||"").trim();if(/^\/\//.test(u))u="https:"+u;return /^https?:\/\//i.test(u)?LV.cleanUrl(u):"";};
 LV.debounce=function(f,ms){var t=0;return function(){var a=arguments,s=this;clearTimeout(t);t=setTimeout(function(){f.apply(s,a);},ms);};};
@@ -144,10 +147,10 @@ LV.DEFAULTS={libLink:"",libLinkUrl:"",libLinkName:"",lang:(function(l){l=(l||"en
   links:"plain",snippets:"full",thumbs:true,calmResults:false,perPage:10,ruler:false,
   pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",seal:"instrument",tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,bar:"simple",
   wikiLang:"auto",safe:true,seSite:"stackoverflow",marginaliaKey:"",openalexKey:"",mailto:"",
-  ipFrom:"auto",ipTo:"",ipRecent:[],suggestWeb:"off",offlineOnly:false,
+  ipFrom:"auto",ipTo:"",ipRecent:[],suggestWeb:"off",offlineOnly:false,braveKey:"",searxUrl:"",adLinks:"down",
   tabs:["all","web","images","videos","books","places"],
   src:{marginalia:true,wikipedia:true,ddg:true,wikidata:true,openlibrary:true,archive:true,stackexchange:true,hn:true,github:true,commons:true,openverse:true,osm:true,gdelt:true,wiktionary:true,
-    openalex:true,crossref:true,europepmc:true,pubmed:true,doaj:true,s2:true,peertube:true,archivevideo:true,commonsvideo:true}};
+    openalex:true,crossref:true,europepmc:true,pubmed:true,doaj:true,s2:true,peertube:true,archivevideo:true,commonsvideo:true,brave:true,searxng:true,photon:true}};
 LV.S=(function(){var s={};try{s=JSON.parse(localStorage.getItem(SKEY)||"{}")||{};}catch(e){}
   var o=JSON.parse(JSON.stringify(LV.DEFAULTS));for(var k in s)if(k in o){if(k==="src"&&s.src&&typeof s.src==="object"){for(var j in s.src)if(j in o.src)o.src[j]=!!s.src[j];}else o[k]=s[k];}
   /* build 143: the Videos tab joins a row of tabs left as it was built */

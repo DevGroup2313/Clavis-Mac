@@ -30,10 +30,12 @@
 "en": " and ",
 "fr": " et ",
 "where": [
-"ui.js"
+"ui.js",
+"ui2.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": " ak "
 },
 {
 "en": " and others",
@@ -186,6 +188,15 @@
 ],
 "kind": "line",
 "ht": " sou "
+},
+{
+"en": " of 5 directories",
+"fr": " annuaires sur 5",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": " anyè sou 5"
 },
 {
 "en": " of about ",
@@ -446,6 +457,15 @@
 "ht": "Yon pati ki pote pa louvri: "
 },
 {
+"en": "a coupon, cashback or price-comparison site",
+"fr": "un site de coupons, de remises ou de comparaison de prix",
+"where": [
+"web.js"
+],
+"kind": "line",
+"ht": "yon sit koupon, ranbousman oswa konparezon pri"
+},
+{
 "en": "a DOI or an ISBN is looked up on the internet, and Clavis is offline or set to stay offline",
 "fr": "un DOI ou un ISBN se cherche sur internet, et Clavis est hors ligne ou réglé pour le rester",
 "where": [
@@ -516,6 +536,15 @@
 ],
 "kind": "line",
 "ht": "Yon kle pou sa w ap chèche"
+},
+{
+"en": "A link that pays the page that sent you, an ad or affiliate network’s address, a coupon or deal site, or a result that says it is sponsored is labelled with its reason and comes after the others; or it is left out, and the results say how many.",
+"fr": "Un lien qui paie la page qui vous envoie, l’adresse d’un réseau publicitaire ou d’affiliation, un site de coupons ou de bonnes affaires, ou un résultat qui se dit sponsorisé est signalé avec sa raison et vient après les autres ; ou il est écarté, et les résultats disent combien.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Yon lyen ki peye paj ki voye w la, adrès yon rezo piblisite oswa afilyasyon, yon sit koupon oswa bon afè, oswa yon rezilta ki di se yon reklam, yo make l ak rezon an e li vini apre lòt yo; oswa yo retire l, e rezilta yo di konbyen."
 },
 {
 "en": "A long stretch of honest focus. Stand, roll the shoulders, and let the spine remember it is not furniture.",
@@ -634,6 +663,15 @@
 ],
 "kind": "line",
 "ht": "Yon paj louvri nan yon fichye deja pote tout anndan l; rezèv la se pou sitwèb la ak aplikasyon yo."
+},
+{
+"en": "a paid or affiliate click",
+"fr": "un clic payé ou d’affiliation",
+"where": [
+"web.js"
+],
+"kind": "line",
+"ht": "yon klik peye oswa afilyasyon"
 },
 {
 "en": "A paper",
@@ -779,6 +817,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "a shop link that pays the page that sent you",
+"fr": "un lien de boutique qui paie la page qui vous envoie",
+"where": [
+"web.js"
+],
+"kind": "line",
+"ht": "yon lyen magazen ki peye paj ki voye w la"
 },
 {
 "en": "A short walk through Clavis",
@@ -944,6 +991,33 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Ad-like",
+"fr": "Publicitaire",
+"where": [
+"web.js"
+],
+"kind": "line",
+"ht": "Piblisite"
+},
+{
+"en": "Ad-like links",
+"fr": "Liens publicitaires",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Lyen piblisite"
+},
+{
+"en": "ad-like links left out",
+"fr": "liens publicitaires écartés",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "lyen piblisite retire"
 },
 {
 "en": "Add a date for advice on when to fly",
@@ -1135,6 +1209,15 @@
 "bare": true
 },
 {
+"en": "all",
+"fr": "tous",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "tout"
+},
+{
 "en": "All changes kept",
 "fr": "Tout est gardé",
 "where": [
@@ -1206,6 +1289,15 @@
 "ht": "Ak Wikipedya tou"
 },
 {
+"en": "Also in other directories",
+"fr": "Aussi dans d’autres annuaires",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Tou nan lòt anyè"
+},
+{
 "en": "Also Wikipedia",
 "fr": "Aussi Wikipédia",
 "where": [
@@ -1231,6 +1323,15 @@
 ],
 "kind": "line",
 "ht": "Toujou parèt"
+},
+{
+"en": "an ad or affiliate network’s link",
+"fr": "un lien de réseau publicitaire ou d’affiliation",
+"where": [
+"web.js"
+],
+"kind": "line",
+"ht": "yon lyen rezo piblisite oswa afilyasyon"
 },
 {
 "en": "an answer was accepted",
@@ -1277,6 +1378,24 @@
 ],
 "kind": "line",
 "ht": "inèdtan"
+},
+{
+"en": "An identifier ties this record to the author",
+"fr": "Un identifiant lie cette fiche à l’auteur",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Yon idantifyan mare fich sa a ak otè a"
+},
+{
+"en": "An independent index of the whole web, billions of pages, asked with your own key (Display, Search). Ten results at a time; no AI is used on them here.",
+"fr": "Un index indépendant de tout le web, des milliards de pages, interrogé avec votre propre clé (Affichage, Recherche). Dix résultats à la fois ; aucune IA ne les touche ici.",
+"where": [
+"web.js"
+],
+"kind": "table",
+"bare": true
 },
 {
 "en": "An independent, non-commercial index of the open web, without ads and without AI. Its shared key is busy; a free key of your own (by e-mail) makes it steady.",
@@ -1828,6 +1947,15 @@
 "ht": "pi ba pase "
 },
 {
+"en": "Best match",
+"fr": "Meilleure correspondance",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Pi bon koresponn"
+},
+{
 "en": "Blink, look far, breathe once slowly. The screen has no claim on the horizon.",
 "fr": "Clignez des yeux, regardez au loin, respirez une fois lentement. L’écran n’a aucun droit sur l’horizon.",
 "where": [
@@ -1920,6 +2048,15 @@
 "bare": true
 },
 {
+"en": "Brave Search key",
+"fr": "Clé Brave Search",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Kle Brave Search"
+},
+{
 "en": "Breathe in as the circle grows, and out as it shrinks. Stay as long as you like.",
 "fr": "Inspirez quand le cercle grandit, expirez quand il rétrécit. Restez aussi longtemps que vous le voulez.",
 "where": [
@@ -1969,6 +2106,33 @@
 ],
 "kind": "line",
 "ht": "Remete dosye Akèy “"
+},
+{
+"en": "Browse",
+"fr": "Naviguer",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Navige"
+},
+{
+"en": "Browse searches the whole web ten results at a time, as Google and DuckDuckGo do, with Brave Search (an independent index of billions of pages, with your own key from Brave) and your own SearXNG (on your Mac mini, it asks Google, Bing, DuckDuckGo and others for you), one or both. The key stays in Clavis’s settings, sealed when Clavis is protected; in the Mac and Windows apps Clavis asks them itself, since neither answers a page directly. SearXNG must have its JSON form turned on.",
+"fr": "Naviguer cherche dans tout le web dix résultats à la fois, comme Google et DuckDuckGo, avec Brave Search (un index indépendant de milliards de pages, avec votre propre clé de Brave) et votre propre SearXNG (sur votre Mac mini, il interroge Google, Bing, DuckDuckGo et d’autres pour vous), l’un ou les deux. La clé reste dans les réglages de Clavis, scellée quand Clavis est protégé ; dans les apps pour Mac et Windows, Clavis les interroge lui-même, car aucun ne répond directement à une page. Le format JSON de SearXNG doit être activé.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Navige chèche nan tout entènèt la dis rezilta alafwa, jan Google ak DuckDuckGo fè l, ak Brave Search (yon endèks endepandan plizyè milya paj, ak pwòp kle Brave ba ou) ak pwòp SearXNG pa w (sou Mac mini ou, li mande Google, Bing, DuckDuckGo ak lòt pou ou), youn oswa tou de. Kle a rete nan reglaj Clavis, sele lè Clavis pwoteje; nan aplikasyon Mac ak Windows yo, Clavis mande yo li menm, paske okenn pa reponn yon paj dirèkteman. Fòma JSON SearXNG la dwe aktive."
+},
+{
+"en": "Browse: the whole web, ten results at a time, or type an address to open the page",
+"fr": "Naviguer : tout le web, dix résultats à la fois, ou tapez une adresse pour ouvrir la page",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Navige: tout entènèt la, dis rezilta alafwa, oswa tape yon adrès pou louvri paj la"
 },
 {
 "en": "browser safari edge chrome pages links window",
@@ -3161,6 +3325,24 @@
 "bare": true
 },
 {
+"en": "Confirmed in ",
+"fr": "Confirmé dans ",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Konfime nan "
+},
+{
+"en": "Connected: ",
+"fr": "Connecté : ",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Konekte: "
+},
+{
 "en": "Connection",
 "fr": "Connexion",
 "where": [
@@ -3168,6 +3350,15 @@
 ],
 "kind": "line",
 "ht": "Koneksyon"
+},
+{
+"en": "Connect…",
+"fr": "Connecter…",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Konekte…"
 },
 {
 "en": "Contents",
@@ -3559,8 +3750,9 @@
 },
 {
 "en": "Did not answer: ",
-"fr": "N’a pas répondu : ",
+"fr": "N’ont pas répondu : ",
 "where": [
+"ui.js",
 "studio.js"
 ],
 "kind": "line",
@@ -3838,6 +4030,15 @@
 ],
 "kind": "line",
 "ht": "solèy kouche"
+},
+{
+"en": "Each author is checked in five directories: OpenAlex, ORCID, Semantic Scholar, DBLP and Wikidata.",
+"fr": "Chaque auteur est vérifié dans cinq annuaires : OpenAlex, ORCID, Semantic Scholar, DBLP et Wikidata.",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Yo tcheke chak otè nan senk anyè: OpenAlex, ORCID, Semantic Scholar, DBLP ak Wikidata."
 },
 {
 "en": "Each is asked only when you search, for its own part of the answer. A check asks each one once, with the word astrolabe, and sends nothing about you.",
@@ -4824,6 +5025,15 @@
 "bare": true
 },
 {
+"en": "For results on the scale of Google and DuckDuckGo, connect Brave Search (your own key) or your own SearXNG; until then Browse asks the open indexes below.",
+"fr": "Pour des résultats à l’échelle de Google et de DuckDuckGo, connectez Brave Search (votre propre clé) ou votre propre SearXNG ; d’ici là, Naviguer interroge les index ouverts ci-dessous.",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Pou rezilta menm gwosè ak Google ak DuckDuckGo, konekte Brave Search (pwòp kle pa w) oswa pwòp SearXNG pa w; jiskaske sa fèt, Navige mande endèks ouvè ki anba yo."
+},
+{
 "en": "For the days when a full page is too much.",
 "fr": "Pour les jours où une page pleine est de trop.",
 "where": [
@@ -5064,6 +5274,15 @@
 ],
 "kind": "line",
 "ht": "Georgia (ak seri)"
+},
+{
+"en": "Get a Brave Search key",
+"fr": "Obtenir une clé Brave Search",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Jwenn yon kle Brave Search"
 },
 {
 "en": "Gilt",
@@ -5772,6 +5991,15 @@
 "ht": "Li mache."
 },
 {
+"en": "it says it is sponsored",
+"fr": "il se dit sponsorisé",
+"where": [
+"web.js"
+],
+"kind": "line",
+"ht": "li di se yon reklam"
+},
+{
 "en": "It stopped: ",
 "fr": "Il s’est arrêté : ",
 "where": [
@@ -6312,6 +6540,15 @@
 "bare": true
 },
 {
+"en": "Labelled and moved down",
+"fr": "Signalés et placés après",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Make epi mete anba"
+},
+{
 "en": "Language",
 "fr": "Langue",
 "where": [
@@ -6468,6 +6705,15 @@
 "ht": "Depa wikenn · lendi rive mèkredi anviwon 13% mwens"
 },
 {
+"en": "Left out",
+"fr": "Écartés",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Retire"
+},
+{
 "en": "less than an hour",
 "fr": "moins d’une heure",
 "where": [
@@ -6545,6 +6791,15 @@
 ],
 "kind": "line",
 "ht": "tankou "
+},
+{
+"en": "likely",
+"fr": "probable",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "pwobab"
 },
 {
 "en": "Line spacing",
@@ -7521,6 +7776,24 @@
 "ht": "Poko tcheke"
 },
 {
+"en": "Not connected (Display, Search)",
+"fr": "Non connectée (Affichage, Recherche)",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Pa konekte (Afichaj, Rechèch)"
+},
+{
+"en": "Not connected yet: Browse asks the open indexes.",
+"fr": "Pas encore connecté : Naviguer interroge les index ouverts.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Poko konekte: Navige mande endèks ouvè yo."
+},
+{
 "en": "Not found",
 "fr": "Introuvable",
 "where": [
@@ -7528,6 +7801,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Not found there",
+"fr": "Introuvable là",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Pa jwenn la"
 },
 {
 "en": "Not here",
@@ -8466,6 +8748,15 @@
 "bare": true
 },
 {
+"en": "OpenAlex gives this ORCID iD",
+"fr": "OpenAlex donne cet identifiant ORCID",
+"where": [
+"search.js"
+],
+"kind": "line",
+"ht": "OpenAlex bay idantifyan ORCID sa a"
+},
+{
 "en": "OpenAlex key (free at openalex.org)",
 "fr": "Clé OpenAlex (gratuite sur openalex.org)",
 "where": [
@@ -8564,6 +8855,15 @@
 "ui.js"
 ],
 "kind": "line",
+"bare": true
+},
+{
+"en": "OpenStreetMap searched by Photon (Komoot): it forgives a misspelt name and ranks places by how known they are; it stands beside Nominatim on Places.",
+"fr": "OpenStreetMap cherché par Photon (Komoot) : il pardonne un nom mal écrit et classe les lieux selon leur notoriété ; il se tient près de Nominatim dans Lieux.",
+"where": [
+"web.js"
+],
+"kind": "table",
 "bare": true
 },
 {
@@ -9849,10 +10149,12 @@
 "en": "results",
 "fr": "résultats",
 "where": [
-"ui.js"
+"ui.js",
+"ui2.js"
 ],
 "kind": "word",
-"bare": true
+"bare": true,
+"ht": "rezilta"
 },
 {
 "en": "Results to a page",
@@ -10516,6 +10818,15 @@
 "ht": "Chèche sou entènèt, oswa nan sa ou kenbe…"
 },
 {
+"en": "Search the whole web, or type an address…",
+"fr": "Cherchez dans tout le web, ou tapez une adresse…",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Chèche nan tout entènèt la, oswa tape yon adrès…"
+},
+{
 "en": "searched before",
 "fr": "déjà cherché",
 "where": [
@@ -10758,6 +11069,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "shopping words in its title or summary",
+"fr": "des mots de vente dans son titre ou son résumé",
+"where": [
+"web.js"
+],
+"kind": "line",
+"ht": "mo pou vann nan tit li oswa rezime li"
 },
 {
 "en": "Short break",
@@ -11610,6 +11930,15 @@
 "ht": "Dis minit ankò, epi mande m ankò"
 },
 {
+"en": "Test",
+"fr": "Tester",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Teste"
+},
+{
 "en": "Text size",
 "fr": "Taille du texte",
 "where": [
@@ -11662,6 +11991,15 @@
 ],
 "kind": "line",
 "ht": "Adrès la dwe kòmanse ak https://"
+},
+{
+"en": "The address of your SearXNG",
+"fr": "L’adresse de votre SearXNG",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Adrès SearXNG ou"
 },
 {
 "en": "The airlines that call either end of your trip home. Booking with the airline itself keeps changes, refunds and help in one place.",
@@ -12231,6 +12569,15 @@
 "ht": "Mikwofòn nan, pou Scriba"
 },
 {
+"en": "The name and the institution or the works agree",
+"fr": "Le nom et l’institution ou les travaux concordent",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Non an ak enstitisyon an oswa travay yo dakò"
+},
+{
 "en": "The network",
 "fr": "Le réseau",
 "where": [
@@ -12727,6 +13074,15 @@
 ],
 "kind": "line",
 "ht": "Tout atelye a"
+},
+{
+"en": "The whole web",
+"fr": "Tout le web",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Tout entènèt la"
 },
 {
 "en": "The whole, on a gauge",
@@ -14759,6 +15115,15 @@
 "ht": "Ou merite yon poz. Mache rive bò yon fenèt epi tounen; panse yo mache pi byen lè janm yo ap mache."
 },
 {
+"en": "Your Brave Search key",
+"fr": "Votre clé Brave Search",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Kle Brave Search ou"
+},
+{
 "en": "Your Clavis",
 "fr": "Votre Clavis",
 "where": [
@@ -14969,6 +15334,15 @@
 ],
 "kind": "line",
 "ht": "Pwòp rechèch ou ak bibliyotèk ou toujou sijere. Ak Wikipedya, chak lèt ou tape voye bay Wikipedya tou, pou l sijere atik li yo."
+},
+{
+"en": "Your own SearXNG (Display, Search): it asks Google, Bing, DuckDuckGo and others for you and joins their answers. Ten or so at a time.",
+"fr": "Votre propre SearXNG (Affichage, Recherche) : il interroge Google, Bing, DuckDuckGo et d’autres pour vous et réunit leurs réponses. Environ dix à la fois.",
+"where": [
+"web.js"
+],
+"kind": "table",
+"bare": true
 },
 {
 "en": "Your page",

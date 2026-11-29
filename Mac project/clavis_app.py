@@ -668,6 +668,74 @@ def system_dark():
     return None
 
 
+# build 146, her words (29 November 2026): "I want the search bar to complete searches on a similar scale to duckduckgo and google, loading search
+# results 10 at a time". Brave Search (with her own key) and her own SearXNG do not answer a page's own request (no CORS), so the app asks them
+# for Clavis's page. Only those two: Brave's search API over https, and a SearXNG search in its JSON form (her own, often on her home network);
+# nothing else goes through here, only GET, at most 3 MB, in 15 seconds. The key travels only to Brave.
+WEB_GET_MAX = 3 * 1024 * 1024
+
+
+def _ssl_context():
+    """Certificates for https: certifi's when the app carries it, else the Mac's own list (/etc/ssl/cert.pem), else Python's default (the
+    Windows store)."""
+    import ssl
+    files = []
+    try:
+        import certifi
+        files.append(certifi.where())
+    except Exception:
+        pass
+    files += ["/etc/ssl/cert.pem", "/private/etc/ssl/cert.pem"]
+    for f in files:
+        if f and os.path.isfile(f):
+            try:
+                return ssl.create_default_context(cafile=f)
+            except Exception:
+                pass
+    return ssl.create_default_context()
+
+
+def web_allowed(url):
+    """Whether web_get may ask this address: Brave's search API (https), or a SearXNG search in its JSON form."""
+    import urllib.parse
+    try:
+        u = urllib.parse.urlsplit(str(url or ""))
+    except Exception:
+        return False
+    if u.scheme not in ("https", "http") or not u.hostname or u.username or u.password:
+        return False
+    if u.scheme == "https" and u.hostname == "api.search.brave.com" and u.path.startswith("/res/v1/"):
+        return True
+    q = urllib.parse.parse_qs(u.query)
+    return u.path.rstrip("/").endswith("/search") and q.get("format") == ["json"]
+
+
+def web_get(url, headers=None):
+    import urllib.error
+    import urllib.request
+    url = str(url or "")
+    if len(url) > 4096 or not web_allowed(url):
+        return {"status": 0, "error": "not allowed"}
+    h = {"Accept": "application/json", "User-Agent": "Clavis/146 (The Offline Project)"}
+    for k, v in (headers or {}).items():
+        if k in ("X-Subscription-Token", "Accept-Language", "Accept") and isinstance(v, str) and len(v) < 400 and "\n" not in v and "\r" not in v:
+            h[k] = v
+    if "X-Subscription-Token" in h and "api.search.brave.com" not in url.split("/")[2]:
+        del h["X-Subscription-Token"]  # the key goes to Brave alone
+    try:
+        req = urllib.request.Request(url, headers=h, method="GET")
+        ctx = _ssl_context() if url.startswith("https://") else None
+        with urllib.request.urlopen(req, timeout=15, context=ctx) as r:
+            data = r.read(WEB_GET_MAX + 1)
+            if len(data) > WEB_GET_MAX:
+                return {"status": 0, "error": "too large"}
+            return {"status": int(r.status), "text": data.decode("utf-8", "replace")}
+    except urllib.error.HTTPError as e:
+        return {"status": int(e.code), "error": str(e.reason)[:200]}
+    except Exception as e:
+        return {"status": 0, "error": str(e)[:200]}
+
+
 class Api:
     """What the page may ask of the app (window.pywebview.api)."""
 
@@ -697,7 +765,11 @@ class Api:
         return write_clipboard(text)
 
     def app_info(self):
-        return {"app": "Clavis", "build": "145", "shell": "desktop", "platform": sys.platform}
+        return {"app": "Clavis", "build": "146", "shell": "desktop", "platform": sys.platform}
+
+    def web_get(self, url, headers=None):
+        """build 146: Brave Search and her SearXNG, asked for the page (web_get, above); nothing else."""
+        return web_get(url, headers if isinstance(headers, dict) else {})
 
     def system_dark(self):
         """Whether the computer is set to dark, for Display's Auto (build 112: her words, "The app still does not read match my

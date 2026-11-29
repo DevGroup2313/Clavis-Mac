@@ -758,6 +758,55 @@ STATE
   same two Studio checks fail on build 144's page opened from its file; the browser's expects the address 127.0.0.1); run them served.
   NEXT: the deeper pass I asked for (the search engine and browser further, security, AuDHD and scholarly needs), in verified builds; a
   strict Content Security Policy for the page (connect-src to the sources it asks), proposed as its own build since it touches every room.
+- Build 146 (29 November), my words (29 November): "The search bar is limited to a small set amount of websites instead of searching as
+  other search engines would such as duckduckgo and google. I want the search bar to complete searches on a similar scale to duckduckgo and
+  google, loading search results 10 at a time to not overload the engine"; "Add autoscroll to the sticky notes"; "the refinement of discerning
+  between ad like links and reliable results"; "The current layout's only change should be an added button next to everyday and scholarly
+  buttons for browsing"; "The authors page should have more directories than OpenAlex that can comprehensively confirm serch results";
+  "Refine the places page to improve the accuracy of the locations found. while keeping the size of the places page small." Asked, I chose
+  both for the whole web (Brave Search with my own key, and my own SearXNG), native tabs (build 147) and both for Clavis Cloud (build 148).
+  - BROWSE (src/ui.js, src/search.js): a third key beside Everyday and Scholarly (Browse, Naviguer, Navige), the layout otherwise as it was.
+    Its tabs: All, Web, Images, Videos, News, Places, Library. An address typed in the box (a host, a host and path, or http and https)
+    opens the page itself rather than a search.
+  - THE WHOLE WEB (src/web.js, src/ui2.js, src/status.js): two connectors in Display, Search, "The whole web": BRAVE SEARCH (an independent
+    index of the web; my own key from https://brave.com/search/api/, kept on this device and sent only to Brave) and MY OWN SEARXNG (its
+    address; it asks Google, Bing, DuckDuckGo and others and joins their answers). Each is asked ten results at a time; "More results" asks
+    the next ten (Brave gives ten pages at most). A test key asks each once and says what it found. Until one is connected, Browse says so
+    plainly and asks the open indexes as before. Neither lets a web page read its answers, so the desktop apps ask them through their bridge
+    (platforms/desktop/app.py, web_get): only Brave's /res/v1/ over https, or a SearXNG address ending /search with format=json; never an
+    address with a name and password in it; a short list of headers, the key only to Brave; 3 MB and 15 seconds at most; the certificates
+    checked (certifi when the app carries it, else the Mac's own list). Each question the bridge sends is in the Status panel's Privacy
+    ledger. The sources' list in the Status panel now has Brave Search, SearXNG, ORCID, DBLP and Photon ("Not connected" until set).
+  - AD-LIKE LINKS (src/web.js, src/search.js, src/core.js): a web or news result is marked "Ad-like" with its reason when its link goes
+    through an ad or affiliate network (or a search engine's ad click), is a shop link carrying an affiliate tag, carries a paid or
+    affiliate click mark in its address, leads to a coupon, cashback or price-comparison site, says it is sponsored, or uses shopping words
+    ("promo code", "buy now", "% off"). By default it moves to the foot of the page with its badge; Display, Search, "Ad-like links" can
+    leave them out instead, and the line under the results counts them ("ad-like links left out"). Hosts Clavis already judges reliable rise
+    a little in the merge (a government or a scholarly publisher most; a university, a dictionary or a library a little less). More
+    tracking marks are cut from every address the page opens, Amazon's tag and linkCode among them.
+  - THE NOTES FOLLOW THE PEN (src/schedae.js): as I type, a sticky note keeps the caret in view (at the end, it follows to the foot), its
+    height fits the window (it ends 14 px above the window's foot, and is never under 120 px) and refits when the window changes or the note is moved; a
+    soft fade at its foot says there is more below.
+  - AUTHORS IN FIVE DIRECTORIES (src/search.js, src/ui.js): OpenAlex, ORCID, Semantic Scholar, DBLP and Wikidata. Each author found is
+    checked in the other four: a shared identifier confirms (the same ORCID iD, or the id Wikidata or Semantic Scholar gives for another
+    directory); the same name with a near institution, a like count of works, or a scholar's description in Wikidata is "likely". Each
+    result shows its chips (confirmed, likely or not found, directory by directory), and "Also in other directories" lists up to five people
+    Semantic Scholar holds that OpenAlex's first page did not give. Wikidata links the directories only where its volunteers have filled
+    those properties, so many scholars will show "likely" rather than "confirmed".
+  - PLACES (src/web.js, src/search.js, src/ui.js): Nominatim asked with the address's parts, the names and duplicates folded, and Photon
+    (Komoot's search on OpenStreetMap, forgiving of spelling) beside it; their answers joined by OpenStreetMap's own record; an exact name
+    first, then by rank and how well known; the best match marked, each with its country's code. The map is smaller (260 px, from 340).
+  Tests (the page opened from its file): t_browse 39/39 (new: the Browse key and its tabs; an address opens the page; Brave asked ten at a
+  time with my key, the next ten on request; SearXNG joined with Brave, one page once; the bridge used when there is one; the ad-like
+  results labelled with their reason and moved down, or left out and counted; the notes following the pen and fitting the window; five
+  directories for an author; Places from both, the best match first, the page small; French and Kreyòl), t_web_get.py 11/11 (new: the
+  addresses the bridge allows and refuses, the key only to Brave, no other header, 15 seconds), t_status 54/54, t_lock 42/42, t_smoke 191/191, t_gap 19/19,
+  t_menu 22/22, t_facts 45/45, t_nav 13/13, t_schedae 25/25, t_scholar 22/22, t_fontes 17/17, t_desk 29/29, t_interpres 77/77, t_auto 15/15,
+  t_lang all passed. The answers of Brave, SearXNG, Photon and the directories are stood in for in the tests; on my Mac, a real key and a
+  real SearXNG are the check.
+  NEXT: build 147, native tabs in the Mac and Windows apps (a result opens in a tab of the same window, with the offer of a new window; the
+  header bar and the side buttons in every tab and window); build 148, Clavis Cloud (my Mac minis and a cloud-drive folder), sealed end to
+  end in build 145's backup format.
 - STOPPED BY ME (28 November), my words: "Stop this, looks absolutely horrible." This was a preview only (never built or pushed): Carpe
   Diem's Author Studio restyled toward Clavis's studio (a nib mark, a flat rail with line icons, capsule keys, an eyebrow over a serif
   title, white step cards). Do not take up the Author Studios' makeover for Carpe Diem or Ingenium again, in this design or another,

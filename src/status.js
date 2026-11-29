@@ -48,6 +48,9 @@ function soon(){if(dirty)return;dirty=setTimeout(function(){dirty=0;if(CUR==="pr
 (function(){try{var po=new PerformanceObserver(function(list){list.getEntries().forEach(function(en){var t=en.initiatorType;if(t==="fetch"||t==="xmlhttprequest"||t==="beacon")return;
     var host=cross(en.name);if(!host)return;var k=LED.pics[host]||(LED.pics[host]={n:0,last:0});k.n++;k.last=Date.now();});soon();});
   po.observe({type:"resource",buffered:true});}catch(e){}})();
+/* build 146: what the Mac and Windows apps ask for the page (Brave Search, her SearXNG) goes round window.fetch, so it is noted here */
+function note(host,name,what,msT){if(!host)return;if(name)NAMES[host]=name;var e=LED.asks[host]||(LED.asks[host]={n:0,fail:0,last:0,ms:0});
+  if(what==="ask"){e.n++;e.last=Date.now();}else{if(what==="fail")e.fail++;if(msT)e.ms+=msT;}soon();}
 function ledger(){var asks=Object.keys(LED.asks).map(function(k){var e=LED.asks[k];return {host:k,name:NAMES[k]||k,n:e.n,fail:e.fail,last:e.last,ms:e.n?Math.round(e.ms/Math.max(1,e.n-e.fail||1)):0};}).sort(function(a,b){return b.n-a.n||b.last-a.last;}),
   pics=Object.keys(LED.pics).map(function(k){return {host:k,n:LED.pics[k].n,last:LED.pics[k].last};}).sort(function(a,b){return b.n-a.n;});
   var n=0,p=0;asks.forEach(function(a){n+=a.n;});pics.forEach(function(a){p+=a.n;});return {asks:asks,pics:pics,n:n,p:p,since:LED.since};}
@@ -78,6 +81,9 @@ function SOURCES(){var y=new Date().getFullYear();return [
   ["web","marginalia","Marginalia","marginalia","https://api2.marginalia-search.com/search?query=astrolabe&count=1&dc=2",function(){return {"API-Key":LV.S.marginaliaKey||"public"};}],
   ["web","stackexchange","Stack Exchange","stackexchange","https://api.stackexchange.com/2.3/search?order=desc&sort=relevance&intitle=astrolabe&site=stackoverflow&pagesize=1"],
   ["web","github","GitHub","github","https://api.github.com/search/repositories?q=astrolabe&per_page=1"],
+  /* build 146: the whole web, when she has connected it (Display, Search); asked through the app, as a search asks them */
+  ["web","brave","Brave Search","brave","run"],
+  ["web","searxng","SearXNG","searxng","run"],
   ["know","wikidata","Wikidata","wikidata","https://www.wikidata.org/w/api.php?action=wbsearchentities&search=astrolabe&language=en&limit=1&format=json&origin=*"],
   ["know","wiktionary","Wiktionary","wiktionary","https://en.wiktionary.org/api/rest_v1/page/definition/astrolabe"],
   ["know","openlibrary","Open Library","openlibrary","https://openlibrary.org/search.json?q=astrolabe&limit=1&fields=key"],
@@ -87,6 +93,9 @@ function SOURCES(){var y=new Date().getFullYear();return [
   ["sch","europepmc","Europe PMC","europepmc","https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=astrolabe&format=json&pageSize=1"],
   ["sch","pubmed","PubMed","pubmed","https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=1&term=astrolabe"],
   ["sch","doaj","DOAJ","doaj","https://doaj.org/api/search/articles/astrolabe?pageSize=1"],
+  /* build 146: the directories that confirm an author, beside OpenAlex and Semantic Scholar */
+  ["sch","orcid","ORCID",null,"https://pub.orcid.org/v3.0/expanded-search/?q=family-name%3Aastrolabe&rows=1",function(){return {"Accept":"application/json"};}],
+  ["sch","dblp","DBLP",null,"https://dblp.org/search/author/api?q=astrolabe&format=json&h=1"],
   ["news","gdelt","GDELT","gdelt","https://api.gdeltproject.org/api/v2/doc/doc?query=astrolabe&mode=artlist&maxrecords=1&format=json"],
   ["news","hn","Hacker News","hn","https://hn.algolia.com/api/v1/search?query=astrolabe&hitsPerPage=1"],
   ["media","commons","Wikimedia Commons","commons","https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=astrolabe&srnamespace=6&srlimit=1&format=json&origin=*"],
@@ -94,6 +103,7 @@ function SOURCES(){var y=new Date().getFullYear();return [
   ["media","archive","Internet Archive","archive","https://archive.org/advancedsearch.php?q=astrolabe&fl[]=identifier&rows=1&output=json"],
   ["media","peertube","PeerTube (SepiaSearch)","peertube","https://sepiasearch.org/api/v1/search/videos?search=astrolabe&count=1"],
   ["place","osm","OpenStreetMap","osm","https://nominatim.openstreetmap.org/search?q=Paris&format=json&limit=1"],
+  ["place","photon","Photon","photon","https://photon.komoot.io/api/?q=Paris&limit=1"],
   ["place","osrm","OSRM",null,"https://router.project-osrm.org/route/v1/driving/2.35,48.85;2.29,48.86?overview=false"],
   ["place","meteo","Open-Meteo",null,"https://api.open-meteo.com/v1/forecast?latitude=48.85&longitude=2.35&current=temperature_2m"],
   ["money","ecb","Frankfurter (ECB)",null,"https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD"],
@@ -104,16 +114,19 @@ function SOURCES(){var y=new Date().getFullYear();return [
   ["tr","tatoeba","Tatoeba",null,"https://api.tatoeba.org/unstable/sentences?lang=eng&q=key&limit=1"]];}
 var CHK={at:0,busy:false,res:{}};
 function off(src){return src[3]&&LV.S.src&&LV.S.src[src[3]]===false;}
+function unready(src){var w=LV.web&&LV.web.sources[src[1]];return !!(w&&w.ready&&!w.ready());}
 function ms(t){return t<1000?Math.round(t)+" ms":(t/1000).toFixed(1)+" s";}
 function pool(list,n,fn){var i=0;function next(){if(i>=list.length)return Promise.resolve();var x=list[i++];return Promise.resolve().then(function(){return fn(x);}).catch(function(){}).then(next);}
   var w=[];for(var k=0;k<Math.min(n,list.length);k++)w.push(next());return Promise.all(w);}
 function checkSources(){if(CHK.busy)return CHK.p;CHK.busy=true;CHK.res={};var list=SOURCES();if(CUR==="sources")paint();
   CHK.p=pool(list,4,function(s){var id=s[1];
     if(off(s)){CHK.res[id]={s:"off",line:T("Turned off in Display","Désactivée dans Affichage","Fèmen nan Afichaj")};return;}
+    if(unready(s)){CHK.res[id]={s:"off",line:T("Not connected (Display, Search)","Non connectée (Affichage, Recherche)","Pa konekte (Afichaj, Rechèch)")};return;}
     if(!LV.online()){CHK.res[id]={s:"off",line:LV.S.offlineOnly?T("Not asked: Clavis stays offline","Pas interrogée : Clavis reste hors ligne","Pa mande: Clavis rete san entènèt"):T("Not asked: no connection","Pas interrogée : pas de connexion","Pa mande: pa gen koneksyon")};return;}
     CHK.res[id]={s:"wait",line:T("Asking…","Interrogation…","N ap mande…")};if(CUR==="sources")paint();
     var url=typeof s[4]==="function"?s[4]():s[4],t0=performance.now();
-    return LV.fetch(url,{timeout:9000,name:s[2],as:"text",headers:s[5]?s[5]():{}}).then(function(){var t=performance.now()-t0;
+    var ask=url==="run"?LV.web.sources[id].run("astrolabe",{page:1,n:1}):LV.fetch(url,{timeout:9000,name:s[2],as:"text",headers:s[5]?s[5]():{}});
+    return ask.then(function(){var t=performance.now()-t0;
         CHK.res[id]=t>4000?{s:"look",line:T("Slow: ","Lente : ","Lan: ")+ms(t),t:t}:{s:"ok",line:ms(t),t:t};},
       function(e){CHK.res[id]={s:"bad",line:/took too long/.test(String(e&&e.message))?T("No answer in 9 s","Pas de réponse en 9 s","Pa reponn nan 9 s"):(e&&e.status?T("Refused (","Refusée (","Refize (")+e.status+")":T("No answer","Pas de réponse","Pa reponn"))};})
       .then(function(){if(CUR==="sources")paint();});})
@@ -212,6 +225,7 @@ function paneSources(){var by={},list=SOURCES();list.forEach(function(s){(by[s[0
     CHK.at?h("span.cs-sum",{id:"cs-sum",text:c.ok+" / "+c.all+" "+T("answer","répondent","reponn")+" · "+clock(CHK.at)}):null]));
   if(!LV.online())out.push(h("p.cs-tip",{text:LV.S.offlineOnly?T("Clavis stays offline, so no source is asked.","Clavis reste hors ligne : aucune source n’est interrogée.","Clavis rete san entènèt, kidonk yo pa mande okenn sous."):T("No connection: the sources can be checked once it returns.","Pas de connexion : les sources pourront être contrôlées à son retour.","Pa gen koneksyon: ou ka tcheke sous yo lè li tounen.")}));
   GROUPS().forEach(function(g){if(!by[g[0]])return;out.push(h("div.cs-group",{"data-group":g[0]},[h("div.cs-gh",{text:g[1]}),h("div.cs-srcs",null,by[g[0]].map(function(s){var r=CHK.res[s[1]]||(off(s)?{s:"off",line:T("Turned off in Display","Désactivée dans Affichage","Fèmen nan Afichaj")}:{s:"idle",line:""});
+    if(!CHK.res[s[1]]&&unready(s))r={s:"off",line:T("Not connected (Display, Search)","Non connectée (Affichage, Recherche)","Pa konekte (Afichaj, Rechèch)")};
     return h("div.cs-src",{"data-s":r.s,"data-id":s[1]},[h("span.cs-dot",{"aria-hidden":"true"}),h("span.cs-sn",{text:s[2]}),h("span.cs-sv",{text:r.line})]);}))]));});
   return out;}
 /* ---------- Privacy ---------- */
@@ -341,6 +355,6 @@ function redraw(){if(box&&box.isConnected){tiles();if(!form)paint();}
     n.setAttribute("data-tip",(s.on?T("Status: signed in as ","Statut : connecté en tant que ","Estati: konekte kòm ")+s.user:T("Status: guest, nothing sealed","Statut : invité, rien de scellé","Estati: envite, anyen pa sele"))+(LV.privateSession?" · "+T("private session","session privée","sesyon prive"):"")+(LV.S.offlineOnly?" · "+T("staying offline","reste hors ligne","rete san entènèt"):""));}}
 if(L())L().on(redraw);
 window.addEventListener("online",redraw);window.addEventListener("offline",redraw);
-LV.status={open:open,redraw:redraw,state:st,ledger:ledger,check:checkSources,checked:function(){return CHK;},sources:SOURCES,
+LV.status={open:open,redraw:redraw,state:st,ledger:ledger,note:note,check:checkSources,checked:function(){return CHK;},sources:SOURCES,
   backup:{seal:sealBackup,read:readHeader,open:openBackup,put:putBack,gather:gather,words:tenWords}};
 })();

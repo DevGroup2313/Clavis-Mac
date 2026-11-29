@@ -3068,3 +3068,32 @@ html .card,html .panel,html .answer,html .tile,html .drop,html .ip-best,html .ci
 html[data-motion="still"] :is(.card,.panel,.answer,.tile,.drop,.ip-best,.citebox,.cs-pane,.cs-form):hover{transform:none}
 html[data-depth="flat"] :is(.card,.panel,.answer,.tile,.drop,.ip-best,.citebox,.cs-pane,.cs-form):hover{transform:none;box-shadow:var(--card)}
 @media (prefers-reduced-motion:reduce){html :is(.card,.panel,.answer,.tile,.drop,.ip-best,.citebox,.cs-pane,.cs-form):hover{transform:none}}
+
+/* ============ build 146: a sticky note follows the pen (src/schedae.js follow); a soft fade at its foot says there is more below ============ */
+.sticky-note .sn-body[data-more="1"]{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 1.6rem),rgba(0,0,0,.18));mask-image:linear-gradient(to bottom,#000 calc(100% - 1.6rem),rgba(0,0,0,.18))}
+
+/* ============ build 146: Browse, the whole web, ad-like links, the authors' directories, Places kept small ============ */
+/* an ad-like link says so in garnet (no green anywhere) */
+.badge.ad{color:#9a3149;background:rgba(163,53,77,.1)}
+html[data-dress="night"] .badge.ad{color:#eba0b0;background:rgba(224,138,156,.14)}
+/* the line that says how to reach the whole web, once, in Browse */
+.cv-ww{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:0 0 .8rem;padding:.55rem .85rem;border-radius:12px;font-size:.82rem;line-height:1.45;color:var(--ink-2);background:var(--paper-2);box-shadow:0 0 0 1px rgba(190,156,92,.4)}
+.cv-ww span{flex:1 1 18rem}
+/* Display, Search: the whole web */
+.ww-set{display:grid;gap:.35rem;max-width:26rem}
+.ww-set label{font-weight:600;color:var(--ink-2)}
+.ww-keys{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.2rem}
+/* the authors' directories: a firm mark where an identifier ties them, a softer one where only the name and more agree */
+.dirs{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .4rem;margin-top:.45rem}
+.dirs-l{font-size:.74rem;font-weight:650;color:var(--ink-2);margin-right:.2rem}
+.dir{display:inline-flex;align-items:center;padding:.1rem .5rem;border-radius:999px;font-size:.72rem;font-weight:600;text-decoration:none;color:var(--ink-3);background:var(--bg-2);box-shadow:0 0 0 1px var(--hair)}
+.dir[data-s="yes"]{color:#5e3a68;background:rgba(125,79,134,.1);box-shadow:0 0 0 1px rgba(125,79,134,.32)}
+.dir[data-s="likely"]{color:#7a5a24;background:rgba(190,156,92,.12);box-shadow:0 0 0 1px rgba(190,156,92,.4)}
+html[data-dress="night"] .dir[data-s="yes"]{color:#dcc6ea;background:rgba(195,166,214,.12)}
+html[data-dress="night"] .dir[data-s="likely"]{color:#e8d3a6;background:rgba(226,205,160,.1)}
+a.dir:hover{text-decoration:underline}
+.dirs-intro{margin:0 0 .6rem}
+/* Places kept small: each place one short line */
+.place-res{padding-top:.7rem;padding-bottom:.7rem}
+.place-res .snip,.place-res p{margin-top:.15rem}
+.badge.best{margin-right:.2rem}

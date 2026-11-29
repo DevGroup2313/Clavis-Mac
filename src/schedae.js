@@ -115,6 +115,20 @@ function picture(file,done){if(!file||!/^image\//.test(file.type||""))return;var
   rd.readAsDataURL(file);}
 
 /* one note on the page */
+/* build 146: the caret kept in sight as she writes, and the fade that says there is more */
+function caretRect(body){var sel=window.getSelection&&window.getSelection();if(!sel||!sel.rangeCount)return null;var r=sel.getRangeAt(0);if(!body.contains(r.endContainer))return null;
+  var rr=r.cloneRange();rr.collapse(false);var rs=rr.getClientRects(),rect=rs&&rs.length?rs[rs.length-1]:null;
+  if(!rect||(!rect.height&&!rect.top)){var node=rr.endContainer,el=node.nodeType===1?(node.childNodes[rr.endOffset]||node.childNodes[rr.endOffset-1]||node):node.parentNode;
+    if(el&&el.nodeType!==1)el=el.parentNode;rect=el&&el!==body&&el.getBoundingClientRect?el.getBoundingClientRect():null;
+    if(!rect||!rect.height){var tail=document.createRange();tail.selectNodeContents(body);tail.setStart(rr.endContainer,rr.endOffset);if(!tail.toString().trim())return {atEnd:true};}}
+  return rect;}
+function follow(body){if(!body||!body.isConnected)return;var c=caretRect(body),b=body.getBoundingClientRect(),pad=12;
+  if(c&&c.atEnd)body.scrollTop=body.scrollHeight;
+  else if(c&&c.height){if(c.bottom>b.bottom-pad)body.scrollTop+=Math.ceil(c.bottom-(b.bottom-pad));else if(c.top<b.top+pad)body.scrollTop-=Math.ceil((b.top+pad)-c.top);}
+  more(body);}
+function more(body){if(!body)return;body.setAttribute("data-more",body.scrollHeight-body.clientHeight-body.scrollTop>4?"1":"0");}
+window.addEventListener("resize",LV.debounce(function(){LV.qsa(".sticky-note").forEach(function(c){if(c.__fit)c.__fit();});},150));
+document.addEventListener("pointerup",function(){setTimeout(function(){LV.qsa(".sticky-note").forEach(function(c){if(c.__fit)c.__fit();});},30);},true);
 function card(n,born){
   if(paper(n.color).id!==n.color)n.color=paper(n.color).id;
   var el=h("div.sticky-note",{"data-sn-id":n.id,"data-sn-col":n.color,role:"group","aria-label":T("Sticky note","Note","Ti nòt")});
@@ -123,6 +137,13 @@ function card(n,born){
   fromModel(n.doc,body,0);
   function keep(){n.doc=toModel(body,0);n.ts=Date.now();save();}
   body.addEventListener("input",keep);
+  /* build 146, her words (29 November 2026): "Add autoscroll to the sticky notes so i don't have to keep expanding the page". The note follows
+     the pen: the line being written stays in sight (the browser's own scrolling of a written field is not the same in every web view), and a
+     soft fade at the foot says there is more below, since Clavis draws no scroll bar. */
+  body.addEventListener("input",function(){requestAnimationFrame(function(){follow(body);});});
+  body.addEventListener("keyup",function(e){if(/^(Arrow|Page|Home|End|Enter|Backspace|Delete)/.test(e.key))follow(body);});
+  body.addEventListener("scroll",function(){more(body);});
+  setTimeout(function(){more(body);},0);
   /* what arrives from elsewhere comes in as words (or as a picture), never as foreign markup */
   body.addEventListener("paste",function(e){var cd=e.clipboardData;if(!cd)return;e.preventDefault();
     var file=null;try{for(var i=0;i<cd.items.length;i++)if(cd.items[i].kind==="file"&&/^image\//.test(cd.items[i].type)){file=cd.items[i].getAsFile();break;}}catch(x){}
@@ -164,6 +185,9 @@ function card(n,born){
   tools.appendChild(saveKey);
   el.appendChild(tools);el.appendChild(file);
   if(n.w)el.style.width=n.w+"px";if(n.h)el.style.height=n.h+"px";
+  /* build 146: a note never grows past the foot of the window; from there its words scroll inside it, following the pen (follow) */
+  el.__fit=function(){var top=el.getBoundingClientRect().top;el.style.maxHeight=Math.max(120,Math.round((window.innerHeight||800)-Math.max(0,top)-14))+"px";more(body);};
+  setTimeout(el.__fit,0);
   /* the corner grows the note */
   var corner=h("div.sn-resize",{title:T("Resize","Redimensionner","Chanje gwosè")}),rz=null;
   corner.addEventListener("pointerdown",function(e){e.preventDefault();rz={sx:e.clientX,sy:e.clientY,ow:el.offsetWidth,oh:el.offsetHeight};try{corner.setPointerCapture(e.pointerId);}catch(x){}});

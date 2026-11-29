@@ -28,8 +28,26 @@ var KINDS=[
 W.kind=function(url){var h=LV.host(url);for(var i=0;i<KINDS.length;i++)if(KINDS[i][0].test(h))return {label:T(KINDS[i][1][0],KINDS[i][1][1]),trust:KINDS[i][2]};
   return {label:T("Website (unvetted)","Site web (non vérifié)"),trust:"low"};};
 
-function res(o){o.kind=o.kind||"web";o.url=LV.safeUrl(o.url);o.id=o.id||("u:"+o.url);o.title=LV.text(o.title)||o.url;o.snippet=LV.text(o.snippet||"");
-  if(!o.vet)o.vet=W.kind(o.url);return o;}
+/* build 146, her words (29 November 2026): "I want this to be a superior version of google in every way, from the search bar to the refinement
+   of discerning between ad like links and reliable results". A result that looks like an advertisement says so, plainly, with its reason, and
+   comes after the others (Display, Search, "Ad-like links": moved down and labelled, the default, or hidden). Nothing is guessed: the signs are
+   the ad and affiliate networks' own addresses, the marks a shop puts in a link that pays the page that sent you, coupon, cashback and
+   price-comparison sites, and the words of paid search ("sponsored", "promo code"). A government, a university or a scholarly publisher
+   counts a little more (search.js mergeWeb). */
+var AD_HOSTS=/(^|\.)(doubleclick\.net|googleadservices\.com|googlesyndication\.com|amzn\.to|skimresources\.com|redirectingat\.com|linksynergy\.com|shareasale\.com|awin1\.com|prf\.hn|anrdoezrs\.net|dpbolvw\.net|jdoqocy\.com|kqzyfj\.com|tkqlhce\.com|emjcd\.com|pjtra\.com|pntra\.com|pjatr\.com|pntrs\.com|avantlink\.com|sjv\.io|pxf\.io|7eer\.net|ojrq\.net|evyy\.net|partnerize\.com|impactradius-go\.com|rstyle\.me|shopstyle\.it|howl\.me|narrativ\.com|clickbank\.net|digistore24\.com|taboola\.com|outbrain\.com|revcontent\.com|mgid\.com|zergnet\.com)$/;
+var DEAL_HOSTS=/(^|\.)(retailmenot\.com|groupon\.[a-z.]+|slickdeals\.net|couponcabin\.com|dealnews\.com|wethrift\.com|knoji\.com|dontpayfull\.com|couponfollow\.com|offers\.com|savings\.com|coupons\.com|joinhoney\.com|capitaloneshopping\.com|rakuten\.com|topcashback\.[a-z.]+|befrugal\.com|vouchercodes\.co\.uk|myvouchercodes\.co\.uk|pricegrabber\.com|bizrate\.com|shopzilla\.com|pricerunner\.[a-z.]+|idealo\.[a-z.]+|kelkoo\.[a-z.]+)$/;
+var AD_MARKS=["irclickid","clickid","click_id","cjevent","sscid","awc","ranMID","affid","aff_id","affiliate_id","gclid","gbraid","wbraid","msclkid"];
+W.adlike=function(url,title,snippet){var x;try{x=new URL(url);}catch(e){return null;}var host=x.hostname.replace(/^www\./,""),why="",t=LV.fold((title||"")+" "+(snippet||""));
+  if(AD_HOSTS.test(host)||(/(^|\.)(google|bing|yahoo|duckduckgo)\.[a-z.]+$/.test(host)&&/^\/(aclk|pagead|y\.js)/.test(x.pathname)))why=T("an ad or affiliate network’s link","un lien de réseau publicitaire ou d’affiliation","yon lyen rezo piblisite oswa afilyasyon");
+  else if(/(^|\.)amazon\.[a-z.]+$/.test(host)&&x.searchParams.get("tag"))why=T("a shop link that pays the page that sent you","un lien de boutique qui paie la page qui vous envoie","yon lyen magazen ki peye paj ki voye w la");
+  else if(AD_MARKS.some(function(k){return x.searchParams.has(k);})||/^(cpc|ppc|paid|paidsearch|display|affiliate|cpm)$/i.test(x.searchParams.get("utm_medium")||""))why=T("a paid or affiliate click","un clic payé ou d’affiliation","yon klik peye oswa afilyasyon");
+  else if(DEAL_HOSTS.test(host))why=T("a coupon, cashback or price-comparison site","un site de coupons, de remises ou de comparaison de prix","yon sit koupon, ranbousman oswa konparezon pri");
+  else if(/\b(sponsored|sponsorise|advertisement|publicite|promoted)\b/.test(t)||/^(ad|ads|annonce)\s*[·:|-]/.test(LV.fold(title||"")))why=T("it says it is sponsored","il se dit sponsorisé","li di se yon reklam");
+  else if(/(\b\d{1,3}\s?% off\b|\bpromo code\b|\bcoupon code\b|\bcode promo\b|\bfree shipping\b|\blivraison gratuite\b|\bbuy now\b|\bachetez maintenant\b|\blowest price\b)/.test(t))why=T("shopping words in its title or summary","des mots de vente dans son titre ou son résumé","mo pou vann nan tit li oswa rezime li");
+  return why?{label:T("Ad-like","Publicitaire","Piblisite")+": "+why,trust:"ad",why:why}:null;};
+
+function res(o){var raw=String(o.url||"");o.kind=o.kind||"web";o.url=LV.safeUrl(o.url);o.id=o.id||("u:"+o.url);o.title=LV.text(o.title)||o.url;o.snippet=LV.text(o.snippet||"");
+  if(!o.vet)o.vet=(o.kind==="web"||o.kind==="news")&&W.adlike(raw,o.title,o.snippet)||W.kind(o.url);return o;}
 
 /* ---------- the sources ---------- */
 var SRC=W.sources={};
@@ -86,12 +104,57 @@ def("commons",{name:"Wikimedia Commons",about:["The free picture library behind 
         return res({src:"commons",kind:"image",title:p.title.replace(/^File:/,"").replace(/\.[a-z]+$/i,""),url:ii.descriptionurl,thumb:ii.thumburl,full:ii.url,
           snippet:[LV.text(m.Artist&&m.Artist.value),m.LicenseShortName&&m.LicenseShortName.value].filter(Boolean).join(" · "),vet:{label:T("Openly licensed picture","Image sous licence libre"),trust:"medium"}});})};});}});
 
+/* build 146, her words (29 November 2026): "The search bar is limited to a small set amount of websites instead of searching as other search
+   engines would such as duckduckgo and google. I want the search bar to complete searches on a similar scale to duckduckgo and google, loading
+   search results 10 at a time to not overload the engine." Clavis keeps no index of the web of its own, and neither Google nor DuckDuckGo
+   lets an app read its web results; her choice (29 November 2026) is both of the two that do: Brave Search, an independent index of the
+   whole web asked with her own key, and her own SearXNG (on her Mac mini), which asks Google, Bing, DuckDuckGo and others for her and joins
+   their answers. Each is asked ten at a time, page after page. Neither answers a page's own request, so the Mac and Windows apps ask for it
+   (platforms/desktop/app.py web_get, which takes only these two), and a page in a browser asks directly where the service allows it. */
+W.webGet=function(url,headers,name){var api=null;try{api=window.pywebview&&window.pywebview.api&&window.pywebview.api.web_get?window.pywebview.api:null;}catch(e){}
+  if(api){var host=LV.host(url),t0=Date.now();if(LV.status&&LV.status.note)LV.status.note(host,name,"ask");
+    return Promise.resolve(api.web_get(url,headers||{})).then(function(r){var ok=r&&r.status>=200&&r.status<300;if(LV.status&&LV.status.note)LV.status.note(host,name,ok?"ok":"fail",Date.now()-t0);
+      if(!ok){var e=new Error(name+(r&&r.status?" answered "+r.status:" did not answer")+(r&&r.error?" ("+r.error+")":""));e.status=r&&r.status;throw e;}return JSON.parse(r.text);});}
+  if(!LV.online())return Promise.reject(Object.assign(new Error("offline"),{offline:true}));
+  return LV.fetch(url,{name:name,headers:headers||{},timeout:15000});};
+W.searxBase=function(){var u=String(LV.S.searxUrl||"").trim().replace(/\/+$/,"").replace(/\/search$/,"");return /^https?:\/\/[^\s\/]+/i.test(u)?u:"";};
+def("brave",{name:"Brave Search",about:["An independent index of the whole web, billions of pages, asked with your own key (Display, Search). Ten results at a time; no AI is used on them here.","Un index indépendant de tout le web, des milliards de pages, interrogé avec votre propre clé (Affichage, Recherche). Dix résultats à la fois ; aucune IA ne les touche ici."],
+  tabs:["all","web"],ready:function(){return !!String(LV.S.braveKey||"").trim();},
+  run:function(q,o){var n=Math.min(20,o.n||10),page=Math.min(10,o.page||1);
+    return W.webGet("https://api.search.brave.com/res/v1/web/search?q="+encodeURIComponent(q)+"&count="+n+"&offset="+(page-1)+"&safesearch="+(LV.S.safe?"moderate":"off")+"&text_decorations=false&spellcheck=true",
+        {"X-Subscription-Token":String(LV.S.braveKey).trim(),"Accept":"application/json"},"Brave Search")
+      .then(function(d){var rs=(d&&d.web&&d.web.results)||[],more=!!(d&&d.query&&d.query.more_results_available)&&page<10;
+        return {items:rs.map(function(r){return res({src:"brave",title:r.title,url:r.url,snippet:r.description,date:r.page_age||"",thumb:r.thumbnail&&r.thumbnail.src});}),
+          total:more?page*n+1:(page-1)*n+rs.length,suggestion:d&&d.query&&d.query.altered&&d.query.altered!==q?d.query.altered:""};});}});
+def("searxng",{name:"SearXNG",about:["Your own SearXNG (Display, Search): it asks Google, Bing, DuckDuckGo and others for you and joins their answers. Ten or so at a time.","Votre propre SearXNG (Affichage, Recherche) : il interroge Google, Bing, DuckDuckGo et d’autres pour vous et réunit leurs réponses. Environ dix à la fois."],
+  tabs:["all","web"],ready:function(){return !!W.searxBase();},
+  run:function(q,o){var page=o.page||1;
+    return W.webGet(W.searxBase()+"/search?q="+encodeURIComponent(q)+"&format=json&pageno="+page+"&language="+(LV.lang()==="en"?"en":"fr")+"&safesearch="+(LV.S.safe?1:0),{"Accept":"application/json"},"SearXNG")
+      .then(function(d){var rs=((d&&d.results)||[]).filter(function(r){return r&&r.url&&/^https?:/i.test(r.url);});
+        return {items:rs.map(function(r){return res({src:"searxng",title:r.title,url:r.url,snippet:r.content,date:r.publishedDate||"",thumb:r.thumbnail||r.img_src||"",via:(r.engines||[]).join(", ")});}),
+          total:rs.length?undefined:(page-1)*10,suggestion:((d&&d.suggestions)||[])[0]||"",gap:false};});}});
+
 def("osm",{name:"OpenStreetMap",about:["The free map of the world, drawn by the people who live in it (searched by Nominatim).","La carte libre du monde, dessinée par ceux qui y vivent (cherchée par Nominatim)."],
-  tabs:["places"],run:function(q,o){return LV.fetch("https://nominatim.openstreetmap.org/search?q="+encodeURIComponent(q)+"&format=jsonv2&limit="+(o.n||8)+"&addressdetails=0&extratags=1&accept-language="+(LV.lang()==="ht"?"ht,fr":LV.lang()),{name:"OpenStreetMap"})
-    .then(function(d){return {items:(d||[]).map(function(p){var lat=+p.lat,lon=+p.lon;
-      return res({src:"osm",kind:"place",title:p.name||p.display_name.split(",")[0],url:"https://www.openstreetmap.org/"+p.osm_type+"/"+p.osm_id,snippet:p.display_name,
-        place:{lat:lat,lon:lon,bbox:p.boundingbox,type:(p.type||"").replace(/_/g," "),cat:p.category,web:p.extratags&&p.extratags.website,wiki:p.extratags&&p.extratags.wikipedia},
+  /* build 146, her words (29 November 2026): "Refine the places page to improve the accuracy of the locations found. while keeping the size of
+     the places page small." Nominatim is asked for the address in parts (so a place is told by its town, region and country, not a long line),
+     its own name, one result per place (dedupe), and ten to choose from; Photon (photon.komoot.io, OpenStreetMap's other search, which forgives
+     a misspelt name) answers beside it; a place both find counts for both, and the one whose name is the words asked comes first (search.js). */
+  tabs:["places"],run:function(q,o){return LV.fetch("https://nominatim.openstreetmap.org/search?q="+encodeURIComponent(q)+"&format=jsonv2&limit=10&addressdetails=1&namedetails=1&dedupe=1&extratags=1&accept-language="+(LV.lang()==="ht"?"ht,fr":LV.lang()),{name:"OpenStreetMap"})
+    .then(function(d){return {items:(d||[]).map(function(p){var lat=+p.lat,lon=+p.lon,a=p.address||{};
+      return res({src:"osm",kind:"place",title:p.name||(p.namedetails&&p.namedetails.name)||p.display_name.split(",")[0],url:"https://www.openstreetmap.org/"+p.osm_type+"/"+p.osm_id,snippet:W.where(a,p.display_name),
+        place:{lat:lat,lon:lon,bbox:p.boundingbox,type:(p.type||"").replace(/_/g," "),cat:p.category,rank:+p.place_rank||0,imp:+p.importance||0,cc:(a.country_code||"").toUpperCase(),web:p.extratags&&p.extratags.website,wiki:p.extratags&&p.extratags.wikipedia},
         vet:{label:T("Map","Carte"),trust:"medium"}});})};});}});
+/* a place's whereabouts in a few words: its town, its region and its country, as a map would label it */
+W.where=function(a,full){a=a||{};var town=a.city||a.town||a.village||a.hamlet||a.municipality||a.suburb||a.county||"",parts=[a.road&&a.house_number?a.house_number+" "+a.road:a.road,town,a.state||a.region||a.province,a.country].filter(Boolean);
+  var seen={},out=[];parts.forEach(function(x){var k=LV.fold(x);if(!seen[k]){seen[k]=1;out.push(x);}});return out.length?out.join(", "):String(full||"");};
+def("photon",{name:"Photon",about:["OpenStreetMap searched by Photon (Komoot): it forgives a misspelt name and ranks places by how known they are; it stands beside Nominatim on Places.","OpenStreetMap cherché par Photon (Komoot) : il pardonne un nom mal écrit et classe les lieux selon leur notoriété ; il se tient près de Nominatim dans Lieux."],
+  tabs:["places"],run:function(q,o){var lg=LV.lang()==="en"?"en":"fr";
+    return LV.fetch("https://photon.komoot.io/api/?q="+encodeURIComponent(q)+"&limit=8&lang="+lg,{name:"Photon"}).then(function(d){var T_={N:"node",W:"way",R:"relation"};
+      return {items:((d&&d.features)||[]).filter(function(f){return f&&f.properties&&f.geometry&&T_[f.properties.osm_type];}).map(function(f){var p=f.properties,c=f.geometry.coordinates,e=p.extent;
+        return res({src:"photon",kind:"place",title:p.name||p.street||p.city||"",url:"https://www.openstreetmap.org/"+T_[p.osm_type]+"/"+p.osm_id,
+          snippet:W.where({road:p.street,house_number:p.housenumber,city:p.city||p.town||p.village||p.district,state:p.state,country:p.country},""),
+          place:{lat:+c[1],lon:+c[0],bbox:e&&e.length===4?[String(e[3]),String(e[1]),String(e[0]),String(e[2])]:null,type:String(p.osm_value||p.type||"").replace(/_/g," "),cat:p.osm_key,cc:(p.countrycode||"").toUpperCase()},
+          vet:{label:T("Map","Carte"),trust:"medium"}});})};});}});
 
 def("gdelt",{name:"GDELT",about:["An open index of news articles from around the world (it asks for one search every few seconds).","Un index ouvert d’articles de presse du monde entier (il demande une recherche toutes les quelques secondes)."],
   tabs:["news"],run:function(q,o){return LV.fetch("https://api.gdeltproject.org/api/v2/doc/doc?query="+encodeURIComponent(q.length<4?q+" news":q)+"&mode=artlist&format=json&sort=datedesc&maxrecords="+(o.n||15)+"&timespan="+({d:"1d",w:"1w",m:"1m"}[o.f&&o.f.when]||"3months"),{name:"GDELT",timeout:15000})

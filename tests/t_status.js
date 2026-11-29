@@ -43,12 +43,12 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
   ok(mock.seen.length === seen0, 'opening Sources asks no source');
   const groups = await p.$$eval('#cs-pane .cs-group', g => g.map(x => x.getAttribute('data-group')));
   ok(groups.join() === 'web,know,sch,news,media,place,money,tr', 'the sources by what they answer: ' + groups.join(', '));
-  const n = await p.$$eval('#cs-pane .cs-src', s => s.length);
+  const n = await p.$$eval('#cs-pane .cs-src:not([data-s="off"])', s => s.length);  /* build 146: Brave Search and SearXNG wait, not connected */
   await p.click('#cs-check');
   await p.waitForFunction(() => LV.status.checked().at > 0, null, { timeout: 30000 });
   await p.waitForTimeout(300);
   const asked = mock.seen.slice(seen0);
-  ok(asked.length === n && new Set(asked.map(u => new URL(u).hostname)).size >= 26, 'each of the ' + n + ' sources asked once (' + asked.length + ' requests)');
+  ok(asked.length === n && new Set(asked.map(u => new URL(u).hostname)).size >= 28, 'each of the ' + n + ' connected sources asked once (' + asked.length + ' requests); Brave Search and SearXNG wait until connected');
   ok(asked.every(u => /astrolabe|Paris|key|rows=0|select=id|siteinfo|USD|PublicHolidays|driving|temperature_2m/.test(u)), 'each with a word or a place of its own, nothing about her');
   const R = await p.evaluate(() => [...document.querySelectorAll('#cs-pane .cs-src')].map(s => [s.getAttribute('data-id'), s.getAttribute('data-s'), s.querySelector('.cs-sv').textContent]));
   const okN = R.filter(r => r[1] === 'ok').length, bad = R.filter(r => r[1] === 'bad');
