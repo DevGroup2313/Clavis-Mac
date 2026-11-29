@@ -74,7 +74,9 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
   sm.title=T("Open the welcome door","Ouvrir la porte d’accueil","Louvri pòt akèy la");
   /* build 109: her words, "I also want a way to bring back Clavis' Introduction door from the main page ... I want the 3D animated logo
      button on the app's top left corner to be clickable and fufill that function". The seal plays its flourish, then the door opens. */
-  sm.addEventListener("click",function(){if(document.getElementById("door"))return;setTimeout(function(){UI.door(true);},LV.still()?0:620);});
+  /* build 155: the door opens once the seal's flourish has played (it opened at 0.62 s, in the middle of it, and covered the logo at once) */
+  sm.addEventListener("click",function(){if(document.getElementById("door"))return;if(LV.still()){UI.door(true);return;}var t0=Date.now();
+    (function wait(){if(document.getElementById("door"))return;if(!sm.getAttribute("data-flourish")||Date.now()-t0>1700){UI.door(true);return;}setTimeout(wait,50);})();});
   /* build 112: her words (26 November 2026), "The search bar already has the Everyday/Scholarly toggle on top of its text box but the same
      toggle buttons are duplicated on Clavis' header ... please remove the Everyday/Scholarly button toggle from Clavis' header and only leave
      the one that is on top of the search bar". The two index tabs stand on the search, on Home and on the results page (UI.modeTabs). */
@@ -196,7 +198,10 @@ UI.submit=function(q,tab){q=String(q||"").trim();if(!q)return;var mode=LV.S.mode
 /* ---------- the door: the first card, as Inkwell's ---------- */
 UI.door=function(force){if(!force&&(!LV.S.door||sessionStorage.getItem("lv_door")))return;try{sessionStorage.setItem("lv_door","1");}catch(e){}
   var d=h("div.door",{id:"door",role:"dialog","aria-modal":"true","aria-labelledby":"door-title"});
-  function shut(then){d.remove();document.removeEventListener("keydown",esc,true);if(then)then();else{var q=$("q");if(q)q.focus();}}
+  /* build 155: the door goes softly (its veil fades), then is taken away */
+  function shut(then){document.removeEventListener("keydown",esc,true);if(d.__leaving)return;d.__leaving=true;
+    function gone(){d.remove();if(then)then();else{var q=$("q");if(q)q.focus();}}
+    if(LV.still()){gone();return;}d.classList.add("door-leaving");setTimeout(gone,Math.round(230*(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dur"))||1)));}
   function esc(e){if(e.key==="Escape"){e.preventDefault();shut();}}
   var straight=h("input",{type:"checkbox",checked:!LV.S.door,on:{change:function(){LV.set("door",!straight.checked);}}});
   /* build 134, her words (27 November 2026): "Why are there TWO auto buttons on the Introduction door and why does the original one still add

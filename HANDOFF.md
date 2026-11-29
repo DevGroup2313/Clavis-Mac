@@ -24,7 +24,7 @@ REPOSITORIES (clone all four side by side in one folder, as clavis (or Clavis-Ma
   new copy never shows the old copy's page (platforms/desktop/app.py: settle_the_address, check_own_page_later; the
   test "An older copy still holding the app's address gives way" in both desktop workflows). Merge it into the branch
   you build on before the next build.
-- Builds 148 to 151 (29 November 2026) were made on claude/tender-fermat-3f415n, with build 147 (claude/festive-einstein-sjyhuk) merged
+- Builds 148 to 155 (29 November 2026) were made on claude/tender-fermat-3f415n, with build 147 (claude/festive-einstein-sjyhuk) merged
   in, in the three Clavis repositories and the website's. Merge them into the branch you build on before the next build.
 - Reference (clone read-only): DevGroup2313/Ingenium-Mac-Mini (source/build/thoughts = the shared thoughts panel and
   quiet screen; source/build/jewels = the family's cut-stone keys; source/offline_project/french = the family's French
@@ -1060,6 +1060,42 @@ STATE
   Tests: t_seal153 24/24 (new: no second logo offered), t_smoke 191/191 (new: the astrolabe alone, even where the cabinet was once
   chosen), t_tabs 48/48, t_browser152 10/10, t_nav 13/13, t_menu 22/22, t_status 54/54, t_lock 42/42, t_lang all, t_auto 15/15,
   t_studio 99/99, t_desk 29/29, on this very page (fingerprint f6a89074b1).
+- Build 155 (29 November): the side buttons work over a website, each tab wears the logo its site shows now, and the astrolabe stays in
+  view after a press. My words: "Clavis' web browser still does not recognise the websites logos and does not apply the right logo day
+  mode look to Carpe Diem's demo website. It also distorts other apps logos and does not show their Day and Night mode looks. Also, the
+  side emoji buttons do not work AT ALL on the browser's websites. The buttons just appear on the page and basically do nothing when I
+  click on them. Schedae's panel does not open and the sticky notes do not float over the page"; and "the logo keeps on blinking in and
+  out of view after I click on it to animate it" (the door and the top bar).
+  - THE SIDE BUTTONS OVER A PAGE (src/tabs.js solids): on the Mac the app passes every press to the page except where the page has told it
+    Clavis has something (tabs_solid, build 148). The side column (.fabs) and its inner column (.fab-col) let the pointer through and only
+    the buttons take it; the report took .fab-col whole or not at all, and as it lets the pointer through, not at all. Only the tuck key
+    was ever told, so every side button's press fell through to the website, and Schedae, the notes and the rest never opened. Now every
+    part that takes the pointer is told, however deep its wrapper. GitHub's Mac now takes the page's own report and presses at the middle
+    of each real side button in the window (build 148's check had told the app a square of its own, so it never saw this).
+  - THE LOGOS: her demo takes its own Day and Night pair apart as it loads and changes one logo in place with its own Night, so the pair
+    Clavis read (build 150) was often the night seal by day; and a logo with no night look of its own was turned over in lightness
+    (build 150), which made her apps' seals their own negatives. Now the app reads which of a page's logo links hold now (ICON_JS "on",
+    the page's Day or Night) and sends the logo the page shows now ("now"); the 3-second look at the tab on the screen carries a
+    signature of the links (LOOKSIG_JS), and when the page changes them the logos are read again (TabHost.look_of, icons_again on the Mac
+    and Windows). The tab and the address wear that logo; a site that names its own pair keeps it, one that changes its one logo is learnt
+    look by look for the favourites and the start page. No logo is turned or recoloured any more: one that would vanish on the strip (dark
+    on a clear ground by night, white by day) stands on a small plate of the other look (X.toneOf, plateFor). Logos kept by builds 150 to
+    154 keep their own picture and let their turned night look go. A tab that goes to another site lets the last site's logo go.
+  - THE ASTROLABE: on the door each part of the card rises in (.door148 > *, build 148), the seal too; the knock after a press set the
+    seal's own animation, so when it ended (0.6 s) the rise began again from nothing and the logo vanished and faded back. The knock now
+    plays on the seal's own layer (.s3-fx). From the top bar the door opened 0.62 s into the flourish and covered the screen at once; it
+    now opens when the flourish has played, and its veil comes and goes softly (cvDoorVeil, door-leaving).
+  Tests: t_browser155 23/23 (new: the side buttons and the tuck key told, a press on each stays with Clavis and one on the page reaches the
+  page, Schedae's panel and a new note over a website, a key inside a wrapper that lets the pointer through; the logo shown now, its
+  change, the pair learnt, never carried to another site; the door's logo never below full view in six presses, the knock on its own
+  layer, the door fading and opening after the flourish), t_icons155.py 18/18 (new: the logo shown now, a site's own pair by Night and by
+  Day, an SVG held, the links' signature kept and a change read once, the scripts), t_browser150 28/28 and t_browser152 10/10 (rewritten
+  for the new rule: the site's own logo on a plate, never turned); t_smoke 191/191 and t_seal153 24/24 (their door steps wait for the door's
+  fade and for it to open after the flourish), t_tabs 48/48, t_browser148 60/60, t_pages151 10/10, t_schedae 25/25, t_nav 13/13, t_menu
+  22/22, t_browse 39/39, t_status 54/54, t_lock 42/42, t_auto 15/15, t_desk 29/29, t_browser 38/38, t_studio 99/99, t_fontes 17/17,
+  t_scholar 22/22, t_interpres 77/77, t_facts 45/45, t_gap 19/19, t_tabs_host.py 33/33, t_icons150.py 29/29, t_icons153.py 12/12,
+  t_web_get.py 11/11, t_lang all passed, on this very page (the test server's copy has its SHA-256). GitHub's Mac now also presses at the
+  middle of each real side button over a live page, from the page's own report.
 - STOPPED BY ME (28 November), my words: "Stop this, looks absolutely horrible." This was a preview only (never built or pushed): Carpe
   Diem's Author Studio restyled toward Clavis's studio (a nib mark, a flat rail with line icons, capsule keys, an eyebrow over a serif
   title, white step cards). Do not take up the Author Studios' makeover for Carpe Diem or Ingenium again, in this design or another,
@@ -1111,8 +1147,9 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_gap.js http://127.0.0.1:8151/clavis.html OUT_DIR (suggestions, the news by when, related searches, directions, the calculator)
   node tests/t_status.js http://127.0.0.1:8151/clavis.html OUT_DIR (the Status panel: sources, privacy, Stay offline, the sealed backup; the surfaces rising)
   node tests/t_seal153.js http://127.0.0.1:8151/clavis.html (the gold astrolabe), python3 -I tests/t_icons153.py (certificates, the logo cache)
+  node tests/t_browser155.js http://127.0.0.1:8151/clavis.html (the side buttons over a website, the logo shown now, the astrolabe in view), python3 -I tests/t_icons155.py
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 153.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 155.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

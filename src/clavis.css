@@ -619,7 +619,7 @@ html[data-dress="night"] .tour-ring{box-shadow:0 0 0 3px var(--gold),0 0 0 9999p
 .seal3d:focus-visible{outline:2.5px solid var(--focus);outline-offset:4px}
 .seal3d.s3-hover{scale:1.045}
 .seal3d.s3-down{scale:.93;transition-duration:.09s}
-.seal3d.s3-knock{animation:s3Knock .52s cubic-bezier(.34,1.45,.64,1)}
+/* build 155: the knock lives on the seal's own layer (.s3-fx, at the end of this file), never on the seal itself (see there) */
 @keyframes s3Knock{0%{scale:.93}42%{scale:1.07}72%{scale:.995}100%{scale:1.045}}
 .seal3d .s3-glow{position:absolute;inset:-12%;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .45s ease;
   background:radial-gradient(circle,rgba(216,176,92,.55),rgba(216,176,92,.18) 46%,rgba(216,176,92,0) 70%)}
@@ -3457,3 +3457,15 @@ html[data-depth="flat"] :is(#cv-suggest .sg-i,.cv-tabmenu .cv-tm-i,#cv-favbar .f
 .seal3d.sopt-painted.s3-live .ax-pin-cast{translate:calc(var(--px,0) * .55%) calc(var(--py,0) * .55%)}
 .seal3d.sopt-painted.s3-live .ax-pin{translate:calc(var(--px,0) * 1.35%) calc(var(--py,0) * 1.35%)}
 @media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .seal3d.sopt-painted .ax-l{transition:none}}
+/* ---------- build 155: the astrolabe steady after a press; the welcome door comes and goes softly ----------
+   Her words (29 November 2026): "There might also be a glitch or bug on Clavis' astrolabe logo button and its animation on the introduction
+   door and the top header area, the logo keeps on blinking in and out of view after I click on it to animate it, it looks off". On the door,
+   each of the card's parts rises in (.door148 > *, build 148), the seal too; the knock after a press set the seal's own animation, so when
+   it ended (0.6 s) the rise began again from nothing: the logo vanished and faded back. The knock now plays on the seal's own layer, which
+   no arrival uses, so nothing is played again. From the top bar the door opened 0.62 s into the flourish and covered the screen at once;
+   it now opens when the flourish has played (src/ui.js), and its veil comes and goes softly. */
+html .seal3d.seal3d.s3-knock .s3-fx{animation:s3Knock .52s cubic-bezier(.34,1.45,.64,1)}
+html[data-motion="full"] .door,html[data-motion="calm"] .door{animation:cvDoorVeil calc(.32s * var(--dur)) ease-out both}
+@keyframes cvDoorVeil{from{opacity:0}}
+.door.door-leaving{opacity:0;transition:opacity calc(.22s * var(--dur)) ease-in;pointer-events:none}
+html[data-motion="still"] .door.door-leaving{transition:none}

@@ -56,6 +56,8 @@ X.isNew=isNew;
 X.floating=function(){return !!FEAT.float;};
 X.docked=function(){return document.body.classList.contains("cv-dock");};
 function upsert(t){var o=byId(t.id);if(!o){o={id:t.id,url:"",title:"",loading:false,back:false,fwd:false,err:"",pinned:false,icon:"",zoom:1};list.push(o);}
+  /* build 155: a tab that goes to another site lets the last site's logo go (it wore it until the new one came) */
+  if(t.url!==undefined&&o.url&&LV.host(t.url||"")!==LV.host(o.url)){o.icon="";o.iconNow="";o.iconNowHost="";}
   ["url","title","loading","back","fwd","err","progress","pinned","zoom","internal"].forEach(function(k){if(t[k]!==undefined)o[k]=t[k];});
   if(t.icon&&/^data:image\/(png|jpeg|gif|webp|x-icon|vnd\.microsoft\.icon|svg\+xml);base64,[A-Za-z0-9+\/=]+$/.test(t.icon))o.icon=t.icon;return o;}
 /* pinned tabs stand first, in the order she gave them */
@@ -142,15 +144,20 @@ X.iconOf=function(host){host=String(host||"").replace(/^www\./,"");return pick(I
    the site's own night logo when the page is dark, its day logo when it is light; until the page has been read, Clavis's Day and Night. */
 function pairFor(host){var p=ICONS[host];if(p&&typeof p==="object")return p;if(typeof p==="string")return {l:p,d:""};
   var st=X.storedPair?X.storedPair(host):null;return st?{l:st.src||"",d:st.dark||""}:null;}
-function tabChoice(t){var host=LV.host(t.url||""),p=pairFor(host),dark=t.look?t.look==="dark":night(),src="",which="";
-  if(p&&(p.l||p.d)){if(dark&&p.d){src=p.d;which="d";}else{src=p.l||p.d;which=p.d&&src===p.l?"l":"";}}
-  else{src=(dark&&t.iconDark)||t.icon||"";which=dark&&t.iconDark?"d":(t.iconDark?"l":"");}
-  /* a logo made for a dark page shown on Clavis's light strip (or one made for a light page on the dark strip) stands on a small plate
-     of its own look, so it never vanishes */
-  return {src:src,plate:which==="d"&&!night()?"fav-on-dark":which==="l"&&night()?"fav-on-light":""};}
+/* build 155, her words (29 November 2026): "Clavis' web browser still does not recognise the websites logos and does not apply the right
+   logo day mode look to Carpe Diem's demo website. It also distorts other apps logos and does not show their Day and Night mode looks."
+   The tab and the address wear the logo the page itself shows now ("now": the app reads which of its links hold, and reads them again
+   when the page changes them, as her demo does with its own Night). Until then, the site's pair by the page's look. No logo is ever
+   turned or recoloured: one that would vanish on the strip (a dark logo on a clear ground by night, a white one by day) stands on a small
+   plate of the other look. */
+function plateFor(src,host){var k=src&&X.toneOf?X.toneOf(src,host):"";return k==="dark"&&night()?"fav-on-light":k==="light"&&!night()?"fav-on-dark":"";}
+function tabChoice(t){var host=LV.host(t.url||""),src="";
+  if(t.iconNow&&t.iconNowHost===host)src=t.iconNow;
+  else{var p=pairFor(host),dark=t.look?t.look==="dark":night();if(p&&(p.l||p.d))src=(dark&&p.d)?p.d:(p.l||p.d);else src=t.icon||"";}
+  return {src:src,plate:plateFor(src,host)};}
 function tabIcon(t){return tabChoice(t).src;}
 function isTab(t){return !!t&&t.id!=null&&byId(t.id)===t;}
-function face(t){var host=LV.host(t.url||""),c=isTab(t)?tabChoice(t):{src:t.icon||X.iconOf(host),plate:""},src=c.src;
+function face(t){var host=LV.host(t.url||""),c=isTab(t)?tabChoice(t):{src:t.icon||X.iconOf(host),plate:""},src=c.src;if(!isTab(t))c.plate=plateFor(src,host);
   if(src){var at={src:src,alt:"","aria-hidden":"true",draggable:"false","data-host":host};if(isTab(t))at["data-tab"]=String(t.id);
     var img=h("img.tab-fav"+(c.plate?"."+c.plate:""),at);img.addEventListener("error",function(){if(img.parentNode)img.parentNode.replaceChild(mono(host),img);});return img;}
   return mono(host);}
@@ -158,7 +165,7 @@ X.face=face;
 /* Day turned to Night, or back: every logo shown takes its other look where it stands (the strip, the address, the favourites, the start
    page, the History), nothing drawn again */
 function swapFaces(host){[].forEach.call(document.querySelectorAll("img[data-host]"),function(img){var hh=img.getAttribute("data-host");if(host&&hh!==host)return;
-  var tid=img.getAttribute("data-tab"),t=tid!=null?byId(+tid):null,c=t?tabChoice(t):{src:X.iconOf(hh),plate:""};
+  var tid=img.getAttribute("data-tab"),t=tid!=null?byId(+tid):null,c=t?tabChoice(t):{src:X.iconOf(hh),plate:""};if(!t)c.plate=plateFor(c.src,hh);
   if(c.src&&img.getAttribute("src")!==c.src)img.setAttribute("src",c.src);
   img.classList.toggle("fav-on-dark",c.plate==="fav-on-dark");img.classList.toggle("fav-on-light",c.plate==="fav-on-light");});}
 X.swapFaces=swapFaces;
@@ -356,11 +363,18 @@ function hits(e,hr){if(!shown(e))return false;var r=e.getBoundingClientRect();re
 function solids(){var out=[],modal=false;if(!hole)return {rects:out,modal:false};var hr=hole.getBoundingClientRect(),vw=innerWidth,vh=innerHeight;
   function add(e){if(!hits(e,hr))return;var r=e.getBoundingClientRect();if(r.left<=hr.left+2&&r.top<=hr.top+2&&r.right>=hr.right-2&&r.bottom>=hr.bottom-2)modal=true;
     out.push([Math.floor(r.left),Math.floor(r.top),Math.ceil(r.width),Math.ceil(r.height)]);}
+  /* build 155, her words (29 November 2026): "the side emoji buttons do not work AT ALL on the browser's websites. The buttons just appear on
+     the page and basically do nothing when I click on them. Schedae's panel does not open and the sticky notes do not float over the page".
+     The side column (.fabs) and its inner column (.fab-col) let the pointer through, and only the buttons themselves take it; the list
+     took .fab-col whole or not at all, and as it lets the pointer through, not at all: only the tuck key was told to the app, so every
+     side button's press fell through to the page beneath. Now every part that takes the pointer is told, however deep its wrapper. */
+  function take(e,depth){var st;try{st=getComputedStyle(e);}catch(x){return;}if(st.display==="none")return;
+    if(st.pointerEvents!=="none"&&st.visibility!=="hidden"){add(e);return;}if(depth>8)return;for(var j=0;j<e.children.length;j++)take(e.children[j],depth+1);}
   var kids=document.body.children;
   for(var i=0;i<kids.length;i++){var e=kids[i],tg=e.tagName;if(tg==="SCRIPT"||tg==="STYLE"||tg==="NOSCRIPT"||tg==="LINK"||tg==="TEMPLATE")continue;
-    if(e.id==="fabs"||e.id==="sticky-pins"){[].forEach.call(e.querySelectorAll(e.id==="fabs"?":scope > *, .fab-panel, [role=dialog]":".sticky-note, .sticky-card-menu-back, .sticky-card-menu, .sticky-panel-back, .sticky-panel"),function(c){if(getComputedStyle(c).pointerEvents!=="none")add(c);});continue;}
+    if(e.id==="fabs"||e.id==="sticky-pins"){for(var j=0;j<e.children.length;j++)take(e.children[j],1);continue;}
     if(ALLOW[e.id]||(e.classList&&e.classList.contains("skip")))continue;
-    if(getComputedStyle(e).pointerEvents==="none")continue;add(e);}
+    take(e,0);}
   if(modal)out=[[0,0,vw,vh]];return {rects:out.slice(0,64),modal:modal};}
 var solidT=0,lastSolid="";
 function solidSoon(){if(!FEAT.float||!frame()||solidT)return;solidT=requestAnimationFrame(function(){solidT=0;if(!frame())return;var s=solids(),k=JSON.stringify(s);
@@ -544,8 +558,13 @@ X.native=function(ev){if(!ev||typeof ev!=="object")return;
     case "close":var c=byId(ev.id);if(c){list.splice(list.indexOf(c),1);shut.push({url:c.url,title:c.title,pinned:c.pinned});if(active===ev.id)active=ev.active||0;render();}break;
     case "show":if(ev.id===0||byId(ev.id)){active=ev.id;render();}break;
     case "snap":if(lowered&&snap&&ev.id===active&&typeof ev.src==="string"&&/^data:image\/(jpeg|png);base64,/.test(ev.src))snap.src=ev.src;break;
-    case "icon":var o=byId(ev.id);if(o&&isPic(ev.src)){var dk=isPic(ev.dark)?ev.dark:"";upsert({id:ev.id,icon:ev.src,iconDark:dk});var host=LV.host(o.url||ev.url||"");
-        if(host){ICONS[host]={l:ev.src,d:dk};LV.emit("tabicon",{host:host,src:ev.src,dark:dk});}renderSoon();if(ev.id===active)siteRow();}break;
+    case "icon":var o=byId(ev.id);if(o&&(isPic(ev.src)||isPic(ev.now))){var dk=isPic(ev.dark)?ev.dark:"",nw=isPic(ev.now)?ev.now:"",host=LV.host(o.url||ev.url||"");
+        upsert({id:ev.id,icon:isPic(ev.src)?ev.src:nw});o.iconNow=nw;o.iconNowHost=host;o.iconNowDark=!!ev.nowDark;
+        /* build 155: a site that names its own pair keeps it; one that changes its one logo with its own Night (her demo) is learnt look by look */
+        if(host){var pr=(ICONS[host]&&typeof ICONS[host]==="object")?ICONS[host]:{l:"",d:""},np;
+          if(dk)np={l:isPic(ev.src)?ev.src:pr.l,d:dk};else if(nw)np=ev.nowDark?{l:pr.l||"",d:nw}:{l:nw,d:pr.d||""};else np={l:ev.src,d:""};
+          if(np.d===np.l)np.d="";ICONS[host]=np;LV.emit("tabicon",{host:host,src:np.l||np.d,dark:np.l?np.d:""});}
+        renderSoon();if(ev.id===active)siteRow();}break;
     case "look":var lk=byId(ev.id);if(lk&&(ev.look==="dark"||ev.look==="light")&&lk.look!==ev.look){lk.look=ev.look;swapFaces(LV.host(lk.url||""));}break;
     case "zoom":var zt=byId(ev.id);if(zt&&typeof ev.z==="number"){zt.zoom=ev.z;if(ev.id===active)siteRow();}break;
     case "download":if(ev.name){var dd=X.downloads.filter(function(d){return d.name===ev.name;})[0];if(!dd){dd={name:ev.name,at:Date.now()};X.downloads.push(dd);}dd.state=ev.state||"start";if(X.downloads.length>40)X.downloads.shift();siteRow();}

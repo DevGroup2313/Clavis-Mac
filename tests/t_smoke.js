@@ -45,7 +45,8 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     // build 108: the seal is smaller by her wish (5.5rem, 88 px; 7.5rem before), so its proper size is checked round that
     ok(box > 70 && box < 130, 'the seal on the welcome card is its proper size (' + Math.round(box) + 'px)');
     await shot('01-door');
-    await p.click('#door-open'); ok(!(await p.$('#door')), 'Open the search closes the card');
+    /* build 155: the door goes softly (its veil fades for about a quarter of a second), so the check waits for it to be gone */
+    await p.click('#door-open'); await p.waitForSelector('#door', { state: 'detached', timeout: 3000 }).catch(() => {}); ok(!(await p.$('#door')), 'Open the search closes the card');
   });
 
   /* build 109 (approved on her previews, 22 November 2026): Home is Clavis's own (no great seal or name over the search), the keys stand on
@@ -93,7 +94,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await p.keyboard.press('Escape'); await p.waitForTimeout(200);
     await p.click('#bar-seal'); await p.waitForSelector('#door', { timeout: 4000 });
     ok(true, 'pressing the bar’s seal brings the welcome door back');
-    await p.keyboard.press('Escape'); await p.waitForTimeout(200); ok(!(await p.$('#door')), 'Esc closes it again');
+    await p.keyboard.press('Escape'); await p.waitForSelector('#door', { state: 'detached', timeout: 3000 }).catch(() => {}); ok(!(await p.$('#door')), 'Esc closes it again');
   });
 
   /* build 110 (her words, 22 November 2026): the astrolabe is Clavis's logo, the catalogue cabinet its second choice; the Fontes key is a
@@ -111,7 +112,9 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     const hour = await p.waitForFunction(() => { const w = document.getElementById('bar-seal'), n = new Date(), a = (((n.getHours() % 12) + n.getMinutes() / 60) * 30) % 360;
       if (w.__rule == null) return false; const d = Math.abs((((w.__rule - a) % 360) + 540) % 360 - 180); return d < 1 && (w.__axKey || '').split(':')[4] === String(w.__rule) ? d + 1 : false; }, null, { timeout: 6000 }).then(() => true, () => false);
     ok(hour, 'pressed, the key laid across the astrolabe sweeps round and rests on the present hour');
-    if (await p.$('#door')) { await p.keyboard.press('Escape'); await p.waitForTimeout(250); }
+    /* build 155: the door opens once the flourish has played (about 1.2 s after the press), so it is waited for, then closed */
+    await p.waitForSelector('#door', { timeout: 3000 }).catch(() => {});
+    if (await p.$('#door')) { await p.keyboard.press('Escape'); await p.waitForSelector('#door', { state: 'detached', timeout: 3000 }).catch(() => {}); }
     /* build 154, her words (29 November 2026): "Please remove the catalogue cabinet as the second logo option": the astrolabe alone, even
        where an earlier build kept the cabinet as the choice */
     await p.evaluate(() => { LV.set('seal', 'cabinet'); LV.ui.bar(); });

@@ -44,15 +44,16 @@ const BRIDGE = () => {
   await p.evaluate((id) => LV.tabs.native({ t: 'look', id: id, look: 'dark' }), id); await p.waitForTimeout(300);
   ok(blue(await strip()), 'the tab wears the site\'s night logo, though Clavis is in Day');
   ok(blue(await addr()), 'and so does the address, beside the page\'s address');
-  ok(/fav-on-dark/.test(await cls('#tabstrip .ctab[data-id="' + id + '"] img.tab-fav')) && /fav-on-dark/.test(await cls('.cv-site .cv-addr-fav img')),
-    'on Clavis\'s light strip it stands on a small dark plate, so it never vanishes');
+  /* build 155: a plate only where a logo would vanish on the strip; this blue square shows on both */
+  ok(!/fav-on/.test(await cls('#tabstrip .ctab[data-id="' + id + '"] img.tab-fav')) && !/fav-on/.test(await cls('.cv-site .cv-addr-fav img')),
+    'on Clavis\'s light strip it shows as it is, so it stands on no plate');
   console.log('3. the website turns light again');
   await p.evaluate((id) => LV.tabs.native({ t: 'look', id: id, look: 'light' }), id); await p.waitForTimeout(300);
   ok(red(await strip()) && red(await addr()) && !/fav-on/.test(await cls('#tabstrip .ctab[data-id="' + id + '"] img.tab-fav')), 'its day logo, with no plate');
   console.log('4. Clavis by Night, the website still light');
   await p.evaluate(() => LV.set('dress', 'night')); await p.waitForTimeout(400);
   ok(red(await strip()), 'the tab follows its page, not Clavis: the day logo');
-  ok(/fav-on-light/.test(await cls('#tabstrip .ctab[data-id="' + id + '"] img.tab-fav')), 'on the dark strip it stands on a small light plate');
+  ok(!/fav-on/.test(await cls('#tabstrip .ctab[data-id="' + id + '"] img.tab-fav')), 'on the dark strip the red shows too: no plate (build 155: a plate only where a logo would vanish)');
   console.log('5. a tab whose page has not been read follows Clavis');
   const id2 = await p.evaluate(() => LV.tabs.open('https://other.example/', {})); await p.waitForTimeout(150);
   await p.evaluate((id) => { LV.tabs.native({ t: 'icon', id: id, src: window.__sq('#d01010'), dark: window.__sq('#1030d0'), url: 'https://other.example/' });

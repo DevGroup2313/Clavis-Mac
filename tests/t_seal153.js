@@ -65,7 +65,7 @@ const LOOK = (sel) => { const c = document.querySelector(sel); if (!c || !c.widt
   for (let i = 0; i < 6; i++) {
     await p.mouse.click(box.x + box.width / 2, box.y + box.height / 2); await p.waitForTimeout(40);
     seen.push(await p.evaluate(() => document.getElementById('bar-seal').getAttribute('data-flourish')));
-    await p.waitForTimeout(2500); if (await p.$('#door')) { await p.keyboard.press('Escape'); await p.waitForTimeout(250); }
+    await p.waitForTimeout(2500); if (await p.$('#door')) { await p.keyboard.press('Escape'); await p.waitForSelector('#door', { state: 'detached', timeout: 3000 }).catch(() => {}); }
   }
   ok(seen.every(n => ['swing', 'spin', 'quarter', 'lift', 'pulse', 'wobble', 'grand'].includes(n)), 'only the instrument\'s own: ' + seen.join(', '));
   ok(!seen.some(n => ['twirl', 'hop', 'beat'].includes(n)), 'never turned upside down, squashed or beating');
@@ -80,7 +80,7 @@ const LOOK = (sel) => { const c = document.querySelector(sel); if (!c || !c.widt
   console.log('6. Motion Still: nothing moves');
   await p.evaluate(() => LV.set('motion', 'still')); await p.waitForTimeout(300);
   const k0 = await p.evaluate(() => document.getElementById('bar-seal').__axKey);
-  await p.mouse.click(box.x + box.width / 2, box.y + box.height / 2); await p.waitForTimeout(1500); if (await p.$('#door')) { await p.keyboard.press('Escape'); await p.waitForTimeout(250); }
+  await p.mouse.click(box.x + box.width / 2, box.y + box.height / 2); await p.waitForSelector('#door', { timeout: 2500 }).catch(() => {}); if (await p.$('#door')) { await p.keyboard.press('Escape'); await p.waitForSelector('#door', { state: 'detached', timeout: 3000 }).catch(() => {}); }
   ok(await p.evaluate((k0) => { const w = document.getElementById('bar-seal'); return w.__axKey === k0 && !w.getAttribute('data-flourish') && getComputedStyle(w.querySelector('.s3-idle')).animationName === 'none'; }, k0), 'pressed in Still, no flourish and no sway');
   await p.evaluate(() => LV.set('motion', 'full'));
   console.log('7. the icons are the polished gold astrolabe');

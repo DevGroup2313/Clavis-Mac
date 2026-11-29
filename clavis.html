@@ -2,13 +2,13 @@
 <!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. No copying, adaptation,
      redistribution, reverse engineering or commercial use without the author's written permission. The parts carried
      inside under their own licences (WordNet, SCOWL, citeproc-js, the CSL styles, PDF.js and the fonts) keep them; see
-     the vendor and fonts folders. Build 596067bfef. -->
+     the vendor and fonts folders. Build 9725d34941. -->
 <html lang="en" data-dress="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Clavis</title>
-<meta name="version" content="154">
+<meta name="version" content="155">
 
 <meta name="description" content="Clavis, the Offline Project's search engine: the open web and the scholarly record online, everything you keep offline. No AI, no adverts, no tracking.">
 <meta name="theme-color" content="#f5f2ea">
@@ -1025,7 +1025,7 @@ html[data-dress="night"] .tour-ring{box-shadow:0 0 0 3px var(--gold),0 0 0 9999p
 .seal3d:focus-visible{outline:2.5px solid var(--focus);outline-offset:4px}
 .seal3d.s3-hover{scale:1.045}
 .seal3d.s3-down{scale:.93;transition-duration:.09s}
-.seal3d.s3-knock{animation:s3Knock .52s cubic-bezier(.34,1.45,.64,1)}
+/* build 155: the knock lives on the seal's own layer (.s3-fx, at the end of this file), never on the seal itself (see there) */
 @keyframes s3Knock{0%{scale:.93}42%{scale:1.07}72%{scale:.995}100%{scale:1.045}}
 .seal3d .s3-glow{position:absolute;inset:-12%;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .45s ease;
   background:radial-gradient(circle,rgba(216,176,92,.55),rgba(216,176,92,.18) 46%,rgba(216,176,92,0) 70%)}
@@ -3863,6 +3863,18 @@ html[data-depth="flat"] :is(#cv-suggest .sg-i,.cv-tabmenu .cv-tm-i,#cv-favbar .f
 .seal3d.sopt-painted.s3-live .ax-pin-cast{translate:calc(var(--px,0) * .55%) calc(var(--py,0) * .55%)}
 .seal3d.sopt-painted.s3-live .ax-pin{translate:calc(var(--px,0) * 1.35%) calc(var(--py,0) * 1.35%)}
 @media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .seal3d.sopt-painted .ax-l{transition:none}}
+/* ---------- build 155: the astrolabe steady after a press; the welcome door comes and goes softly ----------
+   Her words (29 November 2026): "There might also be a glitch or bug on Clavis' astrolabe logo button and its animation on the introduction
+   door and the top header area, the logo keeps on blinking in and out of view after I click on it to animate it, it looks off". On the door,
+   each of the card's parts rises in (.door148 > *, build 148), the seal too; the knock after a press set the seal's own animation, so when
+   it ended (0.6 s) the rise began again from nothing: the logo vanished and faded back. The knock now plays on the seal's own layer, which
+   no arrival uses, so nothing is played again. From the top bar the door opened 0.62 s into the flourish and covered the screen at once;
+   it now opens when the flourish has played (src/ui.js), and its veil comes and goes softly. */
+html .seal3d.seal3d.s3-knock .s3-fx{animation:s3Knock .52s cubic-bezier(.34,1.45,.64,1)}
+html[data-motion="full"] .door,html[data-motion="calm"] .door{animation:cvDoorVeil calc(.32s * var(--dur)) ease-out both}
+@keyframes cvDoorVeil{from{opacity:0}}
+.door.door-leaving{opacity:0;transition:opacity calc(.22s * var(--dur)) ease-in;pointer-events:none}
+html[data-motion="still"] .door.door-leaving{transition:none}
 </style>
 </head>
 <body>
@@ -5630,7 +5642,7 @@ window.LV_PANELS={
    browser's own Back key always goes back one step. Nothing here sends anything anywhere by itself. */
 (function(){
 "use strict";
-var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"154",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
+var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"155",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
 LV.SEAL_DAY=(window.LV_SEALS||{}).day||"";LV.SEAL_NIGHT=(window.LV_SEALS||{}).night||"";
 /* build 128: an edition (the Public sample, the Committee demo: tools/editions.py) names itself here; the full Clavis has none. Its
    pictures' keep has a name of its own, as its store has (src/edition.js) */
@@ -7276,7 +7288,9 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
   sm.title=T("Open the welcome door","Ouvrir la porte d’accueil","Louvri pòt akèy la");
   /* build 109: her words, "I also want a way to bring back Clavis' Introduction door from the main page ... I want the 3D animated logo
      button on the app's top left corner to be clickable and fufill that function". The seal plays its flourish, then the door opens. */
-  sm.addEventListener("click",function(){if(document.getElementById("door"))return;setTimeout(function(){UI.door(true);},LV.still()?0:620);});
+  /* build 155: the door opens once the seal's flourish has played (it opened at 0.62 s, in the middle of it, and covered the logo at once) */
+  sm.addEventListener("click",function(){if(document.getElementById("door"))return;if(LV.still()){UI.door(true);return;}var t0=Date.now();
+    (function wait(){if(document.getElementById("door"))return;if(!sm.getAttribute("data-flourish")||Date.now()-t0>1700){UI.door(true);return;}setTimeout(wait,50);})();});
   /* build 112: her words (26 November 2026), "The search bar already has the Everyday/Scholarly toggle on top of its text box but the same
      toggle buttons are duplicated on Clavis' header ... please remove the Everyday/Scholarly button toggle from Clavis' header and only leave
      the one that is on top of the search bar". The two index tabs stand on the search, on Home and on the results page (UI.modeTabs). */
@@ -7398,7 +7412,10 @@ UI.submit=function(q,tab){q=String(q||"").trim();if(!q)return;var mode=LV.S.mode
 /* ---------- the door: the first card, as Inkwell's ---------- */
 UI.door=function(force){if(!force&&(!LV.S.door||sessionStorage.getItem("lv_door")))return;try{sessionStorage.setItem("lv_door","1");}catch(e){}
   var d=h("div.door",{id:"door",role:"dialog","aria-modal":"true","aria-labelledby":"door-title"});
-  function shut(then){d.remove();document.removeEventListener("keydown",esc,true);if(then)then();else{var q=$("q");if(q)q.focus();}}
+  /* build 155: the door goes softly (its veil fades), then is taken away */
+  function shut(then){document.removeEventListener("keydown",esc,true);if(d.__leaving)return;d.__leaving=true;
+    function gone(){d.remove();if(then)then();else{var q=$("q");if(q)q.focus();}}
+    if(LV.still()){gone();return;}d.classList.add("door-leaving");setTimeout(gone,Math.round(230*(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dur"))||1)));}
   function esc(e){if(e.key==="Escape"){e.preventDefault();shut();}}
   var straight=h("input",{type:"checkbox",checked:!LV.S.door,on:{change:function(){LV.set("door",!straight.checked);}}});
   /* build 134, her words (27 November 2026): "Why are there TWO auto buttons on the Introduction door and why does the original one still add
@@ -13319,6 +13336,8 @@ X.isNew=isNew;
 X.floating=function(){return !!FEAT.float;};
 X.docked=function(){return document.body.classList.contains("cv-dock");};
 function upsert(t){var o=byId(t.id);if(!o){o={id:t.id,url:"",title:"",loading:false,back:false,fwd:false,err:"",pinned:false,icon:"",zoom:1};list.push(o);}
+  /* build 155: a tab that goes to another site lets the last site's logo go (it wore it until the new one came) */
+  if(t.url!==undefined&&o.url&&LV.host(t.url||"")!==LV.host(o.url)){o.icon="";o.iconNow="";o.iconNowHost="";}
   ["url","title","loading","back","fwd","err","progress","pinned","zoom","internal"].forEach(function(k){if(t[k]!==undefined)o[k]=t[k];});
   if(t.icon&&/^data:image\/(png|jpeg|gif|webp|x-icon|vnd\.microsoft\.icon|svg\+xml);base64,[A-Za-z0-9+\/=]+$/.test(t.icon))o.icon=t.icon;return o;}
 /* pinned tabs stand first, in the order she gave them */
@@ -13405,15 +13424,20 @@ X.iconOf=function(host){host=String(host||"").replace(/^www\./,"");return pick(I
    the site's own night logo when the page is dark, its day logo when it is light; until the page has been read, Clavis's Day and Night. */
 function pairFor(host){var p=ICONS[host];if(p&&typeof p==="object")return p;if(typeof p==="string")return {l:p,d:""};
   var st=X.storedPair?X.storedPair(host):null;return st?{l:st.src||"",d:st.dark||""}:null;}
-function tabChoice(t){var host=LV.host(t.url||""),p=pairFor(host),dark=t.look?t.look==="dark":night(),src="",which="";
-  if(p&&(p.l||p.d)){if(dark&&p.d){src=p.d;which="d";}else{src=p.l||p.d;which=p.d&&src===p.l?"l":"";}}
-  else{src=(dark&&t.iconDark)||t.icon||"";which=dark&&t.iconDark?"d":(t.iconDark?"l":"");}
-  /* a logo made for a dark page shown on Clavis's light strip (or one made for a light page on the dark strip) stands on a small plate
-     of its own look, so it never vanishes */
-  return {src:src,plate:which==="d"&&!night()?"fav-on-dark":which==="l"&&night()?"fav-on-light":""};}
+/* build 155, her words (29 November 2026): "Clavis' web browser still does not recognise the websites logos and does not apply the right
+   logo day mode look to Carpe Diem's demo website. It also distorts other apps logos and does not show their Day and Night mode looks."
+   The tab and the address wear the logo the page itself shows now ("now": the app reads which of its links hold, and reads them again
+   when the page changes them, as her demo does with its own Night). Until then, the site's pair by the page's look. No logo is ever
+   turned or recoloured: one that would vanish on the strip (a dark logo on a clear ground by night, a white one by day) stands on a small
+   plate of the other look. */
+function plateFor(src,host){var k=src&&X.toneOf?X.toneOf(src,host):"";return k==="dark"&&night()?"fav-on-light":k==="light"&&!night()?"fav-on-dark":"";}
+function tabChoice(t){var host=LV.host(t.url||""),src="";
+  if(t.iconNow&&t.iconNowHost===host)src=t.iconNow;
+  else{var p=pairFor(host),dark=t.look?t.look==="dark":night();if(p&&(p.l||p.d))src=(dark&&p.d)?p.d:(p.l||p.d);else src=t.icon||"";}
+  return {src:src,plate:plateFor(src,host)};}
 function tabIcon(t){return tabChoice(t).src;}
 function isTab(t){return !!t&&t.id!=null&&byId(t.id)===t;}
-function face(t){var host=LV.host(t.url||""),c=isTab(t)?tabChoice(t):{src:t.icon||X.iconOf(host),plate:""},src=c.src;
+function face(t){var host=LV.host(t.url||""),c=isTab(t)?tabChoice(t):{src:t.icon||X.iconOf(host),plate:""},src=c.src;if(!isTab(t))c.plate=plateFor(src,host);
   if(src){var at={src:src,alt:"","aria-hidden":"true",draggable:"false","data-host":host};if(isTab(t))at["data-tab"]=String(t.id);
     var img=h("img.tab-fav"+(c.plate?"."+c.plate:""),at);img.addEventListener("error",function(){if(img.parentNode)img.parentNode.replaceChild(mono(host),img);});return img;}
   return mono(host);}
@@ -13421,7 +13445,7 @@ X.face=face;
 /* Day turned to Night, or back: every logo shown takes its other look where it stands (the strip, the address, the favourites, the start
    page, the History), nothing drawn again */
 function swapFaces(host){[].forEach.call(document.querySelectorAll("img[data-host]"),function(img){var hh=img.getAttribute("data-host");if(host&&hh!==host)return;
-  var tid=img.getAttribute("data-tab"),t=tid!=null?byId(+tid):null,c=t?tabChoice(t):{src:X.iconOf(hh),plate:""};
+  var tid=img.getAttribute("data-tab"),t=tid!=null?byId(+tid):null,c=t?tabChoice(t):{src:X.iconOf(hh),plate:""};if(!t)c.plate=plateFor(c.src,hh);
   if(c.src&&img.getAttribute("src")!==c.src)img.setAttribute("src",c.src);
   img.classList.toggle("fav-on-dark",c.plate==="fav-on-dark");img.classList.toggle("fav-on-light",c.plate==="fav-on-light");});}
 X.swapFaces=swapFaces;
@@ -13619,11 +13643,18 @@ function hits(e,hr){if(!shown(e))return false;var r=e.getBoundingClientRect();re
 function solids(){var out=[],modal=false;if(!hole)return {rects:out,modal:false};var hr=hole.getBoundingClientRect(),vw=innerWidth,vh=innerHeight;
   function add(e){if(!hits(e,hr))return;var r=e.getBoundingClientRect();if(r.left<=hr.left+2&&r.top<=hr.top+2&&r.right>=hr.right-2&&r.bottom>=hr.bottom-2)modal=true;
     out.push([Math.floor(r.left),Math.floor(r.top),Math.ceil(r.width),Math.ceil(r.height)]);}
+  /* build 155, her words (29 November 2026): "the side emoji buttons do not work AT ALL on the browser's websites. The buttons just appear on
+     the page and basically do nothing when I click on them. Schedae's panel does not open and the sticky notes do not float over the page".
+     The side column (.fabs) and its inner column (.fab-col) let the pointer through, and only the buttons themselves take it; the list
+     took .fab-col whole or not at all, and as it lets the pointer through, not at all: only the tuck key was told to the app, so every
+     side button's press fell through to the page beneath. Now every part that takes the pointer is told, however deep its wrapper. */
+  function take(e,depth){var st;try{st=getComputedStyle(e);}catch(x){return;}if(st.display==="none")return;
+    if(st.pointerEvents!=="none"&&st.visibility!=="hidden"){add(e);return;}if(depth>8)return;for(var j=0;j<e.children.length;j++)take(e.children[j],depth+1);}
   var kids=document.body.children;
   for(var i=0;i<kids.length;i++){var e=kids[i],tg=e.tagName;if(tg==="SCRIPT"||tg==="STYLE"||tg==="NOSCRIPT"||tg==="LINK"||tg==="TEMPLATE")continue;
-    if(e.id==="fabs"||e.id==="sticky-pins"){[].forEach.call(e.querySelectorAll(e.id==="fabs"?":scope > *, .fab-panel, [role=dialog]":".sticky-note, .sticky-card-menu-back, .sticky-card-menu, .sticky-panel-back, .sticky-panel"),function(c){if(getComputedStyle(c).pointerEvents!=="none")add(c);});continue;}
+    if(e.id==="fabs"||e.id==="sticky-pins"){for(var j=0;j<e.children.length;j++)take(e.children[j],1);continue;}
     if(ALLOW[e.id]||(e.classList&&e.classList.contains("skip")))continue;
-    if(getComputedStyle(e).pointerEvents==="none")continue;add(e);}
+    take(e,0);}
   if(modal)out=[[0,0,vw,vh]];return {rects:out.slice(0,64),modal:modal};}
 var solidT=0,lastSolid="";
 function solidSoon(){if(!FEAT.float||!frame()||solidT)return;solidT=requestAnimationFrame(function(){solidT=0;if(!frame())return;var s=solids(),k=JSON.stringify(s);
@@ -13807,8 +13838,13 @@ X.native=function(ev){if(!ev||typeof ev!=="object")return;
     case "close":var c=byId(ev.id);if(c){list.splice(list.indexOf(c),1);shut.push({url:c.url,title:c.title,pinned:c.pinned});if(active===ev.id)active=ev.active||0;render();}break;
     case "show":if(ev.id===0||byId(ev.id)){active=ev.id;render();}break;
     case "snap":if(lowered&&snap&&ev.id===active&&typeof ev.src==="string"&&/^data:image\/(jpeg|png);base64,/.test(ev.src))snap.src=ev.src;break;
-    case "icon":var o=byId(ev.id);if(o&&isPic(ev.src)){var dk=isPic(ev.dark)?ev.dark:"";upsert({id:ev.id,icon:ev.src,iconDark:dk});var host=LV.host(o.url||ev.url||"");
-        if(host){ICONS[host]={l:ev.src,d:dk};LV.emit("tabicon",{host:host,src:ev.src,dark:dk});}renderSoon();if(ev.id===active)siteRow();}break;
+    case "icon":var o=byId(ev.id);if(o&&(isPic(ev.src)||isPic(ev.now))){var dk=isPic(ev.dark)?ev.dark:"",nw=isPic(ev.now)?ev.now:"",host=LV.host(o.url||ev.url||"");
+        upsert({id:ev.id,icon:isPic(ev.src)?ev.src:nw});o.iconNow=nw;o.iconNowHost=host;o.iconNowDark=!!ev.nowDark;
+        /* build 155: a site that names its own pair keeps it; one that changes its one logo with its own Night (her demo) is learnt look by look */
+        if(host){var pr=(ICONS[host]&&typeof ICONS[host]==="object")?ICONS[host]:{l:"",d:""},np;
+          if(dk)np={l:isPic(ev.src)?ev.src:pr.l,d:dk};else if(nw)np=ev.nowDark?{l:pr.l||"",d:nw}:{l:nw,d:pr.d||""};else np={l:ev.src,d:""};
+          if(np.d===np.l)np.d="";ICONS[host]=np;LV.emit("tabicon",{host:host,src:np.l||np.d,dark:np.l?np.d:""});}
+        renderSoon();if(ev.id===active)siteRow();}break;
     case "look":var lk=byId(ev.id);if(lk&&(ev.look==="dark"||ev.look==="light")&&lk.look!==ev.look){lk.look=ev.look;swapFaces(LV.host(lk.url||""));}break;
     case "zoom":var zt=byId(ev.id);if(zt&&typeof ev.z==="number"){zt.zoom=ev.z;if(ev.id===active)siteRow();}break;
     case "download":if(ev.name){var dd=X.downloads.filter(function(d){return d.name===ev.name;})[0];if(!dd){dd={name:ev.name,at:Date.now()};X.downloads.push(dd);}dd.state=ev.state||"start";if(X.downloads.length>40)X.downloads.shift();siteRow();}
@@ -13910,29 +13946,27 @@ function readLogo(px){var d=px.data,n=0,clear=0,ink=0,wsum=0,sat=0,rim=0,rimWhit
   return {clear:clear/n,ink:wsum?ink/wsum:0,sat:wsum?sat/wsum:0,plate:rim?rimWhite/rim:0};}
 function vanishesByNight(r){return (r.clear>=0.12&&contrast(r.ink,NIGHT_G)<2.4)||(r.clear<0.12&&r.plate>=0.85&&r.sat<0.2);}
 function vanishesByDay(r){return r.clear>=0.12&&contrast(r.ink,DAY_G)<1.7;}
-/* the lightness turned over, each colour's hue and strength kept */
-function hue2(p,q,t){if(t<0)t+=1;if(t>1)t-=1;return t<1/6?p+(q-p)*6*t:t<1/2?q:t<2/3?p+(q-p)*(2/3-t)*6:p;}
-function turned(px){try{var c=document.createElement("canvas");c.width=c.height=32;var g=c.getContext("2d"),o=g.createImageData(32,32),s=px.data,d=o.data;
-  for(var i=0;i<s.length;i+=4){var r=s[i]/255,gg=s[i+1]/255,b=s[i+2]/255,mx=Math.max(r,gg,b),mn=Math.min(r,gg,b),l=(mx+mn)/2,hu=0,sa=0;
-    if(mx!==mn){var dd=mx-mn;sa=l>0.5?dd/(2-mx-mn):dd/(mx+mn);hu=(mx===r?(gg-b)/dd+(gg<b?6:0):mx===gg?(b-r)/dd+2:(r-gg)/dd+4)/6;}
-    l=1-l;if(!sa){d[i]=d[i+1]=d[i+2]=Math.round(l*255);}
-    else{var q=l<0.5?l*(1+sa):l+sa-l*sa,p=2*l-q;d[i]=Math.round(hue2(p,q,hu+1/3)*255);d[i+1]=Math.round(hue2(p,q,hu)*255);d[i+2]=Math.round(hue2(p,q,hu-1/3)*255);}
-    d[i+3]=s[i+3];}
-  g.putImageData(o,0,0);var u=c.toDataURL("image/png");return u.length<9000?u:"";}catch(e){return "";}}
-/* a site's logos for the day and the night: {l, d}, d empty when the day's serves the night too */
+/* build 155, her words (29 November 2026): "It also distorts other apps logos and does not show their Day and Night mode looks." A logo
+   is never turned or recoloured any more (build 150 turned the lightness of a logo it judged would vanish, which made her apps' seals
+   their own negatives): a site's logos are kept as the site made them, its night logo only where the site gives one or shows one, and a
+   logo that would vanish on the strip stands on a small plate instead (X.toneOf, src/tabs.js plateFor) */
 function pairOf(src,dark){return Promise.all([raster(src),dark?raster(dark):Promise.resolve(null)]).then(function(r){var a=r[0],b=r[1];if(!a||!a.url)return null;
-  var day=a.url,nite="";
-  if(a.px){var lk=readLogo(a.px);if(vanishesByDay(lk)){nite=a.url;day=turned(a.px)||a.url;}else if(!(b&&b.url)&&vanishesByNight(lk))nite=turned(a.px);}
-  if(b&&b.url)nite=b.url;
-  return {l:day,d:nite&&nite!==day?nite:""};});}
+  var nite=b&&b.url?b.url:"";return {l:a.url,d:nite&&nite!==a.url?nite:""};});}
+/* whether a logo would vanish on the strip: "dark" (by night), "light" (by day), or "" (it shows on both); read once, then kept */
+var TONE={},TONES=0;
+X.toneOf=function(src,host){if(!src)return "";var k=TONE[src];if(k!==undefined)return k===1?"":k;if(TONES>600){TONE={};TONES=0;}TONE[src]=1;TONES++;
+  raster(src).then(function(r){var t="";if(r&&r.px){var lk=readLogo(r.px);t=vanishesByNight(lk)?"dark":vanishesByDay(lk)?"light":"";}TONE[src]=t;if(t&&X.swapFaces)X.swapFaces(host||undefined);})
+    .catch(function(){TONE[src]="";});return "";};
 X.pairOf=pairOf;
 LV.on("tabicon",function(e){if(!e||!e.host||!e.src)return;var host=e.host;loadFav().then(function(){return pairOf(e.src,e.dark||"");}).then(function(p){if(!p)return;
-  if(X.setPair)X.setPair(host,p);var o=FAV[host];if(o&&o.v===2&&o.src===p.l&&(o.dark||"")===p.d){o.at=Date.now();return;}
-  FAV[host]={src:p.l,dark:p.d,at:Date.now(),v:2};favDirty=true;saveFav();}).catch(function(){});});
-/* the logos kept before build 150 had no night look: each is read once, quietly, one after another */
-function upgradeFav(){var keys=Object.keys(FAV||{}).filter(function(k){return FAV[k]&&FAV[k].src&&FAV[k].v!==2;});if(!keys.length)return;var i=0;
+  if(X.setPair)X.setPair(host,p);var o=FAV[host];if(o&&o.v===3&&o.src===p.l&&(o.dark||"")===p.d){o.at=Date.now();return;}
+  FAV[host]={src:p.l,dark:p.d,at:Date.now(),v:3};favDirty=true;saveFav();}).catch(function(){});});
+/* the logos kept before build 155 are kept as their sites made them: a night look made by turning (builds 150 to 154) is let go, and the
+   site's own comes back the next time its page is open; each is seen to once, quietly, one after another */
+function upgradeFav(){var keys=Object.keys(FAV||{}).filter(function(k){return FAV[k]&&FAV[k].src&&FAV[k].v!==3;});if(!keys.length)return;var i=0;
   (function next(){if(i>=keys.length){if(X.swapFaces)X.swapFaces();return;}var k=keys[i++],o=FAV[k];
-    pairOf(o.src,"").then(function(p){if(p&&FAV[k]===o){FAV[k]={src:p.l,dark:p.d,at:o.at||Date.now(),v:2};favDirty=true;saveFav();}}).catch(function(){}).then(function(){setTimeout(next,15);});})();}
+    if(o.v===2){FAV[k]={src:o.src,dark:"",at:o.at||Date.now(),v:3};favDirty=true;saveFav();setTimeout(next,1);return;}
+    pairOf(o.src,"").then(function(p){if(p&&FAV[k]===o){FAV[k]={src:p.l,dark:p.d,at:o.at||Date.now(),v:3};favDirty=true;saveFav();}}).catch(function(){}).then(function(){setTimeout(next,15);});})();}
 LV.on("tabsready",function(){loadFav().then(function(){if(X.isNew&&X.isNew()&&X.drawNew)X.drawNew();setTimeout(upgradeFav,1500);});});
 
 /* ---------- build 148: her favourites, kept sealed with the library (the star in the address, the favourites bar, the start page) ---------- */

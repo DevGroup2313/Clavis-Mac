@@ -55,6 +55,9 @@ const L = (p) => p ? (0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]) / 255 : -1;
     await p.evaluate(([id, u, kind, dark]) => LV.tabs.native({ t: 'icon', id: id, src: window.__logo(kind), dark: dark ? window.__logo(dark) : '', url: u }), [id, u, kind, dark]);
     await p.evaluate(([id, u]) => LV.tabs.native({ t: 'tab', id: id, url: u, title: 'Site ' + id, loading: false }), [id, u]); await p.waitForTimeout(500); return id; };
   const stripPx = (id, x, y) => p.evaluate(([id, x, y]) => window.__px(document.querySelector('#tabstrip .ctab[data-id="' + id + '"] img.tab-fav'), x, y), [id, x, y]);
+  /* build 155: the plate a logo stands on (a class on its picture), never a change to the picture itself */
+  const plateOf = (sel) => p.evaluate((sel) => { const i = document.querySelector(sel); return !i ? 'none' : i.classList.contains('fav-on-light') ? 'light' : i.classList.contains('fav-on-dark') ? 'dark' : ''; }, sel);
+  const stripPlate = (id) => plateOf('#tabstrip .ctab[data-id="' + id + '"] img.tab-fav');
 
   console.log('1. a site that gives its own logo for the night');
   const own = await open('https://own.example/', 'orange', 'teal');
@@ -67,17 +70,21 @@ const L = (p) => p ? (0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]) / 255 : -1;
   ok(await p.evaluate((id) => (document.querySelector('#tabstrip .ctab[data-id="' + id + '"] img.tab-fav') || {}).__kept === 1, own), 'changed where it stands, nothing drawn again');
   await dress('day');
 
-  console.log('2. a dark logo on a clear ground takes its lightness turned over by night, its colour kept');
+  /* build 155, her words: "It also distorts other apps logos and does not show their Day and Night mode looks". Build 150 turned a dark
+     logo's lightness over by night (her apps' seals became their own negatives): now a logo is always the site's own, and one that would
+     vanish on the strip stands on a small plate of the other look. */
+  console.log('2. a dark logo on a clear ground stays as the site made it; by night it stands on a small light plate');
   const blk = await open('https://black.example/', 'black');
-  ok(L(await stripPx(blk)) < 0.1, 'by day: black, as the site made it');
+  ok(L(await stripPx(blk)) < 0.1 && await stripPlate(blk) === '', 'by day: black, as the site made it, with no plate');
   await dress('night');
-  ok(L(await stripPx(blk)) > 0.85, 'by night: white, so it never vanishes on the dark strip');
+  ok(L(await stripPx(blk)) < 0.1, 'by night: still black, never turned');
+  ok(await stripPlate(blk) === 'light', 'on a small light plate, so it never vanishes on the dark strip');
   const navy = await open('https://navy.example/', 'navy');
   px = await stripPx(navy);
-  ok(L(px) > 0.35 && px[2] > px[0] && px[2] > 150, 'navy turns a light blue, still blue (' + px + ')');
+  ok(px && Math.abs(px[0] - 26) < 12 && Math.abs(px[1] - 61) < 12 && Math.abs(px[2] - 124) < 12 && await stripPlate(navy) === 'light', 'navy stays the site\'s navy by night, on the light plate (' + px + ')');
   await dress('day');
   px = await stripPx(navy);
-  ok(px && Math.abs(px[0] - 26) < 12 && Math.abs(px[1] - 61) < 12 && Math.abs(px[2] - 124) < 12, 'and back to the site\'s own navy by day (' + px + ')');
+  ok(px && Math.abs(px[0] - 26) < 12 && Math.abs(px[1] - 61) < 12 && Math.abs(px[2] - 124) < 12 && await stripPlate(navy) === '', 'and by day the same navy, with no plate (' + px + ')');
 
   console.log('3. a colourful logo stays the site\'s own by night');
   const col = await open('https://colour.example/', 'colour');
@@ -87,31 +94,31 @@ const L = (p) => p ? (0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]) / 255 : -1;
   ok(dayCol && nightCol && dayCol.join() === nightCol.join() && dayCol[0] > 200 && dayCol[1] < 40, 'its red is still its red (' + dayCol + ' / ' + nightCol + ')');
   await dress('day');
 
-  console.log('4. a grey logo on a white plate takes the plate\'s night look');
+  console.log('4. a grey logo on its own white plate keeps it by night');
   const pl = await open('https://plate.example/', 'plate');
   ok(L(await stripPx(pl, 2, 2)) > 0.9 && L(await stripPx(pl)) < 0.2, 'by day: the white plate and its dark mark');
   await dress('night');
-  ok(L(await stripPx(pl, 2, 2)) < 0.05 && L(await stripPx(pl)) > 0.85, 'by night: a dark plate and a light mark');
+  ok(L(await stripPx(pl, 2, 2)) > 0.9 && L(await stripPx(pl)) < 0.2, 'by night: the same white plate and dark mark, as the site made them');
   await dress('day');
 
   console.log('5. a white logo on a clear ground never vanishes on the Ivory either');
   const wh = await open('https://white.example/', 'white');
-  ok(L(await stripPx(wh)) < 0.1, 'by day: drawn dark');
+  ok(L(await stripPx(wh)) > 0.9 && await stripPlate(wh) === 'dark', 'by day: white, as the site made it, on a small dark plate');
   await dress('night');
-  ok(L(await stripPx(wh)) > 0.9, 'by night: white, as the site made it');
+  ok(L(await stripPx(wh)) > 0.9 && await stripPlate(wh) === '', 'by night: white, with no plate');
 
   console.log('6. every logo shown follows: the address, the favourites bar, the start page');
   await p.evaluate((id) => LV.tabs.show(id), blk); await p.waitForTimeout(400);
   const addrPx = () => p.evaluate(() => window.__px(document.querySelector('.cv-site .cv-addr-fav img')));
-  ok(L(await addrPx()) > 0.85, 'by night the address shows the light logo');
+  ok(L(await addrPx()) < 0.1 && await plateOf('.cv-site .cv-addr-fav img') === 'light', 'by night the address shows the site\'s own black logo, on its light plate');
   await dress('day');
-  ok(L(await addrPx()) < 0.1, 'by day the black one');
+  ok(L(await addrPx()) < 0.1 && await plateOf('.cv-site .cv-addr-fav img') === '', 'by day the black one, with no plate');
   await p.evaluate(() => LV.tabs.favs.add('https://black.example/', 'Black')); await p.waitForTimeout(500);
   await dress('night');
-  ok(L(await p.evaluate(() => window.__px(document.querySelector('#cv-favbar img.tab-fav')))) > 0.85, 'the favourites bar too');
+  ok(L(await p.evaluate(() => window.__px(document.querySelector('#cv-favbar img.tab-fav')))) < 0.1 && await plateOf('#cv-favbar img.tab-fav') === 'light', 'the favourites bar too');
   await p.evaluate(() => LV.tabs.newTab()); await p.waitForTimeout(700);
   const tileL = L(await p.evaluate(() => window.__px([...document.querySelectorAll('#cv-newtab img.tab-fav')].find(i => i.getAttribute('data-host') === 'black.example'))));
-  ok(tileL > 0.85, 'and the start page (' + tileL.toFixed(2) + ')');
+  ok(tileL < 0.1, 'and the start page, the site\'s own logo (' + tileL.toFixed(2) + ')');
 
   console.log('7. the browser follows Clavis\'s Day and Night: on Auto, the device\'s');
   await p.evaluate(() => { window.__T.length = 0; }); await p.evaluate(() => LV.set('dress', 'auto')); await p.waitForTimeout(400);
@@ -120,7 +127,7 @@ const L = (p) => p ? (0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]) / 255 : -1;
   await p.emulateMedia({ colorScheme: 'dark' }); await p.waitForTimeout(500);
   th = await p.evaluate(() => window.__T.filter(c => c[0] === 'tabs_theme').map(c => c[1].night));
   ok(th[th.length - 1] === true && await p.evaluate(() => LV.night()), 'the device turns dark: Clavis and its pages are told Night (' + th + ')');
-  ok(L(await stripPx(blk)) > 0.85, 'and the logos take their night look with it');
+  ok(L(await stripPx(blk)) < 0.1 && await stripPlate(blk) === 'light', 'and the logos take the Night with it: the light plate, the logo untouched');
   await p.evaluate(() => LV.set('dress', 'day')); await p.waitForTimeout(400);
   th = await p.evaluate(() => window.__T.filter(c => c[0] === 'tabs_theme').map(c => c[1].night));
   ok(th[th.length - 1] === false && L(await stripPx(blk)) < 0.1, 'Day chosen in Display holds, though the device is dark');
@@ -132,14 +139,16 @@ const L = (p) => p ? (0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]) / 255 : -1;
   await p.evaluate(([id]) => LV.tabs.native({ t: 'icon', id: id + 0, src: 'data:text/html;base64,PHNjcmlwdD4=', url: 'https://bad.example/' }), [bad]); await p.waitForTimeout(500);
   ok(await p.evaluate(() => [...document.querySelectorAll('img[data-host]')].every(i => /^data:image\/png;base64,/.test(i.getAttribute('src')))), 'no logo shown is an address to fetch, or anything but a picture');
 
-  console.log('9. logos kept before build 150 are read once and take their night look');
-  await p.evaluate(() => LV.db.put('meta', { id: 'favicons', at: Date.now(), map: { 'old.example': { src: window.__logo('black'), at: Date.now() } } }));
+  console.log('9. logos kept before build 155: the site\'s own kept, a night look made by turning let go');
+  await p.evaluate(() => LV.db.put('meta', { id: 'favicons', at: Date.now(), map: { 'old.example': { src: window.__logo('black'), dark: window.__logo('white'), at: Date.now(), v: 2 },
+    'older.example': { src: window.__logo('navy'), at: Date.now() } } }));
   await p.evaluate(() => LV.set('dress', 'night'));
   await go(); await p.waitForTimeout(2600);
-  const kept = await p.evaluate(() => LV.db.get('meta', 'favicons').then(r => r && r.map && r.map['old.example']));
-  ok(kept && kept.v === 2 && kept.dark && kept.dark !== kept.src, 'the old logo now has its night look, kept sealed with the rest');
+  const kept = await p.evaluate(() => LV.db.get('meta', 'favicons').then(r => r && r.map));
+  ok(kept && kept['old.example'] && kept['old.example'].v === 3 && !kept['old.example'].dark && kept['old.example'].src, 'a logo kept by build 150 to 154: its turned night look let go, its own kept, sealed with the rest');
+  ok(kept && kept['older.example'] && kept['older.example'].v === 3 && kept['older.example'].src, 'one kept before build 150: kept as the site made it');
   const shown = L(await p.evaluate(() => { const i = new Image(); i.src = LV.tabs.iconOf('old.example'); return window.__px(i); }));
-  ok(shown > 0.85, 'and it is the one shown by night (' + shown.toFixed(2) + ')');
+  ok(shown < 0.1, 'and by night it is shown as the site made it (' + shown.toFixed(2) + ')');
 
   console.log('10. Display says how the tabs follow Day and Night');
   const tipOf = async (want) => { await p.evaluate(() => LV.tabs.show(0)); await p.evaluate(() => LV.ui.settings()); await p.waitForTimeout(400);

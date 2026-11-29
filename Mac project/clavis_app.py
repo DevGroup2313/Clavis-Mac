@@ -744,7 +744,7 @@ def web_get(url, headers=None):
     url = str(url or "")
     if len(url) > 4096 or not web_allowed(url):
         return {"status": 0, "error": "not allowed"}
-    h = {"Accept": "application/json", "User-Agent": "Clavis/154 (The Offline Project)"}
+    h = {"Accept": "application/json", "User-Agent": "Clavis/155 (The Offline Project)"}
     for k, v in (headers or {}).items():
         if k in ("X-Subscription-Token", "Accept-Language", "Accept") and isinstance(v, str) and len(v) < 400 and "\n" not in v and "\r" not in v:
             h[k] = v
@@ -878,10 +878,25 @@ def dark_js(mode):
 
 # The site's own logo: the links the page itself gives (largest first), else /favicon.ico. The app fetches it, without the site's cookies.
 # build 150: each link's media too, so a logo the site gives for the night (media="(prefers-color-scheme: dark)") is found.
-ICON_JS = r"""(function(){try{var out=[],seen={};function add(h,sz,t,m){if(!h||seen[h])return;seen[h]=1;out.push({href:h,sizes:sz||"",type:t||"",media:m||""});}
+# build 155, her words (29 November 2026): "Clavis' web browser still does not recognise the websites logos and does not apply the right logo
+# day mode look to Carpe Diem's demo website. It also distorts other apps logos and does not show their Day and Night mode looks." Her demo
+# takes its own Day and Night pair apart as it loads and changes one logo in place with its own Night, so the pair Clavis read (build 150)
+# was often the night one by day. Now each link says whether its media holds now ("on"), the page says whether it stands in the Night
+# ("dark"), and the tab wears the logo the page itself shows now; "sig" lets the app see when the page changes it.
+# the page's logo links as they stand: each with whether its media holds now; the same reading for ICON_JS and LOOKSIG_JS, so their
+# signatures can be compared
+_LINKS_JS = r"""function __links(){var out=[],seen={};function on(m){if(!m)return true;try{return !!(window.matchMedia&&window.matchMedia(m).matches);}catch(e){return true;}}
+function add(h,sz,t,m){if(!h||seen[h])return;seen[h]=1;out.push({href:h,sizes:sz||"",type:t||"",media:m||"",on:on(m)});}
 [].forEach.call(document.querySelectorAll("link[rel]"),function(l){var r=(l.getAttribute("rel")||"").toLowerCase();
   if(/(^|\s)(icon|shortcut|apple-touch-icon|apple-touch-icon-precomposed|mask-icon)(\s|$)/.test(r)&&!/mask-icon/.test(r))add(l.href,l.getAttribute("sizes"),l.getAttribute("type"),l.getAttribute("media"));});
-add(location.origin+"/favicon.ico","","image/x-icon","");return JSON.stringify({page:location.href,icons:out.slice(0,10)});}catch(e){return "{}";}})()"""
+add(location.origin+"/favicon.ico","","image/x-icon","");out=out.slice(0,10);
+var sig=out.map(function(o){var h=o.href||"";return h.length+":"+h.slice(0,48)+h.slice(-48)+":"+o.media+":"+(o.on?1:0);}).join("|");return {icons:out,sig:sig};}"""
+ICON_JS = r"""(function(){try{""" + _LINKS_JS + r"""var L=__links(),dk=false;try{dk=!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);}catch(e){}
+return JSON.stringify({page:location.href,icons:L.icons,dark:dk,sig:L.sig});}catch(e){return "{}";}})()"""
+
+# build 155: the look of the page and the signature of its logos, in one small script for the 3-second look at the tab on the screen
+LOOKSIG_JS = (r"""(function(){var look="",sig="";try{look=__LOOK__;}catch(e){}try{""" + _LINKS_JS + r"""sig=__links().sig;}catch(e){}
+return JSON.stringify({look:look,sig:sig});})()""").replace("__LOOK__", LOOK_JS)
 
 # Find on this page: how many times the words stand in it, and the next (or the one before) chosen and shown
 FIND_JS = r"""(function(q,back){try{var sel=window.getSelection&&window.getSelection();
@@ -1124,7 +1139,7 @@ def _svg_held(data, night):
     return text.encode("utf-8")
 
 
-def fetch_icon(candidates, page_url):
+def fetch_icon(candidates, page_url, dark=False):
     """The logo a page names for itself, by day and by night, as pictures the strip can show: {"light": data:..., "dark": data:... or ""}.
     build 150: the site's own logo for the night (a link with media="(prefers-color-scheme: dark)"); an SVG logo that changes itself is
     held once to Day and once to Night. A logo with no night look of its own is cared for on the page's side (src/browser.js)."""
@@ -1138,7 +1153,10 @@ def fetch_icon(candidates, page_url):
         origin = ""
     # build 153: kept by the site and the very logos its page names (two pages of one site may name different ones: GitHub's Mac and PC
     # showed a page in its own Night given the logo of another page of the same address); a logo that could not be had is never kept
-    names = sorted("%s|%s" % (str(c.get("href") or ""), str(c.get("media") or "")) for c in (candidates or []) if isinstance(c, dict))
+    # build 155: and whether each link holds now, and the page's Day or Night (the logo it shows now depends on both)
+    names = sorted("%s|%s|%s" % (str(c.get("href") or ""), str(c.get("media") or ""), "0" if c.get("on") is False else "1")
+                   for c in (candidates or []) if isinstance(c, dict))
+    names.append("dark" if dark else "light")
     key = origin + "#" + hashlib.sha256("\n".join(names).encode("utf-8", "replace")).hexdigest()[:24] if origin else ""
     if key and key in ICON_CACHE:
         return ICON_CACHE[key]
@@ -1163,9 +1181,14 @@ def fetch_icon(candidates, page_url):
         m = str(c.get("media") or "")
         return "dark" if re.search(r"prefers-color-scheme\s*:\s*dark", m, re.I) else ("light" if re.search(r"prefers-color-scheme\s*:\s*light", m, re.I) else "")
 
+    had = {}   # build 155: each picture fetched once in a call, though the pair and the logo shown now may name the same
+
     def first(cands):
         for c in sorted(cands, key=score, reverse=True)[:4]:
-            got = _icon_bytes(c.get("href"))
+            h = c.get("href")
+            if h not in had:
+                had[h] = _icon_bytes(h)
+            got = had[h]
             if got:
                 return got
         return None
@@ -1192,9 +1215,20 @@ def fetch_icon(candidates, page_url):
             if night is not None:
                 data = night
         out["dark"] = addr(mime, data)
-    if key and (out["light"] or out["dark"]):
+    # build 155: the logo the page shows now (the links whose media holds now, as a browser chooses), held to the page's Day or Night when
+    # it is an SVG that changes itself; never turned or recoloured
+    got = first([c for c in cands if c.get("on") is not False])
+    if got:
+        mime, data = got
+        if mime == "image/svg+xml":
+            held = _svg_held(data, bool(dark))
+            if held is not None:
+                data = held
+        out["now"] = addr(mime, data)
+        out["now_dark"] = bool(dark)
+    if key and (out["light"] or out["dark"] or out.get("now")):
         ICON_CACHE[key] = out
-    if not (out["light"] or out["dark"]):
+    if not (out["light"] or out["dark"] or out.get("now")):
         _tab_note("a site named %d logo links and none could be had" % min(len(cands), 10))   # build 152: by count only, never the site
     return out
 
@@ -1230,6 +1264,7 @@ class TabHost:
         self.info = {}          # id -> {"url", "title", "loading", "back", "fwd", "progress", "err"}
         self.active = 0         # 0: Clavis's own page
         self.rect = None        # the hole, in the page's pixels: (x, y, w, h, dpr)
+        self.icon_sigs = {}     # build 155: per tab, the signature of the logo links its page named when they were last read
         self.lowered = False
         self.pending = ""       # a page to open once a new window's page says hello
         self.native = None
@@ -1438,16 +1473,20 @@ class TabHost:
                 return False
         return True
 
-    def icon_for(self, tid, candidates, page_url, fallback=None):
+    def icon_for(self, tid, candidates, page_url, fallback=None, sig="", dark=False):
         """The site's own logo, by day and by night (build 150), fetched away from the window's thread and sent to the strip; when the
-        page names none that can be had, fallback (Windows: the web view's own logo)."""
+        page names none that can be had, fallback (Windows: the web view's own logo). build 155: with the logo the page shows now
+        ("now"), which the tab wears, and the signature of the links read (sig), so a change the page makes is seen."""
+        if sig:
+            self.icon_sigs[tid] = str(sig)
+
         def run():
-            got = fetch_icon(candidates, page_url) or {}
+            got = fetch_icon(candidates, page_url, bool(dark)) or {}
             if tid not in self.info:
                 return
-            if got.get("light") or got.get("dark"):
-                tab_push(self.window, {"t": "icon", "id": tid, "src": got.get("light") or got.get("dark"), "dark": got.get("dark") or "",
-                                       "url": page_url})
+            if got.get("light") or got.get("dark") or got.get("now"):
+                tab_push(self.window, {"t": "icon", "id": tid, "src": got.get("light") or got.get("dark") or got.get("now"), "dark": got.get("dark") or "",
+                                       "now": got.get("now") or "", "nowDark": bool(got.get("now_dark")), "url": page_url})
             elif fallback is not None:
                 fallback()
         _threading.Thread(target=run, name="clavis-icon", daemon=True).start()
@@ -1513,8 +1552,27 @@ class TabHost:
 
     # ---- build 152: the look each page shows (dark or light), so its tab and its address wear the site's logo for that look
     def look_of(self, tid, value):
-        v = str(value or "").strip().strip('"')
-        if v not in ("dark", "light") or tid not in self.info or self.looks.get(tid) == v:
+        v, sig = value, ""
+        if isinstance(v, str) and v.strip().startswith("{"):
+            try:
+                o = _json.loads(v)
+                v, sig = o.get("look") or "", str(o.get("sig") or "")
+            except Exception:
+                v = ""
+        elif isinstance(v, dict):
+            v, sig = v.get("look") or "", str(v.get("sig") or "")
+        v = str(v or "").strip().strip('"')
+        if tid not in self.info:
+            return
+        # build 155: the page changed the logo it shows (her demo does, with its own Night): read it again
+        if sig and tid in self.icon_sigs and sig != self.icon_sigs.get(tid):
+            self.icon_sigs[tid] = sig
+            try:
+                if self.native is not None and hasattr(self.native, "icons_again"):
+                    self.native.icons_again(tid)
+            except Exception:
+                pass
+        if v not in ("dark", "light") or self.looks.get(tid) == v:
             return
         self.looks[tid] = v
         tab_push(self.window, {"t": "look", "id": tid, "look": v})
@@ -2207,13 +2265,21 @@ class _MacTabs:
             if not v:
                 return
             try:
-                v[0].evaluateJavaScript_completionHandler_(LOOK_JS, answered)
+                v[0].evaluateJavaScript_completionHandler_(LOOKSIG_JS, answered)   # build 155: with the logos' signature
             except Exception:
                 _tab_note("a page's look", True)
         if delay:
             _threading.Timer(delay, lambda: self.on_ui(run)).start()
         else:
             self.on_ui(run)
+
+    def icons_again(self, tid):
+        """build 155: the page changed the logo it shows: read it again"""
+        def run():
+            v = self.host.views.get(tid)
+            if v:
+                self.icons(tid, v[0])
+        self.on_ui(run)
 
     def icons(self, tid, wv):
         self.look(tid, 1.8)   # build 152: after Clavis's care has had its second look (DARK_JS: 1.5 seconds)
@@ -2222,7 +2288,7 @@ class _MacTabs:
             try:
                 o = _json.loads(str(value or "{}"))
                 if o.get("icons"):
-                    self.host.icon_for(tid, o.get("icons"), str(o.get("page") or ""))
+                    self.host.icon_for(tid, o.get("icons"), str(o.get("page") or ""), sig=str(o.get("sig") or ""), dark=bool(o.get("dark")))
             except Exception:
                 _tab_note("a page's logo", True)
         try:
@@ -2677,7 +2743,7 @@ class _WinTabs:
             if delay:
                 time.sleep(delay)
             try:
-                v = self._script(tid, LOOK_JS)
+                v = self._script(tid, LOOKSIG_JS)   # build 155: with the logos' signature
                 v = _json.loads(v) if v else ""
             except Exception:
                 v = ""
@@ -2840,6 +2906,14 @@ class _WinTabs:
                     self.look(i, 1.8)
         self.on_ui(run)
 
+    def icons_again(self, tid):
+        """build 155: the page changed the logo it shows: read it again"""
+        def run():
+            v = self.host.views.get(tid)
+            if v:
+                self._favicon(tid, v[0])
+        self.on_ui(run)
+
     def _favicon(self, tid, wv):
         """build 150: the page's own logos, by day and by night, read and fetched as on the Mac; WebView2's own favicon (one picture)
         only when the page names none that can be had."""
@@ -2860,7 +2934,7 @@ class _WinTabs:
             except Exception:
                 o = {}
             if isinstance(o, dict) and o.get("icons"):
-                self.host.icon_for(tid, o.get("icons"), str(o.get("page") or page), fallback=png)
+                self.host.icon_for(tid, o.get("icons"), str(o.get("page") or page), fallback=png, sig=str(o.get("sig") or ""), dark=bool(o.get("dark")))
             else:
                 png()
         _threading.Thread(target=asked, name="clavis-icon-ask", daemon=True).start()
@@ -3228,6 +3302,27 @@ def tabs_test(window, api, folder):
             host.set_solid({"rects": [[cx - 40, cy - 40, 80, 80]], "modal": False})
             b = hit(cx, cy)
             ok(a == "page" and b == "clavis", "build 148: a press on the page reaches the page; on a part of Clavis, Clavis (%s, %s)" % (a, b))
+            # build 155, her words (29 November 2026): "the side emoji buttons do not work AT ALL on the browser's websites". The check above
+            # told the app a square of its own; now the page's own report (LV.tabs.solids, as tabs_solid sends it) and a press at the
+            # middle of each real side button, in this very window: each must reach Clavis, not the page beneath.
+            js("(function(){var f=document.getElementById('fabs');if(f&&f.classList.contains('tucked')){var t=document.getElementById('fab-tuck');if(t)t.click();}})();0")
+            time.sleep(0.9)
+            sol = js("JSON.stringify(LV.tabs.solids())")
+            try:
+                host.set_solid(_json.loads(sol) if isinstance(sol, str) else (sol or {}))
+            except Exception:
+                pass
+            keys = js("JSON.stringify([].map.call(document.querySelectorAll('#fabs .fab'),function(e){var r=e.getBoundingClientRect();"
+                      "return [e.id,r.left+r.width/2,r.top+r.height/2,r.width];}).filter(function(k){return k[3]>0;}))")
+            try:
+                keys = _json.loads(keys) if isinstance(keys, str) else []
+            except Exception:
+                keys = []
+            res = [(k[0], hit(float(k[1]), float(k[2]))) for k in keys]
+            ok(len(res) >= 5 and all(v == "clavis" for _, v in res), "build 155: each side button over the live page is Clavis's to press (%s)" %
+               ", ".join("%s %s" % (i, v) for i, v in res))
+            c = hit(cx, cy)
+            ok(c == "page", "build 155: and a press on the page itself still reaches the page (%s)" % c)
             # a note floating over the live page, photographed
             js("(function(){try{var n=LV.schedae.create();setTimeout(function(){var c=document.querySelector('#sticky-pins .sticky-note');"
                "if(c){c.style.left='34%';c.style.top='38%';var b=c.querySelector('.sn-body');if(b){b.textContent='A note over the page: Clavis 148.';}}},400);}catch(e){}})();0")
@@ -3540,7 +3635,7 @@ class Api:
         return write_clipboard(text)
 
     def app_info(self):
-        return {"app": "Clavis", "build": "154", "shell": "desktop", "platform": sys.platform}
+        return {"app": "Clavis", "build": "155", "shell": "desktop", "platform": sys.platform}
 
     def web_get(self, url, headers=None):
         """build 146: Brave Search and her SearXNG, asked for the page (web_get, above); nothing else."""
