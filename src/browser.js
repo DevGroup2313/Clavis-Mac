@@ -15,21 +15,60 @@
 "use strict";
 var LV=window.LV,T=LV.T,h=LV.h,UI=LV.ui,X=LV.tabs;if(!X)return;
 
-/* ---------- the sites' logos, kept small and sealed ---------- */
+/* ---------- the sites' logos, kept small and sealed, by day and by night (build 150) ----------
+   Her words (29 November 2026): "show the dark mode look of the apps logos on Night mode". A site's own night logo comes first (the app
+   finds it: platforms/desktop/app.py, fetch_icon). A logo with none is read here, drawn at 32 pixels: a dark logo on a clear ground
+   would vanish on the strip by night, so its night look has its lightness turned over, its colours kept (black turns white, navy a
+   light blue), and a grey logo on a white plate likewise; a colourful logo is the site's own and stays as it is. By day, a white logo
+   on a clear ground takes the turned look, so it never vanishes on the Ivory either. */
 var FAV=null,favDirty=false,MAXFAV=300;
 function loadFav(){if(FAV)return Promise.resolve(FAV);return (LV.db?LV.db.get("meta","favicons"):Promise.resolve(null)).then(function(r){FAV=(r&&r.map&&typeof r.map==="object")?r.map:{};return FAV;}).catch(function(){FAV={};return FAV;});}
 var saveFav=LV.debounce(function(){if(!favDirty||!FAV||LV.privateSession||!LV.db)return;favDirty=false;
   var keys=Object.keys(FAV);if(keys.length>MAXFAV){keys.sort(function(a,b){return (FAV[a].at||0)-(FAV[b].at||0);}).slice(0,keys.length-MAXFAV).forEach(function(k){delete FAV[k];});}
   LV.db.put("meta",{id:"favicons",at:Date.now(),map:FAV}).catch(function(){});},1200);
-X.storedIcon=function(host){return FAV&&FAV[host]?FAV[host].src:"";};
-/* a logo drawn again at 32 pixels: small to keep, and never the site's own file as it came */
-function small(src){return new Promise(function(res){var img=new Image();img.onload=function(){try{var c=document.createElement("canvas");c.width=c.height=32;var g=c.getContext("2d");
+X.storedIcon=function(host){var o=FAV&&FAV[host];if(!o)return "";return (LV.night()&&o.dark)?o.dark:(o.src||"");};
+/* how light the strip is by day (Ivory) and by night, as the eye reads light (WCAG's relative luminance) */
+var DAY_G=0.86,NIGHT_G=0.03;
+function lumOf(r,g,b){function c(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}return 0.2126*c(r)+0.7152*c(g)+0.0722*c(b);}
+function contrast(a,b){return (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);}
+/* a logo drawn again at 32 pixels: small to keep, never the site's own file as it came; and its pixels, to read */
+function raster(src){return new Promise(function(res){if(!src)return res(null);var img=new Image();img.onload=function(){try{var c=document.createElement("canvas");c.width=c.height=32;var g=c.getContext("2d");
       var w=img.naturalWidth||32,hh=img.naturalHeight||32,k=Math.min(32/w,32/hh),dw=Math.max(1,Math.round(w*k)),dh=Math.max(1,Math.round(hh*k));
-      g.imageSmoothingQuality="high";g.drawImage(img,(32-dw)/2,(32-dh)/2,dw,dh);var out=c.toDataURL("image/png");res(out.length<9000?out:"");}catch(e){res(src.length<6000?src:"");}};
-    img.onerror=function(){res("");};img.src=src;});}
-LV.on("tabicon",function(e){if(!e||!e.host||!e.src)return;loadFav().then(function(){return small(e.src);}).then(function(s){if(!s)return;var o=FAV[e.host];
-  if(o&&o.src===s){o.at=Date.now();return;}FAV[e.host]={src:s,at:Date.now()};favDirty=true;saveFav();});});
-LV.on("tabsready",function(){loadFav().then(function(){if(X.isNew&&X.isNew()&&X.drawNew)X.drawNew();});});
+      g.imageSmoothingQuality="high";g.drawImage(img,(32-dw)/2,(32-dh)/2,dw,dh);var out=c.toDataURL("image/png"),px=null;try{px=g.getImageData(0,0,32,32);}catch(e){px=null;}
+      res({url:out.length<9000?out:"",px:px});}catch(e){res({url:src.length<6000?src:"",px:null});}};
+    img.onerror=function(){res(null);};img.src=src;});}
+/* what a logo is: how much of it is clear, how light its ink, how coloured, and whether it stands on a white plate */
+function readLogo(px){var d=px.data,n=0,clear=0,ink=0,wsum=0,sat=0,rim=0,rimWhite=0;
+  for(var y=0;y<32;y++)for(var x=0;x<32;x++){var i=(y*32+x)*4,a=d[i+3]/255,L=lumOf(d[i],d[i+1],d[i+2]);n++;
+    if(a<0.2)clear++;else{var mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]);ink+=L*a;wsum+=a;sat+=(mx?(mx-mn)/mx:0)*a;}
+    if(x===0||y===0||x===31||y===31){rim++;if(a>0.9&&L>0.8)rimWhite++;}}
+  return {clear:clear/n,ink:wsum?ink/wsum:0,sat:wsum?sat/wsum:0,plate:rim?rimWhite/rim:0};}
+function vanishesByNight(r){return (r.clear>=0.12&&contrast(r.ink,NIGHT_G)<2.4)||(r.clear<0.12&&r.plate>=0.85&&r.sat<0.2);}
+function vanishesByDay(r){return r.clear>=0.12&&contrast(r.ink,DAY_G)<1.7;}
+/* the lightness turned over, each colour's hue and strength kept */
+function hue2(p,q,t){if(t<0)t+=1;if(t>1)t-=1;return t<1/6?p+(q-p)*6*t:t<1/2?q:t<2/3?p+(q-p)*(2/3-t)*6:p;}
+function turned(px){try{var c=document.createElement("canvas");c.width=c.height=32;var g=c.getContext("2d"),o=g.createImageData(32,32),s=px.data,d=o.data;
+  for(var i=0;i<s.length;i+=4){var r=s[i]/255,gg=s[i+1]/255,b=s[i+2]/255,mx=Math.max(r,gg,b),mn=Math.min(r,gg,b),l=(mx+mn)/2,hu=0,sa=0;
+    if(mx!==mn){var dd=mx-mn;sa=l>0.5?dd/(2-mx-mn):dd/(mx+mn);hu=(mx===r?(gg-b)/dd+(gg<b?6:0):mx===gg?(b-r)/dd+2:(r-gg)/dd+4)/6;}
+    l=1-l;if(!sa){d[i]=d[i+1]=d[i+2]=Math.round(l*255);}
+    else{var q=l<0.5?l*(1+sa):l+sa-l*sa,p=2*l-q;d[i]=Math.round(hue2(p,q,hu+1/3)*255);d[i+1]=Math.round(hue2(p,q,hu)*255);d[i+2]=Math.round(hue2(p,q,hu-1/3)*255);}
+    d[i+3]=s[i+3];}
+  g.putImageData(o,0,0);var u=c.toDataURL("image/png");return u.length<9000?u:"";}catch(e){return "";}}
+/* a site's logos for the day and the night: {l, d}, d empty when the day's serves the night too */
+function pairOf(src,dark){return Promise.all([raster(src),dark?raster(dark):Promise.resolve(null)]).then(function(r){var a=r[0],b=r[1];if(!a||!a.url)return null;
+  var day=a.url,nite="";
+  if(a.px){var lk=readLogo(a.px);if(vanishesByDay(lk)){nite=a.url;day=turned(a.px)||a.url;}else if(!(b&&b.url)&&vanishesByNight(lk))nite=turned(a.px);}
+  if(b&&b.url)nite=b.url;
+  return {l:day,d:nite&&nite!==day?nite:""};});}
+X.pairOf=pairOf;
+LV.on("tabicon",function(e){if(!e||!e.host||!e.src)return;var host=e.host;loadFav().then(function(){return pairOf(e.src,e.dark||"");}).then(function(p){if(!p)return;
+  if(X.setPair)X.setPair(host,p);var o=FAV[host];if(o&&o.v===2&&o.src===p.l&&(o.dark||"")===p.d){o.at=Date.now();return;}
+  FAV[host]={src:p.l,dark:p.d,at:Date.now(),v:2};favDirty=true;saveFav();}).catch(function(){});});
+/* the logos kept before build 150 had no night look: each is read once, quietly, one after another */
+function upgradeFav(){var keys=Object.keys(FAV||{}).filter(function(k){return FAV[k]&&FAV[k].src&&FAV[k].v!==2;});if(!keys.length)return;var i=0;
+  (function next(){if(i>=keys.length){if(X.swapFaces)X.swapFaces();return;}var k=keys[i++],o=FAV[k];
+    pairOf(o.src,"").then(function(p){if(p&&FAV[k]===o){FAV[k]={src:p.l,dark:p.d,at:o.at||Date.now(),v:2};favDirty=true;saveFav();}}).catch(function(){}).then(function(){setTimeout(next,15);});})();}
+LV.on("tabsready",function(){loadFav().then(function(){if(X.isNew&&X.isNew()&&X.drawNew)X.drawNew();setTimeout(upgradeFav,1500);});});
 
 /* ---------- build 148: her favourites, kept sealed with the library (the star in the address, the favourites bar, the start page) ---------- */
 var FV=null,fvT=0;

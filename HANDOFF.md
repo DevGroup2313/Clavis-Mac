@@ -947,6 +947,32 @@ STATE
   searches to have my signature animated 3D popped out raised upon hover look and animation added to it." The raised suggestions are in
   build 148; the browser already follows the dress (Auto follows the device; a dress chosen in Display holds). Then build 151: the
   astrolabe truly 3D; then Clavis Cloud.
+  GitHub on build 149: Mac TABS-TEST 27/27 (Clavis clear over the tab, presses reach the page, a note floating over the live page),
+  opened as Apple silicon and Intel, released (releases/tag/clavis-mac); Windows TABS-TEST 25/25, installed, opened and uninstalled as a
+  person would, released (releases/tag/clavis-windows).
+- Build 150 (29 November): the sites' logos by night. Her words: "I also want forClavis' browser and all of the other apps' browsers to show
+  the dark mode look of the apps logos on Night mode and I want for the browser's system to follow the app's main system and match the Day
+  and Night mode look of the device unless changed in the display or settings of the app."
+  - THE APP (platforms/desktop/app.py): ICON_JS reads each logo link's media; fetch_icon returns {"light", "dark"}: the site's own night
+    logo (media="(prefers-color-scheme: dark)"), and an SVG logo that changes itself held once to Day and once to Night (_svg_held: its
+    (prefers-color-scheme: ...) rules made (min-width:0px) or (max-width:0px)). _icon_bytes reads a picture written into the page
+    (data:image/...) without fetching, and follows a redirect only to the open internet (a page could otherwise send the app to a machine
+    behind the router). Windows reads and fetches the page's logos as the Mac does; WebView2's own favicon is the fallback.
+  - THE PAGE (src/tabs.js, src/browser.js): logos are kept as Day and Night pairs ({src, dark, v:2}, sealed with the library). A logo with
+    no night look of its own is read at 32 pixels: a dark logo on a clear ground (it would vanish on the dark strip) has its lightness
+    turned over, hue and strength kept (black turns white, navy a light blue); a grey logo on a white plate likewise; a colourful logo stays
+    as its site made it. By day a white logo on a clear ground takes the turned look, so it never vanishes on the Ivory. Every logo shown
+    (the strip, the address, the favourites bar, the start page, the History) changes where it stands when the dress changes. Logos kept
+    before build 150 are read once, quietly, after the start. A logo from the app is only ever a picture written out (isPic).
+  - FOLLOWING THE DEVICE: Display, Pages at night, now says it: the tabs follow Clavis's Dress (Auto: the device's Day and Night; Day or
+    Night chosen there holds); each site's logo takes its night look too (English, French, Kreyòl with "Limyè").
+  - The desktop test (tabs_test) adds: by night the strip shows the night logo Clavis keeps for Wikipedia, photographed (tabs-shot4).
+  Tests: t_icons150.py 18/18 (new: the site's own night logo, an SVG held to each, a redirect to a private address refused, a picture
+  written into the page, no cookie sent, this computer's and the home network's addresses never asked), t_browser150 26/26 (new: the
+  site's own night logo, black, navy, colourful, plate and white logos, the address, the favourites bar, the start page, Auto following
+  the device, Day holding, a non-picture refused, old logos upgraded, Display in English and Kreyòl).
+  NEXT: build 151, the astrolabe truly 3D by the Vocatio compass's recipe; then Ingenium's own browser (every edition and Phaistos) from
+  this one; then Clavis Cloud.
 - STOPPED BY ME (28 November), my words: "Stop this, looks absolutely horrible." This was a preview only (never built or pushed): Carpe
   Diem's Author Studio restyled toward Clavis's studio (a nib mark, a flat rail with line icons, capsule keys, an eyebrow over a serif
   title, white step cards). Do not take up the Author Studios' makeover for Carpe Diem or Ingenium again, in this design or another,

@@ -716,7 +716,7 @@ def web_get(url, headers=None):
     url = str(url or "")
     if len(url) > 4096 or not web_allowed(url):
         return {"status": 0, "error": "not allowed"}
-    h = {"Accept": "application/json", "User-Agent": "Clavis/149 (The Offline Project)"}
+    h = {"Accept": "application/json", "User-Agent": "Clavis/150 (The Offline Project)"}
     for k, v in (headers or {}).items():
         if k in ("X-Subscription-Token", "Accept-Language", "Accept") and isinstance(v, str) and len(v) < 400 and "\n" not in v and "\r" not in v:
             h[k] = v
@@ -827,10 +827,11 @@ function apply(){s=document.getElementById(ID);if(s&&s.getAttribute("data-on")==
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply);else setTimeout(apply,150);setTimeout(apply,1500);return "on";}catch(e){return "error";}})(__ON__)"""
 
 # The site's own logo: the links the page itself gives (largest first), else /favicon.ico. The app fetches it, without the site's cookies.
-ICON_JS = r"""(function(){try{var out=[],seen={};function add(h,sz,t){if(!h||seen[h])return;seen[h]=1;out.push({href:h,sizes:sz||"",type:t||""});}
+# build 150: each link's media too, so a logo the site gives for the night (media="(prefers-color-scheme: dark)") is found.
+ICON_JS = r"""(function(){try{var out=[],seen={};function add(h,sz,t,m){if(!h||seen[h])return;seen[h]=1;out.push({href:h,sizes:sz||"",type:t||"",media:m||""});}
 [].forEach.call(document.querySelectorAll("link[rel]"),function(l){var r=(l.getAttribute("rel")||"").toLowerCase();
-  if(/(^|\s)(icon|shortcut|apple-touch-icon|apple-touch-icon-precomposed|mask-icon)(\s|$)/.test(r)&&!/mask-icon/.test(r))add(l.href,l.getAttribute("sizes"),l.getAttribute("type"));});
-add(location.origin+"/favicon.ico","","image/x-icon");return JSON.stringify({page:location.href,icons:out.slice(0,8)});}catch(e){return "{}";}})()"""
+  if(/(^|\s)(icon|shortcut|apple-touch-icon|apple-touch-icon-precomposed|mask-icon)(\s|$)/.test(r)&&!/mask-icon/.test(r))add(l.href,l.getAttribute("sizes"),l.getAttribute("type"),l.getAttribute("media"));});
+add(location.origin+"/favicon.ico","","image/x-icon","");return JSON.stringify({page:location.href,icons:out.slice(0,10)});}catch(e){return "{}";}})()"""
 
 # Find on this page: how many times the words stand in it, and the next (or the one before) chosen and shown
 FIND_JS = r"""(function(q,back){try{var sel=window.getSelection&&window.getSelection();
@@ -887,11 +888,80 @@ ICON_CACHE = {}
 ICON_MAX = 256 * 1024
 
 
-def fetch_icon(candidates, page_url):
-    """The logo a page names for itself, as a picture the strip can show (data:...;base64). Only http and https, only hosts on the open
-    internet, no cookies, nothing sent but the request itself; 256 KB and 6 seconds at most; the bytes must be a picture."""
+def _icon_safe(url):
+    """An address a logo may be fetched from: http or https, a name and no password, on the open internet only."""
+    from urllib.parse import urlsplit
+    try:
+        p = urlsplit(str(url or ""))
+    except Exception:
+        return False
+    return (p.scheme in ("http", "https") and bool(p.hostname) and not p.username and not p.password and len(str(url)) <= 2048
+            and _public_ip(p.hostname))
+
+
+def _icon_bytes(href):
+    """One logo as (kind, bytes); None when it cannot be had or is not a picture. A picture written into the page itself (data:image/...)
+    is read from the address; another is fetched with no cookies, 256 KB and 6 seconds at most, and a redirect is followed only to an
+    address on the open internet (build 150), so a page cannot send the app to a machine behind the router."""
     import base64
     import urllib.request
+    from urllib.parse import unquote_to_bytes
+    href = str(href or "")
+    if href[:11].lower() == "data:image/":
+        if len(href) > ICON_MAX * 2:
+            return None
+        try:
+            head, _, body = href.partition(",")
+            data = base64.b64decode(body) if ";base64" in head.lower() else unquote_to_bytes(body)
+        except Exception:
+            return None
+    else:
+        if not _icon_safe(href):
+            return None
+
+        class Redirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, req, fp, code, msg, headers, newurl):
+                if not _icon_safe(newurl):
+                    return None
+                return urllib.request.HTTPRedirectHandler.redirect_request(self, req, fp, code, msg, headers, newurl)
+        try:
+            opener = urllib.request.build_opener(Redirect(), urllib.request.HTTPSHandler(context=_ssl_context()))
+            req = urllib.request.Request(href, headers={"User-Agent": "Mozilla/5.0 (Clavis)", "Accept": "image/*"})
+            with opener.open(req, timeout=6) as r:
+                data = r.read(ICON_MAX + 1)
+        except Exception:
+            return None
+    if not data or len(data) > ICON_MAX:
+        return None
+    mime = _sniff_image(data)
+    return (mime, bytes(data)) if mime else None
+
+
+def _svg_held(data, night):
+    """An SVG logo that changes itself by Day and Night (@media (prefers-color-scheme: ...) inside it), held to the one asked for, so
+    what the computer prefers never chooses for Clavis; None when the logo does not change itself. A logo is drawn at its own size,
+    always wider than 0, so (min-width:0px) always holds and (max-width:0px) never does."""
+    import re
+    try:
+        text = bytes(data).decode("utf-8")
+    except Exception:
+        return None
+    dark = re.compile(r"\(\s*prefers-color-scheme\s*:\s*dark\s*\)", re.I)
+    light = re.compile(r"\(\s*prefers-color-scheme\s*:\s*light\s*\)", re.I)
+    if not (dark.search(text) or light.search(text)):
+        return None
+    yes, no = "(min-width:0px)", "(max-width:0px)"
+    text = dark.sub(yes if night else no, text)
+    text = light.sub(no if night else yes, text)
+    return text.encode("utf-8")
+
+
+def fetch_icon(candidates, page_url):
+    """The logo a page names for itself, by day and by night, as pictures the strip can show: {"light": data:..., "dark": data:... or ""}.
+    build 150: the site's own logo for the night (a link with media="(prefers-color-scheme: dark)"); an SVG logo that changes itself is
+    held once to Day and once to Night. A logo with no night look of its own is cared for on the page's side (src/browser.js)."""
+    import base64
+    import re
     from urllib.parse import urlsplit
     try:
         origin = "{0.scheme}://{0.netloc}".format(urlsplit(page_url))
@@ -910,33 +980,43 @@ def fetch_icon(candidates, page_url):
             except Exception:
                 if part == "any":
                     n = max(n, 64)
-        if "svg" in t or str(c.get("href", "")).lower().endswith(".svg"):
+        if "svg" in t or str(c.get("href", "")).lower().split("?")[0].endswith(".svg"):
             n = max(n, 60)
         return -abs(min(n, 256) - 64) if n else -200
-    out = ""
-    for c in sorted([c for c in (candidates or []) if isinstance(c, dict)], key=score, reverse=True)[:4]:
-        href = str(c.get("href") or "")
-        try:
-            p = urlsplit(href)
-        except Exception:
-            continue
-        if p.scheme not in ("http", "https") or not p.hostname or p.username or p.password or len(href) > 2048:
-            continue
-        if not _public_ip(p.hostname):
-            continue
-        try:
-            req = urllib.request.Request(href, headers={"User-Agent": "Mozilla/5.0 (Clavis)", "Accept": "image/*"})
-            with urllib.request.urlopen(req, timeout=6, context=_ssl_context() if p.scheme == "https" else None) as r:
-                data = r.read(ICON_MAX + 1)
-            if not data or len(data) > ICON_MAX:
-                continue
-            mime = _sniff_image(data)
-            if not mime:
-                continue
-            out = "data:%s;base64,%s" % (mime, base64.b64encode(data).decode("ascii"))
-            break
-        except Exception:
-            continue
+
+    def scheme(c):
+        m = str(c.get("media") or "")
+        return "dark" if re.search(r"prefers-color-scheme\s*:\s*dark", m, re.I) else ("light" if re.search(r"prefers-color-scheme\s*:\s*light", m, re.I) else "")
+
+    def first(cands):
+        for c in sorted(cands, key=score, reverse=True)[:4]:
+            got = _icon_bytes(c.get("href"))
+            if got:
+                return got
+        return None
+
+    def addr(mime, data):
+        return "data:%s;base64,%s" % (mime, base64.b64encode(data).decode("ascii"))
+    cands = [c for c in (candidates or []) if isinstance(c, dict)]
+    out = {"light": "", "dark": ""}
+    got = first([c for c in cands if scheme(c) != "dark"])
+    if got:
+        mime, data = got
+        if mime == "image/svg+xml":
+            day, night = _svg_held(data, False), _svg_held(data, True)
+            if day is not None:
+                data = day
+            if night is not None:
+                out["dark"] = addr(mime, night)
+        out["light"] = addr(mime, data)
+    got = first([c for c in cands if scheme(c) == "dark"])
+    if got:
+        mime, data = got
+        if mime == "image/svg+xml":
+            night = _svg_held(data, True)
+            if night is not None:
+                data = night
+        out["dark"] = addr(mime, data)
     if origin:
         ICON_CACHE[origin] = out
     return out
@@ -1171,12 +1251,18 @@ class TabHost:
                 return False
         return True
 
-    def icon_for(self, tid, candidates, page_url):
-        """The site's own logo, fetched away from the window's thread and sent to the strip."""
+    def icon_for(self, tid, candidates, page_url, fallback=None):
+        """The site's own logo, by day and by night (build 150), fetched away from the window's thread and sent to the strip; when the
+        page names none that can be had, fallback (Windows: the web view's own logo)."""
         def run():
-            src = fetch_icon(candidates, page_url)
-            if src and tid in self.info:
-                tab_push(self.window, {"t": "icon", "id": tid, "src": src, "url": page_url})
+            got = fetch_icon(candidates, page_url) or {}
+            if tid not in self.info:
+                return
+            if got.get("light") or got.get("dark"):
+                tab_push(self.window, {"t": "icon", "id": tid, "src": got.get("light") or got.get("dark"), "dark": got.get("dark") or "",
+                                       "url": page_url})
+            elif fallback is not None:
+                fallback()
         _threading.Thread(target=run, name="clavis-icon", daemon=True).start()
 
     # ---- what a tab tells
@@ -2499,6 +2585,31 @@ class _WinTabs:
         self.on_ui(run)
 
     def _favicon(self, tid, wv):
+        """build 150: the page's own logos, by day and by night, read and fetched as on the Mac; WebView2's own favicon (one picture)
+        only when the page names none that can be had."""
+        try:
+            page = str(wv.CoreWebView2.Source or "")
+        except Exception:
+            page = ""
+
+        def png():
+            self.on_ui(lambda: self._favicon_png(tid, wv))
+
+        def asked():
+            o = {}
+            try:
+                v = self._script(tid, ICON_JS)
+                v = _json.loads(v) if v else ""
+                o = _json.loads(v) if isinstance(v, str) and v else (v if isinstance(v, dict) else {})
+            except Exception:
+                o = {}
+            if isinstance(o, dict) and o.get("icons"):
+                self.host.icon_for(tid, o.get("icons"), str(o.get("page") or page), fallback=png)
+            else:
+                png()
+        _threading.Thread(target=asked, name="clavis-icon-ask", daemon=True).start()
+
+    def _favicon_png(self, tid, wv):
         try:
             import base64
             from System import Action
@@ -2869,6 +2980,21 @@ def tabs_test(window, api, folder):
             time.sleep(0.5)
         got_icon = len(_TAB_STATE.get("icons", set()) - before) > 0
         ok(got_icon, "build 148: a site's own logo reaches its tab (Wikipedia)")
+        if got_icon:
+            # build 150: by night the strip shows the logo's night look (the site's own, or Clavis's careful one), changed where it stands
+            time.sleep(1.5)
+            pick = ("(function(){var t=LV.tabs.list().filter(function(t){return /wikipedia/.test(t.url||'');})[0];if(!t)return 'no tab';"
+                    "var i=document.querySelector('#tabstrip .ctab[data-id=\"'+t.id+'\"] img.tab-fav');if(!i)return 'no logo';"
+                    "return (i.getAttribute('src')===LV.tabs.iconOf('wikipedia.org')?'kept:':'other:')+i.getAttribute('src').length+':'+i.getAttribute('src').slice(-24);})()")
+            day = js(pick)
+            js("LV.set('dress','night');0")
+            time.sleep(2.0)
+            nite = js(pick)
+            ok(isinstance(nite, str) and nite.startswith("kept:"), "build 150: by night the strip shows the night logo Clavis keeps for the site (%s)"
+               % ("its own night look" if nite != day else "the same picture serves both"))
+            shot("tabs-shot4")
+            js("LV.set('dress','day');0")
+            time.sleep(1.0)
         wid = js("(LV.tabs.list().filter(function(t){return /wikipedia/.test(t.url||'');})[0]||{}).id||0")
         if wid:
             js("LV.tabs.close(%s);0" % wid)
@@ -3069,7 +3195,7 @@ class Api:
         return write_clipboard(text)
 
     def app_info(self):
-        return {"app": "Clavis", "build": "149", "shell": "desktop", "platform": sys.platform}
+        return {"app": "Clavis", "build": "150", "shell": "desktop", "platform": sys.platform}
 
     def web_get(self, url, headers=None):
         """build 146: Brave Search and her SearXNG, asked for the page (web_get, above); nothing else."""

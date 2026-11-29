@@ -133,12 +133,21 @@ X.siteName=siteName;
 function mono(host){var name=siteName(host),c=(name[0]||"·").toUpperCase(),s=0;for(var i=0;i<name.length;i++)s=(s*31+name.charCodeAt(i))>>>0;
   return h("span.tab-ic",{"aria-hidden":"true",style:{background:INKS[s%INKS.length]},text:c});}
 X.mono=mono;
-/* the logo kept for a site, from this session or from the history (src/browser.js keeps them, small, sealed with the rest) */
-X.iconOf=function(host){host=String(host||"").replace(/^www\./,"");return ICONS[host]||(X.storedIcon?X.storedIcon(host):"")||"";};
-function face(t){var host=LV.host(t.url||""),src=t.icon||X.iconOf(host);
-  if(src){var img=h("img.tab-fav",{src:src,alt:"","aria-hidden":"true",draggable:"false"});img.addEventListener("error",function(){if(img.parentNode)img.parentNode.replaceChild(mono(host),img);});return img;}
+/* the logo kept for a site, by day and by night (build 150), from this session or from the history (src/browser.js keeps them, small,
+   sealed with the rest). Her words (29 November 2026): "show the dark mode look of the apps logos on Night mode" */
+function pick(p){if(!p)return "";if(typeof p==="string")return p;return (night()&&p.d)?p.d:(p.l||p.d||"");}
+X.iconOf=function(host){host=String(host||"").replace(/^www\./,"");return pick(ICONS[host])||(X.storedIcon?X.storedIcon(host):"")||"";};
+function tabIcon(t){return X.iconOf(LV.host(t.url||""))||(night()&&t.iconDark)||t.icon||"";}
+function face(t){var host=LV.host(t.url||""),src=tabIcon(t);
+  if(src){var img=h("img.tab-fav",{src:src,alt:"","aria-hidden":"true",draggable:"false","data-host":host});img.addEventListener("error",function(){if(img.parentNode)img.parentNode.replaceChild(mono(host),img);});return img;}
   return mono(host);}
 X.face=face;
+/* Day turned to Night, or back: every logo shown takes its other look where it stands (the strip, the address, the favourites, the start
+   page, the History), nothing drawn again */
+function swapFaces(host){[].forEach.call(document.querySelectorAll("img[data-host]"),function(img){var hh=img.getAttribute("data-host");if(host&&hh!==host)return;
+  var s=X.iconOf(hh);if(s&&img.getAttribute("src")!==s)img.setAttribute("src",s);});}
+X.swapFaces=swapFaces;
+X.setPair=function(host,p){if(!host||!p||!(p.l||p.d))return;ICONS[host]={l:p.l||"",d:p.d||""};swapFaces(host);};
 function label(t){if(t.internal==="newtab")return W("newtabTitle");return (t.title||"").trim()||LV.host(t.url||"")||W("newtabTitle");}
 /* Clavis's own tab wears its seal: the page's own icon (no button inside a button) */
 function seal(){var l=document.getElementById("lv-icon");return l&&l.href?h("img.tab-seal",{src:l.href,alt:"","aria-hidden":"true"}):h("span.tab-ic.tab-cv",{"aria-hidden":"true",text:"C"});}
@@ -271,7 +280,7 @@ function siteRow(){var bar=document.getElementById("bar");if(!bar)return;
   if(t.loading){R.reload.textContent="×";R.reload.setAttribute("data-stop","1");R.reload.setAttribute("aria-label",W("stop"));R.reload.title=W("stop");}
   else{R.reload.textContent="↻";R.reload.removeAttribute("data-stop");R.reload.setAttribute("aria-label",W("reload"));R.reload.title=W("reload");}
   R.insecure.hidden=!/^http:\/\//i.test(t.url||"");
-  LV.clear(R.fav);var fsrc=t.icon||X.iconOf(LV.host(t.url||""));if(fsrc)R.fav.appendChild(h("img",{src:fsrc,alt:""}));R.fav.hidden=!fsrc||!R.insecure.hidden;
+  LV.clear(R.fav);var fsrc=tabIcon(t);if(fsrc)R.fav.appendChild(h("img",{src:fsrc,alt:"","data-host":LV.host(t.url||"")}));R.fav.hidden=!fsrc||!R.insecure.hidden;
   if(document.activeElement!==addr)addr.value=t.url||"";
   var z=Math.round((t.zoom||1)*100);R.zoom.hidden=z===100;R.zoom.textContent=z+" %";
   var p=t.loading&&t.progress>0&&t.progress<1?Math.round(t.progress*100):0;R.prog.style.width=p+"%";R.prog.hidden=!p;
@@ -520,14 +529,16 @@ X.native=function(ev){if(!ev||typeof ev!=="object")return;
     case "close":var c=byId(ev.id);if(c){list.splice(list.indexOf(c),1);shut.push({url:c.url,title:c.title,pinned:c.pinned});if(active===ev.id)active=ev.active||0;render();}break;
     case "show":if(ev.id===0||byId(ev.id)){active=ev.id;render();}break;
     case "snap":if(lowered&&snap&&ev.id===active&&typeof ev.src==="string"&&/^data:image\/(jpeg|png);base64,/.test(ev.src))snap.src=ev.src;break;
-    case "icon":var o=byId(ev.id);if(o&&typeof ev.src==="string"){upsert({id:ev.id,icon:ev.src});var host=LV.host(o.url||ev.url||"");
-        if(o.icon&&host){ICONS[host]=o.icon;LV.emit("tabicon",{host:host,src:o.icon});}renderSoon();if(ev.id===active)siteRow();}break;
+    case "icon":var o=byId(ev.id);if(o&&isPic(ev.src)){var dk=isPic(ev.dark)?ev.dark:"";upsert({id:ev.id,icon:ev.src,iconDark:dk});var host=LV.host(o.url||ev.url||"");
+        if(host){ICONS[host]={l:ev.src,d:dk};LV.emit("tabicon",{host:host,src:ev.src,dark:dk});}renderSoon();if(ev.id===active)siteRow();}break;
     case "zoom":var zt=byId(ev.id);if(zt&&typeof ev.z==="number"){zt.zoom=ev.z;if(ev.id===active)siteRow();}break;
     case "download":if(ev.name){var dd=X.downloads.filter(function(d){return d.name===ev.name;})[0];if(!dd){dd={name:ev.name,at:Date.now()};X.downloads.push(dd);}dd.state=ev.state||"start";if(X.downloads.length>40)X.downloads.shift();siteRow();}
       if(ev.name)LV.toast(ev.state==="done"?T("Downloaded: ","Téléchargé : ","Telechaje: ")+ev.name+(ev.where?" ("+ev.where+")":""):ev.state==="failed"?T("The download did not finish: ","Le téléchargement n’a pas abouti : ","Telechajman an pa t fini: ")+ev.name:T("Downloading ","Téléchargement de ","N ap telechaje ")+ev.name+"…");break;
     case "key":keyCmd(ev.cmd);break;
     case "state":sync(ev);break;}};
 var rs=0;function renderSoon(){if(rs)return;rs=setTimeout(function(){rs=0;render();},60);}
+/* a logo the app sends is a picture written out (build 150: the night one too), never an address to go and fetch */
+function isPic(v){return typeof v==="string"&&v.length<600000&&/^data:image\/(png|jpeg|gif|webp|x-icon|vnd\.microsoft\.icon|svg\+xml);base64,[A-Za-z0-9+\/=]+$/.test(v);}
 function sync(s){var keep=list.filter(function(t){return t.internal;});list=[];(s.tabs||[]).forEach(function(t){upsert(t);});keep.forEach(function(t){list.push(t);});
   active=byId(s.active)?s.active:0;render();}
 
@@ -564,7 +575,7 @@ if(document.readyState==="complete")setTimeout(hello,0);else window.addEventList
 var bar0=UI.bar;UI.bar=function(){var r=bar0.apply(this,arguments);row=null;if(ready){siteRow();layout();}return r;};
 /* a pinned note added, folded or removed changes what stands over or beside the page */
 LV.on("settings",function(k){if(!ready)return;if(k==="tabDock"||k==="lang"||k==="dress")mode();if(k==="dress"||k==="pageDark")setTimeout(X.theme,60);});
-try{new MutationObserver(function(){if(ready){setTimeout(cloth,40);setTimeout(X.theme,60);}}).observe(document.documentElement,{attributes:true,attributeFilter:["data-dress","data-tint-day","data-tint-night"]});}catch(e){}
+try{new MutationObserver(function(){if(ready){setTimeout(cloth,40);setTimeout(X.theme,60);}swapFaces();}).observe(document.documentElement,{attributes:true,attributeFilter:["data-dress","data-tint-day","data-tint-night"]});}catch(e){}
 var pinsSeen=0;setInterval(function(){if(!ready)return;if(frame()&&(!row||!row.isConnected)){row=null;siteRow();layout();}
   var n=document.querySelectorAll("#sticky-pins .sticky-note").length;if(n!==pinsSeen){pinsSeen=n;mode();}},700);
 /* the page leaves (a reload, the sign-in's lock): the app shows Clavis alone until it is back */
