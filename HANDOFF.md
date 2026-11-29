@@ -24,7 +24,7 @@ REPOSITORIES (clone all four side by side in one folder, as clavis (or Clavis-Ma
   new copy never shows the old copy's page (platforms/desktop/app.py: settle_the_address, check_own_page_later; the
   test "An older copy still holding the app's address gives way" in both desktop workflows). Merge it into the branch
   you build on before the next build.
-- Builds 148 to 155 (29 November 2026) were made on claude/tender-fermat-3f415n, with build 147 (claude/festive-einstein-sjyhuk) merged
+- Builds 148 to 158 (29 November 2026) were made on claude/tender-fermat-3f415n, with build 147 (claude/festive-einstein-sjyhuk) merged
   in, in the three Clavis repositories and the website's. Merge them into the branch you build on before the next build.
 - Reference (clone read-only): DevGroup2313/Ingenium-Mac-Mini (source/build/thoughts = the shared thoughts panel and
   quiet screen; source/build/jewels = the family's cut-stone keys; source/offline_project/french = the family's French
@@ -1118,10 +1118,21 @@ STATE
   t_status 54/54, t_nav 13/13, t_menu 22/22, t_lock 42/42, t_lang all, t_auto 15/15, t_facts 45/45, t_browser152 10/10, t_tabs_host.py
   33/33, t_icons150.py 29/29, t_icons153.py 12/12, t_icons155.py 18/18, t_web_get.py 11/11. t_gap 18/19 or 19/19: its "related searches"
   check is flaky and older than these builds (it has failed on builds 152 and 157's pages and passed on both on other runs).
+- Build 158 (29 November): the search engine and the browser apart. My words: "I want clicking on the “Browse” tab on Clavis’ homepage search
+  text box to actually change and open the new page tab on Clavis’ web browser page ... keep both the search engine look and the web browser
+  look separate, I don’t want to see tabs on top of the page near the header when I click to open the search engine and I shouldn’t see the
+  search engine page when I click on to go to the web browser page from the introduction door"; on build 157: "that requests was NOT done".
+  - In the Mac and Windows apps, Home's Browse tab opens the browser's New tab (its strip and its address at the top); Everyday and Scholarly
+    stay the search engine's. Where there are no tabs (the website, the tablet and the phone) Browse searches the whole web as before.
+  - The strip stands only in the browser (a page's tab or the New tab): on Clavis's own pages it stands away and the bar keeps the top
+    (html.cv-engine). The bar's Web key (cv-webkey, "Web · n") brings the open pages back, or opens a New tab.
+  - Why the door still showed the search engine: it chose between its two keys when it was drawn, before the app had said it has tabs; it now
+    chooses when the key is pressed.
+  Tests: t_browser158 9/9 (new), t_tabs 48/48 (its strip checks now expect the strip away on Clavis's own pages, and the Web key).
 - MY REQUESTS OF 29 NOVEMBER FOR CLAVIS STILL TO DO: the live time as a third key on the top bar, opening the Sky panel; the Sky page;
   a reworked Vesta page with no mention of Ingenium; the full "At the desk" status bar and panel inside the Online panel, with Custodia's
   and Clepsydra's whole systems; the sign-in and sign-out settings wired into the Online panel; Clavis's own Custodia and Settings pages
-  at full parity; the homepage's "Browse" tab opening the browser's new tab page, with the search engine and the browser kept apart;
+  at full parity; 
   autocorrect in US and UK English, French and Kreyòl (later Spanish, Italian, Portuguese); imports from other engines and browsers,
   encrypted end to end; maximum security.
 - STOPPED BY ME (28 November), my words: "Stop this, looks absolutely horrible." This was a preview only (never built or pushed): Carpe
@@ -1177,7 +1188,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_seal153.js http://127.0.0.1:8151/clavis.html (the gold astrolabe), python3 -I tests/t_icons153.py (certificates, the logo cache)
   node tests/t_browser155.js http://127.0.0.1:8151/clavis.html (the side buttons over a website, the logo shown now, the astrolabe in view), python3 -I tests/t_icons155.py
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 155.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 158.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

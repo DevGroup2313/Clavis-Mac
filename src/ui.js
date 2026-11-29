@@ -239,7 +239,11 @@ UI.door=function(force){if(!force&&(!LV.S.door||sessionStorage.getItem("lv_door"
       line(M.keep,T("It keeps","Il garde","Li kenbe"),T("What you keep stays on this device, sealed when you sign in, and ready with no connection.","Ce que vous gardez reste sur cet appareil, scellé quand vous vous connectez, et prêt sans connexion.","Sa w kenbe rete sou aparèy sa a, sele lè w konekte, epi pare san koneksyon."))]),
     h("div.acts",null,[UI.key(T("Open the search","Ouvrir la recherche","Louvri rechèch la"),function(){LV.set("mode","everyday");UI.bar();shut();if(LV.route().path!=="home")LV.go("home");else UI.render();},"primary",{id:"door-open"}),
       tabs?UI.key(T("Open a new tab","Ouvrir un nouvel onglet","Louvri yon nouvo onglè"),function(){shut(function(){LV.tabs.newTab();});},"",{id:"door-browse"})
-        :UI.key(T("Browse the web","Naviguer sur le web","Navige sou entènèt la"),function(){LV.set("mode","browse");UI.bar();shut();if(LV.route().path!=="home")LV.go("home");else UI.render();},"",{id:"door-browse"})]),
+        :UI.key(T("Browse the web","Naviguer sur le web","Navige sou entènèt la"),function(){
+          /* build 158, her words: "I shouldn't see the search engine page when I click on to go to the web browser page from the introduction door": the
+             door may be drawn before the app has said it has tabs, so the choice is made when it is pressed: the browser's New tab in the computer apps */
+          if(LV.tabs&&LV.tabs.able&&LV.tabs.able()){shut(function(){LV.tabs.newTab();});return;}
+          LV.set("mode","browse");UI.bar();shut();if(LV.route().path!=="home")LV.go("home");else UI.render();},"",{id:"door-browse"})]),
     h("label.switch",null,[straight,h("span.track",{"aria-hidden":"true"}),T("Open straight to the search from now on","Ouvrir directement la recherche désormais","Louvri rechèch la tou dwat apati kounye a")]),
     h("hr.rule"),h("div.sign",{text:T("Designed and built by ","Conçu et réalisé par ","Konsepsyon ak fabrikasyon pa ")+LV.AUTHOR}),h("div.copy",{text:"© "+LV.YEAR+" "+LV.AUTHOR+T(". All rights reserved.",". Tous droits réservés.",". Tout dwa rezève.")})]);
   d.appendChild(card);document.body.appendChild(d);document.addEventListener("keydown",esc,true);setTimeout(function(){var t=$("door-title");if(t)t.focus({preventScroll:true});},50);};
@@ -293,7 +297,7 @@ UI.modeTabs=function(mode){return h("div.dtabs",{role:"group","aria-label":T("Ki
     /* build 146, her words (29 November 2026): "The current layout's only change should be an added button next to everyday and scholarly buttons
        for browsing" */
     ["browse",T("Browse","Naviguer","Navige"),"III",T("Browse: the whole web, ten results at a time, or type an address to open the page","Naviguer : tout le web, dix résultats à la fois, ou tapez une adresse pour ouvrir la page","Navige: tout entènèt la, dis rezilta alafwa, oswa tape yon adrès pou louvri paj la")]].map(function(x){
-    return h("button.dtab",{type:"button",id:"dtab-"+x[0],"aria-pressed":mode===x[0]?"true":"false","data-tip":x[3],on:{click:function(){if(LV.S.mode===x[0])return;UI.setMode(x[0]);if(LV.route().path==="home")UI.render();}}},[h("span.ix",{"aria-hidden":"true",text:x[2]}),x[1]]);}));};
+    return h("button.dtab",{type:"button",id:"dtab-"+x[0],"aria-pressed":mode===x[0]?"true":"false","data-tip":x[3],on:{click:function(){/* build 158, her words: "I want clicking on the \u201cBrowse\u201d tab on Clavis\u2019 homepage search text box to actually change and open the new page tab on Clavis\u2019 web browser page" */if(x[0]==="browse"&&LV.tabs&&LV.tabs.able&&LV.tabs.able()){LV.tabs.newTab();return;}if(LV.S.mode===x[0])return;UI.setMode(x[0]);if(LV.route().path==="home")UI.render();}}},[h("span.ix",{"aria-hidden":"true",text:x[2]}),x[1]]);}));};
 
 /* ---------- home ---------- */
 /* build 109: her words (22 November 2026), "Clavis does not need to mimick Google and have an oversized logo and Title directly above the

@@ -3511,4 +3511,9 @@ html[data-motion="still"] .door157 .door-plate svg{animation:none}
 html.cv-rest *,html.cv-rest *::before,html.cv-rest *::after{animation-play-state:paused !important}
 html.cv-rest .srcchip[data-s="wait"]::before,html.cv-rest #fab-bell.ringing .fg,html.cv-rest #st-ts .ts-st.wait,html.cv-rest .cs-src[data-s="wait"] .cs-dot,
 html.cv-rest #tabstrip .tab-load,html.cv-rest .cv-site .cv-dlkey.busy svg,html.cv-rest .nt-grid.editing .nt-tile,html.cv-rest [aria-busy="true"] *{animation-play-state:running !important}
-
+/* ---------- build 158: the search engine and the browser apart: on Clavis's own pages no strip and no room kept for it ---------- */
+html.cv-tabs.cv-engine #tabstrip{display:none}
+html.cv-tabs.cv-engine .bar{top:0}
+@media (min-width:721px) and (min-height:820px){html.cv-tabs.cv-engine .rhead{top:4rem}}
+@media (min-width:1001px) and (min-height:820px){html.cv-tabs.cv-engine .panel{top:15rem}}
+html:not(.cv-tabs) #cv-webkey{display:none}

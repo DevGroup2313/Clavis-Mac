@@ -255,6 +255,10 @@ X.menu=function(id,x,y){var t=byId(id);if(!t)return;closeMenu();
 function mode(){var f=frame(),n=isNew(),b=document.body,fl=!!FEAT.float;b.classList.toggle("cv-frame",f);b.classList.toggle("cv-newtab",n);
   b.classList.toggle("cv-site-on",f||n);b.classList.toggle("cv-favbar-on",(f||n)&&LV.S.favBar!==false);
   document.documentElement.classList.toggle("cv-tabs",ready);
+  /* build 158, her words: "keep both the search engine look and the web browser look separate, I don't want to see tabs on top of the page near the
+     header when I click to open the search engine": the strip stands only in the browser (a page's tab or the New tab); on Clavis's own pages a
+     Web key in the bar brings the open pages back */
+  document.documentElement.classList.toggle("cv-engine",ready&&!f&&!n);webKey();
   b.classList.toggle("cv-float",f&&fl);document.documentElement.classList.toggle("cv-clear",f&&fl);
   var pinned=!!document.querySelector("#sticky-pins .sticky-note");b.classList.toggle("cv-dock",f&&!fl&&pinned&&LV.S.tabDock!=="shut");
   b.classList.toggle("cv-notes-away",f&&fl&&LV.S.tabDock==="shut");
@@ -340,6 +344,12 @@ function layout(){if(lay)return;lay=requestAnimationFrame(function(){lay=0;if(!r
   var r=hole.getBoundingClientRect(),rect={x:Math.round(r.left),y:Math.round(r.top),w:Math.max(0,Math.round(r.width)),h:Math.max(0,Math.round(r.height)),dpr:window.devicePixelRatio||1};
   var key=JSON.stringify(rect);if(key!==lastSent){lastSent=key;call("tabs_layout",rect);}solidSoon();});}
 X.layout=layout;
+function webKey(){var bar=document.getElementById("bar");if(!bar)return;var k=document.getElementById("cv-webkey");if(!ready){if(k)k.remove();return;}
+  var sites=list.filter(function(t){return t.id!==0;}),n=sites.length,txt=n?T("Web · ","Web · ","Web · ")+n:T("Web","Web","Web");
+  if(!k||!k.isConnected){k=UI.key(txt,function(){var s=list.filter(function(t){return t.id!==0;}),last=s[s.length-1];if(last)X.show(last.id);else X.newTab();},"small",{id:"cv-webkey"});
+    var menu=document.getElementById("bar-menu");if(menu&&menu.parentNode)menu.parentNode.insertBefore(k,menu);else bar.appendChild(k);}
+  else if(k.textContent!==txt)k.textContent=txt;
+  k.title=n?T("Back to your open pages","Revenir à vos pages ouvertes","Tounen nan paj ou louvri yo"):T("Open a new tab","Ouvrir un nouvel onglet","Louvri yon nouvo onglè");}
 window.addEventListener("resize",layout);
 
 /* ---------- Clavis over the page ----------
@@ -607,7 +617,7 @@ function hello(){if(ready)return;var a=api();if(!a||typeof a.tabs_hello!=="funct
 window.addEventListener("pywebviewready",hello);
 if(document.readyState==="complete")setTimeout(hello,0);else window.addEventListener("load",function(){setTimeout(hello,0);});
 /* the bar is drawn afresh at each change of language or settings: the page's row goes back into it */
-var bar0=UI.bar;UI.bar=function(){var r=bar0.apply(this,arguments);row=null;if(ready){siteRow();layout();}return r;};
+var bar0=UI.bar;UI.bar=function(){var r=bar0.apply(this,arguments);row=null;if(ready){siteRow();layout();webKey();}return r;};
 /* a pinned note added, folded or removed changes what stands over or beside the page */
 LV.on("settings",function(k){if(!ready)return;if(k==="tabDock"||k==="lang"||k==="dress")mode();if(k==="dress"||k==="pageDark")setTimeout(X.theme,60);});
 try{new MutationObserver(function(){if(ready){setTimeout(cloth,40);setTimeout(X.theme,60);}swapFaces();}).observe(document.documentElement,{attributes:true,attributeFilter:["data-dress","data-tint-day","data-tint-night"]});}catch(e){}

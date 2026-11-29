@@ -55,7 +55,9 @@ const BRIDGE = () => {
       role: t.getAttribute('role'), barTop: getComputedStyle(bar).top, html: document.documentElement.classList.contains('cv-tabs') }; });
   ok(s.strip && s.before && s.role === 'tablist', 'the strip stands right above the bar, a tab list');
   ok(s.tabs.join() === 'Clavis' && s.sel === 'Clavis' && s.plus && s.win, 'Clavis is the first tab, chosen; a new search and a new window keys');
-  ok(s.html && s.barTop === '38px', 'the bar sticks under the strip');
+  /* build 158: on Clavis's own pages (the search engine) no strip is shown and the bar stands at the top; a Web key brings the open pages back */
+  const eng = await p.evaluate(() => ({ eng: document.documentElement.classList.contains('cv-engine'), shown: getComputedStyle(document.getElementById('tabstrip')).display, web: !!document.getElementById('cv-webkey') }));
+  ok(s.html && s.barTop === '0px' && eng.eng && eng.shown === 'none' && eng.web, 'on the search engine\'s own pages the strip stands away and the bar is at the top, with a Web key', eng);
   ok((await calls('tabs_hello')).length === 1, 'the page asked the app once whether it has tabs');
   await p.screenshot({ path: path.join(out, 'tabs-clavis.png') });
 
@@ -99,7 +101,8 @@ const BRIDGE = () => {
   ok(sr.route === 'dopamine reward' && !sr.frame && JSON.stringify(await last('tabs_show')) === '["tabs_show",0]', 'words typed there are searched by Clavis, in its own tab');
 
   console.log('4. Clavis over the page: a still picture of it while a sheet is open');
-  await p.click('#tabstrip .ctab:not(.tab-clavis) .tab-main'); await p.waitForTimeout(300); await clear();
+  /* build 158: from Clavis's own pages the strip stands away; the bar's Web key brings the open page back */
+  await p.click('#cv-webkey'); await p.waitForTimeout(300); await clear();
   await p.evaluate(() => LV.ui.settings()); await p.waitForTimeout(400);
   ok(JSON.stringify(await last('tabs_lower')) === '["tabs_lower",true]', 'Display opened over the page: the app is asked to set the page aside');
   await p.evaluate(() => LV.tabs.native({ t: 'snap', id: 1, src: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AVN//2Q==' }));
