@@ -22,8 +22,10 @@ UI.ago=function(t){var m=Math.round((Date.now()-t)/6e4);if(m<1)return T("just no
 /* ---------- sheets: one at a time, Esc to close, focus kept inside and given back after ---------- */
 var openSheet=null;
 UI.sheet=function(o){if(openSheet)openSheet.close(true,true);var from=document.activeElement,veil=h("div.veil",{on:{click:function(){close();}}});
-  var head=h("div.sh",null,[h("h2",{id:"sheet-title",text:o.title}),UI.key("×",function(){close();},"ghost icon",{"aria-label":T("Close","Fermer")})]);
-  var body=h("div.sb",null,o.body),sh=h("section.sheet"+(o.center?".center":""),{role:"dialog","aria-modal":"true","aria-labelledby":"sheet-title"},[head,body,o.foot?h("div.sf",null,o.foot):null]);
+  /* build 137, her words (28 November 2026): "I also don't like how the x button is, it looks like its not properly fitted to the circle on Night
+     mode and it looks flat and nonexistent on Day mode": a round raised key of Clavis's paper, its × drawn true in the middle */
+  var head=h("div.sh",null,[h("h2",{id:"sheet-title",text:o.title}),UI.key([h("span.sh-xi",{"aria-hidden":"true",html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>'})],function(){close();},"sh-x",{"aria-label":T("Close","Fermer","Fèmen"),"data-tip":T("Close","Fermer","Fèmen")})]);
+  var body=h("div.sb",null,o.body),sh=h("section.sheet"+(o.center?".center":"")+(o.cls?"."+o.cls.split(" ").join("."):""),{role:"dialog","aria-modal":"true","aria-labelledby":"sheet-title"},[head,body,o.foot?h("div.sf",null,o.foot):null]);
   document.body.appendChild(veil);document.body.appendChild(sh);
   function keys(e){if(e.key!=="Tab")return;var f=LV.qsa('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])',sh).filter(function(n){return n.offsetParent!==null&&!n.disabled;});
     if(!f.length)return;var i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}}
@@ -60,6 +62,7 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
     UI.key(T("Library","Bibliothèque","Bibliyotèk"),function(){LV.go("library");},"small wide",{id:"bar-library"}),
     LV.fontes&&LV.fontes.key?LV.fontes.key("wide",{id:"bar-fontes"}):UI.key("Fontes",function(){LV.fontes&&LV.fontes.open();},"small wide",{id:"bar-fontes"}),
     UI.key(T("Travel","Voyages","Vwayaj"),function(){LV.go("travel");},"small wide",{id:"bar-travel","data-tip":T("Flights, trains and fares: compare, book with the airline, and see when fares are lowest","Vols, trains et tarifs : comparer, réserver auprès de la compagnie, et voir quand les tarifs sont les plus bas","Vòl, tren ak pri: konpare, rezève ak konpayi a, epi wè kilè pri yo pi ba")}),
+    UI.key("Interpres",function(){LV.go("interpres");},"small wide",{id:"bar-interpres","data-tip":T("Translate words and sentences, from dictionaries and people, with no AI","Traduire mots et phrases, d’après les dictionnaires et les gens, sans IA","Tradui mo ak fraz, dapre diksyonè ak moun, san IA")}),
     UI.key(T("History","Historique"),function(){LV.go("history");},"small wide",{id:"bar-history"}),sep(),
     UI.key(T("Display","Affichage"),function(){UI.settings();},"small wide",{id:"bar-display"}),
     UI.key(T("Guide","Guide"),function(){LV.tour&&LV.tour.start();},"small wide",{id:"bar-guide"}),
@@ -77,32 +80,70 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
      the one that is on top of the search bar". The two index tabs stand on the search, on Home and on the results page (UI.modeTabs). */
   b.appendChild(h("div.brandrow",null,[sm,brand]));b.appendChild(h("div.spacer"));b.appendChild(pills);UI.fold(UI.folded(),true);if(LV.studio&&LV.studio.side)LV.studio.side(b);};
 UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
-  /* build 126: with the simple bar (the default) the Menu holds every room: Display and settings first (build 128), then the rooms, then
-     Clavis's own, then the language; each a key the width of the sheet, with its picture and one plain line */
-  function row(ico,name,line,f,id){return UI.key([h("span.mn-ico",{text:ico,"aria-hidden":"true"}),h("span.mn-t",null,[h("b",{text:name}),h("small",{text:line})])],go(f),"mn-row",id?{id:id}:null);}
-  /* her words (27 November 2026): "The display and settings should be at the top of the top menu list" */
-  var list=h("div.mn",null,[
-    row("🎛",T("Display and settings","Affichage et réglages","Afichaj ak reglaj"),T("Day and night, the bar, the text, every setting","Jour et nuit, la barre, le texte, chaque réglage","Jou ak lannwit, ba a, tèks la, chak reglaj"),function(){UI.settings();},"mn-display"),
-    h("div.eyebrow.mn-h",{text:T("Rooms","Salles","Sal yo")}),
-    row("🏠",T("Home","Accueil","Akèy"),T("The search and your folders","La recherche et vos dossiers","Rechèch la ak dosye ou yo"),function(){LV.go("home");},"mn-home"),
-    row("📚",T("Your library","Votre bibliothèque","Bibliyotèk ou"),T("Everything kept on this device","Tout ce qui est gardé sur cet appareil","Tout sa ki kenbe sou aparèy sa a"),function(){LV.go("library");},"mn-library"),
-    row("⛲",T("Fontes","Fontes","Fontes"),T("The well of sources: cite, sort and export","Le puits des sources : citer, trier, exporter","Pi sous yo: site, klase, ekspòte"),function(){LV.fontes&&LV.fontes.open();},"mn-fontes"),
-    row("✈️",T("Travel","Voyages","Vwayaj"),T("Flights, trains and fares","Vols, trains et tarifs","Vòl, tren ak pri"),function(){LV.go("travel");},"mn-travel"),
-    row("🕘",T("History","Historique","Istwa"),T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd"),function(){LV.go("history");},"mn-history"),
-    /* build 130: the Desk's apps, whole (src/desk.js), named with no emoji beside them (her word) */
-    h("div.eyebrow.mn-h",{text:T("Apps","Apps","Aplikasyon")}),
-    row("","Tabula",LV.desk.line("tabula"),function(){LV.desk.open("tabula");},"mn-tabula"),
-    row("","Abacus",LV.desk.line("abacus"),function(){LV.desk.open("abacus");},"mn-abacus"),
-    row("","Imago",LV.desk.line("slides"),function(){LV.desk.open("slides");},"mn-imago"),
-    row("","Scriba",LV.desk.line("scriba"),function(){LV.desk.open("scriba");},"mn-scriba"),
-    h("div.eyebrow.mn-h",{text:"Clavis"}),
-    row("🧭",T("Guided tour","Visite guidée","Vizit gide"),T("A short walk through Clavis","Une courte promenade dans Clavis","Yon ti pwomnad nan Clavis"),function(){LV.tour&&LV.tour.start();},"mn-guide"),
-    /* build 131: the Author Studio, before About as in Ingenium's bar (src/studio.js); an edition carries none */
-    LV.studio&&LV.studio.allowed()?row("🖋️",T("Author Studio","Atelier de l’auteur","Atelye otè a"),T("Troubleshoot, words, names, the Menu, the look and your own additions","Dépannage, mots, noms, le Menu, l’apparence et vos propres ajouts","Depanaj, mo, non, Meni an, aparans lan ak pwòp ajou pa w"),function(){LV.studio.open();},"mn-studio"):null,
-    row("ℹ️",T("About Clavis","À propos de Clavis","Apropo Clavis"),T("Who made it, and its build","Qui l’a fait, et sa version","Ki moun ki fè l, ak vèsyon li"),function(){UI.about();},"mn-about")]);
-  list.appendChild(h("div.mn-lang",null,[h("div.eyebrow.mn-h",{text:T("Language","Langue","Lang")}),UI.seg(LV.LANGS,LV.lang(),function(v){UI.closeSheet();UI.setLang(v);},T("Language","Langue","Lang"))]));
+  /* build 137, her words (28 November 2026): "The language toggle is far too low on the menu panel, it looks hidden when it should be easily
+     found"; "The menu panel looks really plain and ugly, it needs a redesign as well". The language is the first thing in the Menu now; then
+     Display and settings, the one wide card; the rooms as tiles, two by two, each picture on its own soft stone; the Desk's four apps with
+     their own coloured marks (Scriba among them, with the other apps, as she asked); and Clavis's own three keys in a row. Each tile lies on a
+     fine edge and rises under the pointer, as the Menu's rows have done since build 128. */
+  /* build 143, her words (28 November 2026): "the Menu panel still looks plain and basic and its buttons and cards violate a lot of my rules
+     and set ways of working, I don't like bulky, long and wide buttons and cards and even the apps buttons are wider than needed, please
+     redesign it and refine and elevate the look of the Menu panel to better reflect the app and have the Offline Project's sleek and refined
+     display design and animated look and effect but customise it to reflect the Clavis app". The Offline Project's hall, in Clavis's
+     colours: a narrower sheet with a fine champagne rim and the day in Latin capitals under its title, as the hall's cards carry theirs;
+     the language a slim line; Display and settings one compact key; the rooms and Clavis's own as small raised tiles, three to a row, each
+     a medallion (a champagne rim, a line drawn in Wisteria; Fontes keeps the family's mark and its blue) and its name alone, the line that
+     says what it holds its pointer tip; the apps' stones closer about their names. The tiles rise into place one after another as the Menu
+     opens; under the pointer a tile lifts, a sheen crosses its medallion and its drawing sways (Motion: Calm and Still keep it still). */
+  var MI={display:'<path d="M4 7.5h9.5M17.5 7.5H20M4 16.5h3.5M11.5 16.5H20"/><circle cx="15.5" cy="7.5" r="2"/><circle cx="9.5" cy="16.5" r="2"/>',
+    home:'<path d="M3.8 11.2 12 4.3l8.2 6.9"/><path d="M5.9 9.6V19.7h12.2V9.6"/><path d="M10.2 19.7v-5.2h3.6v5.2"/>',
+    library:'<path d="M4.8 4.6h3.4v14.8H4.8z"/><path d="M9.7 4.6h3.4v14.8H9.7z"/><path d="m14.7 5.5 3.2-.8 3.4 14-3.2.8z"/><path d="M4.8 8.2h3.4M9.7 8.2h3.4"/>',
+    fontes:null,
+    travel:'<path d="M20.6 3.6 3.4 10.3l6.9 2.6 2.6 6.9z"/><path d="m10.3 12.9 10.3-9.3"/>',
+    interpres:'<path d="M4.5 4.8h8.6a2 2 0 0 1 2 2v4.8a2 2 0 0 1-2 2H9.3l-3.1 2.8v-2.8H4.5a2 2 0 0 1-2-2V6.8a2 2 0 0 1 2-2z"/><path d="M17.6 9.2h1.9a2 2 0 0 1 2 2v4.6a2 2 0 0 1-2 2h-.9v2.8l-3-2.8h-2.6a2 2 0 0 1-2-1.9"/><path d="M6.6 8.4h4.6M6.6 10.6h3"/>',
+    history:'<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M3.6 3.9v3.8h3.8"/><path d="M12 7.8V12l2.9 1.9"/>',
+    guide:'<circle cx="12" cy="12" r="8.6"/><path d="m15.4 8.6-1.9 4.9-4.9 1.9 1.9-4.9z"/>',
+    studio:'<path d="M12 3.2c2.9 2.2 4.3 4.6 4.3 7.2L12 19.6l-4.3-9.2c0-2.6 1.4-5 4.3-7.2z"/><path d="M12 11.2v8.4"/><circle cx="12" cy="10" r="1"/><path d="M8.5 20.8h7"/>',
+    about:'<circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4"/><path d="M12 7.6v.2"/>'};
+  function medal(k){var inner=k==="fontes"&&LV.fontes&&LV.fontes.SYMBOL?LV.fontes.SYMBOL.replace(/ width="14" height="14"/,""):MI[k]?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+MI[k]+'</svg>':null;
+    return inner?h("span.mn-ico.mn-medal"+(k==="fontes"?".mn-fontes":""),{"aria-hidden":"true",html:'<i class="mn-glyph">'+inner+'</i>'}):null;}
+  function row(ico,name,line,f,id,cls){var k=String(id||"").replace(/^mn-/,"");var m=medal(k);
+    return UI.key([m||h("span.mn-ico",{text:ico,"aria-hidden":"true"}),h("span.mn-t",null,[h("b",{text:name}),line?h("small",{text:line}):null])],go(f),"mn-row"+(cls?" "+cls:""),id?{id:id,"data-tip":line||null}:null);}
+  /* build 137 (her words, 28 November): "give the apps buttons their original jewelled gemstone design and colours", and "The apps buttons
+     are way too big on the Menu panel": the Desk's four apps as Magister's dock holds them in Carpe Diem, a row of small stones, each in its
+     own colour and the exact size of its key there; Scriba with its nib and sound waves, as there (src/clavis.css). The line that told
+     what each app does is its tip now. */
+  var NIB='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f0dca6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3.5c2.9 2.2 4.3 4.6 4.3 7.2L13.5 20l-4.3-9.3c0-2.6 1.4-5 4.3-7.2z"/><path d="M13.5 11.6V20"/><circle cx="13.5" cy="10.4" r="1"/><path d="M6 9c-.8.9-1.2 1.9-1.2 3s.4 2.1 1.2 3"/><path d="M3.6 7.2C2.6 8.6 2 10.4 2 12s.6 3.4 1.6 4.8"/></svg>';
+  function app(k,name,line,f,id){return UI.key([k==="scriba"?h("span.cv-nib",{"aria-hidden":"true",html:NIB}):null,h("b",{text:name})],go(f),"mn-app cv-gem cv-dock",
+    {id:id,"data-gem":k==="slides"?"imago":k,"data-tip":line,"aria-label":name+": "+line});}
+  function group(id,title,kids,cls){return h("div.mn-group",{"data-group":id},[h("div.eyebrow.mn-h",{text:title}),h("div."+(cls||"mn-grid"),null,kids.filter(Boolean))]);}
+  var lang=h("div.mn-lang",{id:"mn-lang"},[h("span.mn-lang-l",null,[h("span.mn-globe",{"aria-hidden":"true",html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/></svg>'}),
+    h("span",{text:T("Language","Langue","Lang")})]),UI.seg(LV.LANGS,LV.lang(),function(v){UI.closeSheet();UI.setLang(v);},T("Language","Langue","Lang"))]);
+  var list=h("div.mn",null,[lang,
+    row("🎛",T("Display and settings","Affichage et réglages","Afichaj ak reglaj"),T("Day and night, the bar, the text, every setting","Jour et nuit, la barre, le texte, chaque réglage","Jou ak lannwit, ba a, tèks la, chak reglaj"),function(){UI.settings();},"mn-display","mn-wide"),
+    group("rooms",T("Rooms","Salles","Sal yo"),[
+      row("🏠",T("Home","Accueil","Akèy"),T("The search and your folders","La recherche et vos dossiers","Rechèch la ak dosye ou yo"),function(){LV.go("home");},"mn-home"),
+      row("📚",T("Your library","Votre bibliothèque","Bibliyotèk ou"),T("Everything kept on this device","Tout ce qui est gardé sur cet appareil","Tout sa ki kenbe sou aparèy sa a"),function(){LV.go("library");},"mn-library"),
+      row("⛲",T("Fontes","Fontes","Fontes"),T("The well of sources: cite, sort and export","Le puits des sources : citer, trier, exporter","Pi sous yo: site, klase, ekspòte"),function(){LV.fontes&&LV.fontes.open();},"mn-fontes"),
+      row("✈️",T("Travel","Voyages","Vwayaj"),T("Flights, trains and fares","Vols, trains et tarifs","Vòl, tren ak pri"),function(){LV.go("travel");},"mn-travel"),
+      /* build 142: Interpres, the translator (src/interpres.js) */
+      row("🗣️","Interpres",T("Translate words and sentences, from dictionaries and people","Traduire mots et phrases, d’après les dictionnaires et les gens","Tradui mo ak fraz, dapre diksyonè ak moun"),function(){LV.go("interpres");},"mn-interpres"),
+      row("🕘",T("History","Historique","Istwa"),T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd"),function(){LV.go("history");},"mn-history")]),
+    /* build 130: the Desk's apps, whole (src/desk.js), named with no emoji beside them (her word); build 137: each with its own coloured mark */
+    group("apps",T("Apps","Apps","Aplikasyon"),[
+      app("tabula","Tabula",LV.desk.line("tabula"),function(){LV.desk.open("tabula");},"mn-tabula"),
+      app("abacus","Abacus",LV.desk.line("abacus"),function(){LV.desk.open("abacus");},"mn-abacus"),
+      app("slides","Imago",LV.desk.line("slides"),function(){LV.desk.open("slides");},"mn-imago"),
+      app("scriba","Scriba",LV.desk.line("scriba"),function(){LV.desk.open("scriba");},"mn-scriba")],"mn-dock"),
+    group("clavis","Clavis",[
+      row("🧭",T("Guided tour","Visite guidée","Vizit gide"),T("A short walk through Clavis","Une courte promenade dans Clavis","Yon ti pwomnad nan Clavis"),function(){LV.tour&&LV.tour.start();},"mn-guide"),
+      /* build 131: the Author Studio, before About as in Ingenium's bar (src/studio.js); an edition carries none */
+      LV.studio&&LV.studio.allowed()?row("🖋️",T("Author Studio","Atelier de l’auteur","Atelye otè a"),T("Troubleshoot, words, names, the Menu, the look and your own additions","Dépannage, mots, noms, le Menu, l’apparence et vos propres ajouts","Depanaj, mo, non, Meni an, aparans lan ak pwòp ajou pa w"),function(){LV.studio.open();},"mn-studio"):null,
+      row("ℹ️",T("About Clavis","À propos de Clavis","Apropo Clavis"),T("Who made it, and its build","Qui l’a fait, et sa version","Ki moun ki fè l, ak vèsyon li"),function(){UI.about();},"mn-about")])]);
   if(LV.studio&&LV.studio.side)LV.studio.side(list,go);
-  UI.sheet({title:T("Menu","Menu","Meni"),body:list});};
+  /* the day, in the Latin capitals the bar and the family's cards carry (XXVIII · NOVEMBRIS · MMXXVI), under the Menu's title */
+  list.insertBefore(h("div.mn-motto",{"aria-hidden":"true",text:"Clavis · "+LV.latinDate()}),list.firstChild);
+  var n=0;[].forEach.call(list.querySelectorAll(".mn-lang,.key.mn-row,.key.mn-app,.mn-h"),function(e){e.style.setProperty("--i",String(n++));});
+  var s=UI.sheet({title:T("Menu","Menu","Meni"),body:list});if(s&&s.el)s.el.classList.add("mn-sheet");};
 /* the language: English, Français or Kreyòl, the same choice in the bar, the menu and Display */
 UI.setLang=function(l){LV.set("lang",l);UI.bar();UI.render();};
 UI.langPick=function(cls){var s=h("select.langsel"+(cls?"."+cls:""),{id:"bar-lang","aria-label":T("Language","Langue"),title:T("Language","Langue"),
@@ -115,28 +156,39 @@ function Q(){return LV.search;}
 /* ---------- the search box ---------- */
 UI.form=function(q,o){o=o||{};var mode=LV.S.mode;
   var input=h("input",{type:"search",name:"q",id:o.id||"q",value:q||"",autocomplete:"off",spellcheck:"true",enterkeyhint:"search","aria-label":T("Search","Rechercher"),
-    placeholder:mode==="scholarly"?T("Search articles, books and authors…","Cherchez des articles, des livres, des auteurs…"):T("Search the web, or what you keep…","Cherchez sur le web, ou dans ce que vous gardez…")});
+    placeholder:mode==="scholarly"?T("Search articles, books and authors…","Cherchez des articles, des livres, des auteurs…"):mode==="browse"?T("Search the whole web, or type an address…","Cherchez dans tout le web, ou tapez une adresse…","Chèche nan tout entènèt la, oswa tape yon adrès…"):T("Search the web, or what you keep…","Cherchez sur le web, ou dans ce que vous gardez…")});
   var clearK=h("button.clear",{type:"button","aria-label":T("Clear","Effacer"),hidden:!q,on:{click:function(){input.value="";clearK.hidden=true;input.focus();}}},"×");
   var glass=h("span.glass",{"aria-hidden":"true",html:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>'});
   var go=h("button.key.primary",{type:"submit"},T("Search","Chercher"));
   var box=h("div.qbox",null,[glass,input,clearK,go]),sug=h("ul.suggest",{role:"listbox",id:"sug",hidden:true});
   var f=h("form.qform",{role:"search",on:{submit:function(e){e.preventDefault();sug.hidden=true;UI.submit(input.value,o.tab);}}},[box,sug]);
   input.setAttribute("aria-controls","sug");input.setAttribute("aria-autocomplete","list");
-  /* suggestions come only from what is already on this device: your earlier searches and your library's titles */
+  /* suggestions come first from what is already on this device: your earlier searches and your library's titles. Build 143's gap with
+     Google: Google suggests as you type from the web; Clavis does too if you choose it (Display, Search: "Suggestions as you type"),
+     from Wikipedia's titles only, and then each letter you type is sent to Wikipedia; by default nothing leaves the device. */
   var pick=-1,opts=[];
-  input.addEventListener("input",LV.debounce(function(){clearK.hidden=!input.value;var v=LV.fold(input.value.trim());if(v.length<2){sug.hidden=true;return;}
-    LV.hist.all().then(function(hs){var seen={},out=[];hs.forEach(function(e){if(e.kind==="q"&&e.q&&LV.fold(e.q).indexOf(v)===0&&!seen[e.q]&&out.length<5){seen[e.q]=1;out.push({t:e.q,k:T("searched before","déjà cherché")});}});
-      LV.lib.items.forEach(function(it){if(out.length<8&&it.title&&LV.fold(it.title).indexOf(v)>=0&&!seen[it.title]){seen[it.title]=1;out.push({t:it.title,k:T("in your library","dans votre bibliothèque")});}});
-      opts=out;pick=-1;LV.clear(sug);if(!out.length||document.activeElement!==input){sug.hidden=true;return;}
-      out.forEach(function(s,i){sug.appendChild(h("li",{role:"option",id:"sug-"+i,"aria-selected":"false",on:{mousedown:function(e){e.preventDefault();input.value=s.t;sug.hidden=true;UI.submit(s.t,o.tab);}}},[s.t,h("small",{text:s.k})]));});
-      sug.hidden=false;});},120));
+  function drawSug(out){opts=out;pick=-1;LV.clear(sug);if(!out.length||document.activeElement!==input){sug.hidden=true;return;}
+    out.forEach(function(s,i){sug.appendChild(h("li",{role:"option",id:"sug-"+i,"aria-selected":"false","data-from":s.from||"",on:{mousedown:function(e){e.preventDefault();input.value=s.t;sug.hidden=true;UI.submit(s.t,o.tab);}}},[s.t,h("small",{text:s.k})]));});
+    sug.hidden=false;}
+  input.addEventListener("input",LV.debounce(function(){clearK.hidden=!input.value;var raw=input.value.trim(),v=LV.fold(raw);if(v.length<2){sug.hidden=true;return;}
+    LV.hist.all().then(function(hs){var seen={},out=[];hs.forEach(function(e){if(e.kind==="q"&&e.q&&LV.fold(e.q).indexOf(v)===0&&!seen[LV.fold(e.q)]&&out.length<5){seen[LV.fold(e.q)]=1;out.push({t:e.q,k:T("searched before","déjà cherché")});}});
+      LV.lib.items.forEach(function(it){if(out.length<8&&it.title&&LV.fold(it.title).indexOf(v)>=0&&!seen[LV.fold(it.title)]){seen[LV.fold(it.title)]=1;out.push({t:it.title,k:T("in your library","dans votre bibliothèque")});}});
+      drawSug(out);
+      if(LV.S.suggestWeb!=="wiki"||!LV.online()||out.length>=8)return;
+      LV.fetch("https://"+LV.wikiLang()+".wikipedia.org/w/api.php?action=opensearch&format=json&origin=*&namespace=0&limit=6&search="+encodeURIComponent(raw),{name:"Wikipedia",timeout:4000}).then(function(d){
+        if(input.value.trim()!==raw)return;var more=out.slice();((d&&d[1])||[]).forEach(function(t){if(more.length<10&&!seen[LV.fold(t)]){seen[LV.fold(t)]=1;more.push({t:t,k:"Wikipedia",from:"wiki"});}});
+        if(more.length>out.length)drawSug(more);},function(){});});},120));
   input.addEventListener("keydown",function(e){if(sug.hidden)return;var lis=LV.qsa("li",sug);
     if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();pick=(pick+(e.key==="ArrowDown"?1:-1)+lis.length+1)%(lis.length+1)-0;if(pick===lis.length)pick=-1;
       lis.forEach(function(l,i){l.setAttribute("aria-selected",i===pick?"true":"false");});input.setAttribute("aria-activedescendant",pick>=0?"sug-"+pick:"");if(pick>=0)input.value=opts[pick].t;}
     else if(e.key==="Escape"){sug.hidden=true;}});
   input.addEventListener("blur",function(){setTimeout(function(){sug.hidden=true;},150);});
   return f;};
+/* build 146: in Browse, an address opens the page itself (in Clavis's own browser), as a browser's address bar does */
+UI.asAddress=function(q){q=String(q||"").trim();if(!q||/\s/.test(q))return "";if(/^https?:\/\/\S+$/i.test(q))return q;
+  if(/^(localhost|[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,24})(:\d{2,5})?([\/?#]\S*)?$/i.test(q)&&!/^\d+(\.\d+)*$/.test(q))return (/^localhost/i.test(q)?"http://":"https://")+q;return "";};
 UI.submit=function(q,tab){q=String(q||"").trim();if(!q)return;var mode=LV.S.mode,r=LV.route();
+  if(mode==="browse"&&!tab){var addr=UI.asAddress(q);if(addr){LV.hist.add({kind:"open",title:addr,url:addr});LV.openUrl(addr);return;}}
   var t=tab||(r.path==="search"&&r.p.m===mode&&r.p.t?r.p.t:null);if(t==="library"&&!tab)t=null;
   var p={q:q,m:mode,t:t||Q().TABS[mode][0].id,p:1};if(mode==="scholarly"&&r.path==="search")["from","to","sort","oa","peer","type"].forEach(function(k){if(r.p[k])p[k]=r.p[k];});
   if(LV.support)LV.support.searched(q,mode);LV.hist.add({kind:"q",q:q,mode:mode,tab:p.t});LV.go("search",p);};
@@ -153,21 +205,35 @@ UI.door=function(force){if(!force&&(!LV.S.door||sessionStorage.getItem("lv_door"
      now, and follows this device (Wisteria by day, Aubergine by night); the tan Dusk it used to give is gone from Clavis. */
   var dress=UI.seg([["day","☀"],["auto","◖"],["night","☾"]],LV.S.dressHold||LV.S.dress==="dusk"?"auto":LV.S.dress,function(v){LV.set("dress",v);},T("Day, Auto or Night","Jour, Auto ou Nuit","Jou, Oto oswa Lannwit"));
   dress.classList.add("dress3");LV.qsa(".key",dress).forEach(function(k,i){var l=[T("Day","Jour","Jou"),T("Auto: follows this device’s day and night","Auto : suit le jour et la nuit de cet appareil","Oto: swiv jou ak lannwit aparèy sa a"),T("Night","Nuit","Lannwit")][i];k.setAttribute("aria-label",l);k.setAttribute("data-tip",l);k.classList.add("icon");});
-  var card=h("div.door-card",null,[dress,UI.seal("seal-big"),h("h1",{id:"door-title",tabindex:"-1",text:"Clavis"}),h("div.strap",null,h("span",{text:T("An offline search engine","Un moteur de recherche hors ligne")})),
-    h("p.say",{text:T("Clavis is a key to what you are looking for: the open web and the scholarly record when you are online, and everything you have kept when you are not. No AI writes your answers, no advertiser sees your questions, and what you keep stays on this device.",
-      "Clavis est une clé pour ce que vous cherchez : le web ouvert et les travaux savants quand vous êtes en ligne, et tout ce que vous avez gardé quand vous ne l’êtes pas. Aucune IA n’écrit vos réponses, aucun annonceur ne voit vos questions, et ce que vous gardez reste sur cet appareil.")}),
-    h("p.door-tour",null,[T("New here? ","Nouveau ici ? "),h("a",{href:"#",on:{click:function(e){e.preventDefault();shut(function(){LV.tour&&LV.tour.start();});}},style:{"font-weight":"650"}},T("Take the guided tour","Faire la visite guidée"))]),
-    h("div.acts",null,[UI.key(T("Open the search","Ouvrir la recherche"),function(){LV.set("mode","everyday");UI.bar();shut();if(LV.route().path!=="home")LV.go("home");else UI.render();},"primary",{id:"door-open"}),
-      UI.key(T("Scholarly search","Recherche savante"),function(){LV.set("mode","scholarly");UI.bar();shut();LV.go("home");UI.render();},"",{id:"door-scholar"})]),
-    h("label.switch",null,[straight,h("span.track",{"aria-hidden":"true"}),T("Open straight to the search from now on","Ouvrir directement la recherche désormais")]),
-    h("hr.rule"),h("div.sign",{text:T("Designed and built by ","Conçu et réalisé par ")+LV.AUTHOR}),h("div.copy",{text:"© "+LV.YEAR+" "+LV.AUTHOR+T(". All rights reserved.",". Tous droits réservés.")})]);
+  /* build 148, her words (29 November 2026): "The introduction door should mention the web browser instead of the scholarly search and the
+     entire introduction should be redesigned to be more refined." So the door says what Clavis is in three quiet lines (it searches, it
+     browses, it keeps), each with its small gold mark; its keys open the search or a new tab of Clavis's own browser (in a web browser,
+     Browse); the rest is as she approved it: Day, Auto and Night, the seal, the guided tour, the way straight in, and her name. */
+  var tabs=!!(LV.tabs&&LV.tabs.able&&LV.tabs.able());
+  function line(mark,title,say){return h("li.dl",null,[h("span.dl-mark",{"aria-hidden":"true",html:mark}),h("div.dl-t",null,[h("b",{text:title}),h("span",{text:say})])]);}
+  var M={search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>',
+    browse:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 9h17M7 7h.01M9.5 7h.01"/></svg>',
+    keep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5h10v15l-5-3.4-5 3.4z"/></svg>'};
+  var card=h("div.door-card.door148",null,[dress,UI.seal("seal-big"),h("h1",{id:"door-title",tabindex:"-1",text:"Clavis"}),
+    h("div.strap",null,h("span",{text:T("Search · Browse · Keep","Chercher · Naviguer · Garder","Chèche · Navige · Kenbe")})),
+    h("p.motto",{text:T("A key to what you are looking for.","Une clé pour ce que vous cherchez.","Yon kle pou sa w ap chèche.")}),
+    h("ul.door-lines",null,[
+      line(M.search,T("It searches","Il cherche","Li chèche"),T("The open web and the scholarly record, every result saying where it came from. No AI writes your answers.","Le web ouvert et les travaux savants, chaque résultat disant d’où il vient. Aucune IA n’écrit vos réponses.","Entènèt ouvè a ak travay akademik yo, chak rezilta di ki kote li soti. Pa gen IA k ap ekri repons ou.")),
+      line(M.browse,T("It browses","Il navigue","Li navige"),T("Its own browser: every page opens in a tab of Clavis, with your notes and side buttons by you, and nothing of yours handed to the site.","Son propre navigateur : chaque page s’ouvre dans un onglet de Clavis, avec vos notes et vos boutons latéraux, sans rien donner de vous au site.","Pwòp navigatè li: chak paj louvri nan yon onglè Clavis, ak nòt ou ak bouton akote ou yo, san yo pa bay sit la anyen ki pou ou.")),
+      line(M.keep,T("It keeps","Il garde","Li kenbe"),T("What you keep stays on this device, sealed when you sign in, and ready with no connection.","Ce que vous gardez reste sur cet appareil, scellé quand vous vous connectez, et prêt sans connexion.","Sa w kenbe rete sou aparèy sa a, sele lè w konekte, epi pare san koneksyon."))]),
+    h("div.acts",null,[UI.key(T("Open the search","Ouvrir la recherche","Louvri rechèch la"),function(){LV.set("mode","everyday");UI.bar();shut();if(LV.route().path!=="home")LV.go("home");else UI.render();},"primary",{id:"door-open"}),
+      tabs?UI.key(T("Open a new tab","Ouvrir un nouvel onglet","Louvri yon nouvo onglè"),function(){shut(function(){LV.tabs.newTab();});},"",{id:"door-browse"})
+        :UI.key(T("Browse the web","Naviguer sur le web","Navige sou entènèt la"),function(){LV.set("mode","browse");UI.bar();shut();if(LV.route().path!=="home")LV.go("home");else UI.render();},"",{id:"door-browse"})]),
+    h("p.door-tour",null,[T("New here? ","Nouveau ici ? ","Nouvo isit la? "),h("a",{href:"#",on:{click:function(e){e.preventDefault();shut(function(){LV.tour&&LV.tour.start();});}},style:{"font-weight":"650"}},T("Take the guided tour","Faire la visite guidée","Fè vizit gide a"))]),
+    h("label.switch",null,[straight,h("span.track",{"aria-hidden":"true"}),T("Open straight to the search from now on","Ouvrir directement la recherche désormais","Louvri rechèch la tou dwat apati kounye a")]),
+    h("hr.rule"),h("div.sign",{text:T("Designed and built by ","Conçu et réalisé par ","Konsepsyon ak fabrikasyon pa ")+LV.AUTHOR}),h("div.copy",{text:"© "+LV.YEAR+" "+LV.AUTHOR+T(". All rights reserved.",". Tous droits réservés.",". Tout dwa rezève.")})]);
   d.appendChild(card);document.body.appendChild(d);document.addEventListener("keydown",esc,true);setTimeout(function(){var t=$("door-title");if(t)t.focus({preventScroll:true});},50);};
 
 /* ---------- the router's rooms ---------- */
 UI.render=function(){var r=LV.route(),m=$("main"),g=++UI.gen;UI.closeSheet(true);
-  if(r.p.m&&r.p.m!==LV.S.mode&&(r.p.m==="everyday"||r.p.m==="scholarly")){LV.S.mode=r.p.m;LV.save();UI.bar();}
+  if(r.p.m&&r.p.m!==LV.S.mode&&(r.p.m==="everyday"||r.p.m==="scholarly"||r.p.m==="browse")){LV.S.mode=r.p.m;LV.save();UI.bar();}
   LV.clear(m);document.title="Clavis";
-  var view={home:UI.home,search:UI.results,read:UI.reader,paper:UI.paper,author:UI.author,library:UI.library,history:UI.history,travel:UI.travel,mine:UI.mine}[r.path]||UI.home;
+  var view={home:UI.home,search:UI.results,read:UI.reader,paper:UI.paper,author:UI.author,library:UI.library,history:UI.history,travel:UI.travel,interpres:UI.interpres,mine:UI.mine}[r.path]||UI.home;
   try{view(m,r.p,g);}catch(e){console.error(e);if(LV.err)LV.err(e,"page "+r.path);m.appendChild(h("div.view",null,UI.oops(e)));}
   if(r.path!=="home")UI.crumbs(m,r);
   LV.emit("rendered",r);};
@@ -182,7 +248,7 @@ UI.back=function(){if((LV.navDepth||0)>0)history.back();else LV.go("home");};
     if(e.key==="["){e.preventDefault();UI.back();}else if(e.key==="]"){e.preventDefault();history.forward();}});})();
 UI.crumbs=function(m,r){var v=m.querySelector(".view");if(!v)return;
   var here={search:T("Results","Résultats","Rezilta"),read:T("Reading","Lecture","Lekti"),paper:T("A paper","Un article","Yon atik"),author:T("An author","Un auteur","Yon otè"),
-    library:T("Your library","Votre bibliothèque","Bibliyotèk ou"),history:T("History","Historique","Istwa"),travel:T("Travel","Voyages","Vwayaj"),
+    library:T("Your library","Votre bibliothèque","Bibliyotèk ou"),history:T("History","Historique","Istwa"),travel:T("Travel","Voyages","Vwayaj"),interpres:"Interpres",
     mine:LV.studio&&LV.studio.pageName?LV.studio.pageName(r.p.p):""}[r.path]||"";
   var nav=h("nav.crumbs",{id:"crumbs","aria-label":T("Where you are","Où vous êtes","Kote ou ye")},[
     UI.key(T("‹ Back","‹ Retour","‹ Retounen"),UI.back,"tiny crumb-back",{id:"crumb-back","data-tip":T("Back to where you were","Retour où vous étiez","Retounen kote ou te ye")}),
@@ -195,7 +261,10 @@ UI.stale=function(g){return g!==UI.gen;};
 /* ---------- the two index tabs (Everyday, Scholarly) that stand on the search, on Home and on the results page ---------- */
 UI.modeTabs=function(mode){return h("div.dtabs",{role:"group","aria-label":T("Kind of search","Type de recherche")},[["everyday",T("Everyday","Au quotidien"),"I",
       T("Everyday: the open web, encyclopaedias, pictures, books, places and news","Au quotidien : le web, les encyclopédies, les images, les livres, les lieux et l’actualité","Chak jou: entènèt la, ansiklopedi, foto, liv, kote ak nouvèl")],
-    ["scholarly",T("Scholarly","Savant"),"II",T("Scholarly: papers, books and theses from the scholarly record, vetted and citable","Savant : articles, livres et thèses de la recherche, vérifiés et citables","Akademik: atik, liv ak tèz rechèch yo, verifye epi ou ka site yo")]].map(function(x){
+    ["scholarly",T("Scholarly","Savant"),"II",T("Scholarly: papers, books and theses from the scholarly record, vetted and citable","Savant : articles, livres et thèses de la recherche, vérifiés et citables","Akademik: atik, liv ak tèz rechèch yo, verifye epi ou ka site yo")],
+    /* build 146, her words (29 November 2026): "The current layout's only change should be an added button next to everyday and scholarly buttons
+       for browsing" */
+    ["browse",T("Browse","Naviguer","Navige"),"III",T("Browse: the whole web, ten results at a time, or type an address to open the page","Naviguer : tout le web, dix résultats à la fois, ou tapez une adresse pour ouvrir la page","Navige: tout entènèt la, dis rezilta alafwa, oswa tape yon adrès pou louvri paj la")]].map(function(x){
     return h("button.dtab",{type:"button",id:"dtab-"+x[0],"aria-pressed":mode===x[0]?"true":"false","data-tip":x[3],on:{click:function(){if(LV.S.mode===x[0])return;UI.setMode(x[0]);if(LV.route().path==="home")UI.render();}}},[h("span.ix",{"aria-hidden":"true",text:x[2]}),x[1]]);}));};
 
 /* ---------- home ---------- */
@@ -233,7 +302,10 @@ UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home.h109");m.appendChild(v
   else cat.appendChild(card(T("On your desk","Sur votre bureau","Sou biwo ou"),[h("p.say",{text:T("Your sources, your notes and the trail of what you have searched.","Vos sources, vos notes et la trace de ce que vous avez cherché.","Sous ou yo, nòt ou yo ak tras sa w te chèche.")}),
     h("div.acts",null,[(LV.fontes&&LV.fontes.key?LV.fontes.key("",{id:"home-fontes"}):UI.key("Fontes",function(){LV.fontes&&LV.fontes.open();},"small")),
       UI.key(T("History","Historique"),function(){LV.go("history");},"small",{"data-tip":T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd")}),
-      UI.key(T("✈️ Travel","✈️ Voyages","✈️ Vwayaj"),function(){LV.go("travel");},"small",{id:"home-travel","data-tip":T("Flights, trains and fares: compare, book with the airline, and see when fares are lowest","Vols, trains et tarifs : comparer, réserver auprès de la compagnie et voir quand les tarifs sont les plus bas","Vòl, tren ak pri: konpare, rezève ak konpayi a epi wè ki lè pri yo pi ba")})])]));
+      UI.key(T("✈️ Travel","✈️ Voyages","✈️ Vwayaj"),function(){LV.go("travel");},"small",{id:"home-travel","data-tip":T("Flights, trains and fares: compare, book with the airline, and see when fares are lowest","Vols, trains et tarifs : comparer, réserver auprès de la compagnie et voir quand les tarifs sont les plus bas","Vòl, tren ak pri: konpare, rezève ak konpayi a epi wè ki lè pri yo pi ba")}),
+      /* build 143, her words (28 November 2026): "The Interpres button is out of format and badly placed on the "Kept on this device"
+         folder": it is one of the desk's ruled lines now, after Travel, as Fontes, History and Travel are */
+      UI.key(T("🗣️ Interpres","🗣️ Interpres","🗣️ Interpres"),function(){LV.go("interpres");},"small",{id:"home-interpres","data-tip":T("Translate words and sentences, from dictionaries and people, with no AI","Traduire mots et phrases, d’après les dictionnaires et les gens, sans IA","Tradui mo ak fraz, dapre diksyonè ak moun, san IA")})])]));
   cat.appendChild(card(T("Kept on this device","Gardé sur cet appareil"),[h("div.big",{text:LV.num(kept)}),
     h("p.say",{text:kept?T("pages, papers, books and files you can search with no connection","pages, articles, livres et fichiers à chercher sans connexion"):T("Press Keep on any result and it stays here, searchable offline.","Appuyez sur Garder sur un résultat et il reste ici, cherchable hors ligne.")}),
     h("div.acts",null,[UI.key(T("Open the library","Ouvrir la bibliothèque"),function(){LV.go("library");},"small",{"data-tip":T("Everything kept on this device","Tout ce qui est gardé sur cet appareil","Tout sa ki kenbe sou aparèy sa a")}),
@@ -251,7 +323,7 @@ UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home.h109");m.appendChild(v
   setTimeout(function(){var q=$("q");if(q&&!document.getElementById("door")&&window.matchMedia("(min-width:721px)").matches)q.focus({preventScroll:true});},60);};
 
 /* ---------- results ---------- */
-UI.results=function(m,p,g){var mode=p.m==="scholarly"?"scholarly":"everyday",q=p.q||"",tab=LV.search.tab(mode,p.t),page=Math.max(1,+p.p||1);
+UI.results=function(m,p,g){var mode=p.m==="scholarly"||p.m==="browse"?p.m:"everyday",q=p.q||"",tab=LV.search.tab(mode,p.t),page=Math.max(1,+p.p||1);
   if(!q){LV.go("home",null,true);return;}document.title=q+" · Clavis";
   var v=h("div.view"),head=h("div.rhead");m.appendChild(v);v.appendChild(head);
   /* build 112: Everyday and Scholarly stand on the results page's search as on Home's (the header no longer carries them) */
@@ -267,11 +339,15 @@ UI.results=function(m,p,g){var mode=p.m==="scholarly"?"scholarly":"everyday",q=p
   if(mode==="scholarly"&&tab.scholar)head.appendChild(UI.filters(p));
   var wrap=h("div.rwrap"),main=h("div.rmain",{id:"results","aria-live":"polite","aria-busy":"true"}),side=h("aside",{id:"side","aria-label":T("About this search","À propos de cette recherche")});
   wrap.appendChild(main);wrap.appendChild(side);v.appendChild(wrap);
-  if(tab.layout==="images"||tab.layout==="places"||tab.layout==="library"||tab.layout==="authors"||mode==="scholarly")wrap.classList.add("single");
+  if(tab.layout==="images"||tab.layout==="videos"||tab.layout==="places"||tab.layout==="library"||tab.layout==="authors"||mode==="scholarly")wrap.classList.add("single");
   LV.hist&&LV.support&&LV.support.inSearch();
   if(tab.layout==="library")return UI.libResults(main,q,tab,page,g);
   if(tab.layout==="authors")return UI.authorResults(main,q,page,g);
   var f={};if(mode==="scholarly"){["from","to","sort","type","lang"].forEach(function(k){if(p[k])f[k]=p[k];});if(p.oa)f.oa=true;if(p.peer)f.peer=true;}
+  /* build 144: the news by when, as Google's tools give it: any time, the past day, the past week, the past month */
+  if(mode!=="scholarly"&&tab.id==="news"){if(/^[dwm]$/.test(p.when||""))f.when=p.when;
+    head.appendChild(h("div.when",{id:"news-when"},[h("span.small.muted",{text:T("When","Quand","Kilè")}),UI.seg([["",T("Any time","N’importe quand","Nenpòt ki lè")],["d",T("Past day","Dernières 24 heures","Dènye 24 èdtan")],["w",T("Past week","Semaine passée","Semèn pase")],["m",T("Past month","Mois passé","Mwa pase")]],
+      f.when||"",function(v){LV.go("search",Object.assign({},p,{when:v,p:1}));},T("When","Quand","Kilè"))]));}
   var st=LV.search.stream(mode,tab.id,q,f),chips=h("div.srcline",{"aria-label":T("Sources asked","Sources interrogées")}),stat=h("div.rstat");
   main.appendChild(stat);main.appendChild(chips);var answerSlot=h("div"),libSlot=h("div"),list=h("div",{id:"rlist"});main.appendChild(answerSlot);main.appendChild(libSlot);main.appendChild(list);
   function drawChips(){LV.clear(chips);st.srcs.forEach(function(s){var x=st.status[s]||{};var lab=LV.search.srcName(s)+(x.state==="ok"||x.state==="kept"?" "+x.n:"");
@@ -279,9 +355,12 @@ UI.results=function(m,p,g){var mode=p.m==="scholarly"?"scholarly":"everyday",q=p
   drawChips();if(!st.srcs.length)chips.appendChild(h("span.srcchip",{"data-s":"none"},T("Every source for this tab is switched off in Display.","Toutes les sources de cet onglet sont désactivées dans Affichage.")));
   /* the answers worked out on this device come first, and the panel beside */
   /* build 116: a search that asks for the weather shows the weather first (src/weather.js) */
-  var wx=page===1&&mode==="everyday"&&(tab.id==="all"||tab.id==="web")&&LV.weather&&LV.weather.show(answerSlot,q,g);
+  var wx=page===1&&mode!=="scholarly"&&(tab.id==="all"||tab.id==="web")&&LV.weather&&LV.weather.show(answerSlot,q,g);
   /* build 117: a search for a trip offers the Travel room with the trip filled in (src/travel.js) */
-  var tvc=!wx&&page===1&&mode==="everyday"&&(tab.id==="all"||tab.id==="web")&&LV.travel&&LV.travel.card(q);if(tvc)answerSlot.appendChild(tvc);
+  var tvc=!wx&&page===1&&mode!=="scholarly"&&(tab.id==="all"||tab.id==="web")&&LV.travel&&LV.travel.card(q);if(tvc)answerSlot.appendChild(tvc);
+  /* build 146: Browse says, once, how to reach the whole web if neither Brave Search nor her SearXNG is connected yet */
+  if(mode==="browse"&&tab.web&&page===1&&!LV.search.wholeWeb().length)answerSlot.appendChild(h("div.cv-ww",{id:"ww-hint"},[h("span",{text:T("For results on the scale of Google and DuckDuckGo, connect Brave Search (your own key) or your own SearXNG; until then Browse asks the open indexes below.","Pour des résultats à l’échelle de Google et de DuckDuckGo, connectez Brave Search (votre propre clé) ou votre propre SearXNG ; d’ici là, Naviguer interroge les index ouverts ci-dessous.","Pou rezilta menm gwosè ak Google ak DuckDuckGo, konekte Brave Search (pwòp kle pa w) oswa pwòp SearXNG pa w; jiskaske sa fèt, Navige mande endèks ouvè ki anba yo.")}),
+    UI.key(T("Connect…","Connecter…","Konekte…"),function(){UI.settings("search");},"tiny",{id:"ww-connect"})]));
   if(!wx&&page===1&&tab.layout!=="dictionary")LV.answers.detect(q,tab.id).then(function(a){if(a&&!UI.stale(g))answerSlot.appendChild(UI.answer(a));});
   if(tab.layout==="dictionary")UI.dictionary(answerSlot,q,g);
   if(page===1&&(tab.extras||mode==="scholarly"||tab.id==="web"))LV.index.search(q,{only:"lib",kind:mode==="scholarly"?"paper":null,max:3}).then(function(hits){if(UI.stale(g)||!hits.length)return;
@@ -296,13 +375,18 @@ UI.results=function(m,p,g){var mode=p.m==="scholarly"?"scholarly":"everyday",q=p
     LV.clear(stat);var per=st.tab.n||LV.perPage(),tot=Object.keys(st.totals).reduce(function(a,k){return a+(+st.totals[k]||0);},0);
     stat.appendChild(h("span",{text:items.length?T("Page ","Page ")+page+(tot?T(" · about "," · environ ")+LV.num(tot)+T(" in all"," en tout"):""):""}));
     if(st.cachedAt)stat.appendChild(h("span",{text:"· "+T("some answers kept from ","des réponses gardées de ")+UI.ago(st.cachedAt)}));
+    /* build 146: ad-like links left out, said, never silently */
+    if(st.hidden)stat.appendChild(h("span",{id:"ad-hidden",text:"· "+LV.num(st.hidden)+" "+T("ad-like links left out","liens publicitaires écartés","lyen piblisite retire")}));
     stat.appendChild(h("button.why",{type:"button",on:{click:function(){UI.why(st);}}},T("Why these results?","Pourquoi ces résultats ?")));
     var sug=st.suggestion;if(page===1&&sug&&LV.fold(sug)!==LV.fold(q))list.appendChild(UI.didYou(sug));
     else if(page===1&&items.length<3)LV.answers.spell(q).then(function(s){if(s&&!UI.stale(g))list.insertBefore(UI.didYou(s),list.firstChild);});
     if(!items.length){list.appendChild(UI.nothing(q,mode,st));}
     else if(tab.layout==="images")list.appendChild(h("div.imgs",null,items.map(UI.imageTile)));
+    else if(tab.layout==="videos")list.appendChild(h("div.vids",null,items.map(UI.videoTile)));
     else if(tab.layout==="places")UI.places(list,items);
     else items.forEach(function(x,i){list.appendChild(x.kind==="paper"?UI.paperCard(x,q):UI.resultCard(x,q));if(tab.extras&&page===1&&i===2&&LV.search.srcOn("openverse"))list.appendChild(UI.imageStrip(q,g));});
+    /* build 144: related searches, as Google ends its first page: the encyclopaedia's other articles for these words */
+    if(page===1&&mode!=="scholarly"&&(tab.id==="all"||tab.id==="web")){var rel=UI.related(q,st.items);if(rel)list.appendChild(rel);}
     list.appendChild(UI.pager(st,page,p));
     list.appendChild(UI.elsewhere(q,mode));
     if(tab.extras&&page===1)LV.search.panelFor(st).then(function(pn){if(UI.stale(g))return;if(pn)side.appendChild(UI.panel(pn));else if(st.extras.ddg&&st.extras.ddg.abstract)side.appendChild(UI.ddgPanel(st.extras.ddg));});
@@ -371,17 +455,28 @@ UI.keptCard=function(r,q){var x=r.item,words=LV.words(q),lib=r.lib;
     r.snippet?h("p.snip",null,LV.hl(r.snippet,words,400)):null,
     h("div.meta",null,[x.vet&&x.vet.label?UI.badge(x.vet.trust,x.vet.label):null,h("span",{text:lib?T("kept ","gardé ")+UI.ago(x.at):T("seen ","vu ")+UI.ago(r.at||Date.now())})]),
     h("div.acts",null,[UI.key(lib&&(x.html||x.text||x.plain)?T("Read here","Lire ici"):T("Open","Ouvrir"),open,"tiny primary"),!lib?UI.keepKey(x,q):null])]);};
+/* build 143: a video's tile: its still, its length, its title, who made it, where it plays */
+UI.videoTile=function(x){var play='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(20,14,26,.55)"/><path d="M9.5 7.5v9l7-4.5z" fill="#fff"/></svg>';
+  var src=x.src==="peertube"?"PeerTube":x.src==="archivevideo"?"Internet Archive":"Wikimedia Commons";
+  return h("a.vtile",{href:x.url,target:"_blank",rel:"noopener noreferrer",title:x.title},[
+    h("div.vthumb",null,[x.thumb?h("img",{src:x.thumb,alt:"",loading:"lazy",referrerpolicy:"no-referrer",on:{error:function(){this.remove();}}}):null,h("span.vplay",{html:play}),x.dur?h("span.vdur",{text:x.dur}):null]),
+    h("div.vtitle",{text:x.title}),h("div.vmeta",{text:[x.by,x.when].filter(Boolean).join(" · ")}),h("div.vsrc",{text:src+(x.host&&x.src==="peertube"?" · "+x.host:"")})]);};
 UI.imageTile=function(x){return h("a.tile",{href:x.url,target:"_blank",rel:"noopener noreferrer",title:x.title},[h("img",{src:x.thumb,alt:x.title,loading:"lazy",referrerpolicy:"no-referrer",on:{error:function(){this.closest(".tile").remove();}}}),h("div.cap",{text:x.title+(x.snippet?" · "+x.snippet:"")})]);};
 UI.imageStrip=function(q,g){var b=h("div.block",null,[h("div.bh",null,[h("h2",{text:T("Pictures","Images")}),UI.key(T("More pictures","Plus d’images"),function(){var r=LV.route();LV.go("search",Object.assign({},r.p,{t:"images",p:1}));},"tiny")])]),s=h("div.strip");b.appendChild(s);b.hidden=true;
   LV.search.imagesFor(q).then(function(items){if(UI.stale(g)||!items.length)return;items.forEach(function(x){s.appendChild(UI.imageTile(x));});b.hidden=false;});return b;};
-UI.places=function(list,items){var map=h("iframe",{title:T("Map","Carte"),style:{width:"100%",height:"340px",border:"0","border-radius":"var(--r-lg)","box-shadow":"var(--card)",background:"var(--bg-2)"},loading:"lazy",referrerpolicy:"no-referrer"});
+/* build 146: Places kept small (her words: "while keeping the size of the places page small"): a shorter map, each place one short line of
+   where it is (town, region, country), the first named the best match, and the sources that found it */
+UI.places=function(list,items){var map=h("iframe",{title:T("Map","Carte"),style:{width:"100%",height:"260px",border:"0","border-radius":"var(--r-lg)","box-shadow":"var(--card)",background:"var(--bg-2)"},loading:"lazy",referrerpolicy:"no-referrer"});
   function show(x){var bb=x.place.bbox||[],b=bb.length===4?[+bb[2],+bb[0],+bb[3],+bb[1]]:[x.place.lon-.02,x.place.lat-.02,x.place.lon+.02,x.place.lat+.02];
     map.src="https://www.openstreetmap.org/export/embed.html?bbox="+b.map(function(n){return n.toFixed(5);}).join("%2C")+"&layer=mapnik&marker="+x.place.lat.toFixed(5)+"%2C"+x.place.lon.toFixed(5);}
   list.appendChild(h("div.block",null,[map,h("p.small.muted",{style:{margin:".35rem 0 0"}},[T("Map data © ","Données cartographiques © "),h("a",{href:"https://www.openstreetmap.org/copyright",target:"_blank",rel:"noopener noreferrer",text:T("OpenStreetMap contributors","contributeurs d’OpenStreetMap")})])]));
-  items.forEach(function(x,i){var c=UI.resultCard(x,"");c.querySelector(".acts").prepend(UI.key(T("Show on the map","Voir sur la carte"),function(){show(x);map.scrollIntoView({behavior:LV.still()?"auto":"smooth",block:"center"});},"tiny primary"));
+  items.forEach(function(x,i){var c=UI.resultCard(x,"");c.classList.add("place-res");if(i===0)c.setAttribute("data-best","1");
+    if(i===0)c.querySelector(".meta").prepend(h("span.badge.high.best",{text:T("Best match","Meilleure correspondance","Pi bon koresponn")}));
+    if(x.place&&x.place.cc)c.querySelector(".meta").appendChild(h("span",{text:"· "+x.place.cc}));
+    c.querySelector(".acts").prepend(UI.key(T("Show on the map","Voir sur la carte"),function(){show(x);map.scrollIntoView({behavior:LV.still()?"auto":"smooth",block:"center"});},"tiny primary"));
     if(x.place.type)c.querySelector(".meta").appendChild(h("span",{text:"· "+x.place.type}));list.appendChild(c);});
   if(items[0])show(items[0]);};
-UI.answer=function(a){var c=h("section.answer",{"aria-label":T("Worked out on this device","Calculé sur cet appareil")});
+UI.answer=function(a){if(a&&a.kind==="translate"&&LV.interpres)return LV.interpres.card(a);if(a&&a.kind==="fact"&&LV.facts)return LV.facts.card(a);var c=h("section.answer",{"aria-label":T("Worked out on this device","Calculé sur cet appareil")});
   if(a.kind==="define"){c.appendChild(h("div.q",{text:T("Dictionary · on this device","Dictionnaire · sur cet appareil")}));c.appendChild(h("div.big",{text:a.word}));
     Object.keys(a.groups).forEach(function(pos){c.appendChild(h("div.pos",{text:pos}));c.appendChild(h("ol",null,a.groups[pos].map(function(s){return h("li",null,[s.gloss,s.also.length?h("div.syn",null,s.also.map(function(w){return h("button",{type:"button",on:{click:function(){UI.submit("define "+w);}}},w);})):null]);})));});
     c.appendChild(h("p.small.muted",{style:{margin:".6rem 0 0"},text:a.source}));return c;}
@@ -400,6 +495,11 @@ UI.panel=function(p){var dl=h("dl");(p.facts||[]).forEach(function(f){dl.appendC
 UI.ddgPanel=function(d){return h("section.panel",null,[d.image?h("img.hero",{src:d.image,alt:"",loading:"lazy",referrerpolicy:"no-referrer"}):null,h("div.in",null,[d.heading?h("h2",{text:d.heading}):null,h("p",{text:d.abstract}),
   d.infobox&&d.infobox.length?h("dl",null,d.infobox.map(function(r){return [h("dt",{text:r[0]}),h("dd",{text:r[1]})];}).flat()):null,d.url?h("p.small",null,h("a",{href:LV.safeUrl(d.url),target:"_blank",rel:"noopener noreferrer",text:(d.source||LV.host(d.url))+" ↗"})):null,
   h("div.from",{text:T("Instant answer from DuckDuckGo","Réponse instantanée de DuckDuckGo")+(d.source?" ("+d.source+")":"")})])]);};
+UI.related=function(q,items){var seen={},out=[];seen[LV.fold(q)]=1;
+  (items||[]).forEach(function(x){if(x.src!=="wikipedia"||!x.title||out.length>=8)return;var k=LV.fold(x.title);if(seen[k])return;seen[k]=1;out.push(x.title);});
+  if(out.length<2)return null;
+  return h("div.block.related",{id:"related"},[h("div.bh",null,h("h2",{text:T("Related searches","Recherches associées","Rechèch ki gen rapò")})),
+    h("div.relchips",null,out.map(function(t){return UI.key(t,function(){UI.submit(t);},"small",{"data-tip":T("Search it","Le chercher","Chèche l")});}))]);};
 UI.didYou=function(s){return h("p.didyou",null,[T("Did you mean ","Vouliez-vous dire "),h("button",{type:"button",on:{click:function(){UI.submit(s);}}},s),"?"]);};
 UI.nothing=function(q,mode,st){var errs=st.srcs.filter(function(s){return st.status[s]&&st.status[s].state==="err";});
   return h("div.empty",null,[h("p.big",{text:T("Nothing came back for this.","Rien n’est revenu pour cela.")}),
@@ -430,10 +530,27 @@ UI.offlineResults=function(list,q,mode,g){return LV.index.search(q,{kind:mode===
   list.appendChild(h("div.answer",null,[h("div.q",{text:T("No connection","Pas de connexion")}),h("p",{style:{margin:".3rem 0 0"},text:hits.length?T("These come from what this device keeps: things in your library first, then results you have seen before.","Ces résultats viennent de ce que cet appareil garde : votre bibliothèque d’abord, puis des résultats déjà vus.")
     :T("Nothing kept on this device matches this yet. When the connection returns, the search will run again.","Rien de ce qui est gardé sur cet appareil ne correspond encore. Quand la connexion reviendra, la recherche reprendra.")})]));
   hits.slice(0,30).forEach(function(r){list.appendChild(UI.keptCard(r,q));});});};
-UI.authorResults=function(main,q,page,g){LV.search.authors(q,page).then(function(r){if(UI.stale(g))return;main.setAttribute("aria-busy","false");
-  if(!r.items.length){main.appendChild(h("div.empty",null,h("p.big",{text:T("No author by that name in OpenAlex.","Aucun auteur de ce nom dans OpenAlex.")})));return;}
-  r.items.forEach(function(a){main.appendChild(h("article.res",null,[h("h3",null,h("a",{href:"#/author?id="+a.id,text:a.name})),h("p.authors",{text:[a.inst,a.topics.join(", ")].filter(Boolean).join(" · ")}),
-    h("div.meta",null,[h("span",{text:LV.plural(a.works||0,"work","works","travail","travaux")}),h("span",{text:"· "+T("cited ","cité ")+LV.num(a.cites||0)+T(" times"," fois")}),a.h?h("span",{text:"· h-index "+a.h}):null])]));});
+/* build 146: each author with the directories that confirm them (search.js Q.authorDirs, Q.confirm): ORCID, Semantic Scholar, DBLP and
+   Wikidata beside OpenAlex; a firm mark where an identifier ties them, a softer one where only the name and more agree; and those the
+   other directories know that OpenAlex did not give */
+UI.dirChips=function(c){var D=[["oa","OpenAlex"],["orcid","ORCID"],["s2","Semantic Scholar"],["dblp","DBLP"],["wd","Wikidata"]];
+  return h("div.dirs",null,[h("span.dirs-l",{text:T("Confirmed in ","Confirmé dans ","Konfime nan ")+c.n+T(" of 5 directories"," annuaires sur 5"," anyè sou 5")+(c.likely?" · "+c.likely+" "+T("likely","probable","pwobab"):"")})]
+    .concat(D.map(function(d){var x=d[0]==="oa"?{s:"yes"}:c[d[0]];var st=x?x.s:"no";
+      var lab=(st==="yes"?"✓ ":st==="likely"?"≈ ":"– ")+d[1];var tip=st==="yes"?T("An identifier ties this record to the author","Un identifiant lie cette fiche à l’auteur","Yon idantifyan mare fich sa a ak otè a"):st==="likely"?T("The name and the institution or the works agree","Le nom et l’institution ou les travaux concordent","Non an ak enstitisyon an oswa travay yo dakò"):T("Not found there","Introuvable là","Pa jwenn la");
+      return x&&x.url?h("a.dir",{href:x.url,target:"_blank",rel:"noopener noreferrer","data-s":st,"data-dir":d[0],"data-tip":tip+(x.why?" · "+x.why:""),text:lab}):h("span.dir",{"data-s":st,"data-dir":d[0],"data-tip":tip,text:lab});})));};
+UI.authorResults=function(main,q,page,g){Promise.all([LV.search.authors(q,page),page===1?LV.search.authorDirs(q).catch(function(){return null;}):Promise.resolve(null)]).then(function(rr){var r=rr[0],dirs=rr[1];if(UI.stale(g))return;main.setAttribute("aria-busy","false");
+  if(!r.items.length&&!(dirs&&dirs.s2&&dirs.s2.length)){main.appendChild(h("div.empty",null,h("p.big",{text:T("No author by that name in OpenAlex.","Aucun auteur de ce nom dans OpenAlex.")})));return;}
+  if(dirs)main.appendChild(h("p.small.muted.dirs-intro",{text:T("Each author is checked in five directories: OpenAlex, ORCID, Semantic Scholar, DBLP and Wikidata.","Chaque auteur est vérifié dans cinq annuaires : OpenAlex, ORCID, Semantic Scholar, DBLP et Wikidata.","Yo tcheke chak otè nan senk anyè: OpenAlex, ORCID, Semantic Scholar, DBLP ak Wikidata.")+(dirs.err&&Object.keys(dirs.err).length?" "+T("Did not answer: ","N’ont pas répondu : ","Pa t reponn: ")+Object.keys(dirs.err).map(function(k){return {orcid:"ORCID",s2:"Semantic Scholar",dblp:"DBLP",wd:"Wikidata",all:T("all","tous","tout")}[k]||k;}).join(", ")+".":"")}));
+  var matchedS2={};
+  r.items.forEach(function(a){var c=dirs?LV.search.confirm(a,dirs):null;if(c&&c.s2&&c.s2.url)matchedS2[c.s2.url]=1;
+    main.appendChild(h("article.res",{"data-author":a.id},[h("h3",null,h("a",{href:"#/author?id="+a.id,text:a.name})),h("p.authors",{text:[a.inst,a.topics.join(", ")].filter(Boolean).join(" · ")}),
+    h("div.meta",null,[h("span",{text:LV.plural(a.works||0,"work","works","travail","travaux")}),h("span",{text:"· "+T("cited ","cité ")+LV.num(a.cites||0)+T(" times"," fois")}),a.h?h("span",{text:"· h-index "+a.h}):null,a.orcid?h("span",{text:"· ORCID "+a.orcid}):null]),
+    c?UI.dirChips(c):null]));});
+  /* those the other directories know that OpenAlex did not give */
+  var more=dirs&&page===1?(dirs.s2||[]).filter(function(x){return !matchedS2[x.url];}).slice(0,5):[];
+  if(more.length)main.appendChild(h("div.block.dirs-more",{id:"dirs-more"},[h("div.bh",null,h("h2",{text:T("Also in other directories","Aussi dans d’autres annuaires","Tou nan lòt anyè")})),
+    h("div",null,more.map(function(x){return h("article.res",null,[h("h3",null,h("a",{href:x.url,target:"_blank",rel:"noopener noreferrer",text:x.name})),
+      h("div.meta",null,[h("span",{text:"Semantic Scholar"}),x.inst?h("span",{text:"· "+x.inst}):null,x.works!=null?h("span",{text:"· "+LV.plural(x.works||0,"work","works","travail","travaux")}):null,x.orcid?h("span",{text:"· ORCID "+x.orcid}):null])]);}))]));
   var p=LV.route().p;main.appendChild(h("nav.pager",null,[UI.key(T("‹ Previous","‹ Précédente"),function(){LV.go("search",Object.assign({},p,{p:page-1}));},"small",{disabled:page<=1}),h("span",{text:T("Page ","Page ")+page}),
     UI.key(T("Next ›","Suivante ›"),function(){LV.go("search",Object.assign({},p,{p:page+1}));},"small",{disabled:!r.total||page*10>=r.total})]));},
   function(e){if(UI.stale(g))return;main.setAttribute("aria-busy","false");main.appendChild(h("div.empty",null,[h("p.big",{text:T("OpenAlex did not answer.","OpenAlex n’a pas répondu.")}),h("p",{text:String(e.message||e)})]));});};

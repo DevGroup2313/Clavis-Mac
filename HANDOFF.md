@@ -24,6 +24,8 @@ REPOSITORIES (clone all four side by side in one folder, as clavis (or Clavis-Ma
   new copy never shows the old copy's page (platforms/desktop/app.py: settle_the_address, check_own_page_later; the
   test "An older copy still holding the app's address gives way" in both desktop workflows). Merge it into the branch
   you build on before the next build.
+- Build 148 (29 November 2026) was made on claude/tender-fermat-3f415n, with build 147 (claude/festive-einstein-sjyhuk) merged in, in the
+  three Clavis repositories and the website's. Merge it into the branch you build on before the next build.
 - Reference (clone read-only): DevGroup2313/Ingenium-Mac-Mini (source/build/thoughts = the shared thoughts panel and
   quiet screen; source/build/jewels = the family's cut-stone keys; source/offline_project/french = the family's French
   toolkit), DevGroup2313/Carpe-Diem-Gift (its French: tr(key, english) + UI_FR, fr_engine.js, the harvest test),
@@ -479,6 +481,452 @@ STATE
   Tests: t_studio 90/90 (rewritten for the parity), t_smoke 184/184, t_nav 13/13, t_auto 15/15, t_schedae 20/20, t_scholar 22/22,
   t_fontes 17/17, t_desk 23/23, t_lock 42/42, t_lang all passed.
   NEXT: the logo, weighted and 3D like the family's, sharp, whole at once, especially when animated (my words, 27 November).
+  (Build 137 below answers my next words.)
+- Build 137 (28 November), my words (28 November): "Please redesign the pages of the Author Studio, they look really plain and boring, just
+  a lot of scrolling and dull info. It needs to look more interactive and inviting to use"; then "I approve of the previews". The same day:
+  "You need to revert whatever you did to my sticky notes RIGHT NOW!"; "my previous 3D design was perfect the way I designed and made them,
+  I just wanted new colours for the Clavis app"; "The Schedae panel is way too big and looks nothing like what I requested"; "replace the
+  tan ugly colour check look with the wisteria colour"; "The language toggle is far too low on the menu panel"; "The menu panel looks
+  really plain and ugly, it needs a redesign as well. I also don't like how the x button is"; "remove the mic emoji from the side emoji
+  buttons and put Scriba where it actually belongs with the other apps"; "I don't want the menu to be flat, I like the new look though just
+  please give the apps buttons their original jewelled gemstone design and colours"; "make the "Pin" and "Send to" buttons as well as the
+  "Delete" buttons wisteria and to match the lively look of the Schedae panel from Carpe Diem and Ingenium"; and then "The apps buttons
+  are way too big on the Menu panel and I did not ask you to change the way they look on the Schedae panel, change them back and do as you
+  are told."
+  - THE AUTHOR STUDIO'S ROOMS, redesigned as in the previews I approved: the Editor's six tiles to start from, with Your Clavis (its
+    counts) and Lately; Words: one card to start (Edit words on the page, in three steps), Find words, Your words; Names: Clavis's name
+    shown as it will read, then every room in one list, each opened beside it with its Menu row, bar key, line and title as they will
+    read; Menu: Clavis's Menu in miniature, each row with a handle (drag it, or ↑ ↓) and a Wisteria switch, the three that always stay
+    locked (Display, Home, the Author Studio), and the bar with every key out; Look: six ready looks as little Clavises, the swatches, the
+    letters shown in themselves, the depth as three real keys, and Clavis in miniature changing as I choose; Additions: five tiles
+    (Pages, Sections, Scripts, Styles, Hidden), each layer a card with its switch, Open, Edit, Run and Remove; Change log: chips by kind,
+    Undo on each line, Undo the last change.
+  - MY STICKY NOTES AS I DESIGNED THEM (build 134's, put back): the 3D note with its lit edges and its casts; under the pointer a 2 px lift
+    that keeps its depth; its papers as they were (Vellum, Gilt, Lapis, Orchil, Pewter, Amethyst; by night Onyx, Old gold, Midnight
+    lapis, Aubergine, Slate, Plum); the menu I approved; the note's own paper ringed in Wisteria, not the faded gold. New colours for
+    Clavis wait for my choice, shown on this same note.
+  - THE NOTES LIST as Ingenium's small card, 300 px at the foot of the side keys (no sheet): Schedae, its count, New note, the search, and
+    each note in two lines (its paper's dot, its first words, its day; then Pin or Unpin, Send to Tabula, Delete). The three keys are
+    Wisteria, raised as Ingenium's are, each rising 3 px under the pointer while its row stays still. No app keys in the card.
+  - WISTERIA CHECKS: a switch that is on, the rings and the chosen lines are Wisteria (#61386a), never the faded gold.
+  - THE MENU: the language first, at the top; Display and settings the one wide card; the rooms as tiles, two by two; the Desk's four
+    apps as Magister's dock holds them in Carpe Diem, a row of small stones 6 px apart, each the exact size of its key there (Tabula 67,
+    Abacus 69.5, Imago 63.9 and Scriba 81.8 px, by 26 px; Georgia 12 px in white), each Carpe Diem's own cut gem (its table, its facets
+    lit above and dark below, a fine gilt line, gold glints, and its sparkles) in its own colour: Tabula onyx, Abacus green, Imago claret,
+    Scriba sapphire with its nib and sound waves; what each app does is its tip. Then Guided tour, Author Studio and About Clavis. Every
+    tile stands raised at rest and rises 2 px under the pointer: my words of 28 November ("I don't want the menu to be flat") replace
+    build 128's flat rest. The sheets' close key is a round raised key with its cross centred, by day and by night.
+  - SCRIBA: no 🎤 on the side keys; Scriba stands with the other apps, in the Menu's Apps.
+  - Found by the tests and fixed: the studio no longer takes the focus back to its room list (40 ms after it opens), nor to a form's first
+    field (30 ms after it opens), once I am already inside: a key pressed at once, or typing begun at once, stays where it is.
+  Tests: t_studio 99/99 (rewritten for the rooms), t_smoke 185/185, t_nav 13/13, t_auto 15/15, t_schedae 23/23, t_scholar 22/22,
+  t_fontes 17/17, t_desk 29/29, t_lock 42/42, t_lang all passed.
+  NEXT (my words of 28 November, in this order unless I say otherwise): new colours for my sticky notes, shown on my 3D note for me to
+  choose (no red, peach, green or tan); Clavis's own browser ("I don't like being redirected to safari to view the results of my
+  searches"); a translator in Clavis, with no AI; closing the gap with Google and making Clavis better and more refined; Ingenium's and
+  Carpe Diem's Author Studios given this makeover, as the standard for all my apps; the Desk's apps in full parity with Carpe Diem's and
+  Ingenium's (their keys' colours and the export key), in Clavis's look; the logo, weighted and 3D like the family's.
+  (Build 138 below answers the first of them.)
+- Build 138 (28 November), my words (28 November), choosing from the previews of three sets of papers shown on my own 3D note: "I choose
+  Option B - Wisteria garden but I want the blue colour from option A to also be added and I want the champagne night mode look to be
+  adjusted so it doesn't look like this ugly mustard colour". MY STICKY NOTES' PAPERS (src/schedae.js PAPERS, src/clavis.css), on my 3D
+  note exactly as I designed it (build 134's), seven of them now, each with its own darker edge and its swatch, by day and by night:
+  Pearl (#faf6f2; by night smoky plum #2b2730), Champagne (#f4e7c8; by night a champagne taupe #423833, no longer the mustard #3a3122 of
+  the preview), Bluebell (option A's blue, #d9e3f5; midnight blue #1d2a45; my blue notes keep their place as it), Hydrangea (#dfe0f6;
+  #24263f), Orchid (#f1dcef; #38213a), Lilac grey (#e8e3ee; #2c2833), Wisteria (#e4d6f3; #31234a). The note's menu holds the seven
+  swatches, the note's own ringed in Wisteria; each is named under the pointer, in English, French and Kreyòl.
+  Tests: t_schedae 24/24 (the seven papers by day and by night, the seven swatches), t_smoke 185/185, t_studio 99/99, t_nav 13/13,
+  t_auto 15/15, t_scholar 22/22, t_fontes 17/17, t_desk 29/29, t_lock 42/42, t_lang all passed.
+  ALSO THIS DAY, IN CARPE DIEM (my words: "Yes, ... also mean Carpe Diem's own Schedae panel"; then "please give it the same design as
+  the Schedae panel from Ingenium and the rest of my other apps instead"): Carpe Diem 1092, made by Carpe-Diem-Gift's
+  source/carpe_diem_1092 (its README): the panel's Tabula and Imago keys taken away, New note Carpe Diem's gold jewelled stone, Pin,
+  Send to Tabula and Delete as Ingenium's raised keys in Carpe Diem's blue; the full edition on Carpe-Diem-Gift and the public sample
+  on Carpe-DIem-Demo, each on the branch claude/offline-search-engine-scholarly-32qvhe (the public sample's live site, its main, waits
+  for my word). The committee demonstration is sealed with my access code and stays at 1090.
+  NEXT: Clavis's own browser; a translator (no AI); the gap with Google; the Author Studios' makeover in Ingenium and Carpe Diem; the
+  Desk's apps; the logo.
+- Build 139 (28 November), my words: "Clavis' sticky notes right click copy/paste panel still have the old tan look on both Day and
+  Night mode, I want you to change and adjust their colours to match the colour palette of the rest of the app", then "The shades and
+  colour paletts still look a little off for Clavis, please adjust and fix that". THE RIGHT-PRESS MENU (src/edit.js) now reads Clavis's own
+  colours instead of its old ivory-and-tan paper and grey night: the paper, ink, plum hairlines and plum shadows of the Wisteria day, a
+  wisteria tint with plum letters on the line under the pointer; the plum paper, lilac ink and a lilac light of the Aubergine night; the
+  champagne thread for its two rules; each with the Wisteria or Aubergine value as a fallback for a window that does not carry Clavis's
+  colours (Fontes now carries --t1, --t2, --t3, --t-ink and --accent-hi too). THE NOTE'S TRIM (src/clavis.css, the build 139 block):
+  the seven papers stay exactly as I chose them in build 138; what was still Carpe Diem's (the blue-grey head, the olive-tan little keys,
+  tool row, Save and hint, the olive-brown ink, the brown cast; by night the cream ink and tan keys) is now Clavis's: plum by day,
+  lilac by night, a plum cast, a lilac light on the top edge by night. Tests: t_schedae 25/25 (the night ink and keys now checked in
+  lilac), t_smoke 185/185, t_fontes 17/17, t_desk 29/29, t_lang all passed.
+  ALSO ASKED THIS DAY, NOT YET DONE: (a) my sticky notes' palette as the family's standard: in every other app keep its established
+  papers, add the new wisteria shades (Hydrangea, Orchid, Lilac grey, Wisteria) and give its mustard-yellow night paper Clavis's night
+  dressing (the champagne taupe #423833, edge #24201d) (Clavis's reading of my words, to confirm with me); (b) Phaistos: its work in
+  progress is in none of my repositories (Phastos-Mac, PPhastos-Mac-Inte-, Phastos-Windows and Phastos-Fire-Tab are empty); I want new
+  builds and live interactive previews of a new introduction door to choose from.
+- Build 140 (28 November), my words: "The Clepsydra inside of the Clavis app is all wrong, it does not behave like the one from Carpe
+  Diem and Ingenium and I want full and absolute parity". THE CLEPSYDRA (src/side.js, from its ⏳ heading to the end) is now Ingenium's
+  own (its pomo and its Custodia, which are Carpe Diem's instruments), part for part: the card titled Clepsydra with "Work in focused
+  sprints, with breaks between."; the 188 px ring with the time and the phase; the set's dots; Start (Pause while the water runs), Reset
+  and Skip; "N focus sessions today"; Settings (Focus 1 to 90, Short break 1 to 30, Long break 1 to 60, Sessions before a long break 1
+  to 8; Chime, Auto-start next, Live countdown on the hourglass); "Custodia · the watch" (Guard my focus stretches; Speak after this
+  many minutes, 5 to 240). Start closes the card; the hourglass then carries a 30 px ring round a 24 px bubble with the minutes and
+  seconds (or a dot, with Live countdown off), and pressing it while the water runs stills it (Reset) without opening anything; pressed
+  while still, it opens the card. A finished sprint chimes twice (660 and 880 Hz, quiet in the calm mode), counts towards today and the
+  set, and the break starts by itself; after the set, a long break. Custodia counts the seconds of running water and at the chosen
+  minutes offers "A pause, earned" (a word for the body, Short break, Long break, and once each "Ten more minutes, then ask again" and
+  "Two minutes to finish the thought"). The settings live in Display's store (clepFocus, clepShort, clepLong, clepEvery, clepChime,
+  clepAuto, clepLive, clepGuard, clepGuardMin); today's count in clavis_clep_today. The old card's "This search" block, its time check
+  and its foot keys are gone from the Clepsydra; the time check of a search stays in Display (src/ui2.js) and src/support.js. While the
+  card is open the side keys step away, as Carpe Diem's do (cd-757). In Clavis's colours: the focus arc plum by day and lilac by night,
+  the breaks and the hourglass's ring in the champagne thread. UI.sheet takes a cls now. Tests: t_smoke 191/191 (the card, Start
+  closing it, the ring and bubble, the press that stills it), t_lang, t_schedae 25/25, t_desk 29/29, t_fontes 17/17 all passed.
+  PHAISTOS: I told Claude to stop work on the Phaistos door ("Just stop, you are making it worse"). Do not touch Phaistos again until I
+  ask. Its work in progress is in none of my repositories.
+  ALSO ASKED THIS DAY, FOR INGENIUM, DONE IN INGENIUM 8.14 (its four repositories, branch claude/festive-einstein-sjyhuk, built on
+  claude/tender-fermat-3f415n's 8.13; its record is in Ingenium's source/README.md and modules/r421.js): a stop key for the writing model in the Engine panel, where the models load and
+  unload; Ingenium to ask me before a model writes to or updates Ingenia's app folders, so I can pick and choose; the little app logo
+  near "main" on Fabrica's second panel clickable and animated like the engine logo key; the "g" of the "Ingenium" title beside it
+  clipped at the foot; Fabrica's three panels back to their original length and size; the Offline Project shield seal on the Ingenia
+  folders page animated and clickable; no harsh blue ring round Carpe Diem's and the Forge's logo keys there, and no purple one round
+  Ingenium's, keeping everything else.
+  (Build 141, after the other session's 139 and 140 above, answers the first: Clavis's own browser.)
+- Build 141 (28 November), my words (28 November): "I want Clavis to have its own browser, please build one for the app. I don't like
+  being redirected to safari to view the results of my searches." CLAVIS'S OWN BROWSER, in every app; the rule "other sites open in
+  the device's browser, never inside the app" is mine no longer:
+  - The page (src/core.js LV.browse, LV.openUrl; one listener for every link to another site Clavis draws): inside the apps a page
+    goes to Clavis's own browser, with Clavis's language; a link opened on purpose elsewhere (Ctrl or Cmd, a middle press) is left to
+    the device. Display, Search: "Pages you open", In Clavis (the default) or In your browser; the apps hear the choice as Clavis
+    starts and whenever it changes. In a web browser a page opens in a new tab, as before, and Display offers no choice there.
+  - Mac and Windows (platforms/desktop/app.py: browse, BAR_JS): one window of Clavis's own serves every page and comes forward with
+    each; the computer's own web view, as Clavis's window is; Clavis's bar at the foot of each page, a capsule in Wisteria by day and
+    aubergine by night: its seal (folds it, kept while the window lives), back, forward, reload, the address (press to edit: an
+    address, or words, which search DuckDuckGo), Copy link, and Open in your browser; Ctrl or Cmd with [ ], Alt with the arrows, L
+    and R. A link asking for a new window opens in this one. The bar is made with DOM calls alone in a shadow root, so a site's
+    Content Security Policy and Trusted Types cannot keep it out. The page in the window is given nothing of the app (no bridge, no
+    files, no clipboard). The window's title is the page's, then Clavis.
+  - Fire tablet (platforms/android/MainActivity.java): a view of Clavis's own over the app: close, back, forward, reload, the page's
+    title, Share, the tablet's browser; Clavis's paper and Wisteria (aubergine and lilac by night); pinch to zoom; Back goes back a
+    page, then closes it; links stay in it, mail goes to its app.
+  - iPhone and iPad (platforms/ios/DeskView.swift, BrowserViewController): presented over the app: Done, back, forward, reload, the
+    page's title in Georgia, Share, Safari; a fine Wisteria line that fills as the page loads; the swipe back and forward; alerts and
+    confirms answered; links stay in it.
+  Tests: t_browser 38/38 (new: the page in a web browser, in the Mac and Windows app and on the iPhone, iPad and tablet, with the
+  bridges stood in for; the Mac's and Windows's bar drawn into pages as the app draws it, a site with the strictest CSP and Trusted
+  Types among them), t_studio 99/99 (its build check now reads app.json), t_smoke 191/191, t_nav 13/13, t_auto 15/15, t_schedae
+  25/25, t_scholar 22/22, t_fontes 17/17, t_desk 29/29, t_lock 42/42, t_lang all passed, on this build with the other session's 139
+  (the right-press menu and the note's trim) and 140 (the Clepsydra) merged in. The tablet's Java and the iPhone's Swift are compiled by GitHub's builds (no Android
+  SDK or Swift here); the Mac's and Windows's Python compiles here, and their builds start the app.
+  NEXT: a translator in Clavis (no AI); the gap with Google; the Author Studios' makeover in Ingenium and Carpe Diem; the Desk's apps;
+  the logo.
+  (Build 142 below answers the first.)
+- Build 142 (28 November), my words (28 November): "I also want a translator added into Clavis"; and Clavis's first words, mine: "I
+  basically want my own alternative to Google without AI." INTERPRES, CLAVIS'S TRANSLATOR (src/interpres.js), with no model of any
+  kind: it generates nothing and guesses nothing; every answer is one people wrote, and says who:
+  - the dictionary: Wiktionary's translation tables, in its English and French editions: each sense with its words, their gender and
+    their register ("bonne matinée f. (formal)"); its translations pages; a form followed to its word ("houses" is a form of "house",
+    "maisons" of "maison"); and the meanings its editors give a word of another language (Kreyòl, Spanish, Portuguese, Italian,
+    German, Latin); where no entry joins two languages, through French or English, and said so;
+  - names and things: Wikidata's labels (a place, a person, a work, a thing: "Eiffel Tower", "tour Eiffel", "Tou Eyfèl");
+  - sentences people translated: Tatoeba, each translation joined to its sentence by hand and signed by its author (a translation
+    joined only through another language is left out), under CC BY 2.0 FR;
+  - translation memory: MyMemory, people's translations only (it is asked with mt=0, and any machine translation left out);
+  - a draft by rules: Apertium (dictionaries and grammar rules written by hand by linguists, no model), for English, French, Spanish,
+    Portuguese and Italian, through Spanish where it has no direct rules; always called a draft, and set last;
+  - word by word: each word of a sentence, one press each.
+  The room (Menu, Rooms, after Travel; Home's desk folder; the bar with every key; the Guide): From (Find the language, which offers
+  the other languages a word could be in, one press each) and Into; ⇄ swaps them and takes the translation back; the box (Enter
+  translates); the best answer first, with Copy and Back the other way; each source's card in its place as it comes, a person's own
+  translation first; the recent translations; the address keeps what it shows. In the search box: "translate house into French",
+  "house in French", "how do you say … in …", "the German word for …", "traduire maison en anglais", "comment dit-on … en …",
+  "maison en anglais", "tradui kay an angle", "kijan yo di … an …": the answer heads the results and opens Interpres with all of it;
+  words already in the language asked for bring none. Eight languages: English, French, Haitian Creole, Spanish, Portuguese, Italian,
+  German, Latin. All it sees is kept on this device (Clavis's cache), so a translation looked up once comes back with no connection.
+  - Found by its tests and fixed: Clavis's database answered a record that is not there with an empty one, which the cache took for a
+    hit (src/core.js). Offline, a search never made had come back as an empty "kept" page instead of saying there is no connection.
+  - Mac and Windows (platforms/desktop/app.py): the app's window was kept on the page's bridge object in plain sight, and pywebview,
+    walking it to build window.pywebview.api, now and then stalled there: Windows's builds 138 and 141 hung as the app opened (the
+    watchdog's dump: webview/util.py get_functions). It is kept as Api._window, which pywebview leaves alone.
+  - QUESTION FOR ME (28 November): Interpres has no machine translation, since that is AI. Should Clavis offer it as a switch I turn on
+    myself, labelled as such? Until I say so, it does not.
+  Tests: t_interpres 77/77 (new: every source answered as each service answers, Wiktionary's pages as captured; the
+  search box's phrasings in three languages; a machine's translation never shown; offline; the address; night; a phone), t_browser
+  38/38, t_studio 99/99, t_smoke 191/191, t_nav 13/13, t_auto 15/15, t_schedae 25/25, t_scholar 22/22, t_fontes 17/17, t_desk 29/29,
+  t_lock 42/42, t_lang all passed (the studio's and the smoke test's lists of rooms and tour cards now hold Interpres).
+  NEXT: the gap with Google; the Author Studios' makeover in Ingenium and Carpe Diem; the Desk's apps; the logo.
+- Build 143 (28 November), my words (28 November): "The Interpres button is out of format and badly placed on the "Kept on this device"
+  folder, please redesign it and fix it. Also, the Menu panel still looks plain and basic and its buttons and cards violate a lot of my
+  rules and set ways of working, I don't like bulky, long and wide buttons and cards and even the apps buttons are wider than needed,
+  please redesign it and refine and elevate the look of the Menu panel to better reflect the app and have the Offline Project's sleek and
+  refined display design and animated look and effect but customise it to reflect the Clavis app. After that, please continue working on
+  my requests and proceed with the Google features parity gaps and the rest of my requests. I also want you to start providing me with
+  the Handoff prompt, you stopped doing it but I want you to resume sending them after each new build please."
+  - HOME: Interpres is one of the desk folder's ruled lines, after Travel (build 142 had put a wide key on "Kept on this device").
+  - THE MENU (src/ui.js UI.menu; src/clavis.css, build 143's block), in the manner of the Offline Project's hall (its panel of the four
+    apps: a gold rim, medallions, spaced capitals, a Latin date) and in Clavis's colours: a sheet 404 px wide (520 before) that ends where
+    its contents end, a fine champagne rim inside it; under its title the day in Latin capitals (Clavis · XXVIII · NOVEMBRIS · MMXXVI);
+    the language a slim line under a champagne rule; Display and settings one compact key; the rooms (Home, Your library, Fontes, Travel,
+    Interpres, History) and Clavis's own (Guided tour, Author Studio, About Clavis) as small raised tiles, 117 by 84, three to a row, each a
+    medallion (a champagne rim, a soft lilac face, a line drawn in Wisteria; Fontes keeps the family's mark in its blue) and its name
+    alone; what each holds is its pointer tip (and is read to a screen reader); the headings in small capitals with a fine champagne rule;
+    the apps' stones closer about their names (Tabula 57, Abacus 59, Imago 54, Scriba 72 px, 26 high; 67 to 82 before), centred. Motion:
+    each part rises into place in its turn as the Menu opens; under the pointer a tile keeps Clavis's signature rise, a sheen crosses its
+    medallion and only its drawing sways; Motion Calm slows it, Still stops it. Night: lilac drawings in champagne rims on aubergine. The
+    Author Studio still orders, hides and renames every room (the ids, groups and names are as they were).
+  - THE GAP WITH GOOGLE, first part. Answers at the head of the results, worked out here or read from a named public source, each saying
+    which (src/facts.js; no model, nothing guessed):
+    - money: "100 dollars in euros", "50 euros en gourdes", "100 dola an goud", "exchange rate dollar gourde": the European Central Bank's
+      reference rates (Frankfurter) and, for the currencies the Bank does not publish (the gourde among them), ExchangeRate-API's open
+      rates, credited as they ask; a converter (amount, from, ⇄, into); the date of the rate; the banks' margin said plainly; rates kept
+      on this device for use with no connection, and said to be kept;
+    - the time anywhere and the time difference: the device's clock and time zones (a city or country by name, in English, French and
+      Kreyòl, Haiti's towns in Kreyòl too: Pòtoprens, Okap, Jakmèl...; the countries with several clocks show each); Open-Meteo's gazetteer
+      for any other place; no card when the words name no place ("time in a bottle");
+    - the sun: sunrise, sunset, solar noon and the day's length, by NOAA's sunrise equation, in the place's own time (checked against
+      Paris on 21 June 2024: 05:47 and 21:57, published 05:47 and 21:58);
+    - the moon: tonight's phase, drawn, how much is lit, the next new, first quarter, full and last quarter, by Jean Meeus's equations
+      (checked against four published phases: within a minute);
+    - public holidays of a country and year (Nager.Date), the next one first;
+    - on the device: a coin, dice (their faces drawn), a random number, a colour and its codes with a picker, a timer with a chime, a
+      stopwatch, and a function drawn as a graph by Clavis's own calculator ("graph sin(x)", "y = x^2 - 3"), read under the pointer.
+    - THE VIDEOS TAB (after Images): PeerTube through SepiaSearch, the Internet Archive's films and Wikimedia Commons's videos, each tile
+      its still, its length, its title, who made it and where it plays; a live stream left out; a row of tabs left as built takes it.
+  - The gap, as it stands (Google's features, and Clavis's): web, images, videos (new), news, books, places and maps, Scholar, the
+    dictionary, translation (142), the calculator, conversions, currency (new), dates, the time anywhere (new), weather, flights and
+    travel, the knowledge panel, spelling, history, old copies, safe search, its own browser: matched. Still to do: suggestions from the
+    web as I type (an opt-in, since it sends each letter out; my own searches suggest already), a time filter for news and the web,
+    related searches, nutrition (Open Food Facts), the next public holiday on Home. Left out on purpose: anything only AI does (AI
+    answers, voice search, Lens), and what no open source gives (live stock prices and sports scores without a paid key).
+  Tests: t_menu 22/22 (new: Home's desk line; the sheet, its rim and its Latin day; the tiles' size,
+  medallions and tips; Fontes's blue; the stones; the rise, the lift, the sheen and the sway; Still; night; French and Kreyòl; a phone),
+  t_facts 45/45 (new: 46 ways of asking in three languages and the searches left alone; each answer and its source; the sunrise
+  equation and Meeus's against published times; offline rates; the Videos tab), t_interpres 77/77, t_browser 38/38, t_studio 99/99,
+  t_smoke 191/191, t_nav 13/13, t_auto 15/15, t_schedae 25/25, t_scholar 22/22, t_fontes 17/17, t_desk 29/29 (the stones' new sizes),
+  t_lock 42/42, t_lang all passed.
+  NEXT: the rest of the gap with Google (above); the Author Studios' makeover in Ingenium and Carpe Diem; the Desk's apps; the logo.
+- Build 144 (28 November), my words (28 November): "proceed with the Google features parity gaps and the rest of my requests". THE GAP WITH
+  GOOGLE, second part:
+  - SUGGESTIONS AS I TYPE from the web, my choice (Display, Search: "Suggestions as you type": From this device only, the default, or Also
+    from Wikipedia): Wikipedia's titles join my own searches and my library's, each saying "Wikipedia"; the choice says plainly that each
+    letter is then sent to Wikipedia. (DuckDuckGo's suggestions do not let a page read them; Wikipedia's do.)
+  - THE NEWS BY WHEN: the News tab's own line: Any time, Past day, Past week, Past month; GDELT and Hacker News are asked for it.
+  - RELATED SEARCHES at the foot of the first page (All and Web): the encyclopaedia's other articles for the words, one press each.
+  - DIRECTIONS: "directions from Paris to Oxford", "how far is ... from ...", "itinéraire de ... à ...", "distance entre ... et ...",
+    "wout soti ... rive ...": the road's length and time by car (OSRM, on OpenStreetMap's roads; no traffic), as the crow flies, and the
+    road on OpenStreetMap's map; places no one can find bring no card.
+  - A CALCULATOR WITH KEYS: "calculator", "calculatrice", "kalkilatris": Clavis's own calculator behind keys and the keyboard (a long
+    number is a sum there, never taken for a telephone number).
+  - A BREATHING EXERCISE: "breathing exercise", "respiration", "respire": Clavis's quiet screen and its slow circle, one press away.
+  - The gap now: what Google does that Clavis does not is what only AI does (AI answers, voice search, Lens) and what no open source
+    gives without a paid key (live stock prices, sports scores, parcels). Left for later if I ask: nutrition (Open Food Facts).
+  Tests: t_gap 19/19 (new: nothing typed leaves the device by default; Wikipedia's titles when chosen; the
+  choice's own words; related searches; the news by when, each source asked for it; directions in English and French, the road on
+  the map, no card for places no one finds; the calculator's keys and keyboard; the breathing exercise; Kreyòl), t_menu 22/22,
+  t_facts 45/45, t_interpres 77/77, t_browser 38/38, t_studio 99/99, t_smoke 191/191, t_nav 13/13, t_auto 15/15, t_schedae 25/25,
+  t_scholar 22/22, t_fontes 17/17, t_desk 29/29, t_lock 42/42, t_lang all passed.
+  NEXT: the Author Studios' makeover in Ingenium and Carpe Diem, as the standard for all my apps; the Desk's apps; the logo.
+- Build 145 (28 November), my words (28 November): "I want you to redesign the Online Status panel and truly expand and deepen its features
+  and capabilities to better support the app and improve Clavis as an app and ecosystem overall ... Most of all, I want it to be completely
+  secure on the web and offer top notch state of the art end-to-end sealed encryption and security system"; and "Also please make sure that
+  the flat surfaces get the signature animated popped out raised look upon hover in the app." (I approved the previews.)
+  - THE STATUS PANEL (src/status.js, rewritten; src/clavis.css, build 145's block), in the Menu's manner: a sheet 440 px wide with a fine
+    champagne rim, the state of things in spaced capitals under its title (Online · Guest · Not sealed; Private session when on), six small
+    raised tiles with medallions (Connection, Sources, Privacy, Protection, Backups, This copy), each with a word of its state, and the chosen
+    one's part below, one at a time (Protection first). No green: a source that answers is Wisteria, a slow one champagne, a silent one garnet.
+    - CONNECTION: online or not, what the network says of itself (where the browser tells), the last question's time; STAY OFFLINE, a setting
+      that lasts (LV.S.offlineOnly, now saved): Clavis asks no source at all, the Online key says Offline.
+    - SOURCES: the 29 sources Clavis asks, in eight groups (the web, encyclopaedia and words, scholarly, news, pictures and videos, places,
+      money and holidays, translation); never asked on their own: "Check every source" asks each once with the word astrolabe (four at a
+      time, 9 s each), and says how fast each answered, or that it refused, or that it is turned off in Display.
+    - PRIVACY: what has left the device since Clavis opened, source by source (every question, through window.fetch, named by LV.fetch; every
+      picture or map drawn from the web, by the browser's own record): hosts, counts and times only, in memory, never the words; the ten
+      busiest first, "Show every one"; the promises (no account, no tracking, no cookies with its questions, the page's address cut to its
+      origin, https); a PRIVATE SESSION (nothing searched kept in History or in the result keep; memory only; the Online key says "· Private");
+      suggestions as I type (this device only, or also Wikipedia, saying what it sends).
+    - PROTECTION: build 124's sign-in, seal and recovery, keys and ids as they were (tests/t_lock.js still passes).
+    - BACKUPS: what is kept (the library, History, the waiting list, answers kept for offline), the room it takes and the browser's quota, a
+      request that the browser never clear it (navigator.storage.persist), and a SEALED BACKUP: everything Clavis keeps under its own names (as
+      the lock's priv(), less the lock record, the door's look and the error log) and its keep's records (items, history, later, meta; not the
+      result cache) in one .clavis file, sealed with AES-256-GCM under a key stretched from my own phrase (12 characters or more) or ten words
+      given there (the lock's 512 words), by PBKDF2-SHA-256, 600,000 rounds, a fresh 16-byte salt and 12-byte nonce each time, gzip first; the
+      file's own description (its kind, build, date, the stretching and the counts) is bound in as the additional data, so it cannot be altered
+      unseen. Opened with its phrase anywhere, it is either added to what is there (Add what is missing) or put in place of it (a second press
+      confirms); Clavis then opens again. The Public sample cannot make or open one.
+    - THIS COPY: the build, where it runs, the offline keep, script errors since it opened, web cryptography, the copyright line, and the
+      Author Studio's Troubleshoot one press away.
+  - THE FLAT SURFACES RISE (src/clavis.css, the second build 145 block): build 129 had kept the raise for the search results alone (my words of
+    27 November); now every flat surface takes it: the cards (the knowledge panel, the quick answers, Elsewhere, the library's card and drop,
+    Interpres's and Travel's forms, Interpres's best answer), the image tiles, the citation box and the Status panel's part and form: at rest
+    on a fine edge, under the pointer 2 px up over Ingenium's deep layered shadow (--raise); Still, Flat depth and less motion keep them still.
+  Tests (the page opened from its file; this session could not start a local server): t_status 54/54 (new: the sheet, its tiles and state
+  line; the sources asked only on request, each once, a refusal said, no green; the ledger and Show every one; a private session keeps
+  nothing; Stay offline asks nothing and is kept; the sealed backup: too short a phrase refused, ten words, the file's cipher and stretching,
+  nothing readable in it, an altered description and a wrong phrase refused, the right phrase opening it and putting a page back; This copy
+  and Troubleshoot; French and Kreyòl; night; a phone; the surfaces rising, kept still by Still and Flat), t_lock 42/42, t_smoke 191/191,
+  t_menu 22/22, t_gap 19/19, t_facts 45/45, t_nav 13/13, t_schedae 25/25, t_scholar 22/22, t_fontes 17/17, t_desk 29/29, t_interpres 77/77,
+  t_auto 15/15, t_lang all passed. t_studio 97/99 and t_browser 21/23: their remaining checks need the local server at 127.0.0.1 (the
+  same two Studio checks fail on build 144's page opened from its file; the browser's expects the address 127.0.0.1); run them served.
+  NEXT: the deeper pass I asked for (the search engine and browser further, security, AuDHD and scholarly needs), in verified builds; a
+  strict Content Security Policy for the page (connect-src to the sources it asks), proposed as its own build since it touches every room.
+- Build 146 (29 November), my words (29 November): "The search bar is limited to a small set amount of websites instead of searching as
+  other search engines would such as duckduckgo and google. I want the search bar to complete searches on a similar scale to duckduckgo and
+  google, loading search results 10 at a time to not overload the engine"; "Add autoscroll to the sticky notes"; "the refinement of discerning
+  between ad like links and reliable results"; "The current layout's only change should be an added button next to everyday and scholarly
+  buttons for browsing"; "The authors page should have more directories than OpenAlex that can comprehensively confirm serch results";
+  "Refine the places page to improve the accuracy of the locations found. while keeping the size of the places page small." Asked, I chose
+  both for the whole web (Brave Search with my own key, and my own SearXNG), native tabs (build 147) and both for Clavis Cloud (build 148).
+  - BROWSE (src/ui.js, src/search.js): a third key beside Everyday and Scholarly (Browse, Naviguer, Navige), the layout otherwise as it was.
+    Its tabs: All, Web, Images, Videos, News, Places, Library. An address typed in the box (a host, a host and path, or http and https)
+    opens the page itself rather than a search.
+  - THE WHOLE WEB (src/web.js, src/ui2.js, src/status.js): two connectors in Display, Search, "The whole web": BRAVE SEARCH (an independent
+    index of the web; my own key from https://brave.com/search/api/, kept on this device and sent only to Brave) and MY OWN SEARXNG (its
+    address; it asks Google, Bing, DuckDuckGo and others and joins their answers). Each is asked ten results at a time; "More results" asks
+    the next ten (Brave gives ten pages at most). A test key asks each once and says what it found. Until one is connected, Browse says so
+    plainly and asks the open indexes as before. Neither lets a web page read its answers, so the desktop apps ask them through their bridge
+    (platforms/desktop/app.py, web_get): only Brave's /res/v1/ over https, or a SearXNG address ending /search with format=json; never an
+    address with a name and password in it; a short list of headers, the key only to Brave; 3 MB and 15 seconds at most; the certificates
+    checked (certifi when the app carries it, else the Mac's own list). Each question the bridge sends is in the Status panel's Privacy
+    ledger. The sources' list in the Status panel now has Brave Search, SearXNG, ORCID, DBLP and Photon ("Not connected" until set).
+  - AD-LIKE LINKS (src/web.js, src/search.js, src/core.js): a web or news result is marked "Ad-like" with its reason when its link goes
+    through an ad or affiliate network (or a search engine's ad click), is a shop link carrying an affiliate tag, carries a paid or
+    affiliate click mark in its address, leads to a coupon, cashback or price-comparison site, says it is sponsored, or uses shopping words
+    ("promo code", "buy now", "% off"). By default it moves to the foot of the page with its badge; Display, Search, "Ad-like links" can
+    leave them out instead, and the line under the results counts them ("ad-like links left out"). Hosts Clavis already judges reliable rise
+    a little in the merge (a government or a scholarly publisher most; a university, a dictionary or a library a little less). More
+    tracking marks are cut from every address the page opens, Amazon's tag and linkCode among them.
+  - THE NOTES FOLLOW THE PEN (src/schedae.js): as I type, a sticky note keeps the caret in view (at the end, it follows to the foot), its
+    height fits the window (it ends 14 px above the window's foot, and is never under 120 px) and refits when the window changes or the note is moved; a
+    soft fade at its foot says there is more below.
+  - AUTHORS IN FIVE DIRECTORIES (src/search.js, src/ui.js): OpenAlex, ORCID, Semantic Scholar, DBLP and Wikidata. Each author found is
+    checked in the other four: a shared identifier confirms (the same ORCID iD, or the id Wikidata or Semantic Scholar gives for another
+    directory); the same name with a near institution, a like count of works, or a scholar's description in Wikidata is "likely". Each
+    result shows its chips (confirmed, likely or not found, directory by directory), and "Also in other directories" lists up to five people
+    Semantic Scholar holds that OpenAlex's first page did not give. Wikidata links the directories only where its volunteers have filled
+    those properties, so many scholars will show "likely" rather than "confirmed".
+  - PLACES (src/web.js, src/search.js, src/ui.js): Nominatim asked with the address's parts, the names and duplicates folded, and Photon
+    (Komoot's search on OpenStreetMap, forgiving of spelling) beside it; their answers joined by OpenStreetMap's own record; an exact name
+    first, then by rank and how well known; the best match marked, each with its country's code. The map is smaller (260 px, from 340).
+  Tests (the page opened from its file): t_browse 39/39 (new: the Browse key and its tabs; an address opens the page; Brave asked ten at a
+  time with my key, the next ten on request; SearXNG joined with Brave, one page once; the bridge used when there is one; the ad-like
+  results labelled with their reason and moved down, or left out and counted; the notes following the pen and fitting the window; five
+  directories for an author; Places from both, the best match first, the page small; French and Kreyòl), t_web_get.py 11/11 (new: the
+  addresses the bridge allows and refuses, the key only to Brave, no other header, 15 seconds), t_status 54/54, t_lock 42/42, t_smoke 191/191, t_gap 19/19,
+  t_menu 22/22, t_facts 45/45, t_nav 13/13, t_schedae 25/25, t_scholar 22/22, t_fontes 17/17, t_desk 29/29, t_interpres 77/77, t_auto 15/15,
+  t_lang all passed. The answers of Brave, SearXNG, Photon and the directories are stood in for in the tests; on my Mac, a real key and a
+  real SearXNG are the check.
+  NEXT: build 147, native tabs in the Mac and Windows apps (a result opens in a tab of the same window, with the offer of a new window; the
+  header bar and the side buttons in every tab and window); build 148, Clavis Cloud (my Mac minis and a cloud-drive folder), sealed end to
+  end in build 145's backup format.
+- Build 147 (29 November), my words (29 November): "Clavis must look like a complete browser that can be used like any other web browser.
+  When search results are opened they should open in a tab within the same window with a request pop-up offering to open in a nwe window
+  instead. Also Clavis needs to have the header bar available in all windows and tabs."; and "The side buttons need to also be built into
+  the browser so that they appear in every tab in every window. they must appear and work in every page." I chose native tabs.
+  - THE FRAME (src/tabs.js; src/clavis.css, build 147's block): in the Mac and Windows apps only (the page asks the app, tabs_hello), a tab
+    strip above the bar: Clavis first, with its seal, then a tab for each page (its title, a letter of the site's own name in a tinted
+    square, no picture fetched from the site; a turning mark while it loads; × to close, a middle press too), + for a new search, ↺ to bring
+    back a closed tab, ⧉ for a new window. The chosen tab is cut from the bar's own colour, whatever the tint. In a page's tab the bar stays
+    whole (the seal, Online, Menu) with a row of the page's own: back, forward, reload (stop while it loads, with its progress under the
+    address), the address (typed address: the page goes there; typed words: Clavis searches them in its own tab), "Not secure" for a page
+    without https, Copy link, Browser ↗ (the computer's browser).
+  - THE PAGE ITSELF is a real web view of its own (platforms/desktop/app.py, TabHost): on the Mac a WKWebView laid in Clavis's window over
+    the hole the page leaves (_MacTabs: Clavis's page and the tabs in one view of the window's own; back and forward by two fingers; a
+    page's own file chooser, alerts and questions; full screen for video asked of WebKit by a preference's name, TO CHECK on
+    my Mac); on Windows a WebView2 in the form (_WinTabs, sharing Clavis's
+    WebView2 environment; its own find, print and zoom keys). Every site works as in a browser, signed in or not. The page in a tab is given
+    nothing of Clavis: no bridge, none of Clavis's storage or notes; it may not load Clavis's own address, a file, a script or data as a
+    page. A page that opens another (a link with a target, a sign-in window) opens it as a tab of the same window, still tied to it. On the
+    Mac a file a page offers to download is handed to the computer's browser (it fetches it again: one behind a sign-in may ask there).
+  - THE OFFER: a result (any link to another site Clavis draws) opens in a new tab here, and a bar under Clavis's bar says "This page opened
+    in a new tab." with "Open it in a new window instead", "Keep it here" and "Don't ask again"; it goes by itself after ten seconds, and
+    the page stays live beneath it. Display, Search, "Pages you open": In a tab, In a new window, In your browser.
+  - WINDOWS: ⧉, Ctrl or ⌘ N, or the offer opens a Clavis window of its own (Clavis's page again, without its welcome door, with its own
+    tabs, the strip, the bar and the side buttons); the app ends when the last window closes. A new window is a new copy of the page: when
+    Clavis is sealed with the sign-in, it may ask for it again (the key stays in the window that opened it).
+  - CLAVIS OVER A PAGE: a sheet, a menu, a panel or a side button's card laid over a page's tab: the app takes a still picture of the page,
+    the page stands aside, and the live page comes back when Clavis's part closes (tabs_lower).
+  - THE SIDE BUTTONS stand in a column of their own at the right of every tab, in every window, and work there. Pinned notes stand beside the
+    page in a column of their own (the page makes room for them; "Notes · n" in the bar folds the column away and back, remembered); they
+    are not dragged there, and keep their places on Clavis's own tab.
+  - THE KEYS, as a browser's: Ctrl or ⌘ T (a new search), W (close the tab), Shift T (the closed tab back), N (new window), L (the address),
+    R (reload), [ and ] (back, forward; ⌘ Shift [ and ] change tabs on the Mac), 1 to 8 (that tab; 9 the last), Ctrl Tab and Ctrl Shift Tab;
+    ⌘ = - 0 zoom a page on the Mac. On the Mac the app hears them itself, so a page cannot fake them; on Windows a page's own script passes
+    them on and the app takes only the harmless ones from it (never a new window, never a closed tab back).
+  - Not yet: open tabs are not restored when Clavis opens again; dragging a tab to reorder it or into a window of its own; a tab's own
+    right-press menu; the Fire tablet, the iPhone, the iPad and the website copy keep build 141's browser views.
+  Tests: t_tabs 48/48 (new: the strip; a result in a tab; the offer and its three answers; the bar's row; the hole told to the app; Display
+  over a still picture of the page; the side buttons and the notes beside the page; the keys; what the app tells; Pages you open; French,
+  Kreyòl and night; the page without the app), t_tabs_host.py 33/33 (new: the app's tabs with its web views stood in for: which pages a tab
+  may open; open, show, close, layout, the still picture, a page's own windows and keys, a reload, a new window; the Mac's keys), and on
+  GitHub's Mac and PC the app itself opens example.com in a tab, checks its web view fills the hole, lays Display over it, opens a second tab
+  and a new window, and photographs the screen ("Open pages in tabs"; CLAVIS_TEST_TABS). t_smoke 191/191, t_status 54/54,
+  t_browse 39/39, t_schedae 25/25, t_menu 22/22, t_nav 13/13, t_lock 42/42, t_gap 19/19, t_facts 45/45, t_scholar 22/22, t_fontes 17/17,
+  t_desk 29/29, t_interpres 77/77, t_auto 15/15, t_web_get.py 11/11, t_lang all passed; t_browser 21/23 (its two need the local server).
+  NEXT: build 148, Clavis Cloud (my Mac minis and a cloud-drive folder), sealed end to end in build 145's backup format.
+- Build 148 (29 November), my review of build 147 (29 November): "I don't want to see any scroll bars inside of Clavis' browser ... Clavis'
+  browser does not show the apps logo and just gives it its own placeholder ... show the apps logos on the tabs next to the website's name. I
+  also want the browser's night mode to be applied to the website that I am on ... I also want to be able to have my sticky notes float and
+  open over the website page instead of on the side in a little panel ... as well as adding the side emoji buttons to the websites pages on the
+  browser. I also want to be able to see my browser history and clear my cookies and caches. Not to mention that I want top notch security
+  and encryption. I also hate how everytime I click to open a new tab on the browser it opens back the search engine home page display, they
+  should be kept separate and the browser should have its own new tab page and all of the missing features and functions for the browser'
+  pages and its tabs. The introduction door should mention the web browser instead of the scholarly search and the entire introduction
+  should be redesigned to be more refined ... Also the sticky notes is still missing the autoscroll function from Ingenium that I asked
+  for. I want full and complete parity with Ingenium for this"; then, seeing the first start page: "Why is the text box to type the website
+  in the middle of the screen? Other browsers don't look like that, please fix it and give me full and complete parity with other browsers
+  but with Clavis' looks, designs and animations and signature style throughout."
+  Made on claude/tender-fermat-3f415n: build 147 (claude/festive-einstein-sjyhuk) merged in, with tender-fermat's own build 137 (an older copy
+  holding the app's address gives way) carried with it, in the three Clavis repositories and the website's. Merge it into the branch you
+  build on before the next build.
+  - THE BAR on every tab, the New tab too: back, forward, reload or stop; the address (the site's own logo, Not secure for http, the zoom
+    when it is not 100 %, ☆ to keep the page among the favourites); suggestions as she types (a search with Clavis; an address; open tabs,
+    "Switch to this tab"; favourites; pages from the History, each with its logo); Downloads (only once a file comes: its count, its list,
+    Show the Downloads folder); Share (Copy link, Email the link, Add to the reading list, Open in your browser); Notes · n; ⋯ (Find on this
+    page, Print, Zoom in, out and actual size, History, Clear browsing data). The favourites bar under it (her favourites with their logos;
+    a right press removes one); hidden while there are none.
+  - THE NEW TAB (src/browser.js) is a start page of its own, never the search's Home: the day in Latin capitals, Favourites (large tiles;
+    Edit removes), Frequently visited (named from the pages' own titles: The Guardian), Reading list (Clavis's list for later), Closed tabs
+    and the tabs open last time, Privacy (only what is true: the tracking marks Clavis cut from the addresses it opened in the last 30 days,
+    the sites visited, WebKit's or Edge's own protection, the History sealed when signed in); Customise chooses what it shows and the
+    favourites bar. An address typed there opens the page in that same tab; words are searched in Clavis's own tab.
+  - EACH TAB'S LOGO: the page's own (largest first, else /favicon.ico) fetched by the app (fetch_icon: http and https only, hosts on the open
+    internet only, no cookies, 256 KB and 6 s at most, the bytes must be a picture); on Windows WebView2's own (FaviconChanged). Kept at 32 px
+    in the meta store ("favicons"), sealed with the library. A letter only until it comes.
+  - TABS: pinned (first, the logo alone, back at every start), duplicated, moved by dragging, closed with the others or those to the right,
+    from each tab's own right-press menu; the open tabs kept (meta "tabs-session-w1"), the pinned ones reopened quietly; Ctrl/⌘ F, P, Y, H,
+    Shift Delete.
+  - THE HISTORY: every page a tab finishes showing (kind "page", with its logo in the History room); nothing in a private session.
+    CLEAR BROWSING DATA (the ⋯ menu, the History room, the start page): the History for the last hour, today, the last 7 days or everything;
+    the sites' cookies and data; their cache. Never Clavis's own library: on macOS 14 and later the tabs keep their data in a store of their
+    own (WKWebsiteDataStore.dataStoreForIdentifier, its id in tabs_store_id.txt), before that the computer's store is cleared record by record
+    passing over 127.0.0.1 and localhost; on Windows the tabs use a WebView2 profile of their own ("ClavisWeb"), cleared whole (a hidden page
+    reaches it when no tab is open); an older WebView2 clears cookies and the cache only.
+  - NIGHT ON THE PAGES: the app tells each tab's web view (Mac: its appearance; Windows: PreferredColorScheme) so a site with its own dark look
+    shows it; Display, Search, "Pages at night": Darkened (a page that stays light is turned over with care, its pictures, videos and
+    drawings turned back: DARK_JS), As each site offers, As they are.
+  - NO SCROLL BAR in any page (NOBAR_JS at the document's start, every frame; scrolling kept).
+  - SAFER BROWSING: known hosts reached over https (WKWebViewConfiguration.upgradeKnownHostsToHTTPS), WebKit's fraud warnings, no window
+    opened by a script alone; Windows: SmartScreen, strict tracking prevention, no password or form saving; the camera and the microphone
+    asked about by name each time (refused unless she says yes); downloads saved by Clavis into Downloads on the Mac (WKDownload, macOS 11.3).
+  - ON THE MAC, CLAVIS CLEAR OVER THE PAGE (task: "notes float and open over the website page"): Clavis's page view lies over the tabs' web
+    views and is transparent where the page shows (drawsBackground off; html.cv-clear); the app passes the pointer through to the page
+    wherever Clavis has nothing to press (a category on pywebview's WebKitHost: hitTest_, mouseMoved_ and cursorUpdate_ consult
+    TabHost.passes; the page tells the app its rectangles with tabs_solid, modal when a sheet's veil covers it all). So the side buttons
+    stand on the page itself, the notes float over it where she puts them, and Display, the Menu and every panel open over the live page.
+    On Windows (one WebView2 cannot be seen through another) the side buttons and the notes keep their columns and a sheet shows the
+    page's still picture, as in build 147.
+  - THE NOTES WRITE AS INGENIUM'S (modules/r370.js): near the foot of a note that keeps a size, the line being written rises to 42 % of
+    the note, with room kept below; no fade; build 146's line-at-the-foot is gone.
+  - THE DOOR, refined: the seal, CLAVIS, "Search · Browse · Keep", the motto, three quiet lines (It searches, It browses, It keeps) with
+    their gold marks, Open the search and Open a new tab (Browse the web in a web browser); it holds on one screen.
+  Tests: t_browser148 60/60 (new: logos, the History, the start page and the bar's address, suggestions, favourites and the favourites bar,
+  Share, downloads, the tab's menu, pinning, dragging, find, zoom, print, night, Clavis clear over the page with the note and the sheet,
+  Clear browsing data, the History room, the tabs kept, French and Kreyòl, Windows's column), t_tabs 48/48, t_browse 39/39 (the notes as
+  Ingenium's), t_smoke 191/191, t_schedae 25/25, t_nav 13/13, t_menu 22/22, t_status 54/54, t_lock 42/42, t_lang all passed. GitHub's Mac and
+  PC drive the real app (tabs_test): the scroll bars, find, night, zoom, clearing, a site's logo, and on the Mac the pointer passing through
+  to the page and a note floating over it, photographed (mac-tabs2/3.png, windows-tabs2.png).
+  NEXT: build 149, the astrolabe logo truly 3D everywhere by the Vocatio compass's recipe (her words: "Clavis' logo looks really flat
+  everywhere in the app ... use the same recipe as the compass from Ingenium and its other 3D header designs"); then Clavis Cloud.
+- STOPPED BY ME (28 November), my words: "Stop this, looks absolutely horrible." This was a preview only (never built or pushed): Carpe
+  Diem's Author Studio restyled toward Clavis's studio (a nib mark, a flat rail with line icons, capsule keys, an eyebrow over a serif
+  title, white step cards). Do not take up the Author Studios' makeover for Carpe Diem or Ingenium again, in this design or another,
+  until I ask; Carpe Diem's and Ingenium's studios stay exactly as they are.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
   2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
@@ -518,8 +966,14 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_scholar.js http://127.0.0.1:8151/clavis.html OUT_DIR (Scholar's operators and Find it @ Oxford)
   node tests/t_nav.js http://127.0.0.1:8151/clavis.html OUT_DIR (a way back from every page)
   node tests/t_schedae.js http://127.0.0.1:8151/clavis.html OUT_DIR (Schedae: the papers, the menu, the notes list)
+  node tests/t_browser.js http://127.0.0.1:8151/clavis.html OUT_DIR (Clavis's own browser: the page, and the Mac's and Windows's bar)
+  node tests/t_interpres.js http://127.0.0.1:8151/clavis.html OUT_DIR (Interpres, the translator: every source, the search box, offline)
+  node tests/t_facts.js http://127.0.0.1:8151/clavis.html OUT_DIR (the quick answers and the Videos tab)
+  node tests/t_menu.js http://127.0.0.1:8151/clavis.html OUT_DIR (the Menu, and Home's desk folder)
+  node tests/t_gap.js http://127.0.0.1:8151/clavis.html OUT_DIR (suggestions, the news by when, related searches, directions, the calculator)
+  node tests/t_status.js http://127.0.0.1:8151/clavis.html OUT_DIR (the Status panel: sources, privacy, Stay offline, the sealed backup; the surfaces rising)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 136.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 145.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

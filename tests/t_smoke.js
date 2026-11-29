@@ -57,8 +57,8 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     const vis = await p.evaluate(() => ['#net', '#bar-menu', '#bar-fold', '#bar-library', '#bar-travel', '#bar-display', '#bar-lang-dd'].map(s => { const e = document.querySelector(s); return s + ':' + (e && e.offsetParent !== null ? 1 : 0); }).join(' '));
     ok(/#net:1/.test(vis) && /#bar-menu:1/.test(vis) && /#bar-library:0/.test(vis) && /#bar-travel:0/.test(vis) && /#bar-display:0/.test(vis), 'only Online, the fold key and the Menu stand on it (' + vis + ')');
     await p.click('#bar-menu'); await p.waitForSelector('.sheet .mn');
-    const rows = await p.$$eval('.sheet .mn .mn-row b', l => l.map(e => e.textContent).join('|'));
-    ok(rows === 'Display and settings|Home|Your library|Fontes|Travel|History|Tabula|Abacus|Imago|Scriba|Guided tour|Author Studio|About Clavis', 'the Menu holds Home (build 134), every room, the Desk’s apps and the Author Studio, Display and settings first: ' + rows);
+    const rows = await p.$$eval('.sheet .mn .mn-row b, .sheet .mn .mn-app b', l => l.map(e => e.textContent).join('|'));
+    ok(rows === 'Display and settings|Home|Your library|Fontes|Travel|Interpres|History|Tabula|Abacus|Imago|Scriba|Guided tour|Author Studio|About Clavis', 'the Menu holds Home (build 134), every room, the Desk’s apps and the Author Studio, Display and settings first: ' + rows);
     await shot('26-menu');
     await p.click('#mn-travel'); await p.waitForSelector('#tv-out', { timeout: 6000 });
     ok(true, 'the Menu’s Travel opens Travel');
@@ -276,17 +276,18 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await shot('13-quiet'); await p.keyboard.press('Escape'); await p.waitForSelector('.qsc-screen[hidden]', { state: 'attached' }); ok(true, 'Esc brings you back');
     await p.click('#fab-clock'); await p.waitForSelector('.sheet'); ok(await p.$eval('.sheet', e => /Clepsydra/.test(e.textContent)), 'the Clepsydra opens'); await p.keyboard.press('Escape');
     await p.click('#bar-guide'); await p.waitForSelector('.tour-card'); for (let i = 0; i < 3; i++) await p.click('#tour-next');
-    ok(await p.$eval('.tour-card', e => /4 \/ 16/.test(e.textContent)), 'the tour moves card by card'); await shot('14-tour');
+    ok(await p.$eval('.tour-card', e => /4 \/ 17/.test(e.textContent)), 'the tour moves card by card (17 cards with Interpres\'s)'); await shot('14-tour');
     await p.keyboard.press('Escape'); ok(!(await p.$('.tour-card')), 'Esc ends the tour');
   });
 
   await step('build 104: the side column, Schedae, the right-press menu, Clavis’s own lists, Fontes', async () => {
     await p.goto(URL0 + '#/home', { waitUntil: 'load' }); await p.waitForSelector('#fab-notes');
     /* the side column, as Carpe Diem measures it: crisp glyphs with nothing round them, the lowest 52 px above the foot */
-    const col = await p.evaluate(() => { const ids = ['fab-bell', 'fab-quiet', 'fab-thought', 'fab-dress', 'fab-clock', 'fab-notes', 'fab-scriba'];  /* build 130: Scriba's 🎤 is the lowest */
+    const col = await p.evaluate(() => { const ids = ['fab-bell', 'fab-quiet', 'fab-thought', 'fab-dress', 'fab-clock', 'fab-notes'];  /* build 137: the 🎤 key gone at her word; Scriba is with the other apps */
       return ids.map(id => { const e = document.getElementById(id), r = e.getBoundingClientRect(), cs = getComputedStyle(e), g = getComputedStyle(e.querySelector('.fg'));
         return { id, w: Math.round(r.width), bottom: Math.round(innerHeight - r.bottom), bg: cs.backgroundImage + cs.backgroundColor, sh: cs.boxShadow, filt: g.filter, wc: g.willChange, fs: g.fontSize }; }); });
-    ok(col.every(c => c.w === 48 && c.fs === '36px'), 'seven side keys (Scriba’s among them), 48 px with 36 px glyphs');
+    ok(col.every(c => c.w === 48 && c.fs === '36px'), 'six side keys (the 🎤 gone, at her word), 48 px with 36 px glyphs');
+    ok(!(await p.$('#fab-scriba')), 'no 🎤 on the side column: Scriba stands with the other apps');
     ok(col[col.length - 1].bottom === 52 && col.every((c, i) => i === 0 || col[i - 1].bottom - c.bottom === 56), 'the lowest 52 px above the foot, 56 px apart (' + col.map(c => c.bottom).join(', ') + ')');
     ok(col.every(c => c.filt === 'none' && c.wc === 'auto' && c.sh === 'none' && /none/.test(c.bg)), 'no circle, no halo and no blur on any glyph');
     await p.hover('#fab-bell'); await p.waitForTimeout(250);
@@ -295,10 +296,18 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     ok(await p.evaluate(() => document.querySelector('.fabs').classList.contains('tucked') && localStorage.getItem('clavis_tuck') === '1'), 'the chevron lays the keys away, remembered');
     await p.click('#fab-tuck'); await p.waitForTimeout(400);
     await p.click('#fab-bell'); await p.waitForSelector('.sheet .bell'); ok(await p.$eval('.sheet', e => /Notifications/.test(e.textContent)), 'the bell opens Notifications & reminders'); await p.keyboard.press('Escape');
-    await p.click('#fab-clock'); await p.waitForSelector('.clep-ring');
-    await p.click('#clep-go'); await p.waitForTimeout(300);
-    ok(await p.evaluate(() => JSON.parse(localStorage.getItem('clavis_clep') || '{}').running === true), 'the focus clock starts');
-    await p.click('#clep-go'); await p.keyboard.press('Escape');
+    /* build 140: the Clepsydra, as Ingenium's and Carpe Diem's: Start closes the card and the hourglass carries the countdown; pressed while
+       the water runs, the hourglass stills it */
+    await p.click('#fab-clock'); await p.waitForSelector('.sheet.clep-card #clep-ring-fg');
+    ok(await p.$eval('.sheet.clep-card', e => /Work in focused sprints/.test(e.textContent) && /Custodia/.test(e.textContent) && e.querySelectorAll('.clep-num').length === 5 && e.querySelectorAll('.clep-tgl').length === 4 && e.querySelectorAll('#clep-dots span').length === 4), "the card is Ingenium's: ring, dots, settings and Custodia");
+    ok(await p.$eval('.sheet.clep-card', e => Math.round(e.getBoundingClientRect().width) <= 400), 'the card is 400 px wide at most');
+    ok(await p.evaluate(() => getComputedStyle(document.querySelector('.fabs')).visibility === 'hidden'), 'the side keys step away while the card is open');
+    await p.click('#clep-go'); await p.waitForTimeout(400);
+    ok(await p.evaluate(() => !document.querySelector('.sheet') && LV.support.clepRunning() === true), 'Start closes the card and the water runs');
+    ok(await p.evaluate(() => { const f = document.getElementById('fab-clock'); const n = f.querySelector('.horo-num'); return f.classList.contains('clep-live') && !!f.querySelector('.horo-ring svg') && !!n && /^[0-9]+:[0-9][0-9]$/.test(n.textContent) && /still the water/.test(f.title); }), 'the hourglass carries the ring and the countdown');
+    ok(await p.$eval('#fab-clock .horo-num', e => { const r = e.getBoundingClientRect(); return Math.round(r.width) === 24 && Math.round(r.height) === 24; }), 'the countdown sits in a 24 px bubble');
+    await p.click('#fab-clock'); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => !document.querySelector('.sheet') && LV.support.clepRunning() === false && document.getElementById('fab-clock').classList.contains('clep-idle') && !document.querySelector('#fab-clock .horo-num')), 'pressed while the water runs, the hourglass stills it and opens nothing');
     /* Schedae */
     await p.evaluate(() => { try { localStorage.removeItem('clavis_schedae'); } catch (e) {} });
     await p.click('#fab-notes'); await p.waitForSelector('.sn-panel'); ok(true, 'the 🗒️ key opens Schedae');
@@ -308,7 +317,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     const day = await p.$eval('.sticky-note', e => getComputedStyle(e).backgroundColor);
     await p.evaluate(() => LV.set('dress', 'night')); await p.waitForTimeout(400);
     const night = await p.$eval('.sticky-note', e => [getComputedStyle(e).backgroundColor, getComputedStyle(e.querySelector('.sn-body')).color]);
-    ok(day === 'rgb(252, 248, 245)' && night[0] === 'rgb(42, 35, 48)' && night[1] === 'rgb(239, 230, 238)', 'Clavis’s own papers (build 135, as she approved them): Vellum by day, plum charcoal by night, with the lilac-ivory night ink');
+    ok(day === 'rgb(250, 246, 242)' && night[0] === 'rgb(43, 39, 48)' && night[1] === 'rgb(239, 230, 239)', 'her 3D note as she designed it, in the papers she chose (build 138): Pearl by day, smoky plum by night, in Clavis’s lilac-ivory ink (build 139)');
     await shot('16-note-night'); await p.evaluate(() => LV.set('dress', 'day')); await p.waitForTimeout(300);
     /* the right-press menu, and a paste that reaches the page through the menu */
     const b = await (await p.$('.sticky-note .sn-body')).boundingBox();
@@ -321,7 +330,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await p.mouse.click(640, 820, { button: 'right' }); await p.waitForTimeout(200); ok(!(await p.$('#cd-em-menu')), 'and nothing of Clavis’s opens on the plain page');
     await p.click('.sticky-note .sn-iconbtn >> nth=3'); await p.waitForSelector('.sn-menu');
     await p.click('.sn-menu .sn-dot >> nth=2'); await p.waitForTimeout(200);
-    ok(await p.$eval('.sticky-note', e => e.getAttribute('data-sn-col') === 'sky' && getComputedStyle(e).backgroundColor === 'rgb(232, 236, 249)'), 'a note changes its paper (Bluebell)');
+    ok(await p.$eval('.sticky-note', e => e.getAttribute('data-sn-col') === 'sky' && getComputedStyle(e).backgroundColor === 'rgb(217, 227, 245)'), 'a note changes its paper (Bluebell, her own paper)');
     ok(await p.$eval('.sn-dot[data-sn-col="sky"]', e => /Bluebell/.test(e.getAttribute('data-tip') || e.getAttribute('title') || e.getAttribute('aria-label'))), 'each paper’s swatch names it (Bluebell)');
     await p.keyboard.press('Escape');
     await p.click('.sticky-note .sn-iconbtn >> nth=4'); await p.waitForTimeout(200); ok(!(await p.$('.sticky-note')), '✕ unpins the note');
@@ -426,9 +435,10 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     ok(v.card[0] >= 600 && v.fits, 'the door is wide and holds everything on one screen (' + v.card.join('×') + ')');
     await c3.close();
   });
-  /* build 128: her gold (27 November 2026, "Day: Champagne gold · Night: Champagne") is the thread, and the Menu's rows lie flat until the
-     pointer lifts them ("it should be flat and have the popped out 3D lifted effect upon hover") */
-  await step('build 128: Champagne gold by day and by night, and the Menu flat until hovered', async () => {
+  /* build 128: her gold (27 November 2026, "Day: Champagne gold · Night: Champagne") is the thread, and the Menu's rows lay flat until the
+     pointer lifted them ("it should be flat and have the popped out 3D lifted effect upon hover"); build 137, her words of 28 November: "I
+     don't want the menu to be flat, I like the new look though": they stand raised at rest and rise further under the pointer */
+  await step('build 128: Champagne gold by day and by night; build 137: the Menu raised, and lifted when hovered', async () => {
     for (const scheme of ['light', 'dark']) {
       const c4 = await b.newContext({ viewport: { width: 1280, height: 820 }, colorScheme: scheme }); await mock.install(c4);
       await c4.addInitScript(() => { try { if (!localStorage.getItem('clavis_settings')) localStorage.setItem('clavis_settings', JSON.stringify({ door: false })); } catch (e) {} });
@@ -438,10 +448,12 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
         plate: getComputedStyle(document.querySelector('.dfront .plate')).borderTopColor }));
       ok(g.bar.includes(want) && g.rl.includes(want) && g.plate.includes(want), (scheme === 'light' ? 'by day' : 'by night') + ', the bar’s line, the folders’ rule and the A to Z plate are Champagne (' + want + ')');
       await q.click('#bar-menu'); await q.waitForSelector('.sheet .mn'); await q.waitForTimeout(700);
+      /* build 143: the Menu's parts rise into place as it opens; at rest is once they have */
+      await q.waitForFunction(() => !document.getAnimations().some(a => a.animationName === 'mnRise' && a.playState === 'running'), null, { timeout: 4000 }).catch(() => {});
       const rest = await q.$eval('#mn-history', e => getComputedStyle(e).boxShadow + '|' + getComputedStyle(e).transform);
       const t = await (await q.$('#mn-travel')).boundingBox(); await q.mouse.move(t.x + t.width / 2, t.y + t.height / 2); await q.waitForTimeout(450);
       const up = await q.$eval('#mn-travel', e => getComputedStyle(e).transform);
-      ok(rest === 'none|none' && /matrix\(1, 0, 0, 1, 0, -2\)/.test(up), 'the Menu’s rows lie flat at rest and lift 2 px under the pointer (' + rest + ' → ' + up + ')');
+      ok(/inset/.test(rest) && (rest.match(/rgba?\(/g) || []).length >= 5 && /\|none$/.test(rest) && /matrix\(1, 0, 0, 1, 0, -2\)/.test(up), 'the Menu’s rows stand raised at rest and lift 2 px under the pointer (' + up + ')');
       // build 129: the search results lift under the pointer, and nothing else was changed in depth ("put things back to how they were")
       await q.keyboard.press('Escape'); await q.waitForTimeout(300);
       await q.fill('#q', 'lantern'); await q.keyboard.press('Enter'); await q.waitForSelector('.res'); await q.waitForTimeout(600);

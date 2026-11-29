@@ -209,6 +209,32 @@ jobs:
           cat "$LOG" "$HOME/clavis_crash.log" 2>/dev/null | grep -q "window opened at 860x560" || { echo "THE APP DID NOT OPEN AT THE SIZE IT WAS CLOSED AT"; exit 1; }
           rm -f "$LOG" "$SAVED"
 
+      - name: Open pages in tabs
+        # Build 147. Her words (29 November 2026): "When search results are opened they should open in a tab within the same window with a
+        # request pop-up offering to open in a nwe window instead." The app is opened with CLAVIS_TEST_TABS: it drives its own page as
+        # she would (a page in a tab, its web view where the page leaves its hole; Display over it and the page's still picture; a second
+        # tab; a new window) and writes what it found. The screen is photographed with the page in its tab.
+        run: |
+          cd "$PROJ"
+          APP="dist/Clavis.app/Contents/MacOS/Clavis"
+          LOG="dist/Clavis.app/Contents/MacOS/clavis_crash.log"
+          T="$RUNNER_TEMP/tabs"; rm -rf "$T"; mkdir -p "$T" "$RUNNER_TEMP/shots"
+          rm -f "$LOG" "$HOME/clavis_crash.log"
+          CLAVIS_TEST_TABS="$T" "$APP" > "$T/run.txt" 2>&1 &
+          PID=$!; S=0
+          while [ $S -lt 300 ] && kill -0 $PID 2>/dev/null; do
+            sleep 1; S=$((S+1))
+            # build 148: more than one photograph (the page by night, a note floating over the page)
+            for N in "" 2 3 4; do
+              if [ -f "$T/tabs-shot$N" ] && [ ! -f "$T/tabs-shot$N-done" ]; then screencapture -x "$RUNNER_TEMP/shots/mac-tabs$N.png" 2>/dev/null || true; touch "$T/tabs-shot$N-done"; fi
+            done
+          done
+          if kill -0 $PID 2>/dev/null; then kill -9 $PID; echo "the app did not end after its test"; fi
+          cat "$T/tabs-result.txt" 2>/dev/null || echo "(no result was written)"
+          echo "--- what the app recorded ---"; cat "$LOG" "$HOME/clavis_crash.log" 2>/dev/null || echo "(nothing)"
+          grep -q "TABS-TEST: PASS" "$T/tabs-result.txt" 2>/dev/null || { echo "THE TABS DID NOT PASS"; tail -n 60 "$T/run.txt"; exit 1; }
+          rm -f "$LOG" "$HOME/clavis_crash.log"
+
       - name: Keep the screenshots with this run
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24

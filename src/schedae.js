@@ -15,16 +15,19 @@ var S=LV.schedae={},KEY="clavis_schedae";
 /* build 112: Clavis's own six papers (her words, 26 November 2026: "I want Clavis to have its own customised names and colour shades if
    possible just like all of my other apps have their own"), named from the scriptorium and the library, in Clavis's ivory, gold and pastel
    colours, with no green and no red; each has its own night paper. The stored ids stay, so a note already written keeps its paper. */
-/* build 135, her words (27 November 2026): "give the sticky notes colour swatches their own shades that is entirely customised to
-   complement Clavis' actual colour palette on both Day and Night mode": six papers made from Clavis's Wisteria day and Aubergine night and
-   its Champagne gold (no red, no green, no tan), each with a night paper of its own (src/clavis.css). The stored ids stay. */
+/* build 137 had put back her papers as they were (build 134), at her word (28 November 2026): "the new colour swatches for the sticky
+   notes are freaking ugly and do not fit the app"; build 138 gives them the papers she then chose from the previews, below. */
+/* build 138, her papers (28 November 2026): "I choose Option B - Wisteria garden but I want the blue colour from option A to also be
+   added and I want the champagne night mode look to be adjusted so it doesn't look like this ugly mustard colour". The blue notes
+   (sky) keep their place as Bluebell; Hydrangea is the seventh. */
 var PAPERS=[
-  {id:"ivory",name:["Vellum","Vélin","Velen"],day:["pearl white","blanc perle","blan pèl"],night:["plum charcoal","charbon prune","chabon prin"]},
-  {id:"gold",name:["Champagne","Champagne","Chanpay"],day:["pale champagne","champagne pâle","chanpay pal"],night:["bronze","bronze","bwonz"]},
-  {id:"sky",name:["Bluebell","Jacinthe","Jasent"],day:["periwinkle","pervenche","pèvank"],night:["midnight blue","bleu de minuit","ble minui"]},
-  {id:"rose",name:["Wisteria","Glycine","Glisin"],day:["wisteria","glycine","glisin"],night:["aubergine","aubergine","berejèn"]},
-  {id:"sage",name:["Pewter","Étain","Etenn"],day:["pearl grey","gris perle","gri pèl"],night:["slate plum","prune ardoise","prin adwaz"]},
-  {id:"violet",name:["Amethyst","Améthyste","Ametis"],day:["lavender","lavande","lavand"],night:["deep amethyst","améthyste profonde","ametis fon"]}];
+  {id:"ivory",name:["Pearl","Perle","Pèl"],day:["pearl white","blanc perle","blan pèl"],night:["smoky plum","prune fumée","prin fimen"]},
+  {id:"gold",name:["Champagne","Champagne","Chanpay"],day:["pale champagne","champagne pâle","chanpay pal"],night:["champagne taupe","champagne taupe","chanpay tòp"]},
+  {id:"sky",name:["Bluebell","Jacinthe","Jasent"],day:["soft blue","bleu doux","ble dous"],night:["midnight blue","bleu de minuit","ble minui"]},
+  {id:"hydrangea",name:["Hydrangea","Hortensia","Ortansya"],day:["periwinkle","pervenche","pèvank"],night:["deep periwinkle","pervenche profonde","pèvank fon"]},
+  {id:"rose",name:["Orchid","Orchidée","Òkide"],day:["orchid pink","rose orchidée","woz òkide"],night:["dark orchid","orchidée sombre","òkide fonse"]},
+  {id:"sage",name:["Lilac grey","Gris lilas","Gri lila"],day:["lilac grey","gris lilas","gri lila"],night:["slate lilac","lilas ardoise","lila adwaz"]},
+  {id:"violet",name:["Wisteria","Glycine","Glisin"],day:["wisteria","glycine","glisin"],night:["deep wisteria","glycine profonde","glisin fon"]}];
 function paper(id){for(var i=0;i<PAPERS.length;i++)if(PAPERS[i].id===id)return PAPERS[i];return PAPERS[0];}
 function tr(a){return T(a[0],a[1],a[2]);}
 function paperLabel(p){return tr(p.name)+" ("+(LV.night()?tr(p.night):tr(p.day))+")";}
@@ -112,6 +115,37 @@ function picture(file,done){if(!file||!/^image\//.test(file.type||""))return;var
   rd.readAsDataURL(file);}
 
 /* one note on the page */
+/* build 148, her words (29 November 2026): "Also the sticky notes is still missing the autoscroll function from Ingenium that I asked for. I
+   want full and complete parity with Ingenium for this." So a note writes as Ingenium's notes do (Ingenium's modules/r370.js, her words of
+   24 November: "I want it to auto-scroll slightly and leave the page at half a page ... that way I can keep my sticky notes at my desired
+   size on the page and continue writing"): when the line being written comes within about three lines of the foot of a note that keeps a
+   size (one she has resized, or one whose words are already longer than it), the note scrolls gently so that line stands a little above
+   the middle, with blank room below it; room is kept under the last line so the end of a note can rise that far. The note keeps its size;
+   nothing moves while she reads or scrolls herself; a new note that still grows line by line grows as before; Still motion and reduced
+   motion scroll at once, without the glide. Build 146's way (the line kept at the very foot, and a fade there) is gone. */
+var ROOM_AT=0.42;
+function calmNote(){try{if(LV.S.motion==="still")return true;return !!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){return false;}}
+/* where the caret stands, on the screen: a collapsed range has no box at a line's end, so a marker is put in for a moment */
+function caretRect(body){var s=window.getSelection&&window.getSelection();if(!s||!s.rangeCount)return null;var r=s.getRangeAt(0);if(!body.contains(r.endContainer))return null;
+  var q=r.cloneRange();q.collapse(false);var rs=q.getClientRects();if(rs.length&&rs[rs.length-1].height>0)return rs[rs.length-1];
+  var m=document.createElement("span");m.textContent="​";try{q.insertNode(m);var b=m.getBoundingClientRect();var p=m.parentNode;p.removeChild(m);try{p.normalize();}catch(e){}
+    try{s.removeAllRanges();s.addRange(r);}catch(e){}return b.height>0?b:null;}catch(e){try{if(m.parentNode)m.parentNode.removeChild(m);}catch(_){}return null;}}
+/* a note that keeps a size: resized by her (its height set), or its writing already longer than the note */
+function sized(body){var c=body.closest(".sticky-note");return !!(c&&(c.style.height||body.scrollHeight>body.clientHeight+2));}
+function lineH(body){var cs=getComputedStyle(body),lh=parseFloat(cs.lineHeight);if(!(lh>0))lh=(parseFloat(cs.fontSize)||15)*1.45;return lh;}
+/* room under the last line, so its end can rise to the middle: the note's own height is kept */
+function room(body){var want=Math.round(body.clientHeight*(1-ROOM_AT))-Math.round(lineH(body));if(want<0)want=0;
+  if(body.__room!==want){body.__room=want;body.style.setProperty("padding-bottom",want+"px","important");}}
+function follow(body){if(!body||!body.isConnected||document.activeElement!==body||!sized(body))return;var c=caretRect(body);if(!c)return;
+  var br=body.getBoundingClientRect(),lh=lineH(body),foot=br.top+body.clientHeight;
+  if(c.bottom<=foot-lh*3)return;   /* still more than three lines of room: nothing moves */
+  room(body);var to=body.scrollTop+(c.top-br.top)-Math.round(body.clientHeight*ROOM_AT);if(to<=body.scrollTop+1)return;
+  try{body.scrollTo({top:to,behavior:calmNote()?"auto":"smooth"});}catch(e){body.scrollTop=to;}}
+var followT=0;function followSoon(body){if(followT)cancelAnimationFrame(followT);followT=requestAnimationFrame(function(){followT=0;try{follow(body);}catch(e){}});}
+/* a note resized by her keeps the right room */
+var roomRO=typeof ResizeObserver!=="undefined"?new ResizeObserver(function(es){es.forEach(function(x){var b=x.target;if(b.__room!=null)room(b);});}):null;
+window.addEventListener("resize",LV.debounce(function(){LV.qsa(".sticky-note").forEach(function(c){if(c.__fit)c.__fit();});},150));
+document.addEventListener("pointerup",function(){setTimeout(function(){LV.qsa(".sticky-note").forEach(function(c){if(c.__fit)c.__fit();});},30);},true);
 function card(n,born){
   if(paper(n.color).id!==n.color)n.color=paper(n.color).id;
   var el=h("div.sticky-note",{"data-sn-id":n.id,"data-sn-col":n.color,role:"group","aria-label":T("Sticky note","Note","Ti nòt")});
@@ -120,6 +154,11 @@ function card(n,born){
   fromModel(n.doc,body,0);
   function keep(){n.doc=toModel(body,0);n.ts=Date.now();save();}
   body.addEventListener("input",keep);
+  /* build 148: the note writes as Ingenium's do (follow, above): near its foot, the line being written rises a little above the middle */
+  body.addEventListener("input",function(){followSoon(body);});
+  body.addEventListener("keyup",function(e){if(e.key==="Enter"||e.key==="ArrowDown"||e.key==="PageDown"||e.key==="End")followSoon(body);});
+  body.addEventListener("focus",function(){if(sized(body))room(body);});
+  if(roomRO)try{roomRO.observe(body);}catch(e){}
   /* what arrives from elsewhere comes in as words (or as a picture), never as foreign markup */
   body.addEventListener("paste",function(e){var cd=e.clipboardData;if(!cd)return;e.preventDefault();
     var file=null;try{for(var i=0;i<cd.items.length;i++)if(cd.items[i].kind==="file"&&/^image\//.test(cd.items[i].type)){file=cd.items[i].getAsFile();break;}}catch(x){}
@@ -161,6 +200,9 @@ function card(n,born){
   tools.appendChild(saveKey);
   el.appendChild(tools);el.appendChild(file);
   if(n.w)el.style.width=n.w+"px";if(n.h)el.style.height=n.h+"px";
+  /* build 146: a note never grows past the foot of the window; from there its words scroll inside it, following the pen (follow) */
+  el.__fit=function(){var top=el.getBoundingClientRect().top;el.style.maxHeight=Math.max(120,Math.round((window.innerHeight||800)-Math.max(0,top)-14))+"px";if(body.__room!=null)room(body);};
+  setTimeout(el.__fit,0);
   /* the corner grows the note */
   var corner=h("div.sn-resize",{title:T("Resize","Redimensionner","Chanje gwosè")}),rz=null;
   corner.addEventListener("pointerdown",function(e){e.preventDefault();rz={sx:e.clientX,sy:e.clientY,ow:el.offsetWidth,oh:el.offsetHeight};try{corner.setPointerCapture(e.pointerId);}catch(x){}});
@@ -170,7 +212,7 @@ function card(n,born){
   /* every edge grows it too (Carpe Diem's edges: four sides and three corners) */
   [["n","ns-resize"],["s","ns-resize"],["e","ew-resize"],["w","ew-resize"],["ne","nesw-resize"],["sw","nesw-resize"],["nw","nwse-resize"]].forEach(function(g){
     var k=g[0],edge=h("div.cd-sn-edge.cd-sn-edge-"+k,{"aria-hidden":"true"}),on=null;edge.style.cursor=g[1];
-    edge.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();var r=el.getBoundingClientRect();on={sx:e.clientX,sy:e.clientY,x:n.x,y:n.y,w:r.width,h:r.height};try{edge.setPointerCapture(e.pointerId);}catch(x){}});
+    edge.addEventListener("pointerdown",function(e){if(LV.tabs&&LV.tabs.docked&&LV.tabs.docked())return;e.preventDefault();e.stopPropagation();var r=el.getBoundingClientRect();on={sx:e.clientX,sy:e.clientY,x:n.x,y:n.y,w:r.width,h:r.height};try{edge.setPointerCapture(e.pointerId);}catch(x){}});
     edge.addEventListener("pointermove",function(e){if(!on)return;var dx=e.clientX-on.sx,dy=e.clientY-on.sy,x=on.x,y=on.y,w=on.w,hh=on.h;
       if(k.indexOf("e")>=0)w=on.w+dx;if(k.indexOf("w")>=0){w=on.w-dx;x=on.x+dx;}if(k.indexOf("s")>=0)hh=on.h+dy;if(k.indexOf("n")>=0){hh=on.h-dy;y=on.y+dy;}
       if(w<150){if(k.indexOf("w")>=0)x-=150-w;w=150;}if(hh<120){if(k.indexOf("n")>=0)y-=120-hh;hh=120;}
@@ -179,7 +221,7 @@ function card(n,born){
     function up(){if(on){on=null;save();}}edge.addEventListener("pointerup",up);edge.addEventListener("pointercancel",up);el.appendChild(edge);});
   /* the top carries the note anywhere on the page */
   var drag=null,frame=0;
-  grip.addEventListener("pointerdown",function(e){drag={sx:e.clientX,sy:e.clientY,ox:n.x||90,oy:n.y||100};try{grip.setPointerCapture(e.pointerId);}catch(x){}grip.style.cursor="grabbing";el.classList.add("sn-dragging");});
+  grip.addEventListener("pointerdown",function(e){if(LV.tabs&&LV.tabs.docked&&LV.tabs.docked())return;drag={sx:e.clientX,sy:e.clientY,ox:n.x||90,oy:n.y||100};try{grip.setPointerCapture(e.pointerId);}catch(x){}grip.style.cursor="grabbing";el.classList.add("sn-dragging");});
   grip.addEventListener("pointermove",function(e){if(!drag)return;if(!(e.buttons&1)&&e.pointerType==="mouse"){drag=null;grip.style.cursor="";el.classList.remove("sn-dragging");return;}
     n.x=Math.max(0,Math.min(drag.ox+(e.clientX-drag.sx),innerWidth-214));n.y=Math.max(0,Math.min(drag.oy+(e.clientY-drag.sy),innerHeight-164));
     if(frame)return;frame=requestAnimationFrame(function(){frame=0;el.style.left=n.x+"px";el.style.top=n.y+"px";});});
@@ -200,7 +242,7 @@ function render(bornId){closeMenu();
   LV.clear(pins);list.filter(function(n){return n.pinned;}).forEach(function(n){pins.appendChild(card(n,n.id===bornId));});}
 S.render=render;
 var resizeWait=0;
-window.addEventListener("resize",function(){clearTimeout(resizeWait);resizeWait=setTimeout(function(){if(!pins)return;var moved=false;
+window.addEventListener("resize",function(){clearTimeout(resizeWait);resizeWait=setTimeout(function(){if(!pins||(LV.tabs&&LV.tabs.docked&&LV.tabs.docked()))return;var moved=false;
   list.forEach(function(n){var x=Math.max(0,Math.min(n.x||90,innerWidth-214)),y=Math.max(0,Math.min(n.y||100,innerHeight-164));
     if(x!==n.x||y!==n.y){n.x=x;n.y=y;moved=true;var el=cardOf(n.id);if(el){el.style.left=x+"px";el.style.top=y+"px";}}});if(moved)save();},180);});
 
@@ -238,39 +280,35 @@ function openMenu(n,btn,inList){closeMenu();if(!inList)closePanel(true);
   var first=box.querySelector(".sn-mbtn");if(first)try{first.focus({preventScroll:true});}catch(x){}}
 
 /* ---------- the notes list (the 🗒️ key) ----------
-   build 135, her words (28 November 2026): "I don't like how the Schedae notes panel [looks], please redesign it and make it cohesive to the
-   rest of the apps design and layout because right now it looks really poorly". The list is one of Clavis's own sheets now, as the Menu and
-   Display are: its title, a line saying what it holds, New note and the search; then the notes in two groups, on the page and tucked away,
-   each a row as the Menu's rows are (flat at rest on a fine edge, lifting under the pointer): its paper's stone, its first words in the
-   note's own letters, its paper and its day. Pressed, the note comes onto the page and to the front; its ⋯ opens the note's own menu. */
-function panelOpen(){return !!document.querySelector(".sheet.sn-panel");}
-function closePanel(quiet){if(panelOpen()&&UI.closeSheet)UI.closeSheet(!!quiet);}
+   build 137, her words (28 November 2026): "The Schedae panel is way too big and looks nothing like what I requested" (she had asked for
+   "full and exact parity with Ingenium"). As Ingenium's (openSchedae, #schedaePanel): a small card at the foot of the side keys, its title
+   and New note, the search, and each note a row, its paper's stone and its first words, with Pin, To Tabula and Delete. Pressed, a note comes
+   to the front (onto the page if it was tucked away). The backdrop, Escape and the 🗒️ key let it go. */
+function panelOpen(){return !!document.querySelector(".sticky-panel-back");}
+function closePanel(quiet){var p=document.querySelector(".sticky-panel-back");if(!p)return;p.remove();if(!quiet){var f=$("fab-notes");if(f)try{f.focus({preventScroll:true});}catch(x){}}}
 function dayOf(ts){try{return new Date(ts).toLocaleDateString(LV.loc(),{day:"numeric",month:"short"});}catch(e){return "";}}
 function rowOf(n){var p=paper(n.color),r=h("div.sn-row",{"data-sn-row":n.id});r.__pv=plain(n.doc).toLowerCase();
   var tip=n.pinned?T("Show this note","Montrer cette note","Montre nòt sa a"):T("Put this note back on the page","Remettre cette note sur la page","Remete nòt sa a sou paj la");
   var main=h("button.sn-row-main",{type:"button","data-tip":tip,"aria-label":tip+": "+preview(n)},[
-    h("span.sn-rowdot",{"data-sn-col":p.id,"aria-hidden":"true"}),
-    h("span.sn-row-t",null,[h("b",{text:preview(n)}),h("small",{text:tr(p.name)+(n.ts?" · "+dayOf(n.ts):"")})])]);
+    h("span.sn-rowdot",{"data-sn-col":p.id,title:tr(p.name),"aria-hidden":"true"}),
+    h("span.sn-row-t",null,[h("b",{text:preview(n)}),h("small",{text:(n.pinned?"":T("tucked away","rangée","sere")+(n.ts?" · ":""))+(n.ts?dayOf(n.ts):"")})])]);
   main.addEventListener("click",function(){closePanel(true);S.show(n.id);});
-  var more=h("button.sn-row-more",{type:"button","aria-label":T("More for this note","Plus pour cette note","Plis pou nòt sa a"),"data-tip":T("More for this note","Plus pour cette note","Plis pou nòt sa a")},"⋯");
-  more.addEventListener("click",function(e){e.stopPropagation();openMenu(n,more,true);});
-  r.appendChild(main);r.appendChild(more);return r;}
-function openPanel(){closeMenu();
-  var body=h("div.sn-sheet");
-  body.appendChild(h("p.sn-lede",{text:T("Your sticky notes. Each floats over every page of Clavis until you tuck it away, and its words can go to Tabula or your library.","Vos notes. Chacune flotte sur chaque page de Clavis jusqu’à ce que vous la rangiez, et ses mots peuvent aller dans Tabula ou votre bibliothèque.","Nòt ou yo. Chak grenn rete sou chak paj Clavis jiskaske ou sere l, e mo li yo ka ale nan Tabula oswa nan bibliyotèk ou.")}));
-  var newKey=UI.key(T("New note","Nouvelle note","Nouvo nòt"),function(){closePanel(true);S.create();},"primary",{id:"sn-new"});
-  var q=list.length?h("input.field.sn-search#sn-search",{type:"search",placeholder:T("Search notes…","Rechercher des notes…","Chèche nan nòt yo…"),"aria-label":T("Search notes…","Rechercher des notes…","Chèche nan nòt yo…"),autocomplete:"off",spellcheck:"false"}):null;
-  body.appendChild(h("div.sn-sheet-top",null,[newKey,q]));
-  var groups=h("div.sn-groups");
-  if(!list.length)groups.appendChild(h("p.sn-empty",{text:T("No notes yet. A new note floats on every page until you tuck it away, and its words can go to Tabula, into your library, or be copied anywhere.","Aucune note pour l’instant. Une nouvelle note flotte sur chaque page jusqu’à ce que vous la rangiez, et ses mots peuvent aller dans Tabula, dans votre bibliothèque, ou être copiés n’importe où.","Poko gen nòt. Yon nouvo nòt rete sou chak paj jiskaske ou sere l, e mo li yo ka ale nan Tabula, nan bibliyotèk ou, oswa kopye nenpòt kote.")}));
-  [[list.filter(function(n){return n.pinned;}),T("On the page","Sur la page","Sou paj la")],[list.filter(function(n){return !n.pinned;}),T("Tucked away","Rangées","Sere")]].forEach(function(g){
-    if(!g[0].length)return;var sec=h("section.sn-group",null,[h("div.eyebrow.sn-group-h",{text:g[1]+" · "+g[0].length})]);
-    g[0].forEach(function(n){sec.appendChild(rowOf(n));});groups.appendChild(sec);});
-  body.appendChild(groups);
-  if(q)q.addEventListener("input",function(){var v=q.value.toLowerCase().trim();
-    LV.qsa(".sn-row",groups).forEach(function(r){r.hidden=!!v&&(r.__pv||"").indexOf(v)<0;});
-    LV.qsa(".sn-group",groups).forEach(function(sec){sec.hidden=!LV.qsa(".sn-row",sec).some(function(r){return !r.hidden;});});});
-  var api=UI.sheet({title:"Schedae",body:body,focus:q?"#sn-search":"#sn-new"});api.el.classList.add("sn-panel");}
+  var pin=UI.key(n.pinned?T("Unpin","Détacher","Detache"):T("Pin","Épingler","Tache"),function(){S.togglePin(n.id);},"tiny",{"data-act":"pin"});
+  var tab=UI.key(T("Send to Tabula","Envoyer à Tabula","Voye bay Tabula"),function(){keepWords(n);closePanel(true);S.toTabula(n.id);},"tiny",{"data-act":"tabula"});
+  var del=UI.key(T("Delete","Supprimer","Efase"),function(){S.remove(n.id);},"tiny ghost sn-del",{"data-act":"delete"});
+  r.appendChild(main);r.appendChild(h("div.sn-row-keys",null,[pin,tab,del]));return r;}
+function openPanel(){closePanel(true);closeMenu();
+  var back=h("div.sticky-panel-back");back.addEventListener("click",function(e){if(e.target===back)closePanel();});
+  var box=h("div.sn-panel#sn-panel",{role:"dialog","aria-modal":"true","aria-labelledby":"sn-panel-title"});
+  var newKey=UI.key(T("New note","Nouvelle note","Nouvo nòt"),function(){closePanel(true);S.create();},"small primary",{id:"sn-new"});
+  box.appendChild(h("div.sn-panel-head",null,[h("h3.sn-panel-title#sn-panel-title",{text:"Schedae"}),list.length?h("span.sn-count",{text:String(list.length)}):null,newKey]));
+  var q=null,rows=h("div.sn-list");
+  if(list.length){q=h("input.field.sn-search#sn-search",{type:"search",placeholder:T("Search notes…","Rechercher des notes…","Chèche nan nòt yo…"),"aria-label":T("Search notes…","Rechercher des notes…","Chèche nan nòt yo…"),autocomplete:"off",spellcheck:"false"});
+    q.addEventListener("input",function(){var v=q.value.toLowerCase().trim();LV.qsa(".sn-row",rows).forEach(function(r){r.hidden=!!v&&(r.__pv||"").indexOf(v)<0;});});box.appendChild(q);}
+  else rows.appendChild(h("p.sn-empty",{text:T("No notes yet. A new note floats on every page until you unpin it, and its words can go to Tabula or into your library.","Aucune note pour l’instant. Une nouvelle note flotte sur chaque page jusqu’à ce que vous la détachiez, et ses mots peuvent aller dans Tabula ou dans votre bibliothèque.","Poko gen nòt. Yon nouvo nòt rete sou chak paj jiskaske ou detache l, e mo li yo ka ale nan Tabula oswa nan bibliyotèk ou.")}));
+  list.slice().sort(function(a,b){return (b.pinned?1:0)-(a.pinned?1:0)||(b.ts||0)-(a.ts||0);}).forEach(function(n){rows.appendChild(rowOf(n));});
+  box.appendChild(rows);back.appendChild(box);document.body.appendChild(back);
+  setTimeout(function(){try{(q||newKey).focus({preventScroll:true});}catch(x){}},30);}
 /* a note shown from the list: onto the page if it was tucked away, to the front, and a soft light round it for a moment */
 S.show=function(id){var n=byId(id);if(!n)return;if(!n.pinned){n.pinned=true;save(true);render();}
   var el=cardOf(id);if(!el)return;el.style.zIndex=String(++Z);el.classList.remove("sn-flash");void el.offsetWidth;

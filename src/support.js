@@ -30,7 +30,9 @@ SP.aside=function(){var q=(LV.session&&LV.session.intent)||(LV.route().p.q)||"";
 var TICK=30000;
 setInterval(function(){var s=LV.session;if(!s||s.found||document.hidden)return;if(Date.now()-s.lastAt>30*6e4)return;s.active=(s.active||0)+TICK;saveS();clock();check();},TICK);
 function mins(){return LV.session&&!LV.session.found?Math.floor((LV.session.active||0)/6e4):0;}
-function clock(){var c=$("fab-clock-n");if(!c)return;var f=SP.timerText?SP.timerText():"";c.textContent=f||(LV.session&&!LV.session.found&&mins()>0?mins()+"′":"");c.classList.toggle("focus",!!f);}
+/* build 140: the hourglass carries only the Clepsydra, as in Carpe Diem and Ingenium (its ring and its countdown are drawn by SP.clepPill
+   in src/side.js); the minutes of a search are still counted here for the time check that Display offers */
+function clock(){if(SP.clepPill)SP.clepPill();}
 SP.mins=mins;SP.clockRefresh=clock;
 SP.restart=function(){LV.session=null;try{localStorage.removeItem(SK);}catch(e){}clock();};
 function check(){var every=+LV.S.timeCheck||0,s=LV.session;if(!every||!s||s.found)return;var m=mins();if(m>=every*((s.checks||0)+1)&&!$("nudge")&&!(QS&&QS.isOpen())){s.checks=(s.checks||0)+1;saveS();nudge(m);}}
@@ -41,7 +43,7 @@ function nudge(m){var s=LV.session,n=h("section.nudge#nudge",{role:"dialog","ari
   h("div.acts",null,[UI.key(T("Yes, found it","Oui, trouvé"),function(){SP.found();},"small primary"),UI.key(T("Still looking","Je cherche encore"),function(){hideNudge();},"small"),
     UI.key(T("Put the rest aside","Mettre le reste de côté"),function(){SP.aside();},"small gold"),UI.key(T("A quiet minute","Une minute au calme"),function(){hideNudge();QS&&QS.open();},"small ghost")])]);
   n.addEventListener("keydown",function(e){if(e.key==="Escape")hideNudge();});document.body.appendChild(n);}
-/* the Clepsydra's sheet (the focus clock, Custodia and this search's minutes) is drawn in side.js */
+/* the Clepsydra's card (the focus clock and Custodia, as Ingenium's) is drawn in side.js */
 
 /* ---------- the thoughts panel (shared), in Clavis's onyx and gold ---------- */
 var TCK="clavis_thoughts",box=(function(){try{var a=JSON.parse(localStorage.getItem(TCK)||"[]");return Array.isArray(a)?a:[];}catch(e){return [];}})();
@@ -68,7 +70,7 @@ SP.quiet=function(){if(QS)QS.open();};
 
 /* ---------- the side buttons, as Carpe Diem has them ---------- */
 /* Bare glyphs down the right edge, with no ring, no circle and no blur: 🔔 notifications and reminders, 🌿 the quiet
-   screen, 💭 the thoughts panel, 🌙 day or night, ⏳ the Clepsydra (the focus clock, and the minutes of this search),
+   screen, 💭 the thoughts panel, 🌙 day or night, ⏳ the Clepsydra (the focus clock, as Ingenium's and Carpe Diem's),
    🗒️ Schedae (the sticky notes). Carpe Diem's measures: 48 px keys, 36 px glyphs, the lowest 52 px above the foot of
    the window and each 56 px above the last; the bell rings when something waits, the hourglass and the notepad turn
    now and then, and a red count sits on a key that has something for you. The small chevron above them lays them away
@@ -85,11 +87,12 @@ function fabs(){var f=$("fabs");LV.clear(f);var tucked=false;try{tucked=localSto
   col.appendChild(fab("fab-quiet","🌿",T("Quiet screen","Écran calme"),SP.quiet));
   col.appendChild(fab("fab-thought","💭",T("Catch a thought (Ctrl and full stop)","Noter une pensée (Ctrl et point)")));
   col.appendChild(fab("fab-dress",LV.night()?"☀️":"🌙",LV.night()?T("Day","Jour"):T("Night","Nuit"),function(){if(LV.flipDress)LV.flipDress();else LV.set("dress",LV.night()?"day":"night");}));  /* build 126: Auto is kept (LV.flipDress) */
-  col.appendChild(fab("fab-clock","⏳",T("The Clepsydra: focus clock and the minutes of this search","La Clepsydre : minuteur de concentration et minutes de cette recherche"),function(){SP.clockSheet();},[h("span.clock#fab-clock-n")]));
+  /* build 140: pressed while the water runs, the hourglass stills it (Reset); pressed while still, it opens the card, as in Ingenium */
+  col.appendChild(fab("fab-clock","⏳",T("Clepsydra: the focus clock","Clepsydre : le minuteur de concentration","Klepsid: revèy konsantrasyon an"),function(){if(SP.clockPress)SP.clockPress();else SP.clockSheet();}));
   col.appendChild(fab("fab-notes","🗒️",T("Schedae: sticky notes","Schedae : notes autocollantes","Schedae: ti nòt"),function(){LV.schedae&&LV.schedae.toggle();},[h("span.fab-n#fab-notes-n",{"aria-hidden":"true"})]));
-  /* build 130: Scriba's own key and symbol on the side column (her words, 26 November 2026: "Scriba (its functions, floating windows, side emoji
-     keys, its key and symbol)"): 🎤 opens Scriba whole, on the Desk (src/desk.js) */
-  col.appendChild(fab("fab-scriba","🎤",T("Scriba: speak, and it writes","Scriba : parlez, il écrit","Scriba: pale, li ekri"),function(){if(LV.desk)LV.desk.open("scriba");}));
+  /* build 137, her words (28 November 2026): "please remove the mic emoji from the side emoji buttons and put Scriba where it actually belongs
+     with the other apps": Scriba stands with Tabula, Abacus and Imago, in the Menu's Apps and on the Desk (src/desk.js), and the side column
+     keeps only its own keys */
   var th=$("fab-thought");if(th)th.title=T("Catch a thought · Ctrl+.","Noter une pensée · Ctrl+.");
   if(TC)try{TC.wireFab();TC.badge();}catch(e){}clock();SP.bellBadge&&SP.bellBadge();LV.schedae&&LV.schedae.badge&&LV.schedae.badge();}
 LV.on("dress",function(){var d=$("fab-dress");if(d){var g=d.querySelector(".fg");if(g)g.textContent=LV.night()?"☀️":"🌙";var l=LV.night()?T("Day","Jour"):T("Night","Nuit");d.setAttribute("aria-label",l);d.title=l;}});
@@ -103,11 +106,13 @@ var TOUR=[
   {ch:["Results","Résultats"],sel:null,t:["Every result is labelled","Chaque résultat est étiqueté"],b:["Each result says where it came from and what kind of source it is: “Encyclopaedia (background, not evidence)”, “Preprint: not peer-reviewed”, “peer review confirmed”. Ten to a page, with numbered pages: nothing scrolls on without end.","Chaque résultat dit d’où il vient et de quel type de source il s’agit : « Encyclopédie (contexte, pas une preuve) », « Prépublication : non évaluée », « évaluation confirmée ». Dix par page, numérotées : rien ne défile sans fin."]},
   {ch:["Results","Résultats"],sel:null,t:["Keep, Later, Read here","Garder, Plus tard, Lire ici"],b:["Keep puts a result in your library, searchable with no connection; a Wikipedia article is kept whole. Later puts it aside on the home page. Read here opens an article inside Clavis, calm and without adverts.","Garder met un résultat dans votre bibliothèque, cherchable sans connexion ; un article de Wikipédia est gardé entier. Plus tard le met de côté sur l’accueil. Lire ici ouvre un article dans Clavis, au calme et sans publicité."]},
   {ch:["Results","Résultats"],sel:null,t:["Cite it","Le citer"],b:["In Scholarly, Cite gives the reference in APA, MLA, Chicago, Harvard, IEEE and more, made by the same engine and styles as Inkwell, and exports BibTeX and RIS for Fontes.","En mode Savant, Citer donne la référence en APA, MLA, Chicago, Harvard, IEEE et d’autres, faite par le même moteur et les mêmes styles qu’Inkwell, et exporte BibTeX et RIS pour Fontes."]},
+  /* build 142: Interpres, the translator (src/interpres.js) */
+  {ch:["Results","Résultats"],sel:"#bar-interpres, #bar-menu",t:["Interpres, the translator","Interpres, le traducteur"],b:["Translate a word or a sentence. Every answer comes from a dictionary or from people, with no AI, and says who wrote it. You can ask in the search box too: “house in French”.","Traduisez un mot ou une phrase. Chaque réponse vient d’un dictionnaire ou de personnes, sans IA, et dit qui l’a écrite. Vous pouvez aussi demander dans la boîte de recherche : « maison en anglais »."]},
   {ch:["Keeping","Garder"],sel:"#bar-library, #bar-menu",t:["Your library","Votre bibliothèque"],b:["Everything you keep, on shelves you name, with your notes. Add your own files (text, PDF, BibTeX), or take a whole topic offline in one press.","Tout ce que vous gardez, sur des étagères que vous nommez, avec vos notes. Ajoutez vos fichiers (texte, PDF, BibTeX), ou emportez tout un sujet hors ligne en une pression."]},
   {ch:["Keeping","Garder"],sel:"#bar-fontes, #bar-menu",t:["Fontes, the well of sources","Fontes, le puits des sources"],b:["The family’s well of sources, inside Clavis. Add to Fontes (in Cite) puts a paper or a book in it; Fontes formats, sorts, tags and exports them.","Le puits des sources de la famille, dans Clavis. Ajouter à Fontes (dans Citer) y met un article ou un livre ; Fontes les met en forme, les trie, les étiquette et les exporte."]},
   {ch:["Keeping","Garder"],sel:"#bar-history, #bar-menu",t:["How you got here","Comment vous êtes arrivé ici"],b:["History keeps the trail of a search, step by step, only on this device. It can be paused or cleared at any time.","L’historique garde la piste d’une recherche, pas à pas, seulement sur cet appareil. Il se met en pause ou s’efface à tout moment."]},
   {ch:["Calm","Calme"],sel:"#fab-thought",t:["💭 Catch a thought","💭 Noter une pensée"],b:["A thought arrives mid-search? Catch it here (or press Ctrl and the full stop) and carry on. Later, send it to “Search it now” or “Search it later”.","Une pensée arrive en pleine recherche ? Notez-la ici (ou Ctrl et point) et continuez. Ensuite, envoyez-la vers « Le chercher maintenant » ou « À chercher plus tard »."]},
-  {ch:["Calm","Calme"],sel:"#fab-clock",t:["⏳ The Clepsydra","⏳ La Clepsydre"],b:["A focus clock, as Carpe Diem has it: sprints of focus with short and long breaks, and a guard that offers a rest after a long stretch. It also counts the minutes of a search, and can ask after a while whether you found what you came for.","Un minuteur de concentration, comme celui de Carpe Diem : des séances de concentration avec de courtes et de longues pauses, et une garde qui propose un repos après un long moment. Elle compte aussi les minutes d’une recherche, et peut demander au bout d’un moment si vous avez trouvé."]},
+  {ch:["Calm","Calme"],sel:"#fab-clock",t:["⏳ The Clepsydra","⏳ La Clepsydre"],b:["A focus clock, as Carpe Diem and Ingenium have it: sprints of focus with short and long breaks, and Custodia, a watch that offers a rest after a long stretch. Start it and the hourglass counts down; press the hourglass while the water runs to still it.","Un minuteur de concentration, comme ceux de Carpe Diem et d’Ingenium : des séances de concentration avec de courtes et de longues pauses, et Custodia, une veille qui propose un repos après un long moment. Lancez-le et le sablier décompte ; touchez le sablier pendant que l’eau coule pour l’arrêter."]},
   {ch:["Calm","Calme"],sel:"#fab-bell",t:["🔔 Notifications and reminders","🔔 Notifications et rappels"],b:["What waits for you in Clavis: searches put aside for later, thoughts in the Inbox, a library with no recent copy. Clear each one, or snooze it for three days or a week.","Ce qui vous attend dans Clavis : les recherches mises de côté, les pensées dans la Boîte, une bibliothèque sans copie récente. Effacez chacun, ou reportez-le de trois jours ou d’une semaine."]},
   {ch:["Calm","Calme"],sel:"#fab-notes",t:["🗒️ Schedae, sticky notes","🗒️ Schedae, les notes autocollantes"],b:["Carpe Diem’s sticky notes: a note floats over every page until you unpin it, in six papers by day and by night. Keep its words in your library, or copy them anywhere.","Les notes autocollantes de Carpe Diem : une note flotte sur chaque page jusqu’à ce que vous la détachiez, en six papiers de jour comme de nuit. Gardez ses mots dans votre bibliothèque, ou copiez-les n’importe où."]},
   {ch:["Calm","Calme"],sel:"#fab-quiet",t:["🌿 Quiet screen","🌿 Écran calme"],b:["When it is all too much: one still screen, a slow breathing circle, and one way back.","Quand tout est de trop : un écran immobile, un cercle qui respire lentement, et un seul chemin de retour."]},

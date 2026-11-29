@@ -12,7 +12,7 @@ var F=LV.fontes={},KEY="fontes_sources";
 /* the tokens the room borrows from Clavis, so that its keys, lists and paper are Clavis's own in every dress */
 var TOKENS=["--q-rim","--q-rim-on","--q-ring","--n-rim","--n-rim3","--act-a","--act-b","--act-press","--sep","--bg","--bg-2","--paper","--paper-2","--paper-3","--ink","--ink-2","--ink-3","--gold","--gold-hi","--gold-ink","--gold-soft","--hair","--hair-2",
   "--key-face","--key-line","--key-lip","--key-in","--key-drop","--key-drop-hi","--prim-face","--prim-line","--prim-lip","--on-prim","--accent","--accent-edge","--accent-soft","--accent-softer",
-  "--sans","--serif","--fam","--dur","--spring"];
+  "--sans","--serif","--fam","--dur","--spring","--t1","--t2","--t3","--t-ink","--accent-hi"];
 function tokens(){var cs=getComputedStyle(document.documentElement),s=":root{";TOKENS.forEach(function(k){var v=cs.getPropertyValue(k);if(v)s+=k+":"+v.trim()+";";});return s+"}";}
 /* each rule is written under html[data-dress], which Clavis sets on the room's page, so that it outranks Fontes's own
    day and night rules (html.cd-dark …) and comes after them */

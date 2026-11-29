@@ -161,6 +161,47 @@ jobs:
           if (-not (Select-String -Path @@FILE@@_crash.log -Pattern "window opened at 860x560" -Quiet)) { Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "The app did not open at the size it was closed at."; exit 1 }
           Remove-Item @@FILE@@_crash.log, $saved -ErrorAction SilentlyContinue
 
+      - name: Open pages in tabs
+        # Build 147. Her words (29 November 2026): "When search results are opened they should open in a tab within the same window with a
+        # request pop-up offering to open in a nwe window instead." The app is opened with @@NAME_UPPER@@_TEST_TABS: it drives its own page as
+        # she would (a page in a tab, its web view where the page leaves its hole; Display over it and the page's still picture; a second
+        # tab; a new window) and writes what it found. The screen is photographed with the page in its tab.
+        run: |
+          Set-Location "$env:PROJ\dist"
+          $T = Join-Path $env:RUNNER_TEMP "tabs"
+          Remove-Item $T -Recurse -Force -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Force -Path $T, "$env:RUNNER_TEMP\shots" | Out-Null
+          Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
+          Get-Process -Name "@@NAME@@" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          for ($i = 0; $i -lt 30 -and (Get-Process -Name "@@NAME@@" -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Milliseconds 500 }
+          $env:@@NAME_UPPER@@_TEST_TABS = $T
+          $p = Start-Process -FilePath ".\@@NAME@@.exe" -PassThru
+          $s = 0
+          while ($s -lt 300 -and -not $p.HasExited) {
+            Start-Sleep -Seconds 1; $s++
+            # build 148: more than one photograph (the page by night)
+            foreach ($N in @("", "2", "3", "4")) {
+              if ((Test-Path "$T\tabs-shot$N") -and -not (Test-Path "$T\tabs-shot$N-done")) {
+                try {
+                  Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+                  $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+                  $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+                  [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+                  $bmp.Save("$env:RUNNER_TEMP\shots\windows-tabs$N.png")
+                } catch { "No screenshot: $($_.Exception.Message)" }
+                New-Item -ItemType File -Path "$T\tabs-shot$N-done" | Out-Null
+              }
+            }
+          }
+          Remove-Item Env:\@@NAME_UPPER@@_TEST_TABS -ErrorAction SilentlyContinue
+          if (-not $p.HasExited) { & taskkill /PID $p.Id /T /F | Out-Null; "the app did not end after its test" }
+          Get-Process -Name "@@NAME@@" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          if (Test-Path "$T\tabs-result.txt") { Get-Content "$T\tabs-result.txt" } else { "(no result was written)" }
+          "--- what the app recorded ---"
+          if (Test-Path @@FILE@@_crash.log) { Get-Content @@FILE@@_crash.log } else { "(nothing)" }
+          if (-not (Select-String -Path "$T\tabs-result.txt" -Pattern "TABS-TEST: PASS" -Quiet -ErrorAction SilentlyContinue)) { Write-Error "The tabs did not pass."; exit 1 }
+          Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
+
       - name: Keep the screenshot with this run
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24

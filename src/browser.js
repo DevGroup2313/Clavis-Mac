@@ -1,0 +1,175 @@
+/* CLAVIS · THE BROWSER'S OWN PAGES (build 148): the New tab, the sites' logos kept, and Clear browsing data
+   Her words (29 November 2026): "I also hate how everytime I click to open a new tab on the browser it opens back the search engine home
+   page display, they should be kept separate and the browser should have its own new tab page"; "Clavis' browser does not show the apps
+   logo ... show the apps logos on the tabs next to the website's name"; "I also want to be able to see my browser history and clear my
+   cookies and caches. Not to mention that I want top notch security and encryption."
+   - The New tab: Clavis's seal and the day, one box (an address opens the page in this same tab; words are searched in Clavis's own tab),
+     the sites she visits most with their own logos (each can be put away), the pages visited lately, the tabs closed, and the tabs open
+     last time. It is drawn by Clavis itself, so nothing on it is ever sent anywhere.
+   - The sites' logos: each tab's logo (src/tabs.js) is kept small (32 pixels) for the strip, the New tab and the History, in Clavis's own
+     keep: sealed with the library when Clavis is signed in, like the History itself.
+   - Clear browsing data: the History (searches and pages) for the last hour, today, the last seven days or everything; the sites'
+     cookies and data (she is signed out of them); the pictures and files the sites left in the cache. Clavis's own library, notes and
+     settings are never touched: the app clears only what the sites keep (platforms/desktop/app.py, tabs_clear). */
+(function(){
+"use strict";
+var LV=window.LV,T=LV.T,h=LV.h,UI=LV.ui,X=LV.tabs;if(!X)return;
+
+/* ---------- the sites' logos, kept small and sealed ---------- */
+var FAV=null,favDirty=false,MAXFAV=300;
+function loadFav(){if(FAV)return Promise.resolve(FAV);return (LV.db?LV.db.get("meta","favicons"):Promise.resolve(null)).then(function(r){FAV=(r&&r.map&&typeof r.map==="object")?r.map:{};return FAV;}).catch(function(){FAV={};return FAV;});}
+var saveFav=LV.debounce(function(){if(!favDirty||!FAV||LV.privateSession||!LV.db)return;favDirty=false;
+  var keys=Object.keys(FAV);if(keys.length>MAXFAV){keys.sort(function(a,b){return (FAV[a].at||0)-(FAV[b].at||0);}).slice(0,keys.length-MAXFAV).forEach(function(k){delete FAV[k];});}
+  LV.db.put("meta",{id:"favicons",at:Date.now(),map:FAV}).catch(function(){});},1200);
+X.storedIcon=function(host){return FAV&&FAV[host]?FAV[host].src:"";};
+/* a logo drawn again at 32 pixels: small to keep, and never the site's own file as it came */
+function small(src){return new Promise(function(res){var img=new Image();img.onload=function(){try{var c=document.createElement("canvas");c.width=c.height=32;var g=c.getContext("2d");
+      var w=img.naturalWidth||32,hh=img.naturalHeight||32,k=Math.min(32/w,32/hh),dw=Math.max(1,Math.round(w*k)),dh=Math.max(1,Math.round(hh*k));
+      g.imageSmoothingQuality="high";g.drawImage(img,(32-dw)/2,(32-dh)/2,dw,dh);var out=c.toDataURL("image/png");res(out.length<9000?out:"");}catch(e){res(src.length<6000?src:"");}};
+    img.onerror=function(){res("");};img.src=src;});}
+LV.on("tabicon",function(e){if(!e||!e.host||!e.src)return;loadFav().then(function(){return small(e.src);}).then(function(s){if(!s)return;var o=FAV[e.host];
+  if(o&&o.src===s){o.at=Date.now();return;}FAV[e.host]={src:s,at:Date.now()};favDirty=true;saveFav();});});
+LV.on("tabsready",function(){loadFav().then(function(){if(X.isNew&&X.isNew()&&X.drawNew)X.drawNew();});});
+
+/* ---------- build 148: her favourites, kept sealed with the library (the star in the address, the favourites bar, the start page) ---------- */
+var FV=null,fvT=0;
+function loadFavs(){if(FV)return Promise.resolve(FV);return (LV.db?LV.db.get("meta","favourites"):Promise.resolve(null)).then(function(r){FV=(r&&Array.isArray(r.list))?r.list:[];return FV;}).catch(function(){FV=[];return FV;});}
+function saveFavs(){clearTimeout(fvT);fvT=setTimeout(function(){if(!FV||!LV.db)return;LV.db.put("meta",{id:"favourites",at:Date.now(),list:FV}).catch(function(){});},300);}
+function norm(u){return String(u||"").replace(/#.*$/,"").replace(/\/$/,"");}
+X.favs={list:function(){return (FV||[]).slice();},has:function(u){var n=norm(u);return (FV||[]).some(function(f){return norm(f.url)===n;});},
+  add:function(u,t){u=LV.safeUrl(u);if(!u||!FV||X.favs.has(u))return;FV.push({url:u,title:String(t||LV.host(u)).slice(0,140),at:Date.now()});saveFavs();LV.emit("favourites");},
+  remove:function(u){var n=norm(u);FV=(FV||[]).filter(function(f){return norm(f.url)!==n;});saveFavs();LV.emit("favourites");},
+  toggle:function(u,t){if(X.favs.has(u)){X.favs.remove(u);LV.toast(T("Removed from your favourites.","Retiré de vos favoris.","Retire nan favori ou yo."));}
+    else{X.favs.add(u,t);LV.toast(T("Added to your favourites.","Ajouté à vos favoris.","Mete nan favori ou yo."));}},
+  move:function(from,to){if(!FV||from===to||from<0||to<0||from>=FV.length||to>=FV.length)return;var f=FV.splice(from,1)[0];FV.splice(to,0,f);saveFavs();LV.emit("favourites");}};
+LV.on("tabsready",function(){loadFavs().then(function(){if(X.favBar)X.favBar();if(X.isNew&&X.isNew())X.drawNew();});});
+LV.on("favourites",function(){if(X.favBar)X.favBar();if(X.isNew&&X.isNew())X.drawNew();});
+
+/* ---------- build 148: what the privacy summary can truly say: the tracking marks Clavis cut from the addresses it opened, counted day by day ---------- */
+var PV=null,pvT=0;
+function loadPriv(){if(PV)return Promise.resolve(PV);return (LV.db?LV.db.get("meta","privacy"):Promise.resolve(null)).then(function(r){PV=(r&&r.days&&typeof r.days==="object")?r.days:{};return PV;}).catch(function(){PV={};return PV;});}
+function day(t){var d=new Date(t||Date.now());return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+if(LV.cleanUrl){var c0=LV.cleanUrl;LV.cleanUrl=function(u){var out=c0.apply(this,arguments);try{if(out&&u&&String(out)!==String(u).trim()&&!LV.privateSession){var k=day();
+  loadPriv().then(function(){PV[k]=(PV[k]||0)+1;var ks=Object.keys(PV);if(ks.length>40)ks.slice(0,ks.length-40).forEach(function(x){delete PV[x];});clearTimeout(pvT);
+    pvT=setTimeout(function(){if(LV.db)LV.db.put("meta",{id:"privacy",days:PV}).catch(function(){});},800);});}}catch(e){}return out;};}
+function cut30(){var n=0,since=Date.now()-30*864e5;Object.keys(PV||{}).forEach(function(k){var p=k.split("-");if(new Date(+p[0],+p[1]-1,+p[2]).getTime()>=since-864e5)n+=PV[k]||0;});return n;}
+
+/* ---------- the New tab: the start page (her words: "Why is the text box to type the website in the middle of the screen? Other browsers
+   don't look like that"). The address stays in Clavis's bar, ready; the page holds what a browser's start page holds, in Clavis's own way:
+   her favourites, the sites she visits most, the reading list, a privacy summary that says only what is true, and the tabs closed.
+   Customise chooses what it shows, and whether the favourites bar stands under the address. ---------- */
+var view=null,drawT=0,editing=false;
+function W(k){switch(k){
+  case "start":return T("Start page","Page de démarrage","Paj kòmansman");
+  case "favs":return T("Favourites","Favoris","Favori");
+  case "noFavs":return T("Press ☆ in the address of any page to keep it here.","Appuyez sur ☆ dans l’adresse d’une page pour la garder ici.","Peze ☆ nan adrès nenpòt paj pou kenbe l isit la.");
+  case "edit":return T("Edit","Modifier","Modifye");
+  case "done":return T("Done","Terminé","Fini");
+  case "freq":return T("Frequently visited","Visités souvent","Vizite souvan");
+  case "noFreq":return T("The sites you visit most will gather here, each with its own logo.","Les sites que vous visitez le plus se réuniront ici, chacun avec son logo.","Sit ou vizite plis yo ap rasanble isit la, chak ak pwòp logo li.");
+  case "hide":return T("Put this site away","Retirer ce site","Retire sit sa a");
+  case "read":return T("Reading list","Liste de lecture","Lis lekti");
+  case "noRead":return T("Share ⇪, then Add to the reading list, keeps a page here to read later.","Partager ⇪, puis Ajouter à la liste de lecture, garde une page ici pour plus tard.","Pataje ⇪, epi Mete l nan lis lekti a, kenbe yon paj isit la pou pita.");
+  case "priv":return T("Privacy","Confidentialité","Vi prive");
+  case "closed":return T("Closed tabs","Onglets fermés","Onglè ki fèmen");
+  case "noClosed":return T("No tab closed yet.","Aucun onglet fermé pour l’instant.","Pa gen onglè ki fèmen pou kounye a.");
+  case "last":return T("From last time","De la dernière fois","Sot dènye fwa a");
+  case "reopenAll":return T("Reopen them","Les rouvrir","Relouvri yo");
+  case "all":return T("All the history","Tout l’historique","Tout istwa a");
+  case "custom":return T("Customise","Personnaliser","Pèsonalize");}
+  return k;}
+function nameOf(host){var n=X.siteName(host)||host;return n.charAt(0).toUpperCase()+n.slice(1);}
+/* a site's own name: the part its pages' titles share ("World news | The Guardian" and "Education | The Guardian": The Guardian); with one
+   page alone, the part after its separator; else the name in its address (Wikipedia) */
+var SEP=/\s+[|\-–—·:]\s+/;
+function siteLabel(titles,host){titles=(titles||[]).map(function(t){return String(t||"").trim();}).filter(function(t){return t&&!/^[^\s]+\.[a-z]{2,}$/i.test(t);});
+  var count={};titles.forEach(function(t){var seen={};t.split(SEP).forEach(function(p){p=p.trim();if(p.length<2||p.length>30||seen[p])return;seen[p]=1;count[p]=(count[p]||0)+1;});});
+  var best="",n=0;Object.keys(count).forEach(function(k){if(count[k]>n){n=count[k];best=k;}});
+  if(titles.length>1&&n>=2)return best;
+  if(titles.length===1){var parts=titles[0].split(SEP);if(parts.length>1){var last=parts[parts.length-1].trim();if(last.length>=2&&last.length<=24)return last;}}
+  return nameOf(host);}
+function tile(url,title,big,onRemove){var host=LV.host(url);var t=h("a.nt-tile"+(big?".big":""),{href:url,title:(Array.isArray(title)?host:(title||host))+" — "+url},[h("span.nt-plate",null,X.face({url:url,icon:X.iconOf(host)})),
+    h("span.nt-name",{text:big?LV.trunc(title||nameOf(host),30):(Array.isArray(title)?siteLabel(title,host):siteLabel([title],host))})]);
+  t.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();if(editing&&big)return;openHere(url);});
+  var w=h("div.nt-tilewrap",null,[t]);
+  if(onRemove){var x=h("button.nt-x",{type:"button","aria-label":W("hide")+": "+(title||host),title:W("hide"),text:"×"});x.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();onRemove();});w.appendChild(x);}
+  return w;}
+function row(e){var host=LV.host(e.url||"");var a=h("a.nt-row",{href:e.url,title:e.url},[h("span.nt-ico",null,X.face({url:e.url,icon:X.iconOf(host)})),
+    h("span.nt-rt",null,[h("b",{text:LV.trunc(e.title||host||e.url,80)}),h("small",{text:host+(e.at?" · "+(UI.ago?UI.ago(e.at):""):"")})])]);
+  a.addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();openHere(e.url);});return a;}
+function freq(all){var hid={},by={},since=Date.now()-90*864e5,favd={};(LV.S.ntHide||[]).forEach(function(x){hid[x]=1;});X.favs.list().forEach(function(f){favd[LV.host(f.url)]=1;});
+  all.forEach(function(e){if((e.kind!=="page"&&e.kind!=="open")||!e.url||e.at<since)return;var host=LV.host(e.url);if(!host||hid[host]||favd[host])return;
+    var o=by[host]||(by[host]={host:host,n:0,url:e.url,title:e.title,at:0,titles:[]});o.n++;if(o.titles.length<20&&e.title)o.titles.push(e.title);if(e.at>o.at){o.at=e.at;o.url=e.url;o.title=e.title;}});
+  return Object.keys(by).map(function(k){return by[k];}).sort(function(a,b){return b.n-a.n||b.at-a.at;}).slice(0,12);}
+function shows(k){var s=LV.S.ntShow||{};return s[k]!==false;}
+X.drawNew=function(){if(drawT)return;drawT=requestAnimationFrame(function(){drawT=0;draw();});};
+function section(k,title,extra){var s=h("section.nt-sec.nt-s-"+k,null,[h("div.nt-sh",null,[h("h2.nt-h2",{text:title}),extra||null])]);return s;}
+function draw(){if(!X.isNew||!X.isNew())return;
+  if(!view||!view.isConnected){view=h("section#cv-newtab",{"aria-label":W("start")});document.body.appendChild(view);}
+  var y=view.scrollTop;LV.clear(view);var wrap=h("div.nt-wrap");view.appendChild(wrap);
+  var cust=h("button.nt-link.nt-custom",{type:"button",text:W("custom")});cust.addEventListener("click",function(){customise(cust);});
+  wrap.appendChild(h("div.nt-head",null,[UI.seal?h("span.nt-seal",null,UI.seal("seal-mini")):null,h("div.nt-day",{text:LV.latinDate(new Date())}),h("span.nt-fill"),cust]));
+  var favs=X.favs.list();
+  if(shows("fav")){var ed=favs.length?h("button.nt-link",{type:"button",text:editing?W("done"):W("edit"),on:{click:function(){editing=!editing;draw();}}}):null;
+    var fs=section("fav",W("favs"),ed),fg=h("div.nt-grid.big");fs.appendChild(fg);wrap.appendChild(fs);
+    if(favs.length)favs.forEach(function(f){fg.appendChild(tile(f.url,f.title,true,editing?function(){X.favs.remove(f.url);}:null));});
+    else fs.appendChild(h("p.nt-none",{text:W("noFavs")}));
+    if(editing)fg.classList.add("editing");}
+  var fqs=shows("freq")?section("freq",W("freq")):null,fqg=h("div.nt-grid");if(fqs){fqs.appendChild(fqg);wrap.appendChild(fqs);}
+  var cols=h("div.nt-cols");wrap.appendChild(cols);
+  if(shows("read")){var rs=section("read",W("read"));cols.appendChild(rs);var rl=(LV.later&&LV.later.list||[]).filter(function(l){return l.url;}).slice(0,6);
+    if(rl.length)rl.forEach(function(l){var r=row({url:l.url,title:l.title,at:l.at}),x=h("button.nt-x.row",{type:"button","aria-label":T("Remove from the reading list","Retirer de la liste de lecture","Retire l nan lis lekti a"),text:"×"});
+      x.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();LV.later.remove(l.id).then(draw);});rs.appendChild(h("div.nt-rowwrap",null,[r,x]));});
+    else rs.appendChild(h("p.nt-none",{text:W("noRead")}));}
+  if(shows("closed")){var cs=section("closed",W("closed"));cols.appendChild(cs);var shut=(X.closedList?X.closedList():[]).slice(-5).reverse();
+    if(shut.length)shut.forEach(function(s){cs.appendChild(row(s));});else cs.appendChild(h("p.nt-none",{text:W("noClosed")}));
+    var ls=X.lastSession,open={};X.list().forEach(function(t){open[t.url]=1;});var left=ls?ls.tabs.filter(function(t){return !t.pinned&&!open[t.url];}):[];
+    if(left.length)cs.appendChild(h("div.nt-last",null,[h("span",{text:W("last")+": "+left.length+" "+(left.length===1?T("tab","onglet","onglè"):T("tabs","onglets","onglè"))}),UI.key(W("reopenAll"),function(){X.reopenLast();},"small")]));}
+  var pv=shows("priv")?section("priv",W("priv")):null,pg=h("div.nt-pgrid");if(pv){pv.appendChild(pg);wrap.appendChild(pv);}
+  wrap.appendChild(h("p.nt-foot",null,[h("button.nt-link",{type:"button",text:W("all"),on:{click:function(){X.show(0);LV.go("history");}}})," · ",
+    h("button.nt-link",{type:"button",text:T("Clear browsing data…","Effacer les données de navigation…","Efase done navigasyon yo…"),on:{click:function(){X.clearSheet();}}})]));
+  Promise.all([LV.hist?LV.hist.all():Promise.resolve([]),loadPriv()]).then(function(r){if(!view.isConnected)return;var all=r[0]||[];
+    if(fqs){var f=freq(all);if(f.length)f.forEach(function(s){fqg.appendChild(tile(s.url,s.titles,false,function(){var hid=(LV.S.ntHide||[]).slice();if(hid.indexOf(s.host)<0)hid.push(s.host);LV.S.ntHide=hid.slice(-200);LV.save();draw();}));});
+      else fqs.appendChild(h("p.nt-none",{text:W("noFreq")}));}
+    if(pv){var since=Date.now()-30*864e5,sites={},pages=0;all.forEach(function(e){if(e.kind==="page"&&e.at>=since&&e.url){pages++;sites[LV.host(e.url)]=1;}});
+      var signed=!!(window.__cvLock&&window.__cvLock.sealed&&window.__cvLock.sealed());
+      var card=function(n,t,s){return h("div.nt-pc",null,[h("b",{text:String(n)}),h("span",{text:t}),s?h("small",{text:s}):null]);};
+      var plat=X.platform==="darwin"?T("WebKit’s protection: cookies from one site cannot follow you onto another.","La protection de WebKit : les cookies d’un site ne vous suivent pas sur un autre.","Pwoteksyon WebKit: bonbon yon sit pa ka swiv ou sou yon lòt."):T("Strict tracking prevention, as Edge has it, in every tab.","La prévention stricte du pistage, comme dans Edge, dans chaque onglet.","Prevansyon swivi strik, jan Edge genyen l, nan chak onglè.");
+      pg.appendChild(card(cut30(),T("tracking marks cut from addresses Clavis opened","marques de pistage retirées des adresses ouvertes par Clavis","mak swivi yo retire nan adrès Clavis louvri"),T("Last 30 days","30 derniers jours","30 dènye jou yo")));
+      pg.appendChild(card(Object.keys(sites).length,T("sites visited, kept only here","sites visités, gardés seulement ici","sit vizite, kenbe sèlman isit la"),pages+" "+(pages===1?T("page","page","paj"):T("pages","pages","paj"))));
+      pg.appendChild(h("div.nt-pc.wide",null,[h("b.shield",{"aria-hidden":"true",html:'<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-3 7.9-7 9.5-4-1.6-7-5.1-7-9.5V6z"/></svg>'}),
+        h("span",{text:plat}),h("small",{text:signed?T("Your History and favourites are sealed with your library.","Votre historique et vos favoris sont scellés avec votre bibliothèque.","Istwa ak favori ou yo sele ak bibliyotèk ou."):T("Your History and favourites stay on this device.","Votre historique et vos favoris restent sur cet appareil.","Istwa ak favori ou yo rete sou aparèy sa a.")})]));}
+    view.scrollTop=y;});}
+function customise(anchor){var items=[["fav",W("favs")],["freq",W("freq")],["read",W("read")],["priv",W("priv")],["closed",W("closed")]];
+  var box=h("div.cv-tabmenu.nt-cust",{role:"dialog","aria-label":W("custom")});
+  items.forEach(function(it){var c=h("input",{type:"checkbox"});c.checked=shows(it[0]);c.addEventListener("change",function(){var s=Object.assign({},LV.S.ntShow||{});s[it[0]]=c.checked;LV.S.ntShow=s;LV.save();draw();});
+    box.appendChild(h("label.nt-ck",null,[c,h("span",{text:it[1]})]));});
+  var fb=h("input",{type:"checkbox"});fb.checked=LV.S.favBar!==false;fb.addEventListener("change",function(){LV.S.favBar=fb.checked;LV.save();document.body.classList.toggle("cv-favbar-on",fb.checked);if(X.favBar)X.favBar();});
+  box.appendChild(h("hr.cv-tm-sep"));box.appendChild(h("label.nt-ck",null,[fb,h("span",{text:T("The favourites bar under the address","La barre des favoris sous l’adresse","Ba favori yo anba adrès la")})]));
+  document.body.appendChild(box);var r=anchor.getBoundingClientRect(),b=box.getBoundingClientRect();box.style.left=Math.max(6,Math.min(r.right-b.width,innerWidth-b.width-6))+"px";box.style.top=Math.round(r.bottom+6)+"px";
+  setTimeout(function(){function out(e){if(!box.contains(e.target)&&e.target!==anchor){box.remove();document.removeEventListener("pointerdown",out,true);}}document.addEventListener("pointerdown",out,true);},0);}
+X.focusNew=function(){if(X.focusAddr)X.focusAddr();};
+LV.on("history",function(){if(X.isNew&&X.isNew())X.drawNew();});
+LV.on("later",function(){if(X.isNew&&X.isNew())X.drawNew();});
+LV.on("settings",function(k){if((k==="lang"||k==="dress")&&X.isNew&&X.isNew())X.drawNew();});
+
+/* ---------- Clear browsing data ---------- */
+X.clearSheet=function(){var inApp=X.able(),range="hour";
+  var c=function(id,on,label,sub){var i=h("input",{type:"checkbox",id:id});i.checked=on;return h("label.cb-row",{"for":id},[i,h("span",null,[h("b",{text:label}),sub?h("small",{text:sub}):null])]);};
+  var hist=c("cb-hist",true,T("The History: searches and pages","L’historique : recherches et pages","Istwa a: rechèch ak paj"),T("From the time you choose below.","Depuis le moment choisi ci-dessous.","Depi lè ou chwazi anba a."));
+  var seg=UI.seg([["hour",T("The last hour","La dernière heure","Dènye inè a")],["day",T("Today","Aujourd’hui","Jodi a")],["week",T("The last 7 days","Les 7 derniers jours","7 dènye jou yo")],["all",T("Everything","Tout","Tout")]],range,function(v){range=v;},T("From when","Depuis quand","Depi kilè"));
+  var ck=inApp?c("cb-cookies",false,T("Cookies and site data","Cookies et données des sites","Bonbon ak done sit yo"),T("Every site you have visited. You will be signed out of most of them.","Tous les sites visités. Vous serez déconnecté de la plupart.","Tout sit ou te vizite. Y ap dekonekte w nan pifò ladan yo.")):null;
+  var ca=inApp?c("cb-cache",true,T("Cached pictures and files","Images et fichiers en cache","Foto ak fichye nan kach"),T("Pages may take a moment longer the first time.","Les pages peuvent mettre un peu plus de temps la première fois.","Paj yo ka pran yon ti tan anplis premye fwa a.")):null;
+  var note=h("p.small",{text:T("Your library, your notes, your thoughts and your settings are never touched.","Votre bibliothèque, vos notes, vos pensées et vos réglages ne sont jamais touchés.","Bibliyotèk ou, nòt ou, panse ou ak paramèt ou pa janm touche.")});
+  var s=UI.sheet({title:T("Clear browsing data","Effacer les données de navigation","Efase done navigasyon yo"),cls:"cv-clear-sheet",
+    body:[hist,h("div.cb-range",null,seg),ck,ca,note],
+    foot:[UI.key(T("Cancel","Annuler","Anile"),function(){s.close();},"small ghost"),
+      UI.key(T("Clear","Effacer","Efase"),function(){var hk=document.getElementById("cb-hist").checked,kk=ck&&document.getElementById("cb-cookies").checked,cc=ca&&document.getElementById("cb-cache").checked;
+        var since=range==="all"?0:Date.now()-(range==="hour"?36e5:range==="day"?864e5:7*864e5);if(range==="day"){var d=new Date();d.setHours(0,0,0,0);since=d.getTime();}
+        var jobs=[];
+        if(hk&&LV.hist){if(!since)jobs.push(LV.hist.clear());else jobs.push(LV.hist.all().then(function(a){return Promise.all((a||[]).filter(function(e){return e.at>=since;}).map(function(e){return LV.db.del("history",e.id);}));}).then(function(){LV.emit("history");}));
+          if(!since&&FAV){FAV={};favDirty=true;saveFav();}}
+        if(kk||cc)jobs.push(X.clearSite({cookies:!!kk,cache:!!cc}));
+        Promise.all(jobs).then(function(){s.close();LV.toast(T("Cleared.","Effacé.","Efase."));if(X.isNew&&X.isNew())X.drawNew();if(LV.route().path==="history"&&UI.render)UI.render();},
+          function(){s.close();LV.toast(T("Not everything could be cleared.","Tout n’a pas pu être effacé.","Pa t ka efase tout bagay."));});},"small gold",{id:"cb-go"})]});};
+})();

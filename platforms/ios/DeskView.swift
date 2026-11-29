@@ -9,7 +9,9 @@ import WebKit
    iPad apps give it:
    - alert, confirm and prompt (a web view on iOS shows none of them unless the
      app does, and confirm() would always answer "Cancel");
-   - links to other sites open in Safari, never inside the app;
+   - links to other sites open in Clavis's own browser (build 139, her words: "I want Clavis to have its
+     own browser ... I don't like being redirected to safari"), BrowserViewController below, or in Safari
+     when Display's "Pages you open" says so;
    - saving a file opens the share sheet (Save to Files, AirDrop, Print);
    - the microphone for the app's own page only;
    - if iOS ends the page's process to free memory, the page comes back;
@@ -30,6 +32,9 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
     private var lightTop = true
     private var pageTestSent = false
     private var downloadTargets: [ObjectIdentifier: URL] = [:]
+    /// build 139: Display's "Pages you open", and the page's language for the browser's words
+    private var pagesInside = true
+    private var pageLang = "en"
 
     override func loadView() {
         let config = WKWebViewConfiguration()
@@ -41,6 +46,7 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
         scripts.add(self, name: "pySaveFile")
         scripts.add(self, name: "shellEdge")
         scripts.add(self, name: "shellLog")
+        scripts.add(self, name: "shellBrowse")
         // 9s58: the clipboard for the page's own menu, with a reply (ShellClipboard, below)
         scripts.addScriptMessageHandler(ShellClipboard(), contentWorld: .page, name: "shellClipboard")
         scripts.addUserScript(WKUserScript(source: DeskViewController.bridge,
@@ -113,7 +119,16 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
           return true;
         } catch (e) { return false; }
       };
-      window.CarpeNative = { saveFile: send };
+      var browse = function (u, lang) {
+        try {
+          window.webkit.messageHandlers.shellBrowse.postMessage({ url: String(u || ''), lang: String(lang || 'en') });
+          return true;
+        } catch (e) { return false; }
+      };
+      var pages = function (mode) {
+        try { window.webkit.messageHandlers.shellBrowse.postMessage({ pages: String(mode || 'clavis') }); } catch (e) {}
+      };
+      window.CarpeNative = { saveFile: send, browse: browse, pages: pages };
       window.InkwellNative = window.InkwellNative || { saveFile: send };
       window.pywebview = window.pywebview || {};
       window.pywebview.api = window.pywebview.api || {};
@@ -209,6 +224,14 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
             if let css = message.body as? String { applyEdge(css) }
         case "shellLog":
             if let text = message.body as? String { print(text) }
+        case "shellBrowse":
+            guard let body = message.body as? [String: Any] else { return }
+            if let mode = body["pages"] as? String { pagesInside = mode != "outside" }
+            if let lang = body["lang"] as? String, ["en", "fr", "ht"].contains(lang) { pageLang = lang }
+            if let text = body["url"] as? String, let url = URL(string: text),
+               let scheme = url.scheme?.lowercased(), ["http", "https"].contains(scheme) {
+                openPage(url)
+            }
         default:
             break
         }
@@ -261,8 +284,13 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
             return
         }
         let mainFrame = navigationAction.targetFrame?.isMainFrame ?? true
-        if mainFrame && ["http", "https", "mailto", "tel"].contains(scheme) {
-            UIApplication.shared.open(url)   // other sites open in Safari, never inside the app
+        if mainFrame && ["http", "https"].contains(scheme) {
+            openPage(url)   // build 139: other sites open in Clavis's own browser (or Safari, if Display says so)
+            decisionHandler(.cancel)
+            return
+        }
+        if mainFrame && ["mailto", "tel"].contains(scheme) {
+            UIApplication.shared.open(url)
             decisionHandler(.cancel)
             return
         }
@@ -300,13 +328,28 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
         showMessage("The file could not be saved: \(error.localizedDescription)")
     }
 
-    /// A link that asks for a new window opens in Safari instead.
+    /// A link that asks for a new window opens in Clavis's own browser (build 139), or Safari if Display says so.
     func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
                  for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
         if let url = navigationAction.request.url, let scheme = url.scheme?.lowercased(), ["http", "https"].contains(scheme) {
-            UIApplication.shared.open(url)
+            openPage(url)
         }
         return nil
+    }
+
+    /// build 139: a page opens in Clavis's own browser; one browser at a time takes each new page
+    private func openPage(_ url: URL) {
+        guard pagesInside else {
+            UIApplication.shared.open(url)
+            return
+        }
+        if let open = topController() as? BrowserViewController {
+            open.load(url)
+            return
+        }
+        let browser = BrowserViewController(url: url, lang: pageLang)
+        browser.modalPresentationStyle = .fullScreen
+        topController().present(browser, animated: true)
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
@@ -360,6 +403,213 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
             completionHandler(alert.textFields?.first?.text)
         })
         topController().present(alert, animated: true)
+    }
+}
+
+/* --------------------------------------------------- Clavis's own browser */
+
+/* Build 139, her words (28 November 2026): "I want Clavis to have its own browser, please build one for
+   the app. I don't like being redirected to safari to view the results of my searches."
+   A page from Clavis opens here, over the app: Clavis's own toolbar (Done, back, forward, reload, the
+   page's title, Share, Safari), a fine Wisteria line that fills as the page loads, and the web view with
+   the swipe back and forward. The page is given nothing of the app: its own web view, no bridge, no
+   files, no clipboard. Links stay here; mail and telephone go to their apps. */
+final class BrowserViewController: UIViewController, WKNavigationDelegate, WKUIDelegate {
+
+    private let start: URL
+    private let lang: String
+    private var webView: WKWebView!
+    private let titleLabel = UILabel()
+    private let progress = UIProgressView(progressViewStyle: .bar)
+    private var backButton: UIButton!
+    private var forwardButton: UIButton!
+    private var shareButton: UIButton!
+    private var watching: [NSKeyValueObservation] = []
+
+    private static let wisteria = UIColor(red: 0x61 / 255.0, green: 0x38 / 255.0, blue: 0x6a / 255.0, alpha: 1)
+    private static let lilac = UIColor(red: 0xd4 / 255.0, green: 0xbd / 255.0, blue: 0xe2 / 255.0, alpha: 1)
+    private static let paper = UIColor(red: 0xfb / 255.0, green: 0xfa / 255.0, blue: 0xf5 / 255.0, alpha: 1)
+    private static let aubergine = UIColor(red: 0x1f / 255.0, green: 0x18 / 255.0, blue: 0x25 / 255.0, alpha: 1)
+    private static let ink = UIColor { $0.userInterfaceStyle == .dark ? BrowserViewController.lilac : BrowserViewController.wisteria }
+    private static let face = UIColor { $0.userInterfaceStyle == .dark ? BrowserViewController.aubergine : BrowserViewController.paper }
+    private static let rule = UIColor { $0.userInterfaceStyle == .dark
+        ? UIColor(red: 0x3a / 255.0, green: 0x2f / 255.0, blue: 0x42 / 255.0, alpha: 1)
+        : UIColor(red: 0xe6 / 255.0, green: 0xdd / 255.0, blue: 0xe7 / 255.0, alpha: 1) }
+
+    init(url: URL, lang: String) {
+        self.start = url
+        self.lang = lang
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    required init?(coder: NSCoder) { fatalError("not used") }
+
+    private func words(_ en: String, _ fr: String, _ ht: String) -> String {
+        return lang == "fr" ? fr : (lang == "ht" ? ht : en)
+    }
+
+    func load(_ url: URL) {
+        if webView == nil { loadViewIfNeeded() }
+        webView.load(URLRequest(url: url))
+    }
+
+    private func key(_ symbol: String, _ label: String, _ action: Selector) -> UIButton {
+        let b = UIButton(type: .system)
+        let config = UIImage.SymbolConfiguration(pointSize: 18, weight: .medium)
+        b.setImage(UIImage(systemName: symbol, withConfiguration: config), for: .normal)
+        b.tintColor = BrowserViewController.ink
+        b.accessibilityLabel = label
+        b.addTarget(self, action: action, for: .touchUpInside)
+        b.translatesAutoresizingMaskIntoConstraints = false
+        b.widthAnchor.constraint(equalToConstant: 44).isActive = true
+        b.heightAnchor.constraint(equalToConstant: 44).isActive = true
+        return b
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = BrowserViewController.face
+
+        let config = WKWebViewConfiguration()
+        config.websiteDataStore = .default()
+        config.allowsInlineMediaPlayback = true
+        webView = WKWebView(frame: .zero, configuration: config)
+        webView.navigationDelegate = self
+        webView.uiDelegate = self
+        webView.allowsBackForwardNavigationGestures = true
+        webView.translatesAutoresizingMaskIntoConstraints = false
+
+        let done = key("xmark", words("Done", "Terminé", "Fini"), #selector(closeTapped))
+        backButton = key("chevron.left", words("Back", "Retour", "Retou"), #selector(backTapped))
+        forwardButton = key("chevron.right", words("Forward", "Avancer", "Avanse"), #selector(forwardTapped))
+        let reload = key("arrow.clockwise", words("Reload", "Actualiser", "Rechaje"), #selector(reloadTapped))
+        shareButton = key("square.and.arrow.up", words("Share", "Partager", "Pataje"), #selector(shareTapped))
+        let safari = key("safari", words("Open in Safari", "Ouvrir dans Safari", "Louvri l nan Safari"), #selector(safariTapped))
+
+        titleLabel.font = UIFont(name: "Georgia", size: 16) ?? UIFont.systemFont(ofSize: 16)
+        titleLabel.textColor = BrowserViewController.ink
+        titleLabel.textAlignment = .center
+        titleLabel.lineBreakMode = .byTruncatingTail
+        titleLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+
+        let bar = UIStackView(arrangedSubviews: [done, backButton, forwardButton, reload, titleLabel, shareButton, safari])
+        bar.axis = .horizontal
+        bar.alignment = .center
+        bar.spacing = 2
+        bar.translatesAutoresizingMaskIntoConstraints = false
+
+        let line = UIView()
+        line.backgroundColor = BrowserViewController.rule
+        line.translatesAutoresizingMaskIntoConstraints = false
+        progress.progressTintColor = BrowserViewController.ink
+        progress.trackTintColor = .clear
+        progress.translatesAutoresizingMaskIntoConstraints = false
+
+        view.addSubview(bar)
+        view.addSubview(line)
+        view.addSubview(webView)
+        view.addSubview(progress)
+        let guide = view.safeAreaLayoutGuide
+        NSLayoutConstraint.activate([
+            bar.topAnchor.constraint(equalTo: guide.topAnchor),
+            bar.leadingAnchor.constraint(equalTo: guide.leadingAnchor, constant: 6),
+            bar.trailingAnchor.constraint(equalTo: guide.trailingAnchor, constant: -6),
+            bar.heightAnchor.constraint(equalToConstant: 48),
+            line.topAnchor.constraint(equalTo: bar.bottomAnchor),
+            line.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            line.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            line.heightAnchor.constraint(equalToConstant: 1 / UIScreen.main.scale),
+            progress.topAnchor.constraint(equalTo: line.bottomAnchor),
+            progress.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            progress.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            webView.topAnchor.constraint(equalTo: line.bottomAnchor),
+            webView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            webView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            webView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+        ])
+
+        watching = [
+            webView.observe(\.canGoBack, options: [.initial, .new]) { [weak self] _, _ in self?.paintBar() },
+            webView.observe(\.canGoForward, options: [.initial, .new]) { [weak self] _, _ in self?.paintBar() },
+            webView.observe(\.title, options: [.initial, .new]) { [weak self] _, _ in self?.paintBar() },
+            webView.observe(\.url, options: [.new]) { [weak self] _, _ in self?.paintBar() },
+            webView.observe(\.estimatedProgress, options: [.new]) { [weak self] web, _ in
+                guard let self = self else { return }
+                let p = Float(web.estimatedProgress)
+                self.progress.setProgress(p, animated: true)
+                self.progress.isHidden = p >= 1
+            }
+        ]
+        webView.load(URLRequest(url: start))
+    }
+
+    private func paintBar() {
+        guard let web = webView else { return }
+        backButton.isEnabled = web.canGoBack
+        forwardButton.isEnabled = web.canGoForward
+        let t = (web.title ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        titleLabel.text = t.isEmpty ? (web.url?.host ?? "") : t
+    }
+
+    @objc private func closeTapped() { dismiss(animated: true) }
+    @objc private func backTapped() { webView.goBack() }
+    @objc private func forwardTapped() { webView.goForward() }
+    @objc private func reloadTapped() { webView.reload() }
+
+    @objc private func shareTapped() {
+        guard let url = webView.url else { return }
+        let sheet = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+        if let pop = sheet.popoverPresentationController {
+            pop.sourceView = shareButton
+            pop.sourceRect = shareButton.bounds
+        }
+        present(sheet, animated: true)
+    }
+
+    @objc private func safariTapped() {
+        if let url = webView.url { UIApplication.shared.open(url) }
+    }
+
+    /* links stay here; mail, telephone and app links go to their own apps */
+    func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
+                 decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        guard let url = navigationAction.request.url, let scheme = url.scheme?.lowercased() else {
+            decisionHandler(.allow)
+            return
+        }
+        if ["http", "https", "about", "data", "blob"].contains(scheme) {
+            decisionHandler(.allow)
+            return
+        }
+        UIApplication.shared.open(url)
+        decisionHandler(.cancel)
+    }
+
+    /* a link that asks for a new window opens here */
+    func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+                 for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+        if navigationAction.targetFrame == nil { webView.load(navigationAction.request) }
+        return nil
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String,
+                 initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping () -> Void) {
+        let alert = UIAlertController(title: webView.url?.host, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler() })
+        present(alert, animated: true)
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String,
+                 initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
+        let alert = UIAlertController(title: webView.url?.host, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: words("Cancel", "Annuler", "Anile"), style: .cancel) { _ in completionHandler(false) })
+        alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler(true) })
+        present(alert, animated: true)
+    }
+
+    /// If iOS ends the page's process to free memory, load the page again.
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        webView.reload()
     }
 }
 

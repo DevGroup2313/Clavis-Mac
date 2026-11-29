@@ -144,8 +144,20 @@ A.spell=function(q){if(LV.lang()!=="en"&&LV.wikiLang()!=="en")return Promise.res
     return changed?out:null;}).catch(function(){return null;});};
 
 /* which answer, if any, this query asks for (the dictionary only when asked, or for one plain word) */
+/* build 144: an expression worked out as it stands, for the calculator's keys (src/facts.js), and the number as Clavis writes it */
+A.eval=function(s){var tk=tokens(String(s||"").replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-"));if(!tk||!tk.length)return null;try{var v=parse(tk);return isFinite(v)?v:null;}catch(e){return null;}};
+A.fmt=function(v){return fmt(v);};
+/* build 143: a function of x, for the graphs (src/facts.js): the calculator's own parser, with x standing for a number */
+A.fn=function(expr){var tk=tokens(String(expr||"").toLowerCase());if(!tk||!tk.length||!tk.some(function(t){return t.t==="?"&&t.v==="x";}))return null;
+  if(tk.some(function(t){return t.t==="?"&&t.v!=="x";}))return null;
+  var f=function(x){try{return parse(tk.map(function(t){return t.t==="?"?{t:"n",v:x}:t;}));}catch(e){return NaN;}};
+  return [0.37,1.3,-2.1,4.4,-5.7].some(function(x){return isFinite(f(x));})?f:null;};
 A.detect=function(q,tab){var s=String(q||"").trim();if(!s)return Promise.resolve(null);
   var r=A.convert(s)||A.dates(s)||A.calc(s);if(r)return Promise.resolve(r);
+  /* build 143: money, the time anywhere, the sun and the moon, holidays, chance, colours, timers and graphs (src/facts.js) */
+  var fa=tab!=="dictionary"&&LV.facts&&LV.facts.ask(s);if(fa)return Promise.resolve({kind:"fact",f:fa});
+  /* build 142: "translate house into French", "maison en anglais", "kijan yo di kay an angle": Interpres answers (src/interpres.js) */
+  if(LV.interpres&&tab!=="dictionary"&&LV.interpres.ask(s))return LV.interpres.answer(s);
   var asks=/^(define|definition of|meaning of|définir|définition de|sens de)\s+/i.test(s)||/^what does .+ mean\??$/i.test(s);
   if(asks||tab==="dictionary")return A.define(s).catch(function(){return null;});
   return Promise.resolve(null);};
