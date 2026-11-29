@@ -42,6 +42,9 @@ const LOOK = (sel) => { const c = document.querySelector(sel); if (!c || !c.widt
   await p.evaluate(() => LV.ui.settings()); await p.waitForTimeout(500); await p.fill('.findset', 'gold'); await p.waitForTimeout(400);
   const seg = await p.evaluate(() => [...document.querySelectorAll('.seg')].map(s => s.textContent).filter(t => /Polished/.test(t) && /Satin gilt/.test(t)).length);
   ok(seg === 1, 'Display offers Gold: Polished or Satin gilt');
+  await p.fill('.findset', 'logo'); await p.waitForTimeout(400);
+  const logoText = await p.evaluate(() => document.querySelector('.sheet').textContent);
+  ok(!/Catalogue cabinet|Meuble à fiches|Kabinè katalòg/.test(logoText) && /Polished/.test(logoText), 'build 154: no second logo is offered, the astrolabe alone (its gold still a choice)');
   await p.keyboard.press('Escape'); await p.waitForTimeout(300);
   await p.evaluate(() => LV.set('gold', 'satin')); await p.waitForTimeout(500);
   const sat = await p.evaluate(LOOK, '#bar-seal canvas.ax-base');

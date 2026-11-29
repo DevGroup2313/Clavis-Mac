@@ -1063,7 +1063,7 @@ html[data-motion="still"] .drawer,html[data-depth="flat"] .drawer{transform:none
 html[data-dress="night"] .rhead .qbox{box-shadow:0 3px 0 #030304,0 3px 0 1px var(--n-rim2,rgba(227,189,105,.14)),0 10px 24px -14px rgba(0,0,0,.8)}
 html[data-dress="night"] .rhead .qbox:hover{box-shadow:0 5px 0 #030304,0 5px 0 1px var(--n-rim2,rgba(227,189,105,.14)),0 14px 28px -14px rgba(0,0,0,.85)}
 
-/* ============ build 110: Clavis's logo, the astrolabe, and its second choice, the catalogue cabinet (src/seal_options.js) ============ */
+/* ============ build 110: Clavis's logo, the astrolabe (src/seal_options.js; build 154: the astrolabe alone) ============ */
 .seal3d.sopt{--sb1:#5d5d69;--sb2:#2b2b33;--sb3:#0d0d10;--sf1:#fffdf8;--sf2:#f7f1e4;--sf3:#e8dec8;--sink:#1d1d23;--sdate:#8a6424;--sstar:#26262e}
 html[data-dress="night"] .seal3d.sopt{--sb1:#6a6a76;--sb2:#2c2c35;--sb3:#08080a;--sf1:#2c2c33;--sf2:#1f1f25;--sf3:#141418;--sink:#ecc977;--sdate:#d9b25e;--sstar:#fbe9b6}
 .seal3d .so-l{position:absolute;inset:0;display:block;pointer-events:none;transform:translateZ(calc(var(--z) * 1px * var(--dz,1)))}
@@ -1084,9 +1084,6 @@ html[data-motion="calm"] .seal3d.sopt-instrument .so-rete{animation:soRete 200s 
 @keyframes soSway{0%,100%{rotate:-3.2deg}50%{rotate:3.2deg}}
 @keyframes soSwayCalm{0%,100%{rotate:-1.6deg}50%{rotate:1.6deg}}
 @keyframes soRete{to{rotate:360deg}}
-/* the catalogue: its middle drawer breathes out a little and back, as a drawer left ajar settles */
-html[data-motion="full"] .seal3d.sopt-cabinet .so-drawer{animation:soAjar 5.6s ease-in-out infinite}
-@keyframes soAjar{0%,100%{translate:0 0}50%{translate:0 1.4%}}
 
 /* objects, not plates: no round cast shadow and no round ripple under them */
 .seal3d.sopt-free .s3-cast,.seal3d.sopt-free .s3-stamp{display:none}
@@ -1588,7 +1585,7 @@ html[data-depth="flat"][data-tint-night="aubergine"] .key.primary,html[data-dept
 /* the sway and the tilt still turn it in depth (the perspective reaches the swaying layer); everything inside that layer is one flat drawing */
 .seal3d.sopt .s3-idle,.seal3d.sopt .s3-ring,.seal3d.sopt .s3-turn,.seal3d.sopt .s3-heart{transform-style:flat}
 .seal3d.sopt .so-l svg{filter:none !important}
-.seal3d.sopt .so-rete,.seal3d.sopt .so-rule,.seal3d.sopt .so-key,.seal3d.sopt .so-lens,.seal3d.sopt .so-drawer,.seal3d.sopt .so-pin,.seal3d.sopt .so-plate{animation:none !important}
+.seal3d.sopt .so-rete,.seal3d.sopt .so-rule,.seal3d.sopt .so-key,.seal3d.sopt .so-lens,.seal3d.sopt .so-pin,.seal3d.sopt .so-plate{animation:none !important}
 /* The family's sway turned the logo in depth through a perspective set on the button, and the browser then drew the turning logo at half
    the screen's sharpness and stretched it (the blur she saw). The sway and the pointer's tilt now carry their own perspective, the same
    depth as before (four times the logo's size), so the turning logo is drawn at the screen's full sharpness. */

@@ -1051,14 +1051,23 @@ STATE
   KNOWN FLAKY (older than 153): t_gap's "related searches at the foot of the first page" fails in about one run in three, on build
   152's page as on 153's (19/19 otherwise). Related searches are drawn from the encyclopaedia's answers present when the first page is
   drawn; when they come after it, the block never appears. To do: draw it when they come late.
+- Build 154 (29 November): the astrolabe alone. My words: "Please remove the catalogue cabinet as the second logo option, I am fully
+  committed to the astrolabe design for the logo and do not need the second option. Then continue working on my Ingenium and Phaistos
+  requests."
+  - src/seal_options.js keeps the astrolabe only (OPTS.cabinet, its drawing, drawers and cards are gone; LV.sealOptOrder is
+    ["instrument"]); src/seal3d.js dresses every seal as the astrolabe, whatever an earlier build kept as the choice (the cabinet or
+    the coin); Display, Look no longer offers a logo, and Gold (Polished or Satin gilt) stays; the cabinet's style rules are gone.
+  Tests: t_seal153 24/24 (new: no second logo offered), t_smoke 191/191 (new: the astrolabe alone, even where the cabinet was once
+  chosen), t_tabs 48/48, t_browser152 10/10, t_nav 13/13, t_menu 22/22, t_status 54/54, t_lock 42/42, t_lang all, t_auto 15/15,
+  t_studio 99/99, t_desk 29/29, on this very page (fingerprint f6a89074b1).
 - STOPPED BY ME (28 November), my words: "Stop this, looks absolutely horrible." This was a preview only (never built or pushed): Carpe
   Diem's Author Studio restyled toward Clavis's studio (a nib mark, a flat rail with line icons, capsule keys, an eyebrow over a serif
   title, white step cards). Do not take up the Author Studios' makeover for Carpe Diem or Ingenium again, in this design or another,
   until I ask; Carpe Diem's and Ingenium's studios stay exactly as they are.
 - MY REQUESTS OF 26 NOVEMBER STILL TO DO (in this order unless I say otherwise):
   1. DONE in build 122: Day Wisteria (its own shade, on a warm, bright white), Night Aubergine.
-  2. The catalogue backup logo: put back the ORIGINAL "Option C - The Catalogue" I approved (the first round, drawn on the family's
-     coin plate), not the catalogue cabinet ("primitive", "childish"). Its drawing is in no repository: ask me for a picture of it.
+  2. DROPPED BY ME (29 November): the catalogue backup logo. My words: "Please remove the catalogue cabinet as the second logo option, I
+     am fully committed to the astrolabe design for the logo and do not need the second option." Build 154 removed it; no second logo.
   3. DONE in build 124 (see its note). Ingenium's sign-in and sign-out, in full parity (modules/r197.js: AES-GCM under a random data key wrapped by the password and a
      ten-word recovery phrase; a login page; an unlocked guest page when no profile exists), on the device and the website; the
      "Online" key opens Ingenium's Status panel (connection, sign-in, encryption, recovery).

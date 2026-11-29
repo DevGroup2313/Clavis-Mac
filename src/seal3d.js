@@ -103,7 +103,9 @@ UI.seal=function(cls){cls=cls||"seal-mini";
   w.appendChild(h("span.s3-glow",{"aria-hidden":"true"}));w.appendChild(h("span.s3-fx",null,tilt));w.appendChild(h("span.s3-stamp",{"aria-hidden":"true"}));
   /* build 110 preview: the seal can wear one of the options in src/seal_options.js, chosen in Display (build 126: drawn before it is
      shown, so the pictures it replaces are never waited for) */
-  if(LV.S.seal&&LV.S.seal!=="coin"&&LV.dressSeal)LV.dressSeal(w,LV.S.seal);
+  /* build 154, her words (29 November 2026): "I am fully committed to the astrolabe design for the logo": the astrolabe alone, whatever an
+     earlier build kept as the choice */
+  if(LV.dressSeal)LV.dressSeal(w,"instrument");
   whole(w);
   /* the tilt follows the pointer anywhere over the card or page the seal stands on, never more than 12 degrees */
   var raf=0,tx=0,ty=0;

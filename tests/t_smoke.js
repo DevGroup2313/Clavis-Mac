@@ -112,8 +112,11 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
       if (w.__rule == null) return false; const d = Math.abs((((w.__rule - a) % 360) + 540) % 360 - 180); return d < 1 && (w.__axKey || '').split(':')[4] === String(w.__rule) ? d + 1 : false; }, null, { timeout: 6000 }).then(() => true, () => false);
     ok(hour, 'pressed, the key laid across the astrolabe sweeps round and rests on the present hour');
     if (await p.$('#door')) { await p.keyboard.press('Escape'); await p.waitForTimeout(250); }
+    /* build 154, her words (29 November 2026): "Please remove the catalogue cabinet as the second logo option": the astrolabe alone, even
+       where an earlier build kept the cabinet as the choice */
     await p.evaluate(() => { LV.set('seal', 'cabinet'); LV.ui.bar(); });
-    ok(await p.$eval('#bar-seal', e => e.classList.contains('sopt-cabinet') && !!e.querySelector('.cb-d')), 'Display can wear the catalogue cabinet instead');
+    ok(await p.$eval('#bar-seal', e => e.classList.contains('sopt-instrument') && !e.classList.contains('sopt-cabinet') && !e.querySelector('.cb-d')) &&
+       await p.evaluate(() => !LV.sealOpts.cabinet && LV.sealOptOrder.join() === 'instrument'), 'the astrolabe alone, even where the catalogue cabinet was once chosen');
     await p.evaluate(() => { LV.set('seal', 'instrument'); LV.ui.bar(); });
   });
 
