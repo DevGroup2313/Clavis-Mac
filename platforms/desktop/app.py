@@ -675,24 +675,52 @@ def system_dark():
 WEB_GET_MAX = 3 * 1024 * 1024
 
 
-def _ssl_context():
-    """Certificates for https: certifi's when the app carries it, else the Mac's own list (/etc/ssl/cert.pem), else Python's default (the
-    Windows store)."""
+_SSL_CONTEXTS = []
+
+
+def _ssl_contexts():
+    """The ways to check a site's certificate, best first, as (kind, context). build 153: GitHub's Mac found that the app as packaged could
+    not check any site's certificate ("unable to get local issuer certificate"), so no site's logo could be had on a Mac, which is why her
+    tabs showed letters. First the computer's own trust, as Safari and Edge check a site (truststore: the Mac's keychain, Windows's store);
+    then certifi's list, then the Mac's own file, then Python's default. Each is made once."""
     import ssl
+    if _SSL_CONTEXTS:
+        return _SSL_CONTEXTS
+    out = []
+    try:
+        import truststore
+        out.append(("system", truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)))
+    except Exception:
+        pass
     files = []
     try:
         import certifi
-        files.append(certifi.where())
+        files.append(("certifi", certifi.where()))
     except Exception:
         pass
-    files += ["/etc/ssl/cert.pem", "/private/etc/ssl/cert.pem"]
-    for f in files:
-        if f and os.path.isfile(f):
+    files += [("mac file", "/etc/ssl/cert.pem"), ("mac file", "/private/etc/ssl/cert.pem")]
+    kinds = set()
+    for kind, f in files:
+        if kind not in kinds and f and os.path.isfile(f):
             try:
-                return ssl.create_default_context(cafile=f)
+                out.append((kind, ssl.create_default_context(cafile=f)))
+                kinds.add(kind)
             except Exception:
                 pass
-    return ssl.create_default_context()
+    out.append(("default", ssl.create_default_context()))
+    _SSL_CONTEXTS[:] = out
+    return _SSL_CONTEXTS
+
+
+def _ssl_context():
+    """The best way to check a site's certificate (_ssl_contexts)."""
+    return _ssl_contexts()[0][1]
+
+
+def _cert_refused(e):
+    """Whether a fetch failed because the site's certificate could not be checked (so another way of checking may be tried)."""
+    import ssl
+    return isinstance(e, ssl.SSLCertVerificationError) or isinstance(getattr(e, "reason", None), ssl.SSLCertVerificationError)
 
 
 def web_allowed(url):
@@ -1051,14 +1079,23 @@ def _icon_bytes(href):
                 if not _icon_safe(newurl):
                     return None
                 return urllib.request.HTTPRedirectHandler.redirect_request(self, req, fp, code, msg, headers, newurl)
-        try:
-            opener = urllib.request.build_opener(Redirect(), urllib.request.HTTPSHandler(context=_ssl_context()))
-            req = urllib.request.Request(href, headers={"User-Agent": "Mozilla/5.0 (Clavis)", "Accept": "image/*"})
-            with opener.open(req, timeout=6) as r:
-                data = r.read(ICON_MAX + 1)
-        except Exception as e:
-            _tab_note("a site's logo could not be fetched (%s)" % type(e).__name__)   # build 152: why, by kind only, never the site
-            return None
+        data = None
+        ways = _ssl_contexts() if href[:8].lower() == "https://" else [("plain", None)]
+        for n, (kind, ctx) in enumerate(ways):
+            try:
+                handlers = [Redirect()] + ([urllib.request.HTTPSHandler(context=ctx)] if ctx is not None else [])
+                opener = urllib.request.build_opener(*handlers)
+                req = urllib.request.Request(href, headers={"User-Agent": "Mozilla/5.0 (Clavis)", "Accept": "image/*"})
+                with opener.open(req, timeout=6) as r:
+                    data = r.read(ICON_MAX + 1)
+                if n:
+                    _tab_note("a site's certificate was checked by the %s way" % kind)   # build 153: by kind only, never the site
+                break
+            except Exception as e:
+                if _cert_refused(e) and n + 1 < len(ways):
+                    continue                    # build 153: the certificate could not be checked this way: the next way
+                _tab_note("a site's logo could not be fetched (%s%s)" % (type(e).__name__, ", its certificate unchecked" if _cert_refused(e) else ""))
+                return None
     if not data or len(data) > ICON_MAX:
         return None
     mime = _sniff_image(data)
@@ -1094,12 +1131,17 @@ def fetch_icon(candidates, page_url):
     import base64
     import re
     from urllib.parse import urlsplit
+    import hashlib
     try:
         origin = "{0.scheme}://{0.netloc}".format(urlsplit(page_url))
     except Exception:
         origin = ""
-    if origin in ICON_CACHE:
-        return ICON_CACHE[origin]
+    # build 153: kept by the site and the very logos its page names (two pages of one site may name different ones: GitHub's Mac and PC
+    # showed a page in its own Night given the logo of another page of the same address); a logo that could not be had is never kept
+    names = sorted("%s|%s" % (str(c.get("href") or ""), str(c.get("media") or "")) for c in (candidates or []) if isinstance(c, dict))
+    key = origin + "#" + hashlib.sha256("\n".join(names).encode("utf-8", "replace")).hexdigest()[:24] if origin else ""
+    if key and key in ICON_CACHE:
+        return ICON_CACHE[key]
 
     def score(c):
         s = str(c.get("sizes") or "").lower()
@@ -1150,8 +1192,8 @@ def fetch_icon(candidates, page_url):
             if night is not None:
                 data = night
         out["dark"] = addr(mime, data)
-    if origin:
-        ICON_CACHE[origin] = out
+    if key and (out["light"] or out["dark"]):
+        ICON_CACHE[key] = out
     if not (out["light"] or out["dark"]):
         _tab_note("a site named %d logo links and none could be had" % min(len(cands), 10))   # build 152: by count only, never the site
     return out
@@ -3233,6 +3275,13 @@ def tabs_test(window, api, folder):
         png = _png_of(16, 16, [bytes((200, 60, 40, 255)) * 16 for _ in range(16)])
         ico = struct.pack("<HHH", 0, 1, 1) + struct.pack("<BBBBHHII", 16, 16, 0, 0, 1, 32, len(png), 22) + png
         uri = "data:image/x-icon;base64," + base64.b64encode(ico).decode("ascii")
+        # build 153: the app itself fetches a site's logo over https (on GitHub's Mac it could not check any certificate before)
+        ways = [k for k, _ in _ssl_contexts()]
+        say("NOTE build 153: certificates are checked the %s way first (%s)" % (ways[0], ", ".join(ways)))
+        ICON_CACHE.clear()
+        wiki = fetch_icon([{"href": "https://www.wikipedia.org/static/favicon/wikipedia.ico"}], "https://www.wikipedia.org/")
+        ok(bool(wiki.get("light")), "build 153: the app itself fetches a site's logo over https, its certificate checked (%s)"
+           % ("had" if wiki.get("light") else "none"))
         drawn = js("(function(){var i=new Image();i.src=%s;window.__icoTry=i;return true;})()" % _json.dumps(uri))
         time.sleep(1.0)
         drawn = js("(window.__icoTry&&window.__icoTry.complete&&window.__icoTry.naturalWidth)||0")

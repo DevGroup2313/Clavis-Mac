@@ -1018,6 +1018,39 @@ STATE
   little bit like real jewerly instead of looking matte and flat", then "torn between" polished rich gold (2) and satin gilt (1). Next:
   build 153, a polished jewel finish (2's shine, 1's warm gold) with satin gilt as a second choice in Display, everywhere (bar, door,
   About, Display, icons), with the instrument's own motions.
+  GitHub on build 152: Mac 30/31 and Windows 28/29. The one check that failed on both (a page in its own Night wearing the day logo) was
+  the app's logo cache: it kept one answer per address, and the test's two pages share one, so the night page got the .ico page's logo.
+  The Mac's log also showed the real cause of her missing logos (fixed in 153): the packaged app could not check any site's certificate.
+- Build 153 (29 November): the astrolabe in polished gold, and a site's logo had on a Mac. Her words: "please apply my changes and push it
+  everywhere", then of the gold pictures "I approve of the previews, please commit and push it everywhere".
+  - THE LOGO is painted by src/astro3d.js (the r262 recipe: relief from the drawing's distance field, normals, a studio's reflection in
+    gold, painted shadows): "jewel" (polished rich gold, the default) and "satin" (satin gilt), Display, Look, Gold (setting gold:
+    "polished" or "satin"). src/seal_options.js OPTS.instrument.draw stands its parts as canvases in the family's button (src/seal3d.js):
+    ax-base; ax-rete-cast, ax-rete; ax-rule-cast, ax-rule; ax-pin-cast, ax-pin; ax-glint. The SVG drawing stays for a page that cannot
+    paint. Each part is painted at the screen's own sharpness, by Day and by Night, again where it comes to rest after it turns; the new
+    picture comes up through the old one (ax-ghost), so no shine jumps. Glint: the light swung across the gold (LV.astro.swung, 10
+    frames painted while the page is quiet), under the pointer and after a press, never at rest.
+  - MOTION: the family's sway (cvSwayM/H/B) and the pointer's tilt are kept (her build 118 words); under the pointer the parts also glide
+    a little by their depth (--px, --py). A press plays the instrument's own flourishes in the family's rhythm (swing, spin, quarter,
+    lift, pulse, the family's wobble; grand every seventh); never twirl, hop or beat, which would turn its light upside down or squash
+    it. The rule settles on the present hour (queued after any turn). Still: nothing moves.
+  - ICONS: tools/logo_art.js now paints art/logo (1024, 128, layers) with the app's own renderer in the polished gold; build.py and
+    make_apps.py make every device's icon from them.
+  - LOGOS ON A MAC: GitHub's Mac showed "CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate" for every logo the app
+    fetched, so on her Mac no site's logo could be had. The app now checks a certificate the computer's own way first (truststore: the
+    Mac's keychain, Windows's store), then certifi's list, the Mac's file and Python's default, trying the next way only when a
+    certificate could not be checked (never fetching unchecked); truststore and certifi are packed into the Mac and Windows apps. The
+    logo cache is keyed by the address and the logos its page names, and a logo that could not be had is never kept.
+  - GitHub's Mac and PC now fetch Wikipedia's logo with the app's own code over https, and say which way checked the certificate.
+  Tests: t_seal153 23/23 (new: painted gold, Night, Satin gilt, the glint, the flourishes, the hour, Still, the icons), t_icons153.py
+  12/12 (new: the ways of checking a certificate, the next way only on a certificate, the cache), t_smoke 191/191 (the logo checks now
+  read the painted parts), t_browser152 10/10, t_browser150 26/26, t_browser148 60/60, t_pages151 10/10, t_tabs 48/48, t_browse 39/39,
+  t_browser 38/38, t_schedae 25/25, t_nav 13/13, t_menu 22/22, t_status 54/54, t_lock 42/42, t_lang all, t_auto 15/15, t_desk 29/29,
+  t_studio 99/99, t_fontes 17/17, t_scholar 22/22, t_interpres 77/77, t_facts 45/45, t_tabs_host.py 33/33, t_icons150.py 29/29,
+  t_web_get.py 11/11, on this very page (fingerprint 688fbbcc1f); pyflakes clean.
+  KNOWN FLAKY (older than 153): t_gap's "related searches at the foot of the first page" fails in about one run in three, on build
+  152's page as on 153's (19/19 otherwise). Related searches are drawn from the encyclopaedia's answers present when the first page is
+  drawn; when they come after it, the block never appears. To do: draw it when they come late.
 - STOPPED BY ME (28 November), my words: "Stop this, looks absolutely horrible." This was a preview only (never built or pushed): Carpe
   Diem's Author Studio restyled toward Clavis's studio (a nib mark, a flat rail with line icons, capsule keys, an eyebrow over a serif
   title, white step cards). Do not take up the Author Studios' makeover for Carpe Diem or Ingenium again, in this design or another,
@@ -1049,6 +1082,7 @@ STATE
 HOW IT IS BUILT AND TESTED (in the clavis folder)
 - python3 -I tools/seal_art.py   -> art/seal (the four layers, the 1024 icon seal, the 128 mark)
 - python3 -I tools/build.py      -> clavis.html (the whole app in one file), sw.js, icons/
+- node tools/logo_art.js         -> art/logo (the astrolabe painted in polished gold by src/astro3d.js; build 153), then build.py again
 - python3 -I tools/make_apps.py  -> Mac project/ here, the other repos' projects, their workflows, the web copy
 - python3 -I tools/i18n.py       -> i18n/catalogue.json and i18n/review.html; lists any line without its Kreyòl
 - python3 -I tools/seal_concepts.py OUT -> the seal options (A, B, C and today's), each with its small mark
@@ -1067,8 +1101,9 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_menu.js http://127.0.0.1:8151/clavis.html OUT_DIR (the Menu, and Home's desk folder)
   node tests/t_gap.js http://127.0.0.1:8151/clavis.html OUT_DIR (suggestions, the news by when, related searches, directions, the calculator)
   node tests/t_status.js http://127.0.0.1:8151/clavis.html OUT_DIR (the Status panel: sources, privacy, Stay offline, the sealed backup; the surfaces rising)
+  node tests/t_seal153.js http://127.0.0.1:8151/clavis.html (the gold astrolabe), python3 -I tests/t_icons153.py (certificates, the logo cache)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 145.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 153.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

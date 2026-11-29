@@ -99,15 +99,18 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
   /* build 110 (her words, 22 November 2026): the astrolabe is Clavis's logo, the catalogue cabinet its second choice; the Fontes key is a
      Clavis key with Fontes's own symbol; the search card rises on its edge under the pointer */
   await step('build 110: the astrolabe, the Fontes key, the search card', async () => {
-    ok(await p.$eval('#bar-seal', e => e.classList.contains('sopt-instrument') && !!e.querySelector('.so-rete') && !!e.querySelector('.so-rule')), 'the bar wears the astrolabe, its rete and its rule');
+    /* build 153: painted in polished gold, its parts as pictures (src/astro3d.js) */
+    ok(await p.$eval('#bar-seal', e => e.classList.contains('sopt-instrument') && e.classList.contains('sopt-painted') && !!e.querySelector('canvas.ax-rete') && !!e.querySelector('canvas.ax-rule')), 'the bar wears the astrolabe, its rete and its rule, painted');
     ok(await p.$eval('#bar-fontes', e => e.classList.contains('key') && !!e.querySelector('.fontes-mark svg')), 'the Fontes key is a Clavis key carrying Fontes\u2019s symbol');
     const d = await p.$eval('.drawer', e => e.getBoundingClientRect()); await p.mouse.move(d.x + d.width * .5, d.y + d.height * .8); await p.waitForTimeout(450);
     ok(await p.$eval('.drawer', e => /matrix\(1, 0, 0, 1, 0, -3\)/.test(getComputedStyle(e).transform)), 'the search card rises on its edge under the pointer');
     await p.mouse.move(2, 880);
-    const r0 = await p.$eval('#bar-seal .sd-k', e => e.getAttribute('transform'));
     await p.evaluate(() => { const s = document.getElementById('bar-seal'); s.__noDoor = 1; });
-    await p.click('#bar-seal'); await p.waitForTimeout(2200);
-    ok(await p.$eval('#bar-seal .sd-k', (e, r0) => e.getAttribute('transform') !== r0, r0), 'pressed, the key laid across the astrolabe sweeps to a new hour');
+    await p.click('#bar-seal');
+    /* build 153: the key laid across the astrolabe comes to rest on the present hour, painted there */
+    const hour = await p.waitForFunction(() => { const w = document.getElementById('bar-seal'), n = new Date(), a = (((n.getHours() % 12) + n.getMinutes() / 60) * 30) % 360;
+      if (w.__rule == null) return false; const d = Math.abs((((w.__rule - a) % 360) + 540) % 360 - 180); return d < 1 && (w.__axKey || '').split(':')[4] === String(w.__rule) ? d + 1 : false; }, null, { timeout: 6000 }).then(() => true, () => false);
+    ok(hour, 'pressed, the key laid across the astrolabe sweeps round and rests on the present hour');
     if (await p.$('#door')) { await p.keyboard.press('Escape'); await p.waitForTimeout(250); }
     await p.evaluate(() => { LV.set('seal', 'cabinet'); LV.ui.bar(); });
     ok(await p.$eval('#bar-seal', e => e.classList.contains('sopt-cabinet') && !!e.querySelector('.cb-d')), 'Display can wear the catalogue cabinet instead');
@@ -406,7 +409,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     const c2 = await b.newContext({ viewport: { width: 1000, height: 760 } }); await mock.install(c2); const q = await c2.newPage();
     await q.goto(URL0, { waitUntil: 'load' }); await q.waitForSelector('#door .seal3d');
     const v = await q.evaluate(() => { const s = document.querySelector('#door .seal3d'), fx = s.querySelector('.s3-fx'), card = document.querySelector('.door-card'), boot = document.getElementById('cv-boot');
-      return { fx: getComputedStyle(fx).animationName, card: getComputedStyle(card).animationName, boot: boot ? getComputedStyle(boot).transitionDuration : '0s', wait: s.classList.contains('s3-wait'), layers: s.querySelectorAll('.so-l, img.s3-l').length }; });
+      return { fx: getComputedStyle(fx).animationName, card: getComputedStyle(card).animationName, boot: boot ? getComputedStyle(boot).transitionDuration : '0s', wait: s.classList.contains('s3-wait'), layers: s.querySelectorAll('.so-l, img.s3-l, canvas.ax-l').length }; });
     ok(v.fx === 'none' && v.card === 'none', 'the seal does not spring in and the door does not rise in under it (' + v.fx + ', ' + v.card + ')');
     ok(/^0s(, 0s)*$/.test(v.boot), 'the loading page steps aside in one frame, never fading its logo over the door’s (' + v.boot + ')');
     ok(!v.wait && v.layers >= 4, 'the seal stands whole, every layer at once (' + v.layers + ' layers)');
@@ -421,15 +424,16 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await q.goto(URL0, { waitUntil: 'load' }); await q.waitForSelector('#door .seal3d'); await q.waitForTimeout(600);
     const v = await q.evaluate(() => { const out = {};
       ['#door .seal3d', '#bar-seal'].forEach(sel => { const s = document.querySelector(sel); if (!s) return;
-        const parts = [...s.querySelectorAll('.so-l')], idle = s.querySelector('.s3-idle');
-        out[sel] = { parts: parts.length, flat: parts.every(l => getComputedStyle(l).transform === 'none' && getComputedStyle(l).animationName === 'none'),
-          soft: parts.some(l => { const f = getComputedStyle(l.querySelector('svg')).filter; return f && f !== 'none'; }) || !!s.querySelector('feDropShadow, [filter]'),
+        /* build 153: the parts are painted pictures (src/astro3d.js), their shadows painted in them */
+        const parts = [...s.querySelectorAll('.so-l, canvas.ax-l')], idle = s.querySelector('.s3-idle');
+        out[sel] = { parts: parts.length, painted: s.classList.contains('sopt-painted'), flat: parts.every(l => getComputedStyle(l).transform === 'none' && getComputedStyle(l).animationName === 'none'),
+          soft: parts.some(l => { const f = getComputedStyle(l.tagName === 'CANVAS' ? l : l.querySelector('svg')).filter; return f && f !== 'none'; }) || !!s.querySelector('feDropShadow, [filter]'),
           one: getComputedStyle(idle).transformStyle === 'flat', sway: getComputedStyle(idle).animationName, persp: getComputedStyle(s).perspective }; });
       const c = document.querySelector('.door-card').getBoundingClientRect(); out.card = [Math.round(c.width), Math.round(c.height)];
       out.fits = document.getElementById('door').scrollHeight <= document.getElementById('door').clientHeight + 1;
       return out; });
     ['#door .seal3d', '#bar-seal'].forEach(k => { const x = v[k];
-      ok(x && x.parts === 4 && x.flat && x.one, k + ': its four parts lie in one plane and move only as one (' + JSON.stringify(x) + ')');
+      ok(x && x.painted && x.parts === 8 && x.flat && x.one, k + ': its painted parts lie in one plane at rest (' + JSON.stringify(x) + ')');
       ok(x && !x.soft, k + ': no soft shadow anywhere on the logo');
       ok(x && /^cvSway[MHB]$/.test(x.sway) && x.persp === 'none', k + ': the family sway carries its own depth, so the browser draws it sharp (' + (x && x.sway) + ')'); });
     ok(v.card[0] >= 600 && v.fits, 'the door is wide and holds everything on one screen (' + v.card.join('×') + ')');

@@ -46,7 +46,7 @@ jobs:
       - name: Install the build tools
         run: |
           "$VPY" -m pip install --quiet --upgrade pip
-          "$VPY" -m pip install --quiet pyinstaller pywebview
+          "$VPY" -m pip install --quiet pyinstaller pywebview truststore certifi
           "$VPY" -m pip list | grep -i -E "pyinstaller|pywebview|pyobjc-core" || true
 
       - name: Check every compiled part is universal

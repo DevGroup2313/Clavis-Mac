@@ -3440,3 +3440,23 @@ html[data-depth="flat"] :is(#cv-suggest .sg-i,.cv-tabmenu .cv-tm-i,#cv-favbar .f
    on the dark strip), stands on a small plate of its own look, so it never vanishes. */
 #tabstrip .tab-fav.fav-on-dark,.cv-addr-fav img.fav-on-dark{background:#1f1f25;border-radius:4px;box-shadow:0 0 0 1.5px #1f1f25}
 #tabstrip .tab-fav.fav-on-light,.cv-addr-fav img.fav-on-light{background:#fbfaf5;border-radius:4px;box-shadow:0 0 0 1.5px #fbfaf5}
+
+/* ============ build 153: the astrolabe in polished gold, painted (src/astro3d.js, src/seal_options.js) ============
+   Her words (29 November 2026): "I just want the astrolabe to shine and look like real shinning gold and look sleek and shinny a little bit
+   like real jewerly instead of looking matte and flat". Its parts are pictures painted at the screen's own sharpness, their shadows painted
+   in them, so the browser adds no blur. The family's sway and the pointer's tilt still turn it whole (builds 118 and 126); under the pointer
+   its parts also glide a little by their depth, the nearer ones further, as a real instrument's parts do when it turns. Nothing glints at
+   rest. */
+.seal3d.sopt-painted .ax-l{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;transition:translate .2s ease-out}
+.seal3d.sopt-painted .ax-rete,.seal3d.sopt-painted .ax-rule{transform-origin:50% 61.667%}
+.seal3d.sopt-painted .ax-rete-cast{transform-origin:50.735% 62.577%}
+.seal3d.sopt-painted .ax-rule-cast{transform-origin:51.207% 63.162%}
+.seal3d.sopt-painted .ax-glint{opacity:0;transition:opacity .16s ease}
+.seal3d.sopt-painted .ax-glint.on{opacity:1}
+.seal3d.sopt-painted.s3-live .ax-rete-cast{translate:calc(var(--px,0) * .22%) calc(var(--py,0) * .22%)}
+.seal3d.sopt-painted.s3-live .ax-rete{translate:calc(var(--px,0) * .6%) calc(var(--py,0) * .6%)}
+.seal3d.sopt-painted.s3-live .ax-rule-cast{translate:calc(var(--px,0) * .42%) calc(var(--py,0) * .42%)}
+.seal3d.sopt-painted.s3-live .ax-rule{translate:calc(var(--px,0) * 1.1%) calc(var(--py,0) * 1.1%)}
+.seal3d.sopt-painted.s3-live .ax-pin-cast{translate:calc(var(--px,0) * .55%) calc(var(--py,0) * .55%)}
+.seal3d.sopt-painted.s3-live .ax-pin{translate:calc(var(--px,0) * 1.35%) calc(var(--py,0) * 1.35%)}
+@media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .seal3d.sopt-painted .ax-l{transition:none}}

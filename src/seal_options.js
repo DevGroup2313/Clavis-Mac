@@ -117,6 +117,32 @@ OPTS.cabinet={name:["The Catalogue Cabinet","Le Meuble à fiches","Kabinè katal
 /* the astrolabe itself, hung from its ring: the throne with its Gothic tracery, the limb with the hours, the engraved plate, the rete in
    openwork, the key laid across as its rule, and the pin */
 OPTS.instrument={name:["The Astrolabe","L’Astrolabe","Astwolab la"],
+  /* build 153: painted in gold where the page can paint (src/astro3d.js); the drawing below stays for a page that cannot */
+  draw:function(w,ring,turn){if(!LV.astro)return false;var probe=document.createElement("canvas");if(!probe.getContext||!probe.getContext("2d"))return false;var A={};
+    AXL.forEach(function(L){var c=document.createElement("canvas");c.className="ax-l ax-"+L[0];c.setAttribute("aria-hidden","true");A[L[0]]=c;(L[1]==="ring"?ring:turn).appendChild(c);});
+    w.__ax=A;w.classList.add("sopt-painted");
+    /* the hours are painted in the family's capitals: until they are ready the seal is held out of sight (src/seal3d.js), then painted again once */
+    if(!FONTED&&document.fonts&&document.fonts.check){try{if(document.fonts.check('700 12px "Clavis Cinzel"'))FONTED=true;}catch(e){}
+      if(!FONTED&&document.fonts.load)document.fonts.load('700 12px "Clavis Cinzel"').then(function(){if(!FONTED){FONTED=true;LV.astro.clear();GLINTS={};axAll(true);}}).catch(function(){});}
+    if(!axPaint(w))requestAnimationFrame(function(){axPaint(w);});
+    try{new ResizeObserver(function(){var n=axPx(w);if(n>=8&&String(n)!==(w.__axKey||"").split(":")[0])axSoon(w);}).observe(w);}catch(e){}
+    return true;},
+  glint:function(w){axGlint(w);},
+  /* the instrument's own flourishes, in the family's rhythm (src/seal3d.js): a weighted swing on its ring, the rete and the rule spun
+     against each other, the rete turned a quarter, a lift on its ring, a breath, and the family's own wobble; every seventh press the
+     grand one. Its light stays where the window is: nothing turns the instrument upside down or squashes it. */
+  order:["swing","spin","quarter","lift","pulse","wobble"],
+  flourish:function(name,w,P,d){if(!w.__ax)return false;var self=this,fx=P.fx;
+    function by(x){return function(a){return a+x;};}
+    switch(name){
+      case "swing":self.swing(w,9,2000);setTimeout(function(){axGlint(w);},250);break;
+      case "spin":axTurn(w,"rete",by(360*d),1300);axTurn(w,"rule",by(-360*d),1150);break;
+      case "quarter":axTurn(w,"rete",by(90*d),1700,"cubic-bezier(.3,.9,.3,1)");self.swing(w,4,1800);break;
+      case "lift":if(fx&&fx.animate)fx.animate([{transform:"translateY(0)"},{transform:"translateY(-9%)",offset:.38},{transform:"translateY(1.2%)",offset:.7},{transform:"translateY(-.5%)",offset:.86},{transform:"translateY(0)"}],{duration:1000,easing:"ease-in-out"});setTimeout(function(){axGlint(w);},200);break;
+      case "pulse":if(fx&&fx.animate)fx.animate([{transform:"scale(1)"},{transform:"scale(1.07)",offset:.3},{transform:"scale(.985)",offset:.62},{transform:"scale(1)"}],{duration:950,easing:"ease-out"});setTimeout(function(){axGlint(w);},120);break;
+      case "grand":self.swing(w,11,2300);axTurn(w,"rete",by(360*d),1500);axTurn(w,"rule",by(-360*d),1150);setTimeout(function(){axGlint(w);},1600);break;
+      default:return false;}
+    return true;},
   say:["The scholar's instrument for finding one's way, hung from its ring by a Gothic throne: under the pointer it sways a little on its ring; pressed, it swings, its openwork rete turns a quarter, and the key, laid across it as its rule, sweeps round and settles on the present hour.",
     "L’instrument du savant pour trouver son chemin, suspendu à son anneau par un trône gothique : sous le pointeur il se balance un peu ; on appuie, il oscille, son araignée ajourée tourne d’un quart, et la clé, posée dessus comme alidade, fait le tour et s’arrête sur l’heure présente.",
     "Zouti savan an pou jwenn wout li, pandye nan bag li ak yon twòn gotik: anba konsò a li balanse yon ti kras; lè w peze, li balanse, rete a vire yon ka, e kle a, kouche sou li tankou règ, fè yon tou epi li kanpe sou lè a kounye a."],
@@ -155,7 +181,8 @@ OPTS.instrument={name:["The Astrolabe","L’Astrolabe","Astwolab la"],
     var a=fx.animate(fr,{duration:ms,easing:"linear"});a.onfinish=function(){if(done)done();};},
   /* build 118: under the pointer the family's sway simply pauses (no pendulum of its own); a press plays the family's flourishes
      (src/seal3d.js), after which the rule settles on the hour by the shorter way round */
-  settle:function(w){var k=w.querySelector(".sd-k");if(!k)return;var k0=w.__rule==null?-32:w.__rule;
+  settle:function(w){if(w.__ax){axTurn(w,"rule",function(a0){var nw=new Date(),a1=((nw.getHours()%12)+nw.getMinutes()/60)*30;while(a1-a0>180)a1-=360;while(a0-a1>180)a1+=360;return a1;},900,"cubic-bezier(.45,0,.2,1)");return;}
+    var k=w.querySelector(".sd-k");if(!k)return;var k0=w.__rule==null?-32:w.__rule;
     var now=new Date(),target=((now.getHours()%12)+now.getMinutes()/60)*30,k1=target;while(k1-k0>180)k1-=360;while(k0-k1>180)k1+=360;
     tween(900,function(_,t){var b=ease(seg(t,0,1));k.setAttribute("transform","rotate("+f(k0+(k1-k0)*b)+" 120 148)");},function(){w.__rule=((k1%360)+360)%360;},function(x){return x;});},
   press:function(w,done){var r=w.querySelector(".sd-r"),k=w.querySelector(".sd-k");var r0=+(w.__rete||0),k0=w.__rule==null?-32:w.__rule;
@@ -163,14 +190,72 @@ OPTS.instrument={name:["The Astrolabe","L’Astrolabe","Astwolab la"],
     this.swing(w,9,2000);
     tween(1900,function(_,t){var a=ease(seg(t,0,.9)),b=back(seg(t,.05,1));if(r)r.setAttribute("transform","rotate("+f(r0+90*a)+" 120 148)");
       if(k)k.setAttribute("transform","rotate("+f(k0+(k1-k0)*b)+" 120 148)");},function(){w.__rete=(r0+90)%360;w.__rule=((k1%360)+360)%360;done();},function(x){return x;});}};
+/* ---------- build 153: the astrolabe painted in polished gold (src/astro3d.js), its parts as pictures standing in layers ----------
+   Her words (29 November 2026): "I just want the astrolabe to shine and look like real shinning gold and look sleek and shinny a little bit
+   like real jewerly instead of looking matte and flat"; then, of the polished gold and the satin gilt, "I am torn between these two
+   options": the polished gold is the logo, the satin gilt a second choice in Display. The base (the ring, the throne, the limb with its
+   hours, the plate), then for each moving part its shadow and itself (the rete, the rule, the pin), then a glint: the light passing
+   across the gold under the pointer and after a press, never at rest. A moving part turns as a picture while it moves; where it comes to
+   rest it is painted again, so its light always comes from the top left, and the new picture comes up through the old one, so no shine
+   ever jumps. The family's sway and tilt still turn the whole (src/clavis.css, builds 118 and 126); under the pointer the parts also
+   glide a little by their depth. */
+var AXL=[["base","ring"],["rete-cast","turn"],["rete","turn"],["rule-cast","turn"],["rule","turn"],["pin-cast","turn"],["pin","turn"],["glint","turn"]];
+var FONTED=false,GLINTS={};
+/* the seal's own size on the screen, in the screen's pixels (its layout box: a press or the pointer's lift never repaints it) */
+function axPx(w){var x=w.offsetWidth,y=w.offsetHeight;if(!x&&!y){var r=w.getBoundingClientRect();x=r.width;y=r.height;}return Math.round(Math.max(x,y)*(window.devicePixelRatio||1));}
+function axFinish(){return LV.S.gold==="satin"?"satin":"jewel";}
+function axRete(w){return w.__rete||0;}
+function axRule(w){return w.__rule==null?-32:w.__rule;}
+function axPut(c,src){if(!c||!src)return;if(c.width!==src.width||c.height!==src.height){c.width=src.width;c.height=src.height;}var g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);g.drawImage(src,0,0);}
+/* paints the seal where its parts rest; only what changed is painted again (the pictures are kept by the renderer) */
+function axPaint(w,force){var A=w.__ax;if(!A||!LV.astro)return false;var n=axPx(w);if(n<8)return false;var nt=!!LV.night();LV.astro.finish(axFinish());
+  var key=[n,nt?1:0,LV.astro.finishNow(),axRete(w),axRule(w)].join(":");if(!force&&key===w.__axKey)return true;
+  var r=LV.astro.rete(n,nt,axRete(w)),k=LV.astro.rule(n,nt,axRule(w)),p=LV.astro.pin(n,nt);
+  axPut(A.base,LV.astro.base(n,nt));axPut(A["rete-cast"],r.cast);axPut(A.rete,r.lit);axPut(A["rule-cast"],k.cast);axPut(A.rule,k.lit);axPut(A["pin-cast"],p.cast);axPut(A.pin,p.lit);
+  w.__axKey=key;w.setAttribute("data-gold",LV.astro.finishNow());
+  /* the glint's frames for this pose, painted once the page has been quiet a moment, so the next pointer finds them ready */
+  clearTimeout(w.__axGT);w.__axGT=setTimeout(function(){if(w.isConnected&&w.__axKey===key)axFrames(w);},1500);
+  return true;}
+function axSoon(w,force){clearTimeout(w.__axT);w.__axT=setTimeout(function(){if(w.isConnected)axPaint(w,force);},60);}
+function axAll(force){[].forEach.call(document.querySelectorAll(".seal3d.sopt-painted"),function(w){axSoon(w,force);});}
+/* the old picture, turned as it was, laid over the new one and faded, so the light settles instead of jumping */
+function axGhost(c,deg){var g=document.createElement("canvas");g.className=c.className+" ax-ghost";g.setAttribute("aria-hidden","true");g.width=c.width;g.height=c.height;
+  try{g.getContext("2d").drawImage(c,0,0);}catch(e){return null;}g.style.transform="rotate("+deg+"deg)";c.parentNode.insertBefore(g,c.nextSibling);return g;}
+/* a moving part turned while it moves, then painted where it rests; turns asked for while one plays wait their turn */
+function axTurn(w,part,to,ms,ease){var Q=w.__axQ=w.__axQ||{rete:[],rule:[]};Q[part].push({to:to,ms:ms,ease:ease});if(!w["__axOn"+part])axNext(w,part);}
+function axNext(w,part){var A=w.__ax,job=w.__axQ[part].shift();if(!job){w["__axOn"+part]=false;return;}w["__axOn"+part]=true;
+  var from=part==="rete"?axRete(w):axRule(w),to=typeof job.to==="function"?job.to(from):job.to,d=to-from,els=[A[part],A[part+"-cast"]];
+  if(!A[part].animate||Math.abs(d)<.25){var z=((to%360)+360)%360;if(part==="rete")w.__rete=z;else w.__rule=z;axPaint(w);axNext(w,part);return;}
+  var an=els.map(function(el){return el.animate([{transform:"rotate(0deg)"},{transform:"rotate("+d+"deg)"}],{duration:job.ms,easing:job.ease||"cubic-bezier(.25,.9,.3,1)",fill:"forwards"});});
+  an[0].onfinish=function(){var a=((to%360)+360)%360,gh=[];
+    if(Math.abs(((d%360)+360)%360)>.25&&Math.abs(((d%360)+360)%360-360)>.25)gh=els.map(function(el){return axGhost(el,d);}).filter(Boolean);
+    if(part==="rete")w.__rete=a;else w.__rule=a;axPaint(w);an.forEach(function(x){try{x.cancel();}catch(e){}});
+    gh.forEach(function(g){var f=g.animate?g.animate([{opacity:1},{opacity:0}],{duration:320,easing:"ease-out",fill:"forwards"}):null;
+      if(f)f.onfinish=function(){g.remove();};else g.remove();});
+    axNext(w,part);};}
+/* the glint: the light swung from the left to the right across the gold, as the Phi's frames carry it. Its frames are painted one at a
+   time while the page is quiet, the first time they are asked for at a size, a dress and a pose, then kept (six poses at most) */
+function axGlintKey(w){return w.__axKey||"";}
+function axFrames(w){var key=axGlintKey(w),fr=GLINTS[key];if(fr)return fr;var n=axPx(w);if(n<60||!LV.astro||!LV.astro.swung)return null;
+  fr=GLINTS[key]=[];fr.ready=false;var nt=!!LV.night(),rete=axRete(w),rule=axRule(w),i=0,N=10;
+  (function more(){if(GLINTS[key]!==fr)return;if(i<N){fr.push(LV.astro.whole(n,nt,rete,rule,LV.astro.swung(i/(N-1))));i++;setTimeout(more,16);}else fr.ready=true;})();
+  var keys=Object.keys(GLINTS);if(keys.length>6)delete GLINTS[keys[0]];return fr;}
+function axGlint(w){var A=w.__ax;if(!A||w.__glinting||!w.isConnected)return;var fr=axFrames(w),key=axGlintKey(w);if(!fr||!fr.ready)return;
+  w.__glinting=true;var c=A.glint,f=0;c.classList.add("on");
+  (function step(){if(f>=fr.length||axGlintKey(w)!==key){c.classList.remove("on");setTimeout(function(){c.getContext("2d").clearRect(0,0,c.width,c.height);w.__glinting=false;},160);return;}
+    axPut(c,fr[f]);f++;setTimeout(step,55);})();}
 LV.sealOpts=OPTS;
 LV.sealOptOrder=["instrument","cabinet"];
 /* draws an option's layers into the seal button made by src/seal3d.js */
 LV.dressSeal=function(w,name){var o=OPTS[name];if(!o||!w)return false;var u="so"+(++NS)+"_";w.__u=u;w.__opt=name;w.classList.add("sopt","sopt-"+name);
   var ring=w.querySelector(".s3-ring"),turn=w.querySelector(".s3-turn");if(!ring||!turn)return false;LV.clear(ring);LV.clear(turn);
+  if(o.draw&&o.draw(w,ring,turn)){var hp=document.createElement("span");hp.className="s3-heart";turn.appendChild(hp);if(o.noRing)w.classList.add("sopt-free");return true;}
   o.layers(u).forEach(function(L,i){var s=document.createElement("span");s.className="so-l "+L.cls;s.style.setProperty("--z",L.z);s.innerHTML=svg(L.svg);(i===0?ring:turn).appendChild(s);});
   var heart=document.createElement("span");heart.className="s3-heart";turn.appendChild(heart);
   if(o.noRing)w.classList.add("sopt-free");
   if(o.hover){w.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"&&!(LV.still&&LV.still()))o.hover(w,true);});w.addEventListener("pointerleave",function(){if(!(LV.still&&LV.still()))o.hover(w,false);});}
   return true;};
+/* day and night, and the gold chosen in Display: the painted seals follow */
+LV.on("dress",function(){axAll();});
+LV.on("settings",function(k){if(k==="gold"){GLINTS={};axAll();}});
 })();

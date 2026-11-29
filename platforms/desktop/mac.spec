@@ -36,7 +36,7 @@ a = Analysis(
     binaries=extra_binaries,
     datas=extra_datas + [('@@FILE@@.html', '.'), ('@@FILE@@.icns', '.'), ('@@FILE@@.png', '.')],
     # pywebview chooses its backend while running, so nothing imports these by name: named here, or no window
-    hiddenimports=['webview.platforms.cocoa', 'objc', 'Foundation', 'AppKit', 'WebKit'] + extra_hidden,
+    hiddenimports=['webview.platforms.cocoa', 'objc', 'Foundation', 'AppKit', 'WebKit', 'truststore', 'certifi'] + extra_hidden,
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],

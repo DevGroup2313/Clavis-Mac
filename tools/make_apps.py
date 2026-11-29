@@ -292,7 +292,7 @@ MAC_COMMAND = """#!/bin/bash
 cd "$(dirname "$0")" || exit 1
 echo "Building @@NAME@@ for this Mac..."
 python3 -m venv .buildenv && . .buildenv/bin/activate || { echo "Python 3 is needed: https://www.python.org/downloads/"; exit 1; }
-python -m pip install --quiet --upgrade pip pyinstaller pywebview || exit 1
+python -m pip install --quiet --upgrade pip pyinstaller pywebview truststore certifi || exit 1
 python -m PyInstaller --noconfirm --clean @@FILE@@.spec > build_log.txt 2>&1 || { tail -n 15 build_log.txt; exit 1; }
 cp -R "dist/@@NAME@@.app" "$HOME/Desktop/" && echo "@@NAME@@.app is on your Desktop. Drag it to Applications."
 """
@@ -301,7 +301,7 @@ WIN_BAT = """@echo off
 rem @@NAME_UPPER@@  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED.
 rem Builds @@NAME@@.exe on this PC (GitHub builds it too, with its installer, and puts both on the Releases page).
 cd /d "%~dp0"
-py -m pip install --quiet --upgrade pip pyinstaller pywebview pythonnet || goto :fail
+py -m pip install --quiet --upgrade pip pyinstaller pywebview pythonnet truststore certifi || goto :fail
 py -m PyInstaller --noconfirm --clean @@FILE@@.spec > build_log.txt 2>&1 || goto :fail
 echo @@NAME@@.exe is in the dist folder.
 pause

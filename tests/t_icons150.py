@@ -87,7 +87,7 @@ fresh()
 ok(m.fetch_icon([{"href": "data:text/html;base64,PHNjcmlwdD4="}], B + "/h") == {"light": "", "dark": ""}, "something else written into the page is not")
 fresh()
 m.fetch_icon([{"href": B + "/cookie.png"}], B + "/i")
-ok(data_of(m.ICON_CACHE[B]["light"]) == PNG_DAY, "no cookie is sent with the request")
+ok(len(m.ICON_CACHE) == 1 and data_of(list(m.ICON_CACHE.values())[0]["light"]) == PNG_DAY, "no cookie is sent with the request")
 fresh()
 m._public_ip = real_public
 ok(m.fetch_icon([{"href": B + "/day.png"}], B + "/j") == {"light": "", "dark": ""}, "with the app's own rule: this computer's addresses are never asked")
