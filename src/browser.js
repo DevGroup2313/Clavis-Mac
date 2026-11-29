@@ -27,6 +27,7 @@ var saveFav=LV.debounce(function(){if(!favDirty||!FAV||LV.privateSession||!LV.db
   var keys=Object.keys(FAV);if(keys.length>MAXFAV){keys.sort(function(a,b){return (FAV[a].at||0)-(FAV[b].at||0);}).slice(0,keys.length-MAXFAV).forEach(function(k){delete FAV[k];});}
   LV.db.put("meta",{id:"favicons",at:Date.now(),map:FAV}).catch(function(){});},1200);
 X.storedIcon=function(host){var o=FAV&&FAV[host];if(!o)return "";return (LV.night()&&o.dark)?o.dark:(o.src||"");};
+X.storedPair=function(host){var o=FAV&&FAV[host];return o?{src:o.src||"",dark:o.dark||""}:null;};   /* build 152: both looks, for a tab that follows its page */
 /* how light the strip is by day (Ivory) and by night, as the eye reads light (WCAG's relative luminance) */
 var DAY_G=0.86,NIGHT_G=0.03;
 function lumOf(r,g,b){function c(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}return 0.2126*c(r)+0.7152*c(g)+0.0722*c(b);}

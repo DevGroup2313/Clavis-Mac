@@ -92,6 +92,17 @@ fresh()
 m._public_ip = real_public
 ok(m.fetch_icon([{"href": B + "/day.png"}], B + "/j") == {"light": "", "dark": ""}, "with the app's own rule: this computer's addresses are never asked")
 ok(not m._icon_safe("http://192.168.1.1/x.png") and not m._icon_safe("http://localhost/x.png"), "nor the home network's")
+import socket
+_real_gai = socket.getaddrinfo
+def _gai(host, port, *a, **k):
+    table = {"nat64-public": "64:ff9b::b9c7:6c99", "nat64-home": "64:ff9b::c0a8:0101", "mapped-home": "::ffff:192.168.1.1"}
+    if host in table:
+        return [(socket.AF_INET6, 0, 0, "", (table[host], 0))]
+    return _real_gai(host, port, *a, **k)
+socket.getaddrinfo = _gai
+ok(m._public_ip("nat64-public"), "build 152: on a network with IPv6 alone (NAT64), a site on the open internet still gives its logo")
+ok(not m._public_ip("nat64-home") and not m._public_ip("mapped-home"), "while a home address carried the same way is still refused")
+socket.getaddrinfo = _real_gai
 
 print("4. build 151: an .ico is sent on as the PNG it holds (her site's: seven PNGs in one file, which her tab did not draw)")
 import struct, zlib

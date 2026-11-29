@@ -180,7 +180,7 @@ jobs:
           while ($s -lt 300 -and -not $p.HasExited) {
             Start-Sleep -Seconds 1; $s++
             # build 148: more than one photograph (the page by night)
-            foreach ($N in @("", "2", "3", "4", "5")) {
+            foreach ($N in @("", "2", "3", "4", "5", "6")) {
               if ((Test-Path "$T\tabs-shot$N") -and -not (Test-Path "$T\tabs-shot$N-done")) {
                 try {
                   Add-Type -AssemblyName System.Windows.Forms, System.Drawing

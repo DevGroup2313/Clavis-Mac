@@ -2,13 +2,13 @@
 <!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. No copying, adaptation,
      redistribution, reverse engineering or commercial use without the author's written permission. The parts carried
      inside under their own licences (WordNet, SCOWL, citeproc-js, the CSL styles, PDF.js and the fonts) keep them; see
-     the vendor and fonts folders. Build af86cd8a67. -->
+     the vendor and fonts folders. Build cf1505244c. -->
 <html lang="en" data-dress="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Clavis</title>
-<meta name="version" content="151">
+<meta name="version" content="152">
 
 <meta name="description" content="Clavis, the Offline Project's search engine: the open web and the scholarly record online, everything you keep offline. No AI, no adverts, no tracking.">
 <meta name="theme-color" content="#f5f2ea">
@@ -3839,6 +3839,13 @@ html[data-depth="flat"] :is(#cv-suggest .sg-i,.cv-tabmenu .cv-tm-i,#cv-favbar .f
 @media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) :is(#cv-suggest .sg-i,.cv-tabmenu .cv-tm-i,#cv-favbar .fb-i,#cv-newtab .nt-row){animation:none}
   html:not([data-motion="full"]) :is(#cv-suggest .sg-i,.cv-tabmenu .cv-tm-i,#cv-favbar .fb-i,#cv-newtab .nt-row):hover{transform:none}}
 #cv-suggest{padding:8px;display:flex;flex-direction:column;gap:3px}
+
+/* ============ build 152: a site's logo follows the look its page shows ============
+   Her words (29 November 2026): "I want for Clavis to show Carpe Diem's night mode seal logo on when the website is on dark mode in addition
+   to showing the logo on top near the url area". A logo made for a dark page, shown on Clavis's light strip (or one made for a light page
+   on the dark strip), stands on a small plate of its own look, so it never vanishes. */
+#tabstrip .tab-fav.fav-on-dark,.cv-addr-fav img.fav-on-dark{background:#1f1f25;border-radius:4px;box-shadow:0 0 0 1.5px #1f1f25}
+#tabstrip .tab-fav.fav-on-light,.cv-addr-fav img.fav-on-light{background:#fbfaf5;border-radius:4px;box-shadow:0 0 0 1.5px #fbfaf5}
 </style>
 </head>
 <body>
@@ -5606,7 +5613,7 @@ window.LV_PANELS={
    browser's own Back key always goes back one step. Nothing here sends anything anywhere by itself. */
 (function(){
 "use strict";
-var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"151",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
+var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"152",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
 LV.SEAL_DAY=(window.LV_SEALS||{}).day||"";LV.SEAL_NIGHT=(window.LV_SEALS||{}).night||"";
 /* build 128: an edition (the Public sample, the Committee demo: tools/editions.py) names itself here; the full Clavis has none. Its
    pictures' keep has a name of its own, as its store has (src/edition.js) */
@@ -13111,15 +13118,30 @@ X.mono=mono;
    sealed with the rest). Her words (29 November 2026): "show the dark mode look of the apps logos on Night mode" */
 function pick(p){if(!p)return "";if(typeof p==="string")return p;return (night()&&p.d)?p.d:(p.l||p.d||"");}
 X.iconOf=function(host){host=String(host||"").replace(/^www\./,"");return pick(ICONS[host])||(X.storedIcon?X.storedIcon(host):"")||"";};
-function tabIcon(t){return X.iconOf(LV.host(t.url||""))||(night()&&t.iconDark)||t.icon||"";}
-function face(t){var host=LV.host(t.url||""),src=tabIcon(t);
-  if(src){var img=h("img.tab-fav",{src:src,alt:"","aria-hidden":"true",draggable:"false","data-host":host});img.addEventListener("error",function(){if(img.parentNode)img.parentNode.replaceChild(mono(host),img);});return img;}
+/* build 152, her words (29 November 2026): "I want for Clavis to show Carpe Diem's night mode seal logo on when the website is on dark mode
+   in addition to showing the logo on top near the url area". A tab's logo follows the look its page shows (the app reads it: "look"):
+   the site's own night logo when the page is dark, its day logo when it is light; until the page has been read, Clavis's Day and Night. */
+function pairFor(host){var p=ICONS[host];if(p&&typeof p==="object")return p;if(typeof p==="string")return {l:p,d:""};
+  var st=X.storedPair?X.storedPair(host):null;return st?{l:st.src||"",d:st.dark||""}:null;}
+function tabChoice(t){var host=LV.host(t.url||""),p=pairFor(host),dark=t.look?t.look==="dark":night(),src="",which="";
+  if(p&&(p.l||p.d)){if(dark&&p.d){src=p.d;which="d";}else{src=p.l||p.d;which=p.d&&src===p.l?"l":"";}}
+  else{src=(dark&&t.iconDark)||t.icon||"";which=dark&&t.iconDark?"d":(t.iconDark?"l":"");}
+  /* a logo made for a dark page shown on Clavis's light strip (or one made for a light page on the dark strip) stands on a small plate
+     of its own look, so it never vanishes */
+  return {src:src,plate:which==="d"&&!night()?"fav-on-dark":which==="l"&&night()?"fav-on-light":""};}
+function tabIcon(t){return tabChoice(t).src;}
+function isTab(t){return !!t&&t.id!=null&&byId(t.id)===t;}
+function face(t){var host=LV.host(t.url||""),c=isTab(t)?tabChoice(t):{src:t.icon||X.iconOf(host),plate:""},src=c.src;
+  if(src){var at={src:src,alt:"","aria-hidden":"true",draggable:"false","data-host":host};if(isTab(t))at["data-tab"]=String(t.id);
+    var img=h("img.tab-fav"+(c.plate?"."+c.plate:""),at);img.addEventListener("error",function(){if(img.parentNode)img.parentNode.replaceChild(mono(host),img);});return img;}
   return mono(host);}
 X.face=face;
 /* Day turned to Night, or back: every logo shown takes its other look where it stands (the strip, the address, the favourites, the start
    page, the History), nothing drawn again */
 function swapFaces(host){[].forEach.call(document.querySelectorAll("img[data-host]"),function(img){var hh=img.getAttribute("data-host");if(host&&hh!==host)return;
-  var s=X.iconOf(hh);if(s&&img.getAttribute("src")!==s)img.setAttribute("src",s);});}
+  var tid=img.getAttribute("data-tab"),t=tid!=null?byId(+tid):null,c=t?tabChoice(t):{src:X.iconOf(hh),plate:""};
+  if(c.src&&img.getAttribute("src")!==c.src)img.setAttribute("src",c.src);
+  img.classList.toggle("fav-on-dark",c.plate==="fav-on-dark");img.classList.toggle("fav-on-light",c.plate==="fav-on-light");});}
 X.swapFaces=swapFaces;
 X.setPair=function(host,p){if(!host||!p||!(p.l||p.d))return;ICONS[host]={l:p.l||"",d:p.d||""};swapFaces(host);};
 function label(t){if(t.internal==="newtab")return W("newtabTitle");return (t.title||"").trim()||LV.host(t.url||"")||W("newtabTitle");}
@@ -13254,7 +13276,7 @@ function siteRow(){var bar=document.getElementById("bar");if(!bar)return;
   if(t.loading){R.reload.textContent="×";R.reload.setAttribute("data-stop","1");R.reload.setAttribute("aria-label",W("stop"));R.reload.title=W("stop");}
   else{R.reload.textContent="↻";R.reload.removeAttribute("data-stop");R.reload.setAttribute("aria-label",W("reload"));R.reload.title=W("reload");}
   R.insecure.hidden=!/^http:\/\//i.test(t.url||"");
-  LV.clear(R.fav);var fsrc=tabIcon(t);if(fsrc)R.fav.appendChild(h("img",{src:fsrc,alt:"","data-host":LV.host(t.url||"")}));R.fav.hidden=!fsrc||!R.insecure.hidden;
+  LV.clear(R.fav);var fc=tabChoice(t),fsrc=fc.src;if(fsrc)R.fav.appendChild(h("img"+(fc.plate?"."+fc.plate:""),{src:fsrc,alt:"","data-host":LV.host(t.url||""),"data-tab":String(t.id)}));R.fav.hidden=!fsrc||!R.insecure.hidden;
   if(document.activeElement!==addr)addr.value=t.url||"";
   var z=Math.round((t.zoom||1)*100);R.zoom.hidden=z===100;R.zoom.textContent=z+" %";
   var p=t.loading&&t.progress>0&&t.progress<1?Math.round(t.progress*100):0;R.prog.style.width=p+"%";R.prog.hidden=!p;
@@ -13505,6 +13527,7 @@ X.native=function(ev){if(!ev||typeof ev!=="object")return;
     case "snap":if(lowered&&snap&&ev.id===active&&typeof ev.src==="string"&&/^data:image\/(jpeg|png);base64,/.test(ev.src))snap.src=ev.src;break;
     case "icon":var o=byId(ev.id);if(o&&isPic(ev.src)){var dk=isPic(ev.dark)?ev.dark:"";upsert({id:ev.id,icon:ev.src,iconDark:dk});var host=LV.host(o.url||ev.url||"");
         if(host){ICONS[host]={l:ev.src,d:dk};LV.emit("tabicon",{host:host,src:ev.src,dark:dk});}renderSoon();if(ev.id===active)siteRow();}break;
+    case "look":var lk=byId(ev.id);if(lk&&(ev.look==="dark"||ev.look==="light")&&lk.look!==ev.look){lk.look=ev.look;swapFaces(LV.host(lk.url||""));}break;
     case "zoom":var zt=byId(ev.id);if(zt&&typeof ev.z==="number"){zt.zoom=ev.z;if(ev.id===active)siteRow();}break;
     case "download":if(ev.name){var dd=X.downloads.filter(function(d){return d.name===ev.name;})[0];if(!dd){dd={name:ev.name,at:Date.now()};X.downloads.push(dd);}dd.state=ev.state||"start";if(X.downloads.length>40)X.downloads.shift();siteRow();}
       if(ev.name)LV.toast(ev.state==="done"?T("Downloaded: ","Téléchargé : ","Telechaje: ")+ev.name+(ev.where?" ("+ev.where+")":""):ev.state==="failed"?T("The download did not finish: ","Le téléchargement n’a pas abouti : ","Telechajman an pa t fini: ")+ev.name:T("Downloading ","Téléchargement de ","N ap telechaje ")+ev.name+"…");break;
@@ -13586,6 +13609,7 @@ var saveFav=LV.debounce(function(){if(!favDirty||!FAV||LV.privateSession||!LV.db
   var keys=Object.keys(FAV);if(keys.length>MAXFAV){keys.sort(function(a,b){return (FAV[a].at||0)-(FAV[b].at||0);}).slice(0,keys.length-MAXFAV).forEach(function(k){delete FAV[k];});}
   LV.db.put("meta",{id:"favicons",at:Date.now(),map:FAV}).catch(function(){});},1200);
 X.storedIcon=function(host){var o=FAV&&FAV[host];if(!o)return "";return (LV.night()&&o.dark)?o.dark:(o.src||"");};
+X.storedPair=function(host){var o=FAV&&FAV[host];return o?{src:o.src||"",dark:o.dark||""}:null;};   /* build 152: both looks, for a tab that follows its page */
 /* how light the strip is by day (Ivory) and by night, as the eye reads light (WCAG's relative luminance) */
 var DAY_G=0.86,NIGHT_G=0.03;
 function lumOf(r,g,b){function c(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}return 0.2126*c(r)+0.7152*c(g)+0.0722*c(b);}

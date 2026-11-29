@@ -1,0 +1,42 @@
+
+=== 2026-11-29T13:07:20  tabs: a site's logo could not be fetched (HTTPError) ===
+Traceback (most recent call last):
+  File "app.py", line 1057, in _icon_bytes
+  File "/usr/local/lib/python3.13/urllib/request.py", line 495, in open
+    response = meth(req, response)
+  File "/usr/local/lib/python3.13/urllib/request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/local/lib/python3.13/urllib/request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/usr/local/lib/python3.13/urllib/request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 302: Found
+
+=== 2026-11-29T13:07:20  tabs: a site named 1 logo links and none could be had ===
+
+=== 2026-11-29T13:07:20  tabs: a site named 3 logo links and none could be had ===
+
+=== 2026-11-29T13:10:05  tabs: a site's logo could not be fetched (HTTPError) ===
+Traceback (most recent call last):
+  File "app.py", line 1057, in _icon_bytes
+  File "/usr/local/lib/python3.13/urllib/request.py", line 495, in open
+    response = meth(req, response)
+  File "/usr/local/lib/python3.13/urllib/request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/local/lib/python3.13/urllib/request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/usr/local/lib/python3.13/urllib/request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 302: Found
+
+=== 2026-11-29T13:10:05  tabs: a site named 1 logo links and none could be had ===
+
+=== 2026-11-29T13:10:05  tabs: a site named 3 logo links and none could be had ===

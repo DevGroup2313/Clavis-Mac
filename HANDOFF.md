@@ -995,6 +995,29 @@ STATE
   Tests: t_icons150.py 27/27 (new: .ico of seven PNGs, 32-bit with and without its own clearness, 24-bit, 256-colour, not an .ico, an
   .ico fetched, PNG before .ico, an .ico written into the page), t_pages151 10/10 (new: the shipped script on pages of each kind, by Night
   and by Day, the hour changing, the sheet taken off).
+  GitHub on build 151: Mac TABS-TEST 30/30 and Windows 28/28 (a dark page lightened by Day; a page whose only logo is an .ico shows it
+  drawn); NOTE: both web views draw an .ico by themselves, so on her Mac the logo was most likely lost while the app fetched it (see 152).
+- Build 152 (29 November): a tab's logo follows the look its page shows. Her words: "I want for Clavis to show Carpe Diem's night mode seal
+  logo on when the website is on dark mode in addition to showing the logo on top near the url area".
+  - THE APP reads each page's look (LOOK_JS: Clavis's care first, darkened is dark and lightened is light, else the page's own ground),
+    1.8 seconds after a page has finished, after each change of Day and Night, when a tab is shown, and every 3 seconds for the tab on the
+    screen only (a site may turn to its own Night, as her demo does); a change is told to the page ("look").
+  - THE PAGE (src/tabs.js tabChoice): the site's own night logo when its page is dark, its day logo when light, in the tab and in the
+    address; until the page has been read, Clavis's Day and Night. A logo made for a dark page shown on Clavis's light strip (or the
+    reverse) stands on a small plate of its own look (fav-on-dark, fav-on-light). Favourites, the start page and the History follow Clavis.
+  - WHY HER LOGOS WERE LOST (most likely; her Mac was not seen): her demo's logos are written into its page, and build 151 reads them with
+    no fetching at all. For other sites: a network with IPv6 alone carries a site's IPv4 address inside (NAT64, 64:ff9b::/96), which the
+    open-internet rule refused; it is now judged by the address it carries. When no logo can be had, the app's log says why, by kind
+    only (never the site).
+  - GitHub's Mac and PC open a page in its own Night with a day logo and a night logo, Clavis by Day and the pages as each site offers:
+    its tab must read dark and wear the night logo (photographed, tabs-shot6).
+  Tests: t_browser152 10/10 (new: the day logo before the page is read, the night logo in the tab and the address when the page is dark,
+  the plates, Clavis by Night with a light page, a tab not yet read, only dark or light taken), t_icons150.py 29/29 (new: NAT64).
+  THE GOLD ASTROLABE: her choice after three finishes (satin gilt, polished rich gold, soft champagne): first "I think I prefer the first
+  choice with the darker gold design ... I just want the astrolabe to shine and look like real shinning gold and look sleek and shinny a
+  little bit like real jewerly instead of looking matte and flat", then "torn between" polished rich gold (2) and satin gilt (1). Next:
+  build 153, a polished jewel finish (2's shine, 1's warm gold) with satin gilt as a second choice in Display, everywhere (bar, door,
+  About, Display, icons), with the instrument's own motions.
 - STOPPED BY ME (28 November), my words: "Stop this, looks absolutely horrible." This was a preview only (never built or pushed): Carpe
   Diem's Author Studio restyled toward Clavis's studio (a nib mark, a flat rail with line icons, capsule keys, an eyebrow over a serif
   title, white step cards). Do not take up the Author Studios' makeover for Carpe Diem or Ingenium again, in this design or another,

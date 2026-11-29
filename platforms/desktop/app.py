@@ -833,6 +833,16 @@ function apply(){s=document.getElementById(ID);if(s){s.remove();s=null;}var l=gr
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply);else setTimeout(apply,150);setTimeout(apply,1500);return mode;}catch(e){return "error";}})(__MODE__)"""
 
 
+# build 152, her words (29 November 2026): "I want for Clavis to show Carpe Diem's night mode seal logo on when the website is on dark mode
+# in addition to showing the logo on top near the url area". Whether a page shows a dark look or a light one, as it stands: Clavis's
+# care first (darkened by Night: dark; lightened by Day: light), else the page's own ground.
+LOOK_JS = r"""(function(){try{var s=document.getElementById("__clavis_dark"),on=s?s.getAttribute("data-on"):"";if(on==="1")return "dark";if(on==="L")return "light";
+function lum(x){var m=/rgba?\(([^)]+)\)/.exec(x||"");if(!m)return null;var p=m[1].split(",").map(parseFloat);if(p.length>3&&p[3]<0.12)return null;
+  return (0.2126*p[0]+0.7152*p[1]+0.0722*p[2])/255;}
+var d=document.documentElement,b=document.body;if(!d)return "";var l=b?lum(getComputedStyle(b).backgroundColor):null;if(l==null)l=lum(getComputedStyle(d).backgroundColor);
+if(l==null){var c=lum(getComputedStyle(b||d).color);l=(c!=null&&c>0.6)?0:1;}return l<0.4?"dark":"light";}catch(e){return "";}})()"""
+
+
 def dark_js(mode):
     """the darkening script for a page, by Night ("dark") or by Day ("light"), or to take Clavis's sheet off ("")"""
     return DARK_JS.replace("__MODE__", _json.dumps(mode or ""))
@@ -871,6 +881,13 @@ def _public_ip(host):
             ip = ipaddress.ip_address(info[4][0])
         except Exception:
             return False
+        # build 152: a network with IPv6 alone carries a site's IPv4 address inside (NAT64, 64:ff9b::/96), or maps it (::ffff:0:0/96):
+        # judged by the IPv4 address it carries, so such a network does not take every site's logo away
+        if ip.version == 6:
+            if ip in ipaddress.ip_network("64:ff9b::/96"):
+                ip = ipaddress.ip_address(int(ip) & 0xFFFFFFFF)
+            elif ip.ipv4_mapped is not None:
+                ip = ip.ipv4_mapped
         if (ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_multicast or ip.is_reserved or ip.is_unspecified
                 or getattr(ip, "is_site_local", False)):
             return False
@@ -1039,7 +1056,8 @@ def _icon_bytes(href):
             req = urllib.request.Request(href, headers={"User-Agent": "Mozilla/5.0 (Clavis)", "Accept": "image/*"})
             with opener.open(req, timeout=6) as r:
                 data = r.read(ICON_MAX + 1)
-        except Exception:
+        except Exception as e:
+            _tab_note("a site's logo could not be fetched (%s)" % type(e).__name__)   # build 152: why, by kind only, never the site
             return None
     if not data or len(data) > ICON_MAX:
         return None
@@ -1134,6 +1152,8 @@ def fetch_icon(candidates, page_url):
         out["dark"] = addr(mime, data)
     if origin:
         ICON_CACHE[origin] = out
+    if not (out["light"] or out["dark"]):
+        _tab_note("a site named %d logo links and none could be had" % min(len(cands), 10))   # build 152: by count only, never the site
     return out
 
 
@@ -1174,6 +1194,8 @@ class TabHost:
         self.failed = False
         self.theme = {"night": False, "pages": "auto"}   # build 148: night on the pages too
         self.solid = {"rects": [], "modal": False}       # build 148: where Clavis has something to press over the page (the Mac)
+        self.looks = {}         # build 152: id -> "dark" or "light", the look each page shows, so its logo follows it
+        self.watching = False
         _TAB_STATE["hosts"].append(self)
         try:
             window.events.loaded += self.page_loaded
@@ -1230,6 +1252,7 @@ class TabHost:
         if tid in self.info and self.native:
             self.native.destroy(tid)
         self.info.pop(tid, None)
+        self.looks.pop(tid, None)
         if self.active == tid or next_active:
             self.show(next_active if next_active in self.info else 0)
         return True
@@ -1241,6 +1264,9 @@ class TabHost:
         self.active = tid
         if self.native:
             self.native.show(tid, hidden=self.lowered)
+            if tid and hasattr(self.native, "look"):
+                self.native.look(tid, 0.3)        # build 152: the tab shown is looked at again
+                self.watch_looks()
         self.title()
         return True
 
@@ -1443,7 +1469,35 @@ class TabHost:
             self.active = 0
             self.native.on_ui(lambda: self.native and self.native.show(0, hidden=False))
 
+    # ---- build 152: the look each page shows (dark or light), so its tab and its address wear the site's logo for that look
+    def look_of(self, tid, value):
+        v = str(value or "").strip().strip('"')
+        if v not in ("dark", "light") or tid not in self.info or self.looks.get(tid) == v:
+            return
+        self.looks[tid] = v
+        tab_push(self.window, {"t": "look", "id": tid, "look": v})
+
+    def watch_looks(self):
+        """the tab shown is looked at every 3 seconds (a site may turn to its own Night, as Carpe Diem's demo does): one small script,
+        only for the tab on the screen"""
+        if self.watching:
+            return
+        self.watching = True
+
+        def run():
+            import time
+            while self.watching:
+                time.sleep(3.0)
+                try:
+                    tid = self.active
+                    if tid and tid in self.info and not self.lowered and self.native is not None and hasattr(self.native, "look"):
+                        self.native.look(tid, 0)
+                except Exception:
+                    pass
+        _threading.Thread(target=run, name="clavis-look", daemon=True).start()
+
     def window_closing(self):
+        self.watching = False
         try:
             if self.native:
                 n = self.native
@@ -2078,6 +2132,7 @@ class _MacTabs:
                     wv.evaluateJavaScript_completionHandler_(js, None)
                 except Exception:
                     _tab_note("night on a page", True)
+                self.look(i, 1.8)
         self.on_ui(run)
 
     def _eval(self, wv, js, wait=6.0):
@@ -2097,7 +2152,30 @@ class _MacTabs:
         done.wait(wait)
         return out.get("v")
 
+    def look(self, tid, delay=0.0):
+        """build 152: whether the page in a tab shows a dark look or a light one (LOOK_JS), told to the host"""
+        def answered(value, error):
+            try:
+                self.host.look_of(tid, value)
+            except Exception:
+                pass
+
+        def run():
+            v = self.host.views.get(tid)
+            if not v:
+                return
+            try:
+                v[0].evaluateJavaScript_completionHandler_(LOOK_JS, answered)
+            except Exception:
+                _tab_note("a page's look", True)
+        if delay:
+            _threading.Timer(delay, lambda: self.on_ui(run)).start()
+        else:
+            self.on_ui(run)
+
     def icons(self, tid, wv):
+        self.look(tid, 1.8)   # build 152: after Clavis's care has had its second look (DARK_JS: 1.5 seconds)
+
         def answered(value, error):
             try:
                 o = _json.loads(str(value or "{}"))
@@ -2548,6 +2626,21 @@ class _WinTabs:
         except Exception:
             pass
         self.tell(tid, wv, loading=False, err=err)
+        self.look(tid, 1.8)   # build 152
+
+    def look(self, tid, delay=0.0):
+        """build 152: whether the page in a tab shows a dark look or a light one (LOOK_JS), told to the host"""
+        def run():
+            import time
+            if delay:
+                time.sleep(delay)
+            try:
+                v = self._script(tid, LOOK_JS)
+                v = _json.loads(v) if v else ""
+            except Exception:
+                v = ""
+            self.host.look_of(tid, v)
+        _threading.Thread(target=run, name="clavis-look-ask", daemon=True).start()
 
     def _new(self, a):
         """A page asks for a window (a link with a target, its script): a tab of this window, still tied to the page that asked."""
@@ -2702,6 +2795,7 @@ class _WinTabs:
             for i, (wv, d) in list(self.host.views.items()):
                 if wv.CoreWebView2 is not None:
                     self._dark(i, wv)
+                    self.look(i, 1.8)
         self.on_ui(run)
 
     def _favicon(self, tid, wv):
@@ -3145,6 +3239,12 @@ def tabs_test(window, api, folder):
         say("NOTE build 151: this web view draws an .ico picture by itself: %s" % ("yes" if drawn else "no"))
         page = ('<!doctype html><html><head><title>An ico logo</title><link rel="icon" href="%s"></head><body style="background:#fff">'
                 '<p>A page whose only logo is an .ico.</p></body></html>' % uri).encode("utf-8")
+        # build 152: a site in its own Night, with a day logo (red) and its own night logo (blue), as Carpe Diem's demo has its night seal
+        red = "data:image/png;base64," + base64.b64encode(_png_of(16, 16, [bytes((210, 20, 20, 255)) * 16 for _ in range(16)])).decode("ascii")
+        blue = "data:image/png;base64," + base64.b64encode(_png_of(16, 16, [bytes((20, 40, 210, 255)) * 16 for _ in range(16)])).decode("ascii")
+        night_page = ('<!doctype html><html><head><title>Its own Night</title><link rel="icon" media="(prefers-color-scheme: light)" href="%s">'
+                      '<link rel="icon" media="(prefers-color-scheme: dark)" href="%s"></head><body style="background:#101418;color:#e6edf5">'
+                      '<p>A site in its own Night.</p></body></html>' % (red, blue)).encode("utf-8")
 
         class H(http.server.BaseHTTPRequestHandler):
             def log_message(self, *a):
@@ -3154,7 +3254,7 @@ def tabs_test(window, api, folder):
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
                 self.end_headers()
-                self.wfile.write(page)
+                self.wfile.write(night_page if "night" in self.path else page)
         try:
             srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
         except Exception:
@@ -3175,6 +3275,25 @@ def tabs_test(window, api, folder):
         tid2 = js("(LV.tabs.list().filter(function(t){return /ico\\.html/.test(t.url||'');})[0]||{}).id||0")
         if tid2:
             js("LV.tabs.close(%s);0" % tid2)
+        # build 152: Clavis by Day, the pages as each site offers them (Clavis does not lighten them): the site shows its own Night, and its
+        # tab wears its own night logo
+        api._host.set_theme({"night": False, "pages": "site"})
+        js("LV.tabs.open(%s,{active:true});0" % _json.dumps("http://127.0.0.1:%d/night.html" % srv.server_address[1]))
+        seen = ("(function(){var t=LV.tabs.list().filter(function(t){return /night\\.html/.test(t.url||'');})[0];if(!t)return 'no tab';"
+                "var i=document.querySelector('#tabstrip .ctab[data-id=\"'+t.id+'\"] img.tab-fav');if(!i||!i.complete||!i.naturalWidth)return 'look '+(t.look||'-')+', no logo yet';"
+                "var c=document.createElement('canvas');c.width=c.height=4;var g=c.getContext('2d');g.drawImage(i,0,0,4,4);var d=g.getImageData(2,2,1,1).data;"
+                "return 'look '+(t.look||'-')+', logo '+(d[2]>d[0]?'night':'day');})()")
+        t0 = time.time()
+        v = js(seen)
+        while time.time() - t0 < 25 and v != "look dark, logo night":
+            time.sleep(0.5)
+            v = js(seen)
+        ok(v == "look dark, logo night", "build 152: a site in its own Night wears its own night logo in its tab, Clavis by Day (%s)" % (v,))
+        shot("tabs-shot6")
+        tid3 = js("(LV.tabs.list().filter(function(t){return /night\\.html/.test(t.url||'');})[0]||{}).id||0")
+        if tid3:
+            js("LV.tabs.close(%s);0" % tid3)
+        api._host.set_theme({"night": False, "pages": "auto"})
         srv.shutdown()
 
     try:

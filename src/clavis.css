@@ -3433,3 +3433,10 @@ html[data-depth="flat"] :is(#cv-suggest .sg-i,.cv-tabmenu .cv-tm-i,#cv-favbar .f
 @media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) :is(#cv-suggest .sg-i,.cv-tabmenu .cv-tm-i,#cv-favbar .fb-i,#cv-newtab .nt-row){animation:none}
   html:not([data-motion="full"]) :is(#cv-suggest .sg-i,.cv-tabmenu .cv-tm-i,#cv-favbar .fb-i,#cv-newtab .nt-row):hover{transform:none}}
 #cv-suggest{padding:8px;display:flex;flex-direction:column;gap:3px}
+
+/* ============ build 152: a site's logo follows the look its page shows ============
+   Her words (29 November 2026): "I want for Clavis to show Carpe Diem's night mode seal logo on when the website is on dark mode in addition
+   to showing the logo on top near the url area". A logo made for a dark page, shown on Clavis's light strip (or one made for a light page
+   on the dark strip), stands on a small plate of its own look, so it never vanishes. */
+#tabstrip .tab-fav.fav-on-dark,.cv-addr-fav img.fav-on-dark{background:#1f1f25;border-radius:4px;box-shadow:0 0 0 1.5px #1f1f25}
+#tabstrip .tab-fav.fav-on-light,.cv-addr-fav img.fav-on-light{background:#fbfaf5;border-radius:4px;box-shadow:0 0 0 1.5px #fbfaf5}
