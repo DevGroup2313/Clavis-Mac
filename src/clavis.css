@@ -3517,3 +3517,33 @@ html.cv-tabs.cv-engine .bar{top:0}
 @media (min-width:721px) and (min-height:820px){html.cv-tabs.cv-engine .rhead{top:4rem}}
 @media (min-width:1001px) and (min-height:820px){html.cv-tabs.cv-engine .panel{top:15rem}}
 html:not(.cv-tabs) #cv-webkey{display:none}
+/* ============ build 159: nothing flat or still. Her words (29 November 2026): "I want you animate the flat cards on Clavis' new introduction door
+   and make them clickable and animated upon hover ... also apply that same effect to the Web browser new tab page's Favourites, Frequently visited
+   and the apps logos, the Reading list and the Privacy section's cards. Every surface of Clavis' web browser should match Clavis' search engine";
+   and "add white display option ... make the background display white instead of light pink everywhere" ============ */
+.door157 .door148 .dl{cursor:pointer;transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
+.door157 .door148 .dl:hover,.door157 .door148 .dl:focus-visible{transform:translateY(-4px);outline:none;
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 0 0 1px var(--hair),0 6px 0 -1px rgba(var(--gw,190,156,92),.32),0 22px 36px -16px rgba(var(--fam),.42)}
+.door157 .door148 .dl:active{transform:translateY(1px);transition-duration:.06s}
+.door157 .door148 .dl-mark{transition:transform .26s var(--ease)}
+.door157 .door148 .dl:hover .dl-mark{transform:translateY(-2px) rotate(-6deg)}
+#cv-newtab .nt-sec{padding:1.05rem 1.15rem 1.2rem;border-radius:var(--r-lg,18px);background:linear-gradient(180deg,var(--paper),var(--paper-2));
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 0 0 1px var(--hair),0 10px 26px -16px rgba(var(--fam),.32);transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
+#cv-newtab .nt-sec:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 0 0 1px var(--hair),0 18px 34px -18px rgba(var(--fam),.42)}
+#cv-newtab .nt-tile{transition:transform .2s var(--ease)}
+#cv-newtab .nt-tile:hover{transform:translateY(-4px) scale(1.03)}
+#cv-newtab .nt-tile:active{transform:translateY(1px) scale(.99)}
+#cv-newtab .nt-pc{cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+#cv-newtab .nt-pc:hover,#cv-newtab .nt-pc:focus-visible{transform:translateY(-3px);outline:none;box-shadow:0 0 0 1px var(--hair),0 6px 0 -1px rgba(var(--gw,190,156,92),.28),0 16px 26px -14px rgba(var(--fam),.4)}
+#cv-newtab .nt-pc:active{transform:translateY(1px)}
+#cv-newtab .nt-row{transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+#cv-newtab .nt-row:hover{transform:translateX(3px)}
+html[data-motion="still"] :is(.door157 .door148 .dl,#cv-newtab .nt-sec,#cv-newtab .nt-tile,#cv-newtab .nt-pc,#cv-newtab .nt-row):hover{transform:none}
+html[data-dress="day"][data-white="1"],html[data-dress="day"][data-white="1"][data-tint-day][data-paper]{--t1:#f6f6f7;--t2:#ececee;--mark:rgba(30,30,34,.07);
+  --bg:#ffffff;--bg-2:#f6f6f7;--paper:#ffffff;--paper-2:#fdfdfd;--paper-3:#f6f6f7;--wall:#e4e4e7;--track:#f4f4f5;
+  --fam:40,40,46;--hair:rgba(40,40,46,.09);--hair-2:rgba(40,40,46,.15);--key-lip:#e7e7ea;--key-line:rgba(40,40,46,.14);
+  --key-face:linear-gradient(180deg,#ffffff 0%,#fefefe 52%,#f7f7f8 100%);--key-in:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 3px rgba(40,40,46,.04);
+  --gold-soft:rgba(190,156,92,.10);--fair-soft:rgba(40,40,46,.06)}
+html[data-dress="day"][data-white="1"][data-tint-day] .key.gold{--key-lip:#e7e7ea;border-color:rgba(40,40,46,.16)}
+html[data-dress="day"][data-white="1"] body,html[data-dress="day"][data-white="1"][data-tint-day] body{background:#ffffff !important}
+html[data-dress="day"][data-white="1"][data-tint-day] .bar{background-color:rgba(255,255,255,.94)}

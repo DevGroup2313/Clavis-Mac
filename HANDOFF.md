@@ -24,7 +24,7 @@ REPOSITORIES (clone all four side by side in one folder, as clavis (or Clavis-Ma
   new copy never shows the old copy's page (platforms/desktop/app.py: settle_the_address, check_own_page_later; the
   test "An older copy still holding the app's address gives way" in both desktop workflows). Merge it into the branch
   you build on before the next build.
-- Builds 148 to 158 (29 November 2026) were made on claude/tender-fermat-3f415n, with build 147 (claude/festive-einstein-sjyhuk) merged
+- Builds 148 to 159 (29 November 2026) were made on claude/tender-fermat-3f415n, with build 147 (claude/festive-einstein-sjyhuk) merged
   in, in the three Clavis repositories and the website's. Merge them into the branch you build on before the next build.
 - Reference (clone read-only): DevGroup2313/Ingenium-Mac-Mini (source/build/thoughts = the shared thoughts panel and
   quiet screen; source/build/jewels = the family's cut-stone keys; source/offline_project/french = the family's French
@@ -1129,6 +1129,16 @@ STATE
   - Why the door still showed the search engine: it chose between its two keys when it was drawn, before the app had said it has tabs; it now
     chooses when the key is pressed.
   Tests: t_browser158 9/9 (new), t_tabs 48/48 (its strip checks now expect the strip away on Clavis's own pages, and the Web key).
+- Build 159 (29 November): nothing flat or still on the door and the New tab; a white ground. My words: "animate the flat cards on Clavis'
+  new introduction door and make them clickable and animated upon hover ... apply that same effect to the Web browser new tab page's
+  Favourites, Frequently visited and the apps logos, the Reading list and the Privacy section's cards ... I really dislike flat and motionless
+  surfaces, buttons and cards"; "add white display option into the Clavis app's Display settings that will simply remove the wisteria tint".
+  - The door's three cards are keys (role button, Enter and Space): they rise under the pointer and open the search, the browser's New tab
+    or the library (src/ui.js line()).
+  - On the New tab every section stands raised and lifts under the pointer; its tiles, rows and logos lift; the Privacy cards press and
+    open Clear browsing data (src/browser.js, the "build 159" block in src/clavis.css).
+  - Display has "A white ground" (whiteGround; html[data-white="1"]): by Day the Wisteria film goes and the ground is white everywhere.
+  Tests: t_browser159 9/9 (new), t_browser158 9/9, t_tabs 48/48, t_browser148 60/60 and the other suites.
 - MY REQUESTS OF 29 NOVEMBER FOR CLAVIS STILL TO DO: the live time as a third key on the top bar, opening the Sky panel; the Sky page;
   a reworked Vesta page with no mention of Ingenium; the full "At the desk" status bar and panel inside the Online panel, with Custodia's
   and Clepsydra's whole systems; the sign-in and sign-out settings wired into the Online panel; Clavis's own Custodia and Settings pages
@@ -1188,7 +1198,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_seal153.js http://127.0.0.1:8151/clavis.html (the gold astrolabe), python3 -I tests/t_icons153.py (certificates, the logo cache)
   node tests/t_browser155.js http://127.0.0.1:8151/clavis.html (the side buttons over a website, the logo shown now, the astrolabe in view), python3 -I tests/t_icons155.py
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 158.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 159.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
