@@ -70,7 +70,7 @@ const LOOK = (sel) => { const c = document.querySelector(sel); if (!c || !c.widt
   ok(seen.every(n => ['swing', 'spin', 'quarter', 'lift', 'pulse', 'wobble', 'grand'].includes(n)), 'only the instrument\'s own: ' + seen.join(', '));
   ok(!seen.some(n => ['twirl', 'hop', 'beat'].includes(n)), 'never turned upside down, squashed or beating');
   const st = await p.evaluate(() => { const w = document.getElementById('bar-seal'), n = new Date(), a = (((n.getHours() % 12) + n.getMinutes() / 60) * 30) % 360;
-    return { d: Math.abs((((w.__rule - a) % 360) + 540) % 360 - 180), rete: w.__rete, ghosts: w.querySelectorAll('.ax-ghost').length, moving: w.getAnimations({ subtree: true }).filter(x => x.playState === 'running' && x.effect && x.effect.target && x.effect.target.tagName === 'CANVAS').length }; });
+    return { d: Math.abs((((w.__rule - a) % 360) + 540) % 360 - 180), rete: w.__rete, ghosts: w.querySelectorAll('.ax-ghost').length, moving: w.getAnimations({ subtree: true }).filter(x => x.playState === 'running' && x.effect && x.effect.target && x.effect.target.tagName === 'CANVAS' && !x.effect.target.classList.contains('ax-glint')).length /* build 156: the glint may pass while the pointer rests on the logo; only the moving parts count */ }; });
   ok(st.d < 1, 'the key rests on the present hour (' + st.d.toFixed(2) + '° off)');
   ok(st.ghosts === 0 && st.moving === 0, 'every turned part painted again where it rests, nothing left turning (' + st.ghosts + ', ' + st.moving + ')');
   if (seen.includes('quarter') || seen.includes('spin') || seen.includes('grand')) {

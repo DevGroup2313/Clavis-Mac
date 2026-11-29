@@ -1096,6 +1096,16 @@ STATE
   t_scholar 22/22, t_interpres 77/77, t_facts 45/45, t_gap 19/19, t_tabs_host.py 33/33, t_icons150.py 29/29, t_icons153.py 12/12,
   t_web_get.py 11/11, t_lang all passed, on this very page (the test server's copy has its SHA-256). GitHub's Mac now also presses at the
   middle of each real side button over a live page, from the page's own report.
+- Build 156 (29 November): the GitHub builds green again. Build 155 failed on GitHub's Mac (32/34) and PC (28/30) only because two of the
+  app's own checks still expected the older logo rules: build 150's (the tab wears a night logo Clavis kept, turned) and build 152's (a
+  page in its own Night guessed from its colours). Build 155's rule, the logo the page itself shows now, read again when the page
+  changes it, is what she asked for, so the checks now ask for that: by Night Wikipedia's tab wears the very logo Wikipedia shows, never
+  turned; a page in its own Night that changes its one logo in place (as her demo does) is followed within seconds. GitHub's Mac also
+  confirmed build 153's certificate fix ("certificates are checked the system way first"; the app fetches a site's logo over https).
+  t_seal153's "nothing left turning" no longer counts the glint, which passes while the pointer rests on the logo (build 155).
+  Tests: every suite on this very page (fingerprint dd8dea4e07): t_browser155 23/23, t_seal153 24/24, t_smoke 191/191, t_browser150 28/28,
+  t_browser152 10/10, t_tabs 48/48, t_browser148 60/60, t_pages151 10/10, t_status 54/54, t_nav 13/13, t_menu 22/22, t_lock 42/42, t_lang all,
+  t_tabs_host.py 33/33, t_icons150.py 29/29, t_icons153.py 12/12, t_icons155.py 18/18, t_web_get.py 11/11; pyflakes clean.
 - STOPPED BY ME (28 November), my words: "Stop this, looks absolutely horrible." This was a preview only (never built or pushed): Carpe
   Diem's Author Studio restyled toward Clavis's studio (a nib mark, a flat rail with line icons, capsule keys, an eyebrow over a serif
   title, white step cards). Do not take up the Author Studios' makeover for Carpe Diem or Ingenium again, in this design or another,

@@ -3341,17 +3341,19 @@ def tabs_test(window, api, folder):
         got_icon = len(_TAB_STATE.get("icons", set()) - before) > 0
         ok(got_icon, "build 148: a site's own logo reaches its tab (Wikipedia)")
         if got_icon:
-            # build 150: by night the strip shows the logo's night look (the site's own, or Clavis's careful one), changed where it stands
+            # build 156: build 155's rule (her words: "It also distorts other apps logos and does not show their Day and Night mode looks"):
+            # by night the strip shows the very logo the site itself shows now, never turned or recoloured (a plate behind it where it would
+            # vanish). Wikipedia names one logo for both, so the tab wears the same picture by Day and by Night.
             time.sleep(1.5)
             pick = ("(function(){var t=LV.tabs.list().filter(function(t){return /wikipedia/.test(t.url||'');})[0];if(!t)return 'no tab';"
-                    "var i=document.querySelector('#tabstrip .ctab[data-id=\"'+t.id+'\"] img.tab-fav');if(!i)return 'no logo';"
-                    "return (i.getAttribute('src')===LV.tabs.iconOf('wikipedia.org')?'kept:':'other:')+i.getAttribute('src').length+':'+i.getAttribute('src').slice(-24);})()")
+                    "var i=document.querySelector('#tabstrip .ctab[data-id=\"'+t.id+'\"] img.tab-fav');if(!i)return 'no logo';var s=i.getAttribute('src')||'';"
+                    "return (t.iconNow&&s===t.iconNow?'shown:':'other:')+s.length+':'+s.slice(-24);})()")
             day = js(pick)
             js("LV.set('dress','night');0")
             time.sleep(2.0)
             nite = js(pick)
-            ok(isinstance(nite, str) and nite.startswith("kept:"), "build 150: by night the strip shows the night logo Clavis keeps for the site (%s)"
-               % ("its own night look" if nite != day else "the same picture serves both"))
+            ok(isinstance(nite, str) and nite.startswith("shown:") and nite == day,
+               "build 155: by night the strip shows the logo the site itself shows, never turned (%s / %s)" % (str(day)[:12], str(nite)[:12]))
             shot("tabs-shot4")
             js("LV.set('dress','day');0")
             time.sleep(1.0)
@@ -3386,9 +3388,12 @@ def tabs_test(window, api, folder):
         # build 152: a site in its own Night, with a day logo (red) and its own night logo (blue), as Carpe Diem's demo has its night seal
         red = "data:image/png;base64," + base64.b64encode(_png_of(16, 16, [bytes((210, 20, 20, 255)) * 16 for _ in range(16)])).decode("ascii")
         blue = "data:image/png;base64," + base64.b64encode(_png_of(16, 16, [bytes((20, 40, 210, 255)) * 16 for _ in range(16)])).decode("ascii")
-        night_page = ('<!doctype html><html><head><title>Its own Night</title><link rel="icon" media="(prefers-color-scheme: light)" href="%s">'
-                      '<link rel="icon" media="(prefers-color-scheme: dark)" href="%s"></head><body style="background:#101418;color:#e6edf5">'
-                      '<p>A site in its own Night.</p></body></html>' % (red, blue)).encode("utf-8")
+        # build 156: as her demo does, the page keeps its own Night and changes its one logo in place when it turns to it (build 155 reads
+        # the logo a page shows now, and again when the page changes it)
+        night_page = ('<!doctype html><html><head><title>Its own Night</title><link rel="icon" href="%s"></head>'
+                      '<body style="background:#101418;color:#e6edf5"><p>A site in its own Night.</p>'
+                      '<script>setTimeout(function(){var l=document.querySelector("link[rel=icon]");l.setAttribute("href",%s);},700);</script>'
+                      '</body></html>' % (red, _json.dumps(blue))).encode("utf-8")
 
         class H(http.server.BaseHTTPRequestHandler):
             def log_message(self, *a):
@@ -3432,7 +3437,7 @@ def tabs_test(window, api, folder):
         while time.time() - t0 < 25 and v != "look dark, logo night":
             time.sleep(0.5)
             v = js(seen)
-        ok(v == "look dark, logo night", "build 152: a site in its own Night wears its own night logo in its tab, Clavis by Day (%s)" % (v,))
+        ok(v == "look dark, logo night", "build 155: a site that changes its own logo with its own Night wears it in its tab, Clavis by Day (%s)" % (v,))
         shot("tabs-shot6")
         tid3 = js("(LV.tabs.list().filter(function(t){return /night\\.html/.test(t.url||'');})[0]||{}).id||0")
         if tid3:
