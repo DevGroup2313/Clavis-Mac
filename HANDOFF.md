@@ -24,8 +24,8 @@ REPOSITORIES (clone all four side by side in one folder, as clavis (or Clavis-Ma
   new copy never shows the old copy's page (platforms/desktop/app.py: settle_the_address, check_own_page_later; the
   test "An older copy still holding the app's address gives way" in both desktop workflows). Merge it into the branch
   you build on before the next build.
-- Build 148 (29 November 2026) was made on claude/tender-fermat-3f415n, with build 147 (claude/festive-einstein-sjyhuk) merged in, in the
-  three Clavis repositories and the website's. Merge it into the branch you build on before the next build.
+- Builds 148 and 149 (29 November 2026) were made on claude/tender-fermat-3f415n, with build 147 (claude/festive-einstein-sjyhuk) merged
+  in, in the three Clavis repositories and the website's. Merge them into the branch you build on before the next build.
 - Reference (clone read-only): DevGroup2313/Ingenium-Mac-Mini (source/build/thoughts = the shared thoughts panel and
   quiet screen; source/build/jewels = the family's cut-stone keys; source/offline_project/french = the family's French
   toolkit), DevGroup2313/Carpe-Diem-Gift (its French: tr(key, english) + UI_FR, fr_engine.js, the harvest test),
@@ -923,6 +923,30 @@ STATE
   to the page and a note floating over it, photographed (mac-tabs2/3.png, windows-tabs2.png).
   NEXT: build 149, the astrolabe logo truly 3D everywhere by the Vocatio compass's recipe (her words: "Clavis' logo looks really flat
   everywhere in the app ... use the same recipe as the compass from Ingenium and its other 3D header designs"); then Clavis Cloud.
+- Build 149 (29 November): the fixes GitHub's own Mac and PC found in build 148, pushed at once. Her words that day: "Feel free to ignore my
+  release rule since it just keeps me waiting longer to get the updated app and not always necessary, for this session we can play it by
+  ear and the rule can be made more flexible. Please commit and push all of the latest held builds" (that session only; the rule above
+  stands otherwise). Page fingerprint 09b4c942db.
+  - ON THE MAC, CLAVIS CLEAR OVER THE PAGE NOW TAKES. PyObjC adds a category's methods only when the category bears the very name of the
+    class it extends (objc/_category.py in pyobjc-core 13.1: "Category name must be same as class name"). Build 148 named it
+    ClavisClearPage, so on GitHub's Mac the page stayed solid, the side buttons kept their column, the fault went to the log, and the
+    workflow stopped before packing the app. Now the category is made under pywebview's own class name (WebKitHost) with the three methods
+    alone (hitTest_, mouseMoved_, cursorUpdate_). Tried here against PyObjC's own _category.py, the Mac's parts stood in for.
+  - NIGHT ON A PAGE WITH NO BACKGROUND OF ITS OWN: such a page takes the web view's (example.com is now color-scheme light dark, #222 by
+    night), so light words mean it is dark already and Clavis leaves it; the first look waits 150 ms for the change of Day and Night to
+    reach the page. Tried in Chromium, 6/6 (a page with its own dark look, a clear page, a white page; the computer dark and light).
+  - THE DESKTOP TEST read example.com's own dark look as a failure (Windows 23/24): it now checks that by night the page is dark either
+    way, and that a page made light is darkened with care. Three unused imports left WinTabs.clear (pyflakes clean).
+  - Windows on build 148 passed everything else on GitHub's PC: native tabs, the strip, the page in the hole, the offer, the side buttons
+    beside the page, no scroll bar, Find, Day, zoom, clearing with Clavis's own keep untouched, Wikipedia's own logo on its tab, Display
+    over the page with its still picture, two tabs, closing, Clavis's own tab, a new window.
+  Tests: t_tabs_host.py 33/33, t_tabs 48/48, t_browser148 60/60 on this very page (the test server's copy has its SHA-256).
+  NEXT: build 150, the sites' night logos. Her words (29 November): "I also want forClavis' browser and all of the other apps' browsers to
+  show the dark mode look of the apps logos on Night mode and I want for the browser's system to follow the app's main system and match the
+  Day and Night mode look of the device unless changed in the display or settings of the app. I want the browser's drop down menu to
+  searches to have my signature animated 3D popped out raised upon hover look and animation added to it." The raised suggestions are in
+  build 148; the browser already follows the dress (Auto follows the device; a dress chosen in Display holds). Then build 151: the
+  astrolabe truly 3D; then Clavis Cloud.
 - STOPPED BY ME (28 November), my words: "Stop this, looks absolutely horrible." This was a preview only (never built or pushed): Carpe
   Diem's Author Studio restyled toward Clavis's studio (a nib mark, a flat rail with line icons, capsule keys, an eyebrow over a serif
   title, white step cards). Do not take up the Author Studios' makeover for Carpe Diem or Ingenium again, in this design or another,

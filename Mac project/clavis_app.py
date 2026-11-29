@@ -716,7 +716,7 @@ def web_get(url, headers=None):
     url = str(url or "")
     if len(url) > 4096 or not web_allowed(url):
         return {"status": 0, "error": "not allowed"}
-    h = {"Accept": "application/json", "User-Agent": "Clavis/148 (The Offline Project)"}
+    h = {"Accept": "application/json", "User-Agent": "Clavis/149 (The Offline Project)"}
     for k, v in (headers or {}).items():
         if k in ("X-Subscription-Token", "Accept-Language", "Accept") and isinstance(v, str) and len(v) < 400 and "\n" not in v and "\r" not in v:
             h[k] = v
@@ -808,19 +808,23 @@ document.addEventListener("DOMContentLoaded",put);}catch(e){}})();"""
 
 # Night on a page: a site with a dark look of its own shows it (the web view is told the computer is dark); a page that stays light is
 # darkened with care: turned over once, its pictures, videos and drawings turned back, so they keep their own colours. "Darkened" in
-# Display; "As each site offers" leaves out the second part; "As they are" neither.
+# Display; "As each site offers" leaves out the second part; "As they are" neither. build 149: a page with no background of its own
+# takes the web view's (example.com: color-scheme light dark), so light words mean it is dark already; and the first look waits a
+# moment, for the web view's change of Day and Night to reach the page.
 DARK_JS = r"""(function(on){try{var ID="__clavis_dark",s=document.getElementById(ID);
 if(!on){if(s)s.remove();return "off";}
 function lum(x){var m=/rgba?\(([^)]+)\)/.exec(x||"");if(!m)return null;var p=m[1].split(",").map(parseFloat);if(p.length>3&&p[3]<0.12)return null;
   return (0.2126*p[0]+0.7152*p[1]+0.0722*p[2])/255;}
 function light(){var d=document.documentElement,b=document.body;if(!d)return false;var l=b?lum(getComputedStyle(b).backgroundColor):null;
-  if(l==null)l=lum(getComputedStyle(d).backgroundColor);if(l==null)l=1;return l>0.55;}
+  if(l==null)l=lum(getComputedStyle(d).backgroundColor);
+  if(l==null){var c=lum(getComputedStyle(b||d).color);l=(c!=null&&c>0.6)?0:1;}
+  return l>0.55;}
 function apply(){s=document.getElementById(ID);if(s&&s.getAttribute("data-on")==="1"){s.remove();s=null;if(!light()){var t=document.createElement("style");t.id=ID;t.setAttribute("data-on","0");(document.head||document.documentElement).appendChild(t);return;}}
   if(s)return;if(!light())return;s=document.createElement("style");s.id=ID;s.setAttribute("data-on","1");
   s.textContent="html{filter:invert(1) hue-rotate(180deg)!important;background:#fff!important}"+
     "img,video,picture,canvas,iframe,embed,object,svg image,[style*='background-image'],[data-clavis-keep]{filter:invert(1) hue-rotate(180deg)!important}";
   (document.head||document.documentElement).appendChild(s);}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply);else apply();setTimeout(apply,1500);return "on";}catch(e){return "error";}})(__ON__)"""
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply);else setTimeout(apply,150);setTimeout(apply,1500);return "on";}catch(e){return "error";}})(__ON__)"""
 
 # The site's own logo: the links the page itself gives (largest first), else /favicon.ico. The app fetches it, without the site's cookies.
 ICON_JS = r"""(function(){try{var out=[],seen={};function add(h,sz,t){if(!h||seen[h])return;seen[h]=1;out.push({href:h,sizes:sz||"",type:t||""});}
@@ -1522,35 +1526,39 @@ def _mac_clear_page(page_cls):
             y = p.y if view.isFlipped() else view.bounds().size.height - p.y
             return host, (p.x, y)
 
-        class ClavisClearPage(objc.Category(page_cls)):
-            def hitTest_(self, point):
-                try:
-                    sup = self.superview()
-                    if sup is not None:
-                        host, xy = own(self, sup.convertPoint_toView_(point, None))
-                        if host is not None and host.passes(xy[0], xy[1]):
-                            return None
-                except Exception:
-                    pass
-                return objc.super(page_cls, self).hitTest_(point)
-
-            def mouseMoved_(self, event):
-                try:
-                    host, xy = own(self, event.locationInWindow())
+        def hitTest_(self, point):
+            try:
+                sup = self.superview()
+                if sup is not None:
+                    host, xy = own(self, sup.convertPoint_toView_(point, None))
                     if host is not None and host.passes(xy[0], xy[1]):
-                        return
-                except Exception:
-                    pass
-                objc.super(page_cls, self).mouseMoved_(event)
+                        return None
+            except Exception:
+                pass
+            return objc.super(page_cls, self).hitTest_(point)
 
-            def cursorUpdate_(self, event):
-                try:
-                    host, xy = own(self, event.locationInWindow())
-                    if host is not None and host.passes(xy[0], xy[1]):
-                        return
-                except Exception:
-                    pass
-                objc.super(page_cls, self).cursorUpdate_(event)
+        def mouseMoved_(self, event):
+            try:
+                host, xy = own(self, event.locationInWindow())
+                if host is not None and host.passes(xy[0], xy[1]):
+                    return
+            except Exception:
+                pass
+            objc.super(page_cls, self).mouseMoved_(event)
+
+        def cursorUpdate_(self, event):
+            try:
+                host, xy = own(self, event.locationInWindow())
+                if host is not None and host.passes(xy[0], xy[1]):
+                    return
+            except Exception:
+                pass
+            objc.super(page_cls, self).cursorUpdate_(event)
+        # build 149: PyObjC adds a category's methods only when the category bears the very name of the class it extends
+        # (objc/_category.py: "Category name must be same as class name"); build 148 named it otherwise, so on GitHub's Mac the
+        # page stayed solid and the side buttons kept their column. The three methods alone are given, under pywebview's own name.
+        cat = objc.Category(page_cls)
+        type(cat)(page_cls.__name__, (cat,), {"hitTest_": hitTest_, "mouseMoved_": mouseMoved_, "cursorUpdate_": cursorUpdate_})
         _MAC["clear"] = True
     except Exception:
         _tab_note("Clavis's page could not be made clear over the tabs; the side buttons keep their column", True)
@@ -2598,9 +2606,6 @@ class _WinTabs:
 
         def run():
             try:
-                from System import Action
-                from System.Threading.Tasks import Task
-                from Microsoft.Web.WebView2.Core import CoreWebView2BrowsingDataKinds as K
                 core = None
                 for wv, d in self.host.views.values():
                     if wv.CoreWebView2 is not None:
@@ -2785,11 +2790,24 @@ def tabs_test(window, api, folder):
         f = host.find(tid, "Example", False) or {}
         ok(int(f.get("count") or 0) >= 1, "build 148: Find on the page counts the words in it (%s)" % (f,))
         host.find(tid, "", False)
+        # build 149: example.com now has a dark look of its own (color-scheme: light dark, #222 by night): by night a page is dark
+        # either way, its own look first; a page that has none (made light here, whatever the computer says) is darkened with care
+        host.set_theme({"night": True, "pages": "auto"})
+        time.sleep(2.5)
+        look = tab_js(tid, "(function(){function l(x){var m=/rgba?\\(([^)]+)\\)/.exec(x||'');if(!m)return null;var p=m[1].split(',').map(parseFloat);"
+                           "if(p.length>3&&p[3]<0.12)return null;return (0.2126*p[0]+0.7152*p[1]+0.0722*p[2])/255;}"
+                           "var s=document.getElementById('__clavis_dark'),b=l(getComputedStyle(document.body).backgroundColor);"
+                           "if(b==null)b=l(getComputedStyle(document.documentElement).backgroundColor);"
+                           "return (s&&s.getAttribute('data-on')==='1')?'darkened':(b!=null&&b<0.4)?'own':'light';})()")
+        ok(look in ("own", "darkened"), "build 148: by night the page is dark, in its own dark look or darkened with care (%s)" % (look,))
+        shot("tabs-shot2")
+        tab_js(tid, "(function(){var s=document.createElement('style');s.id='__t_light';s.textContent='html,body{background:#fff!important;color:#111!important}';"
+                    "(document.head||document.documentElement).appendChild(s);return true;})()")
         host.set_theme({"night": True, "pages": "auto"})
         time.sleep(2.5)
         on = tab_js(tid, "(function(){var s=document.getElementById('__clavis_dark');return s?s.getAttribute('data-on'):'';})()")
-        ok(on == "1", "build 148: by night a light page is darkened with care (%s)" % (on,))
-        shot("tabs-shot2")
+        ok(on == "1", "build 148: by night a page that stays light is darkened with care (%s)" % (on,))
+        tab_js(tid, "(function(){var s=document.getElementById('__t_light');if(s)s.remove();return true;})()")
         host.set_theme({"night": False, "pages": "auto"})
         time.sleep(2.0)
         off = tab_js(tid, "!document.getElementById('__clavis_dark')||document.getElementById('__clavis_dark').getAttribute('data-on')!=='1'")
@@ -3051,7 +3069,7 @@ class Api:
         return write_clipboard(text)
 
     def app_info(self):
-        return {"app": "Clavis", "build": "148", "shell": "desktop", "platform": sys.platform}
+        return {"app": "Clavis", "build": "149", "shell": "desktop", "platform": sys.platform}
 
     def web_get(self, url, headers=None):
         """build 146: Brave Search and her SearXNG, asked for the page (web_get, above); nothing else."""
