@@ -114,7 +114,8 @@ function W(k){switch(k){
   case "last":return T("From last time","De la dernière fois","Sot dènye fwa a");
   case "reopenAll":return T("Reopen them","Les rouvrir","Relouvri yo");
   case "all":return T("All the history","Tout l’historique","Tout istwa a");
-  case "custom":return T("Customise","Personnaliser","Pèsonalize");}
+  case "custom":return T("Customise","Personnaliser","Pèsonalize");
+  case "homeTitle":return T("The browser’s Home","L’accueil du navigateur","Akèy navigatè a");}
   return k;}
 function nameOf(host){var n=X.siteName(host)||host;return n.charAt(0).toUpperCase()+n.slice(1);}
 /* a site's own name: the part its pages' titles share ("World news | The Guardian" and "Education | The Guardian": The Guardian); with one
@@ -145,6 +146,7 @@ function section(k,title,extra){var s=h("section.nt-sec.nt-s-"+k,null,[h("div.nt
 function draw(){if(!X.isNew||!X.isNew())return;
   if(!view||!view.isConnected){view=h("section#cv-newtab",{"aria-label":W("start")});document.body.appendChild(view);}
   var y=view.scrollTop;LV.clear(view);var wrap=h("div.nt-wrap");view.appendChild(wrap);
+  var home=!!(X.isHome&&X.isHome());view.classList.toggle("is-home",home);view.setAttribute("aria-label",home?W("homeTitle"):W("start"));if(home){drawHome(wrap,y);return;}
   var cust=h("button.nt-link.nt-custom",{type:"button",text:W("custom")});cust.addEventListener("click",function(){customise(cust);});
   wrap.appendChild(h("div.nt-head",null,[UI.seal?h("span.nt-seal",null,UI.seal("seal-mini")):null,h("div.nt-day",{text:LV.latinDate(new Date())}),h("span.nt-fill"),cust]));
   var favs=X.favs.list();
@@ -177,6 +179,36 @@ function draw(){if(!X.isNew||!X.isNew())return;
       pg.appendChild(card(Object.keys(sites).length,T("sites visited, kept only here","sites visités, gardés seulement ici","sit vizite, kenbe sèlman isit la"),pages+" "+(pages===1?T("page","page","paj"):T("pages","pages","paj"))));
       pg.appendChild(h("div.nt-pc.wide",null,[h("b.shield",{"aria-hidden":"true",html:'<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-3 7.9-7 9.5-4-1.6-7-5.1-7-9.5V6z"/></svg>'}),
         h("span",{text:plat}),h("small",{text:signed?T("Your History and favourites are sealed with your library.","Votre historique et vos favoris sont scellés avec votre bibliothèque.","Istwa ak favori ou yo sele ak bibliyotèk ou."):T("Your History and favourites stay on this device.","Votre historique et vos favoris restent sur cet appareil.","Istwa ak favori ou yo rete sou aparèy sa a.")})]));}
+    view.scrollTop=y;});}
+/* ---------- build 160: the browser's own Home, apart from the New tab. Her words (29 November 2026): "give Clavis' web browser its own Home page
+   instead of using the "New tab" page. I want both". The browser opens to it (the door, Home's Browse, the Web key, the ⌂ key in the bar); a New
+   tab (+, Ctrl T) is still the start page above. It holds where to go from here, where she left off, her favourites and her reading list. ---------- */
+var ICO={tab:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M12 9.2v5.6M9.2 12h5.6"/></svg>',
+  find:'<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="M14.6 14.6L19.5 19.5"/></svg>',
+  hist:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 7.8V12l3 2"/></svg>',
+  shield:'<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-3 7.9-7 9.5-4-1.6-7-5.1-7-9.5V6z"/></svg>'};
+function door(ico,title,say,go,id){var c=h("div.nh-door",{role:"button",tabindex:"0",id:id,title:title},[h("span.nh-ic",{"aria-hidden":"true",html:ICO[ico]}),h("b",{text:title}),h("span",{text:say})]);
+  c.addEventListener("click",go);c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});return c;}
+function greet(){var hr=new Date().getHours();return hr<5?T("Good night","Bonne nuit","Bòn nwit"):hr<12?T("Good morning","Bonjour","Bonjou"):hr<18?T("Good afternoon","Bon après-midi","Bon apremidi"):T("Good evening","Bonsoir","Bonswa");}
+function drawHome(wrap,y){
+  wrap.appendChild(h("div.nh-head",null,[UI.seal?h("span.nh-seal",null,UI.seal("seal-mini")):null,h("div.nh-titles",null,[h("div.nt-day",{text:LV.latinDate(new Date())}),
+    h("h1.nh-title",{text:greet()}),h("p.nh-sub",{text:T("Clavis’s browser. Type an address or words in the bar above, or begin here.","Le navigateur de Clavis. Tapez une adresse ou des mots dans la barre ci‑dessus, ou commencez ici.","Navigatè Clavis la. Tape yon adrès oswa mo nan ba anlè a, oswa kòmanse isit la.")})])]));
+  wrap.appendChild(h("div.nh-doors",null,[
+    door("tab",T("A new tab","Un nouvel onglet","Yon nouvo onglè"),T("The start page, with the sites you visit most.","La page de démarrage, avec vos sites les plus visités.","Paj kòmansman an, ak sit ou vizite plis yo."),function(){X.newTab();},"nh-new"),
+    door("find",T("The search engine","Le moteur de recherche","Motè rechèch la"),T("Clavis’s own search, apart from the browser.","La recherche de Clavis, à part du navigateur.","Rechèch Clavis la, apa de navigatè a."),function(){LV.set("mode","everyday");if(UI.bar)UI.bar();X.show(0);LV.go("home");},"nh-search"),
+    door("hist",T("History","Historique","Istwa"),T("Every page you opened, kept only here.","Chaque page ouverte, gardée seulement ici.","Chak paj ou louvri, kenbe sèlman isit la."),function(){X.show(0);LV.go("history");},"nh-hist"),
+    door("shield",T("Clear browsing data","Effacer les données","Efase done yo"),T("The sites’ cookies, data and cache, and the History.","Les cookies, données et cache des sites, et l’historique.","Bonbon, done ak kach sit yo, ak istwa a."),function(){X.clearSheet();},"nh-clear")]));
+  var cols=h("div.nt-cols");wrap.appendChild(cols);
+  var ps=section("pick",T("Pick up where you left off","Reprendre où vous en étiez","Kontinye kote ou te rive a"));cols.appendChild(ps);
+  var ls=X.lastSession,open={};X.list().forEach(function(t){open[t.url]=1;});var left=ls?ls.tabs.filter(function(t){return !t.pinned&&!open[t.url];}):[];
+  if(left.length)ps.appendChild(h("div.nt-last",null,[h("span",{text:W("last")+": "+left.length+" "+(left.length===1?T("tab","onglet","onglè"):T("tabs","onglets","onglè"))}),UI.key(W("reopenAll"),function(){X.reopenLast();},"small")]));
+  var rs=section("read",W("read"));cols.appendChild(rs);var rl=(LV.later&&LV.later.list||[]).filter(function(l){return l.url;}).slice(0,5);
+  if(rl.length)rl.forEach(function(l){rs.appendChild(row({url:l.url,title:l.title,at:l.at}));});else rs.appendChild(h("p.nt-none",{text:W("noRead")}));
+  var fs=section("fav",W("favs")),fg=h("div.nt-grid.big");fs.appendChild(fg);wrap.appendChild(fs);var favs=X.favs.list();
+  if(favs.length)favs.slice(0,12).forEach(function(f){fg.appendChild(tile(f.url,f.title,true,null));});else fs.appendChild(h("p.nt-none",{text:W("noFavs")}));
+  (LV.hist?LV.hist.all():Promise.resolve([])).then(function(all){if(!view.isConnected)return;var seen={},n=0;
+    (all||[]).slice().sort(function(a,b){return (b.at||0)-(a.at||0);}).forEach(function(e){if(n>=6||e.kind!=="page"||!e.url||seen[e.url])return;seen[e.url]=1;n++;ps.appendChild(row(e));});
+    if(!n&&!left.length)ps.appendChild(h("p.nt-none",{text:T("The pages you open will wait here, the latest first.","Les pages que vous ouvrez attendront ici, les plus récentes d’abord.","Paj ou louvri yo ap tann isit la, dènye yo an premye.")}));
     view.scrollTop=y;});}
 function customise(anchor){var items=[["fav",W("favs")],["freq",W("freq")],["read",W("read")],["priv",W("priv")],["closed",W("closed")]];
   var box=h("div.cv-tabmenu.nt-cust",{role:"dialog","aria-label":W("custom")});

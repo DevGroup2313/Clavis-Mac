@@ -50,7 +50,10 @@ function cur(){for(var i=0;i<list.length;i++)if(list[i].id===active)return list[
 function byId(id){for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];return null;}
 /* a page's own tab (a web view) is shown; the New tab is Clavis's own drawing */
 function frame(){return ready&&active>0&&!!cur();}
-function isNew(){var t=cur();return ready&&active<0&&!!t&&t.internal==="newtab";}
+var HOUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2L12 4.5l8 6.7M6.4 9.4V19.5h4.2v-5.2h2.8v5.2h4.2V9.4"/></svg>';
+function isNew(){var t=cur();return ready&&active<0&&!!t&&(t.internal==="newtab"||t.internal==="home");}   /* build 160: the browser's Home is one of its own pages too */
+function isHome(){var t=cur();return isNew()&&t.internal==="home";}
+X.isHome=isHome;
 X.framed=frame;
 X.isNew=isNew;
 X.floating=function(){return !!FEAT.float;};
@@ -92,6 +95,8 @@ function W(k){switch(k){
   case "resting":return T("The page rests under Clavis’s panel; it comes back when the panel closes.","La page attend sous le panneau de Clavis ; elle revient quand il se ferme.","Paj la ap tann anba panno Clavis la; l ap tounen lè panno a fèmen.");
   case "reopen":return T("Reopen the tab you closed (Ctrl or ⌘ Shift T)","Rouvrir l’onglet fermé (Ctrl ou ⌘ Maj T)","Relouvri onglè ou te fèmen an (Ctrl oswa ⌘ Shift T)");
   case "newtabTitle":return T("New tab","Nouvel onglet","Nouvo onglè");
+  case "homeTitle":return T("Home","Accueil","Akèy");
+  case "homeKey":return T("The browser’s Home","L’accueil du navigateur","Akèy navigatè a");
   case "more":return T("More for this page","Plus pour cette page","Plis pou paj sa a");
   case "find":return T("Find on this page","Rechercher dans la page","Chèche nan paj la");
   case "findKey":return T("Find on this page (Ctrl or ⌘ F)","Rechercher dans la page (Ctrl ou ⌘ F)","Chèche nan paj la (Ctrl oswa ⌘ F)");
@@ -170,7 +175,7 @@ function swapFaces(host){[].forEach.call(document.querySelectorAll("img[data-hos
   img.classList.toggle("fav-on-dark",c.plate==="fav-on-dark");img.classList.toggle("fav-on-light",c.plate==="fav-on-light");});}
 X.swapFaces=swapFaces;
 X.setPair=function(host,p){if(!host||!p||!(p.l||p.d))return;ICONS[host]={l:p.l||"",d:p.d||""};swapFaces(host);};
-function label(t){if(t.internal==="newtab")return W("newtabTitle");return (t.title||"").trim()||LV.host(t.url||"")||W("newtabTitle");}
+function label(t){if(t.internal==="newtab")return W("newtabTitle");if(t.internal==="home")return W("homeTitle");return (t.title||"").trim()||LV.host(t.url||"")||W("newtabTitle");}
 /* Clavis's own tab wears its seal: the page's own icon (no button inside a button) */
 function seal(){var l=document.getElementById("lv-icon");return l&&l.href?h("img.tab-seal",{src:l.href,alt:"","aria-hidden":"true"}):h("span.tab-ic.tab-cv",{"aria-hidden":"true",text:"C"});}
 
@@ -182,7 +187,7 @@ function ensure(){if(!strip||!strip.isConnected){strip=h("nav#tabstrip",{role:"t
     try{new ResizeObserver(function(){layout();}).observe(hole);}catch(e){}}}
 function tabKey(t){var on=t.id===active,wrap=h("div.ctab"+(t.id===0?".tab-clavis":"")+(on?".on":"")+(t.loading?".loading":"")+(t.err?".err":"")+(t.pinned?".pinned":"")+(t.internal?".tab-newtab":""),
     {role:"presentation","data-id":String(t.id)});
-  var ic=t.id===0?seal():t.internal==="newtab"?h("span.tab-ic.tab-plus",{"aria-hidden":"true",text:"+"}):t.loading&&!t.icon&&!X.iconOf(LV.host(t.url||""))?h("span.tab-ic.tab-spin",{"aria-hidden":"true"}):face(t);
+  var ic=t.id===0?seal():t.internal==="newtab"?h("span.tab-ic.tab-plus",{"aria-hidden":"true",text:"+"}):t.internal==="home"?h("span.tab-ic.tab-home",{"aria-hidden":"true",html:HOUSE}):t.loading&&!t.icon&&!X.iconOf(LV.host(t.url||""))?h("span.tab-ic.tab-spin",{"aria-hidden":"true"}):face(t);
   var main=h("button.tab-main",{type:"button",role:"tab",id:"ctab-"+t.id,"aria-selected":on?"true":"false",tabIndex:on?0:-1,
     title:t.id===0?W("clavis"):label(t)+(t.url&&!t.internal?" — "+t.url:"")},
     t.id===0?[ic,h("span.tab-t",{text:"Clavis"})]:[ic,h("span.tab-t",{text:label(t)}),t.loading&&(t.icon||X.iconOf(LV.host(t.url||"")))?h("span.tab-load",{"aria-hidden":"true"}):null]);
@@ -273,6 +278,7 @@ function siteRow(){var bar=document.getElementById("bar");if(!bar)return;
     var k=function(txt,lab,fn,cls){return UI.key(txt,fn,"small cv-sk "+(cls||""),{"aria-label":lab,title:lab});};
     R.back=k("‹",W("back"),function(){X.go("back");},"cv-back");R.fwd=k("›",W("fwd"),function(){X.go("forward");},"cv-fwd");
     R.reload=k("↻",W("reload"),function(){X.go(R.reload.getAttribute("data-stop")?"stop":"reload");},"cv-reload");
+    R.home=k("",W("homeKey"),function(){X.home();},"cv-homekey");R.home.innerHTML=HOUSE;   /* build 160: the browser's Home, as every browser has */
     R.wrap=h("div.cv-addrwrap");R.fav=h("span.cv-addr-fav",{"aria-hidden":"true"});R.insecure=h("span.cv-insecure",{text:W("insecure"),title:W("insecureTip")});
     addr=R.addr=h("input.cv-addr",{type:"text",spellcheck:"false",autocomplete:"off","aria-label":W("addr"),title:W("addr")});
     addr.addEventListener("focus",function(){try{addr.select();}catch(e){}});
@@ -293,11 +299,12 @@ function siteRow(){var bar=document.getElementById("bar");if(!bar)return;
     R.share.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4l4 4M7 11H6a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 18 11h-1"/></svg>';
     R.dock=k(T("Notes","Notes","Nòt"),W("dockTip"),function(){LV.S.tabDock=LV.S.tabDock==="shut"?"open":"shut";LV.save();mode();},"cv-dockkey");
     R.more=k("⋯",W("more"),function(){var r=R.more.getBoundingClientRect();X.moreMenu(r.right,r.bottom+4);},"cv-more");
-    [R.back,R.fwd,R.reload,R.wrap,R.dl,R.share,R.dock,R.more].forEach(function(e){row.appendChild(e);});}
+    [R.back,R.fwd,R.reload,R.home,R.wrap,R.dl,R.share,R.dock,R.more].forEach(function(e){row.appendChild(e);});}
   var t=cur();if(!t||!(frame()||isNew()))return;
   var dis=function(b,off){b.disabled=!!off;if(off)b.setAttribute("aria-disabled","true");else b.removeAttribute("aria-disabled");};
   var dn=X.downloads.length;R.dl.hidden=!dn;var busy=X.downloads.filter(function(d){return d.state==="start";}).length;
   R.dl.classList.toggle("busy",!!busy);R.dl.querySelector(".cv-dl-n").textContent=busy?String(busy):"";
+  R.home.setAttribute("aria-pressed",isHome()?"true":"false");
   if(isNew()){dis(R.back,true);dis(R.fwd,true);R.reload.hidden=true;R.share.hidden=true;R.dock.hidden=true;R.star.hidden=true;R.zoom.hidden=true;R.insecure.hidden=true;R.fav.hidden=true;R.prog.hidden=true;
     addr.placeholder=W("addrPh");if(document.activeElement!==addr)addr.value="";return;}
   R.reload.hidden=false;R.share.hidden=false;R.star.hidden=!X.favs;addr.placeholder=W("addrPh");
@@ -346,7 +353,7 @@ function layout(){if(lay)return;lay=requestAnimationFrame(function(){lay=0;if(!r
 X.layout=layout;
 function webKey(){var bar=document.getElementById("bar");if(!bar)return;var k=document.getElementById("cv-webkey");if(!ready){if(k)k.remove();return;}
   var sites=list.filter(function(t){return t.id!==0;}),n=sites.length,txt=n?T("Web · ","Web · ","Web · ")+n:T("Web","Web","Web");
-  if(!k||!k.isConnected){k=UI.key(txt,function(){var s=list.filter(function(t){return t.id!==0;}),last=s[s.length-1];if(last)X.show(last.id);else X.newTab();},"small",{id:"cv-webkey"});
+  if(!k||!k.isConnected){k=UI.key(txt,function(){var s=list.filter(function(t){return t.id!==0;}),last=s[s.length-1];if(last)X.show(last.id);else X.home();},"small",{id:"cv-webkey"});
     var menu=document.getElementById("bar-menu");if(menu&&menu.parentNode)menu.parentNode.insertBefore(k,menu);else bar.appendChild(k);}
   else if(k.textContent!==txt)k.textContent=txt;
   k.title=n?T("Back to your open pages","Revenir à vos pages ouvertes","Tounen nan paj ou louvri yo"):T("Open a new tab","Ouvrir un nouvel onglet","Louvri yon nouvo onglè");}
@@ -430,6 +437,12 @@ X.address=function(v,from){v=String(v||"").trim();if(!v)return;var t=byId(from||
   X.show(0);LV.go("search",{q:v,m:LV.S.mode==="browse"?"everyday":(LV.S.mode||"everyday")});};
 X.copy=function(id){var t=id?byId(id):cur();if(!t||!t.url)return;call("write_clipboard",t.url).then(function(ok){LV.toast(ok===false?T("The link could not be copied.","Le lien n’a pas pu être copié.","Lyen an pa t ka kopye."):W("copied"));});};
 /* build 148: a New tab of its own, never the search's Home (her words: "they should be kept separate") */
+/* build 160, her words (29 November 2026): "give Clavis' web browser its own Home page instead of using the "New tab" page. I want both the web
+   browser Home page and the "New tab" page. When I click to open the web browser, it should open to its own Home page the same way when I click to
+   open the search engine it opens to the search engine's Home page". One Home tab: shown again if it is open, else opened (src/browser.js draws it) */
+X.home=function(){if(!ready){LV.set("mode","browse");if(UI.bar)UI.bar();LV.go("home");return;}
+  var h0=list.filter(function(t){return t.internal==="home";})[0];if(h0){X.show(h0.id);return;}
+  var t=upsert({id:nextNew--,internal:"home",title:W("homeTitle")});active=t.id;closeMenu();hideOffer(true);render();call("tabs_show",0);};
 X.newTab=function(){if(!ready){LV.go("home");setTimeout(function(){focusSearch(true);},60);return;}
   var t=upsert({id:nextNew--,internal:"newtab",title:W("newtabTitle")});active=t.id;closeMenu();hideOffer(true);render();call("tabs_show",0);setTimeout(X.focusAddr,40);};
 /* the bar's address, ready: on the New tab for words or a website's name, on a page's tab with its address chosen */

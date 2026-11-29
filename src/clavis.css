@@ -3539,11 +3539,59 @@ html:not(.cv-tabs) #cv-webkey{display:none}
 #cv-newtab .nt-row{transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
 #cv-newtab .nt-row:hover{transform:translateX(3px)}
 html[data-motion="still"] :is(.door157 .door148 .dl,#cv-newtab .nt-sec,#cv-newtab .nt-tile,#cv-newtab .nt-pc,#cv-newtab .nt-row):hover{transform:none}
-html[data-dress="day"][data-white="1"],html[data-dress="day"][data-white="1"][data-tint-day][data-paper]{--t1:#f6f6f7;--t2:#ececee;--mark:rgba(30,30,34,.07);
+html[data-dress="day"][data-ground="white"],html[data-dress="day"][data-ground="white"][data-tint-day][data-paper]{--t1:#f6f6f7;--t2:#ececee;--mark:rgba(30,30,34,.07);
   --bg:#ffffff;--bg-2:#f6f6f7;--paper:#ffffff;--paper-2:#fdfdfd;--paper-3:#f6f6f7;--wall:#e4e4e7;--track:#f4f4f5;
   --fam:40,40,46;--hair:rgba(40,40,46,.09);--hair-2:rgba(40,40,46,.15);--key-lip:#e7e7ea;--key-line:rgba(40,40,46,.14);
   --key-face:linear-gradient(180deg,#ffffff 0%,#fefefe 52%,#f7f7f8 100%);--key-in:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 3px rgba(40,40,46,.04);
   --gold-soft:rgba(190,156,92,.10);--fair-soft:rgba(40,40,46,.06)}
-html[data-dress="day"][data-white="1"][data-tint-day] .key.gold{--key-lip:#e7e7ea;border-color:rgba(40,40,46,.16)}
-html[data-dress="day"][data-white="1"] body,html[data-dress="day"][data-white="1"][data-tint-day] body{background:#ffffff !important}
-html[data-dress="day"][data-white="1"][data-tint-day] .bar{background-color:rgba(255,255,255,.94)}
+html[data-dress="day"][data-ground="white"][data-tint-day] .key.gold{--key-lip:#e7e7ea;border-color:rgba(40,40,46,.16)}
+html[data-dress="day"][data-ground="white"] body,html[data-dress="day"][data-ground="white"][data-tint-day] body{background:#ffffff !important}
+html[data-dress="day"][data-ground="white"][data-tint-day] .bar{background-color:rgba(255,255,255,.94)}
+
+/* ============ build 160: the ground and the cards, four ways. Her words (29 November 2026): "I want the wisteria pink background as an option, as
+   well as the plain white background and then perhaps two combination options of white background with wisteria pink cards and buttons and such
+   and vice versa". The day colour (Wisteria, Gilt, Lapis or Lavender) gives the tint; by night nothing changes. ============ */
+/* a white ground, the cards and keys in the day colour */
+html[data-dress="day"][data-ground="white-tint"],html[data-dress="day"][data-ground="white-tint"][data-tint-day][data-paper]{
+  --bg:#ffffff;--bg-2:#f7f6f8;--wall:#ebe6ec;--track:#f6f2f6;
+  --paper:var(--t1);--paper-2:var(--t1);--paper-3:var(--t2);
+  --key-face:linear-gradient(180deg,#ffffff 0%,var(--t1) 58%,var(--t2) 100%);--key-lip:var(--t2);--key-line:var(--t3)}
+html[data-dress="day"][data-ground="white-tint"] body,html[data-dress="day"][data-ground="white-tint"][data-tint-day][data-paper] body{background:#ffffff !important}
+html[data-dress="day"][data-ground="white-tint"][data-tint-day] .bar{background-color:rgba(255,255,255,.95)}
+html[data-dress="day"][data-ground="white-tint"][data-tint-day] .key.gold{--key-lip:var(--t2)}
+/* the day colour's ground, the cards and keys white */
+html[data-dress="day"][data-ground="tint-white"],html[data-dress="day"][data-ground="tint-white"][data-tint-day][data-paper]{
+  --paper:#ffffff;--paper-2:#ffffff;--paper-3:#f7f7f8;
+  --hair:rgba(40,40,46,.10);--hair-2:rgba(40,40,46,.16);
+  --key-lip:#e4e4e8;--key-line:rgba(40,40,46,.15);
+  --key-face:linear-gradient(180deg,#ffffff 0%,#ffffff 60%,#f8f8f9 100%);--key-in:inset 0 1px 0 #ffffff,inset 0 -2px 3px rgba(40,40,46,.05)}
+html[data-dress="day"][data-ground="tint-white"][data-tint-day] .key.gold{--key-lip:#e4e4e8;border-color:rgba(40,40,46,.17)}
+/* ============ build 160: the browser's own Home (src/browser.js drawHome), apart from the New tab; every card raised and moving ============ */
+.cv-site .cv-homekey svg,#tabstrip .tab-home svg{width:1.05rem;height:1.05rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cv-site .cv-homekey[aria-pressed="true"]{color:var(--gold-ink)}
+#tabstrip .tab-home{background:none!important;box-shadow:none;color:var(--gold-ink)}
+#tabstrip .tab-home svg{width:15px;height:15px}
+html[data-dress="night"] #tabstrip .tab-home,html[data-dress="night"] .cv-site .cv-homekey[aria-pressed="true"]{color:var(--gold-hi)}
+.nh-head{display:flex;align-items:center;gap:1.1rem;margin:.4rem 0 1.7rem}
+.nh-seal{display:inline-flex;width:58px;height:58px;flex:none}.nh-seal .seal3d{width:58px;height:58px}
+.nh-titles{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.nh-title{margin:0;font:500 2.1rem/1.1 var(--serif);color:var(--ink);letter-spacing:.005em}
+.nh-sub{margin:0;font-size:.92rem;line-height:1.45;color:var(--ink-2)}
+.nh-doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;margin-bottom:2.1rem}
+.nh-door{display:flex;flex-direction:column;gap:.35rem;padding:1.05rem 1.1rem 1.15rem;border-radius:var(--r-lg,18px);cursor:pointer;
+  background:linear-gradient(180deg,var(--paper),var(--paper-2));
+  box-shadow:0 1px 0 rgba(255,255,255,.75) inset,0 0 0 1px var(--hair),0 4px 0 -1px rgba(var(--gw,190,156,92),.22),0 12px 24px -16px rgba(var(--fam),.36);
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
+.nh-door:hover,.nh-door:focus-visible{transform:translateY(-4px);outline:none;
+  box-shadow:0 1px 0 rgba(255,255,255,.85) inset,0 0 0 1px var(--hair-2),0 7px 0 -1px rgba(var(--gw,190,156,92),.32),0 22px 34px -16px rgba(var(--fam),.44)}
+.nh-door:active{transform:translateY(1px);transition-duration:.06s}
+.nh-door b{font:600 1rem/1.25 var(--serif);color:var(--ink)}
+.nh-door span:not(.nh-ic){font-size:.83rem;line-height:1.4;color:var(--ink-3)}
+.nh-ic{display:inline-flex;width:30px;height:30px;color:var(--gold-ink);transition:transform .26s var(--ease)}
+.nh-ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nh-door:hover .nh-ic{transform:translateY(-2px) rotate(-6deg)}
+html[data-dress="night"] .nh-ic{color:var(--gold-hi)}
+html[data-dress="night"] .nh-door{box-shadow:0 0 0 1px var(--hair),0 4px 0 -1px rgba(0,0,0,.45),0 14px 26px -16px rgba(0,0,0,.7)}
+html[data-motion="still"] .nh-door:hover,html[data-motion="still"] .nh-door:hover .nh-ic{transform:none}
+@media (max-width:900px){.nh-doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.nh-doors{grid-template-columns:1fr}.nh-title{font-size:1.7rem}}

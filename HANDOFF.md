@@ -24,7 +24,7 @@ REPOSITORIES (clone all four side by side in one folder, as clavis (or Clavis-Ma
   new copy never shows the old copy's page (platforms/desktop/app.py: settle_the_address, check_own_page_later; the
   test "An older copy still holding the app's address gives way" in both desktop workflows). Merge it into the branch
   you build on before the next build.
-- Builds 148 to 159 (29 November 2026) were made on claude/tender-fermat-3f415n, with build 147 (claude/festive-einstein-sjyhuk) merged
+- Builds 148 to 160 (29 November 2026) were made on claude/tender-fermat-3f415n, with build 147 (claude/festive-einstein-sjyhuk) merged
   in, in the three Clavis repositories and the website's. Merge them into the branch you build on before the next build.
 - Reference (clone read-only): DevGroup2313/Ingenium-Mac-Mini (source/build/thoughts = the shared thoughts panel and
   quiet screen; source/build/jewels = the family's cut-stone keys; source/offline_project/french = the family's French
@@ -1139,6 +1139,17 @@ STATE
     open Clear browsing data (src/browser.js, the "build 159" block in src/clavis.css).
   - Display has "A white ground" (whiteGround; html[data-white="1"]): by Day the Wisteria film goes and the ground is white everywhere.
   Tests: t_browser159 9/9 (new), t_browser158 9/9, t_tabs 48/48, t_browser148 60/60 and the other suites.
+- Build 160 (29 November): the browser's own Home, and the ground and the cards four ways. My words: "give Clavis' web browser its own Home page
+  instead of using the "New tab" page. I want both ... When I click to open the web browser, it should open to its own Home page the same way when
+  I click to open the search engine it opens to the search engine's Home page"; "I want the wisteria pink background as an option, as well as the
+  plain white background and then perhaps two combination options of white background with wisteria pink cards and buttons and such and vice versa".
+  - The browser's Home (src/tabs.js X.home, an internal tab "home"; src/browser.js drawHome): a greeting with the day in Latin, four raised keys
+    (A new tab, The search engine, History, Clear browsing data), Pick up where you left off, the Reading list, the Favourites. One Home only.
+  - The door's "Open the browser", Home's Browse and the Web key (with no page open) open Home; + and Ctrl T still open the New tab (the start
+    page); a ⌂ key in the bar, after reload, brings Home back.
+  - Display, Look: "Ground and cards" (setting ground: tint, white, white-tint, tint-white; html[data-ground]) replaces 159's switch: all in the
+    day colour, all white, a white ground with cards and keys in the day colour, or the day colour's ground with white cards and keys. By day only.
+  Tests: t_browser160 15/15 (new); t_browser159 now sets ground instead of whiteGround.
 - MY REQUESTS OF 29 NOVEMBER FOR CLAVIS STILL TO DO: the live time as a third key on the top bar, opening the Sky panel; the Sky page;
   a reworked Vesta page with no mention of Ingenium; the full "At the desk" status bar and panel inside the Online panel, with Custodia's
   and Clepsydra's whole systems; the sign-in and sign-out settings wired into the Online panel; Clavis's own Custodia and Settings pages
@@ -1198,7 +1209,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_seal153.js http://127.0.0.1:8151/clavis.html (the gold astrolabe), python3 -I tests/t_icons153.py (certificates, the logo cache)
   node tests/t_browser155.js http://127.0.0.1:8151/clavis.html (the side buttons over a website, the logo shown now, the astrolabe in view), python3 -I tests/t_icons155.py
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 159.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 160.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
