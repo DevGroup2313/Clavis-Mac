@@ -69,7 +69,7 @@ SP.init=function(){
 SP.quiet=function(){if(QS)QS.open();};
 
 /* ---------- the side buttons, as Carpe Diem has them ---------- */
-/* Bare glyphs down the right edge, with no ring, no circle and no blur: 🔔 notifications and reminders, 🌿 the quiet
+/* Bare glyphs down the right edge, with no ring, no circle and no blur: 🔔 notifications and reminders, 🕊️ the quiet
    screen, 💭 the thoughts panel, 🌙 day or night, ⏳ the Clepsydra (the focus clock, as Ingenium's and Carpe Diem's),
    🗒️ Schedae (the sticky notes). Carpe Diem's measures: 48 px keys, 36 px glyphs, the lowest 52 px above the foot of
    the window and each 56 px above the last; the bell rings when something waits, the hourglass and the notepad turn
@@ -84,7 +84,7 @@ function fabs(){var f=$("fabs");LV.clear(f);var tucked=false;try{tucked=localSto
     on:{click:function(){tucked=!tucked;try{localStorage.setItem("clavis_tuck",tucked?"1":"0");}catch(e){}fabs();var t=$("fab-tuck");if(t)t.focus();}}},tucked?"‹":"›"));
   var col=h("div.fab-col",{"aria-hidden":tucked?"true":null});if(tucked)col.inert=true;f.appendChild(col);
   col.appendChild(fab("fab-bell","🔔",T("Notifications & reminders","Notifications et rappels"),function(){SP.bell&&SP.bell();},[h("span.fab-n#fab-bell-n",{"aria-hidden":"true"})]));
-  col.appendChild(fab("fab-quiet","🌿",T("Quiet screen","Écran calme"),SP.quiet));
+  col.appendChild(fab("fab-quiet","🕊️",T("Quiet screen","Écran calme"),SP.quiet));
   col.appendChild(fab("fab-thought","💭",T("Catch a thought (Ctrl and full stop)","Noter une pensée (Ctrl et point)")));
   col.appendChild(fab("fab-dress",LV.night()?"☀️":"🌙",LV.night()?T("Day","Jour"):T("Night","Nuit"),function(){if(LV.flipDress)LV.flipDress();else LV.set("dress",LV.night()?"day":"night");}));  /* build 126: Auto is kept (LV.flipDress) */
   /* build 140: pressed while the water runs, the hourglass stills it (Reset); pressed while still, it opens the card, as in Ingenium */
@@ -115,7 +115,7 @@ var TOUR=[
   {ch:["Calm","Calme"],sel:"#fab-clock",t:["⏳ The Clepsydra","⏳ La Clepsydre"],b:["A focus clock, as Carpe Diem and Ingenium have it: sprints of focus with short and long breaks, and Custodia, a watch that offers a rest after a long stretch. Start it and the hourglass counts down; press the hourglass while the water runs to still it.","Un minuteur de concentration, comme ceux de Carpe Diem et d’Ingenium : des séances de concentration avec de courtes et de longues pauses, et Custodia, une veille qui propose un repos après un long moment. Lancez-le et le sablier décompte ; touchez le sablier pendant que l’eau coule pour l’arrêter."]},
   {ch:["Calm","Calme"],sel:"#fab-bell",t:["🔔 Notifications and reminders","🔔 Notifications et rappels"],b:["What waits for you in Clavis: searches put aside for later, thoughts in the Inbox, a library with no recent copy. Clear each one, or snooze it for three days or a week.","Ce qui vous attend dans Clavis : les recherches mises de côté, les pensées dans la Boîte, une bibliothèque sans copie récente. Effacez chacun, ou reportez-le de trois jours ou d’une semaine."]},
   {ch:["Calm","Calme"],sel:"#fab-notes",t:["🗒️ Schedae, sticky notes","🗒️ Schedae, les notes autocollantes"],b:["Carpe Diem’s sticky notes: a note floats over every page until you unpin it, in six papers by day and by night. Keep its words in your library, or copy them anywhere.","Les notes autocollantes de Carpe Diem : une note flotte sur chaque page jusqu’à ce que vous la détachiez, en six papiers de jour comme de nuit. Gardez ses mots dans votre bibliothèque, ou copiez-les n’importe où."]},
-  {ch:["Calm","Calme"],sel:"#fab-quiet",t:["🌿 Quiet screen","🌿 Écran calme"],b:["When it is all too much: one still screen, a slow breathing circle, and one way back.","Quand tout est de trop : un écran immobile, un cercle qui respire lentement, et un seul chemin de retour."]},
+  {ch:["Calm","Calme"],sel:"#fab-quiet",t:["🕊️ Quiet screen","🕊️ Écran calme"],b:["When it is all too much: one still screen, a slow breathing circle, and one way back.","Quand tout est de trop : un écran immobile, un cercle qui respire lentement, et un seul chemin de retour."]},
   {ch:["Calm","Calme"],sel:"#bar-display, #bar-menu",t:["Display","Affichage"],b:["Day, Night or Auto; text size and spacing; the Hyperlegible letters; calm results, less motion, a reading ruler. Each choice has a tip beneath it, and a box finds any setting by its words.","Jour, Nuit ou Auto ; taille et espacement du texte ; les lettres Hyperlisibles ; résultats calmes, moins de mouvement, une règle de lecture. Chaque choix a un conseil, et une boîte trouve tout réglage par ses mots."]},
   {ch:["Calm","Calme"],sel:"#bar-guide, #bar-menu",t:["Come back any time","Revenez quand vous voulez"],b:["The Guide opens this tour again. That is all: the door is open.","Le Guide rouvre cette visite. C’est tout : la porte est ouverte."]}];
 var tourAt=-1,ring=null,card=null;

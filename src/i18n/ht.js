@@ -673,7 +673,7 @@ window.LV_HT={
 "✓ Found it":"✓ Mwen jwenn li",
 "✓ Kept":"✓ Kenbe",
 "✓ Kept to read offline":"✓ Kenbe pou li san koneksyon",
-"🌿 Quiet screen":"🌿 Ekran trankil",
+"🕊️ Quiet screen":"🕊️ Ekran trankil",
 "🎛 Display and settings":"🎛 Afichaj ak reglaj",
 "💭 Catch a thought":"💭 Note yon panse",
 "🔎 Search it now":"🔎 Chèche l kounye a",

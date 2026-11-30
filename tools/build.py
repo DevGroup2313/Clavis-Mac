@@ -154,7 +154,7 @@ def build(edition=None):
     boot = boot.replace("CV_BOOT_LOGO_DAY", uri(os.path.join(logo128, "astrolabe-day.png"), "image/png")).replace("CV_BOOT_LOGO_NIGHT", uri(os.path.join(logo128, "astrolabe-night.png"), "image/png"))
     # build 112: the side column's pictures for Windows 10, as Ingenium's (vendor/emoji, Microsoft's Fluent flat emoji, MIT licence)
     emo_dir = os.path.join(HERE, "vendor", "emoji")
-    emo = {"\U0001F514": "bell_flat.svg", "\U0001F33F": "herb_flat.svg", "\U0001F4AD": "thought_balloon_flat.svg", "\U0001F319": "crescent_moon_flat.svg",
+    emo = {"\U0001F514": "bell_flat.svg", "\U0001F33F": "herb_flat.svg", "\U0001F54A": "dove_flat.svg", "\U0001F4AD": "thought_balloon_flat.svg", "\U0001F319": "crescent_moon_flat.svg",
            "\u2600": "sun_flat.svg", "\u23F3": "hourglass_not_done_flat.svg", "\u231B": "hourglass_not_done_flat.svg", "\U0001F5D2": "spiral_notepad_flat.svg"}
     seals += "window.CV_EMOJI=" + json.dumps({k: uri(os.path.join(emo_dir, v), "image/svg+xml") for k, v in emo.items()}) + ";"
     # build 124: when the settings are sealed (a profile on this device), the page dresses itself from the plain look the lock keeps

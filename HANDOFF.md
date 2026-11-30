@@ -1164,7 +1164,21 @@ STATE
   simple, underlined; Gilt becomes Wisteria) even where it was saved otherwise (core.js). The Author Studio is a tab after Your data (ui2.js).
   By night the astrolabe's face is a third there, the page's dark seen through it, its hours firm (src/astro3d.js; logos painted again).
   Tests: t_display162 6/6 (new), t_smoke 191/191, t_lang all, t_browser160 16/16, t_seal153 24/24 (its Gold checks now expect none).
-  WAITING FOR MY WORD: the astrolabe three times in the browser's head (the strip's Clavis tab, the bar, the New tab's date): recommendations given.
+  WAITING FOR MY WORD: the astrolabe three times in the browser's head (the strip's Clavis tab, the bar, the browser's Home greeting):
+  recommendations given again on 30 November (1, recommended: the bar keeps the astrolabe; the strip's Clavis tab shows a gold magnifier
+  and the word Search; the Home greeting stands without one, under a fine gold rule. 2: the Home keeps it large; the bar shows the name
+  alone; the strip a magnifier. 3: the strip keeps a small one, as a site's logo; the bar and the Home show the name alone).
+- Build 163 (30 November): the Quiet screen's side key is a dove, as Phaistos's is. My words: "I really like the bird emoji for the Quiet
+  Screen room from Phaistos and I want you to replace the leaf emoji from all of the apps buttons starting with Ingenium and Clavis."
+  The key (src/support.js), the guided tour's line, the French and Kreyol words (i18n), and on Windows 10 Microsoft's Fluent flat dove
+  (vendor/emoji/dove_flat.svg, MIT, beside the others; tools/build.py). Tests: t_smoke 191/191, t_browser160 16/16, t_display162 6/6.
+- STILL TO DO, MY WORDS OF 30 NOVEMBER: "Clavis' iphone app's display and setup is all messed up and most of the fixed from the last updates
+  are not applied to it, for one, the web browser does not look the same as it does on the desktops ... I want full and complete parity for
+  the Fire Tablet and Iphone/Ipad builds, do not take shortcuts". Found: the iPhone/iPad shell (iphone-ipad/Clavis/DeskView.swift) gives the
+  page only file saving and the clipboard; the browser's native tabs (platforms/desktop/app.py: TabHost, the tabs_* calls and the events it
+  sends back to LV.tabs.native) exist only on the Mac and Windows, so on the iPhone, iPad and tablet the browser falls back to plain links.
+  To do: the same tab host in Swift (WKWebView tabs under the page, the tabs_* bridge, logos, night on the pages, history, clearing data)
+  and in Java for the tablet, tested on GitHub (clavis-ios.yml, clavis-apk.yml).
 - MY REQUESTS OF 29 NOVEMBER FOR CLAVIS STILL TO DO: the live time as a third key on the top bar, opening the Sky panel; the Sky page;
   a reworked Vesta page with no mention of Ingenium; the full "At the desk" status bar and panel inside the Online panel, with Custodia's
   and Clepsydra's whole systems; the sign-in and sign-out settings wired into the Online panel; Clavis's own Custodia and Settings pages
@@ -1224,7 +1238,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_seal153.js http://127.0.0.1:8151/clavis.html (the gold astrolabe), python3 -I tests/t_icons153.py (certificates, the logo cache)
   node tests/t_browser155.js http://127.0.0.1:8151/clavis.html (the side buttons over a website, the logo shown now, the astrolabe in view), python3 -I tests/t_icons155.py
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 162.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 163.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
