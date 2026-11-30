@@ -1155,6 +1155,16 @@ STATE
   Display's Ground and cards offers three ways (all in the day colour, all white, the day colour's ground with white cards); a ground once set to
   the removed one opens as plain White (core.js, ui2.js; its rules gone from clavis.css). Tests: t_browser160 16/16, t_smoke 191/191, t_lang all.
   (Made in the session that also shipped Ingenium 8.19 and Phaistos 3.7; the website's copy was skipped: Offline-project-forest not cloned there.)
+- Build 162 (30 November): Display simpler, and the astrolabe's face by Night smoked glass. My words: "remove the tan colour options from the
+  Display panel and the top bar option only keeping the simple option ... remove the Onyx and Midnight Night mode colours display options,
+  Aubergine is Clavis' official Night mode colour. Please do the same for the "Satin gilt" choice ... entirely remove the Paper section ...
+  remove the Links section, I want the "Underlined" to be the default ... the Author Studio ... should at the very least be one of the tabs on
+  the panel and be placed right after the "Your data" tab"; "The inside of the Clavis logo on Night mode looks black and not translucent".
+  Gone from Display: Paper, the Gilt day colour, Night colour, Gold, Top bar, Links; each stays at Clavis's own (Ivory, Aubergine, polished,
+  simple, underlined; Gilt becomes Wisteria) even where it was saved otherwise (core.js). The Author Studio is a tab after Your data (ui2.js).
+  By night the astrolabe's face is a third there, the page's dark seen through it, its hours firm (src/astro3d.js; logos painted again).
+  Tests: t_display162 6/6 (new), t_smoke 191/191, t_lang all, t_browser160 16/16, t_seal153 24/24 (its Gold checks now expect none).
+  WAITING FOR MY WORD: the astrolabe three times in the browser's head (the strip's Clavis tab, the bar, the New tab's date): recommendations given.
 - MY REQUESTS OF 29 NOVEMBER FOR CLAVIS STILL TO DO: the live time as a third key on the top bar, opening the Sky panel; the Sky page;
   a reworked Vesta page with no mention of Ingenium; the full "At the desk" status bar and panel inside the Online panel, with Custodia's
   and Clepsydra's whole systems; the sign-in and sign-out settings wired into the Online panel; Clavis's own Custodia and Settings pages
@@ -1214,7 +1224,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_seal153.js http://127.0.0.1:8151/clavis.html (the gold astrolabe), python3 -I tests/t_icons153.py (certificates, the logo cache)
   node tests/t_browser155.js http://127.0.0.1:8151/clavis.html (the side buttons over a website, the logo shown now, the astrolabe in view), python3 -I tests/t_icons155.py
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 161.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 162.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

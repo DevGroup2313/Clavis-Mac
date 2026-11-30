@@ -146,7 +146,7 @@ LV.hl=function(text,words,max){text=String(text||"");if(max)text=LV.trunc(text,m
 /* ---------- the settings ---------- */
 var SKEY="clavis_settings";
 LV.DEFAULTS={libLink:"",libLinkUrl:"",libLinkName:"",lang:(function(l){l=(l||"en").slice(0,2);return l==="fr"||l==="ht"?l:"en";})(navigator.language),dress:"auto",depth:"raised",text:"m",gap:"normal",font:"family",motion:"full",
-  links:"plain",snippets:"full",thumbs:true,calmResults:false,perPage:10,ruler:false,
+  links:"underline",snippets:"full",thumbs:true,calmResults:false,perPage:10,ruler:false,
   pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",tabOffer:true,tabDock:"open",pageDark:"auto",ntHide:[],favBar:true,ntShow:{},seal:"instrument",gold:"polished",tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,bar:"simple",
   wikiLang:"auto",safe:true,seSite:"stackoverflow",marginaliaKey:"",openalexKey:"",mailto:"",
   ipFrom:"auto",ipTo:"",ipRecent:[],suggestWeb:"off",offlineOnly:false,braveKey:"",searxUrl:"",adLinks:"down",
@@ -170,6 +170,14 @@ LV.save=function(){try{localStorage.setItem(SKEY,JSON.stringify(LV.S));}catch(e)
    please make the fix and add this display look as an option on the app and make it the default look." The simple bar (the status and the
    Menu) is the default, given once to every copy already installed; the full bar is a choice in Display, Look, and is kept. */
 (function(){try{if(!localStorage.getItem("clavis_bar126")){LV.S.bar="simple";localStorage.setItem("clavis_bar126","1");LV.save();}}catch(e){}})();
+/* build 162, her words (30 November 2026): "remove the tan colour options from the Display panel and the top bar option only keeping the simple
+   option ... remove the Onyx and Midnight Night mode colours display options, Aubergine is Clavis' official Night mode colour. Please do the same
+   for the "Satin gilt" choice ... entirely remove the Paper section ... remove the Links section, I want the "Underlined" to be the default".
+   Those choices are gone from Display, and each stays at Clavis's own: Ivory, Aubergine, the polished gold, the simple bar, links underlined;
+   a day once set to Gilt (the tan) is Wisteria. */
+(function(){try{var S=LV.S,ch=false;function pin(k,v){if(S[k]!==v){S[k]=v;ch=true;}}
+  pin("paper","ivory");pin("tintNight","aubergine");pin("gold","polished");pin("bar","simple");pin("links","underline");
+  if(S.tintDay==="gilt"){S.tintDay="wisteria";ch=true;}if(ch)LV.save();}catch(e){}})();
 /* build 134: Dusk (the tan dress) is gone, at her word ("I told you that I wanted it GONE!"): a copy that kept it opens on Auto */
 (function(){try{if(LV.S.dress==="dusk"){LV.S.dress="auto";LV.save();}}catch(e){}})();
 LV.set=function(k,v){LV.S[k]=v;if(k==="dress")LV.S.dressHold=0;LV.save();LV.dress();LV.emit("settings",k);};

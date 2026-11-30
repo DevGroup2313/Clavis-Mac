@@ -53,7 +53,7 @@ function jewel(nx,ny,nz,R,L,o){var E=studio(R[0],R[1],R[2])*.72,lum=Math.min(1,E
   for(i=0;i<3;i++){Fi=Math.pow(F[i],deep);Fi=Fi+(1-Fi)*f*.35;v=E*Fi;v=v<1?v:1+(v-1)/(1+(v-1)*1.5);o[i]=Math.min(1,srgb(Math.min(1,v*.9))*.62+SAT[i]*d*.48+gl*GL[i]);}}
 
 /* the colours that are not gold: the plate's enamel, the star in the key's bow, the pearls at the rete's stars */
-var FACE={day:[.985,.968,.918],night:[.075,.072,.078]},STAR={day:[.1,.1,.12],night:[.97,.9,.7]},PEARL=[.97,.95,.9];
+var FACE={day:[.985,.968,.918],night:[.12,.112,.126]},STAR={day:[.1,.1,.12],night:[.97,.9,.7]},PEARL=[.97,.95,.9];
 var CAST={day:"rgba(64,44,12,.5)",night:"rgba(0,0,0,.66)"},CAST2={day:"rgba(64,44,12,.3)",night:"rgba(0,0,0,.4)"};
 
 /* r262's exact distance transform (Felzenszwalb) and its soft blur */
@@ -129,7 +129,11 @@ function paint(Q,nt,F,c){var n=Q.n,N=n*n,x=(c||(c=cv(n))).getContext("2d"),im=x.
     ink=Q.cut?Q.cut[i]:0;if(ink>0){var dk=1-(FINISH==="satin"?.68:.5)*ink;r*=dk;g*=dk*(FINISH==="satin"?.92:1);b*=dk*(FINISH==="satin"?.8:1);}
     /* the silhouette's edge a little darker, as the Phi's (logo(): 1 - .25 edge) */
     t=1-.25*Q.edge[i];
-    o[j]=Math.min(255,r*t*255+.5);o[j+1]=Math.min(255,g*t*255+.5);o[j+2]=Math.min(255,b*t*255+.5);o[j+3]=Q.al[i]*255;}
+    /* build 162, her words (30 November 2026): "The inside of the Clavis logo on Night mode looks black and not translucent with the background
+       seeping through": by night the face is smoked glass, about a third of it there, the page's own dark seen through it; its engraved hours
+       stay firm, and the gold, the star and the pearl are as solid as ever */
+    var A=Q.al[i];if(nt&&m===MAT_FACE)A*=Math.min(1,.34+.6*(ink||0));
+    o[j]=Math.min(255,r*t*255+.5);o[j+1]=Math.min(255,g*t*255+.5);o[j+2]=Math.min(255,b*t*255+.5);o[j+3]=A*255;}
   x.putImageData(im,0,0);return c;}
 /* a part's shadow, cast down and to the right by how high it stands (Blend's way: the canvas's own shadow of a picture drawn off the page) */
 function cast(src,n,u,lift,col){var c=cv(n),x=c.getContext("2d");x.shadowColor=col;x.shadowBlur=Math.max(1,lift*1.2*u);x.shadowOffsetX=n*2+LX*lift*u;x.shadowOffsetY=LY*lift*u;x.drawImage(src,-n*2,0);return c;}
