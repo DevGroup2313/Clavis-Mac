@@ -1150,6 +1150,11 @@ STATE
   - Display, Look: "Ground and cards" (setting ground: tint, white, white-tint, tint-white; html[data-ground]) replaces 159's switch: all in the
     day colour, all white, a white ground with cards and keys in the day colour, or the day colour's ground with white cards and keys. By day only.
   Tests: t_browser160 15/15 (new); t_browser159 now sets ground instead of whiteGround.
+- Build 161 (30 November): "White, Wisteria cards" gone. My words: "I also want you to remove the "White, Wisteria cards" option from the "Ground
+  and cards section on Clavis' Display panel. That option looks really bad needs to be entirely removed from the app's settings and display panel".
+  Display's Ground and cards offers three ways (all in the day colour, all white, the day colour's ground with white cards); a ground once set to
+  the removed one opens as plain White (core.js, ui2.js; its rules gone from clavis.css). Tests: t_browser160 16/16, t_smoke 191/191, t_lang all.
+  (Made in the session that also shipped Ingenium 8.19 and Phaistos 3.7; the website's copy was skipped: Offline-project-forest not cloned there.)
 - MY REQUESTS OF 29 NOVEMBER FOR CLAVIS STILL TO DO: the live time as a third key on the top bar, opening the Sky panel; the Sky page;
   a reworked Vesta page with no mention of Ingenium; the full "At the desk" status bar and panel inside the Online panel, with Custodia's
   and Clepsydra's whole systems; the sign-in and sign-out settings wired into the Online panel; Clavis's own Custodia and Settings pages
@@ -1209,7 +1214,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_seal153.js http://127.0.0.1:8151/clavis.html (the gold astrolabe), python3 -I tests/t_icons153.py (certificates, the logo cache)
   node tests/t_browser155.js http://127.0.0.1:8151/clavis.html (the side buttons over a website, the logo shown now, the astrolabe in view), python3 -I tests/t_icons155.py
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 160.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 161.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

@@ -3548,17 +3548,10 @@ html[data-dress="day"][data-ground="white"][data-tint-day] .key.gold{--key-lip:#
 html[data-dress="day"][data-ground="white"] body,html[data-dress="day"][data-ground="white"][data-tint-day] body{background:#ffffff !important}
 html[data-dress="day"][data-ground="white"][data-tint-day] .bar{background-color:rgba(255,255,255,.94)}
 
-/* ============ build 160: the ground and the cards, four ways. Her words (29 November 2026): "I want the wisteria pink background as an option, as
+/* ============ build 160: the ground and the cards, four ways (three from build 161). Her words (29 November 2026): "I want the wisteria pink background as an option, as
    well as the plain white background and then perhaps two combination options of white background with wisteria pink cards and buttons and such
    and vice versa". The day colour (Wisteria, Gilt, Lapis or Lavender) gives the tint; by night nothing changes. ============ */
-/* a white ground, the cards and keys in the day colour */
-html[data-dress="day"][data-ground="white-tint"],html[data-dress="day"][data-ground="white-tint"][data-tint-day][data-paper]{
-  --bg:#ffffff;--bg-2:#f7f6f8;--wall:#ebe6ec;--track:#f6f2f6;
-  --paper:var(--t1);--paper-2:var(--t1);--paper-3:var(--t2);
-  --key-face:linear-gradient(180deg,#ffffff 0%,var(--t1) 58%,var(--t2) 100%);--key-lip:var(--t2);--key-line:var(--t3)}
-html[data-dress="day"][data-ground="white-tint"] body,html[data-dress="day"][data-ground="white-tint"][data-tint-day][data-paper] body{background:#ffffff !important}
-html[data-dress="day"][data-ground="white-tint"][data-tint-day] .bar{background-color:rgba(255,255,255,.95)}
-html[data-dress="day"][data-ground="white-tint"][data-tint-day] .key.gold{--key-lip:var(--t2)}
+/* (build 161: the white ground with cards and keys in the day colour is gone, at her word) */
 /* the day colour's ground, the cards and keys white */
 html[data-dress="day"][data-ground="tint-white"],html[data-dress="day"][data-ground="tint-white"][data-tint-day][data-paper]{
   --paper:#ffffff;--paper-2:#ffffff;--paper-3:#f7f7f8;
