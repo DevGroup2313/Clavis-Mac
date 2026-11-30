@@ -1172,6 +1172,21 @@ STATE
   Screen room from Phaistos and I want you to replace the leaf emoji from all of the apps buttons starting with Ingenium and Clavis."
   The key (src/support.js), the guided tour's line, the French and Kreyol words (i18n), and on Windows 10 Microsoft's Fluent flat dove
   (vendor/emoji/dove_flat.svg, MIT, beside the others; tools/build.py). Tests: t_smoke 191/191, t_browser160 16/16, t_display162 6/6.
+- Build 164 (30 November): Clavis as the device's own browser. My words: "I want Clavis to eventually replace Safari, DuckDuckGo and
+  Chrome as my default browser. I want it fully functional and operational. I want Clavis properly wired into all of my devices and I want
+  my devices to recognise it and ask me if I want to make Clavis my main web browser". The Mac knows Clavis as a web browser
+  (mac.spec: CFBundleURLTypes http/https; the GURL Apple event hands each link in) and, asked, puts up its own confirmation
+  (NSWorkspace setDefaultApplicationAtURL); Windows knows it (setup.iss: HKCU StartMenuInternet Clavis, RegisteredApplications,
+  ClavisURL; app.py registers again at each start) and, asked, opens its Default apps at Clavis; a link handed to a copy already open
+  goes to it (links-to-open.json in the data folder) and opens in a new tab at once (src/tabs.js handed). The Fire tablet knows it too
+  (AndroidManifest.xml: VIEW http/https BROWSABLE, APP_BROWSER, singleTask) and, asked, puts up its own question (Android 10 and later:
+  RoleManager's browser role) or opens its Default apps (Fire OS 7); a link from any app opens in Clavis's own browser view, and "Open in
+  your browser" never sends a page back to Clavis itself. The offer: a card on the browser's Home (Mac, Windows) and on the search's
+  Home (tablet) until Clavis is the browser or I say Not now; Settings, Search: "Your browser" says which browser opens the links and
+  asks. The iPhone and iPad: Apple lets an app become the default browser only with its own entitlement
+  (com.apple.developer.web-browser), granted to a paid developer account on request, which a self-signed copy cannot carry; Settings
+  says so, and nothing is offered there that Apple would refuse. Tests: t_default164 18/18 (new: the Mac, the tablet and the iPhone),
+  t_smoke 191/191, t_browser160 16/16.
 - STILL TO DO, MY WORDS OF 30 NOVEMBER: "Clavis' iphone app's display and setup is all messed up and most of the fixed from the last updates
   are not applied to it, for one, the web browser does not look the same as it does on the desktops ... I want full and complete parity for
   the Fire Tablet and Iphone/Ipad builds, do not take shortcuts". Found: the iPhone/iPad shell (iphone-ipad/Clavis/DeskView.swift) gives the
@@ -1237,8 +1252,9 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_status.js http://127.0.0.1:8151/clavis.html OUT_DIR (the Status panel: sources, privacy, Stay offline, the sealed backup; the surfaces rising)
   node tests/t_seal153.js http://127.0.0.1:8151/clavis.html (the gold astrolabe), python3 -I tests/t_icons153.py (certificates, the logo cache)
   node tests/t_browser155.js http://127.0.0.1:8151/clavis.html (the side buttons over a website, the logo shown now, the astrolabe in view), python3 -I tests/t_icons155.py
+  node tests/t_default164.js http://127.0.0.1:8151/clavis.html (Clavis as the device's browser: the Mac, the tablet and the iPhone)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 163.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 164.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.

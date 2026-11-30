@@ -427,6 +427,21 @@ X.close=function(id,quiet){var t=byId(id);if(!t)return;var order=ordered(),i=ord
   if(!t.internal)call("tabs_close",id,next>0?next:0);else if(active===next)call("tabs_show",next>0?next:0);
   render();};
 X.closedList=function(){return shut.slice();};
+/* build 164: a link the computer handed Clavis (it is the browser now: platforms/desktop/app.py hand_link) opens in a new tab, at once
+   when the tabs are ready, else as soon as they are */
+var handed=[];
+X.handed=function(u){u=LV.safeUrl(u);if(!u)return false;if(ready){X.open(u,{});return true;}handed.push(u);return true;};
+LV.on("tabsready",function(){handed.splice(0).forEach(function(u){X.open(u,{});});});
+/* build 164: whether Clavis opens this computer's links, and the computer asked to make it so (the app's default_browser) */
+X.defaultBrowser=function(make){var n=null;try{n=window.CarpeNative;}catch(e){}
+  /* the tablet's app answers through its own bridge (platforms/android/MainActivity.java: defaultBrowser) */
+  if(n&&typeof n.defaultBrowser==="function"){try{var r=JSON.parse(n.defaultBrowser(!!make)||"null");return Promise.resolve(r&&r.ok?r:null);}catch(e){return Promise.resolve(null);}}
+  return call("default_browser",!!make).then(function(r){return r&&r.ok?r:null;});};
+/* where Clavis can be the browser: "desktop" (the app on a Mac or Windows), "tablet" (the app on a Fire tablet or Android), "apple" (the app
+   on an iPhone or iPad, where Apple must first allow it), or "" (a web page) */
+X.browserHome=function(){var n=null,a=api();try{n=window.CarpeNative;}catch(e){}
+  if(n&&typeof n.defaultBrowser==="function")return "tablet";if(a&&typeof a.default_browser==="function")return "desktop";
+  try{if(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.shellBrowse)return "apple";}catch(e){}return "";};
 X.reopen=function(){var s=shut.pop();if(s&&s.url)X.open(s.url,{pinned:s.pinned});else render();};
 X.go=function(what){var t=cur();if(!t||!frame())return;if(what==="reload"||what==="stop"||what==="back"||what==="forward")call("tabs_go",t.id,what);};
 X.address=function(v,from){v=String(v||"").trim();if(!v)return;var t=byId(from||active),a=UI.asAddress?UI.asAddress(v):"";

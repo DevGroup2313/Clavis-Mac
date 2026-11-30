@@ -141,6 +141,86 @@ public class MainActivity extends Activity {
         root = new FrameLayout(this);
         root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
+        if (savedInstanceState == null) handleLink(getIntent());
+    }
+
+    /* ------------------------------------------------ build 164: Clavis as the tablet's browser
+       Her words (30 November 2026): "I want Clavis to eventually replace Safari, DuckDuckGo and Chrome as my default browser ... I want my
+       devices to recognise it and ask me if I want to make Clavis my main web browser". The tablet knows Clavis as a web browser
+       (AndroidManifest.xml); asked from the page, it puts up its own question (Android 10 and later: the browser role), or opens its
+       Default apps where it has no such question (Fire OS 7); a link any app hands Clavis opens in Clavis's own browser. */
+
+    private static final int ROLE_REQUEST = 4713;
+
+    private boolean isDefaultBrowser() {
+        try {
+            if (Build.VERSION.SDK_INT >= 29) {
+                android.app.role.RoleManager rm = getSystemService(android.app.role.RoleManager.class);
+                if (rm != null && rm.isRoleAvailable(android.app.role.RoleManager.ROLE_BROWSER))
+                    return rm.isRoleHeld(android.app.role.RoleManager.ROLE_BROWSER);
+            }
+            Intent v = new Intent(Intent.ACTION_VIEW, Uri.parse("https://example.org/"));
+            android.content.pm.ResolveInfo ri = getPackageManager().resolveActivity(v, PackageManager.MATCH_DEFAULT_ONLY);
+            return ri != null && ri.activityInfo != null && getPackageName().equals(ri.activityInfo.packageName);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private String askToBeBrowser() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            try {
+                android.app.role.RoleManager rm = getSystemService(android.app.role.RoleManager.class);
+                if (rm != null && rm.isRoleAvailable(android.app.role.RoleManager.ROLE_BROWSER)
+                        && !rm.isRoleHeld(android.app.role.RoleManager.ROLE_BROWSER)) {
+                    startActivityForResult(rm.createRequestRoleIntent(android.app.role.RoleManager.ROLE_BROWSER), ROLE_REQUEST);
+                    return "role";
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        if (Build.VERSION.SDK_INT >= 24) {
+            try {
+                startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS));
+                return "settings";
+            } catch (Exception ignored) {
+            }
+        }
+        try {
+            startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS));
+            return "settings";
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    /* a web link handed to Clavis by another app opens in Clavis's own browser, over the app */
+    private void handleLink(Intent i) {
+        if (i == null || !Intent.ACTION_VIEW.equals(i.getAction())) return;
+        Uri u = i.getData();
+        if (!isWeb(u)) return;
+        openBrowser(u.toString());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleLink(intent);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        /* back from the tablet's Default apps (or its question), the page looks again whether Clavis is the browser */
+        tellPage("window.LV&&LV.emit&&LV.emit('defaultbrowser')");
+    }
+
+    private void tellPage(String js) {
+        try {
+            if (web != null) web.evaluateJavascript(js, null);
+        } catch (Exception ignored) {
+        }
     }
 
     /* ------------------------------------------------ Clavis's own browser (build 139) */
@@ -315,7 +395,27 @@ public class MainActivity extends Activity {
         String sc = u.getScheme();
         if (sc == null || !(sc.equals("https") || sc.equals("http") || sc.equals("mailto"))) return;
         try {
-            startActivity(new Intent(Intent.ACTION_VIEW, u));
+            Intent v = new Intent(Intent.ACTION_VIEW, u);
+            if (isWeb(u) && isDefaultBrowser()) {
+                /* build 164: Clavis is the tablet's browser now, so "your browser" is one of the others, chosen there and then; never Clavis
+                   itself, which would only bring the page back here */
+                java.util.List<android.content.pm.ResolveInfo> all = getPackageManager().queryIntentActivities(v,
+                        Build.VERSION.SDK_INT >= 23 ? PackageManager.MATCH_ALL : 0);
+                java.util.ArrayList<android.content.ComponentName> mine = new java.util.ArrayList<>();
+                int others = 0;
+                for (android.content.pm.ResolveInfo ri : all) {
+                    if (ri.activityInfo == null) continue;
+                    if (getPackageName().equals(ri.activityInfo.packageName))
+                        mine.add(new android.content.ComponentName(ri.activityInfo.packageName, ri.activityInfo.name));
+                    else others++;
+                }
+                if (others == 0) return;
+                Intent ch = Intent.createChooser(v, words("Open with", "Ouvrir avec", "Louvri avèk"));
+                if (Build.VERSION.SDK_INT >= 24) ch.putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, mine.toArray(new android.content.ComponentName[0]));
+                startActivity(ch);
+                return;
+            }
+            startActivity(v);
         } catch (Exception ignored) {
         }
     }
@@ -439,6 +539,25 @@ public class MainActivity extends Activity {
             return ok[0];
         }
 
+        /* build 164: whether Clavis is the tablet's browser; asked to make it so, the tablet puts up its own question, or its Default apps */
+        @JavascriptInterface
+        public String defaultBrowser(final boolean make) {
+            boolean is = isDefaultBrowser();
+            String via = "";
+            if (make && !is) {
+                final String[] v = { "" };
+                final java.util.concurrent.CountDownLatch done = new java.util.concurrent.CountDownLatch(1);
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        try { v[0] = askToBeBrowser(); } finally { done.countDown(); }
+                    }
+                });
+                try { done.await(2, java.util.concurrent.TimeUnit.SECONDS); } catch (InterruptedException ignored) { }
+                via = v[0];
+            }
+            return "{\"ok\":true,\"is\":" + is + ",\"platform\":\"android\",\"via\":\"" + via + "\"}";
+        }
+
         @JavascriptInterface
         public String appInfo() {
             return "{\"app\":\"@@NAME@@\",\"build\":\"@@PASS@@\",\"shell\":\"android\"}";
@@ -452,6 +571,11 @@ public class MainActivity extends Activity {
                 filePathCallback.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(resultCode, data));
                 filePathCallback = null;
             }
+            return;
+        }
+        if (requestCode == ROLE_REQUEST) {
+            /* the tablet's answer: the page looks again (its Home card goes once Clavis is the browser) */
+            tellPage("window.LV&&LV.emit&&LV.emit('defaultbrowser')");
             return;
         }
         if (requestCode == SAVE_FILE_REQUEST) {

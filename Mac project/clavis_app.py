@@ -744,7 +744,7 @@ def web_get(url, headers=None):
     url = str(url or "")
     if len(url) > 4096 or not web_allowed(url):
         return {"status": 0, "error": "not allowed"}
-    h = {"Accept": "application/json", "User-Agent": "Clavis/163 (The Offline Project)"}
+    h = {"Accept": "application/json", "User-Agent": "Clavis/164 (The Offline Project)"}
     for k, v in (headers or {}).items():
         if k in ("X-Subscription-Token", "Accept-Language", "Accept") and isinstance(v, str) and len(v) < 400 and "\n" not in v and "\r" not in v:
             h[k] = v
@@ -3537,6 +3537,254 @@ def tabs_test(window, api, folder):
     end_now(0)
 
 
+# ------------------------------------------------ build 164: Clavis as the computer's own browser
+# Her words (30 November 2026): "I want Clavis to eventually replace Safari, DuckDuckGo and Chrome as my default browser. I want it fully
+# functional and operational. I want Clavis properly wired into all of my devices and I want my devices to recognise it and ask me if I
+# want to make Clavis my main web browser and such".
+# - The Mac lists Clavis among its web browsers (its Info.plist names http and https: mac.spec) and hands it each link it is asked to open
+#   (the Get URL event, below): the link opens in a new tab of the open window, and the window comes forward.
+# - Windows lists Clavis among its web browsers once Clavis is registered for the one who uses it: at every start, in that person's own part
+#   of the registry (no administrator asked; the installer writes the same), so a copy moved or updated is always the one named. Windows then
+#   starts Clavis with the link: a Clavis already open takes it (a small mailbox beside the library, read twice a second) and comes forward;
+#   the new start ends at once.
+# - The page asks, once, whether to make Clavis the browser (src/browser.js, and Settings, Search): the Mac is asked, and asks her to
+#   confirm; on Windows, which lets no program choose itself, its own Default apps page opens on Clavis, where she chooses.
+_LINKS = {"q": [], "lock": _threading.Lock(), "api": None, "said_hello": False, "keep": []}
+
+
+def links_given(argv=None):
+    """the web addresses this start was given (Windows starts the browser with the link), each one a tab may open"""
+    out = []
+    for a in (sys.argv[1:] if argv is None else argv):
+        a = str(a or "").strip().strip('"')
+        if a.lower().startswith(("http://", "https://")) and tab_url_ok(a) and a not in out:
+            out.append(a)
+    return out[:12]
+
+
+def _mailbox():
+    d = storage_dir() or os.path.join(os.path.expanduser("~"), ".clavis")
+    try:
+        os.makedirs(d, exist_ok=True)
+    except Exception:
+        pass
+    return os.path.join(d, "links-to-open.json")
+
+
+def hand_to_open_copy(links):
+    """a Clavis is already open: the links go into its mailbox, and it opens each in a new tab"""
+    if not links:
+        return
+    p = _mailbox()
+    now = time.time()
+    try:
+        old = _json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
+    except Exception:
+        old = []
+    old = [x for x in old if isinstance(x, dict) and now - float(x.get("at") or 0) < 120][-20:]
+    old += [{"url": u, "at": now} for u in links]
+    tmp = p + ".part"
+    try:
+        with open(tmp, "w", encoding="utf-8") as f:
+            _json.dump(old, f)
+        os.replace(tmp, p)
+        log_problem("links: %d handed to the open copy" % len(links))
+    except Exception:
+        log_problem("links: could not be handed to the open copy", sys.exc_info())
+
+
+def watch_mailbox():
+    """the open copy: the links another start handed it open in new tabs"""
+    def loop():
+        p = _mailbox()
+        while True:
+            time.sleep(0.5)
+            try:
+                if not os.path.exists(p):
+                    continue
+                with open(p, encoding="utf-8") as f:
+                    lst = _json.load(f)
+                os.remove(p)
+                for x in lst if isinstance(lst, list) else []:
+                    u = str((x or {}).get("url") or "")
+                    if tab_url_ok(u):
+                        hand_link(u)
+            except Exception:
+                time.sleep(1.5)
+    _threading.Thread(target=loop, name="clavis-links", daemon=True).start()
+
+
+def hand_link(url):
+    """a link the computer gave Clavis: kept until the page's tabs are ready, then opened in a new tab, the window brought forward"""
+    url = str(url or "")
+    if not tab_url_ok(url):
+        return
+    with _LINKS["lock"]:
+        _LINKS["q"].append(url)
+    flush_links()
+
+
+def flush_links():
+    api = _LINKS["api"]
+    if api is None or not _LINKS["said_hello"] or api._window is None:
+        return
+    with _LINKS["lock"]:
+        urls, _LINKS["q"] = _LINKS["q"][:], []
+    if not urls:
+        return
+    def run():
+        for u in urls:
+            try:
+                api._window.evaluate_js("window.LV&&LV.tabs&&LV.tabs.handed&&LV.tabs.handed(%s);void 0" % _json.dumps(u))
+            except Exception:
+                log_problem("links: the page did not take a link", sys.exc_info())
+        _front()
+    _threading.Thread(target=run, daemon=True).start()
+
+
+def _front():
+    try:
+        if sys.platform == "darwin":
+            from AppKit import NSApp
+            from PyObjCTools import AppHelper
+            AppHelper.callAfter(lambda: NSApp.activateIgnoringOtherApps_(True))
+        elif sys.platform.startswith("win"):
+            _bring_window_forward(wait_s=3.0)
+    except Exception:
+        pass
+
+
+def mac_link_events():
+    """the Mac hands its browser each link to open (the Get URL Apple event); Clavis opens it in a new tab"""
+    if sys.platform != "darwin":
+        return
+    try:
+        import objc
+        from Foundation import NSObject, NSAppleEventManager
+
+        class ClavisLinkEvents(NSObject):
+            @objc.typedSelector(b"v@:@@")
+            def handleGetURL_withReply_(self, event, reply):
+                try:
+                    d = event.paramDescriptorForKeyword_(0x2D2D2D2D)   # keyDirectObject, '----'
+                    u = d.stringValue() if d is not None else ""
+                    if u:
+                        hand_link(str(u))
+                except Exception:
+                    log_problem("links: a link from the Mac could not be read", sys.exc_info())
+
+        h = ClavisLinkEvents.alloc().init()
+        _LINKS["keep"].append(h)
+        NSAppleEventManager.sharedAppleEventManager().setEventHandler_andSelector_forEventClass_andEventID_(
+            h, b"handleGetURL:withReply:", 0x4755524C, 0x4755524C)   # kInternetEventClass, kAEGetURL: 'GURL'
+    except Exception:
+        log_problem("links: the Mac's links could not be heard", sys.exc_info())
+
+
+def register_windows_browser():
+    """Windows lists Clavis among its web browsers: its capabilities and its link handler, in this person's own part of the registry"""
+    if not sys.platform.startswith("win") or not getattr(sys, "frozen", False):
+        return False
+    try:
+        import winreg
+        exe = os.path.abspath(sys.executable)
+        icon = '"%s",0' % exe
+        base = r"Software\Clients\StartMenuInternet\Clavis"
+
+        def put(path, values):
+            k = winreg.CreateKeyEx(winreg.HKEY_CURRENT_USER, path, 0, winreg.KEY_WRITE)
+            try:
+                for n, v in values.items():
+                    winreg.SetValueEx(k, n, 0, winreg.REG_SZ, v)
+            finally:
+                winreg.CloseKey(k)
+        put(base, {"": "Clavis"})
+        put(base + r"\DefaultIcon", {"": icon})
+        put(base + r"\shell\open\command", {"": '"%s"' % exe})
+        put(base + r"\Capabilities", {"ApplicationName": "Clavis", "ApplicationIcon": icon,
+                                      "ApplicationDescription": "Clavis: search, browse and keep, on this computer"})
+        put(base + r"\Capabilities\URLAssociations", {"http": "ClavisURL", "https": "ClavisURL"})
+        put(base + r"\Capabilities\StartMenu", {"StartMenuInternet": "Clavis"})
+        put(r"Software\RegisteredApplications", {"Clavis": base + r"\Capabilities"})
+        put(r"Software\Classes\ClavisURL", {"": "Clavis link", "URL Protocol": "", "FriendlyTypeName": "Clavis link"})
+        put(r"Software\Classes\ClavisURL\DefaultIcon", {"": icon})
+        put(r"Software\Classes\ClavisURL\shell\open\command", {"": '"%s" "%%1"' % exe})
+        try:
+            import ctypes
+            ctypes.windll.shell32.SHChangeNotify(0x08000000, 0, None, None)   # SHCNE_ASSOCCHANGED: Windows reads the lists again
+        except Exception:
+            pass
+        return True
+    except Exception:
+        log_problem("browser: could not be registered with Windows", sys.exc_info())
+        return False
+
+
+def default_browser(make=False):
+    """whether Clavis opens this computer's links; with make, the computer is asked (the Mac asks her to confirm; Windows opens its own
+    Default apps page on Clavis, where she chooses)"""
+    try:
+        if sys.platform == "darwin":
+            from AppKit import NSWorkspace
+            from Foundation import NSURL, NSBundle
+            ws = NSWorkspace.sharedWorkspace()
+            mine = NSBundle.mainBundle().bundleURL()
+            bid = str(NSBundle.mainBundle().bundleIdentifier() or "")
+            if not bid or not str(mine.path()).endswith(".app"):
+                return {"ok": False, "why": "not the app"}
+            cur = ws.URLForApplicationToOpenURL_(NSURL.URLWithString_("https://www.example.com/"))
+            is_ = bool(cur is not None and str(cur.path()) == str(mine.path()))
+            if make and not is_:
+                from PyObjCTools import AppHelper
+
+                def ask():
+                    try:
+                        if hasattr(ws, "setDefaultApplicationAtURL_toOpenURLsWithScheme_completionHandler_"):
+                            def then(err):
+                                log_problem("browser: the Mac answered for https (%s)" % (err,))
+
+                            def first(err):
+                                log_problem("browser: the Mac answered for http (%s)" % (err,))
+                                if err is None:
+                                    ws.setDefaultApplicationAtURL_toOpenURLsWithScheme_completionHandler_(mine, "https", then)
+                            ws.setDefaultApplicationAtURL_toOpenURLsWithScheme_completionHandler_(mine, "http", first)
+                        else:
+                            import ctypes
+                            cf = ctypes.cdll.LoadLibrary("/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation")
+                            cs = ctypes.cdll.LoadLibrary("/System/Library/Frameworks/CoreServices.framework/CoreServices")
+                            cf.CFStringCreateWithCString.restype = ctypes.c_void_p
+                            cf.CFStringCreateWithCString.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_uint32]
+                            cs.LSSetDefaultHandlerForURLScheme.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+                            b = cf.CFStringCreateWithCString(None, bid.encode("utf-8"), 0x08000100)
+                            for sch in (b"http", b"https"):
+                                cs.LSSetDefaultHandlerForURLScheme(cf.CFStringCreateWithCString(None, sch, 0x08000100), b)
+                    except Exception:
+                        log_problem("browser: the Mac could not be asked", sys.exc_info())
+                AppHelper.callAfter(ask)
+            return {"ok": True, "platform": "mac", "is": is_, "asked": bool(make and not is_)}
+        if sys.platform.startswith("win"):
+            import winreg
+            prog = ""
+            try:
+                k = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\Shell\Associations\UrlAssociations\https\UserChoice")
+                prog = str(winreg.QueryValueEx(k, "ProgId")[0] or "")
+                winreg.CloseKey(k)
+            except OSError:
+                pass
+            is_ = prog == "ClavisURL"
+            if make and not is_:
+                register_windows_browser()
+                try:
+                    os.startfile("ms-settings:defaultapps?registeredAppUser=Clavis")   # noqa: Windows's own Default apps, on Clavis
+                except Exception:
+                    os.startfile("ms-settings:defaultapps")
+            return {"ok": True, "platform": "windows", "is": is_, "asked": bool(make and not is_)}
+    except Exception:
+        log_problem("browser: the computer could not be asked", sys.exc_info())
+        return {"ok": False, "why": "error"}
+    return {"ok": False, "why": "platform"}
+
+
 def traceback_text():
     import traceback
     return traceback.format_exc()[-1500:]
@@ -3560,7 +3808,15 @@ class Api:
 
     # build 147: the page's tabs (src/tabs.js); each opens a page in a web view of its own inside this window
     def tabs_hello(self):
-        return self._tabs().hello()
+        out = self._tabs().hello()
+        if self is _LINKS["api"]:   # build 164: the links handed to Clavis open once the page's tabs are ready
+            _LINKS["said_hello"] = True
+            _threading.Timer(0.35, flush_links).start()
+        return out
+
+    def default_browser(self, make=False):
+        """build 164: whether Clavis opens this computer's links, and, with make, the computer asked to make it so"""
+        return default_browser(bool(make))
 
     def tabs_open(self, url, active=True):
         return self._tabs().open(str(url or ""), bool(active))
@@ -3640,7 +3896,7 @@ class Api:
         return write_clipboard(text)
 
     def app_info(self):
-        return {"app": "Clavis", "build": "163", "shell": "desktop", "platform": sys.platform}
+        return {"app": "Clavis", "build": "164", "shell": "desktop", "platform": sys.platform}
 
     def web_get(self, url, headers=None):
         """build 146: Brave Search and her SearXNG, asked for the page (web_get, above); nothing else."""
@@ -4320,10 +4576,12 @@ def main():
     if app_html and (not testing() or stale_test()):
         try:
             if settle_the_address(app_html) != "go":   # build 137: an older copy never shows its page in this one's window
+                hand_to_open_copy(links_given())   # build 164: the link this start was given opens in the open copy
                 return
         except Exception:
             log_problem("address: could not be checked; opening as usual", sys.exc_info())
     if not testing() and another_copy_is_open():
+        hand_to_open_copy(links_given())   # build 164
         return
     skip_server_name_lookup()
     if not unfixed_for_test():
@@ -4371,6 +4629,14 @@ def main():
         else:
             log_problem("start: the app's address 127.0.0.1:%d is still in use; opening anyway" % APP_PORT)
     api = Api()
+    # build 164: Clavis is a browser the computer knows; the links it was started with, and those handed to it later, open as tabs
+    _LINKS["api"] = api
+    for u in links_given():
+        hand_link(u)
+    if not testing():
+        register_windows_browser()
+        watch_mailbox()
+    mac_link_events()
     try:
         width, height = last_window_size()  # build 109: the size it was last closed at
         log_problem("start: window opened at %dx%d" % (width, height))

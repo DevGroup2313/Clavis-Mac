@@ -86,5 +86,7 @@ if sys.platform == 'darwin':
             'LSApplicationCategoryType': 'public.app-category.reference',
             # build 130: Scriba listens through the microphone; macOS asks with these words, and never without them
             'NSMicrophoneUsageDescription': 'Scriba writes what you say. What it hears stays on this device.',
+            # build 164: the Mac lists Clavis among its web browsers and hands it the links it is asked to open (app.py: mac_link_events)
+            'CFBundleURLTypes': [{'CFBundleURLName': 'Web site address', 'CFBundleTypeRole': 'Viewer', 'CFBundleURLSchemes': ['http', 'https']}],
         },
     )

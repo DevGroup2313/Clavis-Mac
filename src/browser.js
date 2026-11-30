@@ -183,6 +183,32 @@ function draw(){if(!X.isNew||!X.isNew())return;
 /* ---------- build 160: the browser's own Home, apart from the New tab. Her words (29 November 2026): "give Clavis' web browser its own Home page
    instead of using the "New tab" page. I want both". The browser opens to it (the door, Home's Browse, the Web key, the ⌂ key in the bar); a New
    tab (+, Ctrl T) is still the start page above. It holds where to go from here, where she left off, her favourites and her reading list. ---------- */
+/* ---------- build 164: the offer to make Clavis the device's browser ----------
+   On the browser's Home in the app on a Mac or Windows, and on the search's Home in the tablet's app, until Clavis is the browser or she says
+   not now. The device asks her itself: the Mac its own confirmation, Windows its Default apps, the tablet its own question (Android 10 and
+   later) or its Default apps. */
+function defWords(tab){return tab?{t:T("Make Clavis this tablet’s browser","Faire de Clavis le navigateur de cette tablette","Fè Clavis navigatè tablèt sa a"),
+    s:T("Every link you open, from any app, will open here, in Clavis’s own browser.","Chaque lien que vous ouvrez, depuis n’importe quelle application, s’ouvrira ici, dans le navigateur de Clavis.","Chak lyen ou louvri, nan nenpòt aplikasyon, ap louvri isit la, nan navigatè Clavis la.")}
+  :{t:T("Make Clavis this computer’s browser","Faire de Clavis le navigateur de cet ordinateur","Fè Clavis navigatè òdinatè sa a"),
+    s:T("Every link you open, from any app, will open here, in a tab of its own.","Chaque lien que vous ouvrez, depuis n’importe quelle application, s’ouvrira ici, dans son propre onglet.","Chak lyen ou louvri, nan nenpòt aplikasyon, ap louvri isit la, nan pwòp onglè li.")};}
+X.saidAsked=function(a){
+  if(!a)return T("The device could not be asked.","L’appareil n’a pas pu être sollicité.","Yo pa t ka mande aparèy la.");
+  if(a.platform==="android")return a.via==="role"?T("Your tablet is asking you to confirm.","Votre tablette vous demande de confirmer.","Tablèt ou a ap mande w konfime."):
+    a.via==="settings"?T("Your tablet has opened its Default apps: choose Clavis as your browser app.","Votre tablette a ouvert ses Applications par défaut : choisissez Clavis comme navigateur.","Tablèt ou a louvri Aplikasyon pa defo li yo: chwazi Clavis kòm navigatè ou."):
+    T("The tablet could not be asked.","La tablette n’a pas pu être sollicitée.","Yo pa t ka mande tablèt la.");
+  return a.platform==="windows"?T("Windows has opened its Default apps: choose Clavis as your web browser.","Windows a ouvert ses Applications par défaut : choisissez Clavis comme navigateur web.","Windows louvri Aplikasyon pa defo li yo: chwazi Clavis kòm navigatè entènèt ou."):
+    T("Your Mac is asking you to confirm.","Votre Mac vous demande de confirmer.","Mac ou a ap mande w konfime.");};
+X.defaultCard=function(){var slot=h("div.nh-defslot");
+  X.defaultBrowser(false).then(function(r){if(!r||r.is||!slot.isConnected)return;
+    var w=defWords(r.platform==="android"),said=h("p.nh-def-said");
+    slot.appendChild(h("div.nh-def",{role:"region","aria-label":w.t},[
+      h("span.nh-ic",{"aria-hidden":"true",html:ICO.find}),
+      h("div.nh-def-w",null,[h("b",{text:w.t}),h("span",{text:w.s}),said]),
+      h("div.nh-def-k",null,[UI.key(T("Make Clavis my browser","Faire de Clavis mon navigateur","Fè Clavis navigatè mwen"),function(){X.defaultBrowser(true).then(function(a){said.textContent=X.saidAsked(a);});},"primary"),
+        UI.key(T("Not now","Pas maintenant","Pa kounye a"),function(){LV.S.defBrowserAsk="no";LV.save();slot.remove();},"ghost")])]));});
+  return slot;};
+/* once the device says Clavis is its browser (the tablet tells the page when she comes back from its question), the offer goes */
+LV.on("defaultbrowser",function(){if(!document.querySelector(".nh-defslot"))return;X.defaultBrowser(false).then(function(r){if(r&&r.is)[].forEach.call(document.querySelectorAll(".nh-defslot"),function(e){e.remove();});});});
 var ICO={tab:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M12 9.2v5.6M9.2 12h5.6"/></svg>',
   find:'<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="M14.6 14.6L19.5 19.5"/></svg>',
   hist:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 7.8V12l3 2"/></svg>',
@@ -198,6 +224,10 @@ function drawHome(wrap,y){
     door("find",T("The search engine","Le moteur de recherche","Motè rechèch la"),T("Clavis’s own search, apart from the browser.","La recherche de Clavis, à part du navigateur.","Rechèch Clavis la, apa de navigatè a."),function(){LV.set("mode","everyday");if(UI.bar)UI.bar();X.show(0);LV.go("home");},"nh-search"),
     door("hist",T("History","Historique","Istwa"),T("Every page you opened, kept only here.","Chaque page ouverte, gardée seulement ici.","Chak paj ou louvri, kenbe sèlman isit la."),function(){X.show(0);LV.go("history");},"nh-hist"),
     door("shield",T("Clear browsing data","Effacer les données","Efase done yo"),T("The sites’ cookies, data and cache, and the History.","Les cookies, données et cache des sites, et l’historique.","Bonbon, done ak kach sit yo, ak istwa a."),function(){X.clearSheet();},"nh-clear")]));
+  /* build 164: her words (30 November 2026): "I want Clavis to eventually replace Safari, DuckDuckGo and Chrome as my default browser ... I want
+     my devices to recognise it and ask me if I want to make Clavis my main web browser". In the app on a Mac or Windows, until Clavis is the
+     browser or she says not now: */
+  if(X.defaultBrowser&&LV.S.defBrowserAsk!=="no")wrap.appendChild(X.defaultCard());
   var cols=h("div.nt-cols");wrap.appendChild(cols);
   var ps=section("pick",T("Pick up where you left off","Reprendre où vous en étiez","Kontinye kote ou te rive a"));cols.appendChild(ps);
   var ls=X.lastSession,open={};X.list().forEach(function(t){open[t.url]=1;});var left=ls?ls.tabs.filter(function(t){return !t.pinned&&!open[t.url];}):[];

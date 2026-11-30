@@ -60,6 +60,23 @@ Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs 
 Name: "{userprograms}\@@NAME@@"; Filename: "{app}\@@NAME@@.exe"; WorkingDir: "{app}"; Comment: "@@NAME@@, build {#AppVersion}"
 Name: "{userdesktop}\@@NAME@@"; Filename: "{app}\@@NAME@@.exe"; WorkingDir: "{app}"; Comment: "@@NAME@@, build {#AppVersion}"; Tasks: desktopicon
 
+[Registry]
+; build 164: Windows lists @@NAME@@ among its web browsers (Settings, Default apps); the app writes the same at every start
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\@@NAME@@"; ValueType: string; ValueName: ""; ValueData: "@@NAME@@"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\@@NAME@@\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: """{app}\@@NAME@@.exe"",0"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\@@NAME@@\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\@@NAME@@.exe"""
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\@@NAME@@\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "@@NAME@@"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\@@NAME@@\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "@@NAME@@: search, browse and keep, on this computer"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\@@NAME@@\Capabilities"; ValueType: string; ValueName: "ApplicationIcon"; ValueData: """{app}\@@NAME@@.exe"",0"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\@@NAME@@\Capabilities\URLAssociations"; ValueType: string; ValueName: "http"; ValueData: "@@NAME@@URL"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\@@NAME@@\Capabilities\URLAssociations"; ValueType: string; ValueName: "https"; ValueData: "@@NAME@@URL"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\@@NAME@@\Capabilities\StartMenu"; ValueType: string; ValueName: "StartMenuInternet"; ValueData: "@@NAME@@"
+Root: HKCU; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "@@NAME@@"; ValueData: "Software\Clients\StartMenuInternet\@@NAME@@\Capabilities"; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\@@NAME@@URL"; ValueType: string; ValueName: ""; ValueData: "@@NAME@@ link"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\@@NAME@@URL"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
+Root: HKCU; Subkey: "Software\Classes\@@NAME@@URL\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: """{app}\@@NAME@@.exe"",0"
+Root: HKCU; Subkey: "Software\Classes\@@NAME@@URL\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\@@NAME@@.exe"" ""%1"""
+
 [Run]
 Filename: "{app}\@@NAME@@.exe"; Description: "{cm:LaunchProgram,@@NAME@@}"; Flags: nowait postinstall skipifsilent
 
