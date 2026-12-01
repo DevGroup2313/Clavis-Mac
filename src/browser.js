@@ -205,8 +205,25 @@ X.defaultCard=function(){var slot=h("div.nh-defslot");
       h("span.nh-ic",{"aria-hidden":"true",html:ICO.find}),
       h("div.nh-def-w",null,[h("b",{text:w.t}),h("span",{text:w.s}),said]),
       h("div.nh-def-k",null,[UI.key(T("Make Clavis my browser","Faire de Clavis mon navigateur","Fè Clavis navigatè mwen"),function(){X.defaultBrowser(true).then(function(a){said.textContent=X.saidAsked(a);});},"primary"),
-        UI.key(T("Not now","Pas maintenant","Pa kounye a"),function(){LV.S.defBrowserAsk="no";LV.save();slot.remove();},"ghost")])]));});
+        UI.key(T("Remind me later","Me le rappeler plus tard","Raple m pita"),function(){X.askLater();slot.remove();},"ghost"),
+        UI.key(T("Don’t ask again","Ne plus demander","Pa mande ankò"),function(){LV.S.defBrowserAsk="no";LV.save();slot.remove();},"ghost")])]));});
   return slot;};
+/* build 165, her words (30 November 2026): a first-run question, with "Remind me later". The first time the app opens on a computer or the
+   tablet (and again once a reminder's three days have passed), Clavis asks once, in a sheet of its own, until it is the browser or she says
+   not to ask again. In a web page, where nothing can be made the browser, it never asks. */
+function askWait(){var v=LV.S.defBrowserAsk;return v==="no"||(typeof v==="number"&&Date.now()<v);}
+X.askWait=askWait;
+X.askLater=function(){LV.S.defBrowserAsk=Date.now()+3*864e5;LV.save();};
+var asked=false;
+X.firstAsk=function(){if(asked||askWait()||!X.defaultBrowser||!X.browserHome||!X.browserHome()||X.browserHome()==="apple")return;asked=true;
+  X.defaultBrowser(false).then(function(r){if(!r||r.is)return;var w=defWords(r.platform==="android"),said=h("p.nh-def-said");
+    var sh=UI.sheet({title:w.t,cls:"cv-def-sheet",body:[h("p",{text:w.s}),h("p.small",{text:T("Your device asks you to confirm; you can change it again at any time in its own settings.","Votre appareil vous demande de confirmer ; vous pouvez changer à tout moment dans ses réglages.","Aparèy ou a ap mande w konfime; ou ka chanje l nenpòt lè nan paramèt li.")}),said],
+      foot:[UI.key(T("Don’t ask again","Ne plus demander","Pa mande ankò"),function(){LV.S.defBrowserAsk="no";LV.save();sh.close();},"small ghost"),
+        UI.key(T("Remind me later","Me le rappeler plus tard","Raple m pita"),function(){X.askLater();sh.close();},"small ghost"),
+        UI.key(T("Make Clavis my browser","Faire de Clavis mon navigateur","Fè Clavis navigatè mwen"),function(){X.defaultBrowser(true).then(function(a){said.textContent=X.saidAsked(a);LV.S.defBrowserAsk="no";LV.save();setTimeout(function(){try{sh.close();}catch(e){}},2600);});},"small primary")]});});};
+/* asked once the app is ready: on a computer when its tabs are, on the tablet a moment after the start */
+LV.on("tabsready",function(){setTimeout(X.firstAsk,2500);});
+setTimeout(function(){try{if(window.CarpeNative&&typeof window.CarpeNative.defaultBrowser==="function")X.firstAsk();}catch(e){}},6000);
 /* once the device says Clavis is its browser (the tablet tells the page when she comes back from its question), the offer goes */
 LV.on("defaultbrowser",function(){if(!document.querySelector(".nh-defslot"))return;X.defaultBrowser(false).then(function(r){if(r&&r.is)[].forEach.call(document.querySelectorAll(".nh-defslot"),function(e){e.remove();});});});
 var ICO={tab:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M12 9.2v5.6M9.2 12h5.6"/></svg>',
@@ -227,7 +244,7 @@ function drawHome(wrap,y){
   /* build 164: her words (30 November 2026): "I want Clavis to eventually replace Safari, DuckDuckGo and Chrome as my default browser ... I want
      my devices to recognise it and ask me if I want to make Clavis my main web browser". In the app on a Mac or Windows, until Clavis is the
      browser or she says not now: */
-  if(X.defaultBrowser&&LV.S.defBrowserAsk!=="no")wrap.appendChild(X.defaultCard());
+  if(X.defaultBrowser&&!askWait())wrap.appendChild(X.defaultCard());
   var cols=h("div.nt-cols");wrap.appendChild(cols);
   var ps=section("pick",T("Pick up where you left off","Reprendre où vous en étiez","Kontinye kote ou te rive a"));cols.appendChild(ps);
   var ls=X.lastSession,open={};X.list().forEach(function(t){open[t.url]=1;});var left=ls?ls.tabs.filter(function(t){return !t.pinned&&!open[t.url];}):[];

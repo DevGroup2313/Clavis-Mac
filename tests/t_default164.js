@@ -26,8 +26,26 @@ const BRIDGE = () => { let next = 1; window.__asked = []; window.__isDefault = f
   await p.evaluate(() => [...document.querySelectorAll('#cv-newtab .nh-def button')].find(k => /Make Clavis my browser/.test(k.textContent)).click()); await p.waitForTimeout(500);
   ok(await p.evaluate(() => window.__asked.indexOf(true) >= 0), 'pressed, the computer is asked to make Clavis its browser');
   ok(await p.evaluate(() => /confirm/.test(document.querySelector('#cv-newtab .nh-def-said').textContent)), 'and she is told the Mac asks her to confirm');
-  await p.evaluate(() => [...document.querySelectorAll('#cv-newtab .nh-def button')].find(k => /Not now/.test(k.textContent)).click()); await p.waitForTimeout(400);
-  ok(await p.evaluate(() => !document.querySelector('#cv-newtab .nh-def') && LV.S.defBrowserAsk === 'no'), 'Not now: the question goes, and is not asked again');
+  /* build 165: Remind me later lets the question rest three days; Don't ask again ends it */
+  await p.evaluate(() => [...document.querySelectorAll('#cv-newtab .nh-def button')].find(k => /Remind me later/.test(k.textContent)).click()); await p.waitForTimeout(400);
+  ok(await p.evaluate(() => !document.querySelector('#cv-newtab .nh-def') && typeof LV.S.defBrowserAsk === 'number' && LV.S.defBrowserAsk > Date.now() + 2.9 * 864e5),
+    'build 165: Remind me later: the question rests for three days');
+  await p.evaluate(() => { LV.tabs.drawNew && LV.tabs.drawNew(); }); await p.waitForTimeout(600);
+  ok(await p.evaluate(() => !document.querySelector('#cv-newtab .nh-def')), 'build 165: and is not shown while it rests');
+  await p.evaluate(() => { LV.S.defBrowserAsk = Date.now() - 1000; LV.tabs.drawNew && LV.tabs.drawNew(); }); await p.waitForTimeout(800);
+  ok(await p.evaluate(() => !!document.querySelector('#cv-newtab .nh-def')), 'build 165: three days on, it is asked again');
+  await p.evaluate(() => [...document.querySelectorAll('#cv-newtab .nh-def button')].find(k => /ask again/.test(k.textContent)).click()); await p.waitForTimeout(400);
+  ok(await p.evaluate(() => !document.querySelector('#cv-newtab .nh-def') && LV.S.defBrowserAsk === 'no'), 'Don’t ask again: the question goes, and is not asked again');
+  /* build 165: the first-run question: a sheet of its own, once, with the same three answers */
+  await p.evaluate(() => { LV.S.defBrowserAsk = ''; window.__isDefault = false; }); await p.waitForTimeout(100);
+  const fr = await p.evaluate(async () => { LV.tabs.firstAsk && LV.tabs.firstAsk(); await new Promise(r => setTimeout(r, 900)); const sh = document.querySelector('.cv-def-sheet');
+    return { sheet: !!sh, keys: sh ? [...sh.querySelectorAll('button')].map(b => b.textContent.trim()).filter(Boolean) : [] }; });
+  ok(fr.sheet && fr.keys.some(k => /Make Clavis my browser/.test(k)) && fr.keys.some(k => /Remind me later/.test(k)) && fr.keys.some(k => /ask again/.test(k)),
+    'build 165: at the first start the app asks in a sheet: Make Clavis my browser, Remind me later, Don’t ask again', fr);
+  await p.evaluate(() => { const b = [...document.querySelectorAll('.cv-def-sheet button')].find(k => /Remind me later/.test(k.textContent)); if (b) b.click(); }); await p.waitForTimeout(500);
+  ok(await p.evaluate(() => !document.querySelector('.cv-def-sheet') && typeof LV.S.defBrowserAsk === 'number'), 'build 165: Remind me later closes it, and it rests');
+  ok(await p.evaluate(async () => { LV.tabs.firstAsk && LV.tabs.firstAsk(); await new Promise(r => setTimeout(r, 700)); return !document.querySelector('.cv-def-sheet'); }), 'build 165: asked once a run, never twice');
+  await p.evaluate(() => { LV.S.defBrowserAsk = 'no'; });
   await p.evaluate(() => { LV.S.defBrowserAsk = ''; window.__isDefault = true; LV.tabs.drawNew && LV.tabs.drawNew(); }); await p.waitForTimeout(700);
   ok(await p.evaluate(() => !document.querySelector('#cv-newtab .nh-def')), 'once Clavis is the browser, nothing is asked');
   console.log('3. Settings says which browser opens the links');

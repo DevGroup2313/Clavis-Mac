@@ -3133,6 +3133,15 @@ html[data-motion="still"] #tabstrip .tab-spin{animation:none;border-right-color:
   border-radius:8px;font:500 1.05rem/1 var(--sans);color:var(--ink-2);cursor:default;transition:background-color .12s ease,transform .16s var(--spring)}
 #tabstrip .tab-new:hover,#tabstrip .tab-tool:hover{background:color-mix(in srgb,var(--paper) 65%,transparent);transform:translateY(-1px)}
 #tabstrip .tab-new:focus-visible,#tabstrip .tab-tool:focus-visible,#tabstrip .tab-x:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+/* build 165: a private window says so at the start of its strip; a private tab wears a mask and a violet line, so it is never mistaken */
+#tabstrip .tab-tool.tab-priv svg{width:17px;height:17px;fill:currentColor}
+#tabstrip .tab-privwin{flex:none;display:inline-flex;align-items:center;gap:6px;margin:0 8px 3px 4px;padding:3px 11px 3px 8px;border-radius:999px;
+  font-size:12px;font-weight:600;letter-spacing:.01em;color:#f4efff;background:linear-gradient(180deg,#53427a,#33284e);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 0 #1d1630,0 5px 10px rgba(29,22,48,.25)}
+#tabstrip .tab-privwin svg{width:16px;height:16px;fill:currentColor}
+#tabstrip .ctab.private .tab-main{box-shadow:inset 0 -2px 0 #7a62bf}
+#tabstrip .ctab.private .tab-t{font-style:italic}
+html[data-private-win="1"] #tabstrip{background-image:linear-gradient(180deg,rgba(83,66,122,.16),rgba(83,66,122,.05))}
 #tabstrip .tab-fill{flex:1 1 0;min-width:8px}
 /* the page's row in the bar */
 .cv-site{display:none}

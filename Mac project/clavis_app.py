@@ -744,7 +744,7 @@ def web_get(url, headers=None):
     url = str(url or "")
     if len(url) > 4096 or not web_allowed(url):
         return {"status": 0, "error": "not allowed"}
-    h = {"Accept": "application/json", "User-Agent": "Clavis/164 (The Offline Project)"}
+    h = {"Accept": "application/json", "User-Agent": "Clavis/165 (The Offline Project)"}
     for k, v in (headers or {}).items():
         if k in ("X-Subscription-Token", "Accept-Language", "Accept") and isinstance(v, str) and len(v) < 400 and "\n" not in v and "\r" not in v:
             h[k] = v
@@ -1257,9 +1257,11 @@ def tab_push(window, ev):
 class TabHost:
     """One Clavis window's tabs: the page holds their order and their names; this holds their web views."""
 
-    def __init__(self, window, number=1):
+    def __init__(self, window, number=1, private=False):
         self.window = window
         self.number = number
+        self.private = bool(private)   # build 165: a private window: none of its tabs keeps anything once it closes
+        self.private_tabs = set()      # build 165: the tabs that keep nothing (a private window's, or a private tab in this one)
         self.views = {}         # id -> what the platform keeps for the tab
         self.info = {}          # id -> {"url", "title", "loading", "back", "fwd", "progress", "err"}
         self.active = 0         # 0: Clavis's own page
@@ -1303,7 +1305,7 @@ class TabHost:
     # ---- what the page asks
     def hello(self):
         ok = self.ensure()
-        out = {"ok": ok, "platform": sys.platform, "win": self.number, "active": 0,
+        out = {"ok": ok, "platform": sys.platform, "win": self.number, "active": 0, "private": self.private,
                "tabs": [dict(self.info[i], id=i) for i in sorted(self.info)],
                "features": (self.native.features() if ok and hasattr(self.native, "features") else {})}
         if ok and self.pending:
@@ -1312,13 +1314,18 @@ class TabHost:
             out["active"] = self.active
         return out
 
-    def open(self, url, active=True):
+    def open(self, url, active=True, private=None):
         if not tab_url_ok(url) or not self.ensure():
             return 0
+        priv = self.private if private is None else bool(private)
+        if priv and not (self.native.features() or {}).get("private"):
+            return 0                    # build 165: never a private tab that would keep what it is given
         with _TAB_STATE["lock"]:
             tid = _TAB_STATE["next"]
             _TAB_STATE["next"] += 1
-        self.info[tid] = {"url": url, "title": "", "loading": True, "back": False, "fwd": False, "progress": 0, "err": ""}
+        if priv:
+            self.private_tabs.add(tid)
+        self.info[tid] = {"url": url, "title": "", "loading": True, "back": False, "fwd": False, "progress": 0, "err": "", "private": priv}
         self.native.create(tid, url)
         if active:
             self.show(tid)
@@ -1326,6 +1333,7 @@ class TabHost:
 
     def close(self, tid, next_active=0):
         tid = int(tid or 0)
+        self.private_tabs.discard(tid)
         if tid in self.info and self.native:
             self.native.destroy(tid)
         self.info.pop(tid, None)
@@ -1501,10 +1509,13 @@ class TabHost:
         if tid == self.active and ("title" in state or "url" in state):
             self.title()
 
-    def adopted(self, tid, url, active=True):
-        """A page in a tab opened another (a link with a target, or its script): it is a tab of this window too."""
-        self.info[tid] = {"url": url or "", "title": "", "loading": True, "back": False, "fwd": False, "progress": 0, "err": ""}
-        tab_push(self.window, {"t": "new", "id": tid, "url": url or "", "active": bool(active), "loading": True})
+    def adopted(self, tid, url, active=True, private=False):
+        """A page in a tab opened another (a link with a target, or its script): it is a tab of this window too (build 165: a private
+        tab's, private too)."""
+        if private:
+            self.private_tabs.add(tid)
+        self.info[tid] = {"url": url or "", "title": "", "loading": True, "back": False, "fwd": False, "progress": 0, "err": "", "private": bool(private)}
+        tab_push(self.window, {"t": "new", "id": tid, "url": url or "", "active": bool(active), "loading": True, "private": bool(private)})
         if active:
             self.active = tid
             self.native.show(tid, hidden=self.lowered)
@@ -1609,7 +1620,7 @@ class TabHost:
             _TAB_STATE["hosts"].remove(self)
 
 
-def new_window(url="", first=None):
+def new_window(url="", first=None, private=False):
     """A Clavis window of its own (build 147): Clavis's page again, at the same address, opening the page given in its first tab."""
     try:
         import webview
@@ -1625,10 +1636,10 @@ def new_window(url="", first=None):
             n = len(_TAB_STATE["hosts"]) + 1
         api = Api()
         width, height = last_window_size()
-        w = webview.create_window(WINDOW_TITLE, "%s?cvwin=%d" % (base, n), js_api=api, width=width, height=height,
+        w = webview.create_window(WINDOW_TITLE, "%s?cvwin=%d%s" % (base, n, "&private=1" if private else ""), js_api=api, width=width, height=height,
                                   min_size=(MIN_WIDTH, MIN_HEIGHT), background_color=BACKGROUND, text_select=True)
         api._window = w
-        api._host = TabHost(w, n)
+        api._host = TabHost(w, n, private)
         if url and tab_url_ok(url):
             api._host.pending = url
         return True
@@ -1925,6 +1936,98 @@ def _mac_clear_page(page_cls):
     return _MAC["clear"]
 
 
+# build 165: the trackers kept off the pages in tabs. Written for the family by hand: the hosts that follow a person from site to site
+# (advertising, measurement, session recording, data brokers), blocked only when another site loads them, so a site of their own still
+# opens when it is visited. The Mac lays them on every tab as WebKit's own content rules; Windows's WebView2 has its own Strict
+# tracking prevention, set on every tab since build 148.
+TRACKER_DOMAINS = (
+    "doubleclick.net", "googleadservices.com", "googlesyndication.com", "google-analytics.com", "googletagmanager.com",
+    "googletagservices.com", "2mdn.net", "app-measurement.com", "adservice.google.com", "facebook.net", "amazon-adsystem.com",
+    "assoc-amazon.com", "demdex.net", "omtrdc.net", "2o7.net", "everesttech.net", "bluekai.com", "addthis.com", "krxd.net",
+    "exelator.com", "eyeota.net", "adnxs.com", "criteo.com", "criteo.net", "rubiconproject.com", "pubmatic.com", "openx.net",
+    "casalemedia.com", "indexww.com", "sharethrough.com", "triplelift.com", "3lift.com", "smartadserver.com", "adform.net",
+    "yieldmo.com", "gumgum.com", "teads.tv", "outbrain.com", "taboola.com", "revcontent.com", "mgid.com", "zemanta.com",
+    "media.net", "contextweb.com", "sovrn.com", "lijit.com", "bidswitch.net", "adsrvr.org", "mathtag.com", "rlcdn.com",
+    "agkn.com", "tapad.com", "adroll.com", "quantserve.com", "quantcount.com", "scorecardresearch.com", "imrworldwide.com",
+    "chartbeat.com", "chartbeat.net", "parsely.com", "hotjar.com", "hotjar.io", "fullstory.com", "mouseflow.com", "crazyegg.com",
+    "luckyorange.com", "inspectlet.com", "smartlook.com", "quantummetric.com", "contentsquare.net", "clicktale.net",
+    "sessioncam.com", "decibelinsight.net", "segment.com", "segment.io", "mixpanel.com", "amplitude.com", "heapanalytics.com",
+    "kissmetrics.com", "woopra.com", "statcounter.com", "nr-data.net", "optimizely.com", "zedo.com", "serving-sys.com",
+    "flashtalking.com", "moatads.com", "doubleverify.com", "adsafeprotected.com", "hs-analytics.net", "clarity.ms",
+    "sc-static.net", "disqusads.com", "adition.com", "adtech.de", "advertising.com", "bidr.io", "adsymptotic.com", "dotomi.com",
+    "emxdgt.com", "33across.com", "yieldlab.net", "smaato.net", "inmobi.com", "mookie1.com",
+)
+TRACKER_HOSTS = (
+    "bat.bing.com", "analytics.twitter.com", "static.ads-twitter.com", "ads-api.twitter.com", "analytics.tiktok.com",
+    "mc.yandex.ru", "hm.baidu.com", "ads.yahoo.com", "analytics.yahoo.com", "track.hubspot.com", "munchkin.marketo.net",
+    "pi.pardot.com", "tr.snapchat.com", "js-agent.newrelic.com", "snap.licdn.com", "px.ads.linkedin.com", "ct.pinterest.com",
+    "q.quora.com", "events.redditmedia.com", "connect.facebook.net",
+)
+TRACKERS_V = 1
+
+
+def _tracker_rules():
+    out = []
+    for d in TRACKER_DOMAINS:
+        out.append({"trigger": {"url-filter": "^[^:]+://+([^:/]+\\.)?" + d.replace(".", "\\.") + "[:/]", "load-type": ["third-party"]},
+                    "action": {"type": "block"}})
+    for h in TRACKER_HOSTS:
+        out.append({"trigger": {"url-filter": "^[^:]+://+" + h.replace(".", "\\.") + "[:/]", "load-type": ["third-party"]},
+                    "action": {"type": "block"}})
+    return _json.dumps(out, separators=(",", ":"))
+
+
+def _mac_rules(ucc=None):
+    """build 165: the trackers' list, compiled once by WebKit (and kept by it between runs), laid on each tab's controller; a tab made
+    before it is ready is given it as soon as it is. Called on the main thread."""
+    st = _MAC.setdefault("rules", {"list": None, "wait": [], "asked": False, "failed": False})
+    if ucc is not None:
+        if st["list"] is not None:
+            try:
+                ucc.addContentRuleList_(st["list"])
+            except Exception:
+                _tab_note("the trackers' list could not be laid on a tab", True)
+        elif not st["failed"]:
+            st["wait"].append(ucc)
+    if st["asked"]:
+        return st["list"] is not None
+    st["asked"] = True
+    try:
+        import WebKit
+        store = WebKit.WKContentRuleListStore.defaultStore()
+        ident = "apptabs-trackers-%d" % TRACKERS_V
+
+        def done(rl, err):
+            if rl is None:
+                st["failed"] = True
+                st["wait"] = []
+                _tab_note("the trackers' list was not compiled: %s" % err)
+                return
+            st["list"] = rl
+            for c in st["wait"]:
+                try:
+                    c.addContentRuleList_(rl)
+                except Exception:
+                    _tab_note("the trackers' list could not be laid on a tab", True)
+            st["wait"] = []
+
+        def looked(rl, err):
+            if rl is not None:
+                done(rl, None)
+                return
+            try:
+                store.compileContentRuleListForIdentifier_encodedContentRuleList_completionHandler_(ident, _tracker_rules(), done)
+            except Exception:
+                st["failed"] = True
+                _tab_note("the trackers' list could not be compiled", True)
+
+        store.lookUpContentRuleListForIdentifier_completionHandler_(ident, looked)
+    except Exception:
+        st["failed"] = True
+        _tab_note("the trackers' list (an older macOS)", True)
+    return st["list"] is not None
+
+
 def _mac_store():
     """build 148: the pages in tabs keep their cookies and data in a store of their own (macOS 14 and later), apart from Clavis's own
     library, so clearing them can never touch Clavis's; before macOS 14, the computer's store, cleared record by record (never Clavis's)."""
@@ -2020,8 +2123,8 @@ def _mac_key_cmd(event):
         return "reopen" if shift else "newtab"
     if ch == "w" and not shift:
         return "close"
-    if ch == "n" and not shift:
-        return "newwin"
+    if ch == "n":
+        return "newpriv" if shift else "newwin"   # build 165: ⇧⌘N, a private window
     if ch == "l":
         return "addr"
     if ch == "r":
@@ -2053,11 +2156,21 @@ class _MacTabs:
         self.win = None
         self.floating = False       # build 148: Clavis's page clear over the tabs
         self.downloads = set()      # build 148: the downloads under way (their delegates)
+        self.pstore = None          # build 165: the private tabs' store, in memory only, gone with the last of them
 
     def features(self):
         import WebKit
         return {"icons": True, "dark": True, "find": True, "print": True, "zoom": True, "clear": True,
-                "float": bool(self.floating), "downloads": hasattr(WebKit, "WKDownload")}
+                "float": bool(self.floating), "downloads": hasattr(WebKit, "WKDownload"),
+                "private": hasattr(WebKit.WKWebsiteDataStore, "nonPersistentDataStore"),
+                "trackers": "list" if hasattr(WebKit, "WKContentRuleListStore") else ""}
+
+    def _private_store(self):
+        """build 165: the private tabs' store: nothing written to the disk, shared by this window's private tabs while one is open"""
+        import WebKit
+        if self.pstore is None:
+            self.pstore = WebKit.WKWebsiteDataStore.nonPersistentDataStore()
+        return self.pstore
 
     def on_ui(self, fn):
         from PyObjCTools import AppHelper
@@ -2152,7 +2265,7 @@ class _MacTabs:
         C = _mac_classes()
         if config is None:
             config = WebKit.WKWebViewConfiguration.alloc().init()
-            config.setWebsiteDataStore_(_mac_store())
+            config.setWebsiteDataStore_(self._private_store() if tid in self.host.private_tabs else _mac_store())
             config.setUserContentController_(WebKit.WKUserContentController.alloc().init())
         try:
             config.setApplicationNameForUserAgent_("Version/18.0 Safari/605.1.15")
@@ -2164,6 +2277,7 @@ class _MacTabs:
         except Exception:
             pass
         self._scripts(config.userContentController())
+        _mac_rules(config.userContentController())   # build 165: the trackers kept off
         prefs = config.preferences()
         for setter, val in (("setFraudulentWebsiteWarningEnabled_", True), ("setJavaScriptCanOpenWindowsAutomatically_", False)):
             try:
@@ -2398,8 +2512,15 @@ class _MacTabs:
         with _TAB_STATE["lock"]:
             tid = _TAB_STATE["next"]
             _TAB_STATE["next"] += 1
+        priv = False
+        try:
+            priv = not bool(config.websiteDataStore().isPersistent())   # build 165: a private tab's page opens a private tab
+        except Exception:
+            priv = False
+        if priv:
+            self.host.private_tabs.add(tid)
         wv = self._view(tid, config)
-        self.host.adopted(tid, url, active=True)
+        self.host.adopted(tid, url, active=True, private=priv)
         return wv
 
     def from_page(self, url, active=False):
@@ -2426,6 +2547,8 @@ class _MacTabs:
                 wv.removeFromSuperview()
             except Exception:
                 _tab_note("a tab was not put away", True)
+            if not self.host.private_tabs:
+                self.pstore = None      # build 165: the last private tab gone, what they kept in memory goes with it
         self.on_ui(put_away)
 
     def show(self, tid, hidden=False):
@@ -2555,9 +2678,11 @@ class _WinTabs:
         self.full = None
         self.dark_ids = {}      # build 148: each tab's night script, so it can be taken back
         self.profiled = None    # build 148: whether the tabs keep their data in a profile of their own
+        self.private_ok = False  # build 165: whether this WebView2 can open a tab InPrivate
 
     def features(self):
-        return {"icons": True, "dark": True, "find": True, "print": True, "zoom": True, "clear": True, "float": False, "downloads": True}
+        return {"icons": True, "dark": True, "find": True, "print": True, "zoom": True, "clear": True, "float": False, "downloads": True,
+                "private": bool(self.private_ok), "trackers": "strict"}
 
     def on_ui(self, fn):
         from System import Action
@@ -2591,6 +2716,10 @@ class _WinTabs:
         if page is None or page.CoreWebView2 is None:
             return False
         self.page = page
+        try:
+            self.private_ok = hasattr(page.CoreWebView2.Environment, "CreateCoreWebView2ControllerOptions")
+        except Exception:
+            self.private_ok = False
         return True
 
     def px(self):
@@ -2623,6 +2752,26 @@ class _WinTabs:
             # build 148: the pages in tabs keep their cookies and data in a profile of their own ("ClavisWeb"), apart from Clavis's
             # library, so clearing them never touches Clavis's own; an older WebView2 shares Clavis's, and only cookies and the cache are cleared
             opts = None
+            priv = tid in self.host.private_tabs
+            if priv:
+                # build 165: a private tab: InPrivate, in a profile of its own, nothing of it written to the disk
+                try:
+                    opts = env.CreateCoreWebView2ControllerOptions()
+                    opts.ProfileName = "ClavisPrivate"
+                    opts.IsInPrivateModeEnabled = True
+                except Exception:
+                    _tab_note("a private tab could not be opened InPrivate (an older WebView2)", True)
+                    self.form.Controls.Remove(wv)
+                    self.host.views.pop(tid, None)
+                    self.host.told(tid, loading=False, err="private")
+                    if deferral is not None:
+                        try:
+                            deferral.Complete()
+                        except Exception:
+                            pass
+                    return
+                wv.EnsureCoreWebView2Async(env, opts)
+                return
             if self.profiled is not False:
                 try:
                     opts = env.CreateCoreWebView2ControllerOptions()
@@ -2660,7 +2809,7 @@ class _WinTabs:
             core.SourceChanged += lambda c, a: self.tell(tid, wv)
             core.DocumentTitleChanged += lambda c, a: self.tell(tid, wv)
             core.HistoryChanged += lambda c, a: self.tell(tid, wv)
-            core.NewWindowRequested += lambda c, a: self._new(a)
+            core.NewWindowRequested += lambda c, a, opener=tid: self._new(a, opener)
             core.WindowCloseRequested += lambda c, a: self.host.closed_by_page(tid)
             core.ContainsFullScreenElementChanged += lambda c, a: self._fullscreen(tid, wv)
             core.WebMessageReceived += lambda c, a: self._message(a)
@@ -2750,8 +2899,9 @@ class _WinTabs:
             self.host.look_of(tid, v)
         _threading.Thread(target=run, name="clavis-look-ask", daemon=True).start()
 
-    def _new(self, a):
-        """A page asks for a window (a link with a target, its script): a tab of this window, still tied to the page that asked."""
+    def _new(self, a, opener=0):
+        """A page asks for a window (a link with a target, its script): a tab of this window, still tied to the page that asked (build 165:
+        a private tab's page, a private tab)."""
         try:
             u = str(a.Uri or "")
             if u and not u.startswith("about:") and not tab_url_ok(u):
@@ -2761,10 +2911,13 @@ class _WinTabs:
             with _TAB_STATE["lock"]:
                 tid = _TAB_STATE["next"]
                 _TAB_STATE["next"] += 1
-            self.host.info[tid] = {"url": u, "title": "", "loading": True, "back": False, "fwd": False, "progress": 0, "err": ""}
+            priv = opener in self.host.private_tabs
+            if priv:
+                self.host.private_tabs.add(tid)
+            self.host.info[tid] = {"url": u, "title": "", "loading": True, "back": False, "fwd": False, "progress": 0, "err": "", "private": priv}
             self.host.active = tid
             self.create(tid, "", a, deferral)
-            tab_push(self.host.window, {"t": "new", "id": tid, "url": u, "active": True, "loading": True})
+            tab_push(self.host.window, {"t": "new", "id": tid, "url": u, "active": True, "loading": True, "private": priv})
             self.show(tid)
         except Exception:
             _tab_note("a page's new window could not become a tab", True)
@@ -3515,6 +3668,43 @@ def tabs_test(window, api, folder):
         js("LV.tabs.close(%s);0" % tid2)
         time.sleep(1.2)
         ok(js("LV.tabs.list().length") == 1 and native_of(tid2) is None, "a tab closed is gone, its web view with it")
+        # build 165: a private tab keeps nothing on the disk; the trackers are kept off the pages
+        feats2 = api._host.native.features() if api._host and api._host.native else {}
+        ok(bool(feats2.get("private")) and feats2.get("trackers") in ("list", "strict"),
+           "build 165: the app offers private tabs and keeps the trackers off (%s)" % (feats2,))
+        ptid = api.tabs_open("https://example.org/", True, True)
+        t0 = time.time()
+        while ptid and time.time() - t0 < 30 and (api._host.info.get(ptid) or {}).get("title") != "Example Domain":
+            time.sleep(0.5)
+
+        def persists(tid_):
+            v = api._host.views.get(tid_)
+            if not v:
+                return None
+            if sys.platform == "darwin":
+                return bool(v[0].configuration().websiteDataStore().isPersistent())
+            return not bool(v[0].CoreWebView2.Profile.IsInPrivateModeEnabled)
+        pp = api._host.native._sync(lambda: persists(ptid)) if ptid else None
+        np_ = api._host.native._sync(lambda: persists(tid))
+        ok(bool(ptid) and pp is False and np_ is True,
+           "build 165: a private tab keeps nothing on the disk; an ordinary tab keeps its sign-ins (%s, %s)" % (pp, np_))
+        ok(js("LV.tabs.list().some(function(t){return t.id===%d&&t.private;})" % int(ptid or 0)) is True, "build 165: the page knows the tab is private")
+        tab_js(tid, "window.__trk='?';fetch('https://www.google-analytics.com/analytics.js',{mode:'no-cors',cache:'no-store'})"
+                    ".then(function(){window.__trk='loaded';},function(){window.__trk='blocked';});0")
+        time.sleep(4)
+        trk = tab_js(tid, "window.__trk")
+        if sys.platform == "darwin":
+            t0 = time.time()
+            while time.time() - t0 < 20 and _MAC.get("rules", {}).get("list") is None and not _MAC.get("rules", {}).get("failed"):
+                time.sleep(0.5)
+            ok(_MAC.get("rules", {}).get("list") is not None, "build 165: the trackers' list is compiled by WebKit and laid on every tab")
+            ok(trk == "blocked", "build 165: a page's call to a tracker (Google Analytics) is kept off (%s)" % (trk,))
+        else:
+            say("NOTE build 165: a page's call to a tracker under Windows's Strict tracking prevention: %s" % (trk,))
+        if ptid:
+            api.tabs_close(ptid, tid)
+            time.sleep(1.0)
+        ok(not api._host.private_tabs, "build 165: the private tab closed, nothing of it is kept")
         js("LV.tabs.show(0);0")
         time.sleep(1.0)
         a = native_of(tid)
@@ -3818,8 +4008,8 @@ class Api:
         """build 164: whether Clavis opens this computer's links, and, with make, the computer asked to make it so"""
         return default_browser(bool(make))
 
-    def tabs_open(self, url, active=True):
-        return self._tabs().open(str(url or ""), bool(active))
+    def tabs_open(self, url, active=True, private=False):
+        return self._tabs().open(str(url or ""), bool(active), True if private else None)
 
     def tabs_close(self, tid, next_active=0):
         return self._tabs().close(int(tid or 0), int(next_active or 0))
@@ -3839,8 +4029,8 @@ class Api:
     def tabs_lower(self, on):
         return self._tabs().lower(bool(on))
 
-    def tabs_window(self, url=""):
-        return new_window(str(url or ""), self._window)
+    def tabs_window(self, url="", private=False):
+        return new_window(str(url or ""), self._window, bool(private))
 
     # build 148: night on the pages, the sites' data cleared, find, print, zoom, and Clavis over the page (the Mac)
     def tabs_theme(self, o):
@@ -3896,7 +4086,7 @@ class Api:
         return write_clipboard(text)
 
     def app_info(self):
-        return {"app": "Clavis", "build": "164", "shell": "desktop", "platform": sys.platform}
+        return {"app": "Clavis", "build": "165", "shell": "desktop", "platform": sys.platform}
 
     def web_get(self, url, headers=None):
         """build 146: Brave Search and her SearXNG, asked for the page (web_get, above); nothing else."""

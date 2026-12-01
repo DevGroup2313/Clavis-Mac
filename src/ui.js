@@ -317,7 +317,7 @@ UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home.h109");m.appendChild(v
       :T("No connection: Clavis searches what this device keeps.","Pas de connexion : Clavis cherche dans ce que cet appareil garde.")})]);
   v.appendChild(h("div.drawer",null,[tabs,front]));
   /* build 164: in the tablet's app, until Clavis is the tablet's browser or she says not now, the offer to make it so (src/browser.js) */
-  if(LV.tabs&&LV.tabs.browserHome&&LV.tabs.browserHome()==="tablet"&&LV.tabs.defaultCard&&LV.S.defBrowserAsk!=="no")v.appendChild(h("div.home-def",null,[LV.tabs.defaultCard()]));
+  if(LV.tabs&&LV.tabs.browserHome&&LV.tabs.browserHome()==="tablet"&&LV.tabs.defaultCard&&!(LV.tabs.askWait&&LV.tabs.askWait()))v.appendChild(h("div.home-def",null,[LV.tabs.defaultCard()]));
   /* build 111: the catalogue's cards as before, deepened (her words, 22 November 2026: "I prefer the way they looked before but with the 3D
      look deepened and the animations added ... with the buttons worked into the folders in the design"): two more cards stand behind each
      one and fan out under the pointer as the card rises and leans; its keys are brass label plates set into its foot */

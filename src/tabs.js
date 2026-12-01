@@ -51,6 +51,8 @@ function byId(id){for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i
 /* a page's own tab (a web view) is shown; the New tab is Clavis's own drawing */
 function frame(){return ready&&active>0&&!!cur();}
 var HOUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2L12 4.5l8 6.7M6.4 9.4V19.5h4.2v-5.2h2.8v5.2h4.2V9.4"/></svg>';
+/* build 165: the mask of a private window or tab */
+var MASK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5c0-1.2 1-2 2.2-1.8L12 9l6.8-1.3c1.2-.2 2.2.6 2.2 1.8v1.2c0 2.6-2 4.6-4.5 4.6-1.7 0-3-.9-3.8-2.3L12 11.8l-.7 1.2c-.8 1.4-2.1 2.3-3.8 2.3C5 15.3 3 13.3 3 10.7z"/><circle cx="7.6" cy="11" r="1.2"/><circle cx="16.4" cy="11" r="1.2"/></svg>';
 function isNew(){var t=cur();return ready&&active<0&&!!t&&(t.internal==="newtab"||t.internal==="home");}   /* build 160: the browser's Home is one of its own pages too */
 function isHome(){var t=cur();return isNew()&&t.internal==="home";}
 X.isHome=isHome;
@@ -61,7 +63,7 @@ X.docked=function(){return document.body.classList.contains("cv-dock");};
 function upsert(t){var o=byId(t.id);if(!o){o={id:t.id,url:"",title:"",loading:false,back:false,fwd:false,err:"",pinned:false,icon:"",zoom:1};list.push(o);}
   /* build 155: a tab that goes to another site lets the last site's logo go (it wore it until the new one came) */
   if(t.url!==undefined&&o.url&&LV.host(t.url||"")!==LV.host(o.url)){o.icon="";o.iconNow="";o.iconNowHost="";}
-  ["url","title","loading","back","fwd","err","progress","pinned","zoom","internal"].forEach(function(k){if(t[k]!==undefined)o[k]=t[k];});
+  ["url","title","loading","back","fwd","err","progress","pinned","zoom","internal","private"].forEach(function(k){if(t[k]!==undefined)o[k]=t[k];});
   if(t.icon&&/^data:image\/(png|jpeg|gif|webp|x-icon|vnd\.microsoft\.icon|svg\+xml);base64,[A-Za-z0-9+\/=]+$/.test(t.icon))o.icon=t.icon;return o;}
 /* pinned tabs stand first, in the order she gave them */
 function ordered(){return list.filter(function(t){return t.pinned;}).concat(list.filter(function(t){return !t.pinned;}));}
@@ -73,6 +75,9 @@ function W(k){switch(k){
   case "close":return T("Close this tab","Fermer cet onglet","Fèmen onglè sa a");
   case "newtab":return T("New tab (Ctrl or ⌘ T)","Nouvel onglet (Ctrl ou ⌘ T)","Nouvo onglè (Ctrl oswa ⌘ T)");
   case "newwin":return T("New window (Ctrl or ⌘ N)","Nouvelle fenêtre (Ctrl ou ⌘ N)","Nouvo fenèt (Ctrl oswa ⌘ N)");
+  case "newpriv":return T("New private window (Ctrl or ⌘ Shift N): nothing of it is kept, no history, no cookies, no cache","Nouvelle fenêtre privée (Ctrl ou ⌘ Maj N) : rien n’en est gardé, ni historique, ni cookies, ni cache","Nouvo fenèt prive (Ctrl oswa ⌘ Shift N): anyen pa kenbe, ni istwa, ni bonbon, ni kach");
+  case "privtab":return T("Private tab: nothing of it is kept","Onglet privé : rien n’en est gardé","Onglè prive: anyen pa kenbe");
+  case "privwin":return T("Private window","Fenêtre privée","Fenèt prive");
   case "back":return T("Back","Retour","Retou");
   case "fwd":return T("Forward","Avancer","Avanse");
   case "reload":return T("Reload","Actualiser","Rechaje");
@@ -185,11 +190,11 @@ function ensure(){if(!strip||!strip.isConnected){strip=h("nav#tabstrip",{role:"t
     strip.addEventListener("keydown",stripKeys);}
   if(!hole||!hole.isConnected){hole=h("div#tab-hole",{"aria-hidden":"true"},[snap=h("img#tab-snap",{alt:""}),msg=h("div#tab-msg")]);document.body.appendChild(hole);
     try{new ResizeObserver(function(){layout();}).observe(hole);}catch(e){}}}
-function tabKey(t){var on=t.id===active,wrap=h("div.ctab"+(t.id===0?".tab-clavis":"")+(on?".on":"")+(t.loading?".loading":"")+(t.err?".err":"")+(t.pinned?".pinned":"")+(t.internal?".tab-newtab":""),
+function tabKey(t){var on=t.id===active,wrap=h("div.ctab"+(t.id===0?".tab-clavis":"")+(on?".on":"")+(t.loading?".loading":"")+(t.err?".err":"")+(t.pinned?".pinned":"")+(t.internal?".tab-newtab":"")+(t.private?".private":""),
     {role:"presentation","data-id":String(t.id)});
   var ic=t.id===0?seal():t.internal==="newtab"?h("span.tab-ic.tab-plus",{"aria-hidden":"true",text:"+"}):t.internal==="home"?h("span.tab-ic.tab-home",{"aria-hidden":"true",html:HOUSE}):t.loading&&!t.icon&&!X.iconOf(LV.host(t.url||""))?h("span.tab-ic.tab-spin",{"aria-hidden":"true"}):face(t);
   var main=h("button.tab-main",{type:"button",role:"tab",id:"ctab-"+t.id,"aria-selected":on?"true":"false",tabIndex:on?0:-1,
-    title:t.id===0?W("clavis"):label(t)+(t.url&&!t.internal?" — "+t.url:"")},
+    title:t.id===0?W("clavis"):label(t)+(t.url&&!t.internal?" — "+t.url:"")+(t.private?" · "+W("privtab"):"")},
     t.id===0?[ic,h("span.tab-t",{text:"Clavis"})]:[ic,h("span.tab-t",{text:label(t)}),t.loading&&(t.icon||X.iconOf(LV.host(t.url||"")))?h("span.tab-load",{"aria-hidden":"true"}):null]);
   main.addEventListener("click",function(){if(dragged)return;X.show(t.id);});
   wrap.appendChild(main);
@@ -207,6 +212,9 @@ function render(){if(!ready)return;ensure();LV.clear(strip);strip.setAttribute("
   strip.appendChild(h("span.tab-fill",{"aria-hidden":"true"}));
   if(shut.length){var re=h("button.tab-tool",{type:"button","aria-label":W("reopen"),title:W("reopen"),text:"↺"});re.addEventListener("click",function(){X.reopen();});strip.appendChild(re);}
   var win=h("button.tab-tool.tab-win",{type:"button","aria-label":W("newwin"),title:W("newwin"),text:"⧉"});win.addEventListener("click",function(){X.window("");});strip.appendChild(win);
+  /* build 165: a private window (its tabs keep nothing: no history, no cookies, no cache, gone when it closes) */
+  if(FEAT.private){var pw=h("button.tab-tool.tab-priv",{type:"button","aria-label":W("newpriv"),title:W("newpriv"),html:MASK});pw.addEventListener("click",function(){X.privateWindow("");});strip.appendChild(pw);}
+  if(X.privateWin)strip.insertBefore(h("span.tab-privwin",{title:W("newpriv"),html:MASK+"<b>"+W("privwin")+"</b>"}),strip.firstChild);
   var on=strip.querySelector(".ctab.on");if(on&&on.scrollIntoView)try{on.scrollIntoView({block:"nearest",inline:"nearest"});}catch(e){}
   mode();keepSoon();}
 /* the arrow keys walk the tabs, Enter or the space bar opens one, Delete closes it; the menu key opens a tab's own menu */
@@ -331,6 +339,8 @@ X.moreMenu=function(x,y){var t=cur();if(!t)return;closeMenu();
     item(W("zoomIn"),function(){X.zoom("zoomin");},!FEAT.zoom,m+"+"),
     item(W("zoomOut"),function(){X.zoom("zoomout");},!FEAT.zoom,m+"−"),
     item(T("Actual size","Taille réelle","Gwosè nòmal"),function(){X.zoom("zoom0");},!FEAT.zoom,m+"0"),
+    h("hr.cv-tm-sep"),
+    item(T("New private window","Nouvelle fenêtre privée","Nouvo fenèt prive"),function(){X.privateWindow("");},!FEAT.private,mac?"⇧⌘N":"Ctrl Shift N"),
     h("hr.cv-tm-sep"),
     item(W("history"),function(){X.show(0);LV.go("history");},false,mac?"⌘Y":"Ctrl H"),
     item(W("clear"),function(){if(X.clearSheet)X.clearSheet();},!X.clearSheet,mac?"⇧⌘⌫":"Ctrl Shift Del")]);
@@ -463,6 +473,8 @@ X.newTab=function(){if(!ready){LV.go("home");setTimeout(function(){focusSearch(t
 /* the bar's address, ready: on the New tab for words or a website's name, on a page's tab with its address chosen */
 X.focusAddr=function(){if(!row||!row.isConnected)siteRow();if(addr&&addr.offsetParent){addr.focus();try{addr.select();}catch(e){}}};
 X.window=function(url){hideOffer(true);return call("tabs_window",url?LV.safeUrl(url)||"":"");};
+/* build 165: a private window: the app opens Clavis again, its tabs in memory only (the Mac's own store, Windows's InPrivate) */
+X.privateWindow=function(url){hideOffer(true);if(!FEAT.private)return Promise.resolve(false);return call("tabs_window",url?LV.safeUrl(url)||"":"",true);};
 X.cycle=function(d){var ids=[0].concat(ordered().map(function(t){return t.id;})),i=ids.indexOf(active);X.show(ids[(i+d+ids.length)%ids.length]);};
 X.nth=function(n){var ids=[0].concat(ordered().map(function(t){return t.id;}));X.show(n>=9?ids[ids.length-1]:ids[Math.min(n-1,ids.length-1)]);};
 X.zoom=function(how){var t=cur();if(t&&frame())call("tabs_zoom",t.id,how).then(function(z){if(typeof z==="number"&&z>0){t.zoom=z;siteRow();}});};
@@ -618,7 +630,7 @@ function sync(s){var keep=list.filter(function(t){return t.internal;});list=[];(
 /* ---------- the keys, as a browser's ---------- */
 function keyCmd(c){switch(c){
   case "newtab":X.newTab();break;case "close":if(active)X.close(active);break;case "next":X.cycle(1);break;case "prev":X.cycle(-1);break;
-  case "reopen":X.reopen();break;case "newwin":X.window("");break;case "reload":if(frame())X.go("reload");break;
+  case "reopen":X.reopen();break;case "newwin":X.window("");break;case "newpriv":X.privateWindow("");break;case "reload":if(frame())X.go("reload");break;
   case "back":if(frame())X.go("back");else history.back();break;case "forward":if(frame())X.go("forward");else history.forward();break;
   case "addr":if((frame()||isNew())&&addr)X.focusAddr();else focusSearch(true);break;
   case "find":if(frame())X.find();break;case "print":if(frame())X.print();break;
@@ -629,7 +641,7 @@ X.key=keyCmd;
 document.addEventListener("keydown",function(e){if(!ready)return;var mod=e.metaKey||e.ctrlKey,k=(e.key||"").toLowerCase(),c="";
   if(e.ctrlKey&&k==="tab")c=e.shiftKey?"prev":"next";
   else if(mod&&e.shiftKey&&(k==="backspace"||k==="delete"))c="clear";
-  else if(mod&&!e.altKey){if(k==="t")c=e.shiftKey?"reopen":"newtab";else if(k==="w"&&active)c="close";else if(k==="n")c="newwin";else if(k==="l")c="addr";
+  else if(mod&&!e.altKey){if(k==="t")c=e.shiftKey?"reopen":"newtab";else if(k==="w"&&active)c="close";else if(k==="n")c=e.shiftKey?"newpriv":"newwin";else if(k==="l")c="addr";
     else if(k==="r"||k==="f5")c=frame()?"reload":"noop";else if(k==="["&&frame())c="back";else if(k==="]"&&frame())c="forward";else if(/^[1-9]$/.test(k))c="nth"+k;
     else if(k==="f"&&frame())c="find";else if(k==="p"&&frame())c="print";else if((k==="y"&&e.metaKey)||(k==="h"&&e.ctrlKey&&!e.metaKey))c="history";}
   else if(e.altKey&&frame()&&(k==="arrowleft"||k==="arrowright"))c=k==="arrowleft"?"back":"forward";
@@ -639,6 +651,8 @@ document.addEventListener("keydown",function(e){if(!ready)return;var mod=e.metaK
 /* ---------- start: the app says whether it has tabs, what it can do, and what it already holds ---------- */
 function hello(){if(ready)return;var a=api();if(!a||typeof a.tabs_hello!=="function")return;
   call("tabs_hello").then(function(s){if(!s||!s.ok||ready)return;ready=true;X.platform=s.platform||"";X.win=s.win||1;X.title0=document.title;FEAT=s.features||{};
+    /* build 165: a private window: nothing searched or visited in it is kept, and it says so */
+    X.privateWin=!!s.private;if(X.privateWin){LV.privateSession=true;document.documentElement.setAttribute("data-private","1");document.documentElement.setAttribute("data-private-win","1");try{if(UI.net)UI.net();}catch(e){}}
     document.documentElement.classList.toggle("cv-floatable",!!FEAT.float);sync(s);X.theme();
     /* a fresh start brings the pinned tabs back; a page reloaded keeps the tabs the app still holds */
     ((s.tabs||[]).length?Promise.resolve():restore()).then(function(){restored=true;keepSoon();if(s.open)X.open(s.open,{offer:false});});LV.emit("tabsready");});}

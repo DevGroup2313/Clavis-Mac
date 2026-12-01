@@ -1220,6 +1220,20 @@ STATE
   9. Full parity with Google, Google Scholar and DuckDuckGo, and beyond; no caps or limits unless they harm; deep security; everything
      working as one ecosystem; accurate and trustworthy above all. (Fontes in full parity with the other apps' Fontes: DONE in build 132.)
   10. Publish Clavis on the live website (its default branch) when I say so.
+- Build 165 (1 December): private windows and tabs, the trackers kept off, and the first-run question. My words (30 November): "private
+  mode in Clavis", "no trackers", "a first-run default-browser prompt with Remind me later".
+  - A private window (the strip's mask key, the More menu, ⇧⌘N or Ctrl Shift N): its tabs keep nothing: on the Mac a store of their own in
+    memory only (WKWebsiteDataStore.nonPersistentDataStore, let go with the last private tab), on Windows InPrivate (a profile of its own,
+    ClavisPrivate); nothing searched or visited in it goes into the History; its strip says Private; a page a private tab opens is
+    private too. A tab is never opened private where the computer cannot keep it so (an older WebView2): it is refused instead.
+  - The trackers: on the Mac every tab carries WebKit's own content rules, a list written by hand (125 hosts of advertising, measurement,
+    session recording and data brokers, blocked only when another site loads them; platforms/desktop/app.py TRACKER_DOMAINS and
+    TRACKER_HOSTS, compiled once by WebKit and kept by it); Windows keeps its Strict tracking prevention (since build 148).
+  - The first start asks, in a sheet of its own, whether Clavis should be the computer's (or tablet's) browser: Make Clavis my browser,
+    Remind me later (three days), Don't ask again; the browser's Home card has the same three answers.
+  - Tested: t_default164 24/24 (Remind me later, the first-run sheet), t_browser160 16/16, t_smoke 191/191; the TABS-TEST on GitHub's Mac
+    and PC now opens a private tab (its store must not persist, an ordinary tab's must) and, on the Mac, calls Google Analytics from a
+    page (it must be kept off).
 - The website's copy (Offline-project-forest/clavis) is written by tools/make_apps.py at every build.
 - Open questions for me: the three Clavis repositories are now private (since 26 November), but the Android signing key kept in
   them (the family's recipe) was readable while they were public: swap in a fresh key (platforms/android/app.keystore, alias
@@ -1254,7 +1268,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_browser155.js http://127.0.0.1:8151/clavis.html (the side buttons over a website, the logo shown now, the astrolabe in view), python3 -I tests/t_icons155.py
   node tests/t_default164.js http://127.0.0.1:8151/clavis.html (Clavis as the device's browser: the Mac, the tablet and the iPhone)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 164.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 165.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
