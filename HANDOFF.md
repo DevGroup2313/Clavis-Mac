@@ -1311,3 +1311,7 @@ THE FAMILY'S CONVENTIONS (keep them)
   note's typeface and size (her words: "Please deepen and expand the feature so that it works properly inside of all of my apps and their
   sticky notes"): an Aa key just before B, four typefaces and five sizes, kept with the note and holding for every word in it. Tests:
   t_schedae167 10/10 (scratch), t_smoke 191/191. Clavis 166's four GitHub builds passed (the tab checks again whole).
+- Build 168 (1 December): What's new in About (the latest builds, newest first, in English, French and Kreyol; src/ui2.js NEWS); and the
+  thoughts that come back on the screen (.tc-nudge) and the card asking how the search goes (#nudge) move anywhere, held anywhere but on a
+  key, kept inside the window, laid where she leaves them, the next of its kind coming there (src/support.js, as Ingenium 8.20's r425).
+  Tests: t_smoke 191/191; the drag check 3/3; What's new in About (5 builds, no page error).

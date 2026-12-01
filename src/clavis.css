@@ -3691,3 +3691,13 @@ html[data-dress="night"] .nh-def-said{color:var(--gold-hi)}
 html[data-dress="night"] .sn-style-card{background:linear-gradient(180deg,#2b2132,#221a28);border-color:rgba(255,255,255,.1)}
 html[data-dress="night"] .sn-style-card button{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border-color:rgba(255,255,255,.1)}
 @media (prefers-reduced-motion:reduce){.sn-style-card button{transition:none}}
+
+/* build 167: What's new in About */
+.cv-news-list p{margin:.45rem 0;font-size:.82rem;line-height:1.5;color:var(--ink-2)}
+.cv-news-list b{color:var(--gold-ink);font-weight:600}
+
+/* build 168: the thoughts that come back, and the card asking how the search goes, moved wherever she likes */
+.cv-draggable{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.cv-draggable button,.cv-draggable a,.cv-draggable input,.cv-draggable textarea{cursor:pointer;-webkit-user-select:auto;user-select:auto}
+.cv-dragging{cursor:grabbing !important;transition:none !important;animation:none !important;z-index:2147483000 !important;
+  box-shadow:0 2px 0 rgba(0,0,0,.12),0 18px 34px rgba(0,0,0,.24),0 34px 60px rgba(0,0,0,.16) !important}

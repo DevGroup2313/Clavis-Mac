@@ -224,6 +224,26 @@ UI.history=function(m,p,g){var v=h("div.view");m.appendChild(v);document.title=T
    other apps' About panel and does not mention its maker and the Offline Project and how it fits with the overall project and research
    design." So it is the family's card: the seal, the name, its date, three short paragraphs, three facts, and the sources and credits
    folded away until asked for. */
+/* build 167, her words (as for every app of hers): "What's new": the latest builds, newest first, folded in About */
+var NEWS=[
+  ["168",T("What's new is here, in About. And a thought that comes back on the screen, or the card asking how your search goes, can be moved anywhere: it stays where you leave it.",
+    "Quoi de neuf est ici, dans À propos. Et une pensée qui revient à l’écran, ou la carte qui demande où en est votre recherche, peut être déplacée partout : elle reste là où vous la laissez.",
+    "Sa ki nouvo a la a, nan Apropo. Epi yon lide ki tounen sou ekran an, oswa kat ki mande kijan rechèch ou ap mache, ka deplase nenpòt kote: li rete kote ou kite l.")],
+  ["167",T("Schedae's filters fold under one small key in its search: a calm card of four raised tiles (When, Which, Paper, Order), one thing at a time. And each note has its own typeface and size, from an Aa key just before B.",
+    "Les filtres de Schedae se rangent sous une petite clé dans sa recherche : une carte calme de quatre tuiles en relief (Quand, Lesquelles, Papier, Ordre), une chose à la fois. Et chaque note a sa police et sa taille, avec une clé Aa juste avant B.",
+    "Filt Schedae yo sere anba yon ti kle nan rechèch li: yon kat kalm ak kat mozayik ki leve (Kilè, Kiyès, Papye, Lòd), yon bagay alafwa. Epi chak nòt gen fòn ak gwosè pa l, ak yon kle Aa jis anvan B.")],
+  ["166",T("The first-run question about making Clavis your browser stays quiet while the app checks itself, so every build passes its checks again.",
+    "La question du premier lancement, faire de Clavis votre navigateur, se tait pendant que l’application se vérifie, et chaque version passe de nouveau ses contrôles.",
+    "Kesyon premye lansman an, fè Clavis navigatè w, rete an silans pandan aplikasyon an ap verifye tèt li, e chak vèsyon pase tès li yo ankò.")],
+  ["165",T("Private windows and tabs that keep nothing; the trackers kept off every page; and the first-run question with Remind me later.",
+    "Des fenêtres et des onglets privés qui ne gardent rien ; les traqueurs tenus à l’écart de chaque page ; et la question du premier lancement avec Me le rappeler plus tard.",
+    "Fenèt ak onglè prive ki pa kenbe anyen; trakè yo rete lwen chak paj; ak kesyon premye lansman an ak Raple m pita.")],
+  ["164",T("Clavis can be your device's own browser: the Mac, Windows and the Fire tablet ask, and links open in Clavis.",
+    "Clavis peut être le navigateur de votre appareil : le Mac, Windows et la tablette Fire le demandent, et les liens s’ouvrent dans Clavis.",
+    "Clavis ka navigatè aparèy ou: Mac la, Windows ak tablèt Fire la mande, e lyen yo louvri nan Clavis.")],
+  ["163",T("The Quiet screen's key is a dove.","La clé de l’écran calme est une colombe.","Kle ekran kalm lan se yon pijon.")]];
+function whatsNew(){return h("details.cv-news",null,[h("summary",{text:T("What's new","Quoi de neuf","Sa ki nouvo")}),
+  h("div.cv-news-list",null,NEWS.map(function(x){return h("p",null,[h("b",{text:T("Build ","Version ","Vèsyon ")+x[0]+" · "}),x[1]]);}))]);}
 UI.about=function(){var names=function(o){return Object.keys(o).map(function(k){return o[k].name;}).join(", ");};
   var credits=h("div.credits",null,[h("p",null,[h("b",{text:T("Everyday sources: ","Sources du quotidien : ","Sous chak jou: ")}),names(LV.web.sources)+"."]),
     h("p",null,[h("b",{text:T("Scholarly sources: ","Sources savantes : ","Sous akademik: ")}),names(LV.scholar.sources)+"."]),
@@ -238,6 +258,7 @@ UI.about=function(){var names=function(o){return Object.keys(o).map(function(k){
       "Il appartient à l’Offline Project, avec Carpe Diem, The Forge, Ingenium et Inkwell : une famille d’outils d’étude qui fonctionnent sur votre propre appareil, y gardent votre travail et vous laissent la réflexion.",
       "Li fè pati Offline Project la, ansanm ak Carpe Diem, The Forge, Ingenium ak Inkwell: yon fanmi zouti pou etid ki mache sou pwòp aparèy ou, ki kenbe travay ou la, epi ki kite reflechi a pou ou.")}),
     h("div.facts",null,[h("span.fact",{text:T("No AI","Aucune IA","Pa gen IA")}),h("span.fact",{text:T("No advertising, no tracking","Ni publicité ni pistage","Pa gen piblisite, pa gen swivi")}),h("span.fact",{text:T("Kept on this device","Gardé sur cet appareil")})]),
+    whatsNew(),
     h("details",null,[h("summary",{text:T("Sources and credits","Sources et remerciements","Sous ak remèsiman")}),credits]),
     h("div.sign",{text:T("Designed and built by ","Conçu et réalisé par ")+LV.AUTHOR}),
     h("div.copy",{text:"© "+LV.YEAR+" "+LV.AUTHOR+T(". All rights reserved. Build ",". Tous droits réservés. Version ")+LV.BUILD+(LV.ED?" · "+LV.edName():"")+"."})])]});};
