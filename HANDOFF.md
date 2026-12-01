@@ -1298,3 +1298,8 @@ THE FAMILY'S CONVENTIONS (keep them)
 | 3 | French and Haitian Creole, every line, tested; awaiting native review | shipped (build 103) |
 | 4c | Carpe Diem's side column, Schedae, the right-press menu, Clavis's own lists, Fontes, depth | shipped (build 104); seal choice awaited |
 | 5 | Devices, polish, the website's hall | to do |
+- Build 166 (1 December): build 165's Mac and Windows builds failed GitHub's own tab check (39/40 and 32/34): the first-run question
+  "make Clavis your browser" opened during the check and covered the page, so a press on the page reached Clavis (Mac) and the page's
+  live view gave way to its still picture (Windows). While the app checks itself (CLAVIS_TEST_TABS) the question is never asked now
+  (platforms/desktop/app.py default_browser answers "testing"; src/browser.js firstAsk stands aside). Tests: t_smoke 191/191,
+  t_default164 24/24. The web copy (Offline-project-forest) was not cloned in this session, so it was skipped.

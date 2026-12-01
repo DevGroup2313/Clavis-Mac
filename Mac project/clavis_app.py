@@ -744,7 +744,7 @@ def web_get(url, headers=None):
     url = str(url or "")
     if len(url) > 4096 or not web_allowed(url):
         return {"status": 0, "error": "not allowed"}
-    h = {"Accept": "application/json", "User-Agent": "Clavis/165 (The Offline Project)"}
+    h = {"Accept": "application/json", "User-Agent": "Clavis/166 (The Offline Project)"}
     for k, v in (headers or {}).items():
         if k in ("X-Subscription-Token", "Accept-Language", "Accept") and isinstance(v, str) and len(v) < 400 and "\n" not in v and "\r" not in v:
             h[k] = v
@@ -4005,7 +4005,11 @@ class Api:
         return out
 
     def default_browser(self, make=False):
-        """build 164: whether Clavis opens this computer's links, and, with make, the computer asked to make it so"""
+        """build 164: whether Clavis opens this computer's links, and, with make, the computer asked to make it so. Build 166: while the
+        app checks itself on GitHub's computers (CLAVIS_TEST_TABS) the first-run question is never asked: a sheet over the page
+        takes its presses (build 165's tab check failed so, on the Mac and the PC)"""
+        if os.environ.get("CLAVIS_TEST_TABS") and not make:
+            return {"ok": True, "is": False, "testing": True}
         return default_browser(bool(make))
 
     def tabs_open(self, url, active=True, private=False):
@@ -4086,7 +4090,7 @@ class Api:
         return write_clipboard(text)
 
     def app_info(self):
-        return {"app": "Clavis", "build": "165", "shell": "desktop", "platform": sys.platform}
+        return {"app": "Clavis", "build": "166", "shell": "desktop", "platform": sys.platform}
 
     def web_get(self, url, headers=None):
         """build 146: Brave Search and her SearXNG, asked for the page (web_get, above); nothing else."""
