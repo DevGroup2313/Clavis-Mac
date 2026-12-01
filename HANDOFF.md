@@ -1303,3 +1303,11 @@ THE FAMILY'S CONVENTIONS (keep them)
   live view gave way to its still picture (Windows). While the app checks itself (CLAVIS_TEST_TABS) the question is never asked now
   (platforms/desktop/app.py default_browser answers "testing"; src/browser.js firstAsk stands aside). Tests: t_smoke 191/191,
   t_default164 24/24. The web copy (Offline-project-forest) was not cloned in this session, so it was skipped.
+- Build 167 (1 December): Schedae's filters, as Ingenium 8.21's (her words for Ingenium: "keep the original design of Schedae's panel
+  intact ... group them under a small toggle or button", then "I don't like how flat the new buttons and sections look ... It triggers
+  my AuDHD sensory issues"): a small filter key in the search opens a calm card of four raised tiles (When, Which, Paper, Order), each
+  showing its choice; a tile pressed, its few choices stand in its place with a back key; two switches (the days as headings, the date on
+  each note); the count and Clear; the panel grows upward so the card is never below the window (src/schedae.js, src/clavis.css). A
+  note's typeface and size (her words: "Please deepen and expand the feature so that it works properly inside of all of my apps and their
+  sticky notes"): an Aa key just before B, four typefaces and five sizes, kept with the note and holding for every word in it. Tests:
+  t_schedae167 10/10 (scratch), t_smoke 191/191. Clavis 166's four GitHub builds passed (the tab checks again whole).
