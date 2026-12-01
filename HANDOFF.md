@@ -1268,7 +1268,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_browser155.js http://127.0.0.1:8151/clavis.html (the side buttons over a website, the logo shown now, the astrolabe in view), python3 -I tests/t_icons155.py
   node tests/t_default164.js http://127.0.0.1:8151/clavis.html (Clavis as the device's browser: the Mac, the tablet and the iPhone)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 169.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 170.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
@@ -1338,3 +1338,15 @@ THE FAMILY'S CONVENTIONS (keep them)
   - B, refined at her word ("remove the black outline of the option b pearl look"): no onyx edge, only the fine champagne rim.
   Tests: t_default164 25/25 (rewritten for the popup), t_browser160 16/16 (the ways), t_menu 22/22 (ten tiles), t_schedae 25/25, t_smoke 190/191
   (the Menu's list now with What's new; the one left was the phone pass's screenshot timing out while the machine built Phaistos).
+- Build 170 (1 December): the main keys as she chose them. Her words: "I choose Option B but I don't like how flat and wide and long the
+  button looks, please fix that. I also want you to remove the dot from the button and to match closer to Ingenium's and Carpe Diem's "New
+  note" button instead of this new design to keep full parity with Schedae across all my apps. I also want you to remove the black dot from
+  the "Make Clavis my browser" and also rename the button to "Make Clavis my default browser" and make it the same colour as the "Pin/Unpin,
+  Send to Tabula and Delete" buttons."
+  - Schedae's New note (#sn-new) is the family's amethyst stone, its rules taken whole from Ingenium's page (.gem-go.newnote; Ingenium's base
+    page has it from Carpe Diem): cut facets, gold rim, 12 px serif label, its lift, its slow corner glints (still under Calm and Still).
+  - Every other .key.primary (Search among them) is B's pearl: no dot, no gold rim, short (1.9 rem high, .85 rem sides) and raised on its own
+    lip and cast; by night the smoked pearl.
+  - The browser question's key (#cv-ask-yes, .cv-ask-go): "Make Clavis my default browser" (French and Kreyol too), in the row keys' Wisteria
+    (the Pin, Send to Tabula and Delete keys' own face); the popup 540 px wide so its three keys stand in one row.
+  Tests: t_default164 (the new words), t_schedae, t_smoke.

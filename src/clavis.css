@@ -3768,3 +3768,99 @@ html[data-dress="night"] .sn-panel .sn-search:focus,html[data-dress="night"] .sn
   box-shadow:inset 0 1.5px 1px rgba(255,255,255,.6),inset 0 -2px 2px rgba(74,44,62,.16),0 0 0 1px rgba(74,44,62,.14),0 2px 0 rgba(74,44,62,.16),0 3px 6px rgba(74,44,62,.12)}
 html[data-dress="night"] .sn-rowdot{background-image:radial-gradient(circle at 34% 28%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 38%,rgba(255,255,255,0) 58%,rgba(0,0,0,.22) 100%);
   box-shadow:inset 0 0 0 1px rgba(255,246,250,.26),inset 0 1.5px 1px rgba(255,255,255,.38),inset 0 -2px 3px rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.62),0 4px 8px rgba(0,0,0,.5)}
+
+
+/* ---------- build 170: the main keys, as she chose them (1 December 2026) ----------
+   Her words: "I choose Option B but I don't like how flat and wide and long the button looks, please fix that. I also want you to remove
+   the dot from the button and to match closer to Ingenium's and Carpe Diem's "New note" button instead of this new design to keep full
+   parity with Schedae across all my apps. I also want you to remove the black dot from the "Make Clavis my browser" and also rename the
+   button to "Make Clavis my default browser" and make it the same colour as the "Pin/Unpin, Send to Tabula and Delete" buttons."
+   - Schedae's New note is the family's own amethyst stone, taken whole from Ingenium's page (whose base page has it from Carpe Diem):
+     its cut facets, its gold rim, its 12-pixel label, its lift and its slow glints at the corners (still under Calm and Still).
+   - Every other main key is B's pearl, with no dot, short and raised: its own lip and cast, never flat, never long.
+   - The browser question's key wears the panel keys' own colour (a plain key, as Pin, Send to Tabula and Delete). */
+.key.primary:not(#sn-new){min-height:1.9rem !important;padding:.22rem .85rem !important;border-radius:999px !important;font:600 .8rem/1 var(--sans) !important;
+  color:#2a2730 !important;border-color:transparent !important;background:linear-gradient(180deg,#ffffff 0%,#fbf7fd 55%,#efe5f5 100%) !important;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1.5px 0 rgba(122,84,140,.16),0 2px 0 rgba(122,84,140,.34),0 0 0 1px rgba(74,44,62,.10),0 6px 12px -6px rgba(var(--fam),.42) !important;
+  transition:transform .14s cubic-bezier(.3,1.4,.5,1),box-shadow .14s ease !important}
+.key.primary:not(#sn-new):hover{transform:translateY(-1.5px);filter:none !important;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1.5px 0 rgba(122,84,140,.16),0 3.5px 0 rgba(122,84,140,.34),0 0 0 1px rgba(74,44,62,.12),0 10px 16px -7px rgba(var(--fam),.48) !important}
+.key.primary:not(#sn-new):active{transform:translateY(1.5px);box-shadow:inset 0 2px 4px rgba(var(--fam),.20),0 0 0 rgba(122,84,140,.34),0 0 0 1px rgba(74,44,62,.12) !important}
+html[data-dress="night"] .key.primary:not(#sn-new){color:#f2e9f6 !important;background:linear-gradient(180deg,#433b4a 0%,#342d3b 55%,#2a2430 100%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1.5px 0 rgba(0,0,0,.3),0 2px 0 rgba(0,0,0,.62),0 0 0 1px rgba(255,246,250,.10),0 8px 14px -6px rgba(0,0,0,.7) !important}
+html[data-dress="night"] .key.primary:not(#sn-new):hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1.5px 0 rgba(0,0,0,.3),0 3.5px 0 rgba(0,0,0,.62),0 0 0 1px rgba(255,246,250,.12),0 12px 18px -8px rgba(0,0,0,.75) !important}
+.key.primary:not(#sn-new)::before{content:none !important}
+#sn-new.key.primary{flex:1; position:relative; isolation:isolate; overflow:hidden; border-radius:8px; padding:6px 14px; cursor:pointer;
+  border:1px solid #bd9a52; color:#fff;
+  font:600 12px/1.2 var(--serif); letter-spacing:.02em;
+  text-shadow:0 1px 0 rgba(0,0,0,.55), 0 -1px 0 rgba(255,255,255,.14), 0 2px 3px rgba(0,0,0,.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24), 0 1px 0 rgba(12,18,26,.55), 0 3px 4px rgba(12,18,26,.4),
+    0 7px 11px rgba(12,18,26,.28), 0 13px 20px rgba(12,18,26,.2), 0 22px 34px rgba(12,18,26,.12);
+  transition:transform .09s cubic-bezier(.34,1.3,.64,1), box-shadow .09s ease, filter .12s ease}
+#sn-new.key.primary{flex:0 0 auto; background:#4c3173; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgNjQiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyI+PHJlY3QgeD0iMTMiIHk9IjgiIHdpZHRoPSIyMTQiIGhlaWdodD0iNDgiIGZpbGw9IiM0YzMxNzMiLz48cG9seWdvbiBwb2ludHM9IjAuMCwwLjAgODQuMywwLjAgODQuMyw4LjAgMTMuMCw4LjAiIGZpbGw9IiNkZGQ0ZjIiLz48cG9seWdvbiBwb2ludHM9IjAuMCw2NC4wIDg0LjMsNjQuMCA4NC4zLDU2LjAgMTMuMCw1Ni4wIiBmaWxsPSIjMWEwZjJlIi8+PHBvbHlnb24gcG9pbnRzPSI4NC4zLDAuMCAxNTUuNywwLjAgMTU1LjcsOC4wIDg0LjMsOC4wIiBmaWxsPSIjYmNhOGU2Ii8+PHBvbHlnb24gcG9pbnRzPSI4NC4zLDY0LjAgMTU1LjcsNjQuMCAxNTUuNyw1Ni4wIDg0LjMsNTYuMCIgZmlsbD0iIzFlMTIzNiIvPjxwb2x5Z29uIHBvaW50cz0iMTU1LjcsMC4wIDI0MC4wLDAuMCAyMjcuMCw4LjAgMTU1LjcsOC4wIiBmaWxsPSIjZWNlNGZhIi8+PHBvbHlnb24gcG9pbnRzPSIxNTUuNyw2NC4wIDI0MC4wLDY0LjAgMjI3LjAsNTYuMCAxNTUuNyw1Ni4wIiBmaWxsPSIjMTkwZTJjIi8+PHBvbHlnb24gcG9pbnRzPSIwLjAsMC4wIDEzLjAsOC4wIDEzLjAsNTYuMCAwLjAsNjQuMCIgZmlsbD0iIzkwNzBkMyIvPjxwb2x5Z29uIHBvaW50cz0iMjQwLjAsMC4wIDIyNy4wLDguMCAyMjcuMCw1Ni4wIDI0MC4wLDY0LjAiIGZpbGw9IiMxYzEwMzIiLz48cmVjdCB4PSIxMyIgeT0iOCIgd2lkdGg9IjIxNCIgaGVpZ2h0PSI0OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmQ4IiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9Ii40NSIvPjxwb2x5Z29uIHBvaW50cz0iMC4wLDAuMCA0MC4wLDAuMCAzNy4wLDguMCAxMy4wLDguMCIgZmlsbD0iI2U4Yzc4NSIgb3BhY2l0eT0iMC4zMCIvPjxwb2x5Z29uIHBvaW50cz0iMjAwLjAsNjQuMCAyNDAuMCw2NC4wIDIyNy4wLDU2LjAgMjAzLjAsNTYuMCIgZmlsbD0iI2M5YTE1YSIgb3BhY2l0eT0iMC4yNiIvPjxwb2x5Z29uIHBvaW50cz0iMC4wLDAuMCAyNi4wLDAuMCAyMy4wLDguMCAxMy4wLDguMCIgZmlsbD0iI2ZmZjZkOCIgb3BhY2l0eT0iMC41NSIvPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iNjQiIGZpbGw9IiNjOThhM2EiIG9wYWNpdHk9Ii4wNTUiLz48L3N2Zz4=") !important; background-size:100% 100% !important; background-repeat:no-repeat !important}
+#sn-new.key.primary:hover{transform:translateY(-3px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 2px 3px rgba(12,18,26,.4), 0 6px 12px rgba(12,18,26,.28), 0 12px 22px rgba(12,18,26,.18)}
+#sn-new.key.primary:active{transform:translateY(1px); transition-duration:.04s;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.34), 0 1px 1px rgba(20,26,34,.24)}
+html[data-dress="night"] #sn-new.key.primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 1px 0 rgba(0,0,0,.7),
+  0 2px 3px rgba(0,0,0,.55), 0 5px 8px rgba(0,0,0,.45), 0 10px 16px rgba(0,0,0,.32)}
+#sn-new.key.primary::before{content:""; position:absolute; top:0;right:0;bottom:0;left:0; pointer-events:none; z-index:2; border-radius:inherit;
+  background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDAgTDEzLjMgMTAuNyBMMjQgMTIgTDEzLjMgMTMuMyBMMTIgMjQgTDEwLjcgMTMuMyBMMCAxMiBMMTAuNyAxMC43IFoiIGZpbGw9IiNmZmYiLz48L3N2Zz4="),
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDAgTDEzLjMgMTAuNyBMMjQgMTIgTDEzLjMgMTMuMyBMMTIgMjQgTDEwLjcgMTMuMyBMMCAxMiBMMTAuNyAxMC43IFoiIGZpbGw9IiNmZmYiLz48L3N2Zz4="),
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDAgTDEzLjMgMTAuNyBMMjQgMTIgTDEzLjMgMTMuMyBMMTIgMjQgTDEwLjcgMTMuMyBMMCAxMiBMMTAuNyAxMC43IFoiIGZpbGw9IiNmZmYiLz48L3N2Zz4="),
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDAgTDEzLjMgMTAuNyBMMjQgMTIgTDEzLjMgMTMuMyBMMTIgMjQgTDEwLjcgMTMuMyBMMCAxMiBMMTAuNyAxMC43IFoiIGZpbGw9IiNmZmYiLz48L3N2Zz4="),
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDAgTDEzLjMgMTAuNyBMMjQgMTIgTDEzLjMgMTMuMyBMMTIgMjQgTDEwLjcgMTMuMyBMMCAxMiBMMTAuNyAxMC43IFoiIGZpbGw9IiNmZmYiLz48L3N2Zz4="),
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDAgTDEzLjMgMTAuNyBMMjQgMTIgTDEzLjMgMTMuMyBMMTIgMjQgTDEwLjcgMTMuMyBMMCAxMiBMMTAuNyAxMC43IFoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=");
+  background-repeat:no-repeat;
+  background-position:7% 16%, 93% 16%, 7% 84%, 93% 84%, 50% 4%, 50% 96%;
+  background-size:0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+  filter:drop-shadow(0 0 2px rgba(255,255,255,1)) drop-shadow(0 0 6px rgba(255,255,255,.95))
+         drop-shadow(0 0 12px rgba(255,250,232,.8)) drop-shadow(0 0 24px rgba(226,190,112,.7));
+  opacity:1; animation:cvGemGlint 9.2s linear infinite}
+#sn-new.key.primary::before{animation-delay:1.8s; animation-duration:10s}
+html[data-motion="calm"] #sn-new.key.primary::before{opacity:.55; animation-duration:15s}
+html[data-motion="still"] #sn-new.key.primary::before{animation:none; background-size:0 0; opacity:0}
+@keyframes cvGemGlint{
+  0%,4%{background-size:0 0,0 0,0 0,0 0,0 0,0 0}
+  8%{background-size:17px 17px,0 0,0 0,0 0,0 0,0 0}
+  12%{background-size:0 0,0 0,0 0,0 0,0 0,0 0}
+  16%{background-size:0 0,0 0,0 0,0 0,13px 13px,0 0}
+  19%{background-size:0 0,0 0,0 0,0 0,0 0,0 0}
+  24%{background-size:0 0,0 0,0 0,15px 15px,0 0,0 0}
+  28%{background-size:0 0,0 0,0 0,0 0,0 0,0 0}
+  34%{background-size:0 0,0 0,0 0,0 0,0 0,12px 12px}
+  37%{background-size:0 0,0 0,0 0,0 0,0 0,0 0}
+  41%{background-size:0 0,16px 16px,0 0,0 0,0 0,0 0}
+  45%{background-size:0 0,0 0,0 0,0 0,0 0,0 0}
+  52%{background-size:0 0,0 0,0 0,0 0,11px 11px,0 0}
+  55%{background-size:0 0,0 0,0 0,0 0,0 0,0 0}
+  58%{background-size:0 0,0 0,15px 15px,0 0,0 0,0 0}
+  62%{background-size:0 0,0 0,0 0,0 0,0 0,0 0}
+  68%{background-size:0 0,0 0,0 0,0 0,15px 15px,0 0}
+  71%{background-size:0 0,0 0,0 0,0 0,0 0,0 0}
+  75%{background-size:17px 17px,0 0,0 0,0 0,0 0,0 0}
+  79%{background-size:0 0,0 0,0 0,0 0,0 0,0 0}
+  84%{background-size:0 0,0 0,0 0,0 0,0 0,13px 13px}
+  87%{background-size:0 0,0 0,0 0,0 0,0 0,0 0}
+  90%{background-size:0 0,0 0,0 0,16px 16px,0 0,0 0}
+  94%,100%{background-size:0 0,0 0,0 0,0 0,0 0,0 0}
+}
+#sn-new.key.primary{min-height:0 !important;height:auto !important;width:auto !important;display:inline-flex !important;align-items:center;justify-content:center;
+  padding:6px 14px !important;border-radius:8px !important;border:1px solid #bd9a52 !important;color:#fff !important;font:600 12px/1.2 var(--serif) !important;letter-spacing:.02em !important;filter:none}
+#sn-new.key.primary::after{content:none !important}
+html[data-motion="still"] #sn-new.key.primary:hover,html[data-motion="still"] #sn-new.key.primary:active{transform:none}
+/* the browser question's key: the panel keys' colour, as Pin, Send to Tabula and Delete */
+#cv-ask .key.cv-ask-go{min-height:0;padding:6px 12px;border-radius:7px;font:600 .8rem/1.2 var(--sans);letter-spacing:.01em;color:#61386a;filter:none;
+  background:linear-gradient(180deg,#f8f1fa,#ecdff1);border:.5px solid rgba(97,56,106,.22);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -3px 5px rgba(97,56,106,.16),0 1px 1px rgba(74,44,62,.3),0 3px 4px rgba(74,44,62,.22),0 6px 9px rgba(74,44,62,.16),0 12px 20px rgba(74,44,62,.1);
+  transition:transform .09s cubic-bezier(.34,1.3,.64,1),box-shadow .09s ease,background .14s ease}
+#cv-ask .key.cv-ask-go:hover{transform:translateY(-3px);color:#4f2b58;background:linear-gradient(180deg,#fbf6fc,#efe3f3);
+  box-shadow:inset 0 1.5px 0 #fff,0 3px 4px rgba(74,44,62,.22),0 9px 16px rgba(74,44,62,.17),0 18px 32px rgba(74,44,62,.12)}
+#cv-ask .key.cv-ask-go:active{transform:translateY(1px);transition-duration:.04s;box-shadow:inset 0 2px 5px rgba(74,44,62,.3),inset 0 -1px 0 rgba(255,255,255,.2)}
+html[data-dress="night"] #cv-ask .key.cv-ask-go{color:#d4bde2;background:linear-gradient(180deg,#3a2c44,#2b2033);border-color:rgba(212,189,226,.2);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.16),inset 0 -3px 5px rgba(0,0,0,.45),0 1px 1px rgba(0,0,0,.65),0 3px 4px rgba(0,0,0,.55),0 6px 9px rgba(0,0,0,.45),0 12px 20px rgba(0,0,0,.32)}
+html[data-dress="night"] #cv-ask .key.cv-ask-go:hover{color:#e6d6ef;background:linear-gradient(180deg,#42324d,#302439)}
+html[data-motion="still"] #cv-ask .key.cv-ask-go:hover{transform:none}
+/* the popup wide enough for the longer words of its first key: its three keys in one row, wrapping only on a narrow screen */
+#cv-ask.cv-ask{width:min(540px,calc(100vw - 32px))}
+#cv-ask .cv-ask-k{flex-wrap:wrap}

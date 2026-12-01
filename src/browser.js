@@ -204,7 +204,7 @@ X.defaultCard=function(){var slot=h("div.nh-defslot");
     slot.appendChild(h("div.nh-def",{role:"region","aria-label":w.t},[
       h("span.nh-ic",{"aria-hidden":"true",html:ICO.find}),
       h("div.nh-def-w",null,[h("b",{text:w.t}),h("span",{text:w.s}),said]),
-      h("div.nh-def-k",null,[UI.key(T("Make Clavis my browser","Faire de Clavis mon navigateur","Fè Clavis navigatè mwen"),function(){X.defaultBrowser(true).then(function(a){said.textContent=X.saidAsked(a);});},"primary"),
+      h("div.nh-def-k",null,[UI.key(T("Make Clavis my default browser","Faire de Clavis mon navigateur par défaut","Fè Clavis navigatè pa defo mwen"),function(){X.defaultBrowser(true).then(function(a){said.textContent=X.saidAsked(a);});},"primary"),
         UI.key(T("Remind me later","Me le rappeler plus tard","Raple m pita"),function(){X.askLater();slot.remove();},"ghost"),
         UI.key(T("Don’t ask again","Ne plus demander","Pa mande ankò"),function(){LV.S.defBrowserAsk="no";LV.save();slot.remove();},"ghost")])]));});
   return slot;};
@@ -227,7 +227,7 @@ X.askPop=function(r){var w=defWords(r&&r.platform==="android"),said=h("p.cv-ask-
   var pop=h("div.cv-ask",{id:"cv-ask",role:"dialog","aria-modal":"false","aria-labelledby":"cv-ask-t"},[
     UI.key([h("span.sh-xi",{"aria-hidden":"true",html:XSVG})],function(){close();},"sh-x cv-ask-x",{"aria-label":T("Close","Fermer","Fèmen")}),
     h("div.cv-ask-top",null,[UI.seal?h("span.cv-ask-seal",null,UI.seal("seal-mini")):null,h("div.cv-ask-w",null,[h("b",{id:"cv-ask-t",text:w.t}),h("span",{text:w.s})])]),said,
-    h("div.cv-ask-k",null,[UI.key(T("Make Clavis my browser","Faire de Clavis mon navigateur","Fè Clavis navigatè mwen"),function(){X.defaultBrowser(true).then(function(a){said.textContent=X.saidAsked(a);LV.S.defBrowserAsk="no";LV.save();setTimeout(close,2600);});},"small primary",{id:"cv-ask-yes"}),
+    h("div.cv-ask-k",null,[UI.key(T("Make Clavis my default browser","Faire de Clavis mon navigateur par défaut","Fè Clavis navigatè pa defo mwen"),function(){X.defaultBrowser(true).then(function(a){said.textContent=X.saidAsked(a);LV.S.defBrowserAsk="no";LV.save();setTimeout(close,2600);});},"small cv-ask-go",{id:"cv-ask-yes"}),
       UI.key(T("Remind me later","Me le rappeler plus tard","Raple m pita"),function(){X.askLater();close();},"small ghost",{id:"cv-ask-later"}),
       UI.key(T("Don’t ask again","Ne plus demander","Pa mande ankò"),function(){LV.S.defBrowserAsk="no";LV.save();close();},"small ghost",{id:"cv-ask-never"})])]);
   function esc(e){if(e.key==="Escape")close();}

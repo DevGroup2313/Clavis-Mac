@@ -25,8 +25,8 @@ const BRIDGE = () => { let next = 1; window.__asked = []; window.__isDefault = f
   ok(await p.evaluate(() => !document.querySelector('#cv-newtab .nh-def') && !!document.querySelector('#cv-newtab .nh-hall')), 'build 169: the browser\'s Home carries no card for it, only its calm hall');
   await p.evaluate(() => { if (!document.getElementById('cv-ask')) LV.tabs.firstAsk(); }); await p.waitForTimeout(1200);
   const pop = await p.evaluate(() => { const x = document.getElementById('cv-ask'); return x ? { keys: [...x.querySelectorAll('button')].map(b => (b.getAttribute('aria-label') || b.textContent).trim()), veil: !!document.querySelector('.veil'), shown: x.classList.contains('in') } : null; });
-  ok(pop && pop.shown && pop.keys.some(k => /Make Clavis my browser/.test(k)) && pop.keys.some(k => /Remind me later/.test(k)) && pop.keys.some(k => /ask again/.test(k)) && pop.keys.some(k => /^Close$/.test(k)) && !pop.veil,
-    'build 169: a popup: Make Clavis my browser, Remind me later, Don’t ask again and its ×, with no veil over the page', pop);
+  ok(pop && pop.shown && pop.keys.some(k => /Make Clavis my default browser/.test(k)) && pop.keys.some(k => /Remind me later/.test(k)) && pop.keys.some(k => /ask again/.test(k)) && pop.keys.some(k => /^Close$/.test(k)) && !pop.veil,
+    'build 169: a popup: Make Clavis my default browser (build 170), Remind me later, Don’t ask again and its ×, with no veil over the page', pop);
   await p.click('#cv-ask-yes'); await p.waitForTimeout(500);
   ok(await p.evaluate(() => window.__asked.indexOf(true) >= 0), 'pressed, the computer is asked to make Clavis its browser');
   ok(await p.evaluate(() => /confirm/.test((document.querySelector('#cv-ask .cv-ask-said') || {}).textContent || '')), 'and she is told the Mac asks her to confirm');
