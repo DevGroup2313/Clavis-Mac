@@ -39,7 +39,7 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
   const tiles = await p.evaluate(() => [...document.querySelectorAll('.mn-group[data-group="rooms"] .key.mn-row, .mn-group[data-group="clavis"] .key.mn-row')].map(k => {
     const r = k.getBoundingClientRect(), sm = k.querySelector('small'), med = k.querySelector('.mn-medal svg');
     return { id: k.id, w: Math.round(r.width), h: Math.round(r.height), tip: k.getAttribute('data-tip') || '', hidden: !sm || sm.getBoundingClientRect().width <= 1, svg: !!med, emoji: /\p{Extended_Pictographic}/u.test(k.textContent) }; }));
-  ok(tiles.length === 9 && tiles.every(t => t.w <= 130 && t.h <= 96), 'the rooms and Clavis\'s own as small tiles, none bulky: ' + tiles.map(t => t.w + '×' + t.h).join(' '));
+  ok(tiles.length === 10 && tiles.every(t => t.w <= 130 && t.h <= 96), 'the rooms and Clavis\'s own (build 169: What\'s new among them) as small tiles, none bulky: ' + tiles.map(t => t.w + '×' + t.h).join(' '));
   ok(tiles.every(t => t.svg && !t.emoji), 'each with its medallion, drawn, with no emoji');
   ok(tiles.every(t => t.hidden && t.tip.length > 8), 'its name alone; what it holds is its pointer tip');
   const cols = await p.evaluate(() => getComputedStyle(document.querySelector('.mn-group[data-group="rooms"] .mn-grid')).gridTemplateColumns.split(' ').length);

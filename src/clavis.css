@@ -3701,3 +3701,70 @@ html[data-dress="night"] .sn-style-card button{background:linear-gradient(180deg
 .cv-draggable button,.cv-draggable a,.cv-draggable input,.cv-draggable textarea{cursor:pointer;-webkit-user-select:auto;user-select:auto}
 .cv-dragging{cursor:grabbing !important;transition:none !important;animation:none !important;z-index:2147483000 !important;
   box-shadow:0 2px 0 rgba(0,0,0,.12),0 18px 34px rgba(0,0,0,.24),0 34px 60px rgba(0,0,0,.16) !important}
+
+/* ---------- build 169: the browser's Home, a calm hall (src/browser.js drawHome) ----------
+   Her words (1 December 2026): "the welcome message is buried in information on the very busy page ... its too much all at once". The welcome
+   first and alone in the middle, four round ways to begin under it, and only where she left off, in one slim card. */
+.nh-hall{max-width:760px;margin:0 auto;padding:7vh 1rem 3rem;display:flex;flex-direction:column;align-items:center}
+.nh-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.45rem;margin-bottom:2.6rem}
+.nh-seal-hero{display:inline-flex;width:96px;height:96px;margin-bottom:.7rem}
+.nh-seal-hero .seal3d{width:96px;height:96px}
+.nh-hall .nt-day{letter-spacing:.32em}
+.nh-hall .nh-title{font:500 3.2rem/1.06 var(--serif);margin:.15rem 0 .1rem;color:var(--ink)}
+.nh-hall .nh-sub{font-size:1rem;line-height:1.5;color:var(--ink-3);max-width:32rem}
+.nh-ways{display:flex;justify-content:center;gap:2.4rem;margin:0 0 3rem;flex-wrap:wrap}
+.nh-way{display:flex;flex-direction:column;align-items:center;gap:.6rem;width:6.6rem;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.nh-way-medal{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:var(--gold-ink);background:var(--paper);
+  box-shadow:0 0 0 1px var(--hair),0 3px 0 -1px rgba(var(--fam),.20),0 12px 20px -12px rgba(var(--fam),.5),inset 0 1px 0 rgba(255,255,255,.8);
+  transition:transform .28s var(--ease),box-shadow .28s var(--ease)}
+.nh-way-medal svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .28s var(--ease)}
+.nh-way:hover .nh-way-medal,.nh-way:focus-visible .nh-way-medal{transform:translateY(-3px);
+  box-shadow:0 0 0 1px var(--hair),0 5px 0 -1px rgba(var(--fam),.20),0 18px 26px -14px rgba(var(--fam),.55),inset 0 1px 0 rgba(255,255,255,.8)}
+.nh-way:hover .nh-way-medal svg{transform:rotate(-6deg)}
+.nh-way:active .nh-way-medal{transform:translateY(1px);transition-duration:.06s}
+.nh-way:focus-visible .nh-way-medal{outline:2px solid var(--gold-ink);outline-offset:3px}
+.nh-way-t{font:600 .8rem/1.3 var(--sans);color:var(--ink-2);text-align:center}
+.nh-pick{width:100%;max-width:640px;background:var(--paper);border-radius:18px;padding:1.05rem 1.25rem .7rem;
+  box-shadow:0 0 0 1px var(--hair),0 4px 0 -1px rgba(var(--fam),.10),0 18px 32px -20px rgba(var(--fam),.45)}
+.nh-pick-h{margin:0 0 .35rem;font:600 1.08rem/1.25 var(--serif);color:var(--ink)}
+html[data-dress="night"] .nh-way-medal{box-shadow:0 0 0 1px var(--hair),0 3px 0 -1px rgba(0,0,0,.5),0 12px 22px -12px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.06)}
+html[data-dress="night"] .nh-pick{box-shadow:0 0 0 1px var(--hair),0 4px 0 -1px rgba(0,0,0,.45),0 16px 30px -18px rgba(0,0,0,.75)}
+html[data-motion="still"] .nh-way:hover .nh-way-medal,html[data-motion="still"] .nh-way:hover .nh-way-medal svg{transform:none}
+@media (max-width:640px){.nh-ways{gap:1.2rem}.nh-hall .nh-title{font-size:2.4rem}}
+
+/* ---------- build 169: the offer to make Clavis the browser, a popup of its own (src/browser.js X.askPop) ---------- */
+.cv-ask{position:fixed;z-index:9000;top:120px;right:22px;width:min(486px,calc(100vw - 32px));background:var(--paper);border-radius:20px;padding:18px 18px 16px;
+  box-shadow:0 0 0 1px var(--hair),0 4px 0 -1px rgba(var(--fam),.16),0 26px 52px -20px rgba(var(--fam),.55);
+  opacity:0;transform:translateY(-10px) scale(.98);transition:opacity .28s var(--ease),transform .28s var(--ease)}
+.cv-ask.in{opacity:1;transform:none}
+.cv-ask .cv-ask-x{position:absolute;top:12px;right:12px;width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;display:grid;place-items:center;color:var(--ink-2)}
+.cv-ask .cv-ask-x .sh-xi{width:13px;height:13px;display:block}
+.cv-ask .cv-ask-x .sh-xi svg{width:100%;height:100%;display:block;stroke:currentColor}
+.cv-ask-top{display:flex;gap:14px;align-items:flex-start;padding-right:38px}
+.cv-ask-seal{display:inline-flex;width:50px;height:50px;flex:none}
+.cv-ask-seal .seal3d{width:50px;height:50px}
+.cv-ask-w{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.cv-ask-w b{font:600 1.15rem/1.25 var(--serif);color:var(--ink)}
+.cv-ask-w span{font-size:.86rem;line-height:1.45;color:var(--ink-3)}
+.cv-ask-said:empty{display:none}
+.cv-ask-said{margin:.6rem 0 0;font-size:.82rem;color:var(--gold-ink)}
+.cv-ask-k{display:flex;flex-wrap:nowrap;gap:.45rem;margin-top:16px;justify-content:flex-end;align-items:center}
+@media (max-width:540px){.cv-ask-k{flex-wrap:wrap}}
+html[data-dress="night"] .cv-ask{box-shadow:0 0 0 1px var(--hair),0 4px 0 -1px rgba(0,0,0,.5),0 26px 52px -20px rgba(0,0,0,.8)}
+html[data-motion="still"] .cv-ask{transition:none;transform:none}
+
+/* build 169: What's new, a sheet of its own (opened from the Menu) */
+.cv-news-sheet .cv-news-list p{margin:0 0 .8rem;line-height:1.55}
+
+/* ---------- build 169: Schedae's panel, two of her fixes (1 December 2026) ----------
+   Her words: "Please remove the purple outline from the search bar inside of the Schedae panel": the app's focus ring (wisteria, 2 px) no
+   longer rings it; the field deepens a little instead, in the panel's own ink, so it still shows where she types.
+   And: "please give the little colour dot of the sticky notes colour shades on the left side of the notes' preview the same raised popped
+   out 3D that they have in the menu swatches list": each row's dot wears the menu swatch's own layers (.sn-dot, build 135), by day and by
+   night, a little larger so the raise reads. */
+.sn-panel .sn-search:focus,.sn-panel .sn-search:focus-visible{outline:none !important;border-color:rgba(74,44,62,.26) !important;box-shadow:inset 0 1px 3px rgba(74,44,62,.12) !important}
+html[data-dress="night"] .sn-panel .sn-search:focus,html[data-dress="night"] .sn-panel .sn-search:focus-visible{border-color:rgba(255,246,250,.24) !important;box-shadow:inset 0 1px 3px rgba(0,0,0,.45) !important}
+.sn-rowdot{width:16px;height:16px;border-radius:50%;flex:none;background:var(--sn-dot);
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.6),inset 0 -2px 2px rgba(74,44,62,.16),0 0 0 1px rgba(74,44,62,.14),0 2px 0 rgba(74,44,62,.16),0 3px 6px rgba(74,44,62,.12)}
+html[data-dress="night"] .sn-rowdot{background-image:radial-gradient(circle at 34% 28%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 38%,rgba(255,255,255,0) 58%,rgba(0,0,0,.22) 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,246,250,.26),inset 0 1.5px 1px rgba(255,255,255,.38),inset 0 -2px 3px rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.62),0 4px 8px rgba(0,0,0,.5)}

@@ -1268,7 +1268,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_browser155.js http://127.0.0.1:8151/clavis.html (the side buttons over a website, the logo shown now, the astrolabe in view), python3 -I tests/t_icons155.py
   node tests/t_default164.js http://127.0.0.1:8151/clavis.html (Clavis as the device's browser: the Mac, the tablet and the iPhone)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 165.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 169.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
@@ -1315,3 +1315,26 @@ THE FAMILY'S CONVENTIONS (keep them)
   thoughts that come back on the screen (.tc-nudge) and the card asking how the search goes (#nudge) move anywhere, held anywhere but on a
   key, kept inside the window, laid where she leaves them, the next of its kind coming there (src/support.js, as Ingenium 8.20's r425).
   Tests: t_smoke 191/191; the drag check 3/3; What's new in About (5 builds, no page error).
+- Build 169 (1 December): the browser's Home is a calm hall, the question of making Clavis the browser is a popup of its own, and What's new
+  has its place in the Menu. Her words: "I think the Home page for Clavis' web browser looks more like a "New tab" page than it does a Home page,
+  it looks way too cluttered and busy and the welcome message is buried"; "The 'Make Clavis my browser' prompt is supposed to show up on my
+  screen as a popup that I can 'x' out of or click to be reminded later or not be asked again the way that every other web browser does it";
+  "The 'What's new' button should be placed higher on the About panel ... or maybe it might better be placed on the main Menu panel"; of the
+  previews: "I prefer this location" (the Menu) and "I really like the new Home page look for Clavis' browser so please commit and push them".
+  - Home (src/browser.js drawHome): the welcome alone in the middle (the astrolabe, the day in Latin, the greeting, one line), four round ways
+    to begin (A new tab, The search engine, History, Clear browsing data; .nh-way), and only "Pick up where you left off" in one slim card (four
+    pages at most). The favourites and the reading list are the New tab's alone.
+  - The question (X.askPop): a popup under the bar on the right, never a card on any Home (the browser's or the tablet's search Home): the
+    astrolabe, the question, one line, Make Clavis my browser, Remind me later (three days), Don't ask again, and its round × (until the app
+    opens again); Esc closes it; no veil. Asked once a run at most (X.firstAsk), as before.
+  - What's new (src/ui2.js UI.whatsNew): a sheet of its own, opened from the Menu's Clavis tiles (after About, as the Menu orders new tiles).
+  - STILL TO CHOOSE (her words: "I am torn between options B and C"): the main key's new look, for every .key.primary (New note, Search,
+    Make Clavis my browser): B, pearl with a gold rim and a small onyx bead; C, a gold-rimmed outline with New note a round onyx medallion with a
+    gold +; or B+C, B's keys with C's round + for New note. Shown on real screens in the session; the CSS waits in the session's scratch copy.
+  - Schedae's panel (her words, 1 December 2026): "Please remove the purple outline from the search bar inside of the Schedae panel" (the app's
+    wisteria focus ring no longer rings it; the field deepens a little in the panel's ink instead), and "give the little colour dot of the sticky
+    notes colour shades on the left side of the notes' preview the same raised popped out 3D that they have in the menu swatches list" (each
+    row's .sn-rowdot wears the menu swatch's .sn-dot layers by day and by night, 16 px).
+  - B, refined at her word ("remove the black outline of the option b pearl look"): no onyx edge, only the fine champagne rim.
+  Tests: t_default164 25/25 (rewritten for the popup), t_browser160 16/16 (the ways), t_menu 22/22 (ten tiles), t_schedae 25/25, t_smoke 190/191
+  (the Menu's list now with What's new; the one left was the phone pass's screenshot timing out while the machine built Phaistos).

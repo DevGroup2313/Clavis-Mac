@@ -105,7 +105,8 @@ UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
     history:'<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M3.6 3.9v3.8h3.8"/><path d="M12 7.8V12l2.9 1.9"/>',
     guide:'<circle cx="12" cy="12" r="8.6"/><path d="m15.4 8.6-1.9 4.9-4.9 1.9 1.9-4.9z"/>',
     studio:'<path d="M12 3.2c2.9 2.2 4.3 4.6 4.3 7.2L12 19.6l-4.3-9.2c0-2.6 1.4-5 4.3-7.2z"/><path d="M12 11.2v8.4"/><circle cx="12" cy="10" r="1"/><path d="M8.5 20.8h7"/>',
-    about:'<circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4"/><path d="M12 7.6v.2"/>'};
+    about:'<circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4"/><path d="M12 7.6v.2"/>',
+    news:'<path d="M12 3.5l1.9 5.2 5.2 1.9-5.2 1.9L12 17.7l-1.9-5.2-5.2-1.9 5.2-1.9z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>'};
   function medal(k){var inner=k==="fontes"&&LV.fontes&&LV.fontes.SYMBOL?LV.fontes.SYMBOL.replace(/ width="14" height="14"/,""):MI[k]?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+MI[k]+'</svg>':null;
     return inner?h("span.mn-ico.mn-medal"+(k==="fontes"?".mn-fontes":""),{"aria-hidden":"true",html:'<i class="mn-glyph">'+inner+'</i>'}):null;}
   function row(ico,name,line,f,id,cls){var k=String(id||"").replace(/^mn-/,"");var m=medal(k);
@@ -140,6 +141,7 @@ UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
       row("🧭",T("Guided tour","Visite guidée","Vizit gide"),T("A short walk through Clavis","Une courte promenade dans Clavis","Yon ti pwomnad nan Clavis"),function(){LV.tour&&LV.tour.start();},"mn-guide"),
       /* build 131: the Author Studio, before About as in Ingenium's bar (src/studio.js); an edition carries none */
       LV.studio&&LV.studio.allowed()?row("🖋️",T("Author Studio","Atelier de l’auteur","Atelye otè a"),T("Troubleshoot, words, names, the Menu, the look and your own additions","Dépannage, mots, noms, le Menu, l’apparence et vos propres ajouts","Depanaj, mo, non, Meni an, aparans lan ak pwòp ajou pa w"),function(){LV.studio.open();},"mn-studio"):null,
+      row("✨",T("What's new","Quoi de neuf","Sa ki nouvo"),T("The latest builds, newest first","Les dernières versions, les plus récentes d’abord","Dènye vèsyon yo, sa ki pi nouvo yo an premye"),function(){UI.whatsNew();},"mn-news"),
       row("ℹ️",T("About Clavis","À propos de Clavis","Apropo Clavis"),T("Who made it, and its build","Qui l’a fait, et sa version","Ki moun ki fè l, ak vèsyon li"),function(){UI.about();},"mn-about")])]);
   if(LV.studio&&LV.studio.side)LV.studio.side(list,go);
   /* the day, in the Latin capitals the bar and the family's cards carry (XXVIII · NOVEMBRIS · MMXXVI), under the Menu's title */
@@ -317,7 +319,7 @@ UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home.h109");m.appendChild(v
       :T("No connection: Clavis searches what this device keeps.","Pas de connexion : Clavis cherche dans ce que cet appareil garde.")})]);
   v.appendChild(h("div.drawer",null,[tabs,front]));
   /* build 164: in the tablet's app, until Clavis is the tablet's browser or she says not now, the offer to make it so (src/browser.js) */
-  if(LV.tabs&&LV.tabs.browserHome&&LV.tabs.browserHome()==="tablet"&&LV.tabs.defaultCard&&!(LV.tabs.askWait&&LV.tabs.askWait()))v.appendChild(h("div.home-def",null,[LV.tabs.defaultCard()]));
+  /* build 169: the offer is a popup now (src/browser.js X.askPop), never a card on a Home */
   /* build 111: the catalogue's cards as before, deepened (her words, 22 November 2026: "I prefer the way they looked before but with the 3D
      look deepened and the animations added ... with the buttons worked into the folders in the design"): two more cards stand behind each
      one and fan out under the pointer as the card rises and leans; its keys are brass label plates set into its foot */

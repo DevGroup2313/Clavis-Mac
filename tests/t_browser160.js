@@ -20,7 +20,7 @@ const BRIDGE = () => { let next = 1; const r = (v) => () => Promise.resolve(v);
   console.log('1. the door opens the browser to its own Home');
   ok(await p.evaluate(() => /Open the browser/.test(document.getElementById('door-browse').textContent)), 'the door\'s key says: Open the browser');
   await p.click('#door-browse'); await p.waitForTimeout(900);
-  const home = await p.evaluate(() => ({ home: LV.tabs.isHome(), view: !!document.querySelector('#cv-newtab.is-home .nh-doors'), doors: document.querySelectorAll('#cv-newtab .nh-door').length,
+  const home = await p.evaluate(() => ({ home: LV.tabs.isHome(), view: !!document.querySelector('#cv-newtab.is-home .nh-ways'), doors: document.querySelectorAll('#cv-newtab .nh-way').length,
     tab: (document.querySelector('#tabstrip .ctab.on') || {}).textContent || '', key: (document.querySelector('.cv-site .cv-homekey') || {}).getAttribute ? document.querySelector('.cv-site .cv-homekey').getAttribute('aria-pressed') : '' }));
   ok(home.home && home.view && home.doors === 4, 'the browser\'s Home: its own page, with four ways to begin (' + home.doors + ')');
   ok(/Home/.test(home.tab), 'its tab is called Home (' + home.tab.trim() + ')');
@@ -28,13 +28,13 @@ const BRIDGE = () => { let next = 1; const r = (v) => () => Promise.resolve(v);
   await shot('1_browser_home');
   console.log('2. the New tab stays the start page, apart');
   await p.click('#nh-new'); await p.waitForTimeout(700);
-  ok(await p.evaluate(() => LV.tabs.isNew() && !LV.tabs.isHome() && !document.querySelector('#cv-newtab .nh-doors') && !!document.querySelector('#cv-newtab .nt-sec')), 'A new tab opens the start page, not Home');
+  ok(await p.evaluate(() => LV.tabs.isNew() && !LV.tabs.isHome() && !document.querySelector('#cv-newtab .nh-ways') && !!document.querySelector('#cv-newtab .nt-sec')), 'A new tab opens the start page, not Home');
   await shot('2_new_tab');
   await p.click('.cv-site .cv-homekey'); await p.waitForTimeout(600);
   ok(await p.evaluate(() => LV.tabs.isHome() && LV.tabs.list().filter(t => t.internal === 'home').length === 1), 'the ⌂ key brings Home back, one Home only');
   console.log('3. the cards on Home are keys that rise');
-  const d = await p.$('#nh-hist'); const t0 = await d.evaluate(e => e.getBoundingClientRect().top); await d.hover(); await p.waitForTimeout(400);
-  ok(await d.evaluate(e => e.getBoundingClientRect().top) < t0 - 2, 'under the pointer a card rises');
+  const d = await p.$('#nh-hist'), md = await p.$('#nh-hist .nh-way-medal'); const t0 = await md.evaluate(e => e.getBoundingClientRect().top); await d.hover(); await p.waitForTimeout(400);
+  ok(await md.evaluate(e => e.getBoundingClientRect().top) < t0 - 2, 'build 169: under the pointer a way\'s round key rises');
   ok(await d.evaluate(e => e.getAttribute('role') === 'button' && e.tabIndex === 0), 'each card is a key, by mouse and keyboard');
   console.log('4. Home\'s Browse, from the search engine');
   await p.evaluate(() => { LV.tabs.show(0); LV.go('home'); }); await p.waitForTimeout(600);

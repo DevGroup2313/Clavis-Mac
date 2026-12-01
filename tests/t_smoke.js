@@ -59,7 +59,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     ok(/#net:1/.test(vis) && /#bar-menu:1/.test(vis) && /#bar-library:0/.test(vis) && /#bar-travel:0/.test(vis) && /#bar-display:0/.test(vis), 'only Online, the fold key and the Menu stand on it (' + vis + ')');
     await p.click('#bar-menu'); await p.waitForSelector('.sheet .mn');
     const rows = await p.$$eval('.sheet .mn .mn-row b, .sheet .mn .mn-app b', l => l.map(e => e.textContent).join('|'));
-    ok(rows === 'Display and settings|Home|Your library|Fontes|Travel|Interpres|History|Tabula|Abacus|Imago|Scriba|Guided tour|Author Studio|About Clavis', 'the Menu holds Home (build 134), every room, the Desk’s apps and the Author Studio, Display and settings first: ' + rows);
+    ok(rows === 'Display and settings|Home|Your library|Fontes|Travel|Interpres|History|Tabula|Abacus|Imago|Scriba|Guided tour|Author Studio|About Clavis|What\'s new', 'the Menu holds Home (build 134), every room, the Desk’s apps and the Author Studio, Display and settings first, and What\'s new (build 169): ' + rows);
     await shot('26-menu');
     await p.click('#mn-travel'); await p.waitForSelector('#tv-out', { timeout: 6000 });
     ok(true, 'the Menu’s Travel opens Travel');

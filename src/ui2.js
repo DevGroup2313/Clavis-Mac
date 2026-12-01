@@ -226,6 +226,9 @@ UI.history=function(m,p,g){var v=h("div.view");m.appendChild(v);document.title=T
    folded away until asked for. */
 /* build 167, her words (as for every app of hers): "What's new": the latest builds, newest first, folded in About */
 var NEWS=[
+  ["169",T("The browser's Home is calm now: the welcome alone in the middle, four round ways to begin, and only where you left off. The question of making Clavis your browser comes in a popup of its own, with Remind me later, Don't ask again and its ×. And What's new has its own place in the Menu. In Schedae's panel the search has no purple ring, and each note's colour dot is raised like the swatches in its menu.",
+    "L’accueil du navigateur est calme désormais : la bienvenue seule au milieu, quatre façons rondes de commencer, et seulement là où vous en étiez. La question de faire de Clavis votre navigateur s’affiche dans une fenêtre à part, avec Me le rappeler plus tard, Ne plus demander et sa croix. Et Quoi de neuf a sa propre place dans le Menu. Dans le panneau de Schedae, la recherche n’a plus d’anneau violet, et la pastille de couleur de chaque note est en relief comme les nuanciers de son menu.",
+    "Akèy navigatè a kalm kounye a: byenvini an pou kont li nan mitan, kat fason won pou kòmanse, epi sèlman kote ou te rive a. Kesyon pou fè Clavis navigatè w la parèt nan yon ti fenèt pa l, ak Raple m pita, Pa mande ankò ak kwa li. Epi Sa ki nouvo gen pwòp plas li nan Meni an. Nan panno Schedae a, rechèch la pa gen sèk vyolèt ankò, e ti pwen koulè chak nòt leve tankou echantiyon koulè ki nan meni li.")],
   ["168",T("What's new is here, in About. And a thought that comes back on the screen, or the card asking how your search goes, can be moved anywhere: it stays where you leave it.",
     "Quoi de neuf est ici, dans À propos. Et une pensée qui revient à l’écran, ou la carte qui demande où en est votre recherche, peut être déplacée partout : elle reste là où vous la laissez.",
     "Sa ki nouvo a la a, nan Apropo. Epi yon lide ki tounen sou ekran an, oswa kat ki mande kijan rechèch ou ap mache, ka deplase nenpòt kote: li rete kote ou kite l.")],
@@ -242,8 +245,12 @@ var NEWS=[
     "Clavis peut être le navigateur de votre appareil : le Mac, Windows et la tablette Fire le demandent, et les liens s’ouvrent dans Clavis.",
     "Clavis ka navigatè aparèy ou: Mac la, Windows ak tablèt Fire la mande, e lyen yo louvri nan Clavis.")],
   ["163",T("The Quiet screen's key is a dove.","La clé de l’écran calme est une colombe.","Kle ekran kalm lan se yon pijon.")]];
-function whatsNew(){return h("details.cv-news",null,[h("summary",{text:T("What's new","Quoi de neuf","Sa ki nouvo")}),
-  h("div.cv-news-list",null,NEWS.map(function(x){return h("p",null,[h("b",{text:T("Build ","Version ","Vèsyon ")+x[0]+" · "}),x[1]]);}))]);}
+/* build 169, her words (1 December 2026): "The 'What's new' button should be placed higher on the About panel, perhaps on the top left side of it
+   or maybe it might better be placed on the main Menu panel itself instead of being hidden all the way inside of the About panel": What's new is
+   a sheet of its own now, opened from the Menu, among Clavis's own keys (her choice of the two places shown: "I prefer this location") */
+UI.whatsNew=function(){UI.sheet({title:T("What's new","Quoi de neuf","Sa ki nouvo"),cls:"cv-news-sheet",
+  body:[h("div.cv-news-list",null,NEWS.map(function(x){return h("p",null,[h("b",{text:T("Build ","Version ","Vèsyon ")+x[0]+" · "}),x[1]]);}))]});};
+var SPARK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.9 5.2 5.2 1.9-5.2 1.9L12 17.7l-1.9-5.2-5.2-1.9 5.2-1.9z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>';
 UI.about=function(){var names=function(o){return Object.keys(o).map(function(k){return o[k].name;}).join(", ");};
   var credits=h("div.credits",null,[h("p",null,[h("b",{text:T("Everyday sources: ","Sources du quotidien : ","Sous chak jou: ")}),names(LV.web.sources)+"."]),
     h("p",null,[h("b",{text:T("Scholarly sources: ","Sources savantes : ","Sous akademik: ")}),names(LV.scholar.sources)+"."]),
@@ -258,7 +265,6 @@ UI.about=function(){var names=function(o){return Object.keys(o).map(function(k){
       "Il appartient à l’Offline Project, avec Carpe Diem, The Forge, Ingenium et Inkwell : une famille d’outils d’étude qui fonctionnent sur votre propre appareil, y gardent votre travail et vous laissent la réflexion.",
       "Li fè pati Offline Project la, ansanm ak Carpe Diem, The Forge, Ingenium ak Inkwell: yon fanmi zouti pou etid ki mache sou pwòp aparèy ou, ki kenbe travay ou la, epi ki kite reflechi a pou ou.")}),
     h("div.facts",null,[h("span.fact",{text:T("No AI","Aucune IA","Pa gen IA")}),h("span.fact",{text:T("No advertising, no tracking","Ni publicité ni pistage","Pa gen piblisite, pa gen swivi")}),h("span.fact",{text:T("Kept on this device","Gardé sur cet appareil")})]),
-    whatsNew(),
     h("details",null,[h("summary",{text:T("Sources and credits","Sources et remerciements","Sous ak remèsiman")}),credits]),
     h("div.sign",{text:T("Designed and built by ","Conçu et réalisé par ")+LV.AUTHOR}),
     h("div.copy",{text:"© "+LV.YEAR+" "+LV.AUTHOR+T(". All rights reserved. Build ",". Tous droits réservés. Version ")+LV.BUILD+(LV.ED?" · "+LV.edName():"")+"."})])]});};

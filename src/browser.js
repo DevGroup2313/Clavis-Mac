@@ -216,11 +216,23 @@ X.askWait=askWait;
 X.askLater=function(){LV.S.defBrowserAsk=Date.now()+3*864e5;LV.save();};
 var asked=false;
 X.firstAsk=function(){if(asked||askWait()||!X.defaultBrowser||!X.browserHome||!X.browserHome()||X.browserHome()==="apple")return;asked=true;
-  X.defaultBrowser(false).then(function(r){if(!r||r.is||r.testing)return;var w=defWords(r.platform==="android"),said=h("p.nh-def-said");
-    var sh=UI.sheet({title:w.t,cls:"cv-def-sheet",body:[h("p",{text:w.s}),h("p.small",{text:T("Your device asks you to confirm; you can change it again at any time in its own settings.","Votre appareil vous demande de confirmer ; vous pouvez changer à tout moment dans ses réglages.","Aparèy ou a ap mande w konfime; ou ka chanje l nenpòt lè nan paramèt li.")}),said],
-      foot:[UI.key(T("Don’t ask again","Ne plus demander","Pa mande ankò"),function(){LV.S.defBrowserAsk="no";LV.save();sh.close();},"small ghost"),
-        UI.key(T("Remind me later","Me le rappeler plus tard","Raple m pita"),function(){X.askLater();sh.close();},"small ghost"),
-        UI.key(T("Make Clavis my browser","Faire de Clavis mon navigateur","Fè Clavis navigatè mwen"),function(){X.defaultBrowser(true).then(function(a){said.textContent=X.saidAsked(a);LV.S.defBrowserAsk="no";LV.save();setTimeout(function(){try{sh.close();}catch(e){}},2600);});},"small primary")]});});};
+  X.defaultBrowser(false).then(function(r){if(!r||r.is||r.testing)return;X.askPop(r);});};
+/* build 169, her words (1 December 2026): "The 'Make Clavis my browser' prompt is supposed to show up on my screen as a popup that I can 'x' out of
+   or click to be reminded later or not be asked again the way that every other web browser does it but customised to the Clavis app. Right now
+   it is just another card on an already very busy 'Home' page." A popup of Clavis's own, under the bar on the right, as a browser asks: the
+   astrolabe, the question, one line, Make Clavis my browser, Remind me later (three days), Don't ask again, and its round × (until the app
+   opens again). It never covers the page with a veil, and Esc closes it. */
+var XSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+X.askPop=function(r){var w=defWords(r&&r.platform==="android"),said=h("p.cv-ask-said"),old=document.getElementById("cv-ask");if(old)old.remove();
+  var pop=h("div.cv-ask",{id:"cv-ask",role:"dialog","aria-modal":"false","aria-labelledby":"cv-ask-t"},[
+    UI.key([h("span.sh-xi",{"aria-hidden":"true",html:XSVG})],function(){close();},"sh-x cv-ask-x",{"aria-label":T("Close","Fermer","Fèmen")}),
+    h("div.cv-ask-top",null,[UI.seal?h("span.cv-ask-seal",null,UI.seal("seal-mini")):null,h("div.cv-ask-w",null,[h("b",{id:"cv-ask-t",text:w.t}),h("span",{text:w.s})])]),said,
+    h("div.cv-ask-k",null,[UI.key(T("Make Clavis my browser","Faire de Clavis mon navigateur","Fè Clavis navigatè mwen"),function(){X.defaultBrowser(true).then(function(a){said.textContent=X.saidAsked(a);LV.S.defBrowserAsk="no";LV.save();setTimeout(close,2600);});},"small primary",{id:"cv-ask-yes"}),
+      UI.key(T("Remind me later","Me le rappeler plus tard","Raple m pita"),function(){X.askLater();close();},"small ghost",{id:"cv-ask-later"}),
+      UI.key(T("Don’t ask again","Ne plus demander","Pa mande ankò"),function(){LV.S.defBrowserAsk="no";LV.save();close();},"small ghost",{id:"cv-ask-never"})])]);
+  function esc(e){if(e.key==="Escape")close();}
+  function close(){document.removeEventListener("keydown",esc);pop.classList.remove("in");setTimeout(function(){pop.remove();},280);}
+  document.addEventListener("keydown",esc);document.body.appendChild(pop);requestAnimationFrame(function(){requestAnimationFrame(function(){pop.classList.add("in");});});return pop;};
 /* asked once the app is ready: on a computer when its tabs are, on the tablet a moment after the start */
 LV.on("tabsready",function(){setTimeout(X.firstAsk,2500);});
 setTimeout(function(){try{if(window.CarpeNative&&typeof window.CarpeNative.defaultBrowser==="function")X.firstAsk();}catch(e){}},6000);
@@ -233,28 +245,29 @@ var ICO={tab:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14
 function door(ico,title,say,go,id){var c=h("div.nh-door",{role:"button",tabindex:"0",id:id,title:title},[h("span.nh-ic",{"aria-hidden":"true",html:ICO[ico]}),h("b",{text:title}),h("span",{text:say})]);
   c.addEventListener("click",go);c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});return c;}
 function greet(){var hr=new Date().getHours();return hr<5?T("Good night","Bonne nuit","Bòn nwit"):hr<12?T("Good morning","Bonjour","Bonjou"):hr<18?T("Good afternoon","Bon après-midi","Bon apremidi"):T("Good evening","Bonsoir","Bonswa");}
+function way(ico,title,go,id){var c=h("div.nh-way",{role:"button",tabindex:"0",id:id,title:title},[h("span.nh-way-medal",{"aria-hidden":"true",html:ICO[ico]}),h("span.nh-way-t",{text:title})]);
+  c.addEventListener("click",go);c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});return c;}
+/* build 169, her words (1 December 2026): "I think the Home page for Clavis' web browser looks more like a "New tab" page than it does a Home page,
+   it looks way too cluttered and busy and the welcome message is buried in information on the very busy page. I want you to redesign the Home
+   page for Clavis' web browser, its too much all at once." Home is a calm hall now: the welcome first and alone, in the middle (the astrolabe,
+   the day in Latin, the greeting, one line); four small ways to begin under it, round keys of their own; and, a little below, only where she
+   left off, a few pages in one slim card. The favourites, the reading list and the rest are the New tab's. The offer to make Clavis the
+   browser is no longer a card here: it is a popup of its own (X.askPop). */
 function drawHome(wrap,y){
-  wrap.appendChild(h("div.nh-head",null,[UI.seal?h("span.nh-seal",null,UI.seal("seal-mini")):null,h("div.nh-titles",null,[h("div.nt-day",{text:LV.latinDate(new Date())}),
-    h("h1.nh-title",{text:greet()}),h("p.nh-sub",{text:T("Clavis’s browser. Type an address or words in the bar above, or begin here.","Le navigateur de Clavis. Tapez une adresse ou des mots dans la barre ci‑dessus, ou commencez ici.","Navigatè Clavis la. Tape yon adrès oswa mo nan ba anlè a, oswa kòmanse isit la.")})])]));
-  wrap.appendChild(h("div.nh-doors",null,[
-    door("tab",T("A new tab","Un nouvel onglet","Yon nouvo onglè"),T("The start page, with the sites you visit most.","La page de démarrage, avec vos sites les plus visités.","Paj kòmansman an, ak sit ou vizite plis yo."),function(){X.newTab();},"nh-new"),
-    door("find",T("The search engine","Le moteur de recherche","Motè rechèch la"),T("Clavis’s own search, apart from the browser.","La recherche de Clavis, à part du navigateur.","Rechèch Clavis la, apa de navigatè a."),function(){LV.set("mode","everyday");if(UI.bar)UI.bar();X.show(0);LV.go("home");},"nh-search"),
-    door("hist",T("History","Historique","Istwa"),T("Every page you opened, kept only here.","Chaque page ouverte, gardée seulement ici.","Chak paj ou louvri, kenbe sèlman isit la."),function(){X.show(0);LV.go("history");},"nh-hist"),
-    door("shield",T("Clear browsing data","Effacer les données","Efase done yo"),T("The sites’ cookies, data and cache, and the History.","Les cookies, données et cache des sites, et l’historique.","Bonbon, done ak kach sit yo, ak istwa a."),function(){X.clearSheet();},"nh-clear")]));
-  /* build 164: her words (30 November 2026): "I want Clavis to eventually replace Safari, DuckDuckGo and Chrome as my default browser ... I want
-     my devices to recognise it and ask me if I want to make Clavis my main web browser". In the app on a Mac or Windows, until Clavis is the
-     browser or she says not now: */
-  if(X.defaultBrowser&&!askWait())wrap.appendChild(X.defaultCard());
-  var cols=h("div.nt-cols");wrap.appendChild(cols);
-  var ps=section("pick",T("Pick up where you left off","Reprendre où vous en étiez","Kontinye kote ou te rive a"));cols.appendChild(ps);
+  var hall=h("div.nh-hall");wrap.appendChild(hall);
+  hall.appendChild(h("div.nh-hero",null,[UI.seal?h("span.nh-seal.nh-seal-hero",null,UI.seal("seal-mini")):null,
+    h("div.nt-day",{text:LV.latinDate(new Date())}),h("h1.nh-title",{text:greet()}),
+    h("p.nh-sub",{text:T("Type an address or words in the bar above, or begin here.","Tapez une adresse ou des mots dans la barre ci‑dessus, ou commencez ici.","Tape yon adrès oswa kèk mo nan ba anwo a, oswa kòmanse isit la.")})]));
+  hall.appendChild(h("div.nh-ways",null,[
+    way("tab",T("A new tab","Un nouvel onglet","Yon nouvo onglè"),function(){X.newTab();},"nh-new"),
+    way("find",T("The search engine","Le moteur de recherche","Motè rechèch la"),function(){LV.set("mode","everyday");X.show(0);LV.go("home");},"nh-find"),
+    way("hist",T("History","Historique","Istwa"),function(){X.show(0);LV.go("history");},"nh-hist"),
+    way("shield",T("Clear browsing data","Effacer les données","Efase done yo"),function(){X.clearSheet();},"nh-clear")]));
+  var ps=h("section.nh-pick",null,[h("h2.nh-pick-h",{text:T("Pick up where you left off","Reprendre où vous en étiez","Kontinye kote ou te rive a")})]);hall.appendChild(ps);
   var ls=X.lastSession,open={};X.list().forEach(function(t){open[t.url]=1;});var left=ls?ls.tabs.filter(function(t){return !t.pinned&&!open[t.url];}):[];
   if(left.length)ps.appendChild(h("div.nt-last",null,[h("span",{text:W("last")+": "+left.length+" "+(left.length===1?T("tab","onglet","onglè"):T("tabs","onglets","onglè"))}),UI.key(W("reopenAll"),function(){X.reopenLast();},"small")]));
-  var rs=section("read",W("read"));cols.appendChild(rs);var rl=(LV.later&&LV.later.list||[]).filter(function(l){return l.url;}).slice(0,5);
-  if(rl.length)rl.forEach(function(l){rs.appendChild(row({url:l.url,title:l.title,at:l.at}));});else rs.appendChild(h("p.nt-none",{text:W("noRead")}));
-  var fs=section("fav",W("favs")),fg=h("div.nt-grid.big");fs.appendChild(fg);wrap.appendChild(fs);var favs=X.favs.list();
-  if(favs.length)favs.slice(0,12).forEach(function(f){fg.appendChild(tile(f.url,f.title,true,null));});else fs.appendChild(h("p.nt-none",{text:W("noFavs")}));
   (LV.hist?LV.hist.all():Promise.resolve([])).then(function(all){if(!view.isConnected)return;var seen={},n=0;
-    (all||[]).slice().sort(function(a,b){return (b.at||0)-(a.at||0);}).forEach(function(e){if(n>=6||e.kind!=="page"||!e.url||seen[e.url])return;seen[e.url]=1;n++;ps.appendChild(row(e));});
+    (all||[]).slice().sort(function(a,b){return (b.at||0)-(a.at||0);}).forEach(function(e){if(n>=4||e.kind!=="page"||!e.url||seen[e.url])return;seen[e.url]=1;n++;ps.appendChild(row(e));});
     if(!n&&!left.length)ps.appendChild(h("p.nt-none",{text:T("The pages you open will wait here, the latest first.","Les pages que vous ouvrez attendront ici, les plus récentes d’abord.","Paj ou louvri yo ap tann isit la, dènye yo an premye.")}));
     view.scrollTop=y;});}
 function customise(anchor){var items=[["fav",W("favs")],["freq",W("freq")],["read",W("read")],["priv",W("priv")],["closed",W("closed")]];
