@@ -216,7 +216,7 @@ X.askWait=askWait;
 X.askLater=function(){LV.S.defBrowserAsk=Date.now()+3*864e5;LV.save();};
 var asked=false;
 X.firstAsk=function(){if(asked||askWait()||!X.defaultBrowser||!X.browserHome||!X.browserHome()||X.browserHome()==="apple")return;asked=true;
-  X.defaultBrowser(false).then(function(r){if(!r||r.is)return;var w=defWords(r.platform==="android"),said=h("p.nh-def-said");
+  X.defaultBrowser(false).then(function(r){if(!r||r.is||r.testing)return;var w=defWords(r.platform==="android"),said=h("p.nh-def-said");
     var sh=UI.sheet({title:w.t,cls:"cv-def-sheet",body:[h("p",{text:w.s}),h("p.small",{text:T("Your device asks you to confirm; you can change it again at any time in its own settings.","Votre appareil vous demande de confirmer ; vous pouvez changer à tout moment dans ses réglages.","Aparèy ou a ap mande w konfime; ou ka chanje l nenpòt lè nan paramèt li.")}),said],
       foot:[UI.key(T("Don’t ask again","Ne plus demander","Pa mande ankò"),function(){LV.S.defBrowserAsk="no";LV.save();sh.close();},"small ghost"),
         UI.key(T("Remind me later","Me le rappeler plus tard","Raple m pita"),function(){X.askLater();sh.close();},"small ghost"),

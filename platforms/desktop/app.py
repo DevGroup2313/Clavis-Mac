@@ -4005,7 +4005,11 @@ class Api:
         return out
 
     def default_browser(self, make=False):
-        """build 164: whether Clavis opens this computer's links, and, with make, the computer asked to make it so"""
+        """build 164: whether Clavis opens this computer's links, and, with make, the computer asked to make it so. Build 166: while the
+        app checks itself on GitHub's computers (@@NAME_UPPER@@_TEST_TABS) the first-run question is never asked: a sheet over the page
+        takes its presses (build 165's tab check failed so, on the Mac and the PC)"""
+        if os.environ.get("@@NAME_UPPER@@_TEST_TABS") and not make:
+            return {"ok": True, "is": False, "testing": True}
         return default_browser(bool(make))
 
     def tabs_open(self, url, active=True, private=False):
