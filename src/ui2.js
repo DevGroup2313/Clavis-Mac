@@ -226,6 +226,9 @@ UI.history=function(m,p,g){var v=h("div.view");m.appendChild(v);document.title=T
    folded away until asked for. */
 /* build 167, her words (as for every app of hers): "What's new": the latest builds, newest first, folded in About */
 var NEWS=[
+  ["171",T("The date is written in Latin in the family's one spelling, with V for U, as in all the family's apps: II · DECEMBRIS · MMXXVI, and IANVARII, IVNII, IVLII and AVGVSTI.",
+    "La date est écrite en latin dans l’orthographe unique de la famille, avec V pour U, comme dans toutes les applications de la famille : II · DECEMBRIS · MMXXVI, et IANVARII, IVNII, IVLII et AVGVSTI.",
+    "Dat la ekri an laten ak menm òtograf ak tout aplikasyon fanmi an, ak V olye U : II · DECEMBRIS · MMXXVI, ak IANVARII, IVNII, IVLII ak AVGVSTI.")],
   ["170",T("Schedae's New note is the same amethyst stone as in Ingenium and Carpe Diem. The other main keys, Search among them, are short raised pearl keys with no dot. And the question about your browser now offers Make Clavis my default browser, in the same colour as Pin, Send to Tabula and Delete.",
     "Nouvelle note, dans Schedae, est la même pierre d’améthyste que dans Ingenium et Carpe Diem. Les autres touches principales, Rechercher parmi elles, sont de courtes touches nacrées en relief, sans point. Et la question sur votre navigateur propose maintenant Faire de Clavis mon navigateur par défaut, de la même couleur qu’Épingler, Envoyer à Tabula et Supprimer.",
     "Nouvo nòt, nan Schedae, se menm wòch ametis la tankou nan Ingenium ak Carpe Diem. Lòt kle prensipal yo, Chèche nan mitan yo, se kle kout an relyèf koulè pèl, san pwen. Epi kesyon sou navigatè w la kounye a ofri Fè Clavis navigatè pa defo mwen, nan menm koulè ak Tache, Voye bay Tabula ak Efase.")],

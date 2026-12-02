@@ -24,9 +24,11 @@ var T=LV.T=function(en,fr,ht){var l=LV.lang();if(l==="en")return en;if(l==="fr")
   if(ht!=null)return ht;var k=LV.HT[en];if(k!=null)return k;LV.missing[en]=1;return en;};
 /* numbers as each language writes them: Haiti writes them as France does (1 234,5) */
 LV.loc=function(){var l=LV.lang();return l==="fr"?"fr-FR":l==="ht"?"fr-HT":"en-GB";};
-/* build 109: a date in Latin capitals, as Inkwell and Carpe Diem write theirs (XXII · NOVEMBRIS · MMXXVI) */
+/* build 109: a date in Latin capitals, as Inkwell and Carpe Diem write theirs (XXII · NOVEMBRIS · MMXXVI); build 171: V for U, the family's
+   one spelling (IANVARII, FEBRVARII, IVNII, IVLII, AVGVSTI), as Ingenium, Phaistos, Inkwell, The Forge and Carpe Diem write them (her words,
+   2 December 2026: "yes please change it to my apps' signature V spelling") */
 LV.roman=function(n){var r="",t=[[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];t.forEach(function(x){while(n>=x[0]){r+=x[1];n-=x[0];}});return r;};
-LV.latinDate=function(d){d=d||new Date();var M=["IANUARII","FEBRUARII","MARTII","APRILIS","MAII","IUNII","IULII","AUGUSTI","SEPTEMBRIS","OCTOBRIS","NOVEMBRIS","DECEMBRIS"];
+LV.latinDate=function(d){d=d||new Date();var M=["IANVARII","FEBRVARII","MARTII","APRILIS","MAII","IVNII","IVLII","AVGVSTI","SEPTEMBRIS","OCTOBRIS","NOVEMBRIS","DECEMBRIS"];
   return LV.roman(d.getDate())+" \u00b7 "+M[d.getMonth()]+" \u00b7 "+LV.roman(d.getFullYear());};
 LV.num=function(n){try{return Number(n).toLocaleString(LV.loc());}catch(e){return String(n);}};
 /* a counted word: English and French take a plural; Kreyòl does not (1 rezilta, 5 rezilta) */

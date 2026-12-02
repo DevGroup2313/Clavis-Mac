@@ -1350,3 +1350,8 @@ THE FAMILY'S CONVENTIONS (keep them)
   - The browser question's key (#cv-ask-yes, .cv-ask-go): "Make Clavis my default browser" (French and Kreyol too), in the row keys' Wisteria
     (the Pin, Send to Tabula and Delete keys' own face); the popup 540 px wide so its three keys stand in one row.
   Tests: t_default164 (the new words), t_schedae, t_smoke.
+- Build 171 (2 December): the Latin date in the family's one spelling, V for U (src/core.js LV.latinDate: IANVARII, FEBRVARII, IVNII,
+  IVLII, AVGVSTI), as Ingenium, Phaistos, Inkwell, The Forge and Carpe Diem write it. Her words: "yes please change it to my apps' signature
+  V spelling". What's new carries the line in English, French and Kreyol. The website's copy was not written (its repository was not in
+  the session); tools/make_apps.py writes it at the next build made where it is.
+  Tests: t_smoke 191/191, t_browser160 16/16.

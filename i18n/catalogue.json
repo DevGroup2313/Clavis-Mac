@@ -338,7 +338,7 @@
 "ui.js"
 ],
 "kind": "line",
-"bare": true
+"ht": ". Tout dwa rezève."
 },
 {
 "en": ". All rights reserved. Build ",
@@ -392,6 +392,24 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "1 note",
+"fr": "1 note",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "1 nòt"
+},
+{
+"en": "1 on the page",
+"fr": "1 dans la page",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "1 nan paj la"
 },
 {
 "en": "1 put away",
@@ -536,6 +554,15 @@
 ],
 "kind": "line",
 "ht": "Yon kle pou sa w ap chèche"
+},
+{
+"en": "A key to what you are looking for.",
+"fr": "Une clé pour ce que vous cherchez.",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Yon kle pou sa w ap chèche."
 },
 {
 "en": "A link that pays the page that sent you, an ad or affiliate network’s address, a coupon or deal site, or a result that says it is sponsored is labelled with its reason and comes after the others; or it is left out, and the results say how many.",
@@ -993,6 +1020,24 @@
 "bare": true
 },
 {
+"en": "Actual size",
+"fr": "Taille réelle",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Gwosè nòmal"
+},
+{
+"en": "Actual size (press to go back to 100 %)",
+"fr": "Taille réelle (appuyez pour revenir à 100 %)",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Gwosè nòmal (peze pou tounen nan 100 %)"
+},
+{
 "en": "Ad-like",
 "fr": "Publicitaire",
 "where": [
@@ -1081,6 +1126,24 @@
 ],
 "kind": "line",
 "ht": "Ajoute pwòp paj, seksyon, script ak stil pa w, oswa mete bagay sou kote."
+},
+{
+"en": "Add this page to your favourites",
+"fr": "Ajouter cette page à vos favoris",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Mete paj sa a nan favori ou yo"
+},
+{
+"en": "Add to the reading list",
+"fr": "Ajouter à la liste de lecture",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Mete l nan lis lekti a"
 },
 {
 "en": "Add what is missing",
@@ -1407,15 +1470,6 @@
 "bare": true
 },
 {
-"en": "An offline search engine",
-"fr": "Un moteur de recherche hors ligne",
-"where": [
-"ui.js"
-],
-"kind": "line",
-"bare": true
-},
-{
 "en": "An open catalogue of over 250 million scholarly works, with who cites whom. A free key (openalex.org) raises its daily allowance.",
 "fr": "Un catalogue ouvert de plus de 250 millions de travaux savants, avec qui cite qui. Une clé gratuite (openalex.org) augmente son quota quotidien.",
 "where": [
@@ -1442,6 +1496,24 @@
 ],
 "kind": "line",
 "ht": "Ak "
+},
+{
+"en": "Another browser opens this computer’s links.",
+"fr": "Un autre navigateur ouvre les liens de cet ordinateur.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Yon lòt navigatè louvri lyen òdinatè sa a."
+},
+{
+"en": "Another browser opens this tablet’s links.",
+"fr": "Un autre navigateur ouvre les liens de cette tablette.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Yon lòt navigatè louvri lyen tablèt sa a."
 },
 {
 "en": "Another library",
@@ -1654,6 +1726,15 @@
 "ht": "Jan li te fèt la: "
 },
 {
+"en": "As each site offers",
+"fr": "Comme chaque site le propose",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Jan chak sit ofri l"
+},
+{
 "en": "As Google Scholar’s library links: each paper gets a key that opens it in your library’s own search, where you sign in once and read it through your university’s subscriptions. University of Oxford: Find it @ Oxford, into SOLO. Another library: the OpenURL address it gives (Zotero lists many). Nothing is sent until you press the key.",
 "fr": "Comme les liens de bibliothèque de Google Scholar : chaque article reçoit une touche qui l’ouvre dans la recherche de votre bibliothèque, où vous vous connectez une fois pour le lire par les abonnements de votre université. Université d’Oxford : Find it @ Oxford, dans SOLO. Une autre bibliothèque : l’adresse OpenURL qu’elle donne (Zotero en liste beaucoup). Rien n’est envoyé avant que vous appuyiez sur la touche.",
 "where": [
@@ -1690,6 +1771,15 @@
 "ht": "Jan navigatè a awondi l."
 },
 {
+"en": "As they are",
+"fr": "Telles quelles",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Jan yo ye a"
+},
+{
 "en": "Ask it to keep Clavis’s library safe. Installing Clavis as an app also helps.",
 "fr": "Demandez-lui de protéger la bibliothèque de Clavis. Installer Clavis comme app aide aussi.",
 "where": [
@@ -1718,15 +1808,6 @@
 "kind": "line",
 "bare": true,
 "ht": "N ap mande…"
-},
-{
-"en": "Astrolabe",
-"fr": "Astrolabe",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"ht": "Astwolab"
 },
 {
 "en": "at the foot",
@@ -1763,15 +1844,6 @@
 ],
 "kind": "line",
 "ht": "Anlè, anba tit li"
-},
-{
-"en": "Aubergine",
-"fr": "Aubergine",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"ht": "Berejèn"
 },
 {
 "en": "Author",
@@ -1913,6 +1985,15 @@
 "ht": "Retounen sou biwo a, tout lajè"
 },
 {
+"en": "Back to the filters",
+"fr": "Retour aux filtres",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Retounen nan filt yo"
+},
+{
 "en": "Back to the search",
 "fr": "Retour à la recherche",
 "where": [
@@ -1929,6 +2010,15 @@
 ],
 "kind": "line",
 "ht": "Retounen kote ou te ye"
+},
+{
+"en": "Back to your open pages",
+"fr": "Revenir à vos pages ouvertes",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Tounen nan paj ou louvri yo"
 },
 {
 "en": "Backups",
@@ -2128,6 +2218,15 @@
 "ht": "Navige chèche nan tout entènèt la dis rezilta alafwa, jan Google ak DuckDuckGo fè l, ak Brave Search (yon endèks endepandan plizyè milya paj, ak pwòp kle Brave ba ou) ak pwòp SearXNG pa w (sou Mac mini ou, li mande Google, Bing, DuckDuckGo ak lòt pou ou), youn oswa tou de. Kle a rete nan reglaj Clavis, sele lè Clavis pwoteje; nan aplikasyon Mac ak Windows yo, Clavis mande yo li menm, paske okenn pa reponn yon paj dirèkteman. Fòma JSON SearXNG la dwe aktive."
 },
 {
+"en": "Browse the web",
+"fr": "Naviguer sur le web",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Navige sou entènèt la"
+},
+{
 "en": "Browse: the whole web, ten results at a time, or type an address to open the page",
 "fr": "Naviguer : tout le web, dix résultats à la fois, ou tapez une adresse pour ouvrir la page",
 "where": [
@@ -2155,15 +2254,6 @@
 "ht": "navigatè safari edge chrome paj lyen fenèt onglè"
 },
 {
-"en": "Browser ↗",
-"fr": "Navigateur ↗",
-"where": [
-"tabs.js"
-],
-"kind": "line",
-"ht": "Navigatè ↗"
-},
-{
 "en": "Browsers may clear a site’s storage when space is short, unless asked not to.",
 "fr": "Les navigateurs peuvent vider le stockage d’un site quand l’espace manque, sauf si on le leur demande.",
 "where": [
@@ -2176,6 +2266,7 @@
 "en": "Build ",
 "fr": "Version ",
 "where": [
+"ui2.js",
 "studio.js",
 "status.js"
 ],
@@ -2294,15 +2385,6 @@
 ],
 "kind": "table",
 "bare": true
-},
-{
-"en": "Catalogue cabinet",
-"fr": "Meuble à fiches",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"ht": "Kabinè katalòg"
 },
 {
 "en": "Catch a thought",
@@ -2784,6 +2866,15 @@
 "ht": "Clavis mande yon sous sèlman lè gen koneksyon, e sèlman lè w ap chèche; tès sa a mande chak sous yon fwa, ak yon mo pa l (astwolab), e li pa voye anyen sou ou."
 },
 {
+"en": "Clavis can be your device's own browser: the Mac, Windows and the Fire tablet ask, and links open in Clavis.",
+"fr": "Clavis peut être le navigateur de votre appareil : le Mac, Windows et la tablette Fire le demandent, et les liens s’ouvrent dans Clavis.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Clavis ka navigatè aparèy ou: Mac la, Windows ak tablèt Fire la mande, e lyen yo louvri nan Clavis."
+},
+{
 "en": "Clavis can keep your settings, notes and studio here.",
 "fr": "Clavis peut garder ici vos réglages, notes et l’atelier.",
 "where": [
@@ -2809,15 +2900,6 @@
 ],
 "kind": "line",
 "ht": "Clavis anfòm depi yon telefòn 360 piksèl rive sou pi gwo ekran an."
-},
-{
-"en": "Clavis is a key to what you are looking for: the open web and the scholarly record when you are online, and everything you have kept when you are not. No AI writes your answers, no advertiser sees your questions, and what you keep stays on this device.",
-"fr": "Clavis est une clé pour ce que vous cherchez : le web ouvert et les travaux savants quand vous êtes en ligne, et tout ce que vous avez gardé quand vous ne l’êtes pas. Aucune IA n’écrit vos réponses, aucun annonceur ne voit vos questions, et ce que vous gardez reste sur cet appareil.",
-"where": [
-"ui.js"
-],
-"kind": "line",
-"bare": true
 },
 {
 "en": "Clavis is a search engine for study: the open web and the scholarly record when you are online, and everything you have kept when you are not. Every result says where it came from and what kind of source it is.",
@@ -2881,6 +2963,24 @@
 ],
 "kind": "line",
 "ht": "Clavis regle pou l rete san entènèt: li pa mande okenn sous, e li chèche sèlman nan sa ou kenbe sou aparèy sa a."
+},
+{
+"en": "Clavis is this computer’s browser: every link opens here.",
+"fr": "Clavis est le navigateur de cet ordinateur : chaque lien s’ouvre ici.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Clavis se navigatè òdinatè sa a: chak lyen louvri isit la."
+},
+{
+"en": "Clavis is this tablet’s browser: every link opens here.",
+"fr": "Clavis est le navigateur de cette tablette : chaque lien s’ouvre ici.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Clavis se navigatè tablèt sa a: chak lyen louvri isit la."
 },
 {
 "en": "Clavis is using most of the room this browser gives it.",
@@ -2991,15 +3091,6 @@
 "ht": "Clavis mache; kèk bagay merite yon gade. "
 },
 {
-"en": "Clavis's logo is the astrolabe, the scholar's instrument for finding one's way. The catalogue cabinet, a library's first search engine, is kept as a second choice.",
-"fr": "Le logo de Clavis est l’astrolabe, l’instrument du savant pour trouver son chemin. Le meuble à fiches, premier moteur de recherche des bibliothèques, est gardé comme second choix.",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"ht": "Logo Clavis se astwolab la, zouti savan an pou jwenn wout li. Kabinè katalòg la, premye motè rechèch bibliyotèk yo, rete kòm dezyèm chwa."
-},
-{
 "en": "Clavis, and each of its rooms",
 "fr": "Clavis, et chacune de ses salles",
 "where": [
@@ -3084,10 +3175,12 @@
 "en": "Clear",
 "fr": "Effacer",
 "where": [
-"ui.js"
+"ui.js",
+"schedae.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Efase"
 },
 {
 "en": "Clear all history",
@@ -3106,6 +3199,16 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Clear browsing data…",
+"fr": "Effacer les données de navigation…",
+"where": [
+"ui2.js",
+"tabs.js"
+],
+"kind": "line",
+"ht": "Efase done navigasyon yo…"
 },
 {
 "en": "Clear filters",
@@ -3229,6 +3332,15 @@
 "ht": "Fèmen lòt fenèt Clavis yo epi louvri Clavis ankò; nan yon fenèt prive baz done a pa disponib."
 },
 {
+"en": "Close the filters",
+"fr": "Fermer les filtres",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Fèmen filt yo"
+},
+{
 "en": "Close the Inbox",
 "fr": "Fermer la Boîte",
 "where": [
@@ -3237,12 +3349,39 @@
 "kind": "panel"
 },
 {
+"en": "Close the other tabs",
+"fr": "Fermer les autres onglets",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Fèmen lòt onglè yo"
+},
+{
 "en": "Close the reminder",
 "fr": "Fermer le rappel",
 "where": [
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "Close the search on this page",
+"fr": "Fermer la recherche dans la page",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Fèmen rechèch nan paj la"
+},
+{
+"en": "Close the tabs to the right",
+"fr": "Fermer les onglets à droite",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Fèmen onglè ki sou bò dwat yo"
 },
 {
 "en": "Close this tab",
@@ -3756,6 +3895,7 @@
 "ui2.js"
 ],
 "kind": "line",
+"ht": "Konsepsyon ak fabrikasyon pa ",
 "bare": true
 },
 {
@@ -3806,13 +3946,22 @@
 "ht": "Pa reponn: "
 },
 {
+"en": "Did not finish",
+"fr": "Inachevé",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Pa t fini"
+},
+{
 "en": "Did you mean ",
 "fr": "Vouliez-vous dire ",
 "where": [
 "ui.js"
 ],
 "kind": "line",
-"bare": true
+"ht": "Èske ou te vle di "
 },
 {
 "en": "Died",
@@ -3991,6 +4140,42 @@
 "ht": "Telechaje epi enstale vèsyon sa a ankò depi piblikasyon li."
 },
 {
+"en": "Downloaded: ",
+"fr": "Téléchargé : ",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Telechaje: "
+},
+{
+"en": "Downloading ",
+"fr": "Téléchargement de ",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "N ap telechaje "
+},
+{
+"en": "Downloading…",
+"fr": "Téléchargement…",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "N ap telechaje…"
+},
+{
+"en": "Downloads",
+"fr": "Téléchargements",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Telechajman"
+},
+{
 "en": "Drag a room by its handle, or press the handle and use ↑ ↓. Its switch shows or hides it.",
 "fr": "Glissez une salle par sa poignée, ou appuyez sur la poignée et utilisez ↑ ↓. Son interrupteur la montre ou la cache.",
 "where": [
@@ -4077,6 +4262,15 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "Duplicate",
+"fr": "Dupliquer",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Double l"
 },
 {
 "en": "dusk",
@@ -4242,6 +4436,15 @@
 "bare": true
 },
 {
+"en": "Email the link",
+"fr": "Envoyer le lien par e-mail",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Voye lyen an pa imèl"
+},
+{
 "en": "Encyclopaedia",
 "fr": "Encyclopédie",
 "where": [
@@ -4386,15 +4589,6 @@
 ],
 "kind": "line",
 "ht": "Chak chanjman, jou apre jou, chak ak Anile li. Anyen pa pèdi isit la."
-},
-{
-"en": "Every key",
-"fr": "Toutes les touches",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"ht": "Tout bouton yo"
 },
 {
 "en": "Every result is labelled",
@@ -4718,6 +4912,15 @@
 "bare": true
 },
 {
+"en": "Favourites bar",
+"fr": "Barre des favoris",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Ba favori yo"
+},
+{
 "en": "Fewer things at once, less movement, and help keeping hold of what you came for.",
 "fr": "Moins de choses à la fois, moins de mouvement, et de l’aide pour garder ce que vous cherchiez.",
 "where": [
@@ -4817,6 +5020,33 @@
 "bare": true
 },
 {
+"en": "Filter notes",
+"fr": "Filtrer les notes",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Filtre nòt yo"
+},
+{
+"en": "Filter the notes",
+"fr": "Filtrer les notes",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Filtre nòt yo"
+},
+{
+"en": "Filter the notes: when, which, paper, order",
+"fr": "Filtrer les notes : quand, lesquelles, papier, ordre",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Filtre nòt yo: kilè, kiyès, papye, lòd"
+},
+{
 "en": "Filters",
 "fr": "Filtres",
 "where": [
@@ -4887,6 +5117,24 @@
 ],
 "kind": "line",
 "ht": "Jwenn li nan "
+},
+{
+"en": "Find on this page",
+"fr": "Rechercher dans la page",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Chèche nan paj la"
+},
+{
+"en": "Find on this page (Ctrl or ⌘ F)",
+"fr": "Rechercher dans la page (Ctrl ou ⌘ F)",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Chèche nan paj la (Ctrl oswa ⌘ F)"
 },
 {
 "en": "Find the cheaper fare, from people you can trust",
@@ -5015,6 +5263,24 @@
 ],
 "kind": "line",
 "ht": "Sere bouton anlè yo"
+},
+{
+"en": "Follow Clavis",
+"fr": "Suivent Clavis",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Swiv Clavis"
+},
+{
+"en": "Follow Clavis: the pages take Clavis’s Dress, on Auto your device’s Day and Night, and a Day or Night chosen above holds. By Night a page with no dark look of its own is darkened with care; by Day a page that stays dark is lightened with care; pictures and videos keep their true colours. As each site offers: only each site’s own looks. As they are: every page as its site made it. Each site’s logo takes its night look too.",
+"fr": "Suivent Clavis : les pages prennent l’Ambiance de Clavis, en Auto le Jour et la Nuit de votre appareil, et un Jour ou une Nuit choisi plus haut est gardé. La nuit, une page sans aspect sombre est assombrie avec soin ; le jour, une page qui reste sombre est éclaircie avec soin ; images et vidéos gardent leurs vraies couleurs. Comme chaque site le propose : seulement les aspects propres à chaque site. Telles quelles : chaque page comme son site l’a faite. Le logo de chaque site prend aussi son aspect de nuit.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Swiv Clavis: paj yo pran Limyè Clavis, sou Oto Jou ak Lannwit aparèy ou, epi yon Jou oswa yon Lannwit ou chwazi pi wo a rete. Lannwit, yon paj ki pa gen aparans nwa pa l vin nwa avèk swen; lajounen, yon paj ki rete nwa vin klè avèk swen; foto ak videyo yo kenbe vrè koulè yo. Jan chak sit ofri l: sèlman aparans pwòp chak sit. Jan yo ye a: chak paj jan sit li fè l la. Logo chak sit pran aparans lannwit li tou."
 },
 {
 "en": "Fontes",
@@ -5404,6 +5670,15 @@
 "bare": true
 },
 {
+"en": "Ground and cards",
+"fr": "Fond et cartes",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Fon ak kat"
+},
+{
 "en": "Guard my focus stretches",
 "fr": "Veiller sur mes longues séances",
 "where": [
@@ -5538,7 +5813,8 @@
 "ui.js",
 "ui2.js",
 "studio.js",
-"status.js"
+"status.js",
+"tabs.js"
 ],
 "kind": "line",
 "bare": true,
@@ -5576,7 +5852,8 @@
 "fr": "Accueil",
 "where": [
 "ui.js",
-"studio.js"
+"studio.js",
+"tabs.js"
 ],
 "kind": "line",
 "ht": "Akèy"
@@ -5860,6 +6137,15 @@
 "ht": "Nan ba a, tit fenèt la, Meni an ak pòt akèy la, an "
 },
 {
+"en": "In the Clavis app on a Mac, a Windows computer or a Fire tablet, Clavis can be your browser: every link opens here.",
+"fr": "Dans l’application Clavis sur un Mac, un ordinateur Windows ou une tablette Fire, Clavis peut être votre navigateur : chaque lien s’ouvre ici.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Nan aplikasyon Clavis sou yon Mac, yon òdinatè Windows oswa yon tablèt Fire, Clavis ka navigatè ou: chak lyen louvri isit la."
+},
+{
 "en": "in the look",
 "fr": "dans l’apparence",
 "where": [
@@ -5958,6 +6244,15 @@
 "ht": "Nan Bibliyotèk ou, retire paj ki kenbe san entènèt ou pa bezwen ankò."
 },
 {
+"en": "In your reading list",
+"fr": "Dans votre liste de lecture",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Nan lis lekti ou"
+},
+{
 "en": "Inbox",
 "fr": "Boîte",
 "where": [
@@ -6009,6 +6304,15 @@
 ],
 "kind": "line",
 "ht": "Li fè pati Offline Project la, ansanm ak Carpe Diem, The Forge, Ingenium ak Inkwell: yon fanmi zouti pou etid ki mache sou pwòp aparèy ou, ki kenbe travay ou la, epi ki kite reflechi a pou ou."
+},
+{
+"en": "It browses",
+"fr": "Il navigue",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Li navige"
 },
 {
 "en": "It cannot run as written: ",
@@ -6065,6 +6369,15 @@
 "ht": "Se kò a ki pote moun k ap etidye a. Yon bon ti manje kounye a ba ou yon lè pi klè."
 },
 {
+"en": "It keeps",
+"fr": "Il garde",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Li kenbe"
+},
+{
 "en": "It may have been removed in the Author Studio’s Additions.",
 "fr": "Elle a peut-être été retirée dans les Ajouts de l’atelier de l’auteur.",
 "where": [
@@ -6090,6 +6403,15 @@
 ],
 "kind": "line",
 "ht": "li di se yon reklam"
+},
+{
+"en": "It searches",
+"fr": "Il cherche",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Li chèche"
 },
 {
 "en": "It stopped: ",
@@ -6225,6 +6547,15 @@
 "ht": "Adrès OpenURL li (rezolvè lyen li), ki kòmanse ak https://"
 },
 {
+"en": "Its own browser: every page opens in a tab of Clavis, with your notes and side buttons by you, and nothing of yours handed to the site.",
+"fr": "Son propre navigateur : chaque page s’ouvre dans un onglet de Clavis, avec vos notes et vos boutons latéraux, sans rien donner de vous au site.",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Pwòp navigatè li: chak paj louvri nan yon onglè Clavis, ak nòt ou ak bouton akote ou yo, san yo pa bay sit la anyen ki pou ou."
+},
+{
 "en": "Its page (HTML; it runs in a frame of its own, apart from your data)",
 "fr": "Sa page (HTML ; elle tourne dans un cadre à elle, à l’écart de vos données)",
 "where": [
@@ -6277,15 +6608,6 @@
 ],
 "kind": "line",
 "ht": "Tit li, akademik"
-},
-{
-"en": "Ivory",
-"fr": "Ivoire",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"ht": "Ivwa"
 },
 {
 "en": "Join a network to ask the sources.",
@@ -6930,15 +7252,6 @@
 "bare": true
 },
 {
-"en": "Links",
-"fr": "Liens",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"bare": true
-},
-{
 "en": "Links and discussions about technology and science, gathered by Hacker News.",
 "fr": "Liens et discussions sur la technologie et les sciences, réunis par Hacker News.",
 "where": [
@@ -7000,15 +7313,6 @@
 ],
 "kind": "line",
 "ht": "Fèmen pou kont li apre"
-},
-{
-"en": "Logo",
-"fr": "Logo",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"ht": "Logo"
 },
 {
 "en": "Long break",
@@ -7121,6 +7425,24 @@
 "ht": "Fèt pa"
 },
 {
+"en": "Make Clavis my default browser",
+"fr": "Faire de Clavis mon navigateur par défaut",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Fè Clavis navigatè pa defo mwen"
+},
+{
+"en": "Make Clavis the browser that opens every link on this device, from any app.",
+"fr": "Faire de Clavis le navigateur qui ouvre chaque lien de cet appareil, depuis n’importe quelle application.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Fè Clavis navigatè ki louvri chak lyen sou aparèy sa a, nan nenpòt aplikasyon."
+},
+{
 "en": "Map",
 "fr": "Carte",
 "where": [
@@ -7188,15 +7510,6 @@
 "ht": "Meni"
 },
 {
-"en": "Midnight",
-"fr": "Minuit",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"ht": "Minui"
-},
-{
 "en": "Minds run on meals as surely as on method. Eat something real before the next stretch.",
 "fr": "L’esprit vit de repas autant que de méthode. Mangez quelque chose de vrai avant le prochain moment.",
 "where": [
@@ -7258,6 +7571,15 @@
 ],
 "kind": "line",
 "ht": "Lajan ak jou ferye"
+},
+{
+"en": "More for this page",
+"fr": "Plus pour cette page",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Plis pou paj sa a"
 },
 {
 "en": "More kinds of result",
@@ -7333,6 +7655,15 @@
 ],
 "kind": "line",
 "ht": "Deplase "
+},
+{
+"en": "Move to a new window",
+"fr": "Déplacer dans une nouvelle fenêtre",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Mete l nan yon nouvo fenèt"
 },
 {
 "en": "Moved ",
@@ -7451,7 +7782,7 @@
 "ui.js"
 ],
 "kind": "line",
-"bare": true
+"ht": "Nouvo isit la? "
 },
 {
 "en": "New note",
@@ -7463,13 +7794,22 @@
 "ht": "Nouvo nòt"
 },
 {
-"en": "New search (Ctrl or ⌘ T)",
-"fr": "Nouvelle recherche (Ctrl ou ⌘ T)",
+"en": "New private window",
+"fr": "Nouvelle fenêtre privée",
 "where": [
 "tabs.js"
 ],
 "kind": "line",
-"ht": "Nouvo rechèch (Ctrl oswa ⌘ T)"
+"ht": "Nouvo fenèt prive"
+},
+{
+"en": "New private window (Ctrl or ⌘ Shift N): nothing of it is kept, no history, no cookies, no cache",
+"fr": "Nouvelle fenêtre privée (Ctrl ou ⌘ Maj N) : rien n’en est gardé, ni historique, ni cookies, ni cache",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Nouvo fenèt prive (Ctrl oswa ⌘ Shift N): anyen pa kenbe, ni istwa, ni bonbon, ni kach"
 },
 {
 "en": "New tab",
@@ -7479,6 +7819,15 @@
 ],
 "kind": "line",
 "ht": "Nouvo onglè"
+},
+{
+"en": "New tab (Ctrl or ⌘ T)",
+"fr": "Nouvel onglet (Ctrl ou ⌘ T)",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Nouvo onglè (Ctrl oswa ⌘ T)"
 },
 {
 "en": "New window (Ctrl or ⌘ N)",
@@ -7511,6 +7860,15 @@
 "kind": "line",
 "bare": true,
 "ht": "Nouvèl"
+},
+{
+"en": "Next match",
+"fr": "Occurrence suivante",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Sa ki vin apre a"
 },
 {
 "en": "Next week",
@@ -7552,13 +7910,13 @@
 "ht": "lannwit"
 },
 {
-"en": "Night colour",
-"fr": "Couleur de la nuit",
+"en": "night dark day light pages websites browser logos auto device",
+"fr": "nuit sombre jour clair pages sites navigateur logos auto appareil",
 "where": [
 "ui2.js"
 ],
 "kind": "line",
-"ht": "Koulè lannwit"
+"ht": "lannwit nwa jou klè paj sit navigatè logo oto aparèy"
 },
 {
 "en": "No abstract in the open records.",
@@ -7722,6 +8080,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "No note matches. Clear the search, or the filters under the filter key.",
+"fr": "Aucune note ne correspond. Effacez la recherche, ou les filtres sous la clé des filtres.",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Pa gen nòt ki koresponn. Efase rechèch la, oswa filt yo anba kle filt la."
 },
 {
 "en": "No notes yet. A new note floats on every page until you unpin it, and its words can go to Tabula or into your library.",
@@ -8038,6 +8405,15 @@
 "ht": "pa disponib isit la"
 },
 {
+"en": "Not on this page",
+"fr": "Absent de la page",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Pa nan paj la"
+},
+{
 "en": "Not reachable in this window",
 "fr": "Inaccessible dans cette fenêtre",
 "where": [
@@ -8162,6 +8538,15 @@
 ],
 "kind": "line",
 "ht": "Note. Apati twa pri, Clavis jije chak nouvo pri."
+},
+{
+"en": "notes",
+"fr": "notes",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "nòt"
 },
 {
 "en": "Notes",
@@ -8563,6 +8948,15 @@
 "ht": "Sou "
 },
 {
+"en": "On an iPhone or iPad, Apple lets an app become the browser only once Apple itself has allowed it, which a copy you sign yourself cannot be: links keep opening in Safari, and the pages you find in Clavis open in Clavis’s own browser.",
+"fr": "Sur un iPhone ou un iPad, Apple ne laisse une application devenir le navigateur qu’une fois qu’Apple elle-même l’a permis, ce qu’une copie que vous signez vous-même ne peut pas être : les liens s’ouvrent toujours dans Safari, et les pages trouvées dans Clavis s’ouvrent dans le navigateur de Clavis.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Sou yon iPhone oswa yon iPad, Apple kite yon aplikasyon vin navigatè a sèlman lè Apple li menm pèmèt sa, e yon kopi ou siyen tèt ou pa kapab: lyen yo toujou louvri nan Safari, e paj ou jwenn nan Clavis louvri nan navigatè Clavis la."
+},
+{
 "en": "On the page",
 "fr": "Sur la page",
 "where": [
@@ -8570,6 +8964,15 @@
 ],
 "kind": "line",
 "ht": "Sou paj la"
+},
+{
+"en": "on the page",
+"fr": "dans la page",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "nan paj la"
 },
 {
 "en": "on this device",
@@ -8709,15 +9112,6 @@
 "ht": "Se sèlman sa ou kenbe ki reponn; yo pa mande okenn sous."
 },
 {
-"en": "Onyx",
-"fr": "Onyx",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"ht": "Oniks"
-},
-{
 "en": "Open",
 "fr": "Ouvrir",
 "where": [
@@ -8735,6 +9129,15 @@
 ],
 "kind": "line",
 "ht": "Louvri "
+},
+{
+"en": "Open a new tab",
+"fr": "Ouvrir un nouvel onglet",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Louvri yon nouvo onglè"
 },
 {
 "en": "Open a sealed backup…",
@@ -8800,6 +9203,15 @@
 "ht": "Louvri Fontes"
 },
 {
+"en": "Open in a new tab",
+"fr": "Ouvrir dans un nouvel onglet",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Louvri l nan yon nouvo onglè"
+},
+{
 "en": "Open in your browser",
 "fr": "Ouvrir dans votre navigateur",
 "where": [
@@ -8835,7 +9247,7 @@
 "ui.js"
 ],
 "kind": "line",
-"bare": true
+"ht": "Louvri rechèch la tou dwat apati kounye a"
 },
 {
 "en": "Open the Author Studio",
@@ -8845,6 +9257,15 @@
 ],
 "kind": "line",
 "ht": "Louvri Atelye otè a"
+},
+{
+"en": "Open the browser",
+"fr": "Ouvrir le navigateur",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Louvri navigatè a"
 },
 {
 "en": "Open the Inbox",
@@ -8891,7 +9312,7 @@
 "ui.js"
 ],
 "kind": "line",
-"bare": true
+"ht": "Louvri rechèch la"
 },
 {
 "en": "Open the welcome door",
@@ -9161,6 +9582,15 @@
 "bare": true
 },
 {
+"en": "Pages by Day and Night",
+"fr": "Pages de jour et de nuit",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Paj yo lajounen ak lannwit"
+},
+{
 "en": "Pages on other sites: their titles and words are kept, and the link to the page.",
 "fr": "Des pages d’autres sites : leurs titres et leurs mots sont gardés, avec le lien.",
 "where": [
@@ -9195,15 +9625,6 @@
 ],
 "kind": "line",
 "ht": "Paj, seksyon, script ak stil"
-},
-{
-"en": "Paper",
-"fr": "Papier",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"ht": "Papye"
 },
 {
 "en": "Paper colour",
@@ -9359,15 +9780,6 @@
 "bare": true
 },
 {
-"en": "Pearl",
-"fr": "Perle",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"ht": "Pèl"
-},
-{
 "en": "Peer-reviewed journals only",
 "fr": "Revues à comité de lecture seulement",
 "where": [
@@ -9440,6 +9852,15 @@
 "ht": "Tache"
 },
 {
+"en": "Pin this tab",
+"fr": "Épingler cet onglet",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Kole onglè sa a"
+},
+{
 "en": "pixel ratio ",
 "fr": "densité ",
 "where": [
@@ -9474,15 +9895,6 @@
 ],
 "kind": "line",
 "ht": "Kote, kat ak meteyo"
-},
-{
-"en": "Plain",
-"fr": "Simples",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"bare": true
 },
 {
 "en": "Plan this trip",
@@ -9647,6 +10059,15 @@
 "ht": "Peze bouton jou oswa lannwit sou kote a yon fwa, oswa louvri Clavis ankò."
 },
 {
+"en": "Previous match",
+"fr": "Occurrence précédente",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Sa ki anvan an"
+},
+{
 "en": "Price",
 "fr": "Prix",
 "where": [
@@ -9654,6 +10075,24 @@
 ],
 "kind": "line",
 "ht": "Pri"
+},
+{
+"en": "Print this page (Ctrl or ⌘ P)",
+"fr": "Imprimer cette page (Ctrl ou ⌘ P)",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Enprime paj sa a (Ctrl oswa ⌘ P)"
+},
+{
+"en": "Print…",
+"fr": "Imprimer…",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Enprime…"
 },
 {
 "en": "Privacy",
@@ -9708,6 +10147,33 @@
 ],
 "kind": "line",
 "ht": "Sesyon prive: anyen ou chèche kounye a pa kenbe."
+},
+{
+"en": "Private tab: nothing of it is kept",
+"fr": "Onglet privé : rien n’en est gardé",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Onglè prive: anyen pa kenbe"
+},
+{
+"en": "Private window",
+"fr": "Fenêtre privée",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Fenèt prive"
+},
+{
+"en": "Private windows and tabs that keep nothing; the trackers kept off every page; and the first-run question with Remind me later.",
+"fr": "Des fenêtres et des onglets privés qui ne gardent rien ; les traqueurs tenus à l’écart de chaque page ; et la question du premier lancement avec Me le rappeler plus tard.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Fenèt ak onglè prive ki pa kenbe anyen; trakè yo rete lwen chak paj; ak kesyon premye lansman an ak Raple m pita."
 },
 {
 "en": "Professional",
@@ -10154,6 +10620,15 @@
 "ht": "Retire"
 },
 {
+"en": "Remove from your favourites",
+"fr": "Retirer de vos favoris",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Retire l nan favori ou yo"
+},
+{
 "en": "Remove this fare",
 "fr": "Retirer ce tarif",
 "where": [
@@ -10161,6 +10636,15 @@
 ],
 "kind": "line",
 "ht": "Retire pri sa a"
+},
+{
+"en": "Remove this page from your favourites",
+"fr": "Retirer cette page de vos favoris",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Retire paj sa a nan favori ou yo"
 },
 {
 "en": "Remove? Press again",
@@ -10637,6 +11121,15 @@
 "ht": "Anrejistre rapò a (anba a) ak nimewo vèsyon an; pi fò erè pa fè anyen lè paj la redesine."
 },
 {
+"en": "Saved in Downloads",
+"fr": "Enregistré dans Téléchargements",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Anrejistre nan Telechajman"
+},
+{
 "en": "Saved to a file ",
 "fr": "Enregistrée dans un fichier il y a ",
 "where": [
@@ -10680,6 +11173,24 @@
 ],
 "kind": "line",
 "ht": "Schedae"
+},
+{
+"en": "Schedae's filters fold under one small key in its search: a calm card of four raised tiles (When, Which, Paper, Order), one thing at a time. And each note has its own typeface and size, from an Aa key just before B.",
+"fr": "Les filtres de Schedae se rangent sous une petite clé dans sa recherche : une carte calme de quatre tuiles en relief (Quand, Lesquelles, Papier, Ordre), une chose à la fois. Et chaque note a sa police et sa taille, avec une clé Aa juste avant B.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Filt Schedae yo sere anba yon ti kle nan rechèch li: yon kat kalm ak kat mozayik ki leve (Kilè, Kiyès, Papye, Lòd), yon bagay alafwa. Epi chak nòt gen fòn ak gwosè pa l, ak yon kle Aa jis anvan B."
+},
+{
+"en": "Schedae's New note is the same amethyst stone as in Ingenium and Carpe Diem. The other main keys, Search among them, are short raised pearl keys with no dot. And the question about your browser now offers Make Clavis my default browser, in the same colour as Pin, Send to Tabula and Delete.",
+"fr": "Nouvelle note, dans Schedae, est la même pierre d’améthyste que dans Ingenium et Carpe Diem. Les autres touches principales, Rechercher parmi elles, sont de courtes touches nacrées en relief, sans point. Et la question sur votre navigateur propose maintenant Faire de Clavis mon navigateur par défaut, de la même couleur qu’Épingler, Envoyer à Tabula et Supprimer.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Nouvo nòt, nan Schedae, se menm wòch ametis la tankou nan Ingenium ak Carpe Diem. Lòt kle prensipal yo, Chèche nan mitan yo, se kle kout an relyèf koulè pèl, san pwen. Epi kesyon sou navigatè w la kounye a ofri Fè Clavis navigatè pa defo mwen, nan menm koulè ak Tache, Voye bay Tabula ak Efase."
 },
 {
 "en": "Schedae: sticky notes",
@@ -10735,15 +11246,6 @@
 "fr": "Notice savante",
 "where": [
 "scholar.js"
-],
-"kind": "line",
-"bare": true
-},
-{
-"en": "Scholarly search",
-"fr": "Recherche savante",
-"where": [
-"ui.js"
 ],
 "kind": "line",
 "bare": true
@@ -11036,6 +11538,33 @@
 "ht": "Chèche nan tout entènèt la, oswa tape yon adrès…"
 },
 {
+"en": "Search with Clavis",
+"fr": "Chercher avec Clavis",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Chèche ak Clavis"
+},
+{
+"en": "Search with Clavis or enter a website name",
+"fr": "Chercher avec Clavis ou saisir un nom de site",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Chèche ak Clavis oswa tape non yon sit"
+},
+{
+"en": "Search · Browse · Keep",
+"fr": "Chercher · Naviguer · Garder",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Chèche · Navige · Kenbe"
+},
+{
 "en": "searched before",
 "fr": "déjà cherché",
 "where": [
@@ -11253,6 +11782,15 @@
 "bare": true
 },
 {
+"en": "Share this page",
+"fr": "Partager cette page",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Pataje paj sa a"
+},
+{
 "en": "Sheets: figures, formulas and tables",
 "fr": "Feuilles : chiffres, formules et tableaux",
 "where": [
@@ -11379,6 +11917,24 @@
 "ht": "Montre oswa pliye nòt ou kole yo bò kote paj la"
 },
 {
+"en": "Show or put away your pinned notes over the page",
+"fr": "Montrer ou ranger vos notes épinglées sur la page",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Montre oswa sere nòt ou kole yo sou paj la"
+},
+{
+"en": "Show the Downloads folder",
+"fr": "Afficher le dossier Téléchargements",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Montre dosye Telechajman an"
+},
+{
 "en": "Show the folder “",
 "fr": "Montrer le dossier « ",
 "where": [
@@ -11478,24 +12034,6 @@
 "ht": "Ajan"
 },
 {
-"en": "Simple",
-"fr": "Simple",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"ht": "Senp"
-},
-{
-"en": "Simple keeps the bar calm: the logo, the date, Online and one Menu key that holds every room (the library, Fontes, Travel, the history, Display, the Guide, About and the language). Every key sets them all out on the bar itself.",
-"fr": "Simple garde la barre calme : le logo, la date, En ligne et une seule touche Menu qui ouvre chaque salle (la bibliothèque, Fontes, Voyages, l’historique, Affichage, le Guide, À propos et la langue). Toutes les touches les pose toutes sur la barre elle-même.",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"ht": "Senp kenbe ba a kalm: logo a, dat la, Sou entènèt ak yon sèl bouton Meni ki gen chak sal (bibliyotèk la, Fontes, Vwayaj, istwa a, Afichaj, Gid la, Apropo ak lang lan). Tout bouton yo mete yo tout sou ba a menm."
-},
-{
 "en": "Since ",
 "fr": "Depuis ",
 "where": [
@@ -11530,6 +12068,15 @@
 ],
 "kind": "line",
 "ht": "Depi li louvri"
+},
+{
+"en": "Size",
+"fr": "Taille",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Gwosè"
 },
 {
 "en": "Skip",
@@ -12073,6 +12620,15 @@
 "kind": "panel"
 },
 {
+"en": "Suggestions",
+"fr": "Suggestions",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Sijesyon"
+},
+{
 "en": "Suggestions as you type",
 "fr": "Suggestions pendant la frappe",
 "where": [
@@ -12090,6 +12646,15 @@
 ],
 "kind": "line",
 "ht": "dimanch"
+},
+{
+"en": "Switch to this tab",
+"fr": "Aller à cet onglet",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Ale nan onglè sa a"
 },
 {
 "en": "Tabs",
@@ -12144,7 +12709,7 @@
 "ui.js"
 ],
 "kind": "line",
-"bare": true
+"ht": "Fè vizit gide a"
 },
 {
 "en": "Taken out of your library.",
@@ -12310,6 +12875,15 @@
 "ht": "Navigatè a ap kenbe l."
 },
 {
+"en": "The browser's Home is calm now: the welcome alone in the middle, four round ways to begin, and only where you left off. The question of making Clavis your browser comes in a popup of its own, with Remind me later, Don't ask again and its ×. And What's new has its own place in the Menu. In Schedae's panel the search has no purple ring, and each note's colour dot is raised like the swatches in its menu.",
+"fr": "L’accueil du navigateur est calme désormais : la bienvenue seule au milieu, quatre façons rondes de commencer, et seulement là où vous en étiez. La question de faire de Clavis votre navigateur s’affiche dans une fenêtre à part, avec Me le rappeler plus tard, Ne plus demander et sa croix. Et Quoi de neuf a sa propre place dans le Menu. Dans le panneau de Schedae, la recherche n’a plus d’anneau violet, et la pastille de couleur de chaque note est en relief comme les nuanciers de son menu.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Akèy navigatè a kalm kounye a: byenvini an pou kont li nan mitan, kat fason won pou kòmanse, epi sèlman kote ou te rive a. Kesyon pou fè Clavis navigatè w la parèt nan yon ti fenèt pa l, ak Raple m pita, Pa mande ankò ak kwa li. Epi Sa ki nouvo gen pwòp plas li nan Meni an. Nan panno Schedae a, rechèch la pa gen sèk vyolèt ankò, e ti pwen koulè chak nòt leve tankou echantiyon koulè ki nan meni li."
+},
+{
 "en": "The browser’s database (IndexedDB) refused to open.",
 "fr": "La base du navigateur (IndexedDB) a refusé de s’ouvrir.",
 "where": [
@@ -12317,6 +12891,15 @@
 ],
 "kind": "line",
 "ht": "Baz done navigatè a (IndexedDB) refize louvri."
+},
+{
+"en": "The browser’s Home",
+"fr": "L’accueil du navigateur",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Akèy navigatè a"
 },
 {
 "en": "The build number is the one About shows and the releases carry; tell it with any report.",
@@ -12364,22 +12947,13 @@
 "ht": "Pa gen anyen nan klipbòd la."
 },
 {
-"en": "The colour of the page by day. Ivory is a clean white with the faintest warmth, Pearl is a cooler white. Neither has any tan; the onyx, the gold and the seal stay the same.",
-"fr": "La couleur de la page le jour. Ivoire est un blanc net à peine réchauffé, Perle un blanc plus froid. Aucun des deux n’a de beige ; l’onyx, l’or et le sceau restent les mêmes.",
+"en": "The colour woven through the day. Wisteria, a light lilac with a breath of rose, is Clavis's own: the keys' edges, the tabs, the small capitals and the results' titles are tuned to it. Lapis and Lavender are the other pastels.",
+"fr": "La couleur tissée dans le jour. Glycine, un lilas clair avec un souffle de rose, est celle de Clavis : le bord des touches, les onglets, les petites capitales et les titres des résultats s’accordent à elle. Lapis et Lavande sont les autres pastels.",
 "where": [
 "ui2.js"
 ],
 "kind": "line",
-"ht": "Koulè paj la lajounen. Ivwa se yon blan pwòp ki gen yon ti chalè, Pèl se yon blan ki pi fre. Ni youn ni lòt pa gen koulè tan; onis la, lò a ak so a rete menm jan."
-},
-{
-"en": "The colour woven through the day. Wisteria, a light lilac with a breath of rose, is Clavis's own: the keys' edges, the tabs, the small capitals and the results' titles are tuned to it. Gilt is white and gold alone; Lapis and Lavender are the other pastels.",
-"fr": "La couleur tissée dans le jour. Glycine, un lilas clair avec un souffle de rose, est celle de Clavis : le bord des touches, les onglets, les petites capitales et les titres des résultats s’accordent à elle. Dorure est le blanc et l’or seuls ; Lapis et Lavande sont les autres pastels.",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"ht": "Koulè ki trese nan jou a. Glisin, yon lila klè ak yon ti souf woz, se pa Clavis: bò bouton yo, onglè yo, ti lèt majiskil yo ak tit rezilta yo aliyen sou li. Dore se blan ak lò sèlman; Lapis ak Lavand se lòt pastèl yo."
+"ht": "Koulè ki trese nan jou a. Glisin, yon lila klè ak yon ti souf woz, se pa Clavis: bò bouton yo, onglè yo, ti lèt majiskil yo ak tit rezilta yo aliyen sou li. Lapis ak Lavand se lòt pastèl yo."
 },
 {
 "en": "the computer app",
@@ -12390,6 +12964,15 @@
 ],
 "kind": "line",
 "ht": "aplikasyon òdinatè a"
+},
+{
+"en": "The computer did not say which browser opens its links.",
+"fr": "L’ordinateur n’a pas dit quel navigateur ouvre ses liens.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Òdinatè a pa di ki navigatè louvri lyen li yo."
 },
 {
 "en": "The connection",
@@ -12410,13 +12993,13 @@
 "ht": "Koneksyon an ak sous yo"
 },
 {
-"en": "The dark the gold stands on by night. Aubergine, a plum dark, is Clavis's own; Onyx and Midnight, a midnight blue, are the others.",
-"fr": "Le noir sur lequel l’or se tient la nuit. Aubergine, un noir prune, est celui de Clavis ; Onyx et Minuit, un bleu nuit, sont les autres.",
+"en": "The date is written in Latin in the family's one spelling, with V for U, as in all the family's apps: II · DECEMBRIS · MMXXVI, and IANVARII, IVNII, IVLII and AVGVSTI.",
+"fr": "La date est écrite en latin dans l’orthographe unique de la famille, avec V pour U, comme dans toutes les applications de la famille : II · DECEMBRIS · MMXXVI, et IANVARII, IVNII, IVLII et AVGVSTI.",
 "where": [
 "ui2.js"
 ],
 "kind": "line",
-"ht": "Nwa lò a kanpe sou li lannwit. Berejèn, yon nwa prin, se pa Clavis; Oniks ak Minui, yon ble minui, se lòt yo."
+"ht": "Dat la ekri an laten ak menm òtograf ak tout aplikasyon fanmi an, ak V olye U : II · DECEMBRIS · MMXXVI, ak IANVARII, IVNII, IVLII ak AVGVSTI."
 },
 {
 "en": "The day you book matters little: the cheapest day to book has on average been only about 1.3 to 1.4% cheaper than the dearest (Sunday).",
@@ -12426,6 +13009,15 @@
 ],
 "kind": "line",
 "ht": "Jou w rezève a pa konte anpil: jou ki pi bon mache a te sèlman anviwon 1,3 a 1,4% mwens pase jou ki pi chè a (dimanch) an mwayèn."
+},
+{
+"en": "The day's ground and its cards and keys: all in the day colour, all white, or the day colour's ground with white cards and keys. The lettering and the gold stay Clavis's own.",
+"fr": "Le fond du jour, ses cartes et ses touches : tout dans la couleur du jour, tout en blanc, ou le fond dans la couleur du jour avec des cartes et des touches blanches. Les lettres et l’or restent ceux de Clavis.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Fon lajounen an, kat li yo ak touch li yo: tout nan koulè lajounen an, tout blan, oswa fon an nan koulè lajounen an ak kat ak touch blan. Lèt yo ak lò a rete pa Clavis."
 },
 {
 "en": "The depth of the keys",
@@ -12509,6 +13101,15 @@
 "bare": true
 },
 {
+"en": "The download did not finish: ",
+"fr": "Le téléchargement n’a pas abouti : ",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Telechajman an pa t fini: "
+},
+{
 "en": "The Editor",
 "fr": "L’éditeur",
 "where": [
@@ -12579,6 +13180,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "The first-run question about making Clavis your browser stays quiet while the app checks itself, so every build passes its checks again.",
+"fr": "La question du premier lancement, faire de Clavis votre navigateur, se tait pendant que l’application se vérifie, et chaque version passe de nouveau ses contrôles.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Kesyon premye lansman an, fè Clavis navigatè w, rete an silans pandan aplikasyon an ap verifye tèt li, e chak vèsyon pase tès li yo ankò."
 },
 {
 "en": "The free dictionary, with every sense, in many languages.",
@@ -12732,6 +13342,15 @@
 "ht": "Dis dènye erè yo"
 },
 {
+"en": "The latest builds, newest first",
+"fr": "Les dernières versions, les plus récentes d’abord",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Dènye vèsyon yo, sa ki pi nouvo yo an premye"
+},
+{
 "en": "The library and the history open and read back.",
 "fr": "La bibliothèque et l’historique s’ouvrent et se relisent.",
 "where": [
@@ -12850,6 +13469,15 @@
 "ht": "Nòt la pa t ka kopye. Chwazi mo li yo epi peze Ctrl+C (⌘C sou yon Mac)."
 },
 {
+"en": "The note's typeface and size",
+"fr": "La police et la taille de la note",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Fòn ak gwosè nòt la"
+},
+{
 "en": "The note’s words are copied.",
 "fr": "Les mots de la note sont copiés.",
 "where": [
@@ -12866,6 +13494,15 @@
 ],
 "kind": "line",
 "ht": "Rezèv san entènèt la"
+},
+{
+"en": "The open web and the scholarly record, every result saying where it came from. No AI writes your answers.",
+"fr": "Le web ouvert et les travaux savants, chaque résultat disant d’où il vient. Aucune IA n’écrit vos réponses.",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Entènèt ouvè a ak travay akademik yo, chak rezilta di ki kote li soti. Pa gen IA k ap ekri repons ou."
 },
 {
 "en": "The page came without some of the Desk’s apps.",
@@ -12920,6 +13557,15 @@
 ],
 "kind": "line",
 "ht": "Fraz la bezwen 12 karaktè oswa plis."
+},
+{
+"en": "The Quiet screen's key is a dove.",
+"fr": "La clé de l’écran calme est une colombe.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Kle ekran kalm lan se yon pijon."
 },
 {
 "en": "the reader",
@@ -13001,6 +13647,15 @@
 ],
 "kind": "line",
 "ht": "Sal ki dèyè sal yo. Chak mo Clavis di, non li yo, Meni li, koulè li ak lèt li, tès li yo, ak pwòp paj, seksyon, script ak stil pa w, se ou ki ka chanje yo la; chak chanjman kenbe, nan lis, e ou ka anile l."
+},
+{
+"en": "The room behind the rooms: Clavis's words, names and look, its checks and your own parts, every change kept and undoable.",
+"fr": "La salle derrière les salles : les mots, les noms et l’allure de Clavis, ses contrôles et vos propres éléments, chaque changement gardé et annulable.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Sal ki dèyè sal yo: mo, non ak aparans Clavis, tès li yo ak pwòp pati pa w, chak chanjman kenbe e ou ka anile l."
 },
 {
 "en": "The rooms",
@@ -13219,6 +13874,15 @@
 ],
 "kind": "line",
 "ht": "aplikasyon tablèt la"
+},
+{
+"en": "The tablet did not say which browser opens its links.",
+"fr": "La tablette n’a pas dit quel navigateur ouvre ses liens.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Tablèt la pa di ki navigatè louvri lyen li yo."
 },
 {
 "en": "The text’s letters",
@@ -13873,6 +14537,15 @@
 "ht": "Demaraj sa a san ajou ou yo: dènye a te kanpe pandan script ou “"
 },
 {
+"en": "This tab",
+"fr": "Cet onglet",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Onglè sa a"
+},
+{
 "en": "This window cannot reach a microphone (not a secure page, or the web view is too old).",
 "fr": "Cette fenêtre n’accède pas au microphone (page non sécurisée, ou vue web trop ancienne).",
 "where": [
@@ -13996,15 +14669,6 @@
 "shared panels"
 ],
 "kind": "panel"
-},
-{
-"en": "Top bar",
-"fr": "Barre du haut",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"ht": "Ba anwo a"
 },
 {
 "en": "Topic",
@@ -14345,6 +15009,24 @@
 "bare": true
 },
 {
+"en": "Typeface",
+"fr": "Police",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Fòn"
+},
+{
+"en": "Typeface and size",
+"fr": "Police et taille",
+"where": [
+"schedae.js"
+],
+"kind": "line",
+"ht": "Fòn ak gwosè"
+},
+{
 "en": "typical",
 "fr": "habituel",
 "where": [
@@ -14370,24 +15052,6 @@
 ],
 "kind": "line",
 "ht": "Souliye"
-},
-{
-"en": "Underlined",
-"fr": "Soulignés",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"bare": true
-},
-{
-"en": "Underlined makes every link stand out from the words around it.",
-"fr": "Soulignés fait ressortir chaque lien des mots qui l’entourent.",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"bare": true
 },
 {
 "en": "Undo",
@@ -14480,6 +15144,15 @@
 ],
 "kind": "line",
 "ht": "Detache nòt la"
+},
+{
+"en": "Unpin this tab",
+"fr": "Détacher cet onglet",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Dekole onglè sa a"
 },
 {
 "en": "Untitled",
@@ -14594,10 +15267,12 @@
 "en": "Web",
 "fr": "Web",
 "where": [
-"search.js"
+"search.js",
+"tabs.js"
 ],
 "kind": "table",
-"bare": true
+"bare": true,
+"ht": "Web"
 },
 {
 "en": "Web cryptography",
@@ -14616,6 +15291,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Web · ",
+"fr": "Web · ",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Web · "
 },
 {
 "en": "Website",
@@ -14810,6 +15494,34 @@
 "bare": true
 },
 {
+"en": "What you keep stays on this device, sealed when you sign in, and ready with no connection.",
+"fr": "Ce que vous gardez reste sur cet appareil, scellé quand vous vous connectez, et prêt sans connexion.",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Sa w kenbe rete sou aparèy sa a, sele lè w konekte, epi pare san koneksyon."
+},
+{
+"en": "What's new",
+"fr": "Quoi de neuf",
+"where": [
+"ui.js",
+"ui2.js"
+],
+"kind": "line",
+"ht": "Sa ki nouvo"
+},
+{
+"en": "What's new is here, in About. And a thought that comes back on the screen, or the card asking how your search goes, can be moved anywhere: it stays where you leave it.",
+"fr": "Quoi de neuf est ici, dans À propos. Et une pensée qui revient à l’écran, ou la carte qui demande où en est votre recherche, peut être déplacée partout : elle reste là où vous la laissez.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Sa ki nouvo a la a, nan Apropo. Epi yon lide ki tounen sou ekran an, oswa kat ki mande kijan rechèch ou ap mache, ka deplase nenpòt kote: li rete kote ou kite l."
+},
+{
 "en": "Whatever you change appears here, each with its Undo.",
 "fr": "Ce que vous changez apparaît ici, chacun avec son Annuler.",
 "where": [
@@ -14896,6 +15608,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "White",
+"fr": "Blanc",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Blan"
 },
 {
 "en": "Who cites it",
@@ -15423,6 +16144,15 @@
 "ht": "Kle Brave Search ou"
 },
 {
+"en": "Your browser",
+"fr": "Votre navigateur",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Navigatè ou"
+},
+{
 "en": "Your Clavis",
 "fr": "Votre Clavis",
 "where": [
@@ -15760,6 +16490,24 @@
 "ht": "Mo pa w sou nenpòt paj"
 },
 {
+"en": "Zoom in",
+"fr": "Agrandir",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Grosi"
+},
+{
+"en": "Zoom out",
+"fr": "Réduire",
+"where": [
+"tabs.js"
+],
+"kind": "line",
+"ht": "Rapetise"
+},
+{
 "en": "±3 days when Flexible",
 "fr": "±3 jours si Souple",
 "where": [
@@ -15767,6 +16515,15 @@
 ],
 "kind": "line",
 "ht": "±3 jou lè Fleksib"
+},
+{
+"en": "“",
+"fr": "« ",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "« "
 },
 {
 "en": "”",
@@ -15821,6 +16578,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "”?",
+"fr": " » ?",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": " »?"
 },
 {
 "en": "‹ Back",
@@ -15969,15 +16735,6 @@
 "kind": "panel"
 },
 {
-"en": "🕊️ Quiet screen",
-"fr": "🕊️ Écran calme",
-"where": [
-"support.js"
-],
-"kind": "table",
-"bare": true
-},
-{
 "en": "💭 A thought came in",
 "fr": "💭 Une pensée est arrivée",
 "where": [
@@ -16006,6 +16763,15 @@
 {
 "en": "🔔 Notifications and reminders",
 "fr": "🔔 Notifications et rappels",
+"where": [
+"support.js"
+],
+"kind": "table",
+"bare": true
+},
+{
+"en": "🕊️ Quiet screen",
+"fr": "🕊️ Écran calme",
 "where": [
 "support.js"
 ],
