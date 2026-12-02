@@ -3596,9 +3596,12 @@ def tabs_test(window, api, folder):
         note where the note is, each side button where it is, and the live page everywhere else (Clavis's parts cut out of its window)."""
         host = api._host
         n = host.native
-        # the page in one colour no part of Clavis wears (magenta), and a count of its frames: a page that runs counts on
-        tab_js(tid, "(function(){var s=document.createElement('style');s.id='__t_mag';s.textContent='html,body{background:#ff00ff!important}body *{visibility:hidden!important}';"
-                    "(document.head||document.documentElement).appendChild(s);window.__t_n=0;(function f(){window.__t_n++;requestAnimationFrame(f);})();return true;})()")
+        # the page in one colour no part of Clavis wears (magenta), and a count of its frames: a page that runs counts on. A layer over
+        # the whole page, not its own ground: a site keeps its own ground where its page sets it (example.com: html #eee, its words in a
+        # column 26em wide), so only a layer of the page's own makes every point of it magenta
+        tab_js(tid, "(function(){var d=document.createElement('div');d.id='__t_mag';d.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;"
+                    "z-index:2147483647;background:#ff00ff;pointer-events:none';document.documentElement.appendChild(d);"
+                    "window.__t_n=0;(function f(){window.__t_n++;requestAnimationFrame(f);})();return true;})()")
         js("(function(){var f=document.getElementById('fabs');if(f&&f.classList.contains('tucked')){var t=document.getElementById('fab-tuck');if(t)t.click();}})();0")
         js("(function(){try{var n=LV.schedae.create();setTimeout(function(){var c=document.querySelector('#sticky-pins .sticky-note');"
            "if(c){c.style.left='34%';c.style.top='38%';var b=c.querySelector('.sn-body');if(b){b.textContent='A note over the live page: Clavis 172.';}}},400);}catch(e){}})();0")
@@ -3612,6 +3615,23 @@ def tabs_test(window, api, folder):
         ok(isinstance(a, (int, float)) and isinstance(b, (int, float)) and b > a + 10,
            "build 172: the page keeps running under the note (its frames counted: %s, then %s)" % (a, b))
         if sys.platform == "win32" and n is not None:
+            def bounds(b=None):
+                """GitHub's screen (1024 by 768) is smaller than Clavis's window, which opens at a new place each time (a part off the
+                screen reads black, which says nothing): for these readings the window is set inside the screen's working area, and
+                given back its place and size after"""
+                def run():
+                    import System.Windows.Forms as WF
+                    f = n.form
+                    if b is None:
+                        wa = WF.Screen.FromControl(f).WorkingArea
+                        was = (int(f.Left), int(f.Top), int(f.Width), int(f.Height))
+                        f.SetBounds(wa.Left, wa.Top, min(int(f.Width), wa.Width), min(int(f.Height), wa.Height))
+                        return was
+                    f.SetBounds(b[0], b[1], b[2], b[3])
+                    return b
+                return n._sync(run)
+            was = bounds()
+            time.sleep(2.5)
             note = js("(function(){var c=document.querySelector('#sticky-pins .sticky-note');if(!c)return null;var r=c.getBoundingClientRect();"
                       "return [r.left+r.width/2,r.top+r.height/2];})()")
             keys = js("JSON.stringify([].map.call(document.querySelectorAll('#fabs .fab'),function(e){var r=e.getBoundingClientRect();"
@@ -3651,7 +3671,12 @@ def tabs_test(window, api, folder):
                 return n._sync(run)
 
             def page(c):
-                return bool(c) and c[0] >= 225 and c[1] <= 45 and c[2] >= 225
+                """the page's magenta (allowing for a look the page is given): red and blue high, green well below both"""
+                return bool(c) and c[0] >= 200 and c[2] >= 200 and c[0] - c[1] >= 90 and c[2] - c[1] >= 90
+
+            def drawn(c):
+                """something of Clavis's own drawn there: not the page's magenta, nor the black of nothing at all"""
+                return c is not None and not page(c) and sum(c) > 60
             box = js("(function(){var c=document.querySelector('#sticky-pins .sticky-note');if(!c)return null;var r=c.getBoundingClientRect();"
                      "return [r.left,r.top,r.width,r.height];})()")
 
@@ -3666,14 +3691,20 @@ def tabs_test(window, api, folder):
                     x, y = hole[0] + hole[2] * fx, hole[1] + hole[3] * fy
                     if clear_of(x, y) and seen(x, y):
                         spots.append((int(x), int(y), screen(x, y)))
-            on_note = screen(note[0], note[1]) if note else None
-            on_keys = [(k[0], screen(float(k[1]), float(k[2]))) for k in keys]
+            on_note = screen(note[0], note[1]) if note and seen(note[0], note[1]) else None
+            on_keys = [(k[0], screen(float(k[1]), float(k[2]))) for k in keys if seen(float(k[1]), float(k[2]))]
             ok(len(spots) >= 2 and all(page(c) for _, _, c in spots),
                "build 172: the screen shows the live page around the note (%s)" % ", ".join("at %d,%d %s" % sp for sp in spots))
-            ok(on_note is not None and not page(on_note), "build 172: and the note itself where the note is, over the live page (%s)" % (on_note,))
-            ok(len(on_keys) >= 5 and all(c is not None and not page(c) for _, c in on_keys),
-               "build 172: each side button shows over the live page (%s)" % ", ".join("%s %s" % (i, c) for i, c in on_keys))
-        shot("tabs-shot7")   # the note over the live page, on both computers (tabs-shot6 is build 155's)
+            ok(drawn(on_note), "build 172: and the note itself where the note is, over the live page (%s)" % (on_note,))
+            ok(len(on_keys) >= 5 and all(drawn(c) for _, c in on_keys),
+               "build 172: each side button shows over the live page (%s of %d on the screen: %s)" % (
+                   len(on_keys), len(keys), ", ".join("%s %s" % (i, c) for i, c in on_keys)))
+            shot("tabs-shot7")   # the note over the live page (tabs-shot6 is build 155's)
+            if was:
+                bounds(was)
+                time.sleep(1.5)
+        else:
+            shot("tabs-shot7")
         js("try{LV.schedae.list().slice().forEach(function(n){LV.schedae.remove(n.id,true);});}catch(e){}0")
         tab_js(tid, "(function(){var s=document.getElementById('__t_mag');if(s)s.remove();return true;})()")
         time.sleep(1.0)

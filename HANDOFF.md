@@ -1382,3 +1382,10 @@ THE FAMILY'S CONVENTIONS (keep them)
   lay below the foot of GitHub's screen, which is 1024 by 768, smaller than Clavis's window. The check now reads only points on the
   screen's working area (seen()), away from the note and the buttons, and wants two at least; its photograph is tabs-shot7 (tabs-shot6
   was already build 155's, so the first run kept none). Nothing changed for her: the test alone.
+  The second run: the PC again kept the page live and counting (164 then 241) and its photograph (tabs-shot7) shows the note over the
+  live page; two faults of the test showed. The window opened elsewhere, its side buttons off the screen, so they read black and passed
+  for drawn; and example.com keeps its own ground on html (#eee, "background:light-dark(#eee,#222)") with its words in a column 26em
+  wide, so the magenta set on html and body coloured that column alone (the grey on each side was the site's own, shown live). Now the
+  page is made magenta by a layer of its own over all of it (#__t_mag, fixed, the highest layer), the window is set inside the
+  screen's working area for the readings and given back its place and size after, a point off the screen is never read, and a reading
+  of black counts as nothing drawn.
