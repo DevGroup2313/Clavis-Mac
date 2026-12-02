@@ -59,6 +59,8 @@ X.isHome=isHome;
 X.framed=frame;
 X.isNew=isNew;
 X.floating=function(){return !!FEAT.float;};
+/* build 172: Windows cuts Clavis's parts out of the page's own window (FEAT.cut), so they stand over the live page as on the Mac */
+function over_live(){return !!(FEAT.float||FEAT.cut);}
 X.docked=function(){return document.body.classList.contains("cv-dock");};
 function upsert(t){var o=byId(t.id);if(!o){o={id:t.id,url:"",title:"",loading:false,back:false,fwd:false,err:"",pinned:false,icon:"",zoom:1};list.push(o);}
   /* build 155: a tab that goes to another site lets the last site's logo go (it wore it until the new one came) */
@@ -265,16 +267,16 @@ X.menu=function(id,x,y){var t=byId(id);if(!t)return;closeMenu();
   setTimeout(function(){document.addEventListener("pointerdown",menuOutside,true);document.addEventListener("keydown",menuKeys,true);var f=menuEl&&menuEl.querySelector("button:not([disabled])");if(f)f.focus();},0);};
 
 /* ---------- the frame: Clavis's page, the New tab, or a page's tab ---------- */
-function mode(){var f=frame(),n=isNew(),b=document.body,fl=!!FEAT.float;b.classList.toggle("cv-frame",f);b.classList.toggle("cv-newtab",n);
+function mode(){var f=frame(),n=isNew(),b=document.body,fl=!!FEAT.float,ct=!fl&&!!FEAT.cut;b.classList.toggle("cv-frame",f);b.classList.toggle("cv-newtab",n);
   b.classList.toggle("cv-site-on",f||n);b.classList.toggle("cv-favbar-on",(f||n)&&LV.S.favBar!==false);
   document.documentElement.classList.toggle("cv-tabs",ready);
   /* build 158, her words: "keep both the search engine look and the web browser look separate, I don't want to see tabs on top of the page near the
      header when I click to open the search engine": the strip stands only in the browser (a page's tab or the New tab); on Clavis's own pages a
      Web key in the bar brings the open pages back */
   document.documentElement.classList.toggle("cv-engine",ready&&!f&&!n);webKey();
-  b.classList.toggle("cv-float",f&&fl);document.documentElement.classList.toggle("cv-clear",f&&fl);
-  var pinned=!!document.querySelector("#sticky-pins .sticky-note");b.classList.toggle("cv-dock",f&&!fl&&pinned&&LV.S.tabDock!=="shut");
-  b.classList.toggle("cv-notes-away",f&&fl&&LV.S.tabDock==="shut");
+  b.classList.toggle("cv-float",f&&(fl||ct));b.classList.toggle("cv-cut",f&&ct);document.documentElement.classList.toggle("cv-clear",f&&fl);
+  var pinned=!!document.querySelector("#sticky-pins .sticky-note");b.classList.toggle("cv-dock",f&&!fl&&!ct&&pinned&&LV.S.tabDock!=="shut");
+  b.classList.toggle("cv-notes-away",f&&(fl||ct)&&LV.S.tabDock==="shut");
   if(n&&X.drawNew)X.drawNew();
   siteRow();favBar();if(f)watch();else{unwatch();if(lowered)setLowered(false);if(findbar)closeFind();}
   layout();}
@@ -326,8 +328,8 @@ function siteRow(){var bar=document.getElementById("bar");if(!bar)return;
   var z=Math.round((t.zoom||1)*100);R.zoom.hidden=z===100;R.zoom.textContent=z+" %";
   var p=t.loading&&t.progress>0&&t.progress<1?Math.round(t.progress*100):0;R.prog.style.width=p+"%";R.prog.hidden=!p;
   var n=document.querySelectorAll("#sticky-pins .sticky-note").length;R.dock.hidden=!n;R.dock.textContent=T("Notes","Notes","Nòt")+" · "+n;
-  R.dock.title=FEAT.float?W("floatTip"):W("dockTip");
-  R.dock.setAttribute("aria-pressed",LV.S.tabDock==="shut"?"false":"true");R.dock.setAttribute("aria-label",(FEAT.float?W("floatTip"):W("dock"))+" ("+n+")");}
+  R.dock.title=over_live()?W("floatTip"):W("dockTip");
+  R.dock.setAttribute("aria-pressed",LV.S.tabDock==="shut"?"false":"true");R.dock.setAttribute("aria-label",(over_live()?W("floatTip"):W("dock"))+" ("+n+")");}
 /* the ⋯ key: find, print, zoom, history, clearing */
 X.moreMenu=function(x,y){var t=cur();if(!t)return;closeMenu();
   var item=function(text,fn,off,kbd){var b=h("button.cv-tm-i",{type:"button",role:"menuitem"},[h("span",{text:text}),kbd?h("kbd",{text:kbd}):null]);if(off)b.disabled=true;b.addEventListener("click",function(){closeMenu();fn();});return b;};
@@ -355,7 +357,7 @@ function layout(){if(lay)return;lay=requestAnimationFrame(function(){lay=0;if(!r
   if(offer&&offer.isConnected)top=Math.round((parseFloat(offer.style.top)||top)+offer.offsetHeight);
   if(favbar&&favbar.isConnected&&!favbar.hidden&&document.body.classList.contains("cv-favbar-on")){favbar.style.top=top+"px";top+=favbar.offsetHeight;}
   if(findbar&&findbar.isConnected){findbar.style.top=top+"px";top+=findbar.offsetHeight;}
-  var right=FEAT.float?0:SIDE_W+(document.body.classList.contains("cv-dock")?DOCK_W:0);
+  var right=over_live()?0:SIDE_W+(document.body.classList.contains("cv-dock")?DOCK_W:0);
   hole.style.top=top+"px";hole.style.right=right+"px";document.documentElement.style.setProperty("--hole-top",top+"px");
   if(!frame()){lastSent="";return;}
   var r=hole.getBoundingClientRect(),rect={x:Math.round(r.left),y:Math.round(r.top),w:Math.max(0,Math.round(r.width)),h:Math.max(0,Math.round(r.height)),dpr:window.devicePixelRatio||1};
@@ -374,7 +376,7 @@ window.addEventListener("resize",layout);
    something to press (the side buttons, the notes, a menu, a sheet), and passes the pointer through to the page everywhere else. On
    Windows, a still picture of the page stands in while a sheet, a menu or a panel is open, as in build 147. */
 var ALLOW={"cv-boot":1,"bar":1,"main":1,"fabs":1,"sticky-pins":1,"cv-tip":1,"tabstrip":1,"tab-hole":1,"tab-offer":1,"tab-find":1,"lv-toast":1,"cv-newtab":1,"cv-favbar":1};
-function over(){if(!hole||FEAT.float)return false;var hr=hole.getBoundingClientRect();if(hr.width<4||hr.height<4)return false;
+function over(){if(!hole||over_live())return false;var hr=hole.getBoundingClientRect();if(hr.width<4||hr.height<4)return false;
   var kids=document.body.children;
   for(var i=0;i<kids.length;i++){var e=kids[i],tg=e.tagName;
     if(tg==="SCRIPT"||tg==="STYLE"||tg==="NOSCRIPT"||tg==="LINK"||tg==="TEMPLATE"||ALLOW[e.id]||(e.classList&&e.classList.contains("skip")))continue;
@@ -389,7 +391,7 @@ function hits(e,hr){if(!shown(e))return false;var r=e.getBoundingClientRect();re
 /* what Clavis has to press over the page, for the app: rectangles in the page's own pixels; modal when a veil covers it all */
 function solids(){var out=[],modal=false;if(!hole)return {rects:out,modal:false};var hr=hole.getBoundingClientRect(),vw=innerWidth,vh=innerHeight;
   function add(e){if(!hits(e,hr))return;var r=e.getBoundingClientRect();if(r.left<=hr.left+2&&r.top<=hr.top+2&&r.right>=hr.right-2&&r.bottom>=hr.bottom-2)modal=true;
-    out.push([Math.floor(r.left),Math.floor(r.top),Math.ceil(r.width),Math.ceil(r.height)]);}
+    out.push([Math.floor(r.left),Math.floor(r.top),Math.ceil(r.width),Math.ceil(r.height),corner(e,r)]);}
   /* build 155, her words (29 November 2026): "the side emoji buttons do not work AT ALL on the browser's websites. The buttons just appear on
      the page and basically do nothing when I click on them. Schedae's panel does not open and the sticky notes do not float over the page".
      The side column (.fabs) and its inner column (.fab-col) let the pointer through, and only the buttons themselves take it; the list
@@ -403,18 +405,26 @@ function solids(){var out=[],modal=false;if(!hole)return {rects:out,modal:false}
     if(ALLOW[e.id]||(e.classList&&e.classList.contains("skip")))continue;
     take(e,0);}
   if(modal)out=[[0,0,vw,vh]];return {rects:out.slice(0,64),modal:modal};}
+/* build 172: the radius of a part's corners, so Windows cuts a round button round (in the page's pixels; none for a square part). A small
+   key with no plate of its own (a side button is its emoji alone) is cut round about its emoji, since a window cannot be cut to an emoji's
+   outline: on Windows it shows on a round plate of Clavis's own ground, the live page all around it */
+function corner(e,r){try{var st=getComputedStyle(e),c=st.borderTopLeftRadius||"0",v=parseFloat(c)||0;if(/%/.test(c))v=Math.min(r.width,r.height)*v/100;
+  if(v<1&&r.width<=72&&r.height<=72&&/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor))v=Math.min(r.width,r.height)/2;
+  return Math.round(Math.max(0,Math.min(v,r.width/2,r.height/2)));}catch(x){return 0;}}
 var solidT=0,lastSolid="";
-function solidSoon(){if(!FEAT.float||!frame()||solidT)return;solidT=requestAnimationFrame(function(){solidT=0;if(!frame())return;var s=solids(),k=JSON.stringify(s);
-  if(k===lastSolid)return;lastSolid=k;call("tabs_solid",s);});}
+/* build 172: on Windows (FEAT.cut) only a sheet over it all (modal) still sets the page aside under its still picture; a note, a side
+   button, a menu or a panel is cut out of the page's window instead, and the page keeps running around it */
+function solidSoon(){if(!over_live()||!frame()||solidT)return;solidT=requestAnimationFrame(function(){solidT=0;if(!frame())return;var s=solids(),k=JSON.stringify(s);
+  if(k!==lastSolid){lastSolid=k;call("tabs_solid",s);}if(!FEAT.float)setLowered(!!s.modal);});}
 X.solids=solids;
 var mo=null,pend=0,later=0,tick=0;
-function check(){if(FEAT.float){solidSoon();clearTimeout(later);later=setTimeout(solidSoon,260);return;}
+function check(){if(over_live()){solidSoon();clearTimeout(later);later=setTimeout(solidSoon,260);return;}
   if(!pend)pend=requestAnimationFrame(function(){pend=0;if(frame())setLowered(over());});
   /* and again once a fade has run its course, since a fade changes nothing a watcher sees */
   clearTimeout(later);later=setTimeout(function(){if(frame())setLowered(over());later=setTimeout(function(){if(frame())setLowered(over());},450);},260);}
 function watch(){if(mo)return;mo=new MutationObserver(check);mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","style","hidden","open","aria-hidden"]});check();
-  tick=setInterval(function(){if(FEAT.float)solidSoon();else if(lowered&&frame())setLowered(over());},700);lastSolid="";}
-function unwatch(){if(mo){mo.disconnect();mo=null;}clearInterval(tick);clearTimeout(later);if(FEAT.float&&lastSolid!=="")call("tabs_solid",{rects:[],modal:false});lastSolid="";}
+  tick=setInterval(function(){if(over_live())solidSoon();else if(lowered&&frame())setLowered(over());},700);lastSolid="";}
+function unwatch(){if(mo){mo.disconnect();mo=null;}clearInterval(tick);clearTimeout(later);if(over_live()&&lastSolid!=="")call("tabs_solid",{rects:[],modal:false});lastSolid="";}
 function setLowered(on){if(on===lowered)return;lowered=on;if(!hole)return;
   if(on){hole.classList.add("lowered");msg.textContent="";var t=cur();if(t){msg.appendChild(h("b",{text:label(t)}));msg.appendChild(h("span",{text:W("resting")}));}call("tabs_lower",true);}
   else{call("tabs_lower",false).then(function(){setTimeout(function(){if(!lowered){hole.classList.remove("lowered");snap.removeAttribute("src");}},80);});}}
@@ -653,7 +663,7 @@ function hello(){if(ready)return;var a=api();if(!a||typeof a.tabs_hello!=="funct
   call("tabs_hello").then(function(s){if(!s||!s.ok||ready)return;ready=true;X.platform=s.platform||"";X.win=s.win||1;X.title0=document.title;FEAT=s.features||{};
     /* build 165: a private window: nothing searched or visited in it is kept, and it says so */
     X.privateWin=!!s.private;if(X.privateWin){LV.privateSession=true;document.documentElement.setAttribute("data-private","1");document.documentElement.setAttribute("data-private-win","1");try{if(UI.net)UI.net();}catch(e){}}
-    document.documentElement.classList.toggle("cv-floatable",!!FEAT.float);sync(s);X.theme();
+    document.documentElement.classList.toggle("cv-floatable",over_live());sync(s);X.theme();
     /* a fresh start brings the pinned tabs back; a page reloaded keeps the tabs the app still holds */
     ((s.tabs||[]).length?Promise.resolve():restore()).then(function(){restored=true;keepSoon();if(s.open)X.open(s.open,{offer:false});});LV.emit("tabsready");});}
 window.addEventListener("pywebviewready",hello);

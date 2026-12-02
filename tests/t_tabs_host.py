@@ -79,6 +79,17 @@ ok(any(e.get("t") == "snap" and e.get("id") == a and e["src"].startswith("data:i
 n.calls.clear(); host.lower(False); ok(("show", a, False) in n.calls and not host.lowered, "the live page comes back")
 host.show(a); host.lower(True); host.show(0); n.calls.clear(); host.show(a); ok(("show", a, True) in n.calls, "while lowered, a tab chosen stays set aside")
 host.lower(False)
+# build 172: Clavis's parts over the live page, each with its corners' radius; a platform that cuts them out of the page's view is asked to
+n.cut = lambda: n.calls.append(("cut",))
+n.calls.clear(); host.set_solid({"rects": [[100, 120, 48, 48, 24], [300, 300, 200, 150]], "modal": False})
+ok(host.solid["rects"] == [(100.0, 120.0, 48.0, 48.0, 24.0), (300.0, 300.0, 200.0, 150.0, 0.0)] and not host.solid["modal"] and ("cut",) in n.calls,
+   "build 172: each part kept with its corners' radius (none given: square), and the platform asked to cut them out of the page's view")
+host.layout({"x": 0, "y": 98, "w": 1180, "h": 742, "dpr": 1})
+ok(host.passes(50, 500) and not host.passes(120, 140) and not host.passes(350, 350) and not host.passes(50, 20),
+   "build 172: the pointer passes to the page beside them, never on them nor above the page")
+host.set_solid({"rects": [[0, 0, 1180, 840]], "modal": True}); ok(host.solid["modal"] and not host.passes(50, 500), "a sheet over it all takes every press")
+host.set_solid({"rects": [["x", 1, 2, 3]]}); ok(host.solid["rects"] == [], "a part not given as numbers is no part")
+host.set_solid({"rects": [], "modal": False}); del n.cut
 
 print("4. what a tab tells, and its keys")
 w.js.clear(); w.titles.clear()

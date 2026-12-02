@@ -8984,6 +8984,15 @@
 "ht": "sou aparèy sa a"
 },
 {
+"en": "On Windows, the side buttons and your notes now float over the website, with no column of their own, and the website keeps running under them. Only a sheet over the whole window, such as Display, still shows a picture of the site while it is open.",
+"fr": "Sous Windows, les boutons latéraux et vos notes flottent maintenant sur le site, sans colonne à part, et le site continue de fonctionner dessous. Seul un panneau qui couvre toute la fenêtre, comme Affichage, montre encore une image du site pendant qu’il est ouvert.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Sou Windows, bouton bò kote yo ak nòt ou yo flote sou sit la kounye a, san yon kolòn pou yo, epi sit la kontinye mache anba yo. Se sèlman yon fèy ki kouvri tout fenèt la, tankou Afichaj, ki toujou montre yon foto sit la pandan l louvri."
+},
+{
 "en": "On your desk",
 "fr": "Sur votre bureau",
 "where": [

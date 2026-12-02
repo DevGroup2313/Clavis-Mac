@@ -226,6 +226,9 @@ UI.history=function(m,p,g){var v=h("div.view");m.appendChild(v);document.title=T
    folded away until asked for. */
 /* build 167, her words (as for every app of hers): "What's new": the latest builds, newest first, folded in About */
 var NEWS=[
+  ["172",T("On Windows, the side buttons and your notes now float over the website, with no column of their own, and the website keeps running under them. Only a sheet over the whole window, such as Display, still shows a picture of the site while it is open.",
+    "Sous Windows, les boutons latéraux et vos notes flottent maintenant sur le site, sans colonne à part, et le site continue de fonctionner dessous. Seul un panneau qui couvre toute la fenêtre, comme Affichage, montre encore une image du site pendant qu’il est ouvert.",
+    "Sou Windows, bouton bò kote yo ak nòt ou yo flote sou sit la kounye a, san yon kolòn pou yo, epi sit la kontinye mache anba yo. Se sèlman yon fèy ki kouvri tout fenèt la, tankou Afichaj, ki toujou montre yon foto sit la pandan l louvri.")],
   ["171",T("The date is written in Latin in the family's one spelling, with V for U, as in all the family's apps: II · DECEMBRIS · MMXXVI, and IANVARII, IVNII, IVLII and AVGVSTI.",
     "La date est écrite en latin dans l’orthographe unique de la famille, avec V pour U, comme dans toutes les applications de la famille : II · DECEMBRIS · MMXXVI, et IANVARII, IVNII, IVLII et AVGVSTI.",
     "Dat la ekri an laten ak menm òtograf ak tout aplikasyon fanmi an, ak V olye U : II · DECEMBRIS · MMXXVI, ak IANVARII, IVNII, IVLII ak AVGVSTI.")],

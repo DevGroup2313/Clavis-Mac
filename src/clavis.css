@@ -3429,10 +3429,11 @@ html[data-motion="still"] .nt-grid.editing .nt-tile{animation:none}
 .trail .hist-page .hist-fav{display:inline-flex}.trail .hist-page .tab-fav{width:16px;height:16px;object-fit:contain;border-radius:3px}
 .trail .hist-page .tab-ic{width:16px;height:16px;border-radius:5px;font-size:.6rem;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
 .trail .hist-page small{color:var(--ink-3);font-size:.76rem}
-/* on the Mac, Clavis clear over the page: the side buttons stand on the page, the notes float over it wherever she puts them */
+/* on the Mac, Clavis clear over the page: the side buttons stand on the page, the notes float over it wherever she puts them.
+   build 172: on Windows too (cv-cut: each part of Clavis cut out of the page's own window), with the still picture kept for a sheet */
 html.cv-clear,html.cv-clear body{background:transparent!important}
 body.cv-float #tab-hole{background:transparent!important;right:0}
-body.cv-float #tab-snap,body.cv-float #tab-msg{display:none!important}
+body.cv-float:not(.cv-cut) #tab-snap,body.cv-float:not(.cv-cut) #tab-msg{display:none!important}
 body.cv-float #tab-offer{right:0}
 body.cv-frame.cv-float #sticky-pins{display:block}
 body.cv-frame.cv-float.cv-notes-away #sticky-pins{display:none}

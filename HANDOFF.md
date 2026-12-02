@@ -1355,3 +1355,25 @@ THE FAMILY'S CONVENTIONS (keep them)
   V spelling". What's new carries the line in English, French and Kreyol. The website's copy was not written (its repository was not in
   the session); tools/make_apps.py writes it at the next build made where it is.
   Tests: t_smoke 191/191, t_browser160 16/16.
+- Build 172 (2 December): the family's browser keeps every site live under the app's own parts, on Windows as on the Mac. Her words:
+  "the sticky notes do float on top of the website pages but they still everything going on on the website and disrupts the website
+  from running, please fix this issue on on all of my apps web browsers so that this does not happen again ... fix the issue at the root
+  ... and make sure that it does not get added to the upcoming Lakay app web browser"; and "I want the side buttons to actually float on
+  top of the webpages". THE ROOT: a site's web view on Windows is a window laid over the app's page, and a window cannot be clear where
+  the app's page should show. So whenever a note, a menu or a panel came over a site, the page set the site aside under a still picture
+  (tabs_lower), and a site set aside stops (no video, no typing, nothing moving); the side buttons kept a column (SIDE_W) and the notes
+  a dock (DOCK_W) so that they would not be covered. THE FIX (platforms/desktop/app.py, _WinTabs.cut): the page tells the app where each
+  of its parts stands (tabs_solid, each part with its corners' radius), and Windows cuts those parts out of the site's own window (its
+  window region, SetWindowRgn): the app's page shows through the cut and takes the pointer there, and the site around it stays live.
+  features.cut tells the page (src/tabs.js: over_live), which then treats Windows as the Mac (cv-float, plus cv-cut): no column, no
+  dock, the notes floating over the site. Only a sheet over all of it (modal) still sets the site aside under its picture. A side button
+  has no plate of its own (its emoji alone), and a window cannot be cut to an emoji's outline: on Windows each is cut round about its emoji
+  and shows on a round plate of Clavis's ground; on the Mac it floats with no plate at all.
+  THE RULE FOR EVERY BROWSER OF THE FAMILY (Ingenium, Phaistos, Clavis, and Lakay's when it comes): nothing of the app's own (a note, a
+  side key, a menu, a panel) may ever set a site aside or stop it. A browser page tells the host where its parts stand (tabs_solid) and
+  lowers the site only for a sheet over all of it. Ingenium's and Phaistos's browser carries this host whole (Ingenium's
+  source/build/desktop/make_ing_tabs.py writes ing_tabs.py from "Mac project/clavis_app.py"); Lakay's must be made the same way, never from
+  an older copy. GitHub's PC checks it on the real app (CLAVIS_TEST_TABS, build172_checks: the page keeps counting its frames under a
+  note; the screen shows the note and each side button over the live page), and tests/t_browser172.js checks the page's half.
+  Tests: t_browser172 17/17, t_tabs_host 37/37, t_smoke 191/191, t_browser148 60/60, t_tabs 48/48, t_browser155 23/23, t_browser160 16/16,
+  t_schedae 25/25; GitHub's Mac and PC run build172_checks in the build.

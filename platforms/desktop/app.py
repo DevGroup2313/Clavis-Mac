@@ -1454,18 +1454,22 @@ class TabHost:
         return None
 
     def set_solid(self, o):
-        """Where Clavis has something to press over the page: the side buttons, the notes, a menu, a sheet (modal: all of it)."""
+        """Where Clavis has something to press over the page: the side buttons, the notes, a menu, a sheet (modal: all of it). Build 172:
+        each part may give the radius of its corners as a fifth number, so Windows cuts a round button round."""
         rects = []
         try:
             for r in (o or {}).get("rects") or []:
-                x, y, w, h = [float(v) for v in list(r)[:4]]
+                v = [float(n) for n in list(r)[:5]]
+                x, y, w, h = v[:4]
                 if w > 0 and h > 0:
-                    rects.append((x, y, w, h))
+                    rects.append((x, y, w, h, max(0.0, v[4]) if len(v) > 4 else 0.0))
         except Exception:
             rects = []
         self.solid = {"rects": rects[:64], "modal": bool((o or {}).get("modal"))}
         if self.solid["modal"] and self.native and hasattr(self.native, "focus_page"):
             self.native.focus_page()
+        if self.native and hasattr(self.native, "cut"):
+            self.native.cut()          # build 172: Windows cuts them out of the page's view, so they stand over the live page
         return True
 
     def passes(self, x, y):
@@ -1476,7 +1480,8 @@ class TabHost:
         hx, hy, hw, hh = self.rect[:4]
         if not (hx <= x < hx + hw and hy <= y < hy + hh):
             return False
-        for (rx, ry, rw, rh) in self.solid.get("rects") or ():
+        for q in self.solid.get("rects") or ():
+            rx, ry, rw, rh = q[:4]
             if rx <= x < rx + rw and ry <= y < ry + rh:
                 return False
         return True
@@ -2679,10 +2684,74 @@ class _WinTabs:
         self.dark_ids = {}      # build 148: each tab's night script, so it can be taken back
         self.profiled = None    # build 148: whether the tabs keep their data in a profile of their own
         self.private_ok = False  # build 165: whether this WebView2 can open a tab InPrivate
+        self.cuts = {}          # build 172: per tab, the parts of Clavis cut out of its view (as last given to Windows)
+        self.rgn = None         # build 172: Windows's own region calls (gdi32, user32), made once
 
     def features(self):
-        return {"icons": True, "dark": True, "find": True, "print": True, "zoom": True, "clear": True, "float": False, "downloads": True,
-                "private": bool(self.private_ok), "trackers": "strict"}
+        # build 172: "cut": the parts of Clavis over the page are cut out of the page's view (cut), so they stand over the live page
+        return {"icons": True, "dark": True, "find": True, "print": True, "zoom": True, "clear": True, "float": False, "cut": True,
+                "downloads": True, "private": bool(self.private_ok), "trackers": "strict"}
+
+    # ---- build 172: Clavis over the live page on Windows. Her words (2 December 2026): "the sticky notes do float on top of the website
+    # pages but they still everything going on on the website and disrupts the website from running, please fix this issue on all of
+    # my apps web browsers"; and of the side buttons: "I want the side buttons to actually float on top of the webpages". A page's
+    # WebView2 is a window of its own laid over Clavis's page, and a window cannot be clear where Clavis's page should show (the Mac's
+    # web views can: _mac_clear_page). Until now the page was set aside under a still picture whenever a note, a menu or a panel came
+    # over it (the page stopped: no video, no typing, nothing moving), and the side buttons kept a column of their own. Now each part
+    # of Clavis over the page is cut out of the page's window (its window region, SetWindowRgn): Clavis's own page shows through the
+    # cut, takes the pointer there, and the page around it stays live. Only a sheet over all of it (modal) still sets the page aside.
+    def cut(self):
+        self.on_ui(self._cut)
+
+    def _regions(self):
+        if self.rgn is None:
+            import ctypes
+            from ctypes import wintypes as w
+            g, u = ctypes.WinDLL("gdi32"), ctypes.WinDLL("user32")   # private handles: the app's other calls keep their own types
+            g.CreateRectRgn.restype, g.CreateRectRgn.argtypes = w.HRGN, [ctypes.c_int] * 4
+            g.CreateRoundRectRgn.restype, g.CreateRoundRectRgn.argtypes = w.HRGN, [ctypes.c_int] * 6
+            g.CombineRgn.restype, g.CombineRgn.argtypes = ctypes.c_int, [w.HRGN, w.HRGN, w.HRGN, ctypes.c_int]
+            g.DeleteObject.restype, g.DeleteObject.argtypes = w.BOOL, [w.HGDIOBJ]
+            u.SetWindowRgn.restype, u.SetWindowRgn.argtypes = ctypes.c_int, [w.HWND, w.HRGN, w.BOOL]
+            self.rgn = (g, u)
+        return self.rgn
+
+    def _cut(self):
+        import math
+        sol = self.host.solid or {}
+        k = float((self.host.rect or (0, 0, 0, 0, 1.0))[4] or 1.0)
+        for i, (wv, d) in list(self.host.views.items()):
+            try:
+                if sol.get("modal") and i == self.host.active and self.full != i:
+                    continue                               # a sheet over it all: the still picture stands in (lower)
+                b = wv.Bounds
+                parts = []
+                if i == self.host.active and self.full != i:
+                    for q in sol.get("rects") or ():
+                        x, y = int(math.floor(q[0] * k)) - b.X, int(math.floor(q[1] * k)) - b.Y
+                        cw, ch = int(math.ceil(q[2] * k)), int(math.ceil(q[3] * k))
+                        if cw <= 0 or ch <= 0 or x >= b.Width or y >= b.Height or x + cw <= 0 or y + ch <= 0:
+                            continue
+                        r = int(round(min(float(q[4]) * k if len(q) > 4 else 0.0, cw / 2.0, ch / 2.0)))
+                        parts.append((x, y, cw, ch, r))
+                key = (b.Width, b.Height, tuple(parts))
+                if self.cuts.get(i) == key:
+                    continue
+                g, u = self._regions()
+                hwnd = int(wv.Handle.ToInt64())
+                if not parts:
+                    u.SetWindowRgn(hwnd, None, True)         # the whole view again
+                else:
+                    whole = g.CreateRectRgn(0, 0, b.Width, b.Height)
+                    for (x, y, cw, ch, r) in parts:
+                        hole = g.CreateRoundRectRgn(x, y, x + cw, y + ch, 2 * r, 2 * r) if r >= 2 else g.CreateRectRgn(x, y, x + cw, y + ch)
+                        g.CombineRgn(whole, whole, hole, 4)    # RGN_DIFF
+                        g.DeleteObject(hole)
+                    if not u.SetWindowRgn(hwnd, whole, True):  # Windows keeps the region it is given; only a refused one is ours to free
+                        g.DeleteObject(whole)
+                self.cuts[i] = key
+            except Exception:
+                _tab_note("a part of Clavis over the page could not be cut out of its view", True)
 
     def on_ui(self, fn):
         from System import Action
@@ -2939,6 +3008,7 @@ class _WinTabs:
             else:
                 self.full = None
                 wv.Bounds = self.px()
+            self._cut()                 # build 172: no cut while a page is full screen; back once it is not
         except Exception:
             _tab_note("a page's full screen", True)
 
@@ -2955,6 +3025,7 @@ class _WinTabs:
     def destroy(self, tid):
         def put_away():
             v = self.host.views.pop(tid, None)
+            self.cuts.pop(tid, None)
             if not v:
                 return
             try:
@@ -2980,6 +3051,7 @@ class _WinTabs:
                     self.page.Focus()
                 except Exception:
                     pass
+            self._cut()                 # build 172: the parts of Clavis over the page, cut out of the view shown
         self.on_ui(run)
 
     def place(self, r):
@@ -2988,6 +3060,7 @@ class _WinTabs:
             for i, (wv, d) in self.host.views.items():
                 if self.full != i:
                     wv.Bounds = b
+            self._cut()                 # build 172: the cuts follow the view
         self.on_ui(run)
 
     def go(self, tid, what):
@@ -3516,6 +3589,70 @@ def tabs_test(window, api, folder):
             time.sleep(1.0)
         ico_checks()
 
+    def build172_checks(tid):
+        """build 172, her words (2 December 2026): "the sticky notes do float on top of the website pages but they still everything going on
+        on the website and disrupts the website from running"; "I want the side buttons to actually float on top of the webpages". A note
+        over the live page: the page keeps running under it and around it, and its view is never set aside; on Windows the screen shows the
+        note where the note is, each side button where it is, and the live page everywhere else (Clavis's parts cut out of its window)."""
+        host = api._host
+        n = host.native
+        # the page in one colour no part of Clavis wears (magenta), and a count of its frames: a page that runs counts on
+        tab_js(tid, "(function(){var s=document.createElement('style');s.id='__t_mag';s.textContent='html,body{background:#ff00ff!important}body *{visibility:hidden!important}';"
+                    "(document.head||document.documentElement).appendChild(s);window.__t_n=0;(function f(){window.__t_n++;requestAnimationFrame(f);})();return true;})()")
+        js("(function(){var f=document.getElementById('fabs');if(f&&f.classList.contains('tucked')){var t=document.getElementById('fab-tuck');if(t)t.click();}})();0")
+        js("(function(){try{var n=LV.schedae.create();setTimeout(function(){var c=document.querySelector('#sticky-pins .sticky-note');"
+           "if(c){c.style.left='34%';c.style.top='38%';var b=c.querySelector('.sn-body');if(b){b.textContent='A note over the live page: Clavis 172.';}}},400);}catch(e){}})();0")
+        time.sleep(2.5)
+        got = native_of(tid)
+        ok(js("LV.tabs.lowered()") is False and not host.lowered and got is not None and got[4],
+           "build 172: with a note over it, the page's view stays live, never set aside under a still picture (%s)" % (got,))
+        a = tab_js(tid, "window.__t_n")
+        time.sleep(1.2)
+        b = tab_js(tid, "window.__t_n")
+        ok(isinstance(a, (int, float)) and isinstance(b, (int, float)) and b > a + 10,
+           "build 172: the page keeps running under the note (its frames counted: %s, then %s)" % (a, b))
+        if sys.platform == "win32" and n is not None:
+            note = js("(function(){var c=document.querySelector('#sticky-pins .sticky-note');if(!c)return null;var r=c.getBoundingClientRect();"
+                      "return [r.left+r.width/2,r.top+r.height/2];})()")
+            keys = js("JSON.stringify([].map.call(document.querySelectorAll('#fabs .fab'),function(e){var r=e.getBoundingClientRect();"
+                      "return [e.id,r.left+r.width/2,r.top+r.height/2,r.width];}).filter(function(k){return k[3]>0;}))")
+            try:
+                keys = _json.loads(keys) if isinstance(keys, str) else []
+            except Exception:
+                keys = []
+            hole = js("(function(){var h=document.getElementById('tab-hole');if(!h)return null;var r=h.getBoundingClientRect();return [r.left,r.top,r.width,r.height];})()")
+
+            def screen(x, y):
+                """the colour the screen itself shows at a point of Clavis's page (in its CSS pixels)"""
+                def run():
+                    import System.Drawing as D
+                    k = float(host.rect[4]) if host.rect else 1.0
+                    pt = n.form.PointToScreen(D.Point(int(round(x * k)), int(round(y * k))))
+                    bmp = D.Bitmap(1, 1)
+                    g = D.Graphics.FromImage(bmp)
+                    try:
+                        g.CopyFromScreen(pt.X, pt.Y, 0, 0, D.Size(1, 1))
+                        c = bmp.GetPixel(0, 0)
+                        return (int(c.R), int(c.G), int(c.B))
+                    finally:
+                        g.Dispose()
+                        bmp.Dispose()
+                return n._sync(run)
+
+            def page(c):
+                return bool(c) and c[0] >= 225 and c[1] <= 45 and c[2] >= 225
+            site = screen(hole[0] + 30, hole[1] + hole[3] - 30) if hole else None   # low on the page's left: nothing of Clavis's there
+            on_note = screen(note[0], note[1]) if note else None
+            on_keys = [(k[0], screen(float(k[1]), float(k[2]))) for k in keys]
+            ok(page(site), "build 172: the screen shows the live page around the note (%s)" % (site,))
+            ok(on_note is not None and not page(on_note), "build 172: and the note itself where the note is, over the live page (%s)" % (on_note,))
+            ok(len(on_keys) >= 5 and all(c is not None and not page(c) for _, c in on_keys),
+               "build 172: each side button shows over the live page (%s)" % ", ".join("%s %s" % (i, c) for i, c in on_keys))
+            shot("tabs-shot6")
+        js("try{LV.schedae.list().slice().forEach(function(n){LV.schedae.remove(n.id,true);});}catch(e){}0")
+        tab_js(tid, "(function(){var s=document.getElementById('__t_mag');if(s)s.remove();return true;})()")
+        time.sleep(1.0)
+
     def ico_checks():
         """build 151: a site whose logo is an .ico (her Carpe Diem demo's: seven PNGs in one file) shows it in its tab"""
         import base64
@@ -3617,11 +3754,15 @@ def tabs_test(window, api, folder):
         ok(js("!!document.querySelector('.cv-site .cv-addr')&&document.querySelector('.cv-site .cv-addr').value.indexOf('example.com')>=0") is True,
            "the bar keeps Clavis's keys and shows the page's address")
         mac_clear = sys.platform == "darwin" and bool(getattr(api._host.native, "floating", False))
+        win_cut = sys.platform == "win32" and bool((api._host.native.features() if api._host.native else {}).get("cut"))
         if sys.platform == "darwin":
             ok(mac_clear, "build 148: Clavis's page is clear over the tab (the side buttons and notes stand on the page)")
+        if sys.platform == "win32":
+            ok(win_cut, "build 172: Windows cuts Clavis's parts out of the page's view, so they stand over the live page")
+        if mac_clear or win_cut:
             ok(js("(function(){var f=document.getElementById('fabs'),h=document.getElementById('tab-hole');if(!f||!h)return false;"
                   "var a=f.getBoundingClientRect(),b=h.getBoundingClientRect();return a.right<=b.right+1&&a.left>b.left&&a.width>0;})()") is True,
-               "build 148: the side buttons stand on the page itself, at its right")
+               "build 148 (172 on Windows): the side buttons stand on the page itself, at its right (no column of their own)")
         else:
             ok(js("(function(){var f=document.getElementById('fabs'),h=document.getElementById('tab-hole');if(!f||!h)return false;"
                   "var a=f.getBoundingClientRect(),b=h.getBoundingClientRect();return a.left>=b.right-1&&a.width>0;})()") is True,
@@ -3636,6 +3777,7 @@ def tabs_test(window, api, folder):
         except Exception:
             pass
         build148_checks(tid)
+        build172_checks(tid)
         js("LV.ui.settings();0")
         if mac_clear:
             time.sleep(1.5)
