@@ -3639,16 +3639,41 @@ def tabs_test(window, api, folder):
                         bmp.Dispose()
                 return n._sync(run)
 
+            def seen(x, y):
+                """whether a point of Clavis's page is on the screen at all: GitHub's screen (1024 by 768) is smaller than the window,
+                and its foot lies under the task bar; off the screen the screen shows black, which says nothing of the page"""
+                def run():
+                    import System.Drawing as D
+                    import System.Windows.Forms as WF
+                    k = float(host.rect[4]) if host.rect else 1.0
+                    pt = n.form.PointToScreen(D.Point(int(round(x * k)), int(round(y * k))))
+                    return bool(WF.Screen.FromPoint(pt).WorkingArea.Contains(pt))
+                return n._sync(run)
+
             def page(c):
                 return bool(c) and c[0] >= 225 and c[1] <= 45 and c[2] >= 225
-            site = screen(hole[0] + 30, hole[1] + hole[3] - 30) if hole else None   # low on the page's left: nothing of Clavis's there
+            box = js("(function(){var c=document.querySelector('#sticky-pins .sticky-note');if(!c)return null;var r=c.getBoundingClientRect();"
+                     "return [r.left,r.top,r.width,r.height];})()")
+
+            def clear_of(x, y):
+                """nothing of Clavis's own there: not the note, nor a side button (with room for their edges)"""
+                if box and box[0] - 16 <= x <= box[0] + box[2] + 16 and box[1] - 16 <= y <= box[1] + box[3] + 16:
+                    return False
+                return all(abs(x - float(k[1])) > float(k[3]) / 2 + 16 or abs(y - float(k[2])) > float(k[3]) / 2 + 16 for k in keys)
+            spots = []
+            if hole:
+                for fx, fy in ((0.03, 0.08), (0.03, 0.5), (0.5, 0.08), (0.7, 0.85), (0.03, 0.92)):
+                    x, y = hole[0] + hole[2] * fx, hole[1] + hole[3] * fy
+                    if clear_of(x, y) and seen(x, y):
+                        spots.append((int(x), int(y), screen(x, y)))
             on_note = screen(note[0], note[1]) if note else None
             on_keys = [(k[0], screen(float(k[1]), float(k[2]))) for k in keys]
-            ok(page(site), "build 172: the screen shows the live page around the note (%s)" % (site,))
+            ok(len(spots) >= 2 and all(page(c) for _, _, c in spots),
+               "build 172: the screen shows the live page around the note (%s)" % ", ".join("at %d,%d %s" % sp for sp in spots))
             ok(on_note is not None and not page(on_note), "build 172: and the note itself where the note is, over the live page (%s)" % (on_note,))
             ok(len(on_keys) >= 5 and all(c is not None and not page(c) for _, c in on_keys),
                "build 172: each side button shows over the live page (%s)" % ", ".join("%s %s" % (i, c) for i, c in on_keys))
-            shot("tabs-shot6")
+        shot("tabs-shot7")   # the note over the live page, on both computers (tabs-shot6 is build 155's)
         js("try{LV.schedae.list().slice().forEach(function(n){LV.schedae.remove(n.id,true);});}catch(e){}0")
         tab_js(tid, "(function(){var s=document.getElementById('__t_mag');if(s)s.remove();return true;})()")
         time.sleep(1.0)

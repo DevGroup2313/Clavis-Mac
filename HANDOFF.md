@@ -1377,3 +1377,8 @@ THE FAMILY'S CONVENTIONS (keep them)
   note; the screen shows the note and each side button over the live page), and tests/t_browser172.js checks the page's half.
   Tests: t_browser172 17/17, t_tabs_host 37/37, t_smoke 191/191, t_browser148 60/60, t_tabs 48/48, t_browser155 23/23, t_browser160 16/16,
   t_schedae 25/25; GitHub's Mac and PC run build172_checks in the build.
+  The first run: the Mac passed 42/42 (a note over the live page, which kept counting its frames, 160 then 237). The PC passed 39/40: the
+  page stayed live and kept counting, and the screen showed the note and all six side buttons over it; the one point that failed (black)
+  lay below the foot of GitHub's screen, which is 1024 by 768, smaller than Clavis's window. The check now reads only points on the
+  screen's working area (seen()), away from the note and the buttons, and wants two at least; its photograph is tabs-shot7 (tabs-shot6
+  was already build 155's, so the first run kept none). Nothing changed for her: the test alone.
