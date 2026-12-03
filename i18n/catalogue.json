@@ -2209,6 +2209,15 @@
 "ht": "Navige"
 },
 {
+"en": "Browse in your own tabs",
+"fr": "Naviguer dans vos onglets",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Navige nan pwòp onglè ou"
+},
+{
 "en": "Browse searches the whole web ten results at a time, as Google and DuckDuckGo do, with Brave Search (an independent index of billions of pages, with your own key from Brave) and your own SearXNG (on your Mac mini, it asks Google, Bing, DuckDuckGo and others for you), one or both. The key stays in Clavis’s settings, sealed when Clavis is protected; in the Mac and Windows apps Clavis asks them itself, since neither answers a page directly. SearXNG must have its JSON form turned on.",
 "fr": "Naviguer cherche dans tout le web dix résultats à la fois, comme Google et DuckDuckGo, avec Brave Search (un index indépendant de milliards de pages, avec votre propre clé de Brave) et votre propre SearXNG (sur votre Mac mini, il interroge Google, Bing, DuckDuckGo et d’autres pour vous), l’un ou les deux. La clé reste dans les réglages de Clavis, scellée quand Clavis est protégé ; dans les apps pour Mac et Windows, Clavis les interroge lui-même, car aucun ne répond directement à une page. Le format JSON de SearXNG doit être activé.",
 "where": [
@@ -2648,6 +2657,15 @@
 "ht": "Ti son"
 },
 {
+"en": "Choose",
+"fr": "Choisir",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Chwazi"
+},
+{
 "en": "Choose a topic…",
 "fr": "Choisir un sujet…",
 "where": [
@@ -2691,6 +2709,15 @@
 ],
 "kind": "line",
 "ht": "Chwazi kote w ap pati."
+},
+{
+"en": "Choose: ",
+"fr": "Choisir : ",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Chwazi: "
 },
 {
 "en": "Chose a look: ",
@@ -3550,6 +3577,7 @@
 "en": "Copied",
 "fr": "Copié",
 "where": [
+"edit.js",
 "studio.js"
 ],
 "kind": "line",
@@ -4086,15 +4114,16 @@
 },
 {
 "en": "Done",
-"fr": "Fait",
+"fr": "Terminé",
 "where": [
+"ui.js",
 "ui2.js",
 "studio.js",
 "shared panels"
 ],
 "kind": "line",
-"bare": true,
-"ht": "Fini"
+"ht": "Fini",
+"bare": true
 },
 {
 "en": "done",
@@ -4589,6 +4618,15 @@
 ],
 "kind": "line",
 "ht": "Chak chanjman, jou apre jou, chak ak Anile li. Anyen pa pèdi isit la."
+},
+{
+"en": "Every page opens in a tab of Clavis, your notes and side buttons beside you, and nothing of yours is handed to the site.",
+"fr": "Chaque page s’ouvre dans un onglet de Clavis, vos notes et vos boutons latéraux à vos côtés, et rien de vous n’est donné au site.",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Chak paj louvri nan yon onglè Clavis, nòt ou ak bouton akote ou yo kote w, epi yo pa bay sit la anyen ki pou ou."
 },
 {
 "en": "Every result is labelled",
@@ -5286,7 +5324,6 @@
 "en": "Fontes",
 "fr": "Fontes",
 "where": [
-"ui.js",
 "studio.js"
 ],
 "kind": "line",
@@ -5300,6 +5337,15 @@
 ],
 "kind": "line",
 "ht": "Fontes gen li deja."
+},
+{
+"en": "Fontes stands with the apps in the Menu, in its own jewelled stone beside Scriba; the Clavis group reads Guided tour, What's new, Author Studio, About Clavis; copying words shows a small Copied notice.",
+"fr": "Fontes rejoint les apps dans le Menu, dans sa propre pierre précieuse à côté de Scriba ; le groupe Clavis se lit Visite guidée, Quoi de neuf, Atelier de l’auteur, À propos de Clavis ; copier des mots affiche un petit avis Copié.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Fontes kanpe ak aplikasyon yo nan Meni a, nan pwòp wòch presye li akote Scriba; gwoup Clavis la li Vizit gide, Sa ki nouvo, Atelye otè a, Apropo Clavis; lè ou kopye mo, yon ti avi Kopye parèt."
 },
 {
 "en": "Fontes · the well of sources",
@@ -5389,7 +5435,7 @@
 "ui2.js"
 ],
 "kind": "line",
-"bare": true
+"ht": "Bliye sa a"
 },
 {
 "en": "Forget this record",
@@ -5399,6 +5445,15 @@
 ],
 "kind": "line",
 "ht": "Bliye kont sa a"
+},
+{
+"en": "Forget this search, every time it was made",
+"fr": "Oublier cette recherche, chaque fois qu’elle a été faite",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Bliye rechèch sa a, chak fwa li te fèt"
 },
 {
 "en": "Forward",
@@ -5859,6 +5914,15 @@
 "ht": "Akèy"
 },
 {
+"en": "Home has more room; History heads the desk with its own clock; the library's keys sit higher; past searches can be removed from Pick up where you left off, one or several, and a search removed in History leaves Home too.",
+"fr": "L’accueil a plus d’espace ; l’Historique ouvre le bureau avec sa propre horloge ; les touches de la bibliothèque sont plus haut ; les recherches passées peuvent être retirées de Reprendre où vous en étiez, une ou plusieurs, et une recherche retirée de l’Historique quitte aussi l’accueil.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Akèy la gen plis espas; Istwa a an tèt biwo a ak pwòp revèy li; touch bibliyotèk la pi wo; ou ka retire ansyen rechèch nan Repran kote ou te kite a, youn oswa plizyè, epi yon rechèch ou retire nan Istwa a kite akèy la tou."
+},
+{
 "en": "Home: the search and your folders",
 "fr": "Accueil : la recherche et vos dossiers",
 "where": [
@@ -6306,15 +6370,6 @@
 "ht": "Li fè pati Offline Project la, ansanm ak Carpe Diem, The Forge, Ingenium ak Inkwell: yon fanmi zouti pou etid ki mache sou pwòp aparèy ou, ki kenbe travay ou la, epi ki kite reflechi a pou ou."
 },
 {
-"en": "It browses",
-"fr": "Il navigue",
-"where": [
-"ui.js"
-],
-"kind": "line",
-"ht": "Li navige"
-},
-{
 "en": "It cannot run as written: ",
 "fr": "Il ne peut pas tourner tel qu’il est écrit : ",
 "where": [
@@ -6369,15 +6424,6 @@
 "ht": "Se kò a ki pote moun k ap etidye a. Yon bon ti manje kounye a ba ou yon lè pi klè."
 },
 {
-"en": "It keeps",
-"fr": "Il garde",
-"where": [
-"ui.js"
-],
-"kind": "line",
-"ht": "Li kenbe"
-},
-{
 "en": "It may have been removed in the Author Studio’s Additions.",
 "fr": "Elle a peut-être été retirée dans les Ajouts de l’atelier de l’auteur.",
 "where": [
@@ -6403,15 +6449,6 @@
 ],
 "kind": "line",
 "ht": "li di se yon reklam"
-},
-{
-"en": "It searches",
-"fr": "Il cherche",
-"where": [
-"ui.js"
-],
-"kind": "line",
-"ht": "Li chèche"
 },
 {
 "en": "It stopped: ",
@@ -6545,15 +6582,6 @@
 ],
 "kind": "line",
 "ht": "Adrès OpenURL li (rezolvè lyen li), ki kòmanse ak https://"
-},
-{
-"en": "Its own browser: every page opens in a tab of Clavis, with your notes and side buttons by you, and nothing of yours handed to the site.",
-"fr": "Son propre navigateur : chaque page s’ouvre dans un onglet de Clavis, avec vos notes et vos boutons latéraux, sans rien donner de vous au site.",
-"where": [
-"ui.js"
-],
-"kind": "line",
-"ht": "Pwòp navigatè li: chak paj louvri nan yon onglè Clavis, ak nòt ou ak bouton akote ou yo, san yo pa bay sit la anyen ki pou ou."
 },
 {
 "en": "Its page (HTML; it runs in a frame of its own, apart from your data)",
@@ -6762,6 +6790,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Keep what you find",
+"fr": "Garder ce que vous trouvez",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Kenbe sa ou jwenn"
 },
 {
 "en": "Keep, Later, Read here",
@@ -9268,15 +9305,6 @@
 "ht": "Louvri Atelye otè a"
 },
 {
-"en": "Open the browser",
-"fr": "Ouvrir le navigateur",
-"where": [
-"ui.js"
-],
-"kind": "line",
-"ht": "Louvri navigatè a"
-},
-{
 "en": "Open the Inbox",
 "fr": "Ouvrir la Boîte",
 "where": [
@@ -9315,13 +9343,22 @@
 "bare": true
 },
 {
-"en": "Open the search",
-"fr": "Ouvrir la recherche",
+"en": "Open the search engine",
+"fr": "Ouvrir le moteur de recherche",
 "where": [
 "ui.js"
 ],
 "kind": "line",
-"ht": "Louvri rechèch la"
+"ht": "Louvri motè rechèch la"
+},
+{
+"en": "Open the web browser",
+"fr": "Ouvrir le navigateur web",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Louvri navigatè entènèt la"
 },
 {
 "en": "Open the welcome door",
@@ -9394,6 +9431,15 @@
 ],
 "kind": "line",
 "ht": "Louvri nan yon fichye: pa itilize"
+},
+{
+"en": "Opened to open something, a link or a page saved on your computer, Clavis goes straight to its browser and opens it, with no door first; on a Mac, an HTML file opens in Clavis when it is your browser.",
+"fr": "Ouvert pour ouvrir quelque chose, un lien ou une page enregistrée sur votre ordinateur, Clavis va droit à son navigateur et l’ouvre, sans passer par la porte ; sur un Mac, un fichier HTML s’ouvre dans Clavis quand il est votre navigateur.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Lè ou louvri Clavis pou louvri yon bagay, yon lyen oswa yon paj ki anrejistre sou òdinatè ou, li ale tou dwat nan navigatè li epi li louvri l, san pòt la anvan; sou yon Mac, yon fichye HTML louvri nan Clavis lè se li ki navigatè ou."
 },
 {
 "en": "Opened: what it holds",
@@ -10621,12 +10667,13 @@
 "en": "Remove",
 "fr": "Retirer",
 "where": [
+"ui.js",
 "ui2.js",
 "studio.js"
 ],
 "kind": "line",
-"bare": true,
-"ht": "Retire"
+"ht": "Retire",
+"bare": true
 },
 {
 "en": "Remove from your favourites",
@@ -10654,6 +10701,15 @@
 ],
 "kind": "line",
 "ht": "Retire paj sa a nan favori ou yo"
+},
+{
+"en": "Remove this search",
+"fr": "Retirer cette recherche",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Retire rechèch sa a"
 },
 {
 "en": "Remove? Press again",
@@ -11518,6 +11574,15 @@
 "ht": "Chèche nan nòt yo…"
 },
 {
+"en": "Search removed.",
+"fr": "Recherche retirée.",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Rechèch la retire."
+},
+{
 "en": "Search the scholarly record again for this",
 "fr": "Chercher à nouveau ceci dans la recherche savante",
 "where": [
@@ -11525,6 +11590,15 @@
 ],
 "kind": "line",
 "ht": "Chèche sa ankò nan rechèch akademik"
+},
+{
+"en": "Search the web",
+"fr": "Chercher sur le web",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Chèche sou entènèt la"
 },
 {
 "en": "Search the web, or what you keep…",
@@ -11590,6 +11664,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Searches removed.",
+"fr": "Recherches retirées.",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Rechèch yo retire."
 },
 {
 "en": "Searching",
@@ -13020,15 +13103,6 @@
 "ht": "Jou w rezève a pa konte anpil: jou ki pi bon mache a te sèlman anviwon 1,3 a 1,4% mwens pase jou ki pi chè a (dimanch) an mwayèn."
 },
 {
-"en": "The day's ground and its cards and keys: all in the day colour, all white, or the day colour's ground with white cards and keys. The lettering and the gold stay Clavis's own.",
-"fr": "Le fond du jour, ses cartes et ses touches : tout dans la couleur du jour, tout en blanc, ou le fond dans la couleur du jour avec des cartes et des touches blanches. Les lettres et l’or restent ceux de Clavis.",
-"where": [
-"ui2.js"
-],
-"kind": "line",
-"ht": "Fon lajounen an, kat li yo ak touch li yo: tout nan koulè lajounen an, tout blan, oswa fon an nan koulè lajounen an ak kat ak touch blan. Lèt yo ak lò a rete pa Clavis."
-},
-{
 "en": "The depth of the keys",
 "fr": "La profondeur des touches",
 "where": [
@@ -13108,6 +13182,15 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "The door: a language choice, cards that say plainly what Clavis does, each with a raised mark, its words in the family's serif, and Open the search engine and Open the web browser.",
+"fr": "La porte : un choix de langue, des cartes qui disent simplement ce que fait Clavis, chacune avec une marque en relief, ses mots dans le serif de la famille, et Ouvrir le moteur de recherche et Ouvrir le navigateur web.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Pòt la: yon chwa lang, kat ki di klèman sa Clavis fè, chak ak yon mak ki leve, mo li yo nan sèrif fanmi an, ak Louvri motè rechèch la ak Louvri navigatè entènèt la."
 },
 {
 "en": "The download did not finish: ",
@@ -15710,6 +15793,24 @@
 "ht": "Glisin"
 },
 {
+"en": "Wisteria is a white page with Wisteria's trim on its cards, keys and tabs; White is white throughout.",
+"fr": "Glycine est une page blanche avec la touche de glycine sur ses cartes, ses touches et ses onglets ; Blanc est blanc partout.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Glisin se yon paj blan ak ti koulè glisin sou kat yo, touch yo ak onglè yo; Blan se blan toupatou."
+},
+{
+"en": "Wisteria's day is a white ground with Wisteria's trim on its cards, keys and tabs. Lapis and Lavender lay their colour on the ground, with their cards in it or in white. White is white throughout. The lettering and the gold stay Clavis's own.",
+"fr": "Le jour de Glycine est un fond blanc avec la touche de glycine sur ses cartes, ses touches et ses onglets. Lapis et Lavande posent leur couleur sur le fond, avec leurs cartes dans cette couleur ou en blanc. Blanc est blanc partout. Les lettres et l’or restent ceux de Clavis.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Jou Glisin se yon fon blan ak ti koulè glisin sou kat yo, touch yo ak onglè yo. Lapis ak Lavand mete koulè yo sou fon an, ak kat yo nan koulè sa a oswa an blan. Blan se blan toupatou. Lèt yo ak lò a rete pa Clavis."
+},
+{
 "en": "With a connection it opens here; press Keep and it will open with none.",
 "fr": "Avec une connexion, il s’ouvre ici ; appuyez sur Garder et il s’ouvrira sans.",
 "where": [
@@ -16187,6 +16288,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Your display settings stay as you set them, even with two windows of Clavis open; the day or night you choose with the side key holds until your device itself next turns.",
+"fr": "Vos réglages d’affichage restent tels que vous les avez choisis, même avec deux fenêtres de Clavis ouvertes ; le jour ou la nuit choisis avec la touche latérale tiennent jusqu’à ce que votre appareil change lui-même.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Reglaj afichaj ou yo rete jan ou mete yo, menm lè de fenèt Clavis louvri; jou oswa lannwit ou chwazi ak touch bò kote a rete jiskaske aparèy ou li menm chanje."
 },
 {
 "en": "Your file: ",
@@ -16795,6 +16905,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "🕰️ History",
+"fr": "🕰️ Historique",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "🕰️ Istwa"
 },
 {
 "en": "🗒️ Schedae, sticky notes",

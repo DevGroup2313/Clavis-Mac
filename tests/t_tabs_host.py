@@ -147,4 +147,23 @@ finally:
     os.unlink(jsf)
 ok("newwin" not in m.TAB_KEYS_FROM_PAGE and "reopen" not in m.TAB_KEYS_FROM_PAGE and "close" in m.TAB_KEYS_FROM_PAGE, "it can ask only harmless things")
 
+print("8. build 173: a page saved on this computer, handed to Clavis (the Mac's Open Documents event, a file given at the start)")
+import pathlib
+d = tempfile.mkdtemp(); sub = os.path.join(d, "pics"); os.makedirs(sub)
+for n in ("page.html", "notes.txt", os.path.join("pics", "b.svg"), "other.html"):
+    open(os.path.join(d, n), "w").write("x")
+u = m.handed_file(os.path.join(d, "page.html"))
+ok(u.startswith("file:///") and u.endswith("/page.html") and U(u), "an HTML file the computer hands Clavis may open in a tab")
+ok(m.handed_file(os.path.join(d, "notes.txt")) == "" and m.handed_file(os.path.join(d, "missing.html")) == "", "not a text file, not a file that is not there")
+ok(m.handed_file(u) == u, "handed again as a file: address, it is the same page")
+ok(U(pathlib.Path(os.path.join(d, "other.html")).as_uri()) and U(pathlib.Path(os.path.join(sub, "b.svg")).as_uri()), "a page beside it or below it may open too (its own links)")
+ok(not U(pathlib.Path(os.path.join(d, "notes.txt")).as_uri()), "but no other kind of file")
+outside = tempfile.mkdtemp(); open(os.path.join(outside, "x.html"), "w").write("x")
+ok(not U(pathlib.Path(os.path.join(outside, "x.html")).as_uri()), "nor a page in another folder")
+ok(not U(u.rsplit("/", 1)[0] + "/../" + os.path.basename(outside) + "/x.html") and not U(u.rsplit("/", 1)[0] + "/%2e%2e/" + os.path.basename(outside) + "/x.html"),
+   "nor one reached by climbing out of the folder, plainly or escaped")
+ok(not U("file://elsewhere" + u[7:]), "nor a file on another machine")
+ok(m.links_given([os.path.join(d, "page.html"), "https://example.com/", "--flag", os.path.join(d, "notes.txt")]) == [u, "https://example.com/"],
+   "a start given a file and a link opens both, and nothing else")
+
 print("%d passed, %d failed" % (passed, failed)); sys.exit(1 if failed else 0)

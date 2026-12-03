@@ -140,6 +140,11 @@ HI.add=function(e){if(!LV.S.history)return Promise.resolve();e.id=e.id||LV.uid("
 HI.all=function(){return LV.db.all("history").then(function(a){return (a||[]).sort(function(x,y){return y.at-x.at;});}).catch(function(){return [];});};
 HI.clear=function(){return LV.db.clear("history").then(function(){LV.emit("history");});};
 HI.remove=function(id){return LV.db.del("history",id).then(function(){LV.emit("history");});};
+/* build 173: a search forgotten is forgotten every time it was made: Home's "Pick up where you left off" names each search once, so a search
+   removed in History once, but made twice, stayed on Home (her words, 3 December 2026: "I deleted a search on the History page but when I
+   went back to the Home page, it still showed on there") */
+HI.forgetSearch=function(q){q=String(q||"");return HI.all().then(function(a){return Promise.all((a||[]).filter(function(e){return e.kind==="q"&&e.q===q;}).map(function(e){return LV.db.del("history",e.id);}));})
+  .then(function(){LV.emit("history");});};
 var LA=LV.later={list:[]};
 LA.load=function(){return LV.db.all("later").then(function(a){LA.list=(a||[]).sort(function(x,y){return y.at-x.at;});LV.emit("later");return LA.list;}).catch(function(){return [];});};
 LA.add=function(o){o.id=o.id||LV.uid("l");o.at=Date.now();LA.list=LA.list.filter(function(x){return !(x.q&&x.q===o.q&&!o.url)&&!(o.url&&x.url===o.url);});LA.list.unshift(o);

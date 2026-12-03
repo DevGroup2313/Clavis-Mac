@@ -119,7 +119,7 @@ function sealAsync(aad,text){var u8=TE.encode(text);
   var p=(GZ&&u8.length>GZ_MIN)?gz(u8).then(function(z){return {b:z,g:"g"};},function(){return {b:u8,g:""};}):Promise.resolve({b:u8,g:""});
   return p.then(function(x){var iv=rnd(12);return enc(K.key,iv,aad,x.b).then(function(ct){return "CV1"+x.g+"."+b64e(iv)+"."+b64e(ct);});});}
 /* the look of the door, kept plain: only how it looks and in which language it speaks, never what is searched or kept */
-function saveLook(v){try{var s=JSON.parse(v);if(s&&typeof s==="object"){var o={};["dress","dressHold","lang","tintDay","tintNight","text","gap","font","motion","depth","paper","bar"].forEach(function(k){if(s[k]!=null)o[k]=s[k];});s0(LOOKK,JSON.stringify(o));}}catch(e){}}
+function saveLook(v){try{var s=JSON.parse(v);if(s&&typeof s==="object"){var o={};["dress","dressHold","dressHoldDark","lang","tintDay","tintNight","ground","text","gap","font","motion","depth","paper","bar"].forEach(function(k){if(s[k]!=null)o[k]=s[k];});s0(LOOKK,JSON.stringify(o));}}catch(e){}}
 /* the window's store (and the store of a frame of the same page, as Fontes's) answers with the open values while signed in */
 function shim(win){var sp,ls;try{sp=win.Storage.prototype;ls=win.localStorage;}catch(e){return;}if(!sp||sp.__cv)return;
   var g=sp.getItem,s=sp.setItem,r=sp.removeItem;
@@ -130,6 +130,11 @@ function shim(win){var sp,ls;try{sp=win.Storage.prototype;ls=win.localStorage;}c
   sp.removeItem=function(k){if(this===ls&&priv(k))MEM.delete(String(k));return r.call(this,k);};
   try{Object.defineProperty(sp,"__cv",{value:1});}catch(e){}}
 if(SP&&LS)shim(W_);
+/* build 173: another window of Clavis changed a sealed value (its settings above all): it is opened into this window's memory too, and the
+   page told (core.js LV.sync takes the new settings in); without it, this window kept the old value and wrote it back */
+try{W_.addEventListener("storage",function(e){var k=e&&e.key;if(!REC||!K.key||!k||!priv(k))return;
+  if(e.newValue==null){MEM.delete(k);return;}var v=e.newValue;
+  (isSealed(v)?openStr("clavis:"+k,v):Promise.resolve(v)).then(function(t){MEM.set(k,t);try{W_.dispatchEvent(new CustomEvent("clavis-store",{detail:{key:k}}));}catch(x){}},function(){});});}catch(e){}
 function privKeys(){var out=[];try{for(var i=0;i<LS.length;i++){var k=LS.key(i);if(k&&priv(k))out.push(k);}}catch(e){}return out;}
 /* after the sign-in: every sealed value opened into memory, and what was left plain sealed */
 function takeStore(){return seq(privKeys(),function(k){var raw=g0(k);if(raw==null)return;

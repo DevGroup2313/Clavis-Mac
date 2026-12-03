@@ -431,7 +431,7 @@ function setLowered(on){if(on===lowered)return;lowered=on;if(!hole)return;
 X.lowered=function(){return lowered;};
 
 /* ---------- what the page asks ---------- */
-X.open=function(url,o){o=o||{};url=LV.safeUrl(url);if(!url||!ready)return Promise.resolve(null);
+X.open=function(url,o){o=o||{};url=LV.safeUrl(url)||(o.file&&/^file:\/\/\//i.test(String(url||""))?String(url):"");if(!url||!ready)return Promise.resolve(null);
   return call("tabs_open",url,o.active!==false).then(function(id){if(!id)return null;var t=upsert({id:id,url:url,loading:true});if(o.pinned)t.pinned=true;
     if(o.replace&&byId(o.replace)){var old=byId(o.replace);list.splice(list.indexOf(t),1);list.splice(list.indexOf(old),1,t);t.pinned=old.pinned;}
     else if(o.after!=null&&byId(o.after)){list.splice(list.indexOf(t),1);list.splice(list.indexOf(byId(o.after))+1,0,t);}
@@ -450,8 +450,14 @@ X.closedList=function(){return shut.slice();};
 /* build 164: a link the computer handed Clavis (it is the browser now: platforms/desktop/app.py hand_link) opens in a new tab, at once
    when the tabs are ready, else as soon as they are */
 var handed=[];
-X.handed=function(u){u=LV.safeUrl(u);if(!u)return false;if(ready){X.open(u,{});return true;}handed.push(u);return true;};
-LV.on("tabsready",function(){handed.splice(0).forEach(function(u){X.open(u,{});});});
+/* build 173: a page saved on this computer that the computer handed Clavis comes as a file:// address (the app has already judged it:
+   platforms/desktop/app.py handed_file); and whatever is handed, Clavis goes straight to it, past the door. Her words (3 December 2026): "I
+   want for Clavis to open straight to its web browser when I click to open something there instead of opening up to the introduction door,
+   it should be wired in to go straight through and go right to the web browser page and open whatever it is that is supposed to open" */
+function handedUrl(u){u=String(u||"");return LV.safeUrl(u)||(/^file:\/\/\//i.test(u)&&u.length<8192?u:"");}
+X.straight=function(){LV.straightIn=true;try{if(UI.doorShut)UI.doorShut(true);}catch(e){}};
+X.handed=function(u){u=handedUrl(u);if(!u)return false;X.straight();if(ready){X.open(u,{file:true});return true;}handed.push(u);return true;};
+LV.on("tabsready",function(){handed.splice(0).forEach(function(u){X.open(u,{file:true});});});
 /* build 164: whether Clavis opens this computer's links, and the computer asked to make it so (the app's default_browser) */
 X.defaultBrowser=function(make){var n=null;try{n=window.CarpeNative;}catch(e){}
   /* the tablet's app answers through its own bridge (platforms/android/MainActivity.java: defaultBrowser) */
@@ -660,7 +666,7 @@ document.addEventListener("keydown",function(e){if(!ready)return;var mod=e.metaK
 
 /* ---------- start: the app says whether it has tabs, what it can do, and what it already holds ---------- */
 function hello(){if(ready)return;var a=api();if(!a||typeof a.tabs_hello!=="function")return;
-  call("tabs_hello").then(function(s){if(!s||!s.ok||ready)return;ready=true;X.platform=s.platform||"";X.win=s.win||1;X.title0=document.title;FEAT=s.features||{};
+  call("tabs_hello").then(function(s){if(!s||!s.ok||ready)return;ready=true;if(s.waiting)X.straight();X.platform=s.platform||"";X.win=s.win||1;X.title0=document.title;FEAT=s.features||{};
     /* build 165: a private window: nothing searched or visited in it is kept, and it says so */
     X.privateWin=!!s.private;if(X.privateWin){LV.privateSession=true;document.documentElement.setAttribute("data-private","1");document.documentElement.setAttribute("data-private-win","1");try{if(UI.net)UI.net();}catch(e){}}
     document.documentElement.classList.toggle("cv-floatable",over_live());sync(s);X.theme();

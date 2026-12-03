@@ -20,8 +20,10 @@ const BRIDGE = () => { let next = 1; window.__asked = []; window.__isDefault = f
   await p.waitForTimeout(600);
   ok(await p.evaluate(() => (window.__opened || []).some(u => /an-invented-page/.test(u))), 'the link opened in a tab of its own');
   ok(await p.evaluate(() => LV.tabs.handed('javascript:alert(1)') === false), 'a link that is not a web address is refused');
+  /* build 173 (her words, 3 December 2026): opened to open something, Clavis goes straight to its browser, with no door first */
+  ok(await p.evaluate(() => !document.getElementById('door') && LV.straightIn === true), 'build 173: a link handed to Clavis shuts the door at once');
   console.log('2. build 169: the question is a popup of its own, never a card on Home');
-  await p.click('#door-browse'); await p.waitForTimeout(900);
+  await p.evaluate(() => LV.tabs.home()); await p.waitForTimeout(900);
   ok(await p.evaluate(() => !document.querySelector('#cv-newtab .nh-def') && !!document.querySelector('#cv-newtab .nh-hall')), 'build 169: the browser\'s Home carries no card for it, only its calm hall');
   await p.evaluate(() => { if (!document.getElementById('cv-ask')) LV.tabs.firstAsk(); }); await p.waitForTimeout(1200);
   const pop = await p.evaluate(() => { const x = document.getElementById('cv-ask'); return x ? { keys: [...x.querySelectorAll('button')].map(b => (b.getAttribute('aria-label') || b.textContent).trim()), veil: !!document.querySelector('.veil'), shown: x.classList.contains('in') } : null; });

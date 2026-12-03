@@ -744,7 +744,7 @@ def web_get(url, headers=None):
     url = str(url or "")
     if len(url) > 4096 or not web_allowed(url):
         return {"status": 0, "error": "not allowed"}
-    h = {"Accept": "application/json", "User-Agent": "Clavis/172 (The Offline Project)"}
+    h = {"Accept": "application/json", "User-Agent": "Clavis/173 (The Offline Project)"}
     for k, v in (headers or {}).items():
         if k in ("X-Subscription-Token", "Accept-Language", "Accept") and isinstance(v, str) and len(v) < 400 and "\n" not in v and "\r" not in v:
             h[k] = v
@@ -780,6 +780,10 @@ import queue as _queue
 import threading as _threading
 
 TAB_MAX_URL = 8192
+# build 173: a page saved on this computer that the computer itself asked Clavis to open (Clavis is its browser): the files it handed, and
+# the pages in their folders (so a saved page's own links work), are the only file:// addresses a tab opens; never one typed or asked by a page
+_TAB_FILES = set()
+TAB_FILE_EXT = (".html", ".htm", ".xhtml", ".xht", ".shtml", ".svg", ".pdf")
 _TAB_PUSH = _queue.Queue()
 _TAB_STATE = {"pusher": None, "hosts": [], "next": 1, "lock": _threading.Lock(), "monitor": None, "warned": set()}
 
@@ -792,9 +796,33 @@ def _tab_note(tag, exc=False):
     log_problem("tabs: " + tag, sys.exc_info() if exc else None)
 
 
-def tab_url_ok(url):
-    """A tab opens a page on the web: http or https, of a sane length, never Clavis's own address."""
+def tab_file_ok(url):
+    """build 173: a file:// address a tab may open: one the computer handed, or a page in the folder of one it handed (or below it)"""
     url = str(url or "")
+    if url in _TAB_FILES:
+        return True
+    try:
+        import posixpath
+        from urllib.parse import urlsplit, unquote
+        p = urlsplit(url)
+        path = unquote(p.path)
+        if p.scheme != "file" or p.netloc not in ("", "localhost") or not path.lower().endswith(TAB_FILE_EXT):
+            return False
+        # never climbing out of the folder (file:///folder/../elsewhere/page.html), never another separator
+        if "/.." in path or "\\" in path or "\x00" in path:
+            return False
+        d = posixpath.dirname(posixpath.normpath(path)).rstrip("/") + "/"
+        return any(d.startswith(posixpath.dirname(posixpath.normpath(unquote(urlsplit(f).path))).rstrip("/") + "/") for f in list(_TAB_FILES))
+    except Exception:
+        return False
+
+
+def tab_url_ok(url):
+    """A tab opens a page on the web: http or https, of a sane length, never Clavis's own address; build 173: or a page on this computer
+    that the computer handed Clavis (tab_file_ok)."""
+    url = str(url or "")
+    if url.startswith("file://"):
+        return len(url) <= TAB_MAX_URL and tab_file_ok(url)
     if len(url) > TAB_MAX_URL or not (url.startswith("https://") or url.startswith("http://")):
         return False
     try:
@@ -1704,6 +1732,9 @@ def _mac_classes():
                           and (int(action.modifierFlags()) & int(AppKit.NSEventModifierFlagCommand) or int(action.buttonNumber()) == 2)):
                         policy = WebKit.WKNavigationActionPolicyCancel
                         self.tabs.from_page(s, active=False)
+                elif scheme == "file":   # build 173: a page on this computer the computer handed Clavis, or one beside it
+                    if not tab_url_ok(s):
+                        policy = WebKit.WKNavigationActionPolicyCancel
                 elif scheme in ("about", "blob", "data"):
                     if scheme == "data" and main:
                         policy = WebKit.WKNavigationActionPolicyCancel
@@ -2505,11 +2536,21 @@ class _MacTabs:
             return AppKit.NSMakeRect(0, 96, max(0, b.size.width - 64), max(0, b.size.height - 96))
         return AppKit.NSMakeRect(r[0], r[1], r[2], r[3])
 
+    @staticmethod
+    def _load_into(wv, url):
+        """build 173: a page on the web is asked for; a page on this computer (a file the computer handed) is read, its folder with it, so
+        its pictures and its own links come too"""
+        import Foundation
+        u = Foundation.NSURL.URLWithString_(url)
+        if url.startswith("file://") and u is not None:
+            wv.loadFileURL_allowingReadAccessToURL_(u, u.URLByDeletingLastPathComponent())
+        else:
+            wv.loadRequest_(Foundation.NSURLRequest.requestWithURL_(u))
+
     def create(self, tid, url):
         def make():
-            import Foundation
             wv = self._view(tid)
-            wv.loadRequest_(Foundation.NSURLRequest.requestWithURL_(Foundation.NSURL.URLWithString_(url)))
+            self._load_into(wv, url)
         self.on_ui(make)
 
     def adopt(self, config, url):
@@ -2585,10 +2626,9 @@ class _MacTabs:
 
     def load(self, tid, url):
         def run():
-            import Foundation
             v = self.host.views.get(tid)
             if v:
-                v[0].loadRequest_(Foundation.NSURLRequest.requestWithURL_(Foundation.NSURL.URLWithString_(url)))
+                self._load_into(v[0], url)
         self.on_ui(run)
 
     def zoom(self, tid, how):
@@ -2926,7 +2966,7 @@ class _WinTabs:
         try:
             u = str(a.Uri or "")
             low = u.lower()
-            if low.startswith("http://") or low.startswith("https://"):
+            if low.startswith("http://") or low.startswith("https://") or low.startswith("file:"):   # build 173: a handed page on this computer too
                 if not tab_url_ok(u):
                     a.Cancel = True
             elif low.startswith("mailto:"):
@@ -3940,13 +3980,40 @@ def tabs_test(window, api, folder):
 _LINKS = {"q": [], "lock": _threading.Lock(), "api": None, "said_hello": False, "keep": []}
 
 
+def handed_file(path):
+    """build 173: a file on this computer that the computer asked Clavis to open (a page saved as HTML, an SVG, a PDF): its file://
+    address, kept as one a tab may open; "" when it is not such a file. Build 173: a page saved as HTML, opened with Clavis as the default
+    browser, met the Mac's "Clavis cannot open files in the HTML text format"."""
+    try:
+        p = str(path or "")
+        if p.lower().startswith("file:"):
+            from urllib.parse import urlsplit
+            from urllib.request import url2pathname
+            p = url2pathname(urlsplit(p).path)
+        p = os.path.abspath(os.path.expanduser(p))
+        if not os.path.isfile(p) or not p.lower().endswith(TAB_FILE_EXT):
+            return ""
+        import pathlib
+        u = pathlib.Path(p).as_uri()
+        _TAB_FILES.add(u)
+        return u
+    except Exception:
+        return ""
+
+
 def links_given(argv=None):
-    """the web addresses this start was given (Windows starts the browser with the link), each one a tab may open"""
+    """the web addresses this start was given (Windows starts the browser with the link), each one a tab may open; build 173: and the
+    pages on this computer it was given (a file opened with Clavis)"""
     out = []
     for a in (sys.argv[1:] if argv is None else argv):
         a = str(a or "").strip().strip('"')
-        if a.lower().startswith(("http://", "https://")) and tab_url_ok(a) and a not in out:
-            out.append(a)
+        if a.lower().startswith(("http://", "https://")):
+            if tab_url_ok(a) and a not in out:
+                out.append(a)
+        elif a and not a.startswith("-"):
+            u = handed_file(a)
+            if u and u not in out:
+                out.append(u)
     return out[:12]
 
 
@@ -3995,6 +4062,8 @@ def watch_mailbox():
                 os.remove(p)
                 for x in lst if isinstance(lst, list) else []:
                     u = str((x or {}).get("url") or "")
+                    if u.startswith("file:"):   # build 173: a page on this computer, handed through the other start
+                        u = handed_file(u)
                     if tab_url_ok(u):
                         hand_link(u)
             except Exception:
@@ -4061,10 +4130,47 @@ def mac_link_events():
                 except Exception:
                     log_problem("links: a link from the Mac could not be read", sys.exc_info())
 
+            # build 173: the files the Mac asks Clavis to open (the Open Documents event: a page saved as HTML, opened from the Finder with
+            # Clavis as the browser). Without an answer of its own, the Mac's document system answered for it, and said that Clavis
+            # "cannot open files in the HTML text format". Each file opens in a tab, the door passed by.
+            @objc.typedSelector(b"v@:@@")
+            def handleOpenDocuments_withReply_(self, event, reply):
+                try:
+                    d = event.paramDescriptorForKeyword_(0x2D2D2D2D)   # keyDirectObject, '----': a list of the files
+                    n = int(d.numberOfItems()) if d is not None else 0
+                    items = [d.descriptorAtIndex_(i) for i in range(1, n + 1)] if n else ([d] if d is not None else [])
+                    for it in items:
+                        fu = it.coerceToDescriptorType_(0x6675726C) if it is not None else None   # typeFileURL, 'furl'
+                        if fu is None:
+                            continue
+                        raw = bytes(fu.data())
+                        u = handed_file(raw.decode("utf-8", "replace").strip("\x00"))
+                        if u:
+                            hand_link(u)
+                        else:
+                            log_problem("links: a file the Mac handed is not a page Clavis opens")
+                except Exception:
+                    log_problem("links: a file from the Mac could not be read", sys.exc_info())
+
+            def installOpenDocuments_(self, note):
+                try:
+                    NSAppleEventManager.sharedAppleEventManager().setEventHandler_andSelector_forEventClass_andEventID_(
+                        self, b"handleOpenDocuments:withReply:", 0x61657674, 0x6F646F63)   # kCoreEventClass 'aevt', kAEOpenDocuments 'odoc'
+                except Exception:
+                    log_problem("links: the Mac's files could not be heard", sys.exc_info())
+
         h = ClavisLinkEvents.alloc().init()
         _LINKS["keep"].append(h)
         NSAppleEventManager.sharedAppleEventManager().setEventHandler_andSelector_forEventClass_andEventID_(
             h, b"handleGetURL:withReply:", 0x4755524C, 0x4755524C)   # kInternetEventClass, kAEGetURL: 'GURL'
+        # build 173: the Mac lays its own Open Documents answer as it finishes starting; Clavis's is laid just after it (at "will finish
+        # launching", before the Mac hands over the file it was started with), and at once too, for a Mac already started
+        try:
+            from Foundation import NSNotificationCenter
+            NSNotificationCenter.defaultCenter().addObserver_selector_name_object_(h, b"installOpenDocuments:", "NSApplicationWillFinishLaunchingNotification", None)
+        except Exception:
+            log_problem("links: the Mac's start could not be watched", sys.exc_info())
+        h.installOpenDocuments_(None)
     except Exception:
         log_problem("links: the Mac's links could not be heard", sys.exc_info())
 
@@ -4092,6 +4198,11 @@ def register_windows_browser():
         put(base + r"\Capabilities", {"ApplicationName": "Clavis", "ApplicationIcon": icon,
                                       "ApplicationDescription": "Clavis: search, browse and keep, on this computer"})
         put(base + r"\Capabilities\URLAssociations", {"http": "ClavisURL", "https": "ClavisURL"})
+        # build 173: the pages saved on this computer (HTML, XHTML, SVG) may open with Clavis too, where she chooses it for them
+        put(base + r"\Capabilities\FileAssociations", {".html": "ClavisHTM", ".htm": "ClavisHTM", ".xhtml": "ClavisHTM", ".shtml": "ClavisHTM", ".svg": "ClavisHTM"})
+        put(r"Software\Classes\ClavisHTM", {"": "Clavis page", "FriendlyTypeName": "Clavis page"})
+        put(r"Software\Classes\ClavisHTM\DefaultIcon", {"": icon})
+        put(r"Software\Classes\ClavisHTM\shell\open\command", {"": '"%s" "%%1"' % exe})
         put(base + r"\Capabilities\StartMenu", {"StartMenuInternet": "Clavis"})
         put(r"Software\RegisteredApplications", {"Clavis": base + r"\Capabilities"})
         put(r"Software\Classes\ClavisURL", {"": "Clavis link", "URL Protocol": "", "FriendlyTypeName": "Clavis link"})
@@ -4198,9 +4309,20 @@ class Api:
     def tabs_hello(self):
         out = self._tabs().hello()
         if self is _LINKS["api"]:   # build 164: the links handed to Clavis open once the page's tabs are ready
+            try:
+                if isinstance(out, dict):
+                    out["waiting"] = len(_LINKS["q"])   # build 173: something to open: the page goes straight to it
+            except Exception:
+                pass
             _LINKS["said_hello"] = True
             _threading.Timer(0.35, flush_links).start()
         return out
+
+    def links_waiting(self):
+        """build 173: how many links or files the computer handed Clavis wait to be opened: the page, starting, passes the door by when
+        there are any and goes straight to the browser. Her words (3 December 2026): "I want for Clavis to open straight to its web browser
+        when I click to open something there instead of opening up to the introduction door"."""
+        return len(_LINKS["q"]) if self is _LINKS["api"] else 0
 
     def default_browser(self, make=False):
         """build 164: whether Clavis opens this computer's links, and, with make, the computer asked to make it so. Build 166: while the
@@ -4288,7 +4410,7 @@ class Api:
         return write_clipboard(text)
 
     def app_info(self):
-        return {"app": "Clavis", "build": "172", "shell": "desktop", "platform": sys.platform}
+        return {"app": "Clavis", "build": "173", "shell": "desktop", "platform": sys.platform}
 
     def web_get(self, url, headers=None):
         """build 146: Brave Search and her SearXNG, asked for the page (web_get, above); nothing else."""

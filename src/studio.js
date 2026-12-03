@@ -51,8 +51,8 @@ var TEXT={inter:null,atkinson:"'Clavis Atkinson','Atkinson Hyperlegible',Verdana
   helvetica:"'Helvetica Neue',Helvetica,Arial,sans-serif",verdana:"Verdana,Tahoma,Geneva,sans-serif",georgia:"Georgia,'Times New Roman',serif",
   sans:"system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"};
 /* the Menu's groups as built (src/ui.js, UI.menu), each room by its key's name (mn-…, and bar-… where the bar carries it too) */
-function GROUPS_SIDE(){return [["rooms",T("Rooms","Salles","Sal yo"),["home","library","fontes","travel","interpres","history"]],["apps",T("Apps","Apps","Aplikasyon"),["tabula","abacus","imago","scriba"]],
-  ["clavis","Clavis",["guide","studio","about"]]];}
+function GROUPS_SIDE(){return [["rooms",T("Rooms","Salles","Sal yo"),["home","library","travel","interpres","history"]],["apps",T("Apps","Apps","Aplikasyon"),["tabula","abacus","imago","scriba","fontes"]],
+  ["clavis","Clavis",["guide","news","studio","about"]]];}   /* build 173: Fontes with the apps; What's new after the Guided tour */
 var KEEP_SHOWN={display:1,home:1,studio:1};
 function sideKnown(){var k={};GROUPS_SIDE().forEach(function(g){g[2].forEach(function(r){k[r]=g[0];});});return k;}
 function okSide(sd){var o={};if(!sd||typeof sd!=="object")return o;var known=sideKnown();

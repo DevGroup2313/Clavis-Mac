@@ -1389,3 +1389,52 @@ THE FAMILY'S CONVENTIONS (keep them)
   page is made magenta by a layer of its own over all of it (#__t_mag, fixed, the highest layer), the window is set inside the
   screen's working area for the readings and given back its place and size after, a point off the screen is never read, and a reading
   of black counts as nothing drawn.
+- Build 173 (3 December): opening things, the door, Home, the Menu, the grounds, settings that stay, and the apps' stones.
+  OPENING A PAGE SAVED ON THE COMPUTER. On a Mac with Clavis as the browser, a double-clicked HTML file met "The document ... could not be
+  opened. Clavis cannot open files in the 'HTML text' format." THE ROOT: Clavis declared no document types and answered no Open Documents
+  event, so the Mac's own document controller answered for it and refused. THE FIX: platforms/desktop/mac.spec declares web pages
+  (public.html, public.xhtml) as a Viewer at Default rank, and SVG and PDF at Alternate rank; platforms/desktop/app.py answers the Open
+  Documents event ('aevt' 'odoc', installed as the app starts to launch so that it stands in place of AppKit's own) and opens each file in a
+  tab of its own (loadFileURL, reading only its own folder). Only a file handed to Clavis, and files in its folder and below it, may open
+  in a tab (tab_file_ok); any other file address is refused. Windows: Capabilities\FileAssociations (.html .htm .xhtml .shtml .svg) with a
+  ClavisHTM type, and a file given on the command line opens in a tab.
+  STRAIGHT TO THE BROWSER. Her words: Clavis should open straight to its browser when it is opened to open something. The page asks the app
+  (links_waiting) before it draws the door; the tab host's hello says what waits; a link or file handed over shuts the door at once
+  (src/tabs.js X.straight, src/app.js door()).
+  THE DOOR. Its cards' marks are raised plates with a picture (Search the web, Browse in your own tabs, Keep what you find), reworded in
+  three languages; its words in the family's serif; a choice of language at its top left; Open the search engine in the app's own
+  Wisteria key (the face of the browser question's key and of Pin, Send to Tabula and Delete: her words, "It needs to be wisteria and
+  match the rest of the app", after a deeper pink was tried); Open the web browser in the apps, Browse the web on the web.
+  HOME. More room: the page wider, "What are you looking for?" higher, with clear air under it. On your desk opens with History, which has
+  its own clock. Kept on this device: its keys under its words, not at its foot. Pick up where you left off: Choose lets several past
+  searches be ticked and removed, and a × removes one. A search removed in History leaves Home too: History removed one entry while Home
+  showed each search once whatever its entries, so the others stayed; LV.hist.forgetSearch removes every time the search was made.
+  THE MENU. Fontes stands among the apps, a stone beside Scriba with its own mark, and no longer among the rooms (the Author Studio's groups
+  follow: GROUPS_SIDE). The Clavis group: Guided tour, What's new, Author Studio, About Clavis.
+  THE APPS' STONES. Her words: "they look a bit too smooth and buttery and not like cut gemstones". THE ROOT: a picture stretched over a
+  rounded key and softened by blurred shading inside it. Now each is a step cut drawn by tools/gem_cut.py: its corners cut at 45
+  degrees, two rings of flat facets with hard edges stepping down to a flat table, the pavilion's step seen through the table, lit from
+  above and to the left; laid over the key by border-image in 9-pixel slices, so the corners are true at any width; the shadow cast by
+  the cut outline (a filter), not by the box. Tabula onyx, Abacus emerald, Imago claret, Scriba sapphire, Fontes a champagne topaz in dark
+  ink. The sparkles stay. The stones keep the widths she approved (the key's lost border given back as padding).
+  THE GROUNDS. Her words: Wisteria "looks really pink"; the white ground with Wisteria's cards is to be Wisteria. Wisteria's ground is
+  white now, its cards white in Wisteria's trim (keys, tabs, hairlines); White is white throughout; "Wisteria, white cards" opens as
+  Wisteria. Lapis and Lavender keep their three (their ground, White, their ground with white cards); Display offers each colour its own,
+  and redraws when the day colour changes (LV.groundOf is the one reading of the ground, for the page and for Display).
+  SETTINGS THAT STAY. Her words: Clavis forgets the display choices. THREE ROOTS: each window of Clavis held its own copy of the settings
+  and wrote the whole of it back, so a window opened earlier wrote its older choices over newer ones; the side key's day or night was let
+  go at every opening; the door's own look did not carry the ground. THE FIX: LV.save writes only what this window changed, over what is
+  stored, and each window takes in what the others change (storage events; clavis-store when the keep is sealed); the side key's choice
+  holds until the device itself turns (dressHoldDark: whether the device was dark when it was set); the door's look carries the ground
+  and the side key's choice.
+  A COPY NOTICE. Copying or cutting words shows a small Copied (or Cut) notice, as Ingenium and Phaistos do.
+  TWO FAULTS FOUND BY THE TESTS AND MENDED. The white grounds' rules (White since build 159, and now Wisteria) were more particular than the
+  rule that keeps the page clear over a live site, so in the browser the page over a site was white and hid it; the clear rule now
+  carries an id's weight (html.cv-clear:not(#cv-none)). A pointer tip left where it stood could reach past a window narrowed under it
+  and widen the page: the tip is pinned to the window (position fixed) and goes when the window changes size.
+  Tests brought to the new behaviour: t_smoke (the Menu's order), t_menu and t_desk (Fontes a stone; the stones cut), t_studio (the
+  rooms without Fontes), t_browser160 (the door's words; the grounds), t_default164 (a handed link shuts the door), t_auto (the hold).
+  Results: t_smoke 191/191, t_menu 22/22, t_desk 30/30, t_studio 99/99, t_browser160 17/17, t_default164 26/26, t_auto 16/16,
+  t_interpres 77/77, t_browser148 60/60, t_browser172 17/17, t_tabs 48/48, t_lock 42/42, t_status 54/54, t_schedae 25/25, t_fontes 17/17,
+  t_browser 38/38, t_browser155 23/23, t_display162 6/6, t_nav 13/13, t_lang all. t_gap fails its related searches check, as build 172
+  does (not this build's).

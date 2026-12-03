@@ -11,7 +11,15 @@ LV.on("library",function(){var b=document.getElementById("bar-library");if(b)b.s
 /* build 112: the loading page (src/boot.html) lifts once the first room and the welcome card are drawn */
 function ready(){window.__cvReady=true;try{LV.tellPages();}catch(e){}try{if(window.__cvBoot)window.__cvBoot.done();}catch(e){}}
 if(window.__cvBoot)window.__cvBoot.mark(4);
-LV.db.ready().then(function(){return Promise.all([LV.lib.load(),LV.later.load()]);}).then(function(){UI.render();UI.door();ready();LV.cache.prune();},function(e){console.error(e);UI.render();UI.door();ready();});
+/* build 173: in the app, Clavis first asks whether the computer handed it something to open (a link, a page saved on this computer); if
+   so it goes straight to the browser and opens it, and the door is not drawn (src/tabs.js X.straight) */
+function door(){var a=window.pywebview&&window.pywebview.api;
+  function ask(b){return Promise.resolve(b.links_waiting()).then(function(n){if(n>0&&LV.tabs&&LV.tabs.straight)LV.tabs.straight();else if(n>0)LV.straightIn=true;},function(){});}
+  if(a&&typeof a.links_waiting==="function")return ask(a).then(function(){UI.door();});
+  if(window.pywebview)return new Promise(function(res){var t=setTimeout(res,1200);window.addEventListener("pywebviewready",function(){clearTimeout(t);var b=window.pywebview&&window.pywebview.api;
+    if(b&&typeof b.links_waiting==="function")ask(b).then(res);else res();},{once:true});}).then(function(){UI.door();});
+  UI.door();return Promise.resolve();}
+LV.db.ready().then(function(){return Promise.all([LV.lib.load(),LV.later.load()]);}).then(function(){UI.render();return door().then(ready,ready);}).then(function(){LV.cache.prune();},function(e){console.error(e);UI.render();UI.door();ready();});
 /* the connection coming and going */
 function net(){LV.search.forget();UI.net();LV.toast(LV.online()?T("Back online.","De nouveau en ligne."):T("No connection: Clavis searches what this device keeps.","Pas de connexion : Clavis cherche dans ce que cet appareil garde."));}
 window.addEventListener("online",net);window.addEventListener("offline",net);

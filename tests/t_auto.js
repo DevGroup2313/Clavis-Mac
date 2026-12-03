@@ -73,9 +73,13 @@ const dress = p => p.evaluate(() => document.documentElement.getAttribute('data-
   ok(await p.evaluate(() => LV.S.dress === 'night' && LV.S.dressHold === 0), 'a dress chosen by name is kept, with no hold');
   ok(errs.length === 0, 'no script errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
   await ctx.close();
-  // 7. a hold does not outlast the visit
-  ({ ctx, p, errs } = await open(b, 'dark', () => { localStorage.setItem('clavis_settings', JSON.stringify({ door: false, dress: 'day', dressHold: 1 })); }));
-  ok(await dress(p) === 'night' && await p.evaluate(() => LV.S.dress) === 'auto', 'a hold from the last visit gives way to Auto on opening');
+  /* 7. build 173 (her words, 3 December 2026: Clavis "does not remember" her display choices): the side key's day or night holds from one
+     visit to the next, until the device itself turns; it gave way at every opening before */
+  ({ ctx, p, errs } = await open(b, 'light', () => { localStorage.setItem('clavis_settings', JSON.stringify({ door: false, dress: 'night', dressHold: 1, dressHoldDark: 0 })); }));
+  ok(await dress(p) === 'night' && await p.evaluate(() => LV.S.dress === 'night' && LV.S.dressHold === 1), 'a hold from the last visit stays when the device has not turned since');
+  await ctx.close();
+  ({ ctx, p, errs } = await open(b, 'dark', () => { localStorage.setItem('clavis_settings', JSON.stringify({ door: false, dress: 'day', dressHold: 1, dressHoldDark: 0 })); }));
+  ok(await dress(p) === 'night' && await p.evaluate(() => LV.S.dress) === 'auto', 'a hold set while the device was light gives way to Auto once the device has turned dark');
   await ctx.close();
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`);

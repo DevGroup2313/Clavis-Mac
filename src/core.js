@@ -149,7 +149,7 @@ LV.hl=function(text,words,max){text=String(text||"");if(max)text=LV.trunc(text,m
 var SKEY="clavis_settings";
 LV.DEFAULTS={libLink:"",libLinkUrl:"",libLinkName:"",lang:(function(l){l=(l||"en").slice(0,2);return l==="fr"||l==="ht"?l:"en";})(navigator.language),dress:"auto",depth:"raised",text:"m",gap:"normal",font:"family",motion:"full",
   links:"underline",snippets:"full",thumbs:true,calmResults:false,perPage:10,ruler:false,
-  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",tabOffer:true,tabDock:"open",pageDark:"auto",ntHide:[],favBar:true,ntShow:{},seal:"instrument",gold:"polished",tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,bar:"simple",
+  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",tabOffer:true,tabDock:"open",pageDark:"auto",ntHide:[],favBar:true,ntShow:{},seal:"instrument",gold:"polished",tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,dressHoldDark:null,ground:"tint",bar:"simple",
   wikiLang:"auto",safe:true,seSite:"stackoverflow",marginaliaKey:"",openalexKey:"",mailto:"",
   ipFrom:"auto",ipTo:"",ipRecent:[],suggestWeb:"off",offlineOnly:false,braveKey:"",searxUrl:"",adLinks:"down",
   tabs:["all","web","images","videos","books","places"],
@@ -160,7 +160,24 @@ LV.S=(function(){var s={};try{s=JSON.parse(localStorage.getItem(SKEY)||"{}")||{}
   /* build 143: the Videos tab joins a row of tabs left as it was built */
   if(JSON.stringify(o.tabs)==='["all","web","images","books","places"]')o.tabs=["all","web","images","videos","books","places"];
   return o;})();
-LV.save=function(){try{localStorage.setItem(SKEY,JSON.stringify(LV.S));}catch(e){}};
+/* build 173: her settings kept as she set them, at the root. Her words (3 December 2026): "Clavis does not seem to remember my display settings
+   for the colour themes, they seem to reset on their own, please investigate this issue and fix it at its root". The root: each window of
+   Clavis (a second window, a private one) and each frame of the same page held its own copy of the settings, read when it opened, and wrote
+   that whole copy back whenever it saved anything at all (a tab's dock, the favourites' bar): a window opened before a colour was chosen
+   wrote the old colour back over it. Now a window writes only what it changed, over the settings as they stand, and takes in at once what
+   another window changed (LV.sync, on the store's own event; with the sign-in on, once lock.js has opened the new value). */
+var BASE={};function snapS(){BASE={};for(var k in LV.S)BASE[k]=JSON.stringify(LV.S[k]);}snapS();
+function storedS(){try{var o=JSON.parse(localStorage.getItem(SKEY)||"{}");return o&&typeof o==="object"?o:{};}catch(e){return {};}}
+LV.save=function(){try{var cur=storedS(),k;
+    for(k in LV.S){var j=JSON.stringify(LV.S[k]);if(j!==BASE[k])cur[k]=LV.S[k];}
+    for(k in cur)if((k in LV.S)&&JSON.stringify(LV.S[k])===BASE[k]&&JSON.stringify(cur[k])!==BASE[k])LV.S[k]=cur[k];
+    localStorage.setItem(SKEY,JSON.stringify(cur));snapS();}catch(e){}};
+LV.sync=function(){var cur=storedS(),moved=[];
+  for(var k in cur){if(!(k in LV.S))continue;var j=JSON.stringify(cur[k]);if(j!==BASE[k]&&JSON.stringify(LV.S[k])===BASE[k]){LV.S[k]=cur[k];BASE[k]=j;moved.push(k);}}
+  if(moved.length){try{LV.dress();}catch(e){}moved.forEach(function(k){LV.emit("settings",k);});}
+  return moved;};
+window.addEventListener("storage",function(e){if(e.key===SKEY)LV.sync();});
+window.addEventListener("clavis-store",function(e){if(e.detail&&e.detail.key===SKEY)LV.sync();});
 /* build 120. Her words (27 November 2026): "I want you to use the wisteria lane but I want the colours of the app to be adjusted further
    to best compliment the cooler shade of wisteria". Wisteria is the Day colour, given once to every copy that has not had it yet, so the
    apps already on her devices change too; another can still be chosen in Display, Look, and is kept. */
@@ -182,6 +199,11 @@ LV.save=function(){try{localStorage.setItem(SKEY,JSON.stringify(LV.S));}catch(e)
   if(S.tintDay==="gilt"){S.tintDay="wisteria";ch=true;}if(ch)LV.save();}catch(e){}})();
 /* build 134: Dusk (the tan dress) is gone, at her word ("I told you that I wanted it GONE!"): a copy that kept it opens on Auto */
 (function(){try{if(LV.S.dress==="dusk"){LV.S.dress="auto";LV.save();}}catch(e){}})();
+/* build 173: the ground as drawn. White is white throughout. Wisteria's own ground is white with Wisteria's trim, so "Wisteria, white
+   cards" is Wisteria itself; Lapis and Lavender lay their colour on the ground, with their cards in it or in white. Older choices: "White,
+   Wisteria cards" (gone in build 161) and the first white switch open as White. */
+LV.groundOf=function(S){var g=S.ground,wis=(S.tintDay||"wisteria")==="wisteria";
+  return g==="white"?"white":g==="tint-white"?(wis?"tint":"tint-white"):g==="tint"?"tint":((g==="white-tint"||S.whiteGround)?"white":"tint");};
 LV.set=function(k,v){LV.S[k]=v;if(k==="dress")LV.S.dressHold=0;LV.save();LV.dress();LV.emit("settings",k);};
 /* the encyclopaedia follows Clavis, except that a Kreyòl reader is given the French Wikipedia, which holds far more;
    the Kreyòl one is a choice under Search */
@@ -219,9 +241,11 @@ LV.sysDark=null;
    answer kept from an older build is let go. */
 function deviceDark(){return LV.sysDark===true||!!(mqDark&&mqDark.matches);}
 var lastDark=deviceDark();
-/* a hold is for this visit only: Clavis opens again in Auto */
-if(LV.S.dressHold){LV.S.dress="auto";LV.S.dressHold=0;LV.save();}
-function deviceMoved(){var now=deviceDark();if(lastDark!==null&&now!==lastDark&&LV.S&&LV.S.dressHold){LV.S.dressHold=0;LV.S.dress="auto";LV.save();LV.emit("settings","dress");}lastDark=now;}
+/* build 173: a hold (the side column's day-or-night key pressed while Auto was on) is kept until the device itself next turns, even across
+   a restart: it was let go at every start, so Clavis seemed to forget the look she had chosen. It is let go at a start only when the
+   device has turned since it was set (dressHoldDark: whether the device was dark then). */
+if(LV.S.dressHold&&LV.S.dressHoldDark!==undefined&&LV.S.dressHoldDark!==null&&!!LV.S.dressHoldDark!==deviceDark()){LV.S.dress="auto";LV.S.dressHold=0;LV.S.dressHoldDark=null;LV.save();}
+function deviceMoved(){var now=deviceDark();if(lastDark!==null&&now!==lastDark&&LV.S&&LV.S.dressHold){LV.S.dressHold=0;LV.S.dressHoldDark=null;LV.S.dress="auto";LV.save();LV.emit("settings","dress");}lastDark=now;}
 function setSysDark(v){if(v!==true&&v!==false){if(v===null){var had=LV.sysDark!==null;LV.sysDark=null;try{localStorage.removeItem("clavis_sysdark");}catch(e){}if(had){deviceMoved();if(LV.S&&LV.S.dress==="auto")LV.dress();}}return;}
   var was=LV.sysDark;LV.sysDark=v;try{localStorage.setItem("clavis_sysdark",v?"1":"0");}catch(e){}deviceMoved();if(was!==v&&LV.S&&LV.S.dress==="auto")LV.dress();}
 LV.askDevice=function(){try{
@@ -230,7 +254,7 @@ LV.askDevice=function(){try{
 /* the side column's day-or-night key changes the look for now without forgetting Auto: chosen while Auto was on, it holds until the device
    itself next turns from day to night or back, and from then Auto follows the device again. A dress chosen by name (Display, the door) is
    kept as chosen. */
-LV.flipDress=function(){var to=LV.night()?"day":"night",hold=LV.S.dress==="auto"||!!LV.S.dressHold;LV.S.dress=to;LV.S.dressHold=hold?1:0;LV.save();LV.dress();LV.emit("settings","dress");};
+LV.flipDress=function(){var to=LV.night()?"day":"night",hold=LV.S.dress==="auto"||!!LV.S.dressHold;LV.S.dress=to;LV.S.dressHold=hold?1:0;LV.S.dressHoldDark=hold?(deviceDark()?1:0):null;LV.save();LV.dress();LV.emit("settings","dress");};
 window.addEventListener("pywebviewready",LV.askDevice);
 window.addEventListener("focus",LV.askDevice);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)LV.askDevice();});
@@ -255,7 +279,7 @@ LV.dress=function(){var r=document.documentElement,S=LV.S;if(S.dress==="dusk")S.
   r.setAttribute("data-dress",d);r.setAttribute("data-depth",S.depth);r.setAttribute("data-text",S.text);r.setAttribute("data-gap",S.gap);
   r.setAttribute("data-font",S.font);r.setAttribute("data-motion",S.motion);r.setAttribute("data-links",S.links);r.setAttribute("data-snippets",S.calmResults?"short":S.snippets);
   r.setAttribute("data-thumbs",S.thumbs&&!S.calmResults?"1":"0");r.setAttribute("data-calm-results",S.calmResults?"1":"0");r.setAttribute("data-ruler",S.ruler?"1":"0");r.setAttribute("data-paper",S.paper==="pearl"?"pearl":"ivory");  /* build 118: Parchment, the tan paper, is retired; a stored Parchment opens as Ivory */
-  r.setAttribute("data-tint-day",S.tintDay||"wisteria");r.setAttribute("data-ground",/^(tint|white|tint-white)$/.test(S.ground)?S.ground:(S.ground==="white-tint"||S.whiteGround?"white":"tint"));   /* build 161: "White, Wisteria cards" gone, at her word: its choice becomes the plain white ground */   /* build 160: the ground and the cards, four ways (build 159: the white ground) */r.setAttribute("data-tint-night",S.tintNight||"aubergine");
+  r.setAttribute("data-tint-day",S.tintDay||"wisteria");r.setAttribute("data-ground",LV.groundOf(S));   /* build 173: Wisteria's ground is white, with Wisteria's trim; "Wisteria, white cards" is Wisteria now; Lapis and Lavender keep their three */   /* build 161: "White, Wisteria cards" gone, at her word: its choice becomes the plain white ground */   /* build 160: the ground and the cards, four ways (build 159: the white ground) */r.setAttribute("data-tint-night",S.tintNight||"aubergine");
   r.setAttribute("data-bar",S.bar==="full"?"full":"simple");
   r.lang=LV.lang();
   var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",d==="night"?({onyx:"#0e0e11",midnight:"#0c111b"}[S.tintNight]||"#110d14"):d==="dusk"?"#e4dfd3":(S.tintDay||"wisteria")==="wisteria"?"#fdf9fa":S.paper==="pearl"?"#f9f9fa":"#fcfcfa");

@@ -58,7 +58,8 @@ function hide(){clearTimeout(timer);timer=0;shownFor=null;if(bubble){bubble.clas
 function place(el){var r=el.getBoundingClientRect(),b=bubble.getBoundingClientRect(),gap=8,vw=document.documentElement.clientWidth;
   var top=r.top-b.height-gap,below=top<6;if(below)top=r.bottom+gap;
   var left=Math.max(8,Math.min(vw-b.width-8,r.left+r.width/2-b.width/2));
-  bubble.style.top=Math.round(top+window.scrollY)+"px";bubble.style.left=Math.round(left+window.scrollX)+"px";bubble.classList.toggle("cv-tip-below",below);}
+  /* build 173: pinned to the window (position fixed), so a tip can never widen the page */
+  bubble.style.top=Math.round(top)+"px";bubble.style.left=Math.round(left)+"px";bubble.classList.toggle("cv-tip-below",below);}
 function show(el){var t=tipFor(el);if(!t||!el.isConnected)return;
   if(!bubble){bubble=document.createElement("div");bubble.className="cv-tip";bubble.setAttribute("role","tooltip");bubble.id="cv-tip";document.body.appendChild(bubble);}
   bubble.textContent=t;bubble.classList.add("cv-tip-on");shownFor=el;place(el);}
@@ -70,5 +71,7 @@ document.addEventListener("focusin",function(e){var el=target(e.target);if(!el)r
 document.addEventListener("focusout",hide);
 ["pointerdown","keydown","wheel"].forEach(function(t){document.addEventListener(t,hide,true);});
 window.addEventListener("scroll",hide,true);window.addEventListener("blur",hide);
+/* build 173: a tip goes when the window changes size (left where it stood, it could reach past a narrowed window and widen the page) */
+window.addEventListener("resize",hide);
 LV.tips={tipFor:tipFor,show:show,hide:hide};
 })();

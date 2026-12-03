@@ -153,7 +153,7 @@ function install(W){
       if(rg&&!plain(t0)){try{t0.focus();var sl=W.getSelection();sl.removeAllRanges();sl.addRange(rg);}catch(e){}}
       insert(t0,text,asPlain?"":r.html);close();},
     function(){note(T("This device keeps its clipboard private here. Press "+key("V")+" to paste.","Cet appareil garde son presse-papiers privé ici. Appuyez sur "+key("V")+" pour coller.","Aparèy sa a kenbe klipbòd li prive isit la. Peze "+key("V")+" pou kole."));});}
-  function copy(text,cut){if(!text)return;var rg=null;
+  function copy(text,cut){if(!text)return;var rg=null;copied(cut);
     if(cut&&target&&!plain(target)){try{var sl=W.getSelection();if(sl&&sl.rangeCount)rg=sl.getRangeAt(0).cloneRange();}catch(e){}}
     CB.write(text,D);
     if(cut&&target){if(plain(target)){var a=target.selectionStart,b=target.selectionEnd;if(b>a){target.focus();var ok=false;try{ok=D.execCommand("delete",false,null);}catch(e){}if(!ok){target.setRangeText("",a,b,"end");tell(target);}}}
@@ -182,6 +182,15 @@ function install(W){
   function answer(x,y,el){var f=fieldOf(el);if(f){openField(x,y,f);return true;}if(hasSel()){openSel(x,y);return true;}return false;}
 
   /* the right press: the menu where there is something to edit or copy, and nothing anywhere else */
+  /* build 173: the little notice when words are copied, as Ingenium and Phaistos give it (her words, 3 December 2026: "I also want the little
+     'Saved' notifications that I get when I copy a selection inside of Ingenium and Phaistos to be added to Clavis as well ... and be made
+     standard"): from the right press's Copy and Cut, and from the keyboard's own copy (never twice for one copy) */
+  var lastCopied=0;
+  function copied(cut){var now=Date.now();if(now-lastCopied<700)return;lastCopied=now;try{var T=words(),L=HOST.LV;if(L&&L.toast)L.toast(cut?T("Cut","Coupé","Koupe"):T("Copied","Copié","Kopye"));}catch(e){}}
+  D.addEventListener("copy",function(){var s="";try{s=String(W.getSelection()||"");}catch(e){}var a=D.activeElement;
+    try{if(!s&&a&&(a.tagName==="TEXTAREA"||a.tagName==="INPUT")&&typeof a.selectionStart==="number")s=a.value.substring(a.selectionStart,a.selectionEnd);}catch(e){}
+    if(s&&s.trim())copied(false);},true);
+  D.addEventListener("cut",function(){copied(true);},true);
   D.addEventListener("contextmenu",function(e){
     if(menu&&menu.contains(e.target)){e.preventDefault();return;}
     if(Date.now()<swallow){e.preventDefault();e.stopPropagation();return;}

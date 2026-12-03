@@ -152,20 +152,21 @@ const HEAD = 'What are you looking for?', MINE = 'What shall we find today?';
   // Menu (Ingenium's Side bar): the order of the rooms in each group, and which it shows; the bar follows
   await p.evaluate(() => LV.studio.open('menu')); await p.waitForSelector('#st-mm');
   ok(await p.$$eval('#st-mm .st-mm-row', l => ['display', 'home', 'studio'].every(r => { const e = l.find(x => x.dataset.room === r); return e && !!e.querySelector('.st-lockic') && !e.querySelector('.st-switch'); })), 'the Menu in miniature: Display, Home and the Author Studio always stay (locked), so the way back is never hidden');
+  /* build 173: Fontes is among the apps now; the rooms are Home, Your library, Travel, Interpres, History */
   await p.focus('#st-mm .st-mm-row[data-room="travel"] .st-grip'); await p.keyboard.press('ArrowUp'); await p.waitForTimeout(300);
-  ok(await p.$$eval('#st-mm ul[data-group="rooms"] .st-mm-row', l => l.map(e => e.dataset.room).join(',')) === 'home,library,travel,fontes,interpres,history', 'its handle and ↑ move Travel before Fontes');
+  ok(await p.$$eval('#st-mm ul[data-group="rooms"] .st-mm-row', l => l.map(e => e.dataset.room).join(',')) === 'home,travel,library,interpres,history', 'its handle and ↑ move Travel before your library');
   ok(await p.evaluate(() => { const a = document.activeElement, r = a && a.closest && a.closest('.st-mm-row'); return !!r && r.dataset.room === 'travel'; }), 'and the handle keeps the focus, to move it again');
   const hg = await (await p.$('#st-mm .st-mm-row[data-room="history"] .st-grip')).boundingBox(), lg = await (await p.$('#st-mm .st-mm-row[data-room="library"]')).boundingBox();
   await p.mouse.move(hg.x + hg.width / 2, hg.y + hg.height / 2); await p.mouse.down(); await p.mouse.move(hg.x + hg.width / 2, lg.y + 3, { steps: 14 }); await p.mouse.up(); await p.waitForTimeout(400);
-  ok(await p.$$eval('#st-mm ul[data-group="rooms"] .st-mm-row', l => l.map(e => e.dataset.room).join(',')) === 'home,history,library,travel,fontes,interpres', 'dragged by its handle, History goes where it is let go');
+  ok(await p.$$eval('#st-mm ul[data-group="rooms"] .st-mm-row', l => l.map(e => e.dataset.room).join(',')) === 'home,travel,history,library,interpres', 'dragged by its handle, History goes where it is let go');
   await p.click('#st-show-history'); await p.waitForTimeout(250);
   ok(await p.$eval('#st-show-history', e => e.getAttribute('aria-checked') === 'false') && await p.$eval('#st-mm .st-mm-row[data-room="history"]', e => e.classList.contains('off')), 'its switch hides History');
   ok(/rgb\(125, 79, 134\)|rgb\(97, 56, 106\)/.test(await p.$eval('#st-show-library', e => getComputedStyle(e).backgroundImage)), 'a switch that is on is Wisteria, not the faded gold');
   await p.click('#st-close'); await p.click('#bar-menu'); await p.waitForSelector('#mn-travel');
-  const mo = await p.evaluate(() => { const ids = [...document.querySelectorAll('.sheet .mn .mn-row')].map(e => e.id); return { order: ids.indexOf('mn-travel') < ids.indexOf('mn-fontes'), hid: document.getElementById('mn-history').classList.contains('st-hid') && !document.getElementById('mn-history').offsetParent,
-    bar: (() => { const t = document.getElementById('bar-travel'), f = document.getElementById('bar-fontes'), hs = document.getElementById('bar-history'); return !!(t && f && hs && (t.compareDocumentPosition(f) & 4) && hs.classList.contains('st-hid')); })() }; });
-  ok(mo.order && mo.hid, 'the Menu follows: Travel before Fontes, History hidden');
-  ok(mo.bar, 'and the bar too: its Travel key before Fontes, its History key hidden');
+  const mo = await p.evaluate(() => { const ids = [...document.querySelectorAll('.sheet .mn .mn-row')].map(e => e.id); return { order: ids.indexOf('mn-travel') < ids.indexOf('mn-library'), hid: document.getElementById('mn-history').classList.contains('st-hid') && !document.getElementById('mn-history').offsetParent,
+    bar: (() => { const t = document.getElementById('bar-travel'), f = document.getElementById('bar-library'), hs = document.getElementById('bar-history'); return !!(t && f && hs && (t.compareDocumentPosition(f) & 4) && hs.classList.contains('st-hid')); })() }; });
+  ok(mo.order && mo.hid, 'the Menu follows: Travel before your library, History hidden');
+  ok(mo.bar, 'and the bar too: its Travel key before Library, its History key hidden');
   await p.keyboard.press('Escape');
   await p.evaluate(() => LV.studio.open('menu')); await p.click('#st-side-reset'); await p.waitForTimeout(150);
   ok(await p.evaluate(() => !document.querySelector('.st-hid#bar-history') && JSON.stringify(LV.studio.state().side) === '{}'), 'The order it was built with, every room shown: as built again');

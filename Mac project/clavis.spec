@@ -88,5 +88,14 @@ if sys.platform == 'darwin':
             'NSMicrophoneUsageDescription': 'Scriba writes what you say. What it hears stays on this device.',
             # build 164: the Mac lists Clavis among its web browsers and hands it the links it is asked to open (app.py: mac_link_events)
             'CFBundleURLTypes': [{'CFBundleURLName': 'Web site address', 'CFBundleTypeRole': 'Viewer', 'CFBundleURLSchemes': ['http', 'https']}],
+            # build 173: and the pages saved on this computer it may be asked to open as the browser (HTML, XHTML; SVG and PDF where she
+            # chooses Clavis for them): the Mac hands each with the Open Documents event (app.py: mac_link_events). Without these, the Mac
+            # said that Clavis "cannot open files in the HTML text format".
+            'CFBundleDocumentTypes': [
+                {'CFBundleTypeName': 'Web page', 'CFBundleTypeRole': 'Viewer', 'LSHandlerRank': 'Default',
+                 'LSItemContentTypes': ['public.html', 'public.xhtml']},
+                {'CFBundleTypeName': 'Picture or document for the web', 'CFBundleTypeRole': 'Viewer', 'LSHandlerRank': 'Alternate',
+                 'LSItemContentTypes': ['public.svg-image', 'com.adobe.pdf']},
+            ],
         },
     )
