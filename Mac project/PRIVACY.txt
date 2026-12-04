@@ -1,0 +1,89 @@
+CLAVIS
+PRIVACY NOTICE
+Version 1, 4 December 2026. Made by Yannie D. Forest.
+
+============================================================================
+
+1. WHO THIS NOTICE IS FROM
+
+Clavis is made by Yannie D. Forest, its owner under its licence. Questions
+about this notice: the contact its maker adds.
+
+2. WHAT CLAVIS KEEPS, AND WHERE
+
+What you do in Clavis stays on the device you use it on: your searches and
+the pages you visit (History), what you keep (the Library, and pages and
+topics taken offline), what waits on your desk, your notes, thoughts and
+sources, your display choices and settings, the sites you pin, your answer
+to these terms, and your sign-in record.
+
+In a browser, in the page's own storage; in the computer apps, in the app's
+own storage, with a few small files of its own (the window's size, links
+handed to a Clavis already open, kept for two minutes, and a log of
+problems); on a phone or tablet, in the app's own storage. None of it is
+sent to its maker.
+
+3. SEALED WITH YOUR PASSWORD
+
+With a sign-in on this device, everything Clavis keeps is sealed (AES-GCM)
+under a 256-bit key of its own, itself sealed by your password (stretched
+with PBKDF2 and SHA-256, at least 600,000 rounds) and by ten recovery words.
+Only its look and a few marks of its own (such as whether the guided tour
+was shown) stay plain, never what you search, keep or write. The keys are
+held only in memory, never written anywhere, and Clavis locks itself after a
+quarter of an hour untouched, or the time you choose. Without a sign-in,
+Clavis opens as a guest and keeps what it keeps unsealed. If every way back
+in is lost, no one can open what is sealed. A sealed backup carries
+everything to another device, sealed with a password you choose.
+
+4. WHEN CLAVIS GOES ONLINE
+
+Only when you ask, and only for that request:
+
+- A search: the sources that answer that kind of search, such as Wikipedia
+    and Wikidata, DuckDuckGo's instant answers, Marginalia, OpenAlex,
+    Crossref, Semantic Scholar, Europe PMC, PubMed, DOAJ, DBLP, ORCID, Open
+    Library, the Internet Archive, OpenStreetMap, Photon and OSRM for places
+    and routes, Open-Meteo for the weather, Frankfurter and ExchangeRate-API
+    for currencies, Nager.Date for holidays, Wiktionary, Tatoeba, MyMemory
+    and Apertium for words and translation, Stack Exchange, Hacker News,
+    GitHub, GDELT, Openverse, Wikimedia Commons and SepiaSearch.
+- A page you open: that page's own site, as in any browser.
+- A source you add: Brave Search, OpenAlex or Marginalia with your own key,
+    or a SearXNG server you name.
+- Suggestions from Wikipedia as you type: only if you turn them on (they are
+    off at first).
+- Your email address: to Crossref and OpenAlex, only if you give it for
+    their polite pool (none is given at first).
+- Scriba, on the Desk, the first time you dictate or add slides from a PDF:
+    its speech engine and its PDF reader from jsDelivr, and its speech model
+    from Hugging Face, fetched once and then kept on this device.
+- Check every source (in Status): one test question to each source, only
+    when you press it.
+
+Clavis's own requests carry no cookies, and tell a site where they come
+from, never the page. Each service handles what it receives under its own
+privacy policy. With Stay offline on (in Status), Clavis asks no source: it
+searches only what this device keeps.
+
+5. TRACKERS
+
+Clavis takes the tracking and affiliate marks off links before a page is
+opened or kept. A private window keeps nothing: no history, no cookies, no
+cache.
+
+6. YOUR CHOICES
+
+Its maker holds no data about you from Clavis, so it is all in your hands on
+your device: see it, export your library, save a sealed backup, forget a
+search or anything you kept. For data an outside service holds, ask that
+service.
+
+7. CHILDREN
+
+Clavis is not made for children under the age the lawyer sets.
+
+8. CHANGES
+
+A new version of this notice comes with a new build of Clavis, with its
+date, and Clavis asks again.

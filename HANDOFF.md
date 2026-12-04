@@ -1268,8 +1268,15 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_browser155.js http://127.0.0.1:8151/clavis.html (the side buttons over a website, the logo shown now, the astrolabe in view), python3 -I tests/t_icons155.py
   node tests/t_default164.js http://127.0.0.1:8151/clavis.html (Clavis as the device's browser: the Mac, the tablet and the iPhone)
   node tests/t_sky177.js http://127.0.0.1:8151/clavis.html (the live time on the top bar, and the sky and the day it opens)
+  node tests/t_terms178.js http://127.0.0.1:8151/clavis.html OUT_DIR (the terms asked once, In short and the way back, Decline,
+    I agree kept, and About's three to read again: the terms, the privacy notice and the licence)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 177.
+  Every test that opens Clavis agrees to the terms first through tests/mock.js (install, or agreed(ctx) alone), as one who agreed
+  before; t_terms178 alone meets the sheet, with install(ctx, { terms: false }).
+- python3 -I tools/make_notices.py -> THIRD_PARTY_NOTICES.txt; node tools/terms_txt.js -> TERMS.txt and PRIVACY.txt (the words
+  of src/terms.js, in English). tools/make_apps.py runs both and puts LICENCE.txt, TERMS.txt, PRIVACY.txt and
+  THIRD_PARTY_NOTICES.txt in every app; it stops if LICENCE.txt differs from Ingenium's source/licence/LICENCE_clavis.txt.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 178.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
@@ -1277,6 +1284,9 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
 THE FAMILY'S CONVENTIONS (keep them)
 - "© 2026 Yannie D. Forest. All rights reserved." and "Designed and built by Yannie D. Forest"; show only the build
   number, no build dates. Copyright header with NO LICENCE IS GRANTED in READMEs.
+- Clavis has its own licence (LICENCE.txt, the family's form, made in Ingenium's source/licence), terms of use, privacy
+  notice and consent prompt (src/terms.js, build 178), and THIRD_PARTY_NOTICES.txt for the work of others it carries.
+  When the terms change, raise TERMS_V in src/terms.js and every copy asks once again.
 - No endless scrolling; settings in rooms with a plain line saying what each holds, a tip under every choice, a
   "find a setting" box and a "show every setting" key; dropdowns legible in dark mode; fits an iPhone screen; raised
   keys (Depth: Raised/Flat); Day/Dusk/Night/Auto; Motion Full/Calm/Still; the 💭 thoughts panel and the quiet screen
@@ -1580,3 +1590,57 @@ THE FAMILY'S CONVENTIONS (keep them)
   phone (three skies to a row, nothing wider than the screen); no errors.
   THE SUITE on build 177 (34 files): every file passes, 0 failures. t_smoke now counts 18 tour cards (the time's step is new), so
   its line reads "4 / 18". Served page checked by its SHA-256 before the tests.
+- Build 178 (4 December): Clavis's own terms of use and privacy notice, asked once, beside its own licence and the notices for the
+  work of others it carries.
+  HER WORDS. On the live preview she approved: "there is no way to go back after clicking on the "Read it in full" text that opens up
+  the full text, I can't find a visible path back to where I was, please fix that. I also want you to underline the "Read it in full"
+  text and also make it animated upon hover instead of just flat and motionless ... built the Clavis terms sheet into the app"; "I also
+  don't see my name on the terms page, it was built by me and should be reflected there"; and "I don't want the line to change colours
+  when I hover over it, please remove that effect."
+  THE SHEET (src/terms.js; its rules at the foot of src/clavis.css under "build 178"), in the family's form (Ingenium's Before you
+  begin). It is asked once, at the first start, when nothing else stands at the front: the welcome door, the committee's card, the
+  guided tour and the sign-in's door go first (a watch on the page waits for them, then 450 ms more). It stands over the page (layer
+  2147482999, under the sign-in's door) and sets the rest aside (inert) until it is answered, so no key, shortcut or click acts behind
+  it; the sign-in's door, the committee's card, the toasts and the tips stay free. The head: BEFORE YOU BEGIN, Clavis's terms,
+  "Designed and built by" with the maker's name (LV.AUTHOR, as About gives it), and a line saying that Clavis asks once, and again only
+  when the terms change. Three tabs: In short (six raised cards, each with its picture, its title, its line and Read it in full,
+  underlined, its arrow moving on hover, its colour kept), the Terms of use (ten sections) and the Privacy notice (eight). Read it in
+  full opens the section it sums up, lit with a gold bar, with "Back to In short" held at the top of the reading well; that key, or
+  Escape, goes back to the card it came from, at the same place in the list. Below: the version, the switch "I have read and agree to
+  the Terms of use and the Privacy notice", Decline, and I agree (the door's Wisteria pearl, its rules copied exactly; it wakes only
+  once the switch is on). Decline shows "Clavis stays closed", with Read the terms again, which opens the Terms with the switch off
+  again. Tab stays within the sheet; Escape never puts it aside.
+  THE ANSWER. Kept on this device only (clavis_terms: the version, the moment, the build and the edition; sealed with the rest when
+  Clavis is signed in) and never sent. About Clavis shows when the terms were agreed, and three raised cards to read again: the Terms
+  of use, the Privacy notice and the licence (LICENCE.txt, carried in the page and laid out as it stands: its plain words, its parts,
+  sections and clauses; in French and Kreyòl the plain words come first, with a note that the licence itself is in English). Each opens
+  in a reader with Back to About (Escape too). When the terms change, raise TERMS_V in src/terms.js and every copy asks once again.
+  THE PRIVACY NOTICE. Each fact in it was checked against the code on 4 December. It names every time Clavis goes online, and why: the
+  sources a search asks, a page opened, a source added, Wikipedia's suggestions, the address given for the polite pool, Check every
+  source, and Scriba on the Desk (its speech engine and its PDF reader from jsDelivr, and its speech model from Hugging Face, fetched
+  once on first use and then kept on the device). No cookies, no analytics, no update check; Stay offline keeps Clavis from the network.
+  The contact and the minimum age stay as dotted blanks until they are given, as in Ingenium's notice.
+  THE PAPERS. Four files stand at the root and in every app (the Mac, Windows, Fire tablet and iPhone projects; the desktop apps carry
+  them beside the program): LICENCE.txt (Clavis's own, version 3 of 25 October 2026, made in Ingenium's source/licence), TERMS.txt and
+  PRIVACY.txt (tools/terms_txt.js, from the very words the app shows) and THIRD_PARTY_NOTICES.txt (tools/make_notices.py, from the
+  licence file beside each part: WordNet, SCOWL, citeproc-js, the CSL styles and locales, PDF.js with core-js, Fluent Emoji,
+  OurAirports and the fonts, each copyright line read from the part itself). platforms/LICENCE.txt is gone; README.md points to the
+  four, and the page's head names Clavis's licence and the notices.
+  ALSO MENDED. vendor/SCOWL-LICENCE.txt and vendor/PDFJS-LICENCE.txt now say truly how Clavis uses each part, and
+  fonts/OFL-Cormorant-Cinzel.txt names every font file with its own copyright line. What's new has build 178 in three languages.
+  UNCERTAIN. citeproc-js names itself 2.4.63 in Clavis's copy, while its PROCESSOR_VERSION line reads 1.4.61; the notices give 2.4.63,
+  as recorded when it was brought in.
+  FOR HER REVIEW. The French and Kreyòl of the terms and the notice are mine, not a lawyer's or a native speaker's; the Author Studio's
+  Find words can change any line.
+  TESTS. New tests/t_terms178.js (53 checks): asked after the welcome door and never over it; the maker's name read from LV.AUTHOR;
+  the sheet over everything and the rest inert; three tabs and six cards underlined; Read it in full moving under the pointer with its
+  colour kept, opening its section lit, and Back to In short (or Escape) going back to the same place; nothing behind it answering, and
+  Tab kept within; Decline and Read the terms again; I agree kept, and not asked again after a new start; About's line and its three
+  readers with Back to About, and the whole licence laid out; the guided tour first; with the door off, asked at the start; waiting
+  while the sign-in's door stands, and asked once it is hidden; a phone, Night, French and Kreyòl; no errors. tests/mock.js agrees to
+  the terms for every other test (install, or agreed(ctx) alone).
+  THE SUITE on build 178 (35 files, t_lang among them): 1,261 checks passed and t_lang passed, 0 failures. The last mend (the terms
+  watching the sign-in's door, which is hidden rather than taken away) came after the first full run, so t_terms178 (53/0), t_lock
+  (42/0), t_smoke (188/0) and t_interpres (77/0) ran again on the final page, served and checked by its SHA-256; two of Interpres's
+  checks had missed while four tests ran at once and pass alone. The Python tests t_icons150, t_icons153, t_icons155 and t_tabs_host
+  pass, and every PyInstaller spec, the generated ones included, still compiles.

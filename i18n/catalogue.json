@@ -56,6 +56,15 @@
 "bare": true
 },
 {
+"en": " at ",
+"fr": " à ",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": " a "
+},
+{
 "en": " BC",
 "fr": " av. J.-C.",
 "where": [
@@ -297,6 +306,15 @@
 "ht": "(nòt vid)"
 },
 {
+"en": ") on ",
+"fr": ") le ",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": ") nan dat "
+},
+{
 "en": "+ Catch another",
 "fr": "+ En saisir une autre",
 "where": [
@@ -404,6 +422,15 @@
 "ht": ". Vid, li tounen Clavis."
 },
 {
+"en": ". Kept on this device only.",
+"fr": ". Gardé sur cet appareil seulement.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": ". Sa rete sou aparèy sa a sèlman."
+},
+{
 "en": ". Open the library",
 "fr": ". Ouvrir la bibliothèque",
 "where": [
@@ -457,6 +484,15 @@
 "kind": "panel"
 },
 {
+"en": ". Your answer is kept on this device only; the terms stay in About Clavis.",
+"fr": ". Votre réponse n’est gardée que sur cet appareil ; les conditions restent dans À propos de Clavis.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": ". Repons ou rete sou aparèy sa a sèlman; kondisyon yo rete nan Apropo Clavis."
+},
+{
 "en": "1 note",
 "fr": "1 note",
 "where": [
@@ -483,6 +519,33 @@
 "kind": "panel"
 },
 {
+"en": "1. These terms and the licence",
+"fr": "1. Ces conditions et la licence",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "1. Kondisyon sa yo ak lisans lan"
+},
+{
+"en": "1. Who this notice is from",
+"fr": "1. De qui vient cet avis",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "1. Ki moun avi sa a soti"
+},
+{
+"en": "10. Contact",
+"fr": "10. Contact",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "10. Kontak"
+},
+{
 "en": "15 minutes",
 "fr": "15 minutes",
 "where": [
@@ -492,6 +555,60 @@
 "ht": "15 minit"
 },
 {
+"en": "2. What Clavis keeps, and where",
+"fr": "2. Ce que Clavis garde, et où",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "2. Sa Clavis kenbe, ak ki kote"
+},
+{
+"en": "2. Who may use Clavis",
+"fr": "2. Qui peut utiliser Clavis",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "2. Ki moun ki ka sèvi ak Clavis"
+},
+{
+"en": "3. Sealed with your password",
+"fr": "3. Scellé par votre mot de passe",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "3. Sele ak modpas ou"
+},
+{
+"en": "3. What you write is yours",
+"fr": "3. Ce que vous écrivez est à vous",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "3. Sa ou ekri se pou ou"
+},
+{
+"en": "4. Results come from others",
+"fr": "4. Les résultats viennent des autres",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "4. Rezilta yo soti nan lòt moun"
+},
+{
+"en": "4. When Clavis goes online",
+"fr": "4. Quand Clavis va en ligne",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "4. Ki lè Clavis ale sou entènèt"
+},
+{
 "en": "5 minutes",
 "fr": "5 minutes",
 "where": [
@@ -499,6 +616,87 @@
 ],
 "kind": "line",
 "ht": "5 minit"
+},
+{
+"en": "5. Sites and services made by others",
+"fr": "5. Les sites et services d’autrui",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "5. Sit ak sèvis lòt moun fè"
+},
+{
+"en": "5. Trackers",
+"fr": "5. Traqueurs",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "5. Swivè"
+},
+{
+"en": "6. Fair use",
+"fr": "6. Usage loyal",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "6. Sèvi avè l kòrèkteman"
+},
+{
+"en": "6. Your choices",
+"fr": "6. Vos choix",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "6. Chwa ou"
+},
+{
+"en": "7. Children",
+"fr": "7. Enfants",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "7. Timoun"
+},
+{
+"en": "7. Your password and your backups",
+"fr": "7. Votre mot de passe et vos sauvegardes",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "7. Modpas ou ak kopi sekou ou yo"
+},
+{
+"en": "8. Changes",
+"fr": "8. Changements",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "8. Chanjman"
+},
+{
+"en": "8. No warranty and no liability",
+"fr": "8. Ni garantie ni responsabilité",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "8. Pa gen garanti, pa gen responsablite"
+},
+{
+"en": "9. Ending, changes and the law",
+"fr": "9. Fin, changements et droit applicable",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "9. Lè sa fini, chanjman ak lalwa"
 },
 {
 "en": ": not a research article",
@@ -545,6 +743,24 @@
 ],
 "kind": "line",
 "ht": "Yon pati ki pote pa louvri: "
+},
+{
+"en": "A copy that is not one of the owner's releases, or that has been changed, is not genuine. It may be harmful: do not run it.",
+"fr": "Une copie qui n’est pas l’une des versions publiées par le propriétaire, ou qui a été modifiée, n’est pas authentique. Elle peut être dangereuse : ne la lancez pas.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Yon kopi ki pa youn nan vèsyon mèt la pibliye, oswa yo te chanje, pa otantik. Li ka danjere: pa lanse l."
+},
+{
+"en": "A copy the owner gave you as a gift comes with a permission to use it. If anyone else gave you a copy and you hold no permission, do not open it: delete it, or ask the owner. Deleting a copy never needs a permission.",
+"fr": "Une copie que le propriétaire vous a offerte s’accompagne d’une autorisation de l’utiliser. Si quelqu’un d’autre vous a donné une copie et que vous n’avez aucune autorisation, ne l’ouvrez pas : supprimez-la, ou demandez au propriétaire. Supprimer une copie ne demande jamais d’autorisation.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Yon kopi mèt la ba ou kòm kado vini ak yon pèmisyon pou sèvi avè l. Si se yon lòt moun ki ba ou yon kopi e ou pa gen okenn pèmisyon, pa louvri l: efase l, oswa mande mèt la. Ou pa janm bezwen pèmisyon pou efase yon kopi."
 },
 {
 "en": "a coupon, cashback or price-comparison site",
@@ -718,6 +934,15 @@
 "ht": "Yon nouvo onglè"
 },
 {
+"en": "A new version of this notice comes with a new build of Clavis, with its date, and Clavis asks again.",
+"fr": "Une nouvelle version de cet avis arrive avec une nouvelle version de Clavis, avec sa date, et Clavis vous redemande votre accord.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Yon nouvo vèsyon avi sa a vini ak yon nouvo vèsyon Clavis, ak dat li, epi Clavis mande ou ankò."
+},
+{
 "en": "A new welcome door: Clavis's astrolabe stands beside the words (above them on a phone), the one logo on the door, and turns when you press it; the guided tour is a raised key; the three lines stand as three rows; Open the search engine opens Home, whose astrolabe turns once round.",
 "fr": "Une nouvelle porte d’accueil : l’astrolabe de Clavis se tient à côté des mots (au-dessus sur un téléphone), seul logo de la porte, et tourne quand vous appuyez dessus ; la visite guidée est une touche en relief ; les trois lignes se tiennent en trois rangées ; Ouvrir le moteur de recherche ouvre l’accueil, dont l’astrolabe fait un tour complet.",
 "where": [
@@ -791,6 +1016,15 @@
 "ht": "Yon paj louvri nan yon fichye deja pote tout anndan l; rezèv la se pou sitwèb la ak aplikasyon yo."
 },
 {
+"en": "A page you open: that page's own site, as in any browser.",
+"fr": "Une page que vous ouvrez : le site de cette page, comme dans tout navigateur.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Yon paj ou louvri: pwòp sit paj sa a, tankou nan nenpòt navigatè."
+},
+{
 "en": "a paid or affiliate click",
 "fr": "un clic payé ou d’affiliation",
 "where": [
@@ -835,6 +1069,33 @@
 ],
 "kind": "line",
 "ht": "Yon poz ou merite"
+},
+{
+"en": "A permission ends as the licence says (clause 7). These terms may change with a new build of Clavis, which then asks again. The law that governs them is in the licence (clause 18).",
+"fr": "Une autorisation prend fin comme le dit la licence (clause 7). Ces conditions peuvent changer avec une nouvelle version de Clavis, qui vous les redemande alors. Le droit qui les régit est indiqué dans la licence (clause 18).",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Yon pèmisyon fini jan lisans lan di l (kloz 7). Kondisyon sa yo ka chanje ak yon nouvo vèsyon Clavis, ki va mande ou ankò lè sa a. Lalwa ki gouvène yo nan lisans lan (kloz 18)."
+},
+{
+"en": "A permission is valid only if it is a file signed with the owner's key, or a written message from the owner.",
+"fr": "Une autorisation n’est valable que si c’est un fichier signé avec la clé du propriétaire, ou un message écrit du propriétaire.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Yon pèmisyon valab sèlman si se yon fichye ki siyen ak kle mèt la, oswa yon mesaj ekri mèt la voye."
+},
+{
+"en": "A permission names one person, allows only what it says, and cannot be passed on.",
+"fr": "Une autorisation nomme une seule personne, ne permet que ce qu’elle dit, et ne peut pas être transmise.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Yon pèmisyon bay non yon sèl moun, li pèmèt sèlman sa li di, epi yo pa ka pase l bay lòt moun."
 },
 {
 "en": "A phrase of your own (12 characters or more)",
@@ -909,6 +1170,24 @@
 "bare": true
 },
 {
+"en": "A search asks the sources for that search; a page you open asks its own site.",
+"fr": "Une recherche interroge les sources pour cette recherche ; une page que vous ouvrez interroge son propre site.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Yon rechèch mande sous yo pou rechèch sa a sèlman; yon paj ou louvri mande pwòp sit li."
+},
+{
+"en": "A search: the sources that answer that kind of search, such as Wikipedia and Wikidata, DuckDuckGo's instant answers, Marginalia, OpenAlex, Crossref, Semantic Scholar, Europe PMC, PubMed, DOAJ, DBLP, ORCID, Open Library, the Internet Archive, OpenStreetMap, Photon and OSRM for places and routes, Open-Meteo for the weather, Frankfurter and ExchangeRate-API for currencies, Nager.Date for holidays, Wiktionary, Tatoeba, MyMemory and Apertium for words and translation, Stack Exchange, Hacker News, GitHub, GDELT, Openverse, Wikimedia Commons and SepiaSearch.",
+"fr": "Une recherche : les sources qui répondent à ce genre de recherche, comme Wikipédia et Wikidata, les réponses instantanées de DuckDuckGo, Marginalia, OpenAlex, Crossref, Semantic Scholar, Europe PMC, PubMed, DOAJ, DBLP, ORCID, Open Library, l’Internet Archive, OpenStreetMap, Photon et OSRM pour les lieux et les itinéraires, Open-Meteo pour la météo, Frankfurter et ExchangeRate-API pour les devises, Nager.Date pour les jours fériés, Wiktionary, Tatoeba, MyMemory et Apertium pour les mots et la traduction, Stack Exchange, Hacker News, GitHub, GDELT, Openverse, Wikimedia Commons et SepiaSearch.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Yon rechèch: sous ki reponn kalite rechèch sa a, tankou Wikipedya ak Wikidata, repons enstantane DuckDuckGo, Marginalia, OpenAlex, Crossref, Semantic Scholar, Europe PMC, PubMed, DOAJ, DBLP, ORCID, Open Library, Internet Archive, OpenStreetMap, Photon ak OSRM pou kote ak wout, Open-Meteo pou tan an, Frankfurter ak ExchangeRate-API pou lajan, Nager.Date pou jou ferye, Wiktionary, Tatoeba, MyMemory ak Apertium pou mo ak tradiksyon, Stack Exchange, Hacker News, GitHub, GDELT, Openverse, Wikimedia Commons ak SepiaSearch."
+},
+{
 "en": "A section is your own words, or HTML, at the top or the foot of any page of Clavis.",
 "fr": "Une section, ce sont vos propres mots, ou du HTML, en haut ou en bas de n’importe quelle page de Clavis.",
 "where": [
@@ -980,6 +1259,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "A source you add: Brave Search, OpenAlex or Marginalia with your own key, or a SearXNG server you name.",
+"fr": "Une source que vous ajoutez : Brave Search, OpenAlex ou Marginalia avec votre propre clé, ou un serveur SearXNG que vous indiquez.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Yon sous ou ajoute: Brave Search, OpenAlex oswa Marginalia ak pwòp kle pa w, oswa yon sèvè SearXNG ou bay non l."
 },
 {
 "en": "A style",
@@ -1082,6 +1370,15 @@
 "kind": "line",
 "ht": "Apropo Clavis",
 "bare": true
+},
+{
+"en": "ABOUT CLAVIS",
+"fr": "À PROPOS DE CLAVIS",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "APROPO CLAVIS"
 },
 {
 "en": "About this search",
@@ -1743,6 +2040,15 @@
 "ht": "Nenpòt ki lè"
 },
 {
+"en": "Anyone else needs a permission from the owner first. Seeing the code, holding a copy, or paying for one gives no right.",
+"fr": "Toute autre personne doit d’abord obtenir une autorisation du propriétaire. Voir le code, détenir une copie ou en payer une ne donne aucun droit.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Nenpòt lòt moun bezwen yon pèmisyon mèt la anvan. Wè kòd la, gen yon kopi, oswa peye pou youn pa bay okenn dwa."
+},
+{
 "en": "anywhere",
 "fr": "n’importe où",
 "where": [
@@ -2129,6 +2435,15 @@
 "bare": true
 },
 {
+"en": "Back to About",
+"fr": "Retour à À propos",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Retounen nan Apropo"
+},
+{
 "en": "Back to Clavis",
 "fr": "Retour à Clavis",
 "where": [
@@ -2136,6 +2451,15 @@
 ],
 "kind": "line",
 "ht": "Retounen nan Clavis"
+},
+{
+"en": "Back to In short",
+"fr": "Retour à En bref",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Retounen nan An kout"
 },
 {
 "en": "Back to the Desk, full width",
@@ -2199,6 +2523,15 @@
 ],
 "kind": "line",
 "ht": "Sovgad"
+},
+{
+"en": "BEFORE YOU BEGIN",
+"fr": "AVANT DE COMMENCER",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "ANVAN OU KÒMANSE"
 },
 {
 "en": "below ",
@@ -2830,6 +3163,15 @@
 "ht": "Tcheke chak sous"
 },
 {
+"en": "Check every source (in Status): one test question to each source, only when you press it.",
+"fr": "Contrôler chaque source (dans Statut) : une question d’essai à chaque source, seulement quand vous appuyez dessus.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Tcheke chak sous (nan Estati): yon kesyon tès pou chak sous, sèlman lè ou peze l."
+},
+{
 "en": "Check everything",
 "fr": "Tout contrôler",
 "where": [
@@ -3158,6 +3500,15 @@
 "ht": "Clavis mande yon sous sèlman lè gen koneksyon, e sèlman lè w ap chèche; tès sa a mande chak sous yon fwa, ak yon mo pa l (astwolab), e li pa voye anyen sou ou."
 },
 {
+"en": "Clavis belongs to {NAME} alone. Only the owner may use, copy, share, sell, change or remove any part of it.",
+"fr": "Clavis appartient uniquement à {NAME}. Seul le propriétaire peut utiliser, copier, partager, vendre, modifier ou retirer une quelconque partie de Clavis.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Clavis se pou {NAME} sèlman. Se mèt li sèlman ki ka sèvi avè l, kopye l, pataje l, vann li, chanje l oswa retire nenpòt pati ladan l."
+},
+{
 "en": "Clavis can be your device's own browser: the Mac, Windows and the Fire tablet ask, and links open in Clavis.",
 "fr": "Clavis peut être le navigateur de votre appareil : le Mac, Windows et la tablette Fire le demandent, et les liens s’ouvrent dans Clavis.",
 "where": [
@@ -3237,6 +3588,33 @@
 ],
 "kind": "line",
 "ht": "Clavis nan lajounen"
+},
+{
+"en": "Clavis is made by {NAME}, its owner under its licence. Questions about this notice: {CONTACT}.",
+"fr": "Clavis est réalisé par {NAME}, qui en est propriétaire selon sa licence. Pour toute question sur cet avis : {CONTACT}.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Se {NAME} ki fè Clavis, li menm ki mèt li dapre lisans li. Pou kesyon sou avi sa a: {CONTACT}."
+},
+{
+"en": "Clavis is not made for children under {AGE}.",
+"fr": "Clavis n’est pas fait pour les enfants de moins de {AGE}.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Clavis pa fèt pou timoun ki poko gen {AGE}."
+},
+{
+"en": "Clavis is provided as it is, as the licence says (clauses 11 and 12).",
+"fr": "Clavis est fourni tel quel, comme le dit la licence (clauses 11 et 12).",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Yo bay Clavis jan li ye a, jan lisans lan di l (kloz 11 ak 12)."
 },
 {
 "en": "Clavis is set to stay offline",
@@ -3329,6 +3707,33 @@
 "ht": "Clavis ap louvri ankò…"
 },
 {
+"en": "Clavis opens only once its terms are agreed to. Nothing on this device was changed or sent anywhere. You can read the terms again at any time, and agree when you are ready.",
+"fr": "Clavis ne s’ouvre qu’une fois ses conditions acceptées. Rien n’a été modifié sur cet appareil ni envoyé nulle part. Vous pouvez relire les conditions à tout moment, et les accepter quand vous le souhaitez.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Clavis louvri sèlman lè yon moun dakò ak kondisyon li yo. Anyen pa chanje sou aparèy sa a, e anyen pa voye okenn kote. Ou ka li kondisyon yo ankò nenpòt lè, epi dakò lè ou pare."
+},
+{
+"en": "Clavis shows what each source says and names it; no AI writes your answers. A source can be wrong, incomplete or out of date: check what matters before you rely on it. Nothing Clavis shows is professional advice: not legal, medical, financial, travel or admissions advice. Fares, weather, rates and dates are the services' own, as they stood when they answered.",
+"fr": "Clavis montre ce que dit chaque source et la nomme ; aucune IA n’écrit vos réponses. Une source peut se tromper, être incomplète ou dépassée : vérifiez ce qui compte avant de vous y fier. Rien de ce que montre Clavis n’est un conseil professionnel : ni juridique, ni médical, ni financier, ni de voyage, ni d’admission. Les tarifs, la météo, les taux et les dates sont ceux des services, tels qu’ils étaient au moment de leur réponse.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Clavis montre sa chak sous di epi li bay non l; pa gen IA k ap ekri repons ou yo. Yon sous ka twonpe l, li ka pa konplè oswa li ka pa ajou: tcheke sa ki enpòtan anvan ou konte sou li. Anyen Clavis montre pa yon konsèy pwofesyonèl: ni konsèy legal, ni medikal, ni finansye, ni pou vwayaj, ni pou admisyon. Pri tikè, tan an, to yo ak dat yo se pa sèvis yo, jan yo te ye lè yo te reponn."
+},
+{
+"en": "Clavis shows what each source says and where it comes from. No AI writes your answers.",
+"fr": "Clavis montre ce que dit chaque source et d’où elle vient. Aucune IA n’écrit vos réponses.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Clavis montre sa chak sous di ak ki kote li soti. Pa gen IA k ap ekri repons ou yo."
+},
+{
 "en": "Clavis started without your layers: the last start stopped while your script “",
 "fr": "Clavis a démarré sans vos ajouts : le dernier démarrage s’est arrêté pendant que tournait votre script « ",
 "where": [
@@ -3356,6 +3761,15 @@
 "ht": "Clavis demare jan li te fèt la; ajou ou yo rete, pare pou tounen. Yon demaraj ki kanpe pandan youn nan script ou yo ap mache gen yon lòt san yo apre l, pou kont li."
 },
 {
+"en": "Clavis stays closed",
+"fr": "Clavis reste fermé",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Clavis rete fèmen"
+},
+{
 "en": "Clavis stays offline, so no source is asked.",
 "fr": "Clavis reste hors ligne : aucune source n’est interrogée.",
 "where": [
@@ -3374,6 +3788,15 @@
 "ht": "Clavis rete san entènèt: li pa mande okenn sous."
 },
 {
+"en": "Clavis takes the tracking and affiliate marks off links before a page is opened or kept. A private window keeps nothing: no history, no cookies, no cache.",
+"fr": "Clavis retire des liens les marques de pistage et d’affiliation avant qu’une page soit ouverte ou gardée. Une fenêtre privée ne garde rien : ni historique, ni cookies, ni cache.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Clavis retire mak swivi ak mak afilyasyon nan lyen yo anvan yo louvri oswa kenbe yon paj. Yon fenèt prive pa kenbe anyen: pa gen istorik, pa gen cookie, pa gen kach."
+},
+{
 "en": "Clavis works; a few things are worth a look. ",
 "fr": "Clavis fonctionne ; quelques points méritent un regard. ",
 "where": [
@@ -3381,6 +3804,24 @@
 ],
 "kind": "line",
 "ht": "Clavis mache; kèk bagay merite yon gade. "
+},
+{
+"en": "Clavis's own requests carry no cookies, and tell a site where they come from, never the page. Each service handles what it receives under its own privacy policy. With Stay offline on (in Status), Clavis asks no source: it searches only what this device keeps.",
+"fr": "Les requêtes de Clavis ne portent aucun cookie, et disent à un site d’où elles viennent, jamais la page. Chaque service traite ce qu’il reçoit selon sa propre politique de confidentialité. Avec Rester hors ligne activé (dans Statut), Clavis n’interroge aucune source : il cherche seulement dans ce que garde cet appareil.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Pwòp demann Clavis yo pa pote okenn cookie, epi yo di yon sit ki kote yo soti, janm paj la. Chak sèvis jere sa li resevwa dapre pwòp politik vi prive pa l. Lè Rete san entènèt limen (nan Estati), Clavis pa mande okenn sous: li chèche sèlman nan sa aparèy sa a kenbe."
+},
+{
+"en": "Clavis's own terms of use and privacy notice, beside its own licence, asked once in the family's form. In short sums them up: each of its lines opens the section it sums up, with Back to In short at the top (Escape does the same); then a tick, and Decline or I agree. Your answer is kept on this device only. About Clavis shows when you agreed, with the terms, the notice and the licence to read again.",
+"fr": "Les conditions d’utilisation et l’avis de confidentialité de Clavis, à côté de sa propre licence, demandés une fois, dans la forme de la famille. En bref les résume : chacune de ses lignes ouvre la section qu’elle résume, avec Retour à En bref en haut (Échap fait de même) ; puis une case à cocher, et Refuser ou J’accepte. Votre réponse n’est gardée que sur cet appareil. À propos de Clavis montre quand vous avez accepté, avec les conditions, l’avis et la licence à relire.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Kondisyon itilizasyon ak avi sou vi prive Clavis yo, bò kote pwòp lisans li, yo mande yo yon sèl fwa, nan fòm fanmi an. An kout rezime yo: chak liy ladan l louvri seksyon li rezime a, ak Retounen nan An kout anlè (Echap fè menm bagay la); apre sa yon ti bwat pou koche, ak Refize oswa Mwen dakò. Repons ou rete sou aparèy sa a sèlman. Apropo Clavis montre ki lè ou te dakò, ak kondisyon yo, avi a ak lisans lan pou li ankò."
 },
 {
 "en": "Clavis, and each of its rooms",
@@ -3471,6 +3912,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Clavis’s terms",
+"fr": "Les conditions de Clavis",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Kondisyon Clavis yo"
 },
 {
 "en": "Clear",
@@ -4257,6 +4707,24 @@
 "ht": "Dat limit"
 },
 {
+"en": "Decline",
+"fr": "Refuser",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Refize"
+},
+{
+"en": "DECLINED",
+"fr": "REFUSÉ",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "REFIZE"
+},
+{
 "en": "Deep",
 "fr": "Profonde",
 "where": [
@@ -4306,10 +4774,11 @@
 "fr": "Conçu et réalisé par ",
 "where": [
 "ui.js",
-"ui2.js"
+"ui2.js",
+"terms.js"
 ],
 "kind": "line",
-"ht": "Konsepsyon ak fabrikasyon pa ",
+"ht": "Konsepsyon ak fabrikasyon: ",
 "bare": true
 },
 {
@@ -4470,6 +4939,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "Do not use Clavis to break the law, to harm others, or to get around the protection of anyone else's work.",
+"fr": "N’utilisez pas Clavis pour enfreindre la loi, pour nuire à autrui, ou pour contourner la protection du travail d’autrui.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Pa sèvi ak Clavis pou kraze lalwa, pou fè lòt moun mal, oswa pou kontounen pwoteksyon travay lòt moun."
 },
 {
 "en": "Dock the studio at the right, with Clavis live beside it",
@@ -4782,6 +5260,15 @@
 "bare": true
 },
 {
+"en": "Each site you open and each source Clavis asks has its own terms. Using one, you accept its terms.",
+"fr": "Chaque site que vous ouvrez et chaque source que Clavis interroge a ses propres conditions. En utilisant l’un d’eux, vous acceptez ses conditions.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Chak sit ou louvri ak chak sous Clavis mande gen pwòp kondisyon pa yo. Lè ou sèvi ak youn, ou aksepte kondisyon li yo."
+},
+{
 "en": "Each source was asked with your words and filters. Records of the same work were joined into one (by DOI, or by title and year). Retracted works were left out. The order follows your choice; for Most relevant, a work found high by several sources, with your words in its title, comes first. Nothing was ranked by a model, and no one paid to be here.",
 "fr": "Chaque source a été interrogée avec vos mots et vos filtres. Les notices d’un même travail ont été réunies (par DOI, ou par titre et année). Les travaux rétractés ont été écartés. L’ordre suit votre choix ; pour « Les plus pertinents », un travail trouvé haut par plusieurs sources, avec vos mots dans son titre, vient d’abord. Aucun modèle n’a classé, et personne n’a payé pour être ici.",
 "where": [
@@ -5045,6 +5532,15 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "Every result names its source",
+"fr": "Chaque résultat nomme sa source",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Chak rezilta bay non sous li"
 },
 {
 "en": "Every rewritten word and name, the Menu’s order and the look go back to how Clavis was built. Your layers stay. The change log keeps the reset, and Undo brings it all back.",
@@ -6578,6 +7074,15 @@
 "bare": true
 },
 {
+"en": "How Clavis may be used, in ten short sections.",
+"fr": "Comment Clavis peut être utilisé, en dix courtes sections.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Kijan yo ka sèvi ak Clavis, an dis ti seksyon."
+},
+{
 "en": "How it is sealed: AES-256-GCM, under a key stretched from your phrase by PBKDF2-SHA-256 (600,000 rounds), with a fresh salt and nonce for every file; what the file says of itself is bound into the seal. Without the phrase, no one can open it, not even Clavis.",
 "fr": "Comment elle est scellée : AES-256-GCM, sous une clé étirée de votre phrase par PBKDF2-SHA-256 (600 000 tours), avec un sel et un nonce neufs pour chaque fichier ; ce que le fichier dit de lui-même est lié au sceau. Sans la phrase, personne ne peut l’ouvrir, pas même Clavis.",
 "where": [
@@ -6660,12 +7165,30 @@
 "bare": true
 },
 {
+"en": "I agree",
+"fr": "J’accepte",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Mwen dakò"
+},
+{
 "en": "I am ready to come back",
 "fr": "Je reviens",
 "where": [
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "I have read and agree to the Terms of use and the Privacy notice.",
+"fr": "J’ai lu et j’accepte les Conditions d’utilisation et l’Avis de confidentialité.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Mwen li epi mwen dakò ak Kondisyon itilizasyon yo ak Avi sou vi prive a."
 },
 {
 "en": "If the app glitches or stops answering. Your library, settings and history are kept.",
@@ -6722,6 +7245,15 @@
 "ht": "Enpòte. Chak chanjman ki nan fichye a an plas."
 },
 {
+"en": "In a browser, in the page's own storage; in the computer apps, in the app's own storage, with a few small files of its own (the window's size, links handed to a Clavis already open, kept for two minutes, and a log of problems); on a phone or tablet, in the app's own storage. None of it is sent to its maker.",
+"fr": "Dans un navigateur, dans le stockage propre à la page ; dans les applications pour ordinateur, dans le stockage propre à l’application, avec quelques petits fichiers à elle (la taille de la fenêtre, les liens confiés à un Clavis déjà ouvert, gardés deux minutes, et un journal des problèmes) ; sur un téléphone ou une tablette, dans le stockage propre à l’application. Rien de tout cela n’est envoyé à son auteur.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Nan yon navigatè, nan pwòp depo paj la; nan aplikasyon pou òdinatè yo, nan pwòp depo aplikasyon an, ak kèk ti fichye pa li (gwosè fenèt la, lyen yo bay yon Clavis ki deja louvri, ki rete de minit, ak yon jounal pwoblèm); sou yon telefòn oswa yon tablèt, nan pwòp depo aplikasyon an. Anyen nan sa pa voye bay moun ki fè l la."
+},
+{
 "en": "In a new window",
 "fr": "Dans une nouvelle fenêtre",
 "where": [
@@ -6775,6 +7307,15 @@
 "ht": "Nan Clavis, paj yon rezilta louvri nan navigatè Clavis la, ak retou, avanse, rechaje, adrès li, Kopye lyen an ak yon chemen pou ale nan navigatè w. Nan navigatè w, li louvri nan Safari, Edge, Chrome oswa pa aparèy la."
 },
 {
+"en": "In plain words",
+"fr": "En termes simples",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "An mo senp"
+},
+{
 "en": "In Scholarly, Cite gives the reference in APA, MLA, Chicago, Harvard, IEEE and more, made by the same engine and styles as Inkwell, and exports BibTeX and RIS for Fontes.",
 "fr": "En mode Savant, Citer donne la référence en APA, MLA, Chicago, Harvard, IEEE et d’autres, faite par le même moteur et les mêmes styles qu’Inkwell, et exporte BibTeX et RIS pour Fontes.",
 "where": [
@@ -6782,6 +7323,24 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "In short",
+"fr": "En bref",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "An kout"
+},
+{
+"en": "In short is a summary. The full Terms of use and the full Privacy notice are in the two tabs above: please read them before you agree.",
+"fr": "En bref n’est qu’un résumé. Les Conditions d’utilisation et l’Avis de confidentialité complets sont dans les deux onglets ci-dessus : veuillez les lire avant d’accepter.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "An kout se yon rezime sèlman. Kondisyon itilizasyon yo ak Avi sou vi prive a an antye nan de onglè anlè yo: tanpri li yo anvan ou dakò."
 },
 {
 "en": "in sun and wind",
@@ -7158,6 +7717,15 @@
 "ht": "Liy li nan Meni an"
 },
 {
+"en": "Its maker holds no data about you from Clavis, so it is all in your hands on your device: see it, export your library, save a sealed backup, forget a search or anything you kept. For data an outside service holds, ask that service.",
+"fr": "Son auteur ne détient aucune donnée sur vous venant de Clavis : tout est donc entre vos mains, sur votre appareil. Vous pouvez la voir, exporter votre bibliothèque, faire une sauvegarde scellée, oublier une recherche ou tout ce que vous avez gardé. Pour les données qu’un service extérieur détient, adressez-vous à ce service.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Moun ki fè l la pa kenbe okenn done sou ou ki soti nan Clavis, kidonk tout bagay nan men ou sou aparèy ou: wè yo, ekspòte bibliyotèk ou, fè yon kopi sekou sele, bliye yon rechèch oswa nenpòt bagay ou te kenbe. Pou done yon sèvis deyò kenbe, mande sèvis sa a."
+},
+{
 "en": "Its mood",
 "fr": "Son humeur",
 "where": [
@@ -7210,6 +7778,15 @@
 ],
 "kind": "line",
 "ht": "Adrès OpenURL li (rezolvè lyen li), ki kòmanse ak https://"
+},
+{
+"en": "Its owner, and a person the owner has given a permission or a gift copy to, as the licence says.",
+"fr": "Son propriétaire, et toute personne à qui le propriétaire a donné une autorisation ou une copie en cadeau, comme le dit la licence.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Mèt li, ak yon moun mèt la bay yon pèmisyon oswa yon kopi kòm kado, jan lisans lan di l."
 },
 {
 "en": "Its page (HTML; it runs in a frame of its own, apart from your data)",
@@ -7437,6 +8014,15 @@
 ],
 "kind": "line",
 "ht": "Kenbe sa ou jwenn"
+},
+{
+"en": "Keep your password and your ten recovery words safe: they cannot be recovered for you. Keep your own backups.",
+"fr": "Gardez en lieu sûr votre mot de passe et vos dix mots de récupération : personne ne peut les retrouver pour vous. Faites vos propres sauvegardes.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Kenbe modpas ou ak dis mo rekiperasyon ou yo an sekirite: pèsonn pa ka jwenn yo ankò pou ou. Fè pwòp kopi sekou pa w."
 },
 {
 "en": "Keep, Later, Read here",
@@ -8708,6 +9294,15 @@
 "bare": true
 },
 {
+"en": "No account with its maker, no analytics, no usage reports, no automatic update check.",
+"fr": "Aucun compte chez son auteur, aucune mesure d’audience, aucun rapport d’utilisation, aucune vérification automatique des mises à jour.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Pa gen kont kay moun ki fè l la, pa gen estatistik, pa gen rapò sou jan ou sèvi avè l, pa gen verifikasyon otomatik pou mizajou."
+},
+{
 "en": "No account, no advertising, no tracking: Clavis has no server of its own and keeps nothing of yours anywhere but here.",
 "fr": "Aucun compte, aucune publicité, aucun pistage : Clavis n’a pas de serveur à lui et ne garde rien de vous ailleurs qu’ici.",
 "where": [
@@ -9432,6 +10027,15 @@
 "ht": "Anyen Clavis di pa gen mo sa yo."
 },
 {
+"en": "Nothing goes to its maker",
+"fr": "Rien ne part chez son auteur",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Anyen pa ale jwenn moun ki fè l la"
+},
+{
 "en": "Nothing has left this device since Clavis opened at ",
 "fr": "Rien n’a quitté cet appareil depuis l’ouverture de Clavis à ",
 "where": [
@@ -9933,6 +10537,15 @@
 "bare": true
 },
 {
+"en": "Online only when you ask",
+"fr": "En ligne seulement quand vous le demandez",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Sou entènèt sèlman lè ou mande l"
+},
+{
 "en": "Online, Clavis asks public sources, none of them run by AI. Offline, it searches what this device keeps: your library, and the results you have already seen.",
 "fr": "En ligne, Clavis interroge des sources publiques, aucune animée par une IA. Hors ligne, elle cherche dans ce que cet appareil garde : votre bibliothèque, et les résultats déjà vus.",
 "where": [
@@ -9967,6 +10580,15 @@
 ],
 "kind": "line",
 "ht": "Se sèlman sa ou kenbe ki reponn; yo pa mande okenn sous."
+},
+{
+"en": "Only when you ask, and only for that request:",
+"fr": "Seulement quand vous le demandez, et seulement pour cette demande :",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Sèlman lè ou mande l, e sèlman pou demann sa a:"
 },
 {
 "en": "Open",
@@ -10283,6 +10905,15 @@
 ],
 "kind": "line",
 "ht": "N ap louvri "
+},
+{
+"en": "Opening the licence…",
+"fr": "Ouverture de la licence…",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "N ap louvri lisans lan…"
 },
 {
 "en": "Opening…",
@@ -10846,6 +11477,15 @@
 "ht": "Prepare vwayaj sa a"
 },
 {
+"en": "Please read them before you begin. Clavis asks once, and again only when they change.",
+"fr": "Veuillez les lire avant de commencer. Clavis le demande une fois, puis seulement quand elles changent.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Tanpri li yo anvan ou kòmanse. Clavis mande sa yon sèl fwa, epi ankò sèlman lè yo chanje."
+},
+{
 "en": "point",
 "fr": "point",
 "where": [
@@ -11065,6 +11705,15 @@
 ],
 "kind": "line",
 "ht": "Vi prive"
+},
+{
+"en": "Privacy notice",
+"fr": "Avis de confidentialité",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Avi sou vi prive"
 },
 {
 "en": "Private",
@@ -11416,6 +12065,15 @@
 "ht": "Li l nan yon fichye…"
 },
 {
+"en": "Read it in full",
+"fr": "Lire en entier",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Li tout tèks la"
+},
+{
 "en": "Read it in Kreyòl",
 "fr": "Le lire en kreyòl",
 "where": [
@@ -11441,6 +12099,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Read the terms again",
+"fr": "Relire les conditions",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Li kondisyon yo ankò"
 },
 {
 "en": "Reading",
@@ -12392,6 +13059,15 @@
 "ht": "Scriba pa ka koute: yo refize Clavis mikwofòn nan."
 },
 {
+"en": "Scriba, on the Desk, the first time you dictate or add slides from a PDF: its speech engine and its PDF reader from jsDelivr, and its speech model from Hugging Face, fetched once and then kept on this device.",
+"fr": "Scriba, sur le Bureau, la première fois que vous dictez ou ajoutez les diapositives d’un PDF : son moteur vocal et son lecteur de PDF depuis jsDelivr, et son modèle vocal depuis Hugging Face, téléchargés une fois puis gardés sur cet appareil.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Scriba, sou Biwo a, premye fwa ou dikte oswa ou ajoute diapositiv ki soti nan yon PDF: motè vwa li ak lektè PDF li soti nan jsDelivr, ak modèl vwa li soti nan Hugging Face, yo telechaje yon sèl fwa epi yo rete sou aparèy sa a."
+},
+{
 "en": "script",
 "fr": "script",
 "where": [
@@ -12508,6 +13184,15 @@
 ],
 "kind": "line",
 "ht": "Sele ak AES-256-GCM, louvri sèlman ak modpas ou oswa fraz rekiperasyon ou."
+},
+{
+"en": "Sealed with your password",
+"fr": "Scellé par votre mot de passe",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Sele ak modpas ou"
 },
 {
 "en": "Sealed, with a sign-in: your settings; your library (the pages and papers you keep); your history and your waiting list; the pages kept to read offline; your sticky notes, thoughts, reminders and timers; your fare diary and the weather places you keep; your Fontes sources. Each is sealed with AES-256-GCM under a key that only your password or your recovery phrase opens, and even the names it is filed under are hidden.",
@@ -13852,6 +14537,15 @@
 "ht": "Sijesyon pandan w ap tape"
 },
 {
+"en": "Suggestions from Wikipedia as you type: only if you turn them on (they are off at first).",
+"fr": "Les suggestions de Wikipédia pendant la frappe : seulement si vous les activez (elles sont désactivées au départ).",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Sijesyon Wikipedya pandan w ap tape: sèlman si ou limen yo (yo etenn okòmansman)."
+},
+{
 "en": "Summer",
 "fr": "Été",
 "where": [
@@ -13982,6 +14676,24 @@
 "ht": "Dis minit ankò, epi mande m ankò"
 },
 {
+"en": "TERMS AND PRIVACY",
+"fr": "CONDITIONS ET CONFIDENTIALITÉ",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "KONDISYON AK VI PRIVE"
+},
+{
+"en": "Terms of use",
+"fr": "Conditions d’utilisation",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Kondisyon itilizasyon"
+},
+{
 "en": "Test",
 "fr": "Tester",
 "where": [
@@ -14052,6 +14764,15 @@
 ],
 "kind": "line",
 "ht": "Adrès SearXNG ou"
+},
+{
+"en": "the age the lawyer sets",
+"fr": "l’âge que fixera l’avocat",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "laj avoka a va fikse a"
 },
 {
 "en": "The airlines that call either end of your trip home. Booking with the airline itself keeps changes, refunds and help in one place.",
@@ -14279,6 +15000,15 @@
 ],
 "kind": "line",
 "ht": "Koneksyon an ak sous yo"
+},
+{
+"en": "the contact its maker adds",
+"fr": "le contact que son auteur ajoutera",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "kontak moun ki fè l la va ajoute a"
 },
 {
 "en": "The country",
@@ -14765,6 +15495,15 @@
 "ht": "Baz done bibliyotèk la"
 },
 {
+"en": "The licence",
+"fr": "La licence",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Lisans lan"
+},
+{
 "en": "The line that greets you today. It lasts until midnight.",
 "fr": "La ligne qui vous accueille aujourd’hui. Elle dure jusqu’à minuit.",
 "where": [
@@ -14935,6 +15674,15 @@
 ],
 "kind": "line",
 "ht": "Entènèt ouvè a ak travay akademik yo, chak rezilta di ki kote li soti. Pa gen IA k ap ekri repons ou."
+},
+{
+"en": "The owner may withdraw a permission at any time, for any reason. It also ends at once if its terms are broken.",
+"fr": "Le propriétaire peut retirer une autorisation à tout moment, pour n’importe quelle raison. Elle prend aussi fin aussitôt si ses conditions ne sont pas respectées.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Mèt la ka retire yon pèmisyon nenpòt lè, pou nenpòt rezon. Li fini tousuit tou si yo pa respekte kondisyon li yo."
 },
 {
 "en": "The page came without some of the Desk’s apps.",
@@ -15570,6 +16318,24 @@
 "bare": true
 },
 {
+"en": "The whole licence is in LICENCE.txt, beside the app.",
+"fr": "La licence entière se trouve dans LICENCE.txt, à côté de l’application.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Tout lisans lan nan LICENCE.txt, bò kote aplikasyon an."
+},
+{
+"en": "The whole notice",
+"fr": "La licence en entier",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Lisans lan an antye"
+},
+{
 "en": "The whole studio",
 "fr": "Tout l’atelier",
 "where": [
@@ -15668,6 +16434,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "These terms say how Clavis may be used. Who owns it, and who may use, copy or share it, is set out in its licence (in About, beside these terms). If they ever differ, the licence applies.",
+"fr": "Ces conditions disent comment Clavis peut être utilisé. À qui il appartient, et qui peut l’utiliser, le copier ou le partager, est fixé par sa licence (dans À propos, à côté de ces conditions). Si elles diffèrent un jour, c’est la licence qui s’applique.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Kondisyon sa yo di kijan yo ka sèvi ak Clavis. Ki moun ki mèt li, ak ki moun ki ka sèvi avè l, kopye l oswa pataje l, se lisans li ki di sa (nan Apropo, bò kondisyon sa yo). Si yo ta janm pa dakò, se lisans lan ki aplike."
 },
 {
 "en": "Theses",
@@ -15859,6 +16634,15 @@
 ],
 "kind": "line",
 "ht": "Kopi sa a"
+},
+{
+"en": "This copy also has terms of its own, shown from the mark at the foot of the screen; where they allow less, they apply.",
+"fr": "Cette copie a aussi ses propres conditions, affichées depuis la mention au bas de l’écran ; là où elles permettent moins, ce sont elles qui s’appliquent.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Kopi sa a gen pwòp kondisyon pa l tou, ou ka wè yo nan mak ki anba ekran an; kote yo pèmèt mwens, se yo ki aplike."
 },
 {
 "en": "This copy of Clavis has no Author Studio.",
@@ -16202,6 +16986,15 @@
 ],
 "kind": "line",
 "ht": "Rive"
+},
+{
+"en": "To ask for a permission, write to the owner. Say who you are, which app you mean, and what you would like to do with it.",
+"fr": "Pour demander une autorisation, écrivez au propriétaire. Dites qui vous êtes, de quelle application il s’agit, et ce que vous aimeriez en faire.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Pou mande yon pèmisyon, ekri mèt la. Di ki moun ou ye, ki aplikasyon ou vle di, ak sa ou ta renmen fè avè l."
 },
 {
 "en": "To year",
@@ -16845,6 +17638,15 @@
 "ht": "Sèvi ak aplikasyon Mac, Windows, tablèt oswa iPhone, oswa louvri sitwèb la an https."
 },
 {
+"en": "Version 1, 4 December 2026",
+"fr": "Version 1, 4 décembre 2026",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Vèsyon 1, 4 desanm 2026"
+},
+{
 "en": "via ",
 "fr": "via ",
 "where": [
@@ -17022,6 +17824,15 @@
 "ht": "Kisa w ap chèche?"
 },
 {
+"en": "What Clavis keeps, where, and when it goes online.",
+"fr": "Ce que Clavis garde, où, et quand il va en ligne.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Sa Clavis kenbe, ki kote, ak ki lè li ale sou entènèt."
+},
+{
 "en": "What does the scholarship say?",
 "fr": "Que dit la recherche ?",
 "where": [
@@ -17178,6 +17989,24 @@
 "bare": true
 },
 {
+"en": "What you do in Clavis stays on the device you use it on: your searches and the pages you visit (History), what you keep (the Library, and pages and topics taken offline), what waits on your desk, your notes, thoughts and sources, your display choices and settings, the sites you pin, your answer to these terms, and your sign-in record.",
+"fr": "Ce que vous faites dans Clavis reste sur l’appareil où vous l’utilisez : vos recherches et les pages que vous visitez (Historique), ce que vous gardez (la Bibliothèque, et les pages et sujets emportés hors ligne), ce qui attend sur votre bureau, vos notes, pensées et sources, vos choix d’affichage et vos réglages, les sites que vous épinglez, votre réponse à ces conditions, et votre fiche de connexion.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Sa ou fè nan Clavis rete sou aparèy kote w ap sèvi avè l la: rechèch ou ak paj ou vizite yo (Istorik), sa ou kenbe (Bibliyotèk la, ak paj ak sijè ou pran pou san entènèt), sa k ap tann sou biwo ou, nòt ou, panse ou ak sous ou, chwa afichaj ou ak paramèt ou, sit ou estake yo, repons ou bay pou kondisyon sa yo, ak dosye koneksyon ou."
+},
+{
+"en": "What you do stays on your device",
+"fr": "Ce que vous faites reste sur votre appareil",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Sa ou fè rete sou aparèy ou"
+},
+{
 "en": "What you keep stays on this device, sealed when you sign in, and ready with no connection.",
 "fr": "Ce que vous gardez reste sur cet appareil, scellé quand vous vous connectez, et prêt sans connexion.",
 "where": [
@@ -17185,6 +18014,24 @@
 ],
 "kind": "line",
 "ht": "Sa w kenbe rete sou aparèy sa a, sele lè w konekte, epi pare san koneksyon."
+},
+{
+"en": "What you make with Clavis, such as your own notes, lists and writing, is yours.",
+"fr": "Ce que vous faites avec Clavis, comme vos propres notes, listes et écrits, est à vous.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Sa ou fè ak Clavis, tankou pwòp nòt ou, lis ou ak sa ou ekri, se pou ou."
+},
+{
+"en": "What you write is yours",
+"fr": "Ce que vous écrivez est à vous",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Sa ou ekri se pou ou"
 },
 {
 "en": "What's new",
@@ -17222,6 +18069,15 @@
 ],
 "kind": "line",
 "ht": "Kilè"
+},
+{
+"en": "When a permission ends, stop using Clavis and delete every copy, backups included.",
+"fr": "Quand une autorisation prend fin, cessez d’utiliser Clavis et supprimez toutes les copies, sauvegardes comprises.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Lè yon pèmisyon fini, sispann sèvi ak Clavis epi efase tout kopi, kopi sekou yo tou."
 },
 {
 "en": "When it is all too much: one still screen, a slow breathing circle, and one way back.",
@@ -17320,6 +18176,15 @@
 ],
 "kind": "line",
 "ht": "Ki moun ki fè l, ak vèsyon li"
+},
+{
+"en": "Who owns Clavis, and what a permission allows.",
+"fr": "À qui appartient Clavis, et ce que permet une autorisation.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Ki moun ki mèt Clavis, ak sa yon pèmisyon pèmèt."
 },
 {
 "en": "Whole abstract",
@@ -17448,6 +18313,24 @@
 "bare": true
 },
 {
+"en": "With a sign-in on this device, everything Clavis keeps is sealed (AES-GCM) under a 256-bit key of its own, itself sealed by your password (stretched with PBKDF2 and SHA-256, at least 600,000 rounds) and by ten recovery words. Only its look and a few marks of its own (such as whether the guided tour was shown) stay plain, never what you search, keep or write. The keys are held only in memory, never written anywhere, and Clavis locks itself after a quarter of an hour untouched, or the time you choose. Without a sign-in, Clavis opens as a guest and keeps what it keeps unsealed. If every way back in is lost, no one can open what is sealed. A sealed backup carries everything to another device, sealed with a password you choose.",
+"fr": "Avec une connexion sur cet appareil, tout ce que Clavis garde est scellé (AES-GCM) sous une clé de 256 bits qui lui est propre, elle-même scellée par votre mot de passe (étiré par PBKDF2 et SHA-256, au moins 600 000 tours) et par dix mots de récupération. Seuls son apparence et quelques repères à lui (par exemple si la visite guidée a été montrée) restent en clair, jamais ce que vous cherchez, gardez ou écrivez. Les clés ne sont tenues qu’en mémoire, jamais écrites nulle part, et Clavis se verrouille après un quart d’heure sans être touché, ou le temps que vous choisissez. Sans connexion, Clavis s’ouvre en invité et garde ce qu’il garde sans le sceller. Si tous les moyens de rentrer sont perdus, personne ne peut ouvrir ce qui est scellé. Une sauvegarde scellée emporte tout vers un autre appareil, scellée par un mot de passe que vous choisissez.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Lè gen yon koneksyon sou aparèy sa a, tout sa Clavis kenbe sele (AES-GCM) anba yon kle 256 bit ki pa l, epi kle sa a li menm sele ak modpas ou (ki lonje ak PBKDF2 ak SHA-256, omwen 600 000 fwa) ak dis mo rekiperasyon. Se sèlman aparans li ak kèk ti mak pa l (tankou si yo te montre vizit gide a) ki rete klè, janm sa ou chèche, sa ou kenbe oswa sa ou ekri. Kle yo rete nan memwa sèlman, yo pa janm ekri okenn kote, epi Clavis fèmen tèt li apre yon ka èdtan san moun pa manyen l, oswa tan ou chwazi a. San koneksyon, Clavis louvri kòm envite epi li kenbe sa l kenbe san sele. Si tout fason pou antre ankò pèdi, pèsonn pa ka louvri sa ki sele. Yon kopi sekou sele pote tout bagay sou yon lòt aparèy, sele ak yon modpas ou chwazi."
+},
+{
+"en": "With a sign-in on, what Clavis keeps is sealed. Without your password or recovery words, no one can open it.",
+"fr": "Avec une connexion, ce que Clavis garde est scellé. Sans votre mot de passe ou vos mots de récupération, personne ne peut l’ouvrir.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Lè gen yon koneksyon, sa Clavis kenbe sele. San modpas ou oswa mo rekiperasyon ou yo, pèsonn pa ka louvri l."
+},
+{
 "en": "With a sign-in, your library, history, notes, sources and settings are sealed on this device with AES-256-GCM, opened only by your password or your ten-word recovery phrase, as Ingenium seals its desk.",
 "fr": "Avec une connexion, votre bibliothèque, votre historique, vos notes, vos sources et vos réglages sont scellés sur cet appareil avec AES-256-GCM, ouverts seulement par votre mot de passe ou votre phrase de récupération de dix mots, comme Ingenium scelle son bureau.",
 "where": [
@@ -17494,13 +18377,13 @@
 "bare": true
 },
 {
-"en": "WordNet 3.0 (Princeton University) for the dictionary; SCOWL (Kevin Atkinson) for spelling; citeproc-js (Frank Bennett) and the Citation Style Language styles for citations; PDF.js (Mozilla) for reading PDF files; the fonts Cormorant, Cinzel, Inter and Atkinson Hyperlegible (SIL Open Font Licence). Their licences are in the vendor and fonts folders.",
-"fr": "WordNet 3.0 (Université de Princeton) pour le dictionnaire ; SCOWL (Kevin Atkinson) pour l’orthographe ; citeproc-js (Frank Bennett) et les styles Citation Style Language pour les citations ; PDF.js (Mozilla) pour lire les PDF ; les polices Cormorant, Cinzel, Inter et Atkinson Hyperlegible (licence SIL Open Font). Leurs licences sont dans les dossiers vendor et fonts.",
+"en": "WordNet 3.0 (Princeton University) for the dictionary; SCOWL (Kevin Atkinson) for spelling; citeproc-js (Frank Bennett) and the Citation Style Language styles for citations; PDF.js (Mozilla) for reading PDF files; the fonts Cormorant, Cinzel, Inter and Atkinson Hyperlegible (SIL Open Font Licence). Their licences are in THIRD_PARTY_NOTICES.txt, beside the app.",
+"fr": "WordNet 3.0 (Université de Princeton) pour le dictionnaire ; SCOWL (Kevin Atkinson) pour l’orthographe ; citeproc-js (Frank Bennett) et les styles Citation Style Language pour les citations ; PDF.js (Mozilla) pour lire les PDF ; les polices Cormorant, Cinzel, Inter et Atkinson Hyperlegible (licence SIL Open Font). Leurs licences sont dans THIRD_PARTY_NOTICES.txt, à côté de l’application.",
 "where": [
 "ui2.js"
 ],
 "kind": "line",
-"bare": true
+"ht": "WordNet 3.0 (Inivèsite Princeton) pou diksyonè a; SCOWL (Kevin Atkinson) pou òtograf; citeproc-js (Frank Bennett) ak estil Citation Style Language yo pou sitasyon; PDF.js (Mozilla) pou li fichye PDF; polis Cormorant, Cinzel, Inter ak Atkinson Hyperlegible (lisans SIL Open Font). Lisans yo nan THIRD_PARTY_NOTICES.txt, bò kote aplikasyon an."
 },
 {
 "en": "Words",
@@ -17819,6 +18702,15 @@
 "kind": "panel"
 },
 {
+"en": "You agreed to these terms (",
+"fr": "Vous avez accepté ces conditions (",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Ou te dakò ak kondisyon sa yo ("
+},
+{
 "en": "You are close to the date: fares usually rise from here, so compare now and book when a fare is low by your diary.",
 "fr": "Vous êtes près de la date : les tarifs montent d’habitude à partir d’ici ; comparez maintenant et réservez quand un tarif est bas d’après votre carnet.",
 "where": [
@@ -17935,6 +18827,15 @@
 ],
 "kind": "line",
 "ht": "Reglaj afichaj ou yo rete jan ou mete yo, menm lè de fenèt Clavis louvri; jou oswa lannwit ou chwazi ak touch bò kote a rete jiskaske aparèy ou li menm chanje."
+},
+{
+"en": "Your email address: to Crossref and OpenAlex, only if you give it for their polite pool (none is given at first).",
+"fr": "Votre adresse e-mail : à Crossref et à OpenAlex, seulement si vous la donnez pour leur « polite pool » (aucune n’est donnée au départ).",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Adrès imèl ou: bay Crossref ak OpenAlex, sèlman si ou bay li pou « polite pool » yo (pa gen okenn ki bay okòmansman)."
 },
 {
 "en": "Your file: ",
@@ -18113,6 +19014,24 @@
 "bare": true
 },
 {
+"en": "Your notes and lists belong to you (licence, clause 3.6). What the sources show is their authors'.",
+"fr": "Vos notes et vos listes vous appartiennent (licence, clause 3.6). Ce que montrent les sources appartient à leurs auteurs.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Nòt ou ak lis ou se pou ou (lisans, kloz 3.6). Sa sous yo montre se pou otè yo."
+},
+{
+"en": "Your notes, your lists and all else you write in Clavis are yours (licence, clause 3.6). What the sources show belongs to their authors and publishers: Clavis names where each result comes from, so that you can cite it and keep to its own terms.",
+"fr": "Vos notes, vos listes et tout ce que vous écrivez dans Clavis sont à vous (licence, clause 3.6). Ce que montrent les sources appartient à leurs auteurs et à leurs éditeurs : Clavis indique d’où vient chaque résultat, pour que vous puissiez le citer et respecter ses propres conditions.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Nòt ou, lis ou ak tout lòt bagay ou ekri nan Clavis se pou ou (lisans, kloz 3.6). Sa sous yo montre se pou otè yo ak piblikatè yo: Clavis di ki kote chak rezilta soti, pou ou ka site l epi respekte pwòp kondisyon pa l."
+},
+{
 "en": "your own",
 "fr": "le vôtre",
 "where": [
@@ -18257,6 +19176,15 @@
 ],
 "kind": "line",
 "ht": "script ou "
+},
+{
+"en": "Your searches, what you keep, your notes and your desk are kept where you use Clavis.",
+"fr": "Vos recherches, ce que vous gardez, vos notes et votre bureau sont gardés là où vous utilisez Clavis.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Rechèch ou, sa ou kenbe, nòt ou ak biwo ou rete kote w ap sèvi ak Clavis la."
 },
 {
 "en": "Your searches, your desk and what you keep stand on a bookcase under the search. Clear the page lays it away, so only the search and the astrolabe stay; the same key, or Display, brings it back.",

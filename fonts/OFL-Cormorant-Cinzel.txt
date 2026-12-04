@@ -1,8 +1,16 @@
-Cormorant and Cinzel, the subsets Lector already carried, in TrueType form, renamed Doc Garamond, Doc Garamond SemiBold and
-Doc Capitals so that a Word file can carry them inside it under names of their own.
+The fonts in this folder, each under the SIL Open Font License, Version 1.1, below. Each file keeps its copyright notice in its
+own metadata (read from each file's name table on 4 December 2026):
 
-Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
-Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)
+cormorant-500, -500i, -600 and -700.woff2: Cormorant Garamond.
+  Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+cinzel-600.woff2 (the subset the family's apps carry, named Doc Capitals inside the file) and cinzel-var.woff2: Cinzel.
+  Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)
+cinzeldeco-700.woff2 and cinzeldeco-900.woff2: Cinzel Decorative.
+  Copyright © 2012 Natanael Gama (info@ndiscovered.com), with Reserved Font Name 'Cinzel'
+inter.woff2: Inter.
+  Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+ah-400, ah-400i and ah-700.woff2: Atkinson Hyperlegible.
+  Copyright 2020 Braille Institute of America, Inc.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

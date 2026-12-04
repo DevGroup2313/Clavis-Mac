@@ -1,5 +1,5 @@
 pdf.js 3.11.174 (pdfjs-dist, legacy build), Mozilla, Apache License 2.0.
-Used by Scriba to turn PDF slides into images when they are added to a session.
+Clavis reads the text of PDF files with it (src/offline.js); Scriba, on the Desk, turns PDF slides into images with it.
 
 
                                  Apache License

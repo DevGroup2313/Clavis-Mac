@@ -1,7 +1,8 @@
 CLAVIS  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved.
 NO LICENCE IS GRANTED. No copying, adaptation, redistribution, reverse engineering or commercial use
-without the author's written permission. The parts carried inside under their own licences (WordNet, SCOWL,
-citeproc-js, the CSL styles, PDF.js and the fonts) keep them: see `vendor/` and `fonts/`.
+without the author's written permission: see `LICENCE.txt`, with Clavis's terms of use (`TERMS.txt`) and privacy
+notice (`PRIVACY.txt`). The parts carried inside under their own licences (WordNet, SCOWL, citeproc-js, the CSL
+styles, PDF.js, the emoji pictures, the airports data and the fonts) keep them: see `THIRD_PARTY_NOTICES.txt`.
 
 # Clavis: the Offline Project's search engine
 

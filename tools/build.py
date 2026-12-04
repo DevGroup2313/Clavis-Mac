@@ -28,9 +28,11 @@ CARRIED = ["wordnet-lex.txt", "scowl-words.txt", "citeproc.js", "pdf.min.js", "p
            # tools/i18n.py's own harvest, so it is never a build behind)
            "words.json",
            # build 132: Carpe Diem's pass 1047 for Fontes (a saved source can be corrected), laid into Fontes as it opens
-           "fontes_edit_1047.js"]
+           "fontes_edit_1047.js",
+           # build 178: Clavis's own licence (LICENCE.txt at the root), read whole in About Clavis
+           "licence.txt"]
 
-SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "weather.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "status.js", "travel.js", "interpres.js", "facts.js", "seal3d.js", "astro3d.js", "seal_options.js", "support.js", "side.js", "sky.js", "emoji_pics.js", "schedae.js", "edit.js", "tips.js", "dropdown.js", "fontes_core.js", "fontes.js", "desk.js", "studio.js", "panels_lang.js", "edition_app.js", "tabs.js", "browser.js", "shelf175.js", "home175.js", "app.js"]
+SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "weather.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "status.js", "travel.js", "interpres.js", "facts.js", "seal3d.js", "astro3d.js", "seal_options.js", "support.js", "side.js", "sky.js", "emoji_pics.js", "schedae.js", "edit.js", "tips.js", "dropdown.js", "fontes_core.js", "fontes.js", "desk.js", "studio.js", "panels_lang.js", "edition_app.js", "tabs.js", "browser.js", "shelf175.js", "home175.js", "terms.js", "app.js"]
 FACES = [  # family, file, weight, style
     ("Clavis Cormorant", "cormorant-500.woff2", 500, "normal"),
     ("Clavis Cormorant", "cormorant-500i.woff2", 500, "italic"),
@@ -79,6 +81,8 @@ def carried():
     for name in CARRIED:
         if name == "words.json":
             data = words_json()
+        elif name == "licence.txt":
+            data = open(os.path.join(HERE, "LICENCE.txt"), "rb").read()
         elif name == "csl.json":
             d = os.path.join(VENDOR, "csl")
             data = json.dumps({f: read(os.path.join(d, f)) for f in sorted(os.listdir(d)) if f.endswith((".csl", ".xml"))}, ensure_ascii=False).encode("utf-8")
@@ -177,10 +181,11 @@ r.setAttribute("data-bar",s.bar==="full"?"full":"simple");r.setAttribute("data-p
         title = "Clavis \u00b7 " + edition["name"]["en"]
         ed_meta = '<meta name="edition" content="' + edition["name"]["en"] + '">\n<meta name="robots" content="' + edition.get("robots", "noai, noimageai") + '">\n<meta name="tdm-reservation" content="1">\n'
     page = f"""<!doctype html>
-<!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. No copying, adaptation,
-     redistribution, reverse engineering or commercial use without the author's written permission. The parts carried
-     inside under their own licences (WordNet, SCOWL, citeproc-js, the CSL styles, PDF.js and the fonts) keep them; see
-     the vendor and fonts folders. Build {{BUILD}}. -->
+<!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED beyond Clavis's own licence
+     (LICENCE.txt, also in About Clavis). No copying, adaptation, redistribution, reverse engineering or commercial use without
+     the owner's written permission. The parts carried inside under their own licences (WordNet, SCOWL, citeproc-js, the CSL
+     styles and locales, PDF.js, the emoji pictures, the airports data and the fonts) keep them; see THIRD_PARTY_NOTICES.txt.
+     Build {{BUILD}}. -->
 <html lang="en" data-dress="day">
 <head>
 <meta charset="utf-8">

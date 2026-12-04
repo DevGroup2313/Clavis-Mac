@@ -34,7 +34,9 @@ a = Analysis(
     ['clavis_app.py'],
     pathex=[],
     binaries=extra_binaries,
-    datas=extra_datas + [('clavis.html', '.'), ('clavis.icns', '.'), ('clavis.png', '.')],
+    datas=extra_datas + [('clavis.html', '.'), ('clavis.icns', '.'), ('clavis.png', '.')]
+        # build 178: the licence, the terms of use, the privacy notice and the notices of the work of others travel inside the app, as Ingenium's
+        + [(_p, '.') for _p in ('LICENCE.txt', 'TERMS.txt', 'PRIVACY.txt', 'THIRD_PARTY_NOTICES.txt') if __import__('os').path.isfile(__import__('os').path.join(SPECPATH, _p))],
     # pywebview chooses its backend while running, so nothing imports these by name: named here, or no window
     hiddenimports=['webview.platforms.cocoa', 'objc', 'Foundation', 'AppKit', 'WebKit', 'truststore', 'certifi'] + extra_hidden,
     hookspath=[],

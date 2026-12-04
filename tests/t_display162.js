@@ -3,10 +3,11 @@
    at once; and the astrolabe's face by night is smoked glass, the page's dark seen through it.
      node tests/t_display162.js http://127.0.0.1:8151/clavis.html */
 const { chromium } = require('playwright');
+const { agreed } = require('./mock');   // build 178: Clavis's terms agreed already (they are asked once)
 const URL_ = process.argv[2];
 let pass = 0, fail = 0; function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++; console.log('  FAIL ' + m); } }
 (async () => {
-  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1280, height: 860 } });
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1280, height: 860 } }); await agreed(ctx);
   // one who had chosen what is gone
   await ctx.addInitScript(() => { try { if (!sessionStorage.getItem('t162')) { sessionStorage.setItem('t162', '1'); const k = Object.keys(localStorage).find(x => /^clavis/.test(x) && /settings|prefs|^clavis$/.test(x)); } } catch (e) {} });
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));

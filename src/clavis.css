@@ -4587,3 +4587,129 @@ html[data-dress="night"] .sky-x:hover{color:#e8a3b0}
 .sky-lines[open] summary{margin-bottom:.3rem}
 .sky-line{display:grid;gap:.2rem;margin-top:.45rem;font-size:.76rem;font-weight:600;color:var(--ink-3)}
 .sky-foot{justify-content:flex-end}
+
+/* ============ build 178: Clavis's terms, asked once (src/terms.js) ============
+   Her words (4 December 2026), on the live preview she approved: "there is no way to go back after clicking on the "Read it in full"
+   text ... I also want you to underline the "Read it in full" text and also make it animated upon hover instead of just flat and
+   motionless"; "I also don't see my name on the terms page, it was built by me and should be reflected there"; "I don't want the line
+   to change colours when I hover over it". The sheet is the family's Before you begin (Ingenium's), in Clavis's own dress: its paper,
+   its ink, its keys with their signature lift, its switch, and the welcome door's Wisteria pearl for I agree (copied exactly). It stands
+   over everything but the lock's door and the committee's card, and nothing behind it answers until the terms are agreed. */
+.cvt-veil{--cvt-plum:#61386a;--cvt-plum-2:#7d4f86;position:fixed;inset:0;z-index:2147482999;display:flex;align-items:center;justify-content:center;background:rgba(var(--fam),.18);
+  padding:calc(max(16px,env(safe-area-inset-top,0px)) + 24px) max(16px,env(safe-area-inset-right,0px)) calc(max(16px,env(safe-area-inset-bottom,0px)) + 24px) max(16px,env(safe-area-inset-left,0px));
+  animation:cvtVeil calc(.28s * var(--dur)) var(--ease) both}
+html[data-dress="night"] .cvt-veil{--cvt-plum:#cdb0dc;--cvt-plum-2:#c3a6d6;background:rgba(5,3,7,.62)}
+.cvt-veil.cvt-leaving{animation:cvtGone calc(.22s * var(--dur)) ease both}
+@keyframes cvtVeil{from{opacity:0}}
+@keyframes cvtGone{to{opacity:0}}
+@keyframes cvtSheet{from{opacity:.2;transform:translateY(12px) scale(.99)}}
+.cvt-sheet{width:min(680px,100%);max-height:100%;display:flex;flex-direction:column;gap:.8rem;overflow:hidden;color:var(--ink-2);
+  background:linear-gradient(180deg,var(--paper),var(--paper-2));border-radius:22px;box-shadow:var(--sheet),0 26px 60px -22px rgba(var(--fam),.55);
+  padding:22px 24px 18px;animation:cvtSheet calc(.38s * var(--dur)) var(--ease) both}
+html[data-dress="night"] .cvt-sheet{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(220,200,232,.12),0 26px 60px -20px rgba(0,0,0,.85)}
+.cvt-kick{margin:0;font:700 .66rem/1 var(--caps);letter-spacing:.3em;color:var(--cvt-plum,#61386a);padding-left:.3em}
+html[data-dress="night"] .cvt-kick{color:var(--cvt-plum,#cdb0dc)}
+.cvt-sheet h2{margin:0;font:600 clamp(1.7rem,3.4vw,2.06rem)/1.12 var(--serif);color:var(--ink);letter-spacing:.005em}
+.cvt-by{margin:-.4rem 0 0;font:italic 500 1.06rem/1.3 var(--serif);color:var(--ink-3)}
+.cvt-name{font-style:normal;font-weight:600;color:var(--ink)}
+.cvt-lede{margin:0;font:500 1.125rem/1.45 var(--serif);color:var(--ink-2)}
+.cvt-tabs{align-self:flex-start}
+.cvt-tabs .key{min-height:2rem;padding:0 .875rem;font-size:.85rem}
+.cvt-read{flex:1 1 auto;min-height:150px;max-height:44vh;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;border-radius:16px;
+  background:var(--paper-3);box-shadow:var(--track-in);padding:12px 12px 14px;font:500 1.06rem/1.55 var(--serif);color:var(--ink)}
+.cvt-read::-webkit-scrollbar{display:none}
+.cvt-sec{border-radius:12px;padding:7px 10px;transition:background-color calc(.2s * var(--dur)),transform calc(.3s * var(--dur)) var(--spring)}
+.cvt-sec:hover{background:var(--paper);transform:translateX(2px)}
+.cvt-sec.lit{background:var(--paper);box-shadow:inset 3px 0 0 var(--gold)}
+.cvt-sec h3{margin:0 0 3px;font:600 1.16rem/1.28 var(--serif);color:var(--ink)}
+.cvt-sec p{margin:0 0 6px}.cvt-sec p:last-child{margin-bottom:0}
+.cvt-sec ul{margin:3px 0 6px;padding-left:20px;display:grid;gap:3px}
+.cvt-blank{border-bottom:1.5px dotted var(--gold);color:var(--cvt-plum-2,#7d4f86);font-style:italic}
+html[data-dress="night"] .cvt-blank{color:var(--cvt-plum-2,#c3a6d6)}
+.cvt-tr{margin:0 4px 6px;font:italic 500 .92rem/1.45 var(--serif);color:var(--ink-3)}
+/* In short: six raised cards, each on the keys' own edge, rising under the pointer */
+.cvt-shorts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:2px}
+.cvt-sc,.cvt-row{--lip:3px;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:16px;border:1px solid var(--key-line);background:var(--key-face);
+  box-shadow:0 var(--lip) 0 var(--key-lip),var(--key-cast),var(--key-in);-webkit-tap-highlight-color:transparent;
+  transition:transform calc(.14s * var(--dur)) cubic-bezier(.3,1.5,.6,1),box-shadow calc(.14s * var(--dur)) ease}
+.cvt-sc:hover,.cvt-sc:focus-visible,.cvt-sc.was,.cvt-row:hover,.cvt-row:focus-visible{transform:translateY(-2px);box-shadow:0 calc(var(--lip) + 2px) 0 var(--key-lip),var(--key-cast),var(--key-in)}
+.cvt-sc:active,.cvt-row:active{transform:translateY(var(--lip));transition-duration:.05s;box-shadow:0 0 0 var(--key-lip),0 1px 2px rgba(var(--fam),.22),inset 0 2px 4px rgba(var(--fam),.16)}
+html[data-motion="still"] .cvt-sc:hover,html[data-motion="still"] .cvt-row:hover{transform:none}
+.cvt-sc{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.625rem;align-items:start;padding:11px 12px}
+.cvt-em{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--paper-3);box-shadow:var(--track-in);font-size:1rem;line-height:1}
+.cvt-sc b{display:block;font:600 1.125rem/1.25 var(--serif);color:var(--ink)}
+.cvt-sc span span{display:block;margin-top:2px;font:500 .97rem/1.42 var(--serif);color:var(--ink-2)}
+/* Read it in full: underlined, and moving under the pointer (the line drops, the arrow steps on); its colour never changes */
+.cvt-rf{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font:600 .75rem/1.3 var(--sans);font-style:normal;color:var(--cvt-plum,#61386a)}
+html[data-dress="night"] .cvt-rf{color:var(--cvt-plum,#cdb0dc)}
+.cvt-rf u{text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px;
+  transition:text-underline-offset calc(.22s * var(--dur)) var(--spring),text-decoration-thickness calc(.22s * var(--dur))}
+.cvt-ar{display:inline-block;transition:transform calc(.26s * var(--dur)) var(--spring)}
+.cvt-sc:hover .cvt-rf u,.cvt-sc:focus-visible .cvt-rf u{text-underline-offset:5px;text-decoration-thickness:2px}
+.cvt-sc:hover .cvt-rf .cvt-ar,.cvt-sc:focus-visible .cvt-rf .cvt-ar{transform:translateX(5px)}
+html[data-motion="still"] .cvt-sc:hover .cvt-rf .cvt-ar{transform:none}
+/* the way back to In short, raised at the top of the full text while it is read */
+.cvt-backbar{position:sticky;top:-12px;z-index:2;display:flex;margin:-12px -12px 6px;padding:10px 12px 8px;background:linear-gradient(180deg,var(--paper-3) 80%,transparent)}
+.cvt-backbar .key,.cvt-back-about{display:inline-flex;align-items:center;gap:.4rem;min-height:2rem;padding:0 .875rem;font-size:.82rem}
+.cvt-backbar .key:hover .cvt-ar,.cvt-backbar .key:focus-visible .cvt-ar,.cvt-back-about:hover .cvt-ar,.cvt-back-about:focus-visible .cvt-ar{transform:translateX(-4px)}
+html[data-motion="still"] .cvt-backbar .key:hover .cvt-ar,html[data-motion="still"] .cvt-back-about:hover .cvt-ar{transform:none}
+.cvt-more{margin:10px 4px 0;font:500 .97rem/1.45 var(--serif);color:var(--ink-3)}
+.cvt-small{margin:0;font:500 .8rem/1.45 var(--sans);color:var(--ink-3)}
+.cvt-sheet .cvt-tick{align-items:flex-start;font:500 1.02rem/1.4 var(--serif);color:var(--ink)}
+.cvt-sheet .cvt-tick .track{margin-top:1px}
+html[data-dress="night"] .cvt-sheet .cvt-tick .track::after{background:linear-gradient(180deg,#d9cbe2,#b9a6c6)}
+.cvt-acts{display:flex;justify-content:flex-end;align-items:center;gap:12px;flex-wrap:wrap}
+.cvt-said{margin:0;border-radius:14px;background:var(--paper-3);box-shadow:var(--track-in);padding:12px 14px;font:500 1.06rem/1.5 var(--serif);color:var(--ink)}
+/* the two keys in the door's face and at one height; I agree wears the door's Wisteria pearl (Open the search engine's, copied exactly) */
+html[data-dress] .cvt-sheet .cvt-acts .key,html[data-dress] .cvt-sheet .cvt-acts .key.primary:not(#sn-new){min-height:2.875rem !important;padding:0 1.65rem !important;
+  border-radius:999px !important;font:600 1.12rem/1.1 var(--serif) !important;letter-spacing:.01em}
+html[data-dress] .cvt-sheet .cvt-acts .key.primary.cvt-agree:not(#sn-new){color:#61386a !important;text-shadow:none !important;
+  background:linear-gradient(180deg,#f8f1fa,#ecdff1) !important;border:.5px solid rgba(97,56,106,.22) !important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -3px 5px rgba(97,56,106,.16),0 1px 1px rgba(74,44,62,.3),0 3px 4px rgba(74,44,62,.22),0 6px 9px rgba(74,44,62,.16),0 12px 20px rgba(74,44,62,.1) !important;
+  transition:transform .09s cubic-bezier(.34,1.3,.64,1),box-shadow .09s ease,background .14s ease !important}
+html[data-dress] .cvt-sheet .cvt-acts .key.primary.cvt-agree:not(#sn-new):not([disabled]):hover{transform:translateY(-3px);color:#4f2b58 !important;background:linear-gradient(180deg,#fbf6fc,#efe3f3) !important;
+  box-shadow:inset 0 1.5px 0 #fff,0 3px 4px rgba(74,44,62,.22),0 9px 16px rgba(74,44,62,.17),0 18px 32px rgba(74,44,62,.12) !important}
+html[data-dress] .cvt-sheet .cvt-acts .key.primary.cvt-agree:not(#sn-new):not([disabled]):active{transform:translateY(1px);transition-duration:.04s !important;
+  box-shadow:inset 0 2px 5px rgba(74,44,62,.3),inset 0 -1px 0 rgba(255,255,255,.2) !important}
+html[data-dress="night"] .cvt-sheet .cvt-acts .key.primary.cvt-agree:not(#sn-new){color:#d4bde2 !important;background:linear-gradient(180deg,#3a2c44,#2b2033) !important;border-color:rgba(212,189,226,.2) !important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.16),inset 0 -3px 5px rgba(0,0,0,.45),0 1px 1px rgba(0,0,0,.65),0 3px 4px rgba(0,0,0,.55),0 6px 9px rgba(0,0,0,.45),0 12px 20px rgba(0,0,0,.32) !important}
+html[data-dress="night"] .cvt-sheet .cvt-acts .key.primary.cvt-agree:not(#sn-new):not([disabled]):hover{color:#e6d6ef !important;background:linear-gradient(180deg,#42324d,#302439) !important}
+html[data-motion="still"] .cvt-sheet .cvt-acts .key.primary.cvt-agree:not(#sn-new):hover{transform:none}
+html[data-dress] .cvt-sheet .cvt-acts .key.primary.cvt-agree[disabled]:not(#sn-new){opacity:.5;cursor:default;transform:none}
+/* About Clavis: the answer, and the three to read again */
+.cvt-about{display:grid;gap:.6rem;margin:1rem 0 .4rem;text-align:left}
+.cvt-ab-h{margin:0;font:700 .66rem/1 var(--caps);letter-spacing:.3em;color:#61386a;padding-left:.3em}
+html[data-dress="night"] .cvt-ab-h{color:#cdb0dc}
+.cvt-agreed{margin:0;font:500 1.03rem/1.45 var(--serif);color:var(--ink-2)}
+.cvt-agreed b{color:var(--ink);font-weight:600}
+.cvt-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-bottom:4px}
+.cvt-row{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 13px}
+.cvt-row .cvt-em{width:auto;height:auto;background:none;box-shadow:none;font-size:1.25rem}
+.cvt-row b{display:block;font:600 1.1rem/1.2 var(--serif);color:var(--ink)}
+.cvt-row span span{display:block;margin-top:3px;font:500 .92rem/1.38 var(--serif);color:var(--ink-2)}
+/* the reader (terms, notice or licence), a sheet of Clavis's own with Back to About at its foot */
+.sheet.cvt-reading{width:min(640px,calc(100vw - 1.5rem))}
+.sheet.cvt-reading .sf{justify-content:flex-start}
+.cvt-reader{max-height:none;overflow:visible;margin:.5rem 0}
+.cvt-lic p{margin:0 0 6px}
+.cvt-lic .cvt-lic-name{margin:4px 0 0;font:700 .8rem/1.2 var(--caps);letter-spacing:.2em;color:var(--ink)}
+.cvt-lic .cvt-lic-copy{font-size:.95rem;color:var(--ink-3)}
+.cvt-lic .cvt-lic-part{margin:14px 0 6px;font:700 .66rem/1.3 var(--caps);letter-spacing:.26em;color:#61386a}
+html[data-dress="night"] .cvt-lic .cvt-lic-part{color:#cdb0dc}
+.cvt-lic .cvt-lic-sec{margin:12px 0 4px;font:600 1.08rem/1.3 var(--serif);color:var(--ink)}
+.cvt-lic .cvt-cl b,.cvt-lic .cvt-ll b{font-weight:600;color:var(--ink)}
+.cvt-lic .cvt-ll{padding-left:1.4rem}
+.cvt-lic-plain{margin:3px 0 8px;padding-left:20px;display:grid;gap:3px}
+.cvt-wait{color:var(--ink-3);font-style:italic}
+@media (max-width:600px){
+  .cvt-sheet{padding:18px 15px 14px;gap:.7rem;border-radius:20px}
+  .cvt-read{max-height:40vh;padding:10px 8px 12px;font-size:1.03rem}
+  .cvt-backbar{top:-10px;margin:-10px -8px 6px;padding:9px 8px 7px}
+  .cvt-lede{font-size:1.06rem}
+  .cvt-shorts,.cvt-rows{grid-template-columns:minmax(0,1fr)}
+  .cvt-row{flex-direction:row;align-items:center}
+  .cvt-acts .key{flex:1 1 0}
+  html[data-dress] .cvt-sheet .cvt-acts .key,html[data-dress] .cvt-sheet .cvt-acts .key.primary:not(#sn-new){min-height:2.6rem !important;padding:0 1.1rem !important}
+  .cvt-tabs .key{padding:0 .7rem;font-size:.81rem}
+}
+@media (max-height:640px){.cvt-read{max-height:34vh}.cvt-lede{display:none}}

@@ -62,7 +62,27 @@ def tpl(rel, tok):
 
 
 def info(a, tok):
-    return (f"{a['name']}\nPass: {a['pass']}\nCopyright (c) 2026 Yannie D. Forest. All rights reserved.\nNO LICENCE IS GRANTED.\n")
+    return (f"{a['name']}\nPass: {a['pass']}\nCopyright (c) 2026 Yannie D. Forest. All rights reserved. See LICENCE.txt.\n")
+
+
+# build 178: Clavis's own licence (LICENCE.txt at the root, made by Ingenium's source/licence/make_licence.py), its terms of use and
+# privacy notice (TERMS.txt and PRIVACY.txt, made from src/terms.js by tools/terms_txt.js) and the notices of the work of others
+# (THIRD_PARTY_NOTICES.txt, made by tools/make_notices.py) go beside the app in every project, as Ingenium's do
+PAPERS = ("LICENCE.txt", "TERMS.txt", "PRIVACY.txt", "THIRD_PARTY_NOTICES.txt")
+
+
+def papers():
+    """Makes the three that are made here, checks the licence against Ingenium's source when it sits beside this repository,
+    and returns the four files' texts."""
+    import subprocess
+    import sys
+    subprocess.run([sys.executable, "-I", os.path.join(HERE, "tools", "make_notices.py")], check=True)
+    subprocess.run(["node", os.path.join(HERE, "tools", "terms_txt.js")], check=True)
+    src = os.path.normpath(os.path.join(HERE, "..", "Ingenium-Mac-Mini", "source", "licence", "LICENCE_clavis.txt"))
+    out = {n: open(os.path.join(HERE, n), encoding="utf-8").read() for n in PAPERS}
+    if os.path.exists(src) and open(src, encoding="utf-8").read() != out["LICENCE.txt"]:
+        raise SystemExit("make_apps: LICENCE.txt differs from " + src + " (make it again there, and copy it here)")
+    return out
 
 
 def ios_icon(big):
@@ -184,7 +204,11 @@ def build():
     ic = icons(seal, tmp, written=None or [], mark=mark)
     page = os.path.join(HERE, a["file_name"] + ".html")
     f = tok["FILE"]
-    lic = tpl("LICENCE.txt", tok)
+    pp = papers()
+
+    def put(base):
+        for n in PAPERS:
+            write(os.path.join(base, n), pp[n], written)
 
     mac = os.path.join(tg["mac"], "Mac project")
     write(os.path.join(mac, f + "_app.py"), tpl("desktop/app.py", tok), written)
@@ -193,7 +217,7 @@ def build():
     copy(ic["512"], os.path.join(mac, f + ".png"), written)
     copy(ic["icns"], os.path.join(mac, f + ".icns"), written)
     write(os.path.join(mac, "BUILD_INFO.txt"), info(a, tok), written)
-    write(os.path.join(mac, "LICENCE.txt"), lic, written)
+    put(mac)
     write(os.path.join(mac, "README.md"), readme_desktop(tok, "mac"), written)
     write(os.path.join(mac, "MACOS_IF_BLOCKED.txt"), fill(MACOS_BLOCKED, tok), written)
     write(os.path.join(mac, "Build Mac App.command"), fill(MAC_COMMAND, tok), written)
@@ -208,7 +232,7 @@ def build():
     copy(ic["512"], os.path.join(win, f + ".png"), written)
     copy(ic["ico"], os.path.join(win, f + ".ico"), written)
     write(os.path.join(win, "BUILD_INFO.txt"), info(a, tok), written)
-    write(os.path.join(win, "LICENCE.txt"), lic, written)
+    put(win)
     write(os.path.join(win, "README.md"), readme_desktop(tok, "win"), written)
     write(os.path.join(win, ".gitattributes"), "# Keep the app file byte for byte as committed (as Carpe Diem's): Git on Windows would rewrite its line endings.\n*.html -text\n*.js -text\n*.json -text\n", written)
     write(os.path.join(win, f"Build {tok['NAME']} (Windows).bat"), fill(WIN_BAT, tok), written)
@@ -228,7 +252,7 @@ def build():
         copy(ic[d], os.path.join(main, "res", "mipmap-" + d, "ic_launcher.png"), written)
     write(os.path.join(main, "res", "values", "strings.xml"), tpl("android/strings.xml", tok), written)
     write(os.path.join(apk, "BUILD_INFO.txt"), info(a, tok), written)
-    write(os.path.join(apk, "LICENCE.txt"), lic, written)
+    put(apk)
     write(os.path.join(apk, "README_BUILD.txt"), fill(APK_README, tok), written)
 
     ios = os.path.join(tg["mobile"], "iphone-ipad")
@@ -242,7 +266,7 @@ def build():
           '{\n  "images" : [\n    {\n      "filename" : "icon-1024.png",\n      "idiom" : "universal",\n      "platform" : "ios",\n      "size" : "1024x1024"\n    }\n  ],\n  "info" : {\n    "author" : "xcode",\n    "version" : 1\n  }\n}\n', written)
     copy(ic["ios"], os.path.join(ios, tgt, "Assets.xcassets", "AppIcon.appiconset", "icon-1024.png"), written)
     write(os.path.join(ios, "BUILD_INFO.txt"), info(a, tok), written)
-    write(os.path.join(ios, "LICENCE.txt"), lic, written)
+    put(ios)
     write(os.path.join(ios, "README.txt"), fill(IOS_README, tok), written)
 
     for k, base in (("mac", tg["mac"]), ("windows", tg["windows"]), ("apk", tg["mobile"]), ("ios", tg["mobile"])):

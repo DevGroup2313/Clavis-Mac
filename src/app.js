@@ -9,7 +9,9 @@ LV.dress();UI.bar();LV.support.init();
 var pending=false;LV.on("route",function(){if(pending)return;pending=true;(window.requestAnimationFrame||setTimeout)(function(){pending=false;UI.render();});});
 LV.on("library",function(){var b=document.getElementById("bar-library");if(b)b.setAttribute("title",LV.plural(LV.lib.items.length,"thing kept","things kept","élément gardé","éléments gardés"));});
 /* build 112: the loading page (src/boot.html) lifts once the first room and the welcome card are drawn */
-function ready(){window.__cvReady=true;try{LV.tellPages();}catch(e){}try{if(window.__cvBoot)window.__cvBoot.done();}catch(e){}}
+function ready(){window.__cvReady=true;try{LV.tellPages();}catch(e){}try{if(window.__cvBoot)window.__cvBoot.done();}catch(e){}
+  /* build 178: Clavis's terms, asked once, when nothing else stands at the front (src/terms.js) */
+  try{if(LV.terms)LV.terms.ask();}catch(e){console.error(e);}}
 if(window.__cvBoot)window.__cvBoot.mark(4);
 /* build 173: in the app, Clavis first asks whether the computer handed it something to open (a link, a page saved on this computer); if
    so it goes straight to the browser and opens it, and the door is not drawn (src/tabs.js X.straight) */
