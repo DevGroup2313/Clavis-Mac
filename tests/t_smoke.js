@@ -61,7 +61,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     const rows = await p.$$eval('.sheet .mn .mn-row b, .sheet .mn .mn-app b', l => l.map(e => e.textContent).join('|'));
     /* build 173 (her words, 3 December 2026): Fontes stands among the apps beside Scriba, not among the rooms; the Clavis group runs Guided
        tour, What's new, Author Studio, About Clavis */
-    ok(rows === 'Display and settings|Home|Your library|Travel|Interpres|History|Tabula|Abacus|Imago|Scriba|Fontes|Guided tour|What\'s new|Author Studio|About Clavis', 'the Menu holds Home (build 134), every room, the Desk’s apps with Fontes beside Scriba, and the Clavis group in her order (build 173): ' + rows);
+    ok(rows === 'Display and settings|Home|Your library|Travel|Interpres|History|Vesta|Tabula|Abacus|Imago|Scriba|Fontes|Guided tour|What\'s new|Author Studio|About Clavis', 'the Menu holds Home (build 134), every room, Vesta after History (build 179), the Desk’s apps with Fontes beside Scriba, and the Clavis group in her order (build 173): ' + rows);
     await shot('26-menu');
     await p.click('#mn-travel'); await p.waitForSelector('#tv-out', { timeout: 6000 });
     ok(true, 'the Menu’s Travel opens Travel');
@@ -291,7 +291,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await shot('13-quiet'); await p.keyboard.press('Escape'); await p.waitForSelector('.qsc-screen[hidden]', { state: 'attached' }); ok(true, 'Esc brings you back');
     await p.click('#fab-clock'); await p.waitForSelector('.sheet'); ok(await p.$eval('.sheet', e => /Clepsydra/.test(e.textContent)), 'the Clepsydra opens'); await p.keyboard.press('Escape');
     await p.click('#bar-guide'); await p.waitForSelector('.tour-card'); for (let i = 0; i < 3; i++) await p.click('#tour-next');
-    ok(await p.$eval('.tour-card', e => /4 \/ 18/.test(e.textContent)), 'the tour moves card by card (18 cards with Interpres\'s and, from build 177, the time and the sky)'); await shot('14-tour');
+    ok(await p.$eval('.tour-card', e => /4 \/ 19/.test(e.textContent)), 'the tour moves card by card (19 cards: Interpres\'s, from build 177 the time and the sky, from build 179 Vesta)'); await shot('14-tour');
     await p.keyboard.press('Escape'); ok(!(await p.$('.tour-card')), 'Esc ends the tour');
   });
 

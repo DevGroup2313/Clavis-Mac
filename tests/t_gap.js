@@ -40,7 +40,10 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
   await p.keyboard.press('Escape');
 
   // ---- related searches ----
-  await p.evaluate(() => LV.go('search', { q: 'lantern' })); await p.waitForSelector('#related', { timeout: 15000 }).catch(() => {});
+  /* build 179: the last search's related searches still stand until the new address is drawn (on the next turn), so the old block is
+     marked first and the test waits for this search's own */
+  await p.evaluate(() => { const o = document.getElementById('related'); if (o) o.setAttribute('data-old', '1'); LV.go('search', { q: 'lantern' }); });
+  await p.waitForSelector('#related:not([data-old])', { timeout: 15000 }).catch(() => {});
   const rel = await p.evaluate(() => [...document.querySelectorAll('#related .key')].map(k => k.textContent));
   ok(rel.length >= 2 && rel.includes('Paper lantern') && !rel.some(r => r.toLowerCase() === 'lantern'), 'related searches at the foot of the first page: ' + rel.join(', '));
   await p.click('#related .key'); await p.waitForTimeout(400);

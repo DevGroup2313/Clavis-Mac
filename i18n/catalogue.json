@@ -47,6 +47,15 @@
 "bare": true
 },
 {
+"en": " and the water answers, a little differently each time.",
+"fr": " et l’eau répond, un peu autrement chaque fois.",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": " epi dlo a reponn, yon ti jan diferan chak fwa."
+},
+{
 "en": " and Wikidata",
 "fr": " et Wikidata",
 "where": [
@@ -163,6 +172,15 @@
 "bare": true
 },
 {
+"en": " is done",
+"fr": " sont faites",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": " yo fini"
+},
+{
 "en": " it allows.",
 "fr": " autorisés.",
 "where": [
@@ -170,6 +188,24 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": " left",
+"fr": " restantes",
+"where": [
+"vesta.js",
+"shared panels"
+],
+"kind": "line",
+"ht": " ki rete"
+},
+{
+"en": " left, paused",
+"fr": " restantes, en pause",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": " Nonstop only",
@@ -193,7 +229,8 @@
 "en": " of ",
 "fr": " sur ",
 "where": [
-"studio.js"
+"studio.js",
+"shared panels"
 ],
 "kind": "line",
 "ht": " sou "
@@ -253,6 +290,14 @@
 "ht": " tou); yon fraz rekiperasyon dis mo louvri l tou. Bibliyotèk, istwa, nòt, sous ak reglaj ou yo sele sou aparèy sa a."
 },
 {
+"en": " steps",
+"fr": " étapes",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": " times",
 "fr": " fois",
 "where": [
@@ -279,6 +324,23 @@
 "kind": "panel"
 },
 {
+"en": " · 1 thought in the Inbox",
+"fr": " · 1 pensée dans la Boîte",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": " · 1 panse nan Bwat la"
+},
+{
+"en": " · a good moment now",
+"fr": " · c’est le bon moment",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": " · about ",
 "fr": " · environ ",
 "where": [
@@ -295,6 +357,14 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": " · done today ✓",
+"fr": " · faite aujourd’hui ✓",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "(empty note)",
@@ -348,6 +418,14 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": ", paused",
+"fr": ", en pause",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": ", scholarly",
@@ -699,6 +777,15 @@
 "ht": "9. Lè sa fini, chanjman ak lalwa"
 },
 {
+"en": ": ",
+"fr": " : ",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": ": "
+},
+{
 "en": ": not a research article",
 "fr": " : pas un article de recherche",
 "where": [
@@ -724,6 +811,14 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "A bar of the time left in the current block, the next item, and a quiet word five minutes before it.",
+"fr": "Une barre du temps restant dans le bloc en cours, le prochain moment, et un mot discret cinq minutes avant.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "a browser",
@@ -817,6 +912,14 @@
 "bare": true
 },
 {
+"en": "A focus session of:",
+"fr": "Une séance de concentration de :",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "A gentle card after this long of searching, asking whether you found it, with a way to put the rest aside.",
 "fr": "Une carte douce après ce temps de recherche, pour demander si vous avez trouvé, avec un moyen de mettre le reste de côté.",
 "where": [
@@ -824,6 +927,23 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "A good moment for your routine: ",
+"fr": "Un bon moment pour votre routine : ",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "A good moment for: ",
+"fr": "Un bon moment pour : ",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Yon bon moman pou: "
 },
 {
 "en": "A hidden room still opens from Home’s folders, the Guide and the tour.",
@@ -869,6 +989,31 @@
 ],
 "kind": "line",
 "ht": "Yon bon bout tan konsantrasyon toutbon. Leve kanpe, woule zepòl ou, epi fè do ou sonje li pa yon mèb."
+},
+{
+"en": "A low day. Only the essentials are showing. One small thing is enough today.",
+"fr": "Un jour à faible énergie. Seul l’essentiel paraît. Une petite chose suffit aujourd’hui.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "A low-energy day",
+"fr": "Un jour à faible énergie",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "A low-energy day: only the essentials",
+"fr": "Un jour à faible énergie : l’essentiel seulement",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Yon jou ki gen ti enèji: sèlman sa ki esansyèl"
 },
 {
 "en": "A map of the cheapest fares",
@@ -1107,6 +1252,23 @@
 "ht": "Yon fraz pa w (12 karaktè oswa plis)"
 },
 {
+"en": "A quiet full-screen space with one task, the Clepsydra and a soft sound made on this device.",
+"fr": "Un espace plein écran et calme, avec une tâche, la Clepsydre et un son doux fait sur cet appareil.",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Yon espas trankil sou tout ekran an, ak yon sèl travay, Klepsid la ak yon son dous ki fèt sou aparèy sa a."
+},
+{
+"en": "A quiet full-screen space with one task, the timer and a soft sound made on this device.",
+"fr": "Un espace plein écran et calme, avec une tâche, le minuteur et un son doux fait sur cet appareil.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "A quiet minute",
 "fr": "Une minute au calme",
 "where": [
@@ -1123,6 +1285,15 @@
 ],
 "kind": "line",
 "ht": "Yon Akèy pi kalm"
+},
+{
+"en": "A quieter screen when things feel like too much, and reading aids that make a message plain, with no AI.",
+"fr": "Un écran plus calme quand c’est trop, et des aides à la lecture qui rendent un message clair, sans IA.",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Yon ekran pi trankil lè bagay yo twòp, ak èd pou li ki fè yon mesaj klè, san IA."
 },
 {
 "en": "A script",
@@ -1288,6 +1459,14 @@
 "ht": "Yon stil se pwòp CSS pa w: li genyen sou pa Clavis la, touswit ak nan chak demaraj."
 },
 {
+"en": "A task",
+"fr": "Une tâche",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "A thought arrives mid-search? Catch it here (or press Ctrl and the full stop) and carry on. Later, send it to “Search it now” or “Search it later”.",
 "fr": "Une pensée arrive en pleine recherche ? Notez-la ici (ou Ctrl et point) et continuez. Ensuite, envoyez-la vers « Le chercher maintenant » ou « À chercher plus tard ».",
 "where": [
@@ -1295,6 +1474,31 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "A thought came in",
+"fr": "Une pensée arrive",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "A thought you asked to come back to: ",
+"fr": "Une pensée que vous vouliez retrouver : ",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Yon panse ou te vle tounen sou li: "
+},
+{
+"en": "A thought you put away is waiting: “",
+"fr": "Une pensée mise de côté attend : « ",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "A thought, a tangent, something to look up later: let it go",
@@ -1345,10 +1549,11 @@
 "en": "About ",
 "fr": "Environ ",
 "where": [
-"studio.js"
+"studio.js",
+"vesta.js"
 ],
 "kind": "line",
-"ht": "Anviwon "
+"ht": "Konsènan "
 },
 {
 "en": "about ",
@@ -1506,6 +1711,14 @@
 "ht": "Ajoute yon seksyon"
 },
 {
+"en": "Add a step",
+"fr": "Ajouter une étape",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Add a style",
 "fr": "Ajouter un style",
 "where": [
@@ -1531,6 +1744,14 @@
 ],
 "kind": "line",
 "ht": "Ajoute pwòp paj, seksyon, script ak stil pa w, oswa mete bagay sou kote."
+},
+{
+"en": "Add steps",
+"fr": "Ajouter des étapes",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Add this page to your favourites",
@@ -1668,6 +1889,14 @@
 "ht": "Granmoun"
 },
 {
+"en": "Again",
+"fr": "Encore",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Airline",
 "fr": "Compagnie",
 "where": [
@@ -1729,6 +1958,14 @@
 ],
 "kind": "line",
 "ht": "Tout dwa rezève."
+},
+{
+"en": "All steps",
+"fr": "Toutes les étapes",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "All the history",
@@ -1818,6 +2055,15 @@
 ],
 "kind": "line",
 "ht": "Toujou parèt"
+},
+{
+"en": "Amounts",
+"fr": "Montants",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Montan"
 },
 {
 "en": "an ad or affiliate network’s link",
@@ -2047,6 +2293,15 @@
 ],
 "kind": "line",
 "ht": "Nenpòt lòt moun bezwen yon pèmisyon mèt la anvan. Wè kòd la, gen yon kopi, oswa peye pou youn pa bay okenn dwa."
+},
+{
+"en": "Anything else you want to say: ",
+"fr": "Ce que vous voulez ajouter : ",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Lòt bagay ou vle di: "
 },
 {
 "en": "anywhere",
@@ -2462,6 +2717,14 @@
 "ht": "Retounen nan An kout"
 },
 {
+"en": "Back to my tasks",
+"fr": "Retour à mes tâches",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Back to the Desk, full width",
 "fr": "Retour au bureau, pleine largeur",
 "where": [
@@ -2496,6 +2759,14 @@
 ],
 "kind": "line",
 "ht": "Retounen nan motè rechèch la"
+},
+{
+"en": "Back to the usual ones",
+"fr": "Revenir aux habituelles",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Back to where you were",
@@ -2534,6 +2805,14 @@
 "ht": "ANVAN OU KÒMANSE"
 },
 {
+"en": "Begin",
+"fr": "Commencer",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "below ",
 "fr": "sous ",
 "where": [
@@ -2550,6 +2829,14 @@
 ],
 "kind": "line",
 "ht": "Pi bon koresponn"
+},
+{
+"en": "Between blocks, a breathing space",
+"fr": "Entre deux blocs, un temps pour respirer",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Blink, look far, breathe once slowly. The screen has no claim on the horizon.",
@@ -2574,7 +2861,8 @@
 "fr": "Livre",
 "where": [
 "scholar.js",
-"ui2.js"
+"ui2.js",
+"vesta.js"
 ],
 "kind": "table",
 "bare": true
@@ -2651,6 +2939,64 @@
 ],
 "kind": "line",
 "ht": "Kle Brave Search"
+},
+{
+"en": "Break",
+"fr": "Pause",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Break any task into small steps, shown one at a time, with a two-minute Just start.",
+"fr": "Découpez une tâche en petites étapes, montrées une à la fois, avec un Juste commencer de deux minutes.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Break it down",
+"fr": "Découper",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Break it down reads the task: each part, its doing word and what it is about, and offers 3 to 6 small steps that name it, made on this device with no AI. Each is yours to rewrite. The first is meant to take less than five minutes.",
+"fr": "Découper lit la tâche : chaque partie, son verbe et ce qu’elle concerne, et propose 3 à 6 petites étapes qui la nomment, faites sur cet appareil, sans IA. Chacune est à réécrire. La première doit prendre moins de cinq minutes.",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Koupe l li travay la: chak pati, vèb li ak sou kisa li ye, epi li pwopoze 3 a 6 ti etap ki nonmen l, ki fèt sou aparèy sa a, san IA. Ou ka reekri chak youn. Premye a dwe pran mwens pase senk minit."
+},
+{
+"en": "Break it down reads the task: each part, its doing word and what it is about, and offers 3 to 6 small steps that name it. Each is yours to rewrite. The first is meant to take less than five minutes.",
+"fr": "Découper lit la tâche : chaque partie, son verbe et ce qu’elle concerne, et propose 3 à 6 petites étapes qui la nomment. Chacune est à réécrire. La première doit prendre moins de cinq minutes.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Break: ",
+"fr": "Pause : ",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Poz: "
+},
+{
+"en": "Breaking down “",
+"fr": "Découpage de « ",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Breathe in as the circle grows, and out as it shrinks. Stay as long as you like.",
@@ -2876,7 +3222,9 @@
 "ui2.js",
 "support.js",
 "studio.js",
-"sky.js"
+"sky.js",
+"vesta.js",
+"shared panels"
 ],
 "kind": "line",
 "bare": true,
@@ -2890,6 +3238,34 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Calm mode",
+"fr": "Mode calme",
+"where": [
+"vesta.js",
+"shared panels"
+],
+"kind": "line",
+"ht": "Mòd kalm"
+},
+{
+"en": "Calm mode off",
+"fr": "Mode calme désactivé",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Mòd kalm etenn"
+},
+{
+"en": "Calm mode on",
+"fr": "Mode calme activé",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Mòd kalm limen"
 },
 {
 "en": "calm motion",
@@ -2966,6 +3342,14 @@
 "bare": true
 },
 {
+"en": "Carry on",
+"fr": "Reprendre",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Catch a thought",
 "fr": "Saisir une pensée",
 "where": [
@@ -2983,6 +3367,14 @@
 "bare": true
 },
 {
+"en": "Catch a thought with Ctrl and the full stop, or the 💭 at the side, and sort it later.",
+"fr": "Saisissez une pensée avec Ctrl et le point, ou le 💭 sur le côté, et triez plus tard.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Catch a thought · Ctrl+.",
 "fr": "Noter une pensée · Ctrl+.",
 "where": [
@@ -2990,6 +3382,14 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Catch a thought, then press Enter",
+"fr": "Saisissez une pensée, puis Entrée",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "change",
@@ -3273,6 +3673,30 @@
 "ht": "Chwazi koulè Clavis, lèt li ak pwofondè bouton li yo, epi gade l chanje."
 },
 {
+"en": "Choose one small part of {o:the room} to start with|Put away five things|Clean one surface|Take out what does not belong there|Stop, look, and choose the next part",
+"fr": "Choisir un petit coin de {o:la pièce} pour commencer|Ranger cinq choses|Nettoyer une surface|Sortir ce qui n’a rien à faire là|S’arrêter, regarder, et choisir le coin suivant",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Choose the first small step",
+"fr": "Choisir la première petite étape",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Choose tomorrow’s first small step",
+"fr": "Choisir la première petite étape de demain",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Choose what to change. Everything is kept on this device, and every change can be undone.",
 "fr": "Choisissez quoi changer. Tout est gardé sur cet appareil, et chaque changement peut être annulé.",
 "where": [
@@ -3280,6 +3704,14 @@
 ],
 "kind": "line",
 "ht": "Chwazi sa pou chanje. Tout kenbe sou aparèy sa a, e ou ka anile chak chanjman."
+},
+{
+"en": "Choose what to make, and find the recipe|Check you have what it needs|Get out the pans and the tools|Do the first step of the recipe|Clear up as you go",
+"fr": "Choisir quoi faire, et trouver la recette|Vérifier que vous avez ce qu’il faut|Sortir les casseroles et les ustensiles|Faire la première étape de la recette|Ranger au fur et à mesure",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Choose where you leave from and where you are going, then press Compare fares.",
@@ -3536,6 +3968,15 @@
 "ht": "Clavis pote diksyonè l, lis òtograf li, estil sitasyon l, lektè PDF li, ayewopò yo ak aplikasyon Biwo a nan paj li, sere; yo louvri youn pou pwouve sa."
 },
 {
+"en": "Clavis does not guess the tone or the meaning. Each line above is quoted as written.",
+"fr": "Clavis ne devine ni le ton ni le sens. Chaque ligne ci-dessus est citée telle qu’elle est écrite.",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Clavis pa devine ton an ni sans lan. Chak liy anlè a site jan l ekri a."
+},
+{
 "en": "Clavis fits from a phone 360 pixels wide to the widest screen.",
 "fr": "Clavis tient d’un téléphone de 360 pixels à l’écran le plus large.",
 "where": [
@@ -3696,6 +4137,15 @@
 ],
 "kind": "line",
 "ht": "Clavis ka mande sous li yo ankò."
+},
+{
+"en": "Clavis never writes the reply: these are the places for your own words, one for each thing the message asks.",
+"fr": "Clavis n’écrit jamais la réponse : ce sont les places pour vos propres mots, une pour chaque chose que le message demande.",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Clavis pa janm ekri repons lan: se plas pou pwòp mo pa w, youn pou chak bagay mesaj la mande."
 },
 {
 "en": "Clavis opens again…",
@@ -4018,6 +4468,15 @@
 "bare": true
 },
 {
+"en": "Clear words",
+"fr": "Des mots clairs",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Mo klè"
+},
+{
 "en": "Cleared",
 "fr": "Rangés",
 "where": [
@@ -4043,6 +4502,14 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Clears the screen to a still, dim page until you are ready.",
+"fr": "Remplace l’écran par une page immobile et douce, jusqu’à ce que vous soyez prêt·e.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Clepsydra",
@@ -4432,6 +4899,15 @@
 "ht": "Kopye nòt la"
 },
 {
+"en": "Copy the reply",
+"fr": "Copier la réponse",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Kopye repons lan"
+},
+{
 "en": "Copy the report",
 "fr": "Copier le rapport",
 "where": [
@@ -4584,11 +5060,21 @@
 "ht": "Tablo dat, grafik, swivi"
 },
 {
+"en": "Dates and times",
+"fr": "Dates et heures",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Dat ak lè"
+},
+{
 "en": "day",
 "fr": "jour",
 "where": [
 "answers.js",
-"studio.js"
+"studio.js",
+"shared panels"
 ],
 "kind": "word",
 "bare": true,
@@ -4950,6 +5436,14 @@
 "ht": "Pa sèvi ak Clavis pou kraze lalwa, pou fè lòt moun mal, oswa pou kontounen pwoteksyon travay lòt moun."
 },
 {
+"en": "Do the first two minutes of it",
+"fr": "En faire les deux premières minutes",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Dock the studio at the right, with Clavis live beside it",
 "fr": "Placer l’atelier à droite, Clavis vivant à côté",
 "where": [
@@ -4999,6 +5493,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "Done, clear it",
+"fr": "Fait, l’effacer",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Fini, efase l"
 },
 {
 "en": "Done. One less thing to hold.",
@@ -5296,6 +5799,31 @@
 "bare": true
 },
 {
+"en": "Each step is yours to rewrite. The start routine is offered before noon, and the end routine after five.",
+"fr": "Chaque étape est à réécrire à votre façon. La routine du début est proposée avant midi, celle de la fin après dix-sept heures.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Each support has its own switch. Off, it leaves the page and the side buttons alone.",
+"fr": "Chaque aide a son propre interrupteur. Désactivée, elle laisse la page et les boutons latéraux tranquilles.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Each support has its own switch. Off, it leaves the page and the side buttons alone; on, it is here.",
+"fr": "Chaque aide a son propre interrupteur. Désactivée, elle laisse la page et les boutons latéraux tranquilles ; activée, elle est ici.",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Chak sipò gen pwòp switch li. Lè l etenn, li kite paj la ak bouton sou kote yo trankil; lè l limen, li la a."
+},
+{
 "en": "Edit",
 "fr": "Édition",
 "where": [
@@ -5305,6 +5833,14 @@
 ],
 "kind": "line",
 "ht": "Modifye"
+},
+{
+"en": "Edit routines",
+"fr": "Modifier les routines",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Edit words on the page",
@@ -5350,6 +5886,14 @@
 ],
 "kind": "line",
 "ht": "Voye lyen an pa imèl"
+},
+{
+"en": "Empty your head into the Inbox",
+"fr": "Vider sa tête dans la Boîte",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Encyclopaedia",
@@ -5408,6 +5952,32 @@
 "bare": true
 },
 {
+"en": "End of the day",
+"fr": "Fin de la journée",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "English (UK)",
+"fr": "Anglais (Royaume-Uni)",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Anglè (Wayòm Ini)"
+},
+{
+"en": "English (US)",
+"fr": "Anglais (États-Unis)",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Anglè (Etazini)"
+},
+{
 "en": "Erase everything on this device",
 "fr": "Tout effacer sur cet appareil",
 "where": [
@@ -5433,6 +6003,14 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "Esc also brings the page back.",
+"fr": "Échap ramène aussi la page.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Every airline's fares compared, the airline to book with directly, and the right time to book. Clavis shows no price it has not seen.",
@@ -5635,6 +6213,24 @@
 "bare": true
 },
 {
+"en": "Every step done",
+"fr": "Toutes les étapes sont faites",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Tout etap yo fini"
+},
+{
+"en": "Every step of ",
+"fr": "Toutes les étapes de ",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Tout etap "
+},
+{
 "en": "Every store reads back",
 "fr": "Chaque réserve se relit",
 "where": [
@@ -5768,6 +6364,14 @@
 "bare": true
 },
 {
+"en": "Everything is back.",
+"fr": "Tout est revenu.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Everything kept on this device",
 "fr": "Tout ce qui est gardé sur cet appareil",
 "where": [
@@ -5881,7 +6485,8 @@
 "en": "Family",
 "fr": "Famille",
 "where": [
-"ui2.js"
+"ui2.js",
+"vesta.js"
 ],
 "kind": "line",
 "bare": true
@@ -5894,6 +6499,15 @@
 ],
 "kind": "line",
 "ht": "Pri"
+},
+{
+"en": "Faster",
+"fr": "Plus vite",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Pi vit"
 },
 {
 "en": "Favourites",
@@ -6130,6 +6744,14 @@
 "ht": "Chèche nan paj la (Ctrl oswa ⌘ F)"
 },
 {
+"en": "Find the address or the number for {o:them}|Write in one line what you want from this|Write or say the first sentence|Send it, or make the call|Write down the answer, or what happens next",
+"fr": "Trouver l’adresse ou le numéro pour {o:cette personne}|Écrire en une ligne ce que vous en attendez|Écrire ou dire la première phrase|L’envoyer, ou passer l’appel|Noter la réponse, ou la suite",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Find the cheaper fare, from people you can trust",
 "fr": "Trouver le tarif le moins cher, auprès de qui l’on peut se fier",
 "where": [
@@ -6138,6 +6760,14 @@
 ],
 "kind": "line",
 "ht": "Jwenn pri ki pi ba a, nan men moun ou ka fè konfyans"
+},
+{
+"en": "Find {o:what you will read} and open it where you stopped|Read for ten minutes|Write one line about what you read|Read the next part|Mark where you stopped",
+"fr": "Trouver {o:ce que vous allez lire} et l’ouvrir là où vous vous êtes arrêté|Lire dix minutes|Écrire une ligne sur ce que vous avez lu|Lire la partie suivante|Marquer où vous vous êtes arrêté",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Fine",
@@ -6174,6 +6804,14 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Finish the line you are on.",
+"fr": "Terminez la ligne en cours.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Five results to a page, two lines each, no pictures",
@@ -6226,10 +6864,30 @@
 "en": "Focus",
 "fr": "Concentration",
 "where": [
-"side.js"
+"side.js",
+"shared panels"
 ],
 "kind": "line",
 "ht": "Konsantrasyon"
+},
+{
+"en": "Focus room",
+"fr": "Salle de concentration",
+"where": [
+"vesta.js",
+"shared panels"
+],
+"kind": "line",
+"ht": "Sal konsantrasyon"
+},
+{
+"en": "Focus: ",
+"fr": "Concentration : ",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Konsantrasyon: "
 },
 {
 "en": "Fold",
@@ -6332,6 +6990,15 @@
 "ht": "Fontes: pi sous yo"
 },
 {
+"en": "For example: find three sources for chapter two",
+"fr": "Par exemple : trouver trois sources pour le chapitre deux",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Pa egzanp: jwenn twa sous pou chapit de"
+},
+{
 "en": "For example: the Scholarly results stay empty when I search for a book title…",
 "fr": "Par exemple : les résultats savants restent vides quand je cherche un titre de livre…",
 "where": [
@@ -6339,6 +7006,14 @@
 ],
 "kind": "line",
 "ht": "Pa egzanp: rezilta akademik yo rete vid lè m chèche tit yon liv…"
+},
+{
+"en": "For example: write the first page",
+"fr": "Par exemple : écrire la première page",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "For later",
@@ -6350,6 +7025,15 @@
 "bare": true
 },
 {
+"en": "For long research and heavy work days: one step at a time, time you can see, a calm screen when you need it, and a place for every stray thought.",
+"fr": "Pour les longues recherches et les grosses journées de travail : une étape à la fois, le temps visible, un écran calme quand il le faut, et une place pour chaque pensée qui passe.",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Pou rechèch ki long ak jounen travay ki chaje: yon etap alafwa, tan ou ka wè, yon ekran kalm lè ou bezwen l, ak yon plas pou chak panse ki pase."
+},
+{
 "en": "For results on the scale of Google and DuckDuckGo, connect Brave Search (your own key) or your own SearXNG; until then Browse asks the open indexes below.",
 "fr": "Pour des résultats à l’échelle de Google et de DuckDuckGo, connectez Brave Search (votre propre clé) ou votre propre SearXNG ; d’ici là, Naviguer interroge les index ouverts ci-dessous.",
 "where": [
@@ -6357,6 +7041,15 @@
 ],
 "kind": "line",
 "ht": "Pou rezilta menm gwosè ak Google ak DuckDuckGo, konekte Brave Search (pwòp kle pa w) oswa pwòp SearXNG pa w; jiskaske sa fèt, Navige mande endèks ouvè ki anba yo."
+},
+{
+"en": "For the date in ",
+"fr": "Pour la date dans ",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Pou dat ki nan "
 },
 {
 "en": "For the days when a full page is too much.",
@@ -6429,6 +7122,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Found it",
+"fr": "Trouvé",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Mwen jwenn li"
 },
 {
 "en": "Found. Well searched.",
@@ -6606,7 +7308,8 @@
 "where": [
 "ui2.js",
 "studio.js",
-"sky.js"
+"sky.js",
+"vesta.js"
 ],
 "kind": "line",
 "bare": true,
@@ -6620,6 +7323,14 @@
 ],
 "kind": "line",
 "ht": "tout mouvman"
+},
+{
+"en": "Gather your notes for {o:it}|Choose one small part to start with|Study that part for fifteen minutes|Test yourself: three questions, without looking|Mark what to go over next",
+"fr": "Rassembler vos notes pour {o:cela}|Choisir une petite partie pour commencer|L’étudier quinze minutes|Vous tester : trois questions, sans regarder|Marquer ce qu’il faut revoir ensuite",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Gave back ",
@@ -6681,6 +7392,14 @@
 ],
 "kind": "line",
 "ht": "Jwenn yon kle Brave Search"
+},
+{
+"en": "Get ready for: ",
+"fr": "Se préparer pour : ",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Gilt",
@@ -6881,6 +7600,15 @@
 ],
 "kind": "line",
 "ht": "Bri"
+},
+{
+"en": "Hello,",
+"fr": "Bonjour,",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Bonjou,"
 },
 {
 "en": "Hid ",
@@ -7150,7 +7878,8 @@
 "en": "Hyperlegible",
 "fr": "Hyperlisible",
 "where": [
-"ui2.js"
+"ui2.js",
+"vesta.js"
 ],
 "kind": "line",
 "bare": true
@@ -7174,6 +7903,14 @@
 "ht": "Mwen dakò"
 },
 {
+"en": "I am ready",
+"fr": "Je suis prêt·e",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "I am ready to come back",
 "fr": "Je reviens",
 "where": [
@@ -7189,6 +7926,14 @@
 ],
 "kind": "line",
 "ht": "Mwen li epi mwen dakò ak Kondisyon itilizasyon yo ak Avi sou vi prive a."
+},
+{
+"en": "I need quiet",
+"fr": "J’ai besoin de calme",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "If the app glitches or stops answering. Your library, settings and history are kept.",
@@ -7243,6 +7988,14 @@
 ],
 "kind": "line",
 "ht": "Enpòte. Chak chanjman ki nan fichye a an plas."
+},
+{
+"en": "in ",
+"fr": "dans ",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "In a browser, in the page's own storage; in the computer apps, in the app's own storage, with a few small files of its own (the window's size, links handed to a Clavis already open, kept for two minutes, and a log of problems); on a phone or tablet, in the app's own storage. None of it is sent to its maker.",
@@ -7305,6 +8058,14 @@
 ],
 "kind": "line",
 "ht": "Nan Clavis, paj yon rezilta louvri nan navigatè Clavis la, ak retou, avanse, rechaje, adrès li, Kopye lyen an ak yon chemen pou ale nan navigatè w. Nan navigatè w, li louvri nan Safari, Edge, Chrome oswa pa aparèy la."
+},
+{
+"en": "In five minutes: ",
+"fr": "Dans cinq minutes : ",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "In plain words",
@@ -7880,6 +8641,22 @@
 "bare": true
 },
 {
+"en": "Just start",
+"fr": "Juste commencer",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Just start · 2 min",
+"fr": "Juste commencer · 2 min",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Keep",
 "fr": "Garder",
 "where": [
@@ -7941,6 +8718,14 @@
 ],
 "kind": "line",
 "ht": "Pwoteje l kont netwayaj"
+},
+{
+"en": "Keep my routines",
+"fr": "Garder mes routines",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Keep puts a result in your library, searchable with no connection; a Wikipedia article is kept whole. Later puts it aside on the home page. Read here opens an article inside Clavis, calm and without adverts.",
@@ -8259,7 +9044,8 @@
 "fr": "Langue",
 "where": [
 "ui.js",
-"ui2.js"
+"ui2.js",
+"vesta.js"
 ],
 "kind": "line",
 "ht": "Lang",
@@ -8287,7 +9073,8 @@
 "en": "Larger",
 "fr": "Plus grand",
 "where": [
-"ui2.js"
+"ui2.js",
+"vesta.js"
 ],
 "kind": "line",
 "bare": true
@@ -8314,7 +9101,8 @@
 "en": "Largest",
 "fr": "Le plus grand",
 "where": [
-"ui2.js"
+"ui2.js",
+"vesta.js"
 ],
 "kind": "line",
 "bare": true
@@ -8420,6 +9208,14 @@
 "bare": true
 },
 {
+"en": "Leave the room",
+"fr": "Quitter la salle",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "leaving ",
 "fr": "départ ",
 "where": [
@@ -8445,6 +9241,14 @@
 ],
 "kind": "line",
 "ht": "Retire"
+},
+{
+"en": "less than a minute",
+"fr": "moins d’une minute",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "less than an hour",
@@ -8556,7 +9360,8 @@
 "en": "Line spacing",
 "fr": "Interligne",
 "where": [
-"ui2.js"
+"ui2.js",
+"vesta.js"
 ],
 "kind": "line",
 "bare": true
@@ -8587,6 +9392,15 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "Links and e-mail addresses",
+"fr": "Liens et adresses e-mail",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Lyen ak adrès imèl"
 },
 {
 "en": "Links and pictures",
@@ -8708,6 +9522,22 @@
 "ht": "Gade sa"
 },
 {
+"en": "Look at today’s plan: just look",
+"fr": "Regarder le plan du jour : simplement regarder",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Look at what is left, and choose the next bit",
+"fr": "Regarder ce qui reste, et choisir la suite",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Looking…",
 "fr": "Recherche…",
 "where": [
@@ -8724,6 +9554,22 @@
 ],
 "kind": "line",
 "ht": "ba"
+},
+{
+"en": "Low hum",
+"fr": "Souffle grave",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Low-energy days",
+"fr": "Jours de faible énergie",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "lowest ",
@@ -8988,7 +9834,8 @@
 "fr": "Mouvement",
 "where": [
 "ui2.js",
-"studio.js"
+"studio.js",
+"vesta.js"
 ],
 "kind": "line",
 "bare": true,
@@ -9186,6 +10033,14 @@
 "ht": "Nouvo onglè (Ctrl oswa ⌘ T)"
 },
 {
+"en": "New task",
+"fr": "Nouvelle tâche",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "New window (Ctrl or ⌘ N)",
 "fr": "Nouvelle fenêtre (Ctrl ou ⌘ N)",
 "where": [
@@ -9218,6 +10073,14 @@
 "ht": "Nouvèl"
 },
 {
+"en": "Next in your day: ",
+"fr": "Ensuite dans votre journée : ",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Next match",
 "fr": "Occurrence suivante",
 "where": [
@@ -9244,6 +10107,16 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Next: ",
+"fr": "Ensuite : ",
+"where": [
+"vesta.js",
+"shared panels"
+],
+"kind": "line",
+"ht": "Apre sa: "
 },
 {
 "en": "Night",
@@ -9451,6 +10324,41 @@
 "bare": true
 },
 {
+"en": "No focus session yet today",
+"fr": "Aucune séance de concentration pour l’instant aujourd’hui",
+"where": [
+"side.js"
+],
+"kind": "line",
+"ht": "Poko gen seyans konsantrasyon jodi a"
+},
+{
+"en": "No Kreyòl voice on this device: a French voice reads it, which is close but not the same.",
+"fr": "Pas de voix kreyòl sur cet appareil : une voix française le lit, proche mais pas pareille.",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Pa gen vwa Kreyòl sou aparèy sa a: se yon vwa franse ki li l, li pre men se pa menm bagay la."
+},
+{
+"en": "No motion and no chime from the Clepsydra, and results kept short: five to a page, two lines each, no pictures. The raised look stays.",
+"fr": "Aucun mouvement ni carillon de la Clepsydre, et des résultats courts : cinq par page, deux lignes chacun, sans images. Le relief reste.",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Okenn mouvman ni son klòch Klepsid la, ak rezilta ki kout: senk pa paj, de liy chak, san foto. Relyèf la rete."
+},
+{
+"en": "No motion, no sounds, softer colours and fewer things on the screen at once. Turn it on when the room feels loud.",
+"fr": "Aucun mouvement, aucun son, des couleurs adoucies et moins de choses à l’écran. Activez-le quand la pièce semble bruyante.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "No note matches. Clear the search, or the filters under the filter key.",
 "fr": "Aucune note ne correspond. Effacez la recherche, ou les filtres sous la clé des filtres.",
 "where": [
@@ -9558,6 +10466,14 @@
 "ht": "Pa gen onglè ki fèmen pou kounye a."
 },
 {
+"en": "No timer here",
+"fr": "Pas de minuteur ici",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "No words there: press on the words themselves.",
 "fr": "Pas de mots ici : appuyez sur les mots eux-mêmes.",
 "where": [
@@ -9575,6 +10491,15 @@
 ],
 "kind": "line",
 "ht": "Okenn"
+},
+{
+"en": "None found.",
+"fr": "Aucun trouvé.",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Pa jwenn okenn."
 },
 {
 "en": "None in the open records.",
@@ -10080,8 +11005,24 @@
 "ht": "Anyen pa mal pase nan Clavis depi li louvri."
 },
 {
+"en": "Nothing is asked of you right now.",
+"fr": "Rien ne vous est demandé pour l’instant.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Nothing is waiting.",
 "fr": "Rien n’attend.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Nothing is waiting. A clear head.",
+"fr": "Rien n’attend. Une tête dégagée.",
 "where": [
 "shared panels"
 ],
@@ -10106,6 +11047,14 @@
 "ht": "Anyen poko kenbe"
 },
 {
+"en": "Nothing more is asked of you today. Rest counts.",
+"fr": "Rien de plus ne vous est demandé aujourd’hui. Le repos compte.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Nothing more to say.",
 "fr": "Rien de plus à dire.",
 "where": [
@@ -10117,6 +11066,14 @@
 {
 "en": "Nothing needs doing right now.",
 "fr": "Rien n’est à faire pour l’instant.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Nothing needs you for a moment. Breathe with the ring, if you like.",
+"fr": "Rien n’a besoin de vous pour un moment. Respirez avec le cercle, si vous voulez.",
 "where": [
 "shared panels"
 ],
@@ -10139,6 +11096,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Nothing planned yet",
+"fr": "Rien de prévu pour l’instant",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Anyen poko planifye"
 },
 {
 "en": "Nothing put aside. Press Later on a result, or send a thought to “Search it later”.",
@@ -10231,6 +11197,22 @@
 "bare": true
 },
 {
+"en": "Now",
+"fr": "Maintenant",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "now",
+"fr": "maintenant",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Occupation",
 "fr": "Profession",
 "where": [
@@ -10263,7 +11245,8 @@
 "where": [
 "ui2.js",
 "side.js",
-"status.js"
+"status.js",
+"shared panels"
 ],
 "kind": "line",
 "bare": true,
@@ -10365,7 +11348,8 @@
 "fr": "Oui",
 "where": [
 "side.js",
-"status.js"
+"status.js",
+"shared panels"
 ],
 "kind": "line",
 "bare": true,
@@ -10454,6 +11438,15 @@
 "ht": "Sou biwo ou (oswa Sa k ap tann ou)"
 },
 {
+"en": "On your question ",
+"fr": "Sur votre question ",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Sou kesyon ou "
+},
+{
 "en": "On: Clavis asks no source, even with a connection; you search what you keep, and nothing leaves for a search. It lasts until you turn it off.",
 "fr": "Oui : Clavis n’interroge aucune source, même connecté ; vous cherchez dans ce que vous gardez, et rien ne sort pour une recherche. Cela dure jusqu’à ce que vous le désactiviez.",
 "where": [
@@ -10499,6 +11492,40 @@
 "ht": "Aktive: konekte kòm "
 },
 {
+"en": "One at a time",
+"fr": "Une à la fois",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "One press, and the day keeps only what is essential. The next morning starts afresh.",
+"fr": "Une pression, et la journée ne garde que l’essentiel. Le lendemain matin repart à neuf.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "One step at a time",
+"fr": "Une étape à la fois",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Yon etap alafwa"
+},
+{
+"en": "One step at a time, for long research days",
+"fr": "Une étape à la fois, pour les longues journées de recherche",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Yon etap alafwa, pou jounen rechèch ki long"
+},
+{
 "en": "One thing matters today",
 "fr": "Une seule chose compte aujourd’hui",
 "where": [
@@ -10509,6 +11536,14 @@
 },
 {
 "en": "One thought is waiting in the Inbox.",
+"fr": "Une pensée attend dans la Boîte.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "One thought waits in the Inbox.",
 "fr": "Une pensée attend dans la Boîte.",
 "where": [
 "shared panels"
@@ -10571,6 +11606,22 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Only what is essential is showing. Do one small thing, or rest: both are part of the work.",
+"fr": "Seul l’essentiel paraît. Faites une petite chose, ou reposez-vous : les deux font partie du travail.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Only what is essential today. Tomorrow starts afresh.",
+"fr": "Seul l’essentiel aujourd’hui. Demain repart à neuf.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Only what you keep answers; no source is asked.",
@@ -10707,6 +11758,7 @@
 "where": [
 "studio.js",
 "status.js",
+"vesta.js",
 "shared panels"
 ],
 "kind": "line",
@@ -10740,6 +11792,22 @@
 "ht": "Louvri Atelye otè a"
 },
 {
+"en": "Open the file where the change goes, and find the place|Write in one line what you will see when “{t}” is done|Make the smallest change that could work|Run it and look at the result|Save it, and note in one line what comes next",
+"fr": "Ouvrir le fichier où va le changement, et trouver l’endroit|Écrire en une ligne ce que vous verrez quand « {t} » sera fait|Faire le plus petit changement qui pourrait marcher|Le lancer et regarder le résultat|Enregistrer, et noter en une ligne la suite",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Open the Focus room",
+"fr": "Ouvrir la salle de concentration",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Open the Inbox",
 "fr": "Ouvrir la Boîte",
 "where": [
@@ -10748,6 +11816,14 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Open the letter, the email or the website for {o:it}|Put what it asks for in front of you|Fill in the first part|Check it once|Send it or pay it, and keep the confirmation",
+"fr": "Ouvrir la lettre, le courriel ou le site pour {o:cela}|Mettre devant vous ce qui est demandé|Remplir la première partie|Vérifier une fois|L’envoyer ou le payer, et garder la confirmation",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Open the library",
@@ -10826,6 +11902,23 @@
 "ht": "Louvri aplikasyon sa a nan yon fenèt flotan"
 },
 {
+"en": "Open Today",
+"fr": "Ouvrir Aujourd’hui",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Louvri Jodi a"
+},
+{
+"en": "Open what you need|Do the smallest first part, two minutes|Decide the next small part",
+"fr": "Ouvrir ce qu’il faut|Faire la toute première partie, deux minutes|Choisir la petite partie suivante",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Open with the welcome card",
 "fr": "Ouvrir avec la carte d’accueil",
 "where": [
@@ -10833,6 +11926,14 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Open {o:the document}, or a new page for it|Write its main points or headings, one line each|Write one rough sentence under the first one|Fill in one part at a time; rough is fine|Read it through once and fix one thing|Save it, and note where you stopped",
+"fr": "Ouvrir {o:le document}, ou une page neuve pour cela|Écrire ses idées principales ou ses titres, une ligne chacun|Écrire une phrase brouillonne sous le premier|Remplir une partie à la fois ; le brouillon suffit|Le relire une fois et corriger une chose|Enregistrer, et noter où vous vous êtes arrêté",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Open ↗",
@@ -11303,6 +12404,24 @@
 "ht": "Kole kòm tèks senp"
 },
 {
+"en": "Paste or type what you want to hear",
+"fr": "Collez ou tapez ce que vous voulez entendre",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Kole oswa tape sa ou vle tande"
+},
+{
+"en": "Paste the message here",
+"fr": "Collez le message ici",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Kole mesaj la isit la"
+},
+{
 "en": "Patent",
 "fr": "Brevet",
 "where": [
@@ -11315,7 +12434,9 @@
 "en": "Pause",
 "fr": "Pause",
 "where": [
-"side.js"
+"side.js",
+"vesta.js",
+"shared panels"
 ],
 "kind": "line",
 "ht": "Poz"
@@ -11337,6 +12458,15 @@
 ],
 "kind": "line",
 "ht": "Kanpe paj la, pa pwogrè a. Dlo anvan; paragraf la ap tann ou fidèlman."
+},
+{
+"en": "Paused: ",
+"fr": "En pause : ",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "An poz: "
 },
 {
 "en": "PDF (free to read)",
@@ -11576,6 +12706,24 @@
 ],
 "kind": "line",
 "ht": "Peze yon syèl pou mete l, epi peze l ankò pou kite l. × li a oswa yon klik dwat retire l nan lis la."
+},
+{
+"en": "Press a stone",
+"fr": "Touchez une pierre",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Peze yon wòch"
+},
+{
+"en": "Press a stone and the water answers.",
+"fr": "Touchez une pierre et l’eau répond.",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Peze yon wòch epi dlo a reponn."
 },
 {
 "en": "Press again to replace",
@@ -11911,13 +13059,23 @@
 "ht": "Remete l sou paj la"
 },
 {
+"en": "Put on your shoes or your kit|Fill a glass of water|Start with two minutes|Keep going for the time you planned|Stretch, and drink some water",
+"fr": "Mettre vos chaussures ou votre tenue|Remplir un verre d’eau|Commencer par deux minutes|Continuer le temps prévu|S’étirer, et boire un peu d’eau",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Put the rest aside",
 "fr": "Mettre le reste de côté",
 "where": [
-"support.js"
+"support.js",
+"vesta.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Mete rès la sou kote"
 },
 {
 "en": "Put the thought away for now",
@@ -11982,6 +13140,23 @@
 "bare": true
 },
 {
+"en": "Questions it asks",
+"fr": "Les questions qu’il pose",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Kesyon li poze yo"
+},
+{
+"en": "Quiet",
+"fr": "Calme",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Quiet screen",
 "fr": "Écran calme",
 "where": [
@@ -12037,6 +13212,33 @@
 "ht": "Li"
 },
 {
+"en": "Read a message plainly",
+"fr": "Lire un message simplement",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Li yon mesaj klèman"
+},
+{
+"en": "Read aloud",
+"fr": "Lire à voix haute",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Li fò"
+},
+{
+"en": "Read by the device’s own voice: ",
+"fr": "Lu par la voix de l’appareil : ",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Se vwa aparèy la ki li l: "
+},
+{
 "en": "Read here",
 "fr": "Lire ici",
 "where": [
@@ -12081,6 +13283,15 @@
 ],
 "kind": "line",
 "ht": "Li l an kreyòl"
+},
+{
+"en": "Read it plainly",
+"fr": "Le lire simplement",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Li l klèman"
 },
 {
 "en": "Read it with no connection",
@@ -12131,10 +13342,20 @@
 "bare": true
 },
 {
+"en": "Reading aids that work on this device, with no AI: a voice that reads aloud, and a reader that sets out what a message asks of you, quoted as written.",
+"fr": "Des aides à la lecture qui fonctionnent sur cet appareil, sans IA : une voix qui lit à haute voix, et un lecteur qui expose ce qu’un message vous demande, cité tel qu’il est écrit.",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Èd pou li ki mache sou aparèy sa a, san IA: yon vwa ki li fò, ak yon lektè ki montre sa yon mesaj mande w, jan l ekri a."
+},
+{
 "en": "Reading letters",
 "fr": "Lettres de lecture",
 "where": [
-"ui2.js"
+"ui2.js",
+"vesta.js"
 ],
 "kind": "line",
 "bare": true
@@ -12301,7 +13522,8 @@
 "ui2.js",
 "studio.js",
 "shelf175.js",
-"home175.js"
+"home175.js",
+"shared panels"
 ],
 "kind": "line",
 "ht": "Retire",
@@ -12361,6 +13583,22 @@
 ],
 "kind": "line",
 "ht": "Retire syèl sa a"
+},
+{
+"en": "Remove this step",
+"fr": "Retirer cette étape",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Remove this task",
+"fr": "Retirer cette tâche",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Remove? Press again",
@@ -12768,7 +14006,8 @@
 "en": "Roomy",
 "fr": "Aéré",
 "where": [
-"ui2.js"
+"ui2.js",
+"vesta.js"
 ],
 "kind": "line",
 "bare": true
@@ -12781,6 +14020,38 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Routine name",
+"fr": "Nom de la routine",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Routines",
+"fr": "Routines",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Routines kept.",
+"fr": "Routines gardées.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Run",
+"fr": "Lancer",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Run it now",
@@ -13427,6 +14698,14 @@
 "bare": true
 },
 {
+"en": "See them",
+"fr": "Les voir",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "See what is wrong, and what to do",
 "fr": "Voir ce qui ne va pas, et quoi faire",
 "where": [
@@ -13724,6 +15003,14 @@
 "ht": "Montre yo tout"
 },
 {
+"en": "Show everything again",
+"fr": "Tout montrer à nouveau",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Show on the map",
 "fr": "Voir sur la carte",
 "where": [
@@ -13868,6 +15155,14 @@
 "ht": "Konekte kòm "
 },
 {
+"en": "Silence",
+"fr": "Silence",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Silver",
 "fr": "Argent",
 "where": [
@@ -13940,6 +15235,22 @@
 "ht": "Sote"
 },
 {
+"en": "Skip for now",
+"fr": "Passer pour l’instant",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Skip this one",
+"fr": "Passer celle-ci",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Skip to the page",
 "fr": "Aller au contenu",
 "where": [
@@ -13976,10 +15287,20 @@
 "ht": "Lan: reponn nan "
 },
 {
+"en": "Slower",
+"fr": "Plus lent",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Pi dousman"
+},
+{
 "en": "Smaller",
 "fr": "Plus petit",
 "where": [
-"ui2.js"
+"ui2.js",
+"vesta.js"
 ],
 "kind": "line",
 "bare": true
@@ -13992,6 +15313,14 @@
 ],
 "kind": "line",
 "ht": "Ti konpayi tou"
+},
+{
+"en": "Smaller steps",
+"fr": "Petites étapes",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Snippets",
@@ -14039,6 +15368,14 @@
 "ht": "Dous"
 },
 {
+"en": "Soft rain",
+"fr": "Pluie douce",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "some answers kept from ",
 "fr": "des réponses gardées de ",
 "where": [
@@ -14073,6 +15410,14 @@
 ],
 "kind": "line",
 "ht": "Gen yon bagay ki pa bon: louvri liy ki make pa bon yo. "
+},
+{
+"en": "Something popped into your head? Catch it and carry on: Ctrl and the full stop anywhere, or the 💭 at the side. It waits here until you send it where it belongs.",
+"fr": "Une idée vous traverse ? Saisissez-la et continuez : Ctrl et le point n’importe où, ou le 💭 sur le côté. Elle attend ici que vous l’envoyiez à sa place.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "source",
@@ -14166,6 +15511,15 @@
 "ht": "Pale, li ekri: dikte, sou aparèy sa a"
 },
 {
+"en": "Speed",
+"fr": "Vitesse",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Vitès"
+},
+{
 "en": "Spring",
 "fr": "Printemps",
 "where": [
@@ -14178,7 +15532,8 @@
 "en": "Standard",
 "fr": "Standard",
 "where": [
-"ui2.js"
+"ui2.js",
+"vesta.js"
 ],
 "kind": "line",
 "bare": true
@@ -14193,6 +15548,23 @@
 "ht": "Kòmanse"
 },
 {
+"en": "Start a new task",
+"fr": "Commencer une nouvelle tâche",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Start a reply",
+"fr": "Commencer une réponse",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Kòmanse yon repons"
+},
+{
 "en": "Start again",
 "fr": "Tout recommencer",
 "where": [
@@ -14202,6 +15574,31 @@
 "bare": true
 },
 {
+"en": "Start of the day",
+"fr": "Début de la journée",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Start one",
+"fr": "En lancer une",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Kòmanse youn"
+},
+{
+"en": "Start one focus session",
+"fr": "Lancer une séance de concentration",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Start page",
 "fr": "Page de démarrage",
 "where": [
@@ -14209,6 +15606,22 @@
 ],
 "kind": "line",
 "ht": "Paj kòmansman"
+},
+{
+"en": "Start the break",
+"fr": "Lancer la pause",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Start the session",
+"fr": "Lancer la séance",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Start with your layers again",
@@ -14318,6 +15731,22 @@
 "ht": "rete san entènèt"
 },
 {
+"en": "Step",
+"fr": "Étape",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Step ",
+"fr": "Étape ",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "step in the history",
 "fr": "étape dans l’historique",
 "where": [
@@ -14327,6 +15756,31 @@
 "bare": true
 },
 {
+"en": "Step-by-step routines for starting and ending the research day, offered at the right hour.",
+"fr": "Des routines pas à pas pour commencer et finir la journée de recherche, proposées au bon moment.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Stepping stones across still water.",
+"fr": "Des pierres de gué sur une eau calme.",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Wòch pou travèse sou dlo trankil."
+},
+{
+"en": "Steps",
+"fr": "Étapes",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "steps in the history",
 "fr": "étapes dans l’historique",
 "where": [
@@ -14334,6 +15788,15 @@
 ],
 "kind": "word",
 "bare": true
+},
+{
+"en": "Steps, the Clepsydra and the Inbox",
+"fr": "Les étapes, la Clepsydre et la Boîte",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Etap yo, Klepsid la ak Bwat la"
 },
 {
 "en": "Sticky note",
@@ -14349,11 +15812,21 @@
 "fr": "Immobile",
 "where": [
 "ui2.js",
-"studio.js"
+"studio.js",
+"vesta.js"
 ],
 "kind": "line",
 "bare": true,
 "ht": "Imobil"
+},
+{
+"en": "Still and quiet: no motion, no chime from the Clepsydra, and short results: five to a page, two lines each, no pictures. The raised look stays.",
+"fr": "Immobile et silencieux : aucun mouvement, aucun carillon de la Clepsydre, et des résultats courts : cinq par page, deux lignes chacun, sans images. Le relief reste.",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "San mouvman e trankil: okenn son klòch Klepsid la, ak rezilta ki kout: senk pa paj, de liy chak, san foto. Relyèf la rete."
 },
 {
 "en": "Still looking",
@@ -14363,6 +15836,24 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Still, silent and softer. The raised look stays.",
+"fr": "Immobile, silencieux et adouci. Le relief reste.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Stop",
+"fr": "Arrêter",
+"where": [
+"vesta.js",
+"shared panels"
+],
+"kind": "line",
+"ht": "Kanpe"
 },
 {
 "en": "Stop loading",
@@ -14381,6 +15872,14 @@
 ],
 "kind": "line",
 "ht": "kanpe ak yon erè: "
+},
+{
+"en": "Stopped. Starting at all was the hard part.",
+"fr": "Arrêté. Commencer, c’était le plus dur.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Storage",
@@ -14573,6 +16072,23 @@
 "ht": "Solèy"
 },
 {
+"en": "Support that fits how you work: one step at a time, time you can see, a calm screen when you need it, and a place for every stray thought. Change any of it, or switch it off, here.",
+"fr": "Une aide qui suit votre façon de travailler : une étape à la fois, le temps visible, un écran calme quand il le faut, et une place pour chaque pensée qui passe. Changez-la, ou désactivez-la, ici.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Supports",
+"fr": "Aides",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Sipò"
+},
+{
 "en": "Switch to this tab",
 "fr": "Aller à cet onglet",
 "where": [
@@ -14706,7 +16222,8 @@
 "en": "Text size",
 "fr": "Taille du texte",
 "where": [
-"ui2.js"
+"ui2.js",
+"vesta.js"
 ],
 "kind": "line",
 "bare": true
@@ -14719,6 +16236,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Text: ",
+"fr": "Texte : ",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Tèks: "
 },
 {
 "en": "That file is not one the Author Studio made.",
@@ -14947,6 +16473,15 @@
 "bare": true
 },
 {
+"en": "The Clepsydra",
+"fr": "La Clepsydre",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Klepsid la"
+},
+{
 "en": "The clipboard is empty.",
 "fr": "Le presse-papiers est vide.",
 "where": [
@@ -15036,6 +16571,22 @@
 ],
 "kind": "line",
 "ht": "Dat la ekri an laten ak menm òtograf ak tout aplikasyon fanmi an, ak V olye U : II · DECEMBRIS · MMXXVI, ak IANVARII, IVNII, IVLII ak AVGVSTI."
+},
+{
+"en": "The day begins at ",
+"fr": "La journée commence à ",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "The day is put away. Rest well.",
+"fr": "La journée est rangée. Reposez-vous bien.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "The day is yours to shape",
@@ -15299,6 +16850,14 @@
 "ht": "Tès konplè a poko fèt"
 },
 {
+"en": "The full focus clock",
+"fr": "L’horloge complète",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "The gold thread, by day",
 "fr": "Le fil d’or, le jour",
 "where": [
@@ -15363,6 +16922,23 @@
 {
 "en": "The Inbox is empty. A clear head.",
 "fr": "La Boîte est vide. Une tête dégagée.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "The Inbox is switched off in Vesta’s supports.",
+"fr": "La Boîte est désactivée dans les aides de Vesta.",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Bwat la etenn nan sipò Vesta yo."
+},
+{
+"en": "The Inbox is switched off.",
+"fr": "La Boîte est désactivée.",
 "where": [
 "shared panels"
 ],
@@ -15595,6 +17171,15 @@
 "ht": "Meni an: "
 },
 {
+"en": "The message",
+"fr": "Le message",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Mesaj la"
+},
+{
 "en": "The microphone, for Scriba",
 "fr": "Le microphone, pour Scriba",
 "where": [
@@ -15602,6 +17187,15 @@
 ],
 "kind": "line",
 "ht": "Mikwofòn nan, pou Scriba"
+},
+{
+"en": "The minutes left on the live time while the Clepsydra runs, and a clock with today’s date on this page.",
+"fr": "Les minutes restantes sur l’heure en direct pendant que la Clepsydre coule, et une horloge avec la date du jour sur cette page.",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Minit ki rete yo sou lè an dirèk la pandan Klepsid la ap koule, ak yon revèy ak dat jodi a sou paj sa a."
 },
 {
 "en": "The name and the institution or the works agree",
@@ -15665,6 +17259,22 @@
 ],
 "kind": "line",
 "ht": "Rezèv san entènèt la"
+},
+{
+"en": "The one thing",
+"fr": "La seule chose",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "The one thing, for now",
+"fr": "La seule chose, pour l’instant",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "The open web and the scholarly record, every result saying where it came from. No AI writes your answers.",
@@ -15746,6 +17356,14 @@
 ],
 "kind": "line",
 "ht": "Fraz la bezwen 12 karaktè oswa plis."
+},
+{
+"en": "The planned day is over. What is left can wait.",
+"fr": "La journée prévue est finie. Le reste peut attendre.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "The plate",
@@ -16055,6 +17673,14 @@
 "ht": "Syèl la regle Jou oswa Lannwit ak mouvman an"
 },
 {
+"en": "The sound is made on this device, so it works offline. Esc leaves the room.",
+"fr": "Le son est fait sur cet appareil, il fonctionne donc hors ligne. Échap quitte la salle.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "The source answered, but slowly: searches that ask it will wait for it.",
 "fr": "La source a répondu, mais lentement : les recherches qui l’interrogent l’attendront.",
 "where": [
@@ -16263,6 +17889,15 @@
 "bare": true
 },
 {
+"en": "The voice’s language",
+"fr": "La langue de la voix",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Lang vwa a"
+},
+{
 "en": "The web",
 "fr": "Le web",
 "where": [
@@ -16382,6 +18017,15 @@
 "ht": "aplikasyon Windows la"
 },
 {
+"en": "The words to read aloud",
+"fr": "Les mots à lire à voix haute",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Mo pou li fò yo"
+},
+{
 "en": "The words you search go only to the sources that answer them, over an encrypted connection (https).",
 "fr": "Les mots que vous cherchez ne vont qu’aux sources qui y répondent, par une connexion chiffrée (https).",
 "where": [
@@ -16407,6 +18051,14 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Then: ",
+"fr": "Ensuite : ",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "There is no connection right now.",
@@ -16709,6 +18361,15 @@
 "ht": "Aparèy sa a pa gen koneksyon: tout sa ou kenbe toujou louvri e ou ka chèche yo."
 },
 {
+"en": "This device has no voice for this language yet; your system’s settings can add one.",
+"fr": "Cet appareil n’a pas encore de voix pour cette langue ; les réglages de votre système peuvent en ajouter une.",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Aparèy sa a poko gen vwa pou lang sa a; reglaj sistèm ou ka ajoute youn."
+},
+{
 "en": "This device holds ",
 "fr": "Cet appareil garde ",
 "where": [
@@ -16716,6 +18377,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "This device offers no voice to read aloud.",
+"fr": "Cet appareil n’offre aucune voix pour lire à voix haute.",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Aparèy sa a pa gen okenn vwa pou li fò."
 },
 {
 "en": "This device only",
@@ -16916,6 +18586,14 @@
 "ht": "Onglè sa a"
 },
 {
+"en": "This task has no steps yet.",
+"fr": "Cette tâche n’a pas encore d’étapes.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "This window cannot reach a microphone (not a secure page, or the web view is too old).",
 "fr": "Cette fenêtre n’accède pas au microphone (page non sécurisée, ou vue web trop ancienne).",
 "where": [
@@ -16943,6 +18621,14 @@
 "ht": "jedi"
 },
 {
+"en": "Tick what is done, and write down anything left",
+"fr": "Cocher ce qui est fait, et noter ce qui reste",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "time",
 "fr": "fois",
 "where": [
@@ -16952,6 +18638,14 @@
 "bare": true
 },
 {
+"en": "Time",
+"fr": "Le temps",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Time check",
 "fr": "Point sur le temps",
 "where": [
@@ -16959,6 +18653,16 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Time you can see",
+"fr": "Le temps visible",
+"where": [
+"vesta.js",
+"shared panels"
+],
+"kind": "line",
+"ht": "Tan ou ka wè"
 },
 {
 "en": "times",
@@ -17021,11 +18725,20 @@
 "answers.js",
 "studio.js",
 "browser.js",
-"home175.js"
+"home175.js",
+"vesta.js"
 ],
 "kind": "line",
 "bare": true,
 "ht": "Jodi a"
+},
+{
+"en": "Today asks of you",
+"fr": "Ce que la journée vous demande",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "today, ",
@@ -17046,6 +18759,14 @@
 {
 "en": "tomorrow, ",
 "fr": "demain, ",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Too big? Break it down",
+"fr": "Trop grand ? Découper",
 "where": [
 "shared panels"
 ],
@@ -17383,6 +19104,14 @@
 "ht": "De minit pou fini lide a"
 },
 {
+"en": "Two minutes. You started. Carry on, or stop here: both count.",
+"fr": "Deux minutes. Vous avez commencé. Continuez, ou arrêtez-vous ici : les deux comptent.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Type a few words, and every place Clavis says them appears here.",
 "fr": "Tapez quelques mots, et chaque endroit où Clavis les dit apparaît ici.",
 "where": [
@@ -17511,6 +19240,14 @@
 "ht": "Anile"
 },
 {
+"en": "Undo the last",
+"fr": "Annuler la dernière",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Undo the last change",
 "fr": "Annuler le dernier changement",
 "where": [
@@ -17629,6 +19366,14 @@
 "ht": "Mete navigatè a oswa sistèm nan ajou, oswa sèvi ak aplikasyon Mac, Windows, tablèt oswa iPhone."
 },
 {
+"en": "Use my next item: ",
+"fr": "Mon prochain moment : ",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Use the Mac, Windows, tablet or iPhone app, or open the website over https.",
 "fr": "Utilisez l’app pour Mac, Windows, tablette ou iPhone, ou ouvrez le site en https.",
 "where": [
@@ -17645,6 +19390,51 @@
 ],
 "kind": "line",
 "ht": "Vèsyon 1, 4 desanm 2026"
+},
+{
+"en": "Vesta comes to Clavis, one step at a time, for long research days: what you came for, today’s reminders, the steps of the task in hand as stepping stones you can press, the Clepsydra, the Inbox, routines to start and end the day, a calm mode and reading aids (read aloud, read a message plainly, start a reply). All of it stays on this device, with no AI. Open it from the Menu.",
+"fr": "Vesta arrive dans Clavis, une étape à la fois, pour les longues journées de recherche : ce pour quoi vous êtes venu, les rappels du jour, les étapes de la tâche en cours en pierres de gué que l’on peut presser, la Clepsydre, la Boîte, des routines pour commencer et finir la journée, un mode calme et des aides de lecture (lire à voix haute, lire un message simplement, commencer une réponse). Tout reste sur cet appareil, sans IA. Ouvrez-la depuis le Menu.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Vesta rive nan Clavis, yon etap alafwa, pou jounen rechèch ki long: sa ou te vin chèche a, rapèl jodi a, etap travay ou gen nan men w lan tankou wòch pou travèse dlo ou ka peze, Klepsid la, Bwat la, woutin pou kòmanse ak fini jounen an, yon mòd kalm ak èd pou li (li fò, li yon mesaj klèman, kòmanse yon repons). Tout rete sou aparèy sa a, san IA. Louvri l nan Meni an."
+},
+{
+"en": "Vesta · one step at a time",
+"fr": "Vesta · une étape à la fois",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Vesta · yon etap alafwa"
+},
+{
+"en": "Vesta, in the Menu, is for long research days: the task in hand cut into small steps, the Clepsydra, the Inbox for stray thoughts, a calm mode and reading aids for heavy text. All of it stays on this device, with no AI.",
+"fr": "Vesta, dans le Menu, est faite pour les longues journées de recherche : la tâche en cours découpée en petites étapes, la Clepsydre, la Boîte pour les pensées qui passent, un mode calme et des aides de lecture pour les textes lourds. Tout reste sur cet appareil, sans IA.",
+"where": [
+"support.js"
+],
+"kind": "table",
+"bare": true
+},
+{
+"en": "Vesta, one step at a time",
+"fr": "Vesta, une étape à la fois",
+"where": [
+"support.js"
+],
+"kind": "table",
+"bare": true
+},
+{
+"en": "Vesta’s parts",
+"fr": "Les parties de Vesta",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Pati Vesta yo"
 },
 {
 "en": "via ",
@@ -17681,6 +19471,14 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "Volume",
+"fr": "Volume",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "vote",
@@ -17737,6 +19535,14 @@
 ],
 "kind": "line",
 "ht": "Lis datant"
+},
+{
+"en": "Water, and anything you take in the morning",
+"fr": "De l’eau, et ce que vous prenez le matin",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Web",
@@ -17813,6 +19619,14 @@
 "ht": "mèkredi"
 },
 {
+"en": "Well begun. The day is yours.",
+"fr": "Bien commencé. La journée est à vous.",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "What are you looking for?",
 "fr": "Que cherchez-vous ?",
 "where": [
@@ -17831,6 +19645,14 @@
 ],
 "kind": "line",
 "ht": "Sa Clavis kenbe, ki kote, ak ki lè li ale sou entènèt."
+},
+{
+"en": "What do you need to do?",
+"fr": "Que devez-vous faire ?",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "What does the scholarship say?",
@@ -17871,6 +19693,15 @@
 "ht": "Sa ki kite aparèy sa a"
 },
 {
+"en": "What is in front of you now, what today asks of you, and your routines for starting and ending the research day.",
+"fr": "Ce qui est devant vous maintenant, ce que la journée vous demande, et vos routines pour commencer et finir la journée de recherche.",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Sa ki devan ou kounye a, sa jodi a mande w, ak woutin ou yo pou kòmanse ak fini jounen rechèch la."
+},
+{
 "en": "What is kept here",
 "fr": "Ce qui est gardé ici",
 "where": [
@@ -17896,6 +19727,15 @@
 ],
 "kind": "line",
 "ht": "Sa ki sele, ak sa ki pa sele"
+},
+{
+"en": "What it asks you to do",
+"fr": "Ce qu’il vous demande de faire",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Sa li mande w fè"
 },
 {
 "en": "What it cites",
@@ -18023,6 +19863,15 @@
 ],
 "kind": "line",
 "ht": "Sa ou fè ak Clavis, tankou pwòp nòt ou, lis ou ak sa ou ekri, se pou ou."
+},
+{
+"en": "What you paste is read here, is never kept, and never leaves this device.",
+"fr": "Ce que vous collez est lu ici, n’est jamais gardé, et ne quitte jamais cet appareil.",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Sa ou kole a li isit la, yo pa janm kenbe l, e li pa janm kite aparèy sa a."
 },
 {
 "en": "What you write is yours",
@@ -18432,6 +20281,15 @@
 "bare": true
 },
 {
+"en": "Work",
+"fr": "Travail",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Travay"
+},
+{
 "en": "Work in focused sprints, with breaks between.",
 "fr": "Travaillez par séances concentrées, avec des pauses entre elles.",
 "where": [
@@ -18496,6 +20354,22 @@
 "ht": "merite yon gade"
 },
 {
+"en": "Write a list of what you need for {o:it}|Gather the first three things on the list|Put them in one place|Gather the rest, one at a time|Check the list once more",
+"fr": "Écrire la liste de ce qu’il faut pour {o:cela}|Rassembler les trois premières choses de la liste|Les mettre au même endroit|Rassembler le reste, une chose à la fois|Revérifier la liste",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
+"en": "Write a list of what you need: {o:the things}|Check what you already have|Choose where to get it|Buy it, or order it|Put it away when you have it",
+"fr": "Écrire la liste de ce qu’il faut : {o:les choses}|Vérifier ce que vous avez déjà|Choisir où l’obtenir|L’acheter, ou le commander|Le ranger une fois là",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Write a note…",
 "fr": "Écrire une note…",
 "where": [
@@ -18512,6 +20386,14 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Write in one line what {o:it} is for, and when|Write down who is part of it|List the three things it needs most|Do the first of those three|Put the next one in your plan, with a time",
+"fr": "Écrire en une ligne à quoi sert {o:cela}, et quand|Noter qui en fait partie|Lister les trois choses les plus nécessaires|Faire la première des trois|Mettre la suivante dans votre plan, avec une heure",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Write the new words first.",
@@ -18539,6 +20421,14 @@
 ],
 "kind": "line",
 "ht": "Ekri script la."
+},
+{
+"en": "Write the steps myself",
+"fr": "Écrire les étapes moi-même",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Write the style.",
@@ -18575,6 +20465,14 @@
 ],
 "kind": "line",
 "ht": "Ekri sa seksyon an di."
+},
+{
+"en": "Write where the work stopped, in one line",
+"fr": "Noter où le travail s’est arrêté, en une ligne",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Write yours, and keep them",
@@ -18760,10 +20658,12 @@
 "fr": "Vous étiez venu pour : ",
 "where": [
 "ui2.js",
-"support.js"
+"support.js",
+"vesta.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Ou te vin chèche: "
 },
 {
 "en": "You have earned a pause. Walk to a window and back; thought travels better on moving legs.",
@@ -19005,6 +20905,15 @@
 "kind": "panel"
 },
 {
+"en": "Your name",
+"fr": "Votre nom",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Non ou"
+},
+{
 "en": "Your note",
 "fr": "Votre note",
 "where": [
@@ -19151,6 +21060,15 @@
 "ht": "Dènye rechèch ou yo parèt isit la (ou ka mete Istwa a an poz nan Afichaj)."
 },
 {
+"en": "Your reply",
+"fr": "Votre réponse",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Repons ou"
+},
+{
 "en": "Your rewrites",
 "fr": "Vos réécritures",
 "where": [
@@ -19167,6 +21085,16 @@
 ],
 "kind": "line",
 "ht": "Wout ou yo"
+},
+{
+"en": "Your routines",
+"fr": "Vos routines",
+"where": [
+"vesta.js",
+"shared panels"
+],
+"kind": "line",
+"ht": "Woutin ou yo"
 },
 {
 "en": "your script ",
@@ -19223,6 +21151,23 @@
 "ht": "Sous ou yo, nòt ou yo ak tras sa w te chèche."
 },
 {
+"en": "Your step is the stone in the light; the ones behind it are done. ",
+"fr": "Votre étape est la pierre dans la lumière ; celles d’avant sont faites. ",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Etap ou a se wòch ki nan limyè a; sa ki dèyè l yo fini. "
+},
+{
+"en": "Your supports",
+"fr": "Vos aides",
+"where": [
+"shared panels"
+],
+"kind": "panel"
+},
+{
 "en": "Your tablet has opened its Default apps: choose Clavis as your browser app.",
 "fr": "Votre tablette a ouvert ses Applications par défaut : choisissez Clavis comme navigateur.",
 "where": [
@@ -19239,6 +21184,23 @@
 ],
 "kind": "line",
 "ht": "Tablèt ou a ap mande w konfime."
+},
+{
+"en": "Your task as small steps, time you can see, and the Inbox for the thoughts that come while you search.",
+"fr": "Votre tâche en petites étapes, le temps visible, et la Boîte pour les pensées qui viennent pendant que vous cherchez.",
+"where": [
+"vesta.js"
+],
+"kind": "line",
+"ht": "Travay ou an ti etap, tan ou ka wè, ak Bwat la pou panse ki vini pandan w ap chèche."
+},
+{
+"en": "Your tasks",
+"fr": "Vos tâches",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "Your thought",
@@ -19306,7 +21268,9 @@
 "en": "“",
 "fr": "« ",
 "where": [
-"ui.js"
+"ui.js",
+"vesta.js",
+"shared panels"
 ],
 "kind": "line",
 "ht": "« "
@@ -19315,10 +21279,12 @@
 "en": "”",
 "fr": " »",
 "where": [
-"studio.js"
+"studio.js",
+"vesta.js",
+"shared panels"
 ],
 "kind": "line",
-"ht": "”"
+"ht": " »"
 },
 {
 "en": "” on Home",
@@ -19373,6 +21339,14 @@
 ],
 "kind": "line",
 "ht": " »?"
+},
+{
+"en": "”…",
+"fr": " »…",
+"where": [
+"shared panels"
+],
+"kind": "panel"
 },
 {
 "en": "‹ Back",

@@ -91,13 +91,21 @@ const say = (ok, what) => { if (!ok) fails++; console.log((ok ? '  ✓ ' : '  �
     await step('take a topic offline', async () => { await p.click('.tools-take, .card .key.gold').catch(() => {}); await p.waitForSelector('.sheet', { timeout: 4000 }); });
     await p.keyboard.press('Escape');
     await step('history', async () => { await go('#/history'); await p.waitForSelector('.trail li, .empty', { timeout: 5000 }); });
+    /* build 179: Vesta, each of its four parts, and the plain reader with a message set out */
+    await step('Vesta, today', async () => { await go('#/vesta'); await p.waitForSelector('#vesta .vs-tab'); await p.waitForTimeout(500); });
+    for (const k of ['work', 'calm', 'supports']) await step('Vesta, ' + k, async () => { await p.click('#vs-tab-' + k); await p.waitForTimeout(300); });
+    await step('Vesta, a message read plainly', async () => { await p.click('#vs-tab-calm'); await p.click('#vs-plain'); await p.waitForSelector('#vs-plain-text');
+      await p.fill('#vs-plain-text', 'Could you send the chapter by Friday 12 December? Please add the page numbers. The fee is 45 €.'); await p.click('#vs-plain-go'); await p.click('#vs-reply-go'); await p.waitForTimeout(300); });
+    await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+    await step('Vesta, your routines', async () => { await p.click('#vs-tab-today'); await p.click('#vs-routines'); await p.waitForSelector('.sc-sheet'); });
+    await p.keyboard.press('Escape'); await p.waitForTimeout(200);
     await step('display, every setting', async () => { await p.evaluate(() => LV.set('bar', 'full')); await p.click('#bar-display'); await p.waitForSelector('.sheet .opt'); await p.click('#set-all'); await p.waitForTimeout(300); });
     await step('display, a setting found', async () => { await p.fill('.findset', 'zzzz'); await p.waitForTimeout(200); });
     await p.keyboard.press('Escape');
     await step('about', async () => { await p.click('#bar-about'); await p.waitForSelector('.sheet'); });
     await p.keyboard.press('Escape');
     await step('the tour', async () => { await p.click('#bar-guide'); await p.waitForSelector('.tour-card'); });
-    for (let i = 0; i < 14; i++) { const nx = await p.$('#tour-next'); if (!nx) break; await nx.click().catch(() => {}); await p.waitForTimeout(250); await harvest('the tour, card ' + (i + 2)); }
+    for (let i = 0; i < 18; i++) { const nx = await p.$('#tour-next'); if (!nx) break; await nx.click().catch(() => {}); await p.waitForTimeout(250); await harvest('the tour, card ' + (i + 2)); }
     await p.keyboard.press('Escape');
     await step('the Clepsydra', async () => { await p.click('#fab-clock'); await p.waitForSelector('.sheet'); });
     await p.keyboard.press('Escape');

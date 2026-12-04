@@ -4713,3 +4713,113 @@ html[data-dress="night"] .cvt-lic .cvt-lic-part{color:#cdb0dc}
   .cvt-tabs .key{padding:0 .7rem;font-size:.81rem}
 }
 @media (max-height:640px){.cvt-read{max-height:34vh}.cvt-lede{display:none}}
+
+/* ============ build 179: Vesta, one step at a time (src/vesta.js, src/vesta_stones.js, shared/support_core.html) ============
+   The family's support module in Clavis's dress: its cards are Clavis's raised cards, its keys Clavis's keys, its ink and hairlines
+   Clavis's, by Day and Night. The head: the words at the left, the stepping stones at the right (under the words on a phone). The four
+   raised card-tabs (Today, Work, Calm, Supports) show one part at a time; a low-energy day's card stands above them. Calm mode stops
+   every movement, as Still does. */
+.sc-page[data-sc-app="clavis"]{--sc-accent:var(--accent);--sc-deep:var(--gold-ink);--sc-soft:var(--accent-softer);--sc-ink:var(--ink);--sc-ink2:var(--ink-2);--sc-ink3:var(--ink-3);
+  --sc-hair:var(--hair);--sc-serif:var(--serif);--sc-well:var(--bg);max-width:none;padding:0 0 1rem}
+.sc-page[data-sc-app="clavis"] .sc-card{border-radius:var(--r-lg)}
+.sc-page[data-sc-app="clavis"] .sc-h{font-size:1.12rem;color:var(--ink)}
+.sc-page[data-sc-app="clavis"] .sc-note{font-size:.8rem;color:var(--ink-2)}
+.sc-page[data-sc-app="clavis"] .sc-txt{font-size:.88rem}
+.sc-page[data-sc-app="clavis"] .sc-ico{background:var(--gold-soft);color:var(--gold-ink)}
+.sc-page[data-sc-app="clavis"] .sc-seg.seg{flex:none}
+.sc-page[data-sc-app="clavis"] .sc-sw{flex-wrap:wrap}
+.sc-page[data-sc-app="clavis"] .vs-sw .sc-sw-t{min-width:8rem}
+.sc-page[data-sc-app="clavis"] .sc-bigclock,.sc-page[data-sc-app="clavis"] .sc-clock,.sc-page[data-sc-app="clavis"] .sc-timer{font-variant-numeric:lining-nums tabular-nums}   /* figures that read at a glance, not old-style ones */
+.sc-page[data-sc-app="clavis"] .vs-private{margin-top:.9rem}
+#vesta{position:relative}
+#vesta .vs-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1.4rem;align-items:stretch;margin:.2rem 0 1.2rem}
+#vesta .vs-words{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:.3rem 0}
+#vesta .vs-title{font-size:3rem;letter-spacing:.01em;margin:.12rem 0 .4rem}
+#vesta .vs-lede{margin:0 0 .9rem;max-width:44ch}
+#vesta .vs-keys{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .8rem}
+#vesta .vs-ki{display:inline-grid;place-items:center}
+#vesta .vs-hint{margin:0;max-width:46ch;font:italic 500 .98rem/1.5 var(--serif);color:var(--ink-2)}
+#vesta .vs-hint b{font-style:normal;font-weight:600;color:var(--ink)}
+#vesta .vs-pool{position:relative;min-height:300px;border-radius:var(--r-xl);overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,#fffaf2 0%,#efe6f4 48%,#c9bce0 100%);box-shadow:var(--card)}
+html[data-dress="night"] #vesta .vs-pool{background:linear-gradient(180deg,#2a1528 0%,#170c17 55%,#080508 100%)}
+#vesta .vs-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+#vesta .vs-label{position:absolute;left:.9rem;bottom:.75rem;z-index:2;pointer-events:none;display:grid;gap:.12rem;max-width:min(30rem,calc(100% - 1.8rem));
+  padding:.5rem .75rem;border-radius:.9rem;background:rgba(255,253,248,.76);box-shadow:0 0 0 1px rgba(150,116,52,.22),0 6px 16px -8px rgba(28,22,10,.3);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html[data-dress="night"] #vesta .vs-label{background:rgba(18,12,18,.72);box-shadow:0 0 0 1px rgba(240,220,170,.16),0 6px 16px -8px rgba(0,0,0,.6)}
+#vesta .vs-label b{font:600 .68rem/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink)}
+#vesta .vs-label span{font:500 .98rem/1.35 var(--serif);color:var(--ink);overflow-wrap:anywhere}
+#vesta .vs-label span:empty{display:none}
+#vesta .vs-pool[data-nogl] .vs-label{bottom:auto;top:50%;right:.9rem;transform:translateY(-50%)}
+/* the four parts */
+#vesta .vs-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin:0 0 1.1rem;scroll-margin-top:5rem}
+#vesta .vs-tab{-webkit-appearance:none;appearance:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:.65rem;row-gap:.2rem;align-items:center;align-content:center;
+  min-height:88px;padding:.8rem .9rem;text-align:left;font:inherit;color:var(--ink);cursor:pointer;border-radius:var(--r-lg);border:1px solid var(--hair);
+  background:linear-gradient(180deg,var(--paper),var(--paper-2));box-shadow:var(--card);transition:transform calc(.2s * var(--dur)) var(--ease),box-shadow calc(.2s * var(--dur)) var(--ease)}
+#vesta .vs-tab:hover{transform:translateY(-2px);box-shadow:var(--lift)}
+#vesta .vs-tab:active{transform:translateY(1px)}
+#vesta .vs-tab:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+#vesta .vs-tab[aria-selected="true"]{background:var(--prim-face);border-color:var(--prim-line);color:var(--on-prim);box-shadow:0 2px 0 var(--prim-lip),0 10px 22px -12px rgba(var(--fam),.5),inset 0 0 0 1px var(--prim-gilt)}
+#vesta .vs-tab-ic{grid-row:1/3;align-self:start;display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;color:var(--gold-ink);
+  background:radial-gradient(circle at 35% 30%,var(--paper),var(--paper-3));box-shadow:inset 0 0 0 1px var(--key-line),0 2px 4px -2px rgba(var(--fam),.3)}
+#vesta .vs-tab-ic svg{width:1.15rem;height:1.15rem}
+#vesta .vs-tab[aria-selected="true"] .vs-tab-ic{color:var(--on-prim);background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--prim-gilt)}
+#vesta .vs-tab-n{font:600 1.06rem/1.2 var(--serif);min-width:0}
+#vesta .vs-tab-ch{display:grid;place-items:center;opacity:.55;transition:transform calc(.2s * var(--dur)) var(--ease)}
+#vesta .vs-tab-ch svg{width:1rem;height:1rem}
+#vesta .vs-tab[aria-selected="true"] .vs-tab-ch{transform:rotate(90deg);opacity:.85}
+#vesta .vs-tab-s{grid-column:2/4;min-height:2.7em;font-size:.76rem;line-height:1.35;color:var(--ink-2);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+#vesta .vs-tab[aria-selected="true"] .vs-tab-s{color:var(--on-prim);opacity:.86}
+/* build 179, her words (4 December 2026, on the pictures): "I approve of the Vesta page but I don't like the black selector for the page
+   please change that." So by Day the chosen part no longer wears Clavis's dark key face: it is raised in the day's own tint (Wisteria,
+   Lapis or Lavender, through --t3 and --t-ink), its name in the tint's ink, inside a fine champagne ring. Night keeps its lilac. */
+html[data-dress="day"] #vesta .vs-tab[aria-selected="true"]{
+  background:linear-gradient(180deg,#fffdfe 0%,color-mix(in srgb,var(--t3,#b48cbb) 14%,#fff) 52%,color-mix(in srgb,var(--t3,#b48cbb) 30%,#fff) 100%);
+  border-color:color-mix(in srgb,var(--t3,#b48cbb) 70%,transparent);color:var(--t-ink,#61386a);
+  box-shadow:0 2px 0 color-mix(in srgb,var(--t3,#b48cbb) 55%,#fff),0 10px 22px -12px color-mix(in srgb,var(--t-ink,#61386a) 55%,transparent),
+    inset 0 0 0 1px rgba(190,156,92,.5),inset 0 1px 0 rgba(255,255,255,.95)}
+html[data-dress="day"] #vesta .vs-tab[aria-selected="true"] .vs-tab-ic{color:var(--t-ink,#61386a);background:rgba(255,255,255,.78);
+  box-shadow:inset 0 0 0 1px rgba(190,156,92,.6),0 1px 2px color-mix(in srgb,var(--t-ink,#61386a) 20%,transparent)}
+html[data-dress="day"] #vesta .vs-tab[aria-selected="true"] .vs-tab-s{color:var(--t-ink,#61386a);opacity:.82}
+#vesta .vs-parts .sc-card{display:none}
+#vesta[data-part="today"] .vs-parts .sc-card[data-sc-card="now"],#vesta[data-part="today"] .vs-parts .sc-card[data-sc-card="today"],#vesta[data-part="today"] .vs-parts .sc-card[data-sc-card="routines"],
+#vesta[data-part="work"] .vs-parts .sc-card[data-sc-card="steps"],#vesta[data-part="work"] .vs-parts .sc-card[data-sc-card="time"],#vesta[data-part="work"] .vs-parts .sc-card[data-sc-card="inbox"],
+#vesta[data-part="calm"] .vs-parts .sc-card[data-sc-card="calm"],#vesta[data-part="calm"] .vs-parts .sc-card[data-sc-card="words"],
+#vesta[data-part="supports"] .vs-parts .sc-card[data-sc-card="supports"]{display:block}
+#vesta[data-part="today"] .vs-parts .sc-card[data-sc-card="routines"]{grid-column:1/-1}
+#vesta .vs-parts .sc-card[data-sc-card="low"]{display:none}
+#vesta .vs-low{margin:0 0 1rem}
+#vesta .vs-low .sc-page{padding:0}
+#vesta[data-rise="1"] .vs-parts .sc-card{animation:vsRise calc(.46s * var(--dur)) var(--ease) both}
+#vesta[data-rise="1"] .vs-parts .sc-card:nth-child(n+3){animation-delay:calc(.06s * var(--dur))}
+#vesta[data-rise="1"] .vs-parts .sc-card:nth-child(n+5){animation-delay:calc(.12s * var(--dur))}
+@keyframes vsRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+html[data-motion="still"] #vesta .vs-parts .sc-card,html[data-sc-calm] #vesta .vs-parts .sc-card{animation:none !important}
+@media (max-width:860px){#vesta .vs-head{grid-template-columns:1fr;gap:1rem}#vesta .vs-pool{min-height:270px;height:270px}#vesta .vs-title{font-size:2.5rem}}
+@media (max-width:760px){#vesta .vs-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}#vesta .vs-tab{min-height:80px;padding:.7rem .75rem}}
+/* Calm mode: every movement stopped, as Still does */
+html[data-sc-calm]{--dur:0}
+html[data-sc-calm] *,html[data-sc-calm] *::before,html[data-sc-calm] *::after{animation:none !important;transition:none !important}
+/* the Inbox switched off in Vesta's supports: its side button goes */
+html[data-vs-inbox-off] #fab-thought{display:none !important}
+/* the Focus room and the two-minute start, in Clavis's ivory and onyx by day, aubergine by night, with the family's gold */
+#sc-focus-room[data-sc-app="clavis"]{--sc-fr-a:#fffdf8;--sc-fr-b:#efe7da;--sc-fr-ink:#1c1b1f;--sc-fr-accent:#8a6424;font-family:var(--sans,system-ui,sans-serif)}
+#sc-focus-room[data-sc-app="clavis"][data-sc-night="1"]{--sc-fr-a:#22172a;--sc-fr-b:#0e0a10;--sc-fr-ink:#efe9dc;--sc-fr-accent:#e3c27a}
+#sc-just[data-sc-app="clavis"]{font-family:var(--sans,system-ui,sans-serif)}
+/* Clear words: reading aids with no AI */
+.sheet.vs-sheet{max-width:min(40rem,calc(100vw - 2rem))}
+.vs-sheet .vs-ta{width:100%;min-height:8rem;resize:vertical;font:inherit;line-height:1.5}
+.vs-sheet .vs-outline{min-height:12rem;margin-top:.4rem}
+.vs-sheet .vs-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;margin-top:.7rem}
+.vs-sheet .vs-lab{min-width:5.5rem;font-size:.82rem;font-weight:600;color:var(--ink-2)}
+.vs-sheet .vs-sel{width:auto;max-width:100%}
+.vs-sheet .vs-note,.vs-private{font-size:.78rem;line-height:1.5;color:var(--ink-3);margin:.6rem 0 0}
+.vs-sheet .vs-res{margin-top:.6rem}
+.vs-sheet .vs-sec{margin-top:.8rem;padding-top:.6rem;border-top:1px solid var(--hair)}
+.vs-sheet .vs-sec:first-child{border-top:0;padding-top:0}
+.vs-sheet .vs-sec h4{margin:0 0 .35rem;font:600 .74rem/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink)}
+.vs-sheet .vs-sec ul{margin:0;padding-left:1.1rem}
+.vs-sheet .vs-sec li{margin:.25rem 0;line-height:1.5;overflow-wrap:anywhere}
+.vs-sheet .vs-none{margin:0;font-size:.82rem;color:var(--ink-3)}
+.vs-sheet .vs-len{margin:.9rem 0 0;font-size:.85rem;color:var(--ink-2)}

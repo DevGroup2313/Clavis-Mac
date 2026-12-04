@@ -43,6 +43,9 @@ function all(){var out=[],n;
   var st=get(BK,{});
   return out.filter(function(r){var s=st[r.id];if(!s)return true;if(s.until&&Date.now()<s.until)return false;if(s.done!=null&&s.done>=r.sig)return false;return true;});}
 SP.bellCount=function(){try{return all().length;}catch(e){return 0;}};
+/* build 179: Vesta's Today asks of you lists these reminders and clears them as the bell does */
+SP.bellAll=function(){try{return all();}catch(e){return [];}};
+SP.bellMark=function(id,v){mark(id,v);};
 SP.bellBadge=function(){var b=$("fab-bell-n");if(!b)return;var n=SP.bellCount();b.textContent=n?String(n):"";var f=$("fab-bell");if(f)f.classList.toggle("ringing",n>0);};
 function mark(id,v){var st=get(BK,{});st[id]=v;put(BK,st);SP.bellBadge();}
 SP.bell=function(reopen){var list=all(),body=h("div.bell");
@@ -94,7 +97,7 @@ var pomo={running:false,phase:"focus",remaining:phaseLen("focus"),done:0,timer:n
 /* today's sprints, kept on the device */
 var TK="clavis_clep_today";
 function today(){var t=new Date().toDateString(),o=get(TK,null);if(!o||o.d!==t){o={d:t,n:0};put(TK,o);}return o;}
-function todayText(){var n=today().n;return T(n+" focus session"+(n===1?"":"s")+" today",n+" séance"+(n>1?"s":"")+" de concentration aujourd’hui",n+" seyans konsantrasyon jodi a");}
+function todayText(){var n=today().n;if(!n)return T("No focus session yet today","Aucune séance de concentration pour l’instant aujourd’hui","Poko gen seyans konsantrasyon jodi a");return T(n+" focus session"+(n===1?"":"s")+" today",n+" séance"+(n>1?"s":"")+" de concentration aujourd’hui",n+" seyans konsantrasyon jodi a");}
 /* the chime: two soft notes, as Ingenium's */
 var AC=null;function ac(){if(AC)return AC;try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();}catch(e){return null;}return AC;}
 try{["pointerdown","keydown","touchstart"].forEach(function(ev){window.addEventListener(ev,function(){var a=AC;if(a&&a.state==="suspended"){try{a.resume();}catch(e){}}},{passive:true});});}catch(e){}
@@ -126,7 +129,7 @@ SP.clepPill=function(){var fab=$("fab-clock");if(!fab)return;
   if(LV.sky&&LV.sky.tick)LV.sky.tick();};   /* build 177: the live time on the top bar carries the water's minutes */
 /* build 177: the minutes left, for the live time on the top bar, as Ingenium's clock carries them (" · 12 min left", " · break, 4 min");
    short, for a narrow window ("12 min") */
-SP.timerText=function(short){if(!pomo.running)return "";var m=Math.max(1,Math.ceil(pomo.remaining/60));if(short)return m+" min";
+SP.timerText=function(short){if(!pomo.running)return "";if(LV.vesta&&!LV.vesta.on("time"))return "";   /* build 179: Vesta's Time you can see, switched off */var m=Math.max(1,Math.ceil(pomo.remaining/60));if(short)return m+" min";
   if(pomo.phase==="focus")return T(m+" min left",m+" min "+(m===1?"restante":"restantes"),m+" min ki rete");
   return T("break, "+m+" min","pause, "+m+" min","poz, "+m+" min");};
 SP.clepPhase=function(){return pomo.phase;};
@@ -148,6 +151,10 @@ function skip(){
   pomo.remaining=phaseLen(pomo.phase);pomo.endsAt=Date.now()+pomo.remaining*1000;render();SP.clepPill();}
 SP.clepRunning=function(){return pomo.running;};
 SP.clepReset=reset;
+/* build 179: the Clepsydra as Vesta's timer (the family's support module asks a timer for its state, a start, a pause, a stop and its card) */
+SP.clep={state:function(){return {running:pomo.running,phase:pomo.phase==="focus"?"focus":"break",remaining:pomo.remaining,total:phaseLen(pomo.phase),focusLen:cfg().focusLen};},
+  start:function(n){n=clamp(n,1,90,cfg().focusLen);if(n!==cfg().focusLen)LV.set("clepFocus",n);reset();start();},toggle:toggleRun,stop:reset,open:function(){SP.clockSheet();}};
+SP.clepTodayText=function(){return todayText();};
 /* build 177: a length changed anywhere (the card, or a page of settings) reaches still water at once, as the card's own field does */
 LV.on("settings",function(k){if(!pomo.running&&(k==="clepFocus"||k==="clepShort"||k==="clepLong")){pomo.remaining=phaseLen(pomo.phase);render();SP.clepPill();}});
 /* the hourglass pressed: still running water, or open the card */

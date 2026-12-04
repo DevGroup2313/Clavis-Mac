@@ -1270,13 +1270,14 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_sky177.js http://127.0.0.1:8151/clavis.html (the live time on the top bar, and the sky and the day it opens)
   node tests/t_terms178.js http://127.0.0.1:8151/clavis.html OUT_DIR (the terms asked once, In short and the way back, Decline,
     I agree kept, and About's three to read again: the terms, the privacy notice and the licence)
+  node tests/t_vesta179.js http://127.0.0.1:8151/clavis.html (Vesta: the stones, the four parts, calm mode, the Inbox switch, the reading aids)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
   Every test that opens Clavis agrees to the terms first through tests/mock.js (install, or agreed(ctx) alone), as one who agreed
   before; t_terms178 alone meets the sheet, with install(ctx, { terms: false }).
 - python3 -I tools/make_notices.py -> THIRD_PARTY_NOTICES.txt; node tools/terms_txt.js -> TERMS.txt and PRIVACY.txt (the words
   of src/terms.js, in English). tools/make_apps.py runs both and puts LICENCE.txt, TERMS.txt, PRIVACY.txt and
   THIRD_PARTY_NOTICES.txt in every app; it stops if LICENCE.txt differs from Ingenium's source/licence/LICENCE_clavis.txt.
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 178.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 179.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
@@ -1649,3 +1650,76 @@ THE FAMILY'S CONVENTIONS (keep them)
   (platforms/desktop/app.py, tabs_test) now agrees to the terms as she would, the switch and then I agree, right after passing the door,
   and checks that the sheet is gone (one check more). Its steps were run first in a browser on the built page: the sheet stood, was
   agreed, and left nothing set aside.
+- Build 179 (4 December): Vesta, one step at a time: Ingenium's Focus page (Vesta) reworked for Clavis.
+  HER WORDS (29 November): "I also want Ingenium's entire Vesta page with its entire system and function to be built into Clavis and
+  reworked to fit the app and Clavis' own ecosystem. I want all mentions of Ingenium and its pages and unimportant data to be scrubbed and
+  replaced and reworded for the Clavis app. I think it would be a very important feature for my AuDHD accessibility needs and supporting
+  me on long research and heavy work days inside of the app."
+  PLACED ON 178. The other session shipped its own build 178 (the terms of use) while Vesta was being finished under that number, so
+  Vesta became 179 and was laid on top of it: HANDOFF.md, src/clavis.css, What's new (src/ui2.js), tools/build.py and tools/i18n.py
+  keep both sides, and tests/t_vesta178.js is now tests/t_vesta179.js. The Offline Project's copy had already taken Vesta as "178"
+  (7babec9, without the terms); its build 179 carries both. A local branch vesta178-local keeps the first Vesta commits in clavis-mac,
+  clavis-window and clavis-ios-android (never pushed; it can be deleted).
+  THE WAY IN. The Menu's rooms, after History (src/ui.js: the row mn-vesta, its stepping-stones icon MI.vesta); the route #/vesta, with
+  ?part=today|work|calm|supports; the trail of pages names it; the guided tour has a card for it, pointing at the Menu (t_smoke counts 19
+  cards: "4 / 19"). No key on the full bar: measured, that bar already folds at 1280 px in every language and runs 92 px past the window
+  at 1440 px in French, so a further key would fold it more often.
+  THE MODULE. The family's support module (shared/support_core.html, SupportCore.create), with Clavis as its host (src/vesta.js, the
+  object H): Clavis's cards, keys, ink and gold, by Day and Night; Clavis's words (a research day, Clavis's search, the library, the
+  Clepsydra, the Inbox); no word of Ingenium or its pages. Three languages: the module's English; French beside it at the call sites;
+  Kreyòl from src/i18n/panels.js (156 "support" lines added) and from RULES in src/vesta.js for the lines the module builds from parts.
+  Its store is localStorage "clavis_vesta", which the lock seals as every clavis_ key, read again on "clavis-store"; the part last
+  open is "clavis_vesta_part".
+  THE HEAD. The words at the left (Vesta · one step at a time, the title, the lede, Open Today and Your routines, the hint), and the
+  stepping stones at the right, under the words on a phone (src/vesta_stones.js: Ingenium's r291 WebGL stones in Clavis's colours, by
+  day onyx, champagne sand and ivory, by night light champagne, aubergine and slate; your step in a gold light, made stronger than
+  Ingenium's so the hint's "the stone in the light" is true). Cooled as Home is: 30 frames a second when busy and 20 otherwise, at most
+  380,000 pixels (240,000 on touch), finer or coarser by the time a frame takes, stopped when hidden, covered or out of view, still after
+  30 seconds (12 on touch), one quiet frame when Still or calm. A pressed stone sends rings through the water. The label at the lower
+  left says Step N of M and the step, or One step at a time, Nothing planned yet, Every step done.
+  THE PARTS. Four raised card-tabs (a tab list: the arrows, Home and End), each with a line saying where things stand. Today: Now (what
+  you came to search for, with Found it and Put the rest aside; when you opened Clavis); Today asks of you (the bell's reminders with
+  Done, clear it; the thoughts that asked to come back today; the Clepsydra's sessions with Start one); the two routines of a research
+  day (start and end, each step yours to rewrite). Work: Steps (Clavis's own step lists for a search, a citation and a translation, and
+  for Kreyòl verbs; "Mwen bezwen" and the like set aside before the task is read); Time (the hour, the date, how long Clavis has been
+  open, the Clepsydra's lengths and the Clepsydra itself); the Inbox. Calm: calm mode with Display's motion, text size, line spacing and
+  reading letters beside it; Clear words. Supports: the seven switches. A low-energy day's card stands above the tabs.
+  CALM MODE (html[data-sc-calm]). Nothing moves (LV.still() is true), no chime from the Clepsydra, results short: five to a page, two
+  lines each, no pictures (LV.calmMode, LV.perPage, LV.dress). The raised look stays. Its line says exactly that.
+  THE INBOX SWITCHED OFF (html[data-vs-inbox-off]). The side button for a thought goes; Ctrl and the full stop say "The Inbox is
+  switched off in Vesta's supports." Time support off: the bar's time carries no countdown (SP.timerText).
+  CLEAR WORDS, WITH NO AI. Read aloud (the device's own voices: English UK and US, French, and Kreyòl read by a French voice, with an
+  honest note when no voice exists; the speed and the language kept). Read a message plainly (its questions, what it asks you to do, its
+  dates and times, links and addresses, and amounts, each quoted as written; it says it does not guess the tone or the meaning; English,
+  French and Kreyòl). Start a reply (an outline, a line for each question and each request, to copy). Nothing pasted is kept or sent.
+  MENDED IN THE SHARED MODULE (Clavis's copy). Pressing Enter in the steps box drew nothing: a focused box holds the module's redraw
+  back, so the steps waited until the box lost the focus. The box now lets go first, and the first step's key takes the focus. The
+  Inbox card's count is drawn again after Enter in the same way, and its box is ready for the next thought. Ingenium's, Carpe Diem's and
+  The Forge's copies carry the same lines and the same flaw, for their own sessions.
+  ALSO. The Clepsydra says "No focus session yet today" in place of "0 focus sessions today". The clock's figures in Vesta are lining
+  figures (old-style ones read as I8:4I). What's new has build 179 in three languages.
+  FOR HER REVIEW. My Kreyòl lines in Vesta are not a native speaker's: the Author Studio's Find words can change any of them.
+  HER REVIEW (4 December, on the pictures): "I approve of the Vesta page but I don't like the black selector for the page please change
+  that." By Day the chosen part of the four (Today, Work, Calm, Supports) no longer wears Clavis's dark key face (--prim-face): it is
+  raised in the day's own tint (--t3 and --t-ink, so Wisteria, Lapis or Lavender), its name and mark in the tint's ink, inside a fine
+  champagne ring. Night keeps its lilac. The small switches inside the cards (One at a time, Calm mode, Text size and the rest) keep
+  Clavis's usual chosen key, as in Display; the release message asks her whether she wants those changed too, in Vesta only or
+  everywhere. Measured on the pictures: the chosen tab's mean colour by Day is rgb(239, 232, 240), the others' rgb(244, 243, 243).
+  TESTS. New tests/t_vesta179.js (98 checks): the Menu row and the route; the head, its keys, the hint and the pool a screen reader can
+  name; the stones drawn within their budget, and a stone pressed; no word of Ingenium; the four tabs, their roles, the arrows, Home and
+  End, and the part kept after a new start; the chosen tab by Day (light, in the tint's ink, never the dark key face); the cards of each part; a search cut into Clavis's five steps by Enter, and the stones and the
+  tabs following each step to Every step done; the French and Kreyòl steps; what you came for and Found it; a thought due today; the
+  low-energy day; calm mode (still, five to a page, two lines, no pictures, the stones still) and all given back; Display's text size from
+  the Calm card; the Inbox switched off and Ctrl and the full stop held back; a 25-minute session from the Time card, its countdown on the
+  bar, and none with time support off; the routines; Read aloud's languages and keys; a message read plainly and a reply outlined; nothing
+  pasted kept; French and Kreyòl messages; the tour's card; French and Kreyòl with no English; Night; Still; a phone; and calm mode kept
+  after a new start, on every page, before Vesta is opened. t_lang now walks Vesta's four parts, the plain reader and the routines, and
+  every card of the tour.
+  THE SUITE on build 179 (36 files, t_lang among them, one test at a time, the served page checked by its SHA-256 before and after):
+  1,359 checks passed and t_lang passed, 0 failures. The full run was on the merged page (178 and 179) before her review of the selector;
+  the selector's change is CSS for Vesta's chosen tab by Day only, so the tests that draw Vesta or the Menu ran again on the final page
+  (b8facbe0…): t_vesta179 98/0, t_smoke 188/0, t_menu 22/0, t_terms178 53/0, and t_gap 19/0 three times. Two lists were brought up to
+  date for Vesta: t_smoke's Menu rows (Vesta after History) and t_menu's tiles (ten now, six rooms). t_gap's related searches had
+  started to miss even alone: the test read the last search's block, which stands until the new address is drawn on the next turn. It
+  now marks the old block before it asks and waits for the new one; the app was right all along (Paper lantern, Magic lantern,
+  Diogenes, Lighthouse).

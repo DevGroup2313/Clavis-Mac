@@ -286,11 +286,14 @@ LV.night=function(){return document.documentElement.getAttribute("data-dress")==
   window.addEventListener("blur",function(){clearTimeout(t);rest(true);});
   document.addEventListener("visibilitychange",function(){if(document.hidden){clearTimeout(t);rest(true);}else wake();});
   LV.rest=function(){return de.classList.contains("cv-rest");};LV.restAfter=IDLE;LV.wake=wake;wake();})();
+/* build 179: Vesta's Calm mode (html[data-sc-calm], set by the family's support module): still, the Clepsydra's chime quiet, and results kept
+   short (five to a page, two lines each, no pictures), as Display's Calm results keeps them */
+LV.calmMode=function(){return document.documentElement.hasAttribute("data-sc-calm");};
 LV.still=function(){var m=LV.S.motion;return m==="still"||(m!=="full"&&!!(mqStill&&mqStill.matches))||document.documentElement.hasAttribute("data-sc-calm");};
 LV.dress=function(){var r=document.documentElement,S=LV.S;if(S.dress==="dusk")S.dress="auto";var d=S.dress==="auto"?(deviceDark()?"night":"day"):S.dress;
   r.setAttribute("data-dress",d);r.setAttribute("data-depth",S.depth);r.setAttribute("data-text",S.text);r.setAttribute("data-gap",S.gap);
-  r.setAttribute("data-font",S.font);r.setAttribute("data-motion",S.motion);r.setAttribute("data-links",S.links);r.setAttribute("data-snippets",S.calmResults?"short":S.snippets);
-  r.setAttribute("data-thumbs",S.thumbs&&!S.calmResults?"1":"0");r.setAttribute("data-calm-results",S.calmResults?"1":"0");r.setAttribute("data-ruler",S.ruler?"1":"0");r.setAttribute("data-paper",S.paper==="pearl"?"pearl":"ivory");  /* build 118: Parchment, the tan paper, is retired; a stored Parchment opens as Ivory */
+  r.setAttribute("data-font",S.font);r.setAttribute("data-motion",S.motion);r.setAttribute("data-links",S.links);var cr=S.calmResults||LV.calmMode();r.setAttribute("data-snippets",cr?"short":S.snippets);
+  r.setAttribute("data-thumbs",S.thumbs&&!cr?"1":"0");r.setAttribute("data-calm-results",cr?"1":"0");r.setAttribute("data-ruler",S.ruler?"1":"0");r.setAttribute("data-paper",S.paper==="pearl"?"pearl":"ivory");  /* build 118: Parchment, the tan paper, is retired; a stored Parchment opens as Ivory */
   r.setAttribute("data-tint-day",S.tintDay||"wisteria");r.setAttribute("data-ground",LV.groundOf(S));   /* build 173: Wisteria's ground is white, with Wisteria's trim; "Wisteria, white cards" is Wisteria now; Lapis and Lavender keep their three */   /* build 161: "White, Wisteria cards" gone, at her word: its choice becomes the plain white ground */   /* build 160: the ground and the cards, four ways (build 159: the white ground) */r.setAttribute("data-tint-night",S.tintNight||"aubergine");
   r.setAttribute("data-bar",S.bar==="full"?"full":"simple");
   r.lang=LV.lang();
@@ -299,7 +302,7 @@ LV.dress=function(){var r=document.documentElement,S=LV.S;if(S.dress==="dusk")S.
   var ic=document.getElementById("lv-icon"),SL=window.LV_SEALS||{};if(ic){var want=/^https?:$/.test(location.protocol)&&!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?(d==="night"?"icons/seal-night-32.png":"icons/seal-32.png"):(d==="night"?SL.iconNight:SL.iconDay);  /* build 111: on the website, the icon file itself, which every browser (Safari too) reads for its tab */if(want&&ic.getAttribute("href")!==want)ic.setAttribute("href",want);}
   LV.emit("dress",d);};
 if(mqDark){var md=function(){LV.askDevice();deviceMoved();if(LV.S.dress==="auto")LV.dress();};if(mqDark.addEventListener)mqDark.addEventListener("change",md);else if(mqDark.addListener)mqDark.addListener(md);}
-LV.perPage=function(){return LV.S.calmResults?Math.min(5,LV.S.perPage):LV.S.perPage;};
+LV.perPage=function(){return LV.S.calmResults||LV.calmMode()?Math.min(5,LV.S.perPage):LV.S.perPage;};
 
 /* ---------- the toast: one short line, then gone ---------- */
 var toastT=0;LV.toast=function(msg,ms){var t=$("lv-toast");if(!t)return;t.textContent=msg;t.classList.add("show");clearTimeout(toastT);

@@ -605,6 +605,8 @@ window.LV_HT={
 "Underlined makes every link stand out from the words around it.":"Souliye fè chak lyen parèt klè pami mo ki bò kote l yo.",
 "University":"Inivèsite",
 "Untitled":"San tit",
+"Vesta, in the Menu, is for long research days: the task in hand cut into small steps, the Clepsydra, the Inbox for stray thoughts, a calm mode and reading aids for heavy text. All of it stays on this device, with no AI.":"Vesta, nan Meni an, se pou jounen rechèch ki long: travay ou gen nan men w lan koupe an ti etap, Klepsid la, Bwat la pou panse k ap pase, yon mòd kalm ak èd pou li tèks ki lou. Tout rete sou aparèy sa a, san IA.",
+"Vesta, one step at a time":"Vesta, yon etap alafwa",
 "via ":"atravè ",
 "Video, on PeerTube":"Videyo, sou PeerTube",
 "Videos":"Videyo",

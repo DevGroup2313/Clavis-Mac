@@ -112,6 +112,7 @@ UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
     fontes:null,
     travel:'<path d="M20.6 3.6 3.4 10.3l6.9 2.6 2.6 6.9z"/><path d="m10.3 12.9 10.3-9.3"/>',
     interpres:'<path d="M4.5 4.8h8.6a2 2 0 0 1 2 2v4.8a2 2 0 0 1-2 2H9.3l-3.1 2.8v-2.8H4.5a2 2 0 0 1-2-2V6.8a2 2 0 0 1 2-2z"/><path d="M17.6 9.2h1.9a2 2 0 0 1 2 2v4.6a2 2 0 0 1-2 2h-.9v2.8l-3-2.8h-2.6a2 2 0 0 1-2-1.9"/><path d="M6.6 8.4h4.6M6.6 10.6h3"/>',
+    vesta:'<ellipse cx="6.6" cy="16.4" rx="3.1" ry="1.6"/><ellipse cx="12.6" cy="12.5" rx="2.7" ry="1.4"/><ellipse cx="17.7" cy="8.9" rx="2.3" ry="1.2"/><path d="M2.8 20.3c3-.9 6-.9 9.1 0s6.1.9 9.3 0"/>',
     history:'<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M3.6 3.9v3.8h3.8"/><path d="M12 7.8V12l2.9 1.9"/>',
     guide:'<circle cx="12" cy="12" r="8.6"/><path d="m15.4 8.6-1.9 4.9-4.9 1.9 1.9-4.9z"/>',
     studio:'<path d="M12 3.2c2.9 2.2 4.3 4.6 4.3 7.2L12 19.6l-4.3-9.2c0-2.6 1.4-5 4.3-7.2z"/><path d="M12 11.2v8.4"/><circle cx="12" cy="10" r="1"/><path d="M8.5 20.8h7"/>',
@@ -139,7 +140,9 @@ UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
       row("✈️",T("Travel","Voyages","Vwayaj"),T("Flights, trains and fares","Vols, trains et tarifs","Vòl, tren ak pri"),function(){LV.go("travel");},"mn-travel"),
       /* build 142: Interpres, the translator (src/interpres.js) */
       row("🗣️","Interpres",T("Translate words and sentences, from dictionaries and people","Traduire mots et phrases, d’après les dictionnaires et les gens","Tradui mo ak fraz, dapre diksyonè ak moun"),function(){LV.go("interpres");},"mn-interpres"),
-      row("🕘",T("History","Historique","Istwa"),T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd"),function(){LV.go("history");},"mn-history")]),
+      row("🕘",T("History","Historique","Istwa"),T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd"),function(){LV.go("history");},"mn-history"),
+      /* build 179: Vesta, one step at a time (src/vesta.js) */
+      row("🪨","Vesta",T("One step at a time, for long research days","Une étape à la fois, pour les longues journées de recherche","Yon etap alafwa, pou jounen rechèch ki long"),function(){LV.go("vesta");},"mn-vesta")]),
     /* build 130: the Desk's apps, whole (src/desk.js), named with no emoji beside them (her word); build 137: each with its own coloured mark */
     group("apps",T("Apps","Apps","Aplikasyon"),[
       app("tabula","Tabula",LV.desk.line("tabula"),function(){LV.desk.open("tabula");},"mn-tabula"),
@@ -303,7 +306,7 @@ UI.doorPlate=function(){var c=500,o='<svg viewBox="0 0 1000 1000" xmlns="http://
 UI.render=function(){var r=LV.route(),m=$("main"),g=++UI.gen;UI.closeSheet(true);
   if(r.p.m&&r.p.m!==LV.S.mode&&(r.p.m==="everyday"||r.p.m==="scholarly"||r.p.m==="browse")){LV.S.mode=r.p.m;LV.save();UI.bar();}
   LV.clear(m);document.title="Clavis";
-  var view={home:UI.home,search:UI.results,read:UI.reader,paper:UI.paper,author:UI.author,library:UI.library,history:UI.history,travel:UI.travel,interpres:UI.interpres,mine:UI.mine}[r.path]||UI.home;
+  var view={home:UI.home,search:UI.results,read:UI.reader,paper:UI.paper,author:UI.author,library:UI.library,history:UI.history,travel:UI.travel,interpres:UI.interpres,mine:UI.mine,vesta:UI.vesta}[r.path]||UI.home;
   try{view(m,r.p,g);}catch(e){console.error(e);if(LV.err)LV.err(e,"page "+r.path);m.appendChild(h("div.view",null,UI.oops(e)));}
   if(r.path!=="home")UI.crumbs(m,r);
   LV.emit("rendered",r);};
@@ -318,7 +321,7 @@ UI.back=function(){if((LV.navDepth||0)>0)history.back();else LV.go("home");};
     if(e.key==="["){e.preventDefault();UI.back();}else if(e.key==="]"){e.preventDefault();history.forward();}});})();
 UI.crumbs=function(m,r){var v=m.querySelector(".view");if(!v)return;
   var here={search:T("Results","Résultats","Rezilta"),read:T("Reading","Lecture","Lekti"),paper:T("A paper","Un article","Yon atik"),author:T("An author","Un auteur","Yon otè"),
-    library:T("Your library","Votre bibliothèque","Bibliyotèk ou"),history:T("History","Historique","Istwa"),travel:T("Travel","Voyages","Vwayaj"),interpres:"Interpres",
+    library:T("Your library","Votre bibliothèque","Bibliyotèk ou"),history:T("History","Historique","Istwa"),travel:T("Travel","Voyages","Vwayaj"),interpres:"Interpres",vesta:"Vesta",
     mine:LV.studio&&LV.studio.pageName?LV.studio.pageName(r.p.p):""}[r.path]||"";
   var nav=h("nav.crumbs",{id:"crumbs","aria-label":T("Where you are","Où vous êtes","Kote ou ye")},[
     UI.key(T("‹ Back","‹ Retour","‹ Retounen"),UI.back,"tiny crumb-back",{id:"crumb-back","data-tip":T("Back to where you were","Retour où vous étiez","Retounen kote ou te ye")}),
