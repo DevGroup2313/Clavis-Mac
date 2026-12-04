@@ -117,8 +117,11 @@ const say = (ok, what) => { if (!ok) fails++; console.log((ok ? '  ✓ ' : '  �
     await step('the right-press menu on a field', async () => { const b = await (await p.$('.sticky-note .sn-body')).boundingBox(); await p.mouse.click(b.x + 20, b.y + 10, { button: 'right' }); await p.waitForSelector('#cd-em-menu'); });
     await p.keyboard.press('Escape');
     await p.evaluate(() => { document.querySelectorAll('.sticky-note').forEach(n => n.remove()); try { localStorage.removeItem('clavis_schedae'); } catch (e) {} });
+    /* build 175: where every key does not fit (French and Kreyòl at 1440 px), the bar folds its wide keys, the language list among them,
+       into the Menu (src/ui.js UI.fitBar); for this one step the window is widened so the bar's own list can be opened, then put back */
+    const folded = !(await p.isVisible('#bar-lang-dd')); if (folded) { await p.setViewportSize({ width: 1920, height: 900 }); await p.waitForTimeout(300); }
     await step('a list of Clavis’s own', async () => { await p.click('#bar-lang-dd'); await p.waitForSelector('.dd-menu'); });
-    await p.keyboard.press('Escape');
+    await p.keyboard.press('Escape'); if (folded) { await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(300); }
     await p.screenshot({ path: path.join(OUT, lang + '-last.png') });
 
     /* back to English: every line the layer changed in the shared panels comes back exactly */

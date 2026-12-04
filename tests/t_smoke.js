@@ -295,6 +295,9 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await p.keyboard.press('Escape'); ok(!(await p.$('.tour-card')), 'Esc ends the tour');
   });
 
+  /* build 175: the bar folds its wide keys, the language list among them, into the Menu where they would not fit (French and Kreyòl
+     at this width, src/ui.js UI.fitBar); the list itself stays in the page, so a language is set on it from elsewhere, as a script would */
+  const setLangList = (v) => p.$eval('#bar-lang', (s, v) => { s.value = v; s.dispatchEvent(new Event('change', { bubbles: true })); }, v);
   await step('build 104: the side column, Schedae, the right-press menu, Clavis’s own lists, Fontes', async () => {
     await p.goto(URL0 + '#/home', { waitUntil: 'load' }); await p.waitForSelector('#fab-notes');
     /* the side column, as Carpe Diem measures it: crisp glyphs with nothing round them, the lowest 52 px above the foot */
@@ -355,7 +358,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     ok(await p.$$eval('.dd-menu .dd-opt', os => os.map(o => o.textContent.replace('✓', '').trim()).join('|') === 'English|Français|Kreyòl'), 'the language list opens as Clavis’s own menu');
     await p.click('.dd-menu .dd-opt >> nth=1'); await p.waitForTimeout(400);
     ok(await p.evaluate(() => LV.lang() === 'fr' && document.querySelector('#bar-lang').value === 'fr'), 'choosing in it sets the list and the language');
-    await p.selectOption('#bar-lang', 'en'); await p.waitForTimeout(400);
+    await setLangList('en'); await p.waitForTimeout(400);
     ok(await p.$eval('#bar-lang-dd', e => /English/.test(e.textContent)), 'and the key follows the list when it is set from elsewhere');
     /* Fontes */
     await p.evaluate(() => { try { localStorage.removeItem('fontes_sources'); } catch (e) {} });
@@ -369,15 +372,15 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
   });
 
   await step('French and Kreyòl', async () => {
-    await p.selectOption('#bar-lang', 'fr'); await p.waitForFunction(() => document.documentElement.lang === 'fr');
+    await setLangList('fr'); await p.waitForFunction(() => document.documentElement.lang === 'fr');
     ok(await p.$eval('#bar-library', e => /Bibliothèque/.test(e.textContent)), 'the bar speaks French'); await shot('15-french');
-    await p.selectOption('#bar-lang', 'ht'); await p.waitForFunction(() => document.documentElement.lang === 'ht');
+    await setLangList('ht'); await p.waitForFunction(() => document.documentElement.lang === 'ht');
     ok(await p.$eval('#bar-library', e => /Bibliyotèk/.test(e.textContent)), 'the bar speaks Kreyòl'); await shot('15-kreyol');
     ok(await p.evaluate(() => LV.date(new Date(2026, 10, 21), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) === 'samdi 21 novanm 2026'), 'dates are written in Kreyòl (samdi 21 novanm 2026)');
     await p.goto(URL0 + '#/search?q=lantern&m=everyday&t=all', { waitUntil: 'load' }); await p.waitForSelector('#rlist .res');
     await p.waitForSelector('#panel-ht', { timeout: 15000 }).catch(() => {});
     ok(await p.evaluate(() => { const k = document.getElementById('panel-ht'); return !!k && /kreyòl/i.test(k.textContent); }), 'in Kreyòl the encyclopaedia opens in French and offers the Kreyòl article (Li l an kreyòl)');
-    await p.selectOption('#bar-lang', 'en'); await p.waitForFunction(() => document.documentElement.lang === 'en');
+    await setLangList('en'); await p.waitForFunction(() => document.documentElement.lang === 'en');
   });
 
   await step('the weather, as Google shows it', async () => {

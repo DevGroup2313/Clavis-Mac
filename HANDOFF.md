@@ -1496,3 +1496,7 @@ THE FAMILY'S CONVENTIONS (keep them)
   and Remove; Browse with no tabs and with tabs; no sideways scrolling on a phone; the bar never wider than the window. Updated to the new
   Home: t_browse, t_menu, t_smoke, t_status, t_studio. Before pushing: t_home175 48/0, t_browse 41/0, t_interpres 77/0, t_menu 22/0,
   t_status 54/0, t_studio 99/0; t_smoke 184/1 before the bar fix (the language list, mended above); the full suite runs after the push.
+  AFTER THE PUSH (follow-up, no new build). The full suite: 1,097 checks in 31 files passed, and t_lang passed; nothing failed in the app.
+  Two tests needed mending, not the app: with the bar folding its wide keys, the language list stands in the Menu at 1440 in French, so
+  t_lang widens the window to 1920 while it reads the bar's own list and puts it back after, and t_smoke sets the list's value through
+  the page (setLangList) instead of choosing it with the pointer. Then t_lang all passed and t_smoke 191/0.
