@@ -32,7 +32,11 @@ UI.sheet=function(o){if(openSheet)openSheet.close(true,true);var from=document.a
   sh.addEventListener("keydown",keys);
   function esc(e){if(e.key==="Escape"&&openSheet===api&&!e.defaultPrevented){e.preventDefault();close();}}document.addEventListener("keydown",esc);
   function close(silent,nav){if(!sh.parentNode)return;document.removeEventListener("keydown",esc);sh.remove();veil.remove();openSheet=null;if(o.onClose&&!nav)o.onClose();if(!silent&&from&&from.focus)try{from.focus({preventScroll:true});}catch(e){}}
-  var api={el:sh,body:body,close:close};openSheet=api;setTimeout(function(){var f=sh.querySelector(o.focus||"input,select,.sb button,.sb a");(f||head.querySelector("button")).focus({preventScroll:true});},30);return api;};
+  var api={el:sh,body:body,close:close};openSheet=api;setTimeout(function(){var f=sh.querySelector(o.focus||"input,select,.sb button,.sb a");
+    /* build 180: a sheet's focus never starts on a seal (About's first key, where it drew a ring and its name; her words, 4 December 2026:
+       "Remove the circle around Clavis' logo"). The sheet itself takes it, as a dialog may, and Tab goes on from there. */
+    if(f&&f.classList&&f.classList.contains("seal3d")){sh.setAttribute("tabindex","-1");f=sh;}
+    (f||head.querySelector("button")).focus({preventScroll:true});},30);return api;};
 UI.closeSheet=function(nav){if(openSheet)openSheet.close(!!nav,!!nav);};
 
 /* ---------- the bar ----------
@@ -47,7 +51,7 @@ UI.fold=function(shut,quiet){document.documentElement.setAttribute("data-topbar"
   var tip=shut?T("Bring the top bar back","Rouvrir la barre","Montre bouton anlè yo"):T("Fold the top bar away","Replier la barre","Sere bouton anlè yo");
   f.textContent=shut?"\u2039":"\u203a";f.title=tip;f.setAttribute("aria-label",tip);f.setAttribute("aria-expanded",shut?"false":"true");};
 UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip");if(sk)sk.textContent=T("Skip to the page","Aller au contenu","Ale nan paj la");
-  var brand=h("a.brand",{href:"#/home","aria-label":T("Clavis, home","Clavis, accueil")},h("span",null,[h("b",{text:"Clavis"}),h("small",{text:LV.latinDate(new Date())+" \u00b7 v"+LV.VERSION})]));
+  var brand=h("a.brand",{href:"#/home","aria-label":T("Clavis, home","Clavis, accueil")},h("span",null,[h("b",{text:"Clavis"}),LV.liveDate(h("small"),function(){return LV.latinDate()+" \u00b7 v"+LV.VERSION;})]));
   /* build 124: the Online key opens Status (src/status.js), as Ingenium's Status key does: the connection, the sign-in, the seal */
   var net=h("button.net",{id:"net",type:"button","data-on":LV.online()?"1":"0","aria-haspopup":"dialog","data-tip":T("Status: the connection, the sign-in and the seal","Statut : la connexion, la connexion au compte et le sceau","Estati: koneksyon an, koneksyon kont lan ak sele a"),
     on:{click:function(){if(LV.status)LV.status.open();}}},h("span",{text:LV.online()?T("Online","En ligne"):T("Offline","Hors ligne")}));
@@ -160,7 +164,7 @@ UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
       row("ℹ️",T("About Clavis","À propos de Clavis","Apropo Clavis"),T("Who made it, and its build","Qui l’a fait, et sa version","Ki moun ki fè l, ak vèsyon li"),function(){UI.about();},"mn-about")])]);
   if(LV.studio&&LV.studio.side)LV.studio.side(list,go);
   /* the day, in the Latin capitals the bar and the family's cards carry (XXVIII · NOVEMBRIS · MMXXVI), under the Menu's title */
-  list.insertBefore(h("div.mn-motto",{"aria-hidden":"true",text:"Clavis · "+LV.latinDate()}),list.firstChild);
+  list.insertBefore(LV.liveDate(h("div.mn-motto",{"aria-hidden":"true"}),function(){return "Clavis · "+LV.latinDate();}),list.firstChild);
   var n=0;[].forEach.call(list.querySelectorAll(".mn-lang,.key.mn-row,.key.mn-app,.mn-h"),function(e){e.style.setProperty("--i",String(n++));});
   var s=UI.sheet({title:T("Menu","Menu","Meni"),body:list});if(s&&s.el)s.el.classList.add("mn-sheet");};
 /* the language: English, Français or Kreyòl, the same choice in the bar, the menu and Display */

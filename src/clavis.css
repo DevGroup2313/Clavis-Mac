@@ -505,6 +505,7 @@ html[data-dress="night"] select.field,html[data-dress="night"] .filters select,h
 @keyframes fade{from{opacity:0}}
 .sheet{position:fixed;z-index:160;top:.75rem;right:.75rem;bottom:.75rem;width:min(520px,calc(100vw - 1.5rem));display:flex;flex-direction:column;
   background:linear-gradient(180deg,var(--paper),var(--paper-2));border-radius:var(--r-xl);box-shadow:var(--sheet);animation:sheetIn calc(.32s * var(--dur)) var(--spring)}
+.sheet[tabindex="-1"]:focus{outline:none}  /* build 180: a sheet that holds its own focus (About, see UI.sheet) draws nothing round itself */
 .sheet.center{top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);max-height:calc(100vh - 2rem);width:min(640px,calc(100vw - 1.5rem));animation:popIn calc(.3s * var(--dur)) var(--spring)}
 @keyframes sheetIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 @keyframes popIn{from{opacity:0;transform:translate(-50%,-46%) scale(.98)}}
@@ -616,7 +617,10 @@ html[data-dress="night"] .tour-ring{box-shadow:0 0 0 3px var(--gold),0 0 0 9999p
 .seal3d{-webkit-appearance:none;appearance:none;border:0;padding:0;margin:0;background:none;font:inherit;color:inherit;
   position:relative;display:block;flex:none;perspective:900px;--rx:0deg;--ry:0deg;cursor:pointer;border-radius:50%;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;scale:1;transition:scale .42s cubic-bezier(.34,1.45,.64,1)}
-.seal3d:focus-visible{outline:2.5px solid var(--focus);outline-offset:4px}
+/* build 180, her words (4 December 2026): "Remove the circle around Clavis' logo". No ring round the seal, ever: the keyboard's focus
+   lifts it as the pointer does (the slight rise and the glow behind it), and a sheet never starts its focus on it (src/ui.js, UI.sheet) */
+.seal3d:focus-visible{outline:none;scale:1.045}
+.seal3d:focus-visible .s3-glow{opacity:.5}
 .seal3d.s3-hover{scale:1.045}
 .seal3d.s3-down{scale:.93;transition-duration:.09s}
 /* build 155: the knock lives on the seal's own layer (.s3-fx, at the end of this file), never on the seal itself (see there) */

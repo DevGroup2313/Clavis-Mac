@@ -52,6 +52,23 @@ jobs:
           unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/gradle-8.7/bin" >> "$GITHUB_PATH"
 
+      - name: The signing key (never among this repository's files)
+        # Build 180: the key was among this repository's files, where anyone could read it, so it has been taken out of them,
+        # as Ingenium's and the Forge's were. The app is still signed with it, the key the app on the tablet already has, so
+        # each build installs over the last and the library stays: it is read from this repository's history (the last
+        # commit that kept it), checked against its fingerprint, held in a folder of this build's own outside the project,
+        # and forgotten after the build. See "Fire tablet project/SIGNING.txt".
+        run: |
+          OLD=995bdfcaa9c35cc953b0594378a3e3c413c440a5
+          S="$RUNNER_TEMP/@@FILE@@-signing"; mkdir -p -m 700 "$S"
+          git fetch --no-tags --depth 1 origin "$OLD" > /dev/null 2>&1 \
+            || { echo "::error::The signing key could not be read from the repository's history."; exit 1; }
+          git show "$OLD:@@PREFIX@@Fire tablet project/app/app.keystore" > "$S/app.keystore"
+          echo "e44f01eecc05257b18f15321e4278e1332813a84e250cd33dc6a59e584afb8e6  $S/app.keystore" | sha256sum -c --quiet - \
+            || { echo "::error::The key read from the history is not @@NAME@@'s."; rm -rf "$S"; exit 1; }
+          { echo "CLAVIS_KEYSTORE=$S/app.keystore"; echo "CLAVIS_KEY_PASS=clavisapp"; echo "CLAVIS_KEY_ALIAS=clavis"; } >> "$GITHUB_ENV"
+          echo "::warning::Signed with @@NAME@@'s key, the one the app on the tablet already has, so it installs over it as an update. That key was among this repository's files until build 180 and stays in its history: SIGNING.txt says how to move @@NAME@@ to a key nobody else has."
+
       - name: Build the APK
         run: |
           cd "$PROJ"
@@ -60,7 +77,17 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/@@FILE@@.apk"
           ls -la "$GITHUB_WORKSPACE/@@FILE@@.apk"
           unzip -l "$GITHUB_WORKSPACE/@@FILE@@.apk" | grep -q 'assets/@@FILE@@.html' || { echo "::error::the app's page is missing from the APK"; exit 1; }
-          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs "$GITHUB_WORKSPACE/@@FILE@@.apk" | head -n 3
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs "$GITHUB_WORKSPACE/@@FILE@@.apk" | tee "$RUNNER_TEMP/certs.txt" | head -n 3
+          # build 180: an app signed with any other key would not install over @@NAME@@ on the tablet, so it is never published
+          grep -q 'SHA-256 digest: f0ee6ff5db417862b6b588bcb6e8f32e4413012c5eb529ee5e8cf63d11fe4957' "$RUNNER_TEMP/certs.txt" \
+            || { echo "::error::The APK is not signed with @@NAME@@'s key, so it would not install over the app on the tablet."; exit 1; }
+
+      - name: Forget the signing key (nothing after this step can read it)
+        if: always()
+        run: |
+          rm -rf "$RUNNER_TEMP/@@FILE@@-signing"
+          { echo "CLAVIS_KEYSTORE="; echo "CLAVIS_KEY_PASS="; echo "CLAVIS_KEY_ALIAS="; } >> "$GITHUB_ENV"
+          echo "The signing key is gone from this runner."
 
       - name: If the build failed, show why
         if: failure()

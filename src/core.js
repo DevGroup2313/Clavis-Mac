@@ -30,6 +30,19 @@ LV.loc=function(){var l=LV.lang();return l==="fr"?"fr-FR":l==="ht"?"fr-HT":"en-G
 LV.roman=function(n){var r="",t=[[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];t.forEach(function(x){while(n>=x[0]){r+=x[1];n-=x[0];}});return r;};
 LV.latinDate=function(d){d=d||new Date();var M=["IANVARII","FEBRVARII","MARTII","APRILIS","MAII","IVNII","IVLII","AVGVSTI","SEPTEMBRIS","OCTOBRIS","NOVEMBRIS","DECEMBRIS"];
   return LV.roman(d.getDate())+" \u00b7 "+M[d.getMonth()]+" \u00b7 "+LV.roman(d.getFullYear());};
+/* build 180: a date that is always the day's (her words, 4 December 2026: "Please make the date live so that it always shows the
+   day's date"). Each element given here shows the day in Latin (or the text its own fn makes from it), set again a moment after
+   local midnight and whenever the app comes back into view, for as long as the element is on the page; one timer for them all,
+   firing once a day, so nothing wakes in between */
+(function(){var live=[],timer=0;
+  function refresh(){live=live.filter(function(x){return x.el.isConnected;});
+    live.forEach(function(x){var t=x.fn();if(x.el.textContent!==t)x.el.textContent=t;});arm();}
+  function arm(){clearTimeout(timer);timer=0;if(!live.length)return;
+    var n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,2);timer=setTimeout(refresh,Math.max(1000,m-n));}
+  document.addEventListener("visibilitychange",function(){if(!document.hidden&&live.length)refresh();});
+  LV.liveDate=function(el,fn){fn=fn||function(){return LV.latinDate();};el.textContent=fn();
+    live=live.filter(function(x){return x.el!==el;});live.push({el:el,fn:fn});if(!timer)arm();return el;};
+  LV.liveDate.refresh=refresh;LV.liveDate.size=function(){return live.length;};})();
 LV.num=function(n){try{return Number(n).toLocaleString(LV.loc());}catch(e){return String(n);}};
 /* a counted word: English and French take a plural; Kreyòl does not (1 rezilta, 5 rezilta) */
 LV.plural=function(n,en1,enN,fr1,frN){var l=LV.lang();

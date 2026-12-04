@@ -294,11 +294,16 @@ and Australian word list.  It is under the following copyright:
   SUCH DAMAGE.
 --------------------------------------------------------------------------
 
-3. citeproc-js 2.4.63, by Frank Bennett and contributors (Clavis's
-   citations), unmodified, under either the Common Public Attribution
-   License, version 1 or later, or the GNU Affero General Public License,
-   version 3 or later. The full texts of both are at
-   https://opensource.org/licenses/ and https://www.gnu.org/licenses/.
+3. citeproc-js, by Frank Bennett and contributors (Clavis's citations):
+   the file citeproc_commonjs.js of the package citeproc, version 2.4.63,
+   as published at https://www.npmjs.com/package/citeproc (inside it, the
+   citation processor gives its own version as 1.4.61). Its code is
+   unchanged: vendor/citeproc.js adds four lines before it and one after
+   it, only so that it loads in a page. It is offered under either the
+   Common Public Attribution License, version 1 or later, or the GNU
+   Affero General Public License, version 3 or later. The full texts of
+   both are at https://opensource.org/licenses/ and
+   https://www.gnu.org/licenses/.
 --------------------------------------------------------------------------
 	Copyright (c) 2009-2019 Frank Bennett
 

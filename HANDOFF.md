@@ -1235,10 +1235,12 @@ STATE
     and PC now opens a private tab (its store must not persist, an ordinary tab's must) and, on the Mac, calls Google Analytics from a
     page (it must be kept off).
 - The website's copy (Offline-project-forest/clavis) is written by tools/make_apps.py at every build.
-- Open questions for me: the three Clavis repositories are now private (since 26 November), but the Android signing key kept in
-  them (the family's recipe) was readable while they were public: swap in a fresh key (platforms/android/app.keystore, alias
-  clavis) before I rely on the tablet app, when I say so (the tablet app must then be uninstalled once, its library exported first,
-  because Android refuses an update signed with another key).
+- The Android signing key (build 180): no longer among the files of Clavis-Mac or Clavis-IOS-Android (the three repositories are
+  public). The owner holds a copy. GitHub's tablet build reads it from Clavis-IOS-Android's history (commit 995bdfc), checks it,
+  signs, checks the app's certificate, and forgets it ("Fire tablet project/SIGNING.txt"). The file stays in the history, so anyone can
+  still find it. A key nobody else has is possible without uninstalling: a new key with a signing lineage in which the old key vouches
+  for the new one (APK Signature Scheme v3, as Ingenium and The Forge have), so the tablet app updates in place. It needs one secret
+  that only she can add, so it waits for her word.
   The four old Lucerna releases on Offline-project-forest can be deleted if I say so.
 - Next: my parents' corrections (above); then Stage 5 (devices, polish, a link from the website's hall).
 
@@ -1271,13 +1273,17 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_terms178.js http://127.0.0.1:8151/clavis.html OUT_DIR (the terms asked once, In short and the way back, Decline,
     I agree kept, and About's three to read again: the terms, the privacy notice and the licence)
   node tests/t_vesta179.js http://127.0.0.1:8151/clavis.html (Vesta: the stones, the four parts, calm mode, the Inbox switch, the reading aids)
+  node tests/t_date180.js http://127.0.0.1:8151/clavis.html OUT_DIR (the date always the day's, past midnight and back from away; the
+    citeproc notice; no signing key among the files)
+  node tests/t_seal180.js http://127.0.0.1:8151/clavis.html OUT_DIR (no ring round the logo: About opens with nothing chosen, the
+    keyboard lifts the logo)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
   Every test that opens Clavis agrees to the terms first through tests/mock.js (install, or agreed(ctx) alone), as one who agreed
   before; t_terms178 alone meets the sheet, with install(ctx, { terms: false }).
 - python3 -I tools/make_notices.py -> THIRD_PARTY_NOTICES.txt; node tools/terms_txt.js -> TERMS.txt and PRIVACY.txt (the words
   of src/terms.js, in English). tools/make_apps.py runs both and puts LICENCE.txt, TERMS.txt, PRIVACY.txt and
   THIRD_PARTY_NOTICES.txt in every app; it stops if LICENCE.txt differs from Ingenium's source/licence/LICENCE_clavis.txt.
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 179.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 180.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
@@ -1723,3 +1729,38 @@ THE FAMILY'S CONVENTIONS (keep them)
   started to miss even alone: the test read the last search's block, which stands until the new address is drawn on the next turn. It
   now marks the old block before it asks and waits for the new one; the app was right all along (Paper lantern, Magic lantern,
   Diogenes, Lighthouse).
+- Build 180 (4 December): the date always the day's; citeproc-js named as Clavis carries it; the signing key out of the files; no ring
+  round the logo. (Build 179 was taken by another session's Vesta while this one was being made, so this is 180, made on top of 179.)
+  THE DATE. Her words: "Please make the date live so that it always shows the day's date." About showed a fixed day under Clavis's name
+  (XIX · NOVEMBRIS · MMXXVI). LV.liveDate (src/core.js) gives an element the day in the family's Latin form (LV.latinDate) and keeps it
+  so: one timer for every live date, set for two seconds after the next midnight, and the dates set again whenever the page comes back
+  into view (a closed lid, a hidden window), since a sleeping machine's timers stop. Elements that have left the page are let go at the
+  next turn. About, the top bar's line (with the version), the Menu's motto and the browser's Home (both heads) use it.
+  src/seal_options.js's plate() still names the day Clavis was begun, but nothing calls it.
+  THE NOTICES. Section 3 of THIRD_PARTY_NOTICES.txt (tools/make_notices.py) now names the file and the package exactly: the file
+  citeproc_commonjs.js of the package citeproc 2.4.63 (npm), whose processor gives its own version as 1.4.61 (PROCESSOR_VERSION inside
+  vendor/citeproc.js); its code unchanged, with the wrapper's four lines before and one after; CPAL version 1 or later, or AGPL version 3
+  or later.
+  THE SIGNING KEY. Her words: "Please send me the Android signing keys here in this chat remove them from GitHub." She was sent every key
+  the session could read, in a private package (never in a repository). platforms/android/app.keystore is gone from Clavis-Mac, and
+  tools/make_apps.py no longer copies a key into the tablet project; it deletes one left there and writes "Fire tablet project/SIGNING.txt".
+  The tablet project's build.gradle reads the key from the environment only (CLAVIS_KEYSTORE, CLAVIS_KEY_PASS, CLAVIS_KEY_ALIAS), and
+  without them Android's debug key signs (that app does not install over hers). The workflow (platforms/workflows/apk.yml) reads the key
+  from Clavis-IOS-Android's history (commit 995bdfcaa9c35cc953b0594378a3e3c413c440a5), checks its SHA-256 (e44f01ee…), keeps it in a
+  folder of the build's own outside the project, signs, checks the APK's certificate (SHA-256 f0ee6ff5…, the one the tablet knows), and
+  forgets it in a step that always runs. The key stays in the repositories' history (no history is rewritten: force pushing is not
+  allowed), and branches other than this one still hold the file itself, untouched until she says. A correction of an earlier note: changing the key would not need the tablet app removed if the
+  new key comes with a signing lineage (see Open questions above).
+  NO RING ROUND THE LOGO. Her words, with a picture of About: "Remove the circle around Clavis' logo." The ring was the keyboard's focus
+  outline (.seal3d:focus-visible, the --focus colour, mauve by Day), drawn because About gave its first key the focus as it opened and that
+  key was the logo; the logo's name rose in a tip for the same reason. Now no seal draws an outline: the keyboard's focus lifts it as the
+  pointer does (scale 1.045 and the glow behind it at half strength), and UI.sheet starts the focus on the sheet itself (tabindex -1, no
+  outline) whenever its first key would be a seal, so About opens with nothing chosen. Tab goes on into the sheet and Shift+Tab to its last
+  key, as before. The door's own keys already lifted instead of wearing a ring (.door157 .door148 .dl:focus-visible).
+  TESTS. New tests/t_date180.js (20 checks, Playwright's clock: midnight passed with About open, the Menu and the browser's Home, a return
+  two days later, one timer, closed sheets let go; the notices; no key among the files, the workflow's two fingerprints) and
+  tests/t_seal180.js (27 checks, by Day and by Night: About opens with the sheet holding the focus, no outline, no tip; Tab reaches the
+  logo, which rises with its glow and no outline or shadow ring; Enter plays it; Shift+Tab stays inside; Escape closes; every seal on the
+  page without an outline). THE SUITE on build 180 before the ring was removed (page 1d27bbca5e, 37 files four at a time): 1,379 checks
+  passed and t_lang passed, 0 failures. On the final page (fa57c8fd96): t_seal180 27/0, t_seal153 24/0, t_terms178 53/0, t_date180 20/0,
+  t_door176 37/0, t_home175 48/0, t_menu 22/0, t_smoke 188/0. What's new has build 180 in three languages.

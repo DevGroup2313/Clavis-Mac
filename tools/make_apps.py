@@ -243,7 +243,12 @@ def build():
     write(os.path.join(apk, "gradle.properties"), tpl("android/gradle.properties", tok), written)
     write(os.path.join(apk, "gradle", "wrapper", "gradle-wrapper.properties"), tpl("android/gradle-wrapper.properties", tok), written)
     write(os.path.join(apk, "app", "build.gradle"), tpl("android/app.build.gradle", tok), written)
-    copy(os.path.join(T, "android", "app.keystore"), os.path.join(apk, "app", "app.keystore"), written)
+    # build 180: the signing key is never among the project's files (GitHub's build reads it from the repository's history,
+    # .github/workflows/@@FILE@@-apk.yml); a copy left by an older run is taken away, and SIGNING.txt says how it is signed
+    stale = os.path.join(apk, "app", "app.keystore")
+    if os.path.exists(stale):
+        os.remove(stale)
+    write(os.path.join(apk, "SIGNING.txt"), fill(SIGNING_TXT, tok), written)
     main = os.path.join(apk, "app", "src", "main")
     write(os.path.join(main, "AndroidManifest.xml"), tpl("android/AndroidManifest.xml", tok), written)
     write(os.path.join(main, "java", *tok["ANDROID_ID"].split("."), "MainActivity.java"), tpl("android/MainActivity.java", tok), written)
@@ -352,8 +357,42 @@ appuyez sur Installer. Pour désinstaller : maintenez le sceau appuyé, puis Dé
 
 HOW IT IS MADE. A web view holds the page the app carries (app/src/main/assets/@@FILE@@.html), served from the app at
 https://appassets.androidplatform.net, so the library persists on the tablet. GitHub builds it with Gradle 8.7
-(.github/workflows/@@FILE@@-apk.yml). The app is signed with app/app.keystore, the same key every time, so updates
-install over each other.
+(.github/workflows/@@FILE@@-apk.yml). The app is signed with the same key every time, so updates install over each
+other; the key is never among this project's files (SIGNING.txt says where it comes from).
+"""
+
+SIGNING_TXT = """@@NAME_UPPER@@  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved.
+See LICENCE.txt.
+
+The signing key
+===============
+
+Android installs an update over an existing app only when the update is
+signed by the same key, or by a new key that the old key has vouched for.
+
+@@NAME@@'s key was kept among this public repository's files, where anyone
+could read it, so it was taken out of them in build 180 (4 December 2026).
+The owner holds a copy. It stays in the repository's history, so it must be
+treated as known to others.
+
+How the app is signed now
+-------------------------
+
+GitHub's build reads the same key from the repository's history (the last
+commit that kept it), checks it against its fingerprint, holds it in a
+folder of its own outside the project for that build alone, and forgets it
+after. So each new build still installs over @@NAME@@ on the tablet, and the
+library stays. A build signed with any other key is never published.
+
+A key nobody else has
+---------------------
+
+The way to a key nobody else has is the one Ingenium and The Forge took: a
+new key, kept out of the repository, which the old key vouches for (a
+signing lineage). The tablet then updates @@NAME@@ as usual, nothing is
+removed, and from then on an app signed with the old key alone no longer
+installs over it. It needs one secret added to this repository on
+github.com, which only the owner can do.
 """
 
 IOS_README = """@@NAME_UPPER@@  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED.

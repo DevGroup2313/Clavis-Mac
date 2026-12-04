@@ -154,7 +154,7 @@ function draw(){if(!X.isNew||!X.isNew())return;
   var y=view.scrollTop;LV.clear(view);var wrap=h("div.nt-wrap");view.appendChild(wrap);
   var home=!!(X.isHome&&X.isHome());view.classList.toggle("is-home",home);view.setAttribute("aria-label",home?W("homeTitle"):W("start"));if(home){drawHome(wrap,y);return;}
   var cust=h("button.nt-link.nt-custom",{type:"button",text:W("custom")});cust.addEventListener("click",function(){customise(cust);});
-  wrap.appendChild(h("div.nt-head",null,[UI.seal?h("span.nt-seal",null,UI.seal("seal-mini")):null,h("div.nt-day",{text:LV.latinDate(new Date())}),h("span.nt-fill"),cust]));
+  wrap.appendChild(h("div.nt-head",null,[UI.seal?h("span.nt-seal",null,UI.seal("seal-mini")):null,LV.liveDate(h("div.nt-day")),h("span.nt-fill"),cust]));
   var favs=X.favs.list();
   if(shows("fav")){var ed=favs.length?h("button.nt-link",{type:"button",text:editing?W("done"):W("edit"),on:{click:function(){editing=!editing;draw();}}}):null;
     var fs=section("fav",W("favs"),ed),fg=h("div.nt-grid.big");fs.appendChild(fg);wrap.appendChild(fs);
@@ -262,7 +262,7 @@ function way(ico,title,go,id){var c=h("div.nh-way",{role:"button",tabindex:"0",i
 function drawHome(wrap,y,box,here){box=box||view;
   var hall=h("div.nh-hall");wrap.appendChild(hall);
   hall.appendChild(h("div.nh-hero",null,[UI.seal?h("span.nh-seal.nh-seal-hero",null,UI.seal("seal-mini")):null,
-    h("div.nt-day",{text:LV.latinDate(new Date())}),h("h1.nh-title",{text:greet()}),
+    LV.liveDate(h("div.nt-day")),h("h1.nh-title",{text:greet()}),
     h("p.nh-sub",{text:T("Type an address or words in the bar above, or begin here.","Tapez une adresse ou des mots dans la barre ci‑dessus, ou commencez ici.","Tape yon adrès oswa kèk mo nan ba anwo a, oswa kòmanse isit la.")})]));
   /* (drawn over the page, where there are no tabs, there is no new tab to open: three ways) */
   var back=function(){if(here){if(X.homeShut)X.homeShut(true);}else X.show(0);};

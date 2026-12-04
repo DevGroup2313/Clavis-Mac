@@ -16564,6 +16564,15 @@
 "ht": "Peyi a fikse emisfè a, epi emisfè a regle sezon Oto a."
 },
 {
+"en": "The date in About, on the top bar, in the Menu and on the browser’s Home is always the day’s, even when Clavis stays open past midnight. The list of the work of others names citeproc-js exactly as Clavis carries it: the package 2.4.63, whose processor gives its version as 1.4.61. For the Fire tablet, Clavis’s signing key is no longer among its repository’s files. No ring is drawn round Clavis’s logo any more: reached with the keyboard, it rises a little, as it does under the pointer, and About no longer opens with it chosen.",
+"fr": "La date dans À propos, sur la barre du haut, dans le Menu et sur l’accueil du navigateur est toujours celle du jour, même quand Clavis reste ouvert après minuit. La liste du travail d’autrui nomme citeproc-js exactement tel que Clavis le porte : le paquet 2.4.63, dont le processeur indique la version 1.4.61. Pour la tablette Fire, la clé de signature de Clavis ne figure plus parmi les fichiers de son dépôt. Plus aucun anneau n’entoure le logo de Clavis : atteint au clavier, il se soulève un peu, comme sous le pointeur, et À propos ne s’ouvre plus avec lui choisi.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Dat ki nan Apropo, sou ba anlè a, nan Meni an ak sou paj Akèy navigatè a toujou dat jou a, menm lè Clavis rete louvri apre minwi. Lis travay lòt moun yo nonmen citeproc-js egzakteman jan Clavis pote l: pakè 2.4.63 la, ki gen yon pwosesè ki bay vèsyon li kòm 1.4.61. Pou tablèt Fire la, kle siyati Clavis la pa nan fichye depo li a ankò. Pa gen okenn sèk ankò toutotou logo Clavis la: lè klavye a rive sou li, li leve yon ti kras, menm jan li fè anba flèch sourit la, epi Apropo pa louvri ak li chwazi ankò."
+},
+{
 "en": "The date is written in Latin in the family's one spelling, with V for U, as in all the family's apps: II · DECEMBRIS · MMXXVI, and IANVARII, IVNII, IVLII and AVGVSTI.",
 "fr": "La date est écrite en latin dans l’orthographe unique de la famille, avec V pour U, comme dans toutes les applications de la famille : II · DECEMBRIS · MMXXVI, et IANVARII, IVNII, IVLII et AVGVSTI.",
 "where": [

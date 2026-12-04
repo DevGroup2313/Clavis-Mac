@@ -16,18 +16,25 @@ android {
     }
     signingConfigs {
         app {
-            // the same key every time, so each new build installs over the last one
-            storeFile file('app.keystore')
-            storePassword 'clavisapp'
-            keyAlias 'clavis'
-            keyPassword 'clavisapp'
+            // the same key every time, so each new build installs over the last one. Build 180: the key is never among the
+            // project's files. GitHub's build reads it into a folder of its own for that build alone and names it here, with
+            // its password, through the environment (CLAVIS_KEYSTORE, CLAVIS_KEY_PASS; see SIGNING.txt). Without them, as on
+            // a computer, Android's own debug key signs, and that app does not install over Clavis on the tablet.
+            def ks = System.getenv('CLAVIS_KEYSTORE'), pw = System.getenv('CLAVIS_KEY_PASS')
+            def kf = ks ? new File(ks) : null
+            if (kf && pw && kf.exists()) {
+                storeFile kf
+                storePassword pw
+                keyAlias (System.getenv('CLAVIS_KEY_ALIAS') ?: 'clavis')
+                keyPassword pw
+            }
         }
     }
     buildTypes {
-        debug { signingConfig signingConfigs.app }
+        debug { signingConfig signingConfigs.app.storeFile ? signingConfigs.app : signingConfigs.debug }
         release {
             minifyEnabled false
-            signingConfig signingConfigs.app
+            signingConfig signingConfigs.app.storeFile ? signingConfigs.app : signingConfigs.debug
         }
     }
     compileOptions {
