@@ -3836,6 +3836,14 @@ def tabs_test(window, api, folder):
         ok(wait("!!(window.LV&&LV.tabs&&LV.tabs.able())", True, 60) is True, "the page has native tabs")
         js("var d=document.getElementById('door-open');if(d)d.click();0")  # the welcome door, as she would pass it
         time.sleep(2.0)
+        # build 178: Clavis's terms are asked once, after the door, and nothing behind them answers until they are; agreed as she
+        # would agree them (the switch, then I agree), so that the pages below are seen as hers will be
+        wait("!!document.getElementById('cvt-veil')||!!(window.LV&&LV.terms&&LV.terms.agreed())", True, 15)
+        js("var t=document.getElementById('cvt-tick');if(t&&!t.checked)t.click();0")
+        time.sleep(0.4)
+        js("var y=document.getElementById('cvt-yes');if(y&&!y.disabled)y.click();0")
+        ok(wait("!document.getElementById('cvt-veil')&&!!(LV.terms&&LV.terms.agreed())", True, 10) is True,
+           "build 178: Clavis's terms, asked after the door, are agreed as she would agree them, and the sheet is gone")
         ok(js("!!document.getElementById('tabstrip')") is True, "the tab strip is drawn above the bar")
         js("LV.tabs.open('https://example.com/',{offer:true});0")
         t = wait("(LV.tabs.list()[0]||{}).title||''", "Example Domain", 40)

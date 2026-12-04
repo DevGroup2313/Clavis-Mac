@@ -1644,3 +1644,8 @@ THE FAMILY'S CONVENTIONS (keep them)
   (42/0), t_smoke (188/0) and t_interpres (77/0) ran again on the final page, served and checked by its SHA-256; two of Interpres's
   checks had missed while four tests ran at once and pass alone. The Python tests t_icons150, t_icons153, t_icons155 and t_tabs_host
   pass, and every PyInstaller spec, the generated ones included, still compiles.
+  AFTER THE PUSH. The Mac and Windows builds stopped at their own tab test (33 of 40 on Windows): a fresh copy asks for the terms after
+  the welcome door, and the sheet, as it should, sets the page's view aside, so the test found no live page in the hole. The test
+  (platforms/desktop/app.py, tabs_test) now agrees to the terms as she would, the switch and then I agree, right after passing the door,
+  and checks that the sheet is gone (one check more). Its steps were run first in a browser on the built page: the sheet stood, was
+  agreed, and left nothing set aside.
