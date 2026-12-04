@@ -126,7 +126,8 @@ SP.clepPill=function(){var fab=$("fab-clock");if(!fab)return;
     fab.appendChild(h("span.horo-ring",{"aria-hidden":"true",html:'<svg width="30" height="30" viewBox="0 0 46 46"><circle class="track" cx="23" cy="23" r="20" fill="none" stroke-width="3"></circle><circle class="prog" cx="23" cy="23" r="20" fill="none" stroke-width="3" stroke-linecap="round" transform="rotate(-90 23 23)" stroke-dasharray="125.66" stroke-dashoffset="'+(125.66*(1-pomo.remaining/total)).toFixed(2)+'"></circle></svg>'}));
     fab.appendChild(h("span.horo-num",{"aria-hidden":"true",text:fmt(pomo.remaining)}));}
   else if(mode==="dot")fab.appendChild(h("span.horo-dot",{"aria-hidden":"true"}));
-  if(LV.sky&&LV.sky.tick)LV.sky.tick();};   /* build 177: the live time on the top bar carries the water's minutes */
+  if(LV.sky&&LV.sky.tick)LV.sky.tick();   /* build 177: the live time on the top bar carries the water's minutes */
+  if(LV.presence&&LV.presence.clepTick)LV.presence.clepTick();};   /* build 181: and so does the status bar in the Status panel */
 /* build 177: the minutes left, for the live time on the top bar, as Ingenium's clock carries them (" · 12 min left", " · break, 4 min");
    short, for a narrow window ("12 min") */
 SP.timerText=function(short){if(!pomo.running)return "";if(LV.vesta&&!LV.vesta.on("time"))return "";   /* build 179: Vesta's Time you can see, switched off */var m=Math.max(1,Math.ceil(pomo.remaining/60));if(short)return m+" min";
@@ -141,8 +142,11 @@ function advance(auto){chime();
   if(!(cfg().autostart&&auto))stop();
   render();SP.clepPill();}
 function tick(){custodiaTick();pomo.remaining=Math.max(0,Math.ceil((pomo.endsAt-Date.now())/1000));if(pomo.remaining<=0){advance(true);return;}render();SP.clepPill();}
-function start(){if(pomo.running)return;pomo.running=true;cw.fresh=true;pomo.endsAt=Date.now()+pomo.remaining*1000;if(pomo.timer)clearInterval(pomo.timer);pomo.timer=setInterval(tick,1000);render();SP.clepPill();}
-function stop(){pomo.running=false;if(pomo.timer){clearInterval(pomo.timer);pomo.timer=null;}render();SP.clepPill();}
+/* build 181: a focus sprint marks In a session while the water runs, and gives the status back when it stops (src/presence.js, as Ingenium's
+   pomoPresenceEnter and pomoPresenceLeave) */
+function start(){if(pomo.running)return;pomo.running=true;cw.fresh=true;pomo.endsAt=Date.now()+pomo.remaining*1000;if(pomo.timer)clearInterval(pomo.timer);pomo.timer=setInterval(tick,1000);
+  try{if(LV.presence)LV.presence.clepStarted(pomo.phase);}catch(e){}render();SP.clepPill();}
+function stop(){var was=pomo.running;pomo.running=false;if(pomo.timer){clearInterval(pomo.timer);pomo.timer=null;}try{if(was&&LV.presence)LV.presence.clepStopped();}catch(e){}render();SP.clepPill();}
 function toggleRun(){if(pomo.running)stop();else start();}
 function reset(){stop();pomo.phase="focus";pomo.done=0;custodiaReset();pomo.remaining=phaseLen("focus");render();SP.clepPill();}
 function skip(){
@@ -153,7 +157,10 @@ SP.clepRunning=function(){return pomo.running;};
 SP.clepReset=reset;
 /* build 179: the Clepsydra as Vesta's timer (the family's support module asks a timer for its state, a start, a pause, a stop and its card) */
 SP.clep={state:function(){return {running:pomo.running,phase:pomo.phase==="focus"?"focus":"break",remaining:pomo.remaining,total:phaseLen(pomo.phase),focusLen:cfg().focusLen};},
-  start:function(n){n=clamp(n,1,90,cfg().focusLen);if(n!==cfg().focusLen)LV.set("clepFocus",n);reset();start();},toggle:toggleRun,stop:reset,open:function(){SP.clockSheet();}};
+  start:function(n){n=clamp(n,1,90,cfg().focusLen);if(n!==cfg().focusLen)LV.set("clepFocus",n);reset();start();},toggle:toggleRun,stop:reset,open:function(){SP.clockSheet();},
+  /* build 181: the status steers the water (Ingenium's pomoSyncToPresence): a phase to run, or none to still it where it stands */
+  pause:function(){stop();},sync:function(target){if(!target){if(pomo.running)stop();return;}if(pomo.phase!==target){pomo.phase=target;pomo.remaining=phaseLen(target);pomo.endsAt=Date.now()+pomo.remaining*1000;}start();render();SP.clepPill();},
+  guardReset:function(){custodiaReset();}};
 SP.clepTodayText=function(){return todayText();};
 /* build 177: a length changed anywhere (the card, or a page of settings) reaches still water at once, as the card's own field does */
 LV.on("settings",function(k){if(!pomo.running&&(k==="clepFocus"||k==="clepShort"||k==="clepLong")){pomo.remaining=phaseLen(pomo.phase);render();SP.clepPill();}});

@@ -1277,13 +1277,15 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
     citeproc notice; no signing key among the files)
   node tests/t_seal180.js http://127.0.0.1:8151/clavis.html OUT_DIR (no ring round the logo: About opens with nothing chosen, the
     keyboard lifts the logo)
+  node tests/t_presence181.js http://127.0.0.1:8151/clavis.html (At the desk in the Online panel: the statuses, the Time report, Sync with
+    Clepsydra, Custodia the watch, Who is using Clavis, Lock and Sign out)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
   Every test that opens Clavis agrees to the terms first through tests/mock.js (install, or agreed(ctx) alone), as one who agreed
   before; t_terms178 alone meets the sheet, with install(ctx, { terms: false }).
 - python3 -I tools/make_notices.py -> THIRD_PARTY_NOTICES.txt; node tools/terms_txt.js -> TERMS.txt and PRIVACY.txt (the words
   of src/terms.js, in English). tools/make_apps.py runs both and puts LICENCE.txt, TERMS.txt, PRIVACY.txt and
   THIRD_PARTY_NOTICES.txt in every app; it stops if LICENCE.txt differs from Ingenium's source/licence/LICENCE_clavis.txt.
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 180.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 181.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
@@ -1729,6 +1731,9 @@ THE FAMILY'S CONVENTIONS (keep them)
   started to miss even alone: the test read the last search's block, which stands until the new address is drawn on the next turn. It
   now marks the old block before it asks and waits for the new one; the app was right all along (Paper lantern, Magic lantern,
   Diogenes, Lighthouse).
+  AFTER THE PUSH. iPhone and iPad, Fire tablet and Windows passed at once. The Mac run's first attempt waited 15 minutes for a GitHub
+  Mac machine and was cancelled with no log, as build 178's last Mac run had been; its second attempt passed (run 47413985502), so
+  build 179 is the first Mac app since 177.
 - Build 180 (4 December): the date always the day's; citeproc-js named as Clavis carries it; the signing key out of the files; no ring
   round the logo. (Build 179 was taken by another session's Vesta while this one was being made, so this is 180, made on top of 179.)
   THE DATE. Her words: "Please make the date live so that it always shows the day's date." About showed a fixed day under Clavis's name
@@ -1764,3 +1769,56 @@ THE FAMILY'S CONVENTIONS (keep them)
   page without an outline). THE SUITE on build 180 before the ring was removed (page 1d27bbca5e, 37 files four at a time): 1,379 checks
   passed and t_lang passed, 0 failures. On the final page (fa57c8fd96): t_seal180 27/0, t_seal153 24/0, t_terms178 53/0, t_date180 20/0,
   t_door176 37/0, t_home175 48/0, t_menu 22/0, t_smoke 188/0. What's new has build 180 in three languages.
+- Build 181 (4 December): At the desk inside the Online key's Status panel, with the Clepsydra, Custodia and the sign-in.
+  PLACED ON 180. The other session shipped its own build 180 (the date always the day's, no ring round the logo, the signing key out
+  of the files) while this was being tested under that number, so it became 181, laid on top: its comments, What's new, app.json,
+  tests/t_presence181.js and this entry were renumbered, and the page was built and tested again on top of 180.
+  HER WORDS (29 November): "I also want the the full "At the desk" status bar and panel added into the Online-Status panel on Clavis'
+  top bar along with Custodia snd Clepsydra's entire system from both Carpe Diem and Ingenium." and "The sign-in/sign-out settings and
+  function should also be wired into the Online panel on the top bar buttonto match Ingenium's top bar "At the desk" button. I want full
+  and complete parity with Ingenium please."
+  THE KEY. The Online key keeps its one word (Online or Offline) and wears the status's dot at its corner. What it says to a screen reader
+  and its pointer tip lead with the status: "Online · At the desk · guest, nothing sealed".
+  THE PANEL (src/presence.js, LV.presence; src/status.js). Status opens on its status bar, a long tile under the motto: the dot, the
+  status, its time today, and the Clepsydra's minutes while the water runs. Under it, the part At the desk: the five statuses as
+  Ingenium names them (At the desk, Stepped away, Deep in study, In a session, Out of session), each with its line; the arrows, Home and
+  End move between them, and Enter or Space chooses. Sync with Clepsydra (off at first, as Ingenium's): Deep in study runs Focus,
+  Stepped away a short break, At the desk and Out of session stop the clock. Without Sync, At the desk and Out of session still stop
+  running water, as Ingenium's setPresence does. A focus sprint started on its own marks In a session and gives the status back when it
+  stops (Ingenium's pomoPresenceEnter and pomoPresenceLeave); if Clavis closes mid-sprint, the status comes back when it opens again.
+  The Time report: today and the last seven days, a bar for each status and the tracked total, counted on this device only while
+  Clavis is open; a gap of more than five minutes is not counted (Ingenium's rule). The Clepsydra (its line, today's sessions, Start or
+  Pause, Reset, Open the Clepsydra) and Custodia, the watch (on or off, its minutes from 5 to 240). Who is using Clavis: signed in, the
+  initial and the name, Lock Clavis, Sign out, and Manage the sign-in (which opens Protection); a guest, "No sign-in: nothing kept here
+  is sealed", Protect this copy with a sign-in, and Sign out, which says why it cannot (Ingenium r344: it never pretends). The six
+  parts follow as before, and the motto leads with the status.
+  COLOURS. Clavis's own, no green and no red: Wisteria (At the desk), champagne (Stepped away), garnet (Deep in study), a deeper garnet
+  (In a session), a graphite ring (Out of session); lighter by Night.
+  KEPT. clavis_presence (the status, Sync, and the seconds in each status for each day, 120 days at most) is sealed with everything else
+  once she signs in.
+  ALSO. The guided tour's Online step says what the key opens, in three languages. What's new has build 180 in three languages.
+  MENDED WHILE TESTING. The Online key's words (data-tip and aria-label) were given only when the lock or the connection changed, so a
+  screen reader heard nothing of the status until then: src/status.js now has keyWords(n), which src/ui.js calls as soon as the bar is
+  drawn, and redraw() calls it after every change. The status bar and Who is using Clavis now carry a space between their parts (not
+  drawn, as the bar and the card are a row and a grid), so their words never run together where they are read as text.
+  FOR HER REVIEW. The Off and On keys inside the panel (Sync with Clepsydra, Guard my focus stretches) wear Clavis's usual dark chosen
+  key, as Display's do; the question asked after build 179 (the small switches, in Vesta only or everywhere) covers them too.
+  TESTS. New tests/t_presence181.js (72 checks): the Online key's dot, in Wisteria, and its words; the bar first in the panel, the
+  whole width; the six parts still in two rows of three; the motto; the five statuses and their lines, as Ingenium's; one held with its
+  tick; no green and no red; a status chosen, kept, shown on the key and the bar, the focus kept on it; the arrows, Home and End, which
+  move and do not choose; two minutes counted and a six-minute gap not counted; the Time report (today, the last seven days with a day
+  laid in three days back, a bar each, the tracked totals, Back); Sync with Clepsydra (Deep in study runs Focus, Stepped away a short
+  break, At the desk and Out of session stop the clock); a sprint started on its own marks In a session and gives the status back,
+  also after Clavis opens again; the Clepsydra's keys and minutes on the bar; Custodia, the watch (off and on, its minutes held from 5
+  to 240, the Clepsydra's own card showing the same); Who is using Clavis for a guest (Sign out explains and offers the sign-in, never
+  pretends; the sign-in's own form) and signed in as an invented person (the time log sealed with everything else and read back; Lock
+  Clavis, Sign out and Manage the sign-in, which opens Protection; signed out and in again, the status as it was); French and Kreyòl
+  with no English; Night; a phone. t_status opens on At the desk first and then goes to Protection (55 checks); t_lock reaches
+  Protection through a helper; t_lang walks the panel's status, its Time report and a guest asking to sign out.
+  Three of the test's own first faults were mended before the run: its clock moves did not add up (a second move was counted from the
+  real clock, not the first move, so the six-minute gap looked like four minutes); its day laid into the store before a reload was
+  written over by the page's own count as it closed (it is now laid in as the next start reads the store); and it read LV.missing as a
+  list (it is a record of lines).
+  THE SUITE on build 181, laid on the other session's 180 (39 files, t_lang among them, one test at a time, the served page checked by its SHA-256
+  before and after, ad8beb38…): 38 files with 1,479 checks passed and t_lang passed, 0 failures. Its first run under the number 180 (37 files,
+  41034db8…) had given 1,432 checks passed and t_lang passed, 0 failures.

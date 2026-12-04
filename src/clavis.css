@@ -4827,3 +4827,77 @@ html[data-vs-inbox-off] #fab-thought{display:none !important}
 .vs-sheet .vs-sec li{margin:.25rem 0;line-height:1.5;overflow-wrap:anywhere}
 .vs-sheet .vs-none{margin:0;font-size:.82rem;color:var(--ink-3)}
 .vs-sheet .vs-len{margin:.9rem 0 0;font-size:.85rem;color:var(--ink-2)}
+
+/* ============ build 181: At the desk, inside the Status panel (src/presence.js) ============
+   Her words (29 November 2026): "I also want the the full "At the desk" status bar and panel added into the Online-Status panel on Clavis'
+   top bar along with Custodia snd Clepsydra's entire system from both Carpe Diem and Ingenium." The family's five statuses wear Clavis's
+   own colours, never green or red: Wisteria (At the desk), champagne (Stepped away), garnet (Deep in study), a deeper garnet (In a session)
+   and a graphite ring (Out of session), as the Status panel's sources already do. */
+[data-pres="available"]{--pd:#7d4f86}
+[data-pres="away"]{--pd:#be9c5c}
+[data-pres="busy"]{--pd:#a3354d}
+[data-pres="meeting"]{--pd:#6d2036}
+[data-pres="ooo"]{--pd:#857d8f}
+html[data-dress="night"] [data-pres="available"]{--pd:#c3a6d6}
+html[data-dress="night"] [data-pres="away"]{--pd:#e2cda0}
+html[data-dress="night"] [data-pres="busy"]{--pd:#e08a9c}
+html[data-dress="night"] [data-pres="meeting"]{--pd:#c9667f}
+html[data-dress="night"] [data-pres="ooo"]{--pd:#aaa2b5}
+.pd-dot{display:inline-block;flex:none;width:.62rem;height:.62rem;border-radius:50%;background:var(--pd);box-shadow:0 0 0 2px var(--paper)}
+.pd-dot[data-pres="ooo"]{background:transparent;box-shadow:inset 0 0 0 2px var(--pd)}
+.pd-dot.big{width:.82rem;height:.82rem}
+/* the Online key wears the status's dot at its corner, as a seal wears its stone */
+button.net{position:relative}
+.net-pres{position:absolute;top:-3px;right:-3px;width:.6rem;height:.6rem;border-radius:50%;background:var(--pd);box-shadow:0 0 0 2px var(--paper);pointer-events:none;z-index:1}
+.net-pres[data-pres="ooo"]{background:var(--paper);box-shadow:inset 0 0 0 2px var(--pd),0 0 0 2px var(--paper)}
+/* the status bar: the first thing in the panel, a tile laid long */
+.cs-desk{display:grid}
+html .st-panel.cs .key.pd-bar{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:.7rem;width:100%;min-height:3.1rem;padding:.55rem .9rem;border-radius:15px;text-align:left}
+html .st-panel.cs .key.pd-bar[aria-pressed="true"]{background:linear-gradient(180deg,#fbf6fc,#efe3f3)}
+html[data-dress="night"] .st-panel.cs .key.pd-bar[aria-pressed="true"]{background:linear-gradient(180deg,#3d3047,#2c2234)}
+.pd-bt{display:flex;flex-direction:column;align-items:flex-start;gap:.06rem;flex:1;min-width:0}
+.pd-bt b{font:600 1rem/1.2 var(--serif);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html .st-panel.cs .key.pd-bar[aria-pressed="true"] .pd-bt b{color:#6a3f73}
+html[data-dress="night"] .st-panel.cs .key.pd-bar[aria-pressed="true"] .pd-bt b{color:#e3cfee}
+.pd-bt small{font-size:.68rem;line-height:1.2;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.pd-clock{flex:none;font-size:.7rem;font-weight:600;line-height:1.2;color:var(--ink-2);padding:.18rem .55rem;border-radius:999px;font-variant-numeric:tabular-nums;
+  box-shadow:inset 0 0 0 1px rgba(190,156,92,.55);white-space:nowrap}
+.pd-chev{flex:none;font-size:.62rem;color:var(--ink-3)}
+.pd-bar[aria-pressed="true"] .pd-chev{transform:rotate(180deg)}
+/* the five statuses */
+.pd-list{display:grid;gap:.12rem}
+.pd-row{display:grid;grid-template-columns:.82rem minmax(0,1fr) 1rem;align-items:center;gap:.6rem;width:100%;padding:.42rem .6rem;border:0;border-radius:10px;background:transparent;
+  color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:background-color .15s ease}
+.pd-row:hover{background:rgba(125,79,134,.07)}
+html[data-dress="night"] .pd-row:hover{background:rgba(195,166,214,.08)}
+.pd-row[aria-pressed="true"]{background:linear-gradient(180deg,#fbf6fc,#f1e6f4);box-shadow:inset 0 0 0 1px rgba(125,79,134,.22)}
+html[data-dress="night"] .pd-row[aria-pressed="true"]{background:linear-gradient(180deg,#3a2d44,#2c2234);box-shadow:inset 0 0 0 1px rgba(195,166,214,.25)}
+.pd-row:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.pd-row .pd-dot{justify-self:center}
+.pd-col{display:grid;gap:.04rem;min-width:0}
+.pd-col b{font-weight:600;font-size:.86rem;line-height:1.25}
+.pd-col small{font-size:.72rem;line-height:1.3;color:var(--ink-3)}
+.pd-tick{font-weight:700;color:#7d4f86;text-align:center}
+html[data-dress="night"] .pd-tick{color:#c3a6d6}
+/* Custodia's minutes */
+.pd-min{display:flex;align-items:center;justify-content:space-between;gap:.8rem;font-size:.84rem;font-weight:600;color:var(--ink)}
+.pd-min .pd-num{width:4.6rem;text-align:center;font-variant-numeric:tabular-nums}
+/* who is using Clavis */
+.pd-who{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.6rem;padding:.45rem .6rem;border-radius:12px;background:var(--paper);box-shadow:0 0 0 1px var(--hair)}
+.pd-who b{font-weight:600;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd-who small{font-size:.72rem;color:var(--ink-3);text-align:right}
+.pd-who.guest{grid-template-areas:"mk b" "mk s";grid-template-columns:auto minmax(0,1fr);row-gap:.05rem}
+.pd-who.guest .pd-mk{grid-area:mk}.pd-who.guest b{grid-area:b}.pd-who.guest small{grid-area:s;text-align:left;white-space:normal}
+.pd-mk{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;font:600 .82rem/1 var(--serif);color:#3b2266;
+  background:radial-gradient(circle at 50% 32%,#efe5fa,#dccbf3 55%,#bfa6e6);box-shadow:0 0 0 1.5px #be9c5c,0 2px 5px -2px rgba(60,40,80,.4)}
+html[data-dress="night"] .pd-mk{color:#efe5fa;background:radial-gradient(circle at 50% 32%,#5b4670,#40304f 60%,#2e2238);box-shadow:0 0 0 1.5px #e2cda0,0 2px 6px -2px rgba(0,0,0,.6)}
+/* the Time report */
+.pd-rsec{display:grid;gap:.32rem}
+.pd-rrow{display:grid;grid-template-columns:.62rem minmax(0,7.2rem) minmax(0,1fr) 5.4rem;align-items:center;gap:.55rem;font-size:.8rem}
+.pd-rn{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd-rbar{height:7px;border-radius:4px;background:var(--hair);overflow:hidden}
+.pd-rbar i{display:block;height:100%;border-radius:4px;background:var(--pd)}
+.pd-rv{text-align:right;font-size:.74rem;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pd-total{margin:0;text-align:right;font-size:.74rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+@media (max-width:420px){.pd-rrow{grid-template-columns:.62rem minmax(0,6rem) minmax(0,1fr) 4.9rem;gap:.45rem}.pd-clock{display:none}}
+html[data-motion="still"] .pd-row,html[data-sc-calm] .pd-row{transition:none}

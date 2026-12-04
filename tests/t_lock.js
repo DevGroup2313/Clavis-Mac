@@ -26,8 +26,9 @@ function ok(c, msg) { if (c) { passed++; console.log('  ✓ ' + msg); } else { f
   await p.evaluate(() => { LV.set('text', 'l'); localStorage.setItem('clavis_fares', JSON.stringify({ 'LHR-PAP': [{ price: 512, cur: 'GBP', at: 1 }] })); });
   await p.fill('#q', 'roman roads'); await p.press('#q', 'Enter'); await p.waitForSelector('#rlist .res', { timeout: 20000 }); await p.waitForTimeout(600);
   ok((await idb('history')).some(r => r && !r.__cv), 'as a guest, the history is kept plain, as it always was');
-  await p.click('#net'); await p.waitForSelector('#st-panel');
-  ok(await p.$eval('#st-panel', e => /Guest/.test(e.textContent) && /Protection: off/.test(e.textContent)), 'Online opens Status: a guest, protection off');
+  const toProtect = async () => { await p.click('#net'); await p.waitForSelector('#st-panel'); await p.click('#cs-t-protect'); await p.waitForSelector('#cs-pane[data-part="protect"]'); await p.waitForTimeout(120); };   /* build 181: Status opens on At the desk */
+  await toProtect();
+  ok(await p.$eval('#st-panel', e => /Guest/.test(e.textContent) && /Protection: off/.test(e.textContent)), 'Online opens Status, and its Protection: a guest, protection off');
 
   console.log('• protect this copy with a sign-in');
   await p.click('#st-protect'); await p.waitForSelector('#cvlSet');
@@ -74,7 +75,7 @@ function ok(c, msg) { if (c) { passed++; console.log('  ✓ ' + msg); } else { f
   await p.waitForFunction(() => window.LV && LV.ui && document.querySelector('#main *'), null, { timeout: 60000 });
   ok(!(await door()) && await p.evaluate(() => LV.S.text === 'l'), 'the right password opens Clavis, its settings as they were');
   ok(await p.evaluate(() => LV.db.all('history').then(l => l.some(r => /roman roads/.test(JSON.stringify(r))))), 'the history opens, record by record');
-  await p.click('#net'); await p.waitForSelector('#st-panel');
+  await toProtect();
   ok(await p.$eval('#st-panel', e => /Signed in as Yannie/.test(e.textContent) && /Protection: on/.test(e.textContent) && /AES-256-GCM/.test(e.textContent)), 'Status: signed in as Yannie, protection on, and how');
   ok(await p.$eval('#net', e => e.getAttribute('data-lock')) === '1', 'the Online key shows the lock');
   await p.evaluate(() => { localStorage.setItem('fontes_sources', JSON.stringify([{ title: 'A sealed source' }])); });
@@ -82,7 +83,7 @@ function ok(c, msg) { if (c) { passed++; console.log('  ✓ ' + msg); } else { f
   await p.keyboard.press('Escape');
 
   console.log('• lock, and the recovery phrase');
-  await p.click('#net'); await p.waitForSelector('#st-lock'); await p.click('#st-lock');
+  await toProtect(); await p.click('#st-lock');
   await p.waitForSelector('#cvLockDoor:not([hidden])'); ok(await door(), 'Lock now locks: the sign-in stands again');
   ok(await p.$eval('.cvl-why', e => /^Locked\. Sign in to open Clavis again\./.test(e.textContent)), 'the door says why: Locked. Sign in to open Clavis again.');
   await p.click('#cvlForgot'); await p.waitForSelector('#cvlPhrase');
@@ -99,16 +100,16 @@ function ok(c, msg) { if (c) { passed++; console.log('  ✓ ' + msg); } else { f
   await p.reload({ waitUntil: 'load' }); await p.waitForSelector('#cvLockDoor:not([hidden])');
   await p.fill('#cvlPw', 'aubergine-day-77'); await p.click('#cvlSign button[type=submit]');
   await p.waitForFunction(() => window.LV && LV.ui, null, { timeout: 60000 }); ok(true, 'the new password opens it');
-  await p.click('#net'); await p.waitForSelector('#st-signout'); await p.click('#st-signout'); await p.waitForSelector('#cvLockDoor:not([hidden])');
+  await toProtect(); await p.click('#st-signout'); await p.waitForSelector('#cvLockDoor:not([hidden])');
   ok(await p.$eval('.cvl-why', e => /^Signed out\./.test(e.textContent)), 'Sign out signs out: the door says Signed out.');
   await p.fill('#cvlPw', 'aubergine-day-77'); await p.click('#cvlSign button[type=submit]'); await p.waitForFunction(() => window.LV && LV.ui, null, { timeout: 60000 });
-  await p.click('#net'); await p.waitForSelector('#st-idle');
+  await toProtect(); await p.waitForSelector('#st-idle');
   ok(await p.$$eval('#st-idle option', l => l.map(o => o.value).join(',')) === '5,15,60,0', 'Lock on its own after: 5 minutes, 15 minutes, an hour, never (Ingenium\'s four)');
   ok(await p.$eval('#st-more', e => /What is sealed, and what is not/.test(e.textContent)), 'Status says what is sealed, and what is not');
   await p.keyboard.press('Escape');
 
   console.log('• turn protection off');
-  await p.click('#net'); await p.waitForSelector('#st-off'); await p.click('#st-off'); await p.waitForSelector('#cvlAsk');
+  await toProtect(); await p.click('#st-off'); await p.waitForSelector('#cvlAsk');
   await p.fill('#cvlPw', 'aubergine-day-77'); await p.click('#cvlAsk button[type=submit]');
   await p.waitForFunction(() => { const d = document.getElementById('cvLockDoor'); return d && d.hidden && __cvLock.state().guest; }, null, { timeout: 120000 });
   ok((await raw('clavis_lock')) == null && /^\{/.test(await raw('clavis_settings')) && /^\[/.test(await raw('fontes_sources')), 'off: the lock record is gone and the values are plain again');
@@ -116,7 +117,7 @@ function ok(c, msg) { if (c) { passed++; console.log('  ✓ ' + msg); } else { f
   await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => window.LV && LV.ui, null, { timeout: 30000 });
   ok(!(await door()), 'and Clavis opens without a sign-in again');
   console.log('• the lock is missing: the door says so, and can start again');
-  await p.click('#net'); await p.waitForSelector('#st-protect'); await p.click('#st-protect'); await p.waitForSelector('#cvlSet');
+  await toProtect(); await p.click('#st-protect'); await p.waitForSelector('#cvlSet');
   await p.fill('#cvlName', 'Yannie'); await p.fill('#cvlP1', 'wisteria-night-42'); await p.fill('#cvlP2', 'wisteria-night-42'); await p.click('#cvlSet button[type=submit]');
   await p.waitForSelector('#cvlWords'); const w2 = await p.$$eval('#cvlWords span', l => l.map(e => e.textContent)); await p.click('#cvlWrote'); await p.waitForSelector('#cvlCf');
   const a2 = (await p.$eval('#cvlCf', e => e.getAttribute('data-asked'))).split(',').map(Number); await p.fill('#cvlW1', w2[a2[0]]); await p.fill('#cvlW2', w2[a2[1]]); await p.click('#cvlCf button[type=submit]');

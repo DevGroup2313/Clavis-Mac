@@ -56,6 +56,8 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
   var net=h("button.net",{id:"net",type:"button","data-on":LV.online()?"1":"0","aria-haspopup":"dialog","data-tip":T("Status: the connection, the sign-in and the seal","Statut : la connexion, la connexion au compte et le sceau","Estati: koneksyon an, koneksyon kont lan ak sele a"),
     on:{click:function(){if(LV.status)LV.status.open();}}},h("span",{text:LV.online()?T("Online","En ligne"):T("Offline","Hors ligne")}));
   try{var lk=window.__cvLock&&__cvLock.state();if(lk&&lk.on)net.setAttribute("data-lock","1");}catch(e){}
+  if(LV.presence)net.appendChild(LV.presence.badge());   /* build 181: the status's dot at the key's corner (src/presence.js) */
+  if(LV.status&&LV.status.keyWords)LV.status.keyWords(net);   /* build 181: and its words, from the first moment (src/status.js) */
   var fold=UI.key("\u203a",function(){UI.fold(!UI.folded());},"small bar-fold",{id:"bar-fold"});  /* a Clavis key, in Clavis's colours */
   /* build 126. Her words (27 November 2026): "The Travel section and other latests additions have still not been added to the app ... please
      make it look more elegant and organised". The bar's keys stand in three groups, each with a little room and a fine line between them:

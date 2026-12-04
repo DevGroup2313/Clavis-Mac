@@ -364,6 +364,7 @@ window.LV_HT={
 "Online":"Konekte",
 "Online and offline":"Ak koneksyon e san koneksyon",
 "Online, Clavis asks public sources, none of them run by AI. Offline, it searches what this device keeps: your library, and the results you have already seen.":"Ak koneksyon, Clavis mande sous piblik yo, okenn ladan yo pa mache ak IA. San koneksyon, li chèche nan sa aparèy sa a kenbe: bibliyotèk ou, ak rezilta ou te deja wè yo.",
+"Online, Clavis asks public sources, none of them run by AI. Offline, it searches what this device keeps: your library, and the results you have already seen. Press it for the Status panel: your status at the desk, the Clepsydra and Custodia, and who is using Clavis.":"Ak koneksyon, Clavis mande sous piblik yo, okenn ladan yo pa mache ak IA. San koneksyon, li chèche nan sa aparèy sa a kenbe: bibliyotèk ou, ak rezilta ou te deja wè yo. Peze l pou panno Estati a: estati ou nan biwo a, Klepsid la ak Custodia, ak kiyès k ap sèvi ak Clavis.",
 "Only on this device":"Sèlman sou aparèy sa a",
 "Open":"Louvri",
 "Open access":"Aksè lib",

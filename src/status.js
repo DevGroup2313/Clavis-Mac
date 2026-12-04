@@ -18,7 +18,12 @@
      rounds; the file's own description bound in, so it cannot be altered unseen). It can be carried by any road (a stick, mail, a cloud) and
      opened only where the phrase is known: sealed end to end, from this device to the next; then added to, or put in place of, what is there;
    - This copy: its build, where it runs, its offline keep, and anything that went wrong since it opened, with the Author Studio's Troubleshoot
-     one press away. */
+     one press away.
+   Build 181, her words (29 November 2026): "I also want the the full "At the desk" status bar and panel added into the Online-Status panel on
+   Clavis' top bar along with Custodia snd Clepsydra's entire system from both Carpe Diem and Ingenium." and "The sign-in/sign-out settings and
+   function should also be wired into the Online panel on the top bar buttonto match Ingenium's top bar "At the desk" button." So the panel
+   opens on its status bar (src/presence.js): the status, its time today and the Clepsydra's minutes; below it, the five statuses, Sync with
+   Clepsydra, the Time report, the Clepsydra and Custodia, and Who is using Clavis (Lock Clavis, Sign out). The six parts follow as before. */
 (function(){
 "use strict";
 var LV=window.LV,UI=LV.ui,h=LV.h,T=LV.T;
@@ -185,7 +190,7 @@ var MI={conn:'<path d="M4.4 9.6a11 11 0 0 1 15.2 0"/><path d="M7.3 12.7a7 7 0 0 
 function medal(k){return h("span.cs-medal",{"aria-hidden":"true",html:'<i class="cs-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+MI[k]+'</svg></i>'});}
 function PARTS(){return [["conn",T("Connection","Connexion","Koneksyon")],["sources",T("Sources","Sources","Sous yo")],["privacy",T("Privacy","Confidentialité","Vi prive")],
   ["protect",T("Protection","Protection","Pwoteksyon")],["keep",T("Backups","Sauvegardes","Sovgad")],["copy",T("This copy","Cette copie","Kopi sa a")]];}
-var CUR="protect",box=null,tilesEl=null,paneEl=null,mottoEl=null,form=null;
+var CUR="desk",box=null,tilesEl=null,paneEl=null,mottoEl=null,form=null,deskEl=null;  /* build 181: the status bar first, as Ingenium's At the desk key opens */
 function state(id){var s=st(),on=LV.online();
   if(id==="conn")return LV.S.offlineOnly?T("Staying offline","Reste hors ligne","Rete san entènèt"):on?T("Online","En ligne","Sou entènèt"):T("Offline","Hors ligne","San entènèt");
   if(id==="sources"){if(CHK.busy)return T("Checking…","Contrôle…","N ap tcheke…");var c=checked();return CHK.at?c.ok+" / "+c.all+" "+T("answer","répondent","reponn"):T("Not checked","Non contrôlées","Poko tcheke");}
@@ -193,13 +198,14 @@ function state(id){var s=st(),on=LV.online();
   if(id==="protect")return s.on?T("Sealed","Scellé","Sele"):T("Not sealed","Non scellé","Pa sele");
   if(id==="keep"){var t=+(localStorage.getItem("clavis_lastBackup")||0);return t?T("Sealed ","Scellée ","Sele ")+UI.ago(t):P((LV.lib&&LV.lib.items||[]).length,"kept","kept","gardé","gardés","kenbe");}
   return T("Build ","Version ","Vèsyon ")+LV.BUILD;}
-function motto(){var s=st(),bits=[LV.S.offlineOnly?T("Staying offline","Reste hors ligne","Rete san entènèt"):LV.online()?T("Online","En ligne","Sou entènèt"):T("Offline","Hors ligne","San entènèt"),
-  s.guest?T("Guest","Invité","Envite"):s.user,s.on?T("Sealed","Scellé","Sele"):T("Not sealed","Non scellé","Pa sele")];if(LV.privateSession)bits.push(T("Private session","Session privée","Sesyon prive"));return bits.join(" · ");}
+function motto(){var s=st(),bits=[LV.presence?LV.presence.name():null,LV.S.offlineOnly?T("Staying offline","Reste hors ligne","Rete san entènèt"):LV.online()?T("Online","En ligne","Sou entènèt"):T("Offline","Hors ligne","San entènèt"),
+  s.guest?T("Guest","Invité","Envite"):s.user,s.on?T("Sealed","Scellé","Sele"):T("Not sealed","Non scellé","Pa sele")];if(LV.privateSession)bits.push(T("Private session","Session privée","Sesyon prive"));return bits.filter(Boolean).join(" · ");}
 function tiles(){if(!tilesEl)return;LV.clear(tilesEl);PARTS().forEach(function(p,i){var on=CUR===p[0];
   tilesEl.appendChild(UI.key([medal(p[0]),h("span.cs-tt",null,[h("b",{text:p[1]}),h("small",{text:state(p[0])})])],function(){go(p[0]);},"cs-tile",
     {id:"cs-t-"+p[0],"aria-pressed":on?"true":"false","aria-controls":"cs-pane","data-part":p[0],style:{"--i":String(i)}}));});
+  var bar=document.getElementById("cs-t-desk");if(bar)bar.setAttribute("aria-pressed",CUR==="desk"?"true":"false");
   if(mottoEl)mottoEl.textContent=motto();}
-function go(id){CUR=id;form=null;tiles();paint();if(id==="sources"&&!CHK.at&&!CHK.busy&&LV.online()){/* a check is asked for, never made on its own */}}
+function go(id){CUR=id;form=null;if(LV.presence)LV.presence.reset();tiles();paint();if(id==="sources"&&!CHK.at&&!CHK.busy&&LV.online()){/* a check is asked for, never made on its own */}}
 function head(title,line){return [h("h3.cs-h",{text:title}),line?h("p.cs-l",{text:line}):null];}
 function dl(rows){return h("dl.cs-dl",null,rows.filter(Boolean).map(function(r){return h("div.cs-di",null,[h("dt",{text:r[0]}),h("dd",null,r[1])]);}));}
 function choice(id,label,opts,val,fn,tip){return h("div.cs-choice",{id:id},[h("div.cs-ch-l",{text:label}),UI.seg(opts,val,fn,label),tip?h("p.cs-tip",{text:tip}):null]);}
@@ -343,18 +349,31 @@ function paneCopy(){var errs=(LV.errs||[]).filter(function(e){return e.at>=BOOT;
     [T("Made by","Conçu par","Fèt pa"),"© 2026 Yannie D. Forest. "+T("All rights reserved.","Tous droits réservés.","Tout dwa rezève.")]]));
   out.push(keys([UI.key(T("Check every part of Clavis…","Contrôler chaque partie de Clavis…","Tcheke chak pati Clavis…"),function(){UI.closeSheet();if(LV.studio&&LV.studio.open)LV.studio.open("trouble");},"small",{id:"cs-trouble"})]));
   return out;}
+/* build 181: At the desk is drawn by src/presence.js with the panel's own parts; a press inside it draws the part again and keeps the focus
+   on the key that was pressed */
+var CTX={head:head,keys:keys,choice:choice,dl:dl,go:go,repaint:function(sel){repaint(sel);}};
+function repaint(sel){if(!paneEl||!paneEl.isConnected)return;var a=document.activeElement,f=sel||(a&&a.id?"#"+a.id:null);paint();tiles();
+  if(f){var n=null;try{n=document.querySelector(f);}catch(e){}if(n)try{n.focus({preventScroll:true});}catch(e){}}}
+function paneDesk(){return LV.presence?LV.presence.pane(CTX):paneProtect();}
 function paint(){if(!paneEl)return;LV.clear(paneEl);paneEl.setAttribute("data-part",CUR);
-  var f={conn:paneConn,sources:paneSources,privacy:panePrivacy,protect:paneProtect,keep:paneKeep,copy:paneCopy}[CUR]||paneProtect;
+  var f={desk:paneDesk,conn:paneConn,sources:paneSources,privacy:panePrivacy,protect:paneProtect,keep:paneKeep,copy:paneCopy}[CUR]||paneDesk;
   f().forEach(function(n){if(n)paneEl.appendChild(n);});}
 function body(){mottoEl=h("p.cs-motto",{id:"cs-motto",text:motto()});tilesEl=h("div.cs-tiles",{id:"cs-tiles",role:"group","aria-label":T("Status","Statut","Estati")});
+  deskEl=LV.presence?h("div.cs-desk",{id:"cs-desk"},LV.presence.bar(CUR==="desk",function(){go("desk");})):null;
   paneEl=h("div.cs-pane",{id:"cs-pane","aria-live":"polite"});tiles();paint();measure();swState().then(function(){if(CUR==="copy")paint();});
-  return [mottoEl,tilesEl,paneEl];}
-function open(part){if(part)CUR=part;form=null;box=h("div.st-panel.cs",{id:"st-panel"},body());UI.sheet({title:T("Status","Statut","Estati"),body:[box],cls:"cs-sheet"});}
-function redraw(){if(box&&box.isConnected){tiles();if(!form)paint();}
-  var n=document.getElementById("net");if(n){var s=st();n.setAttribute("data-lock",s.on?"1":"0");n.setAttribute("data-private",LV.privateSession?"1":"0");n.setAttribute("data-offline",LV.S.offlineOnly?"1":"0");
-    n.setAttribute("data-tip",(s.on?T("Status: signed in as ","Statut : connecté en tant que ","Estati: konekte kòm ")+s.user:T("Status: guest, nothing sealed","Statut : invité, rien de scellé","Estati: envite, anyen pa sele"))+(LV.privateSession?" · "+T("private session","session privée","sesyon prive"):"")+(LV.S.offlineOnly?" · "+T("staying offline","reste hors ligne","rete san entènèt"):""));}}
+  return [mottoEl,deskEl,tilesEl,paneEl];}
+function open(part){if(part)CUR=part;form=null;if(LV.presence)LV.presence.reset();box=h("div.st-panel.cs",{id:"st-panel"},body());UI.sheet({title:T("Status","Statut","Estati"),body:[box],cls:"cs-sheet"});}
+/* build 181: the Online key's words, given when the bar is drawn (src/ui.js) as well as on every change, so a screen reader hears the status
+   from the first moment; the status leads, as on Ingenium's key, after the key's own word (Online or Offline) */
+function keyWords(n){if(!n)return;var s=st();n.setAttribute("data-lock",s.on?"1":"0");n.setAttribute("data-private",LV.privateSession?"1":"0");n.setAttribute("data-offline",LV.S.offlineOnly?"1":"0");
+  var bits=[LV.presence?LV.presence.name():null,s.on?T("signed in as ","connecté en tant que ","konekte kòm ")+s.user:T("guest, nothing sealed","invité, rien de scellé","envite, anyen pa sele"),
+    LV.privateSession?T("private session","session privée","sesyon prive"):null,LV.S.offlineOnly?T("staying offline","reste hors ligne","rete san entènèt"):null].filter(Boolean);
+  n.setAttribute("data-tip",T("Status: ","Statut : ","Estati: ")+bits.join(" · "));
+  n.setAttribute("aria-label",(LV.online()?T("Online","En ligne"):T("Offline","Hors ligne"))+" · "+bits.join(" · "));
+  var pb=n.querySelector(".net-pres");if(LV.presence){if(!pb)n.appendChild(LV.presence.badge());else pb.setAttribute("data-pres",LV.presence.current());}}
+function redraw(){if(box&&box.isConnected){tiles();if(!form)paint();}keyWords(document.getElementById("net"));}
 if(L())L().on(redraw);
 window.addEventListener("online",redraw);window.addEventListener("offline",redraw);
-LV.status={open:open,redraw:redraw,state:st,ledger:ledger,note:note,check:checkSources,checked:function(){return CHK;},sources:SOURCES,
+LV.status={open:open,redraw:redraw,keyWords:keyWords,part:function(){return CUR;},isOpen:function(){return !!(box&&box.isConnected);},state:st,ledger:ledger,note:note,check:checkSources,checked:function(){return CHK;},sources:SOURCES,
   backup:{seal:sealBackup,read:readHeader,open:openBackup,put:putBack,gather:gather,words:tenWords}};
 })();

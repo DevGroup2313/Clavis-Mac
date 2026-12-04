@@ -99,6 +99,11 @@ const say = (ok, what) => { if (!ok) fails++; console.log((ok ? '  âœ“ ' : '  âœ
     await p.keyboard.press('Escape'); await p.waitForTimeout(200);
     await step('Vesta, your routines', async () => { await p.click('#vs-tab-today'); await p.click('#vs-routines'); await p.waitForSelector('.sc-sheet'); });
     await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+    /* build 181: the Status panel opens on At the desk; its Time report; a guest who asks to sign out is told why not */
+    await step('Status, at the desk', async () => { await p.click('#net'); await p.waitForSelector('#pd-available'); await p.waitForTimeout(250); });
+    await step('Status, the Time report', async () => { await p.click('#pd-report'); await p.waitForSelector('#pd-r-today'); await p.waitForTimeout(200); });
+    await step('Status, a guest asks to sign out', async () => { await p.click('#pd-back'); await p.waitForSelector('#pd-out'); await p.click('#pd-out'); await p.waitForSelector('#pd-out-note'); });
+    await p.keyboard.press('Escape'); await p.waitForTimeout(200);
     await step('display, every setting', async () => { await p.evaluate(() => LV.set('bar', 'full')); await p.click('#bar-display'); await p.waitForSelector('.sheet .opt'); await p.click('#set-all'); await p.waitForTimeout(300); });
     await step('display, a setting found', async () => { await p.fill('.findset', 'zzzz'); await p.waitForTimeout(200); });
     await p.keyboard.press('Escape');

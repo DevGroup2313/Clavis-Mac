@@ -33,7 +33,10 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
   ok(S.title === 'Status' && S.w <= 440 && /solid/.test(S.rim), 'a narrow sheet (' + S.w + ' px) with a fine champagne rim, titled Status');
   ok(S.ids.join() === 'cs-t-conn,cs-t-sources,cs-t-privacy,cs-t-protect,cs-t-keep,cs-t-copy' && S.rows === 2 && S.medals === 6, 'six tiles in two rows of three, each with its medallion');
   ok(/Online · Guest · Not sealed/.test(S.motto), 'the state of things in one line: ' + S.motto);
-  ok(S.pressed.join() === 'cs-t-protect' && await p.isVisible('#st-protect'), 'Protection is shown first, its key at hand');
+  /* build 181: the panel opens on At the desk (src/presence.js), as Ingenium's At the desk key does; the six parts follow, Protection one press away */
+  ok(S.pressed.join() === '' && await p.getAttribute('#cs-t-desk', 'aria-pressed') === 'true' && await p.isVisible('#pd-available'), 'At the desk is shown first (build 181), the six parts under it');
+  await part('protect');
+  ok(await p.isVisible('#st-protect'), 'Protection one press away, its key at hand');
   ok(/Guest: no sign-in/.test(await txt('#cs-pane')) && /Protection: off/.test(await txt('#cs-pane')) && /What is sealed, and what is not/.test(await txt('#st-more')), 'Protection: guest, off, and what is sealed and what is not');
   await p.screenshot({ path: path.join(out, 'status-day.png') });
 

@@ -1404,6 +1404,15 @@
 "ht": "yon lyen magazen ki peye paj ki voye w la"
 },
 {
+"en": "A short pause; back soon",
+"fr": "Une courte pause ; de retour bientôt",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Yon ti poz; m ap tounen talè"
+},
+{
 "en": "A short walk through Clavis",
 "fr": "Une courte promenade dans Clavis",
 "where": [
@@ -1887,6 +1896,15 @@
 ],
 "kind": "line",
 "ht": "Granmoun"
+},
+{
+"en": "After a long unbroken stretch of focus, Custodia offers a pause: a short or a long break, or a few minutes more to finish the thought. It never locks you out.",
+"fr": "Après une longue séance sans interruption, Custodia propose une pause : courte ou longue, ou quelques minutes de plus pour finir l’idée. Elle ne vous enferme jamais dehors.",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Apre yon bon bout tan konsantrasyon san kanpe, Custodia ofri yon poz: yon ti poz oswa yon gwo poz, oswa kèk minit ankò pou fini lide a. Li pa janm fèmen pòt la sou ou."
 },
 {
 "en": "Again",
@@ -2506,6 +2524,24 @@
 "ht": "N ap mande…"
 },
 {
+"en": "At the desk",
+"fr": "À mon bureau",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Sou biwo a"
+},
+{
+"en": "At the desk comes to the Online key. Its Status panel opens on your status: At the desk, Stepped away, Deep in study, In a session or Out of session, with its dot on the key and its time today. Below it: Sync with Clepsydra, a Time report for the day and the week, the Clepsydra and Custodia, and who is using Clavis, with Lock Clavis and Sign out. A guest is told plainly that nothing can be sealed, and is offered a sign-in. The time is counted on this device only, and sealed with everything else once you sign in.",
+"fr": "À mon bureau arrive sur la touche En ligne. Son panneau Statut s’ouvre sur votre statut : À mon bureau, Absent un moment, En pleine étude, En séance ou Hors séance, avec sa pastille sur la touche et son temps aujourd’hui. Dessous : Synchroniser avec la Clepsydre, un rapport du temps pour la journée et la semaine, la Clepsydre et Custodia, et qui utilise Clavis, avec Verrouiller Clavis et Se déconnecter. Un invité apprend clairement que rien ne peut être scellé, et une connexion lui est proposée. Le temps n’est compté que sur cet appareil, et il est scellé avec tout le reste dès que vous vous connectez.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Sou biwo a vin sou bouton Konekte a. Panno Estati li louvri sou estati ou: Sou biwo a, Soti yon ti moman, Plonje nan etid, Nan yon seyans oswa Andeyò seyans, ak ti pwen li sou bouton an ak tan li jodi a. Anba li: Senkronize ak Klepsid la, yon rapò tan pou jounen an ak semèn nan, Klepsid la ak Custodia, ak kiyès k ap sèvi ak Clavis, ak Fèmen Clavis ak Dekonekte. Yo di yon envite klèman ke anyen pa ka sele, epi yo ofri l yon koneksyon. Tan an konte sou aparèy sa a sèlman, e li sele ak tout lòt bagay yo depi ou konekte."
+},
+{
 "en": "at the foot",
 "fr": "en bas",
 "where": [
@@ -2787,6 +2823,15 @@
 "ht": "Tounen nan paj ou louvri yo"
 },
 {
+"en": "Back to your status",
+"fr": "Retour à votre statut",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Tounen nan estati ou"
+},
+{
 "en": "Backups",
 "fr": "Sauvegardes",
 "where": [
@@ -2944,9 +2989,11 @@
 "en": "Break",
 "fr": "Pause",
 "where": [
+"presence.js",
 "shared panels"
 ],
-"kind": "panel"
+"kind": "line",
+"ht": "Poz"
 },
 {
 "en": "Break any task into small steps, shown one at a time, with a two-minute Just start.",
@@ -4962,6 +5009,15 @@
 "ht": "Dous"
 },
 {
+"en": "Counted on this device while the app is open.",
+"fr": "Compté sur cet appareil pendant que l’application est ouverte.",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Konte sou aparèy sa a pandan aplikasyon an louvri."
+},
+{
 "en": "Country",
 "fr": "Pays",
 "where": [
@@ -4982,7 +5038,8 @@
 "en": "Custodia watches the clock so you can forget it.",
 "fr": "Custodia surveille l’heure pour que vous puissiez l’oublier.",
 "where": [
-"side.js"
+"side.js",
+"presence.js"
 ],
 "kind": "line",
 "ht": "Custodia ap veye lè a pou ou ka bliye l."
@@ -4991,7 +5048,8 @@
 "en": "Custodia · the watch",
 "fr": "Custodia · la veille",
 "where": [
-"side.js"
+"side.js",
+"presence.js"
 ],
 "kind": "line",
 "ht": "Custodia · siveyans lan"
@@ -5218,6 +5276,24 @@
 ],
 "kind": "line",
 "ht": "Fon"
+},
+{
+"en": "Deep in study",
+"fr": "En pleine étude",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Plonje nan etid"
+},
+{
+"en": "Deep in study runs Focus and Stepped away a short break. At the desk and Out of session stop the clock.",
+"fr": "En pleine étude lance la concentration, et Absent un moment une courte pause. À mon bureau et Hors séance arrêtent l’horloge.",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Plonje nan etid lanse konsantrasyon, e Soti yon ti moman yon ti poz. Sou biwo a ak Andeyò seyans kanpe revèy la."
 },
 {
 "en": "Delete",
@@ -5493,6 +5569,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "Done for the day",
+"fr": "Fini pour aujourd’hui",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Fini pou jodi a"
 },
 {
 "en": "Done, clear it",
@@ -6865,6 +6950,7 @@
 "fr": "Concentration",
 "where": [
 "side.js",
+"presence.js",
 "shared panels"
 ],
 "kind": "line",
@@ -6888,6 +6974,15 @@
 ],
 "kind": "line",
 "ht": "Konsantrasyon: "
+},
+{
+"en": "Focused; best left undisturbed",
+"fr": "Concentré ; à ne pas déranger",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Konsantre; pito pa deranje m"
 },
 {
 "en": "Fold",
@@ -7513,7 +7608,8 @@
 "en": "Guard my focus stretches",
 "fr": "Veiller sur mes longues séances",
 "where": [
-"side.js"
+"side.js",
+"presence.js"
 ],
 "kind": "line",
 "ht": "Veye lè m travay twò lontan"
@@ -7522,10 +7618,20 @@
 "en": "Guest",
 "fr": "Invité",
 "where": [
-"status.js"
+"status.js",
+"presence.js"
 ],
 "kind": "line",
 "ht": "Envite"
+},
+{
+"en": "guest, nothing sealed",
+"fr": "invité, rien de scellé",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "envite, anyen pa sele"
 },
 {
 "en": "Guest: no sign-in",
@@ -7609,6 +7715,15 @@
 ],
 "kind": "line",
 "ht": "Bonjou,"
+},
+{
+"en": "Here and open to the day",
+"fr": "Ici, ouvert à la journée",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Isit la, louvri pou jounen an"
 },
 {
 "en": "Hid ",
@@ -8007,6 +8122,15 @@
 "ht": "Nan yon navigatè, nan pwòp depo paj la; nan aplikasyon pou òdinatè yo, nan pwòp depo aplikasyon an, ak kèk ti fichye pa li (gwosè fenèt la, lyen yo bay yon Clavis ki deja louvri, ki rete de minit, ak yon jounal pwoblèm); sou yon telefòn oswa yon tablèt, nan pwòp depo aplikasyon an. Anyen nan sa pa voye bay moun ki fè l la."
 },
 {
+"en": "In a class or a meeting",
+"fr": "En cours ou en réunion",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Nan yon kou oswa yon reyinyon"
+},
+{
 "en": "In a new window",
 "fr": "Dans une nouvelle fenêtre",
 "where": [
@@ -8014,6 +8138,15 @@
 ],
 "kind": "line",
 "ht": "Nan yon nouvo fenèt"
+},
+{
+"en": "In a session",
+"fr": "En séance",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Nan yon seyans"
 },
 {
 "en": "In a tab",
@@ -8209,6 +8342,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "In use",
+"fr": "En cours",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Ap sèvi"
 },
 {
 "en": "In your browser",
@@ -9117,6 +9259,15 @@
 "ht": "30 dènye jou yo"
 },
 {
+"en": "Last 7 days",
+"fr": "Les 7 derniers jours",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "7 dènye jou yo"
+},
+{
 "en": "Last library file",
 "fr": "Dernier fichier de bibliothèque",
 "where": [
@@ -9439,6 +9590,24 @@
 "ht": "Fèmen apre"
 },
 {
+"en": "Lock Clavis",
+"fr": "Verrouiller Clavis",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Fèmen Clavis"
+},
+{
+"en": "Lock Clavis seals everything here and asks for your password to open it again. Sign out does the same and leaves your profile: Clavis starts again at its door, signed out.",
+"fr": "Verrouiller Clavis scelle tout ici et demande votre mot de passe pour rouvrir. Se déconnecter fait de même et quitte votre profil : Clavis recommence à sa porte, déconnecté.",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Fèmen Clavis sele tout bagay isit la e li mande modpas ou pou louvri l ankò. Dekonekte fè menm bagay la e li kite pwofil ou: Clavis rekòmanse devan pòt li, dekonekte."
+},
+{
 "en": "Lock now",
 "fr": "Verrouiller maintenant",
 "where": [
@@ -9634,6 +9803,15 @@
 ],
 "kind": "line",
 "ht": "Fè Clavis navigatè tablèt sa a"
+},
+{
+"en": "Manage the sign-in…",
+"fr": "Gérer la connexion…",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Jere koneksyon an…"
 },
 {
 "en": "Map",
@@ -10428,6 +10606,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "No sign-in: nothing kept here is sealed",
+"fr": "Sans connexion : rien de ce qui est gardé ici n’est scellé",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "San koneksyon: anyen ki kenbe isit la pa sele"
 },
 {
 "en": "No sky",
@@ -11246,6 +11433,7 @@
 "ui2.js",
 "side.js",
 "status.js",
+"presence.js",
 "shared panels"
 ],
 "kind": "line",
@@ -11349,6 +11537,7 @@
 "where": [
 "side.js",
 "status.js",
+"presence.js",
 "shared panels"
 ],
 "kind": "line",
@@ -11581,8 +11770,8 @@
 "ht": "Sou entènèt sèlman lè ou mande l"
 },
 {
-"en": "Online, Clavis asks public sources, none of them run by AI. Offline, it searches what this device keeps: your library, and the results you have already seen.",
-"fr": "En ligne, Clavis interroge des sources publiques, aucune animée par une IA. Hors ligne, elle cherche dans ce que cet appareil garde : votre bibliothèque, et les résultats déjà vus.",
+"en": "Online, Clavis asks public sources, none of them run by AI. Offline, it searches what this device keeps: your library, and the results you have already seen. Press it for the Status panel: your status at the desk, the Clepsydra and Custodia, and who is using Clavis.",
+"fr": "En ligne, Clavis interroge des sources publiques, aucune animée par une IA. Hors ligne, elle cherche dans ce que cet appareil garde : votre bibliothèque, et les résultats déjà vus. Appuyez dessus pour le panneau Statut : votre statut au bureau, la Clepsydre et Custodia, et qui utilise Clavis.",
 "where": [
 "support.js"
 ],
@@ -11790,6 +11979,15 @@
 ],
 "kind": "line",
 "ht": "Louvri Atelye otè a"
+},
+{
+"en": "Open the Clepsydra…",
+"fr": "Ouvrir la Clepsydre…",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Louvri Klepsid la…"
 },
 {
 "en": "Open the file where the change goes, and find the place|Write in one line what you will see when “{t}” is done|Make the smallest change that could work|Run it and look at the result|Save it, and note in one line what comes next",
@@ -12136,6 +12334,15 @@
 "bare": true
 },
 {
+"en": "Out of session",
+"fr": "Hors séance",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Andeyò seyans"
+},
+{
 "en": "page",
 "fr": "page",
 "where": [
@@ -12436,6 +12643,7 @@
 "where": [
 "side.js",
 "vesta.js",
+"presence.js",
 "shared panels"
 ],
 "kind": "line",
@@ -12947,7 +13155,8 @@
 "en": "Protect this copy with a sign-in…",
 "fr": "Protéger cette copie par une connexion…",
 "where": [
-"status.js"
+"status.js",
+"presence.js"
 ],
 "kind": "line",
 "ht": "Pwoteje kopi sa a ak yon koneksyon…"
@@ -13721,7 +13930,8 @@
 "en": "Reset",
 "fr": "Réinitialiser",
 "where": [
-"side.js"
+"side.js",
+"presence.js"
 ],
 "kind": "line",
 "ht": "Rekòmanse"
@@ -15140,7 +15350,8 @@
 "en": "Sign out",
 "fr": "Se déconnecter",
 "where": [
-"status.js"
+"status.js",
+"presence.js"
 ],
 "kind": "line",
 "ht": "Dekonekte"
@@ -15153,6 +15364,15 @@
 ],
 "kind": "line",
 "ht": "Konekte kòm "
+},
+{
+"en": "signed in as ",
+"fr": "connecté en tant que ",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "konekte kòm "
 },
 {
 "en": "Silence",
@@ -15496,7 +15716,8 @@
 "en": "Speak after this many minutes",
 "fr": "Parler après tant de minutes",
 "where": [
-"side.js"
+"side.js",
+"presence.js"
 ],
 "kind": "line",
 "ht": "Pale apre kantite minit sa a"
@@ -15542,7 +15763,8 @@
 "en": "Start",
 "fr": "Démarrer",
 "where": [
-"side.js"
+"side.js",
+"presence.js"
 ],
 "kind": "line",
 "ht": "Kòmanse"
@@ -15669,22 +15891,13 @@
 "ht": "Estati"
 },
 {
-"en": "Status: guest, nothing sealed",
-"fr": "Statut : invité, rien de scellé",
+"en": "Status: ",
+"fr": "Statut : ",
 "where": [
 "status.js"
 ],
 "kind": "line",
-"ht": "Estati: envite, anyen pa sele"
-},
-{
-"en": "Status: signed in as ",
-"fr": "Statut : connecté en tant que ",
-"where": [
-"status.js"
-],
-"kind": "line",
-"ht": "Estati: konekte kòm "
+"ht": "Estati: "
 },
 {
 "en": "Status: the connection, the sign-in and the seal",
@@ -15764,6 +15977,15 @@
 "kind": "panel"
 },
 {
+"en": "Stepped away",
+"fr": "Absent un moment",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Soti yon ti moman"
+},
+{
 "en": "Stepping stones across still water.",
 "fr": "Des pierres de gué sur une eau calme.",
 "where": [
@@ -15813,11 +16035,12 @@
 "where": [
 "ui2.js",
 "studio.js",
-"vesta.js"
+"vesta.js",
+"presence.js"
 ],
 "kind": "line",
 "bare": true,
-"ht": "Imobil"
+"ht": "Kanpe"
 },
 {
 "en": "Still and quiet: no motion, no chime from the Clepsydra, and short results: five to a page, two lines each, no pictures. The raised look stays.",
@@ -16096,6 +16319,15 @@
 ],
 "kind": "line",
 "ht": "Ale nan onglè sa a"
+},
+{
+"en": "Sync with Clepsydra",
+"fr": "Synchroniser avec la Clepsydre",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Senkronize ak Klepsid la"
 },
 {
 "en": "tab",
@@ -16476,7 +16708,8 @@
 "en": "The Clepsydra",
 "fr": "La Clepsydre",
 "where": [
-"vesta.js"
+"vesta.js",
+"presence.js"
 ],
 "kind": "line",
 "ht": "Klepsid la"
@@ -18655,6 +18888,15 @@
 "kind": "panel"
 },
 {
+"en": "Time at the desk",
+"fr": "Le temps à mon bureau",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Tan sou biwo a"
+},
+{
 "en": "Time check",
 "fr": "Point sur le temps",
 "where": [
@@ -18662,6 +18904,24 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Time in each status is gathered quietly for the Time report.",
+"fr": "Le temps de chaque statut est compté discrètement pour le rapport du temps.",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Tan ou pase nan chak estati konte an silans pou rapò tan an."
+},
+{
+"en": "Time report (day and week)",
+"fr": "Rapport du temps (jour et semaine)",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Rapò tan (jou ak semèn)"
 },
 {
 "en": "Time you can see",
@@ -18735,11 +18995,21 @@
 "studio.js",
 "browser.js",
 "home175.js",
-"vesta.js"
+"vesta.js",
+"presence.js"
 ],
 "kind": "line",
 "bare": true,
 "ht": "Jodi a"
+},
+{
+"en": "today",
+"fr": "aujourd’hui",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "jodi a"
 },
 {
 "en": "Today asks of you",
@@ -18798,6 +19068,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Tracked total: ",
+"fr": "Total suivi : ",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Total swiv: "
 },
 {
 "en": "tracking marks cut from addresses Clavis opened",
@@ -20026,6 +20305,15 @@
 "bare": true
 },
 {
+"en": "Who is using Clavis",
+"fr": "Qui utilise Clavis",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Kiyès k ap sèvi ak Clavis"
+},
+{
 "en": "Who made it, and its build",
 "fr": "Qui l’a fait, et sa version",
 "where": [
@@ -20214,6 +20502,15 @@
 ],
 "kind": "line",
 "ht": "ak loraj la anlè tèt ou"
+},
+{
+"en": "Without a sign-in there is nothing to seal, so Clavis cannot sign you out. Protect this copy with a sign-in first; Sign out then seals everything until you sign in again.",
+"fr": "Sans connexion il n’y a rien à sceller : Clavis ne peut donc pas vous déconnecter. Protégez d’abord cette copie par une connexion ; Se déconnecter scellera alors tout jusqu’à votre retour.",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "San koneksyon pa gen anyen pou sele, kidonk Clavis pa ka dekonekte w. Pwoteje kopi sa a ak yon koneksyon anvan; apre sa Dekonekte ap sele tout bagay jiskaske ou konekte ankò."
 },
 {
 "en": "word or name",
@@ -21158,6 +21455,33 @@
 ],
 "kind": "line",
 "ht": "Sous ou yo, nòt ou yo ak tras sa w te chèche."
+},
+{
+"en": "Your status",
+"fr": "Votre statut",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Estati ou"
+},
+{
+"en": "Your status: ",
+"fr": "Votre statut : ",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Estati ou: "
+},
+{
+"en": "Your status: change it, link it to the Clepsydra, see the time report, or lock and sign out",
+"fr": "Votre statut : le changer, le lier à la Clepsydre, voir le rapport du temps, ou verrouiller et se déconnecter",
+"where": [
+"presence.js"
+],
+"kind": "line",
+"ht": "Estati ou: chanje l, mare l ak Klepsid la, gade rapò tan an, oswa fèmen epi dekonekte"
 },
 {
 "en": "Your step is the stone in the light; the ones behind it are done. ",
