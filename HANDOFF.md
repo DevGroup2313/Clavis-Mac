@@ -1438,3 +1438,61 @@ THE FAMILY'S CONVENTIONS (keep them)
   t_interpres 77/77, t_browser148 60/60, t_browser172 17/17, t_tabs 48/48, t_lock 42/42, t_status 54/54, t_schedae 25/25, t_fontes 17/17,
   t_browser 38/38, t_browser155 23/23, t_display162 6/6, t_nav 13/13, t_lang all. t_gap fails its related searches check, as build 172
   does (not this build's).
+- Build 174 (4 December, from another session, commit 2af82f8): the bell's notices on the desktop and the browser's "Don't ask again"
+  are now named among the defaults in src/core.js, so both are read back at a new start (a setting not named there was dropped at every
+  start); tests/t_kept174.js chooses each, with the ground, and starts again (11 checks).
+- Build 175 (4 December): Home redesigned as she approved it in the preview, Browse opening the browser's Home, and lighter scenes.
+  (Written as 174 at first; another session had pushed its own build 174 that morning, so this one is 175, merged over it.)
+  HER WORDS. "I choose this design, please build it into the app"; "I want you to build the plate option of the search engine page as an
+  alternate option for the app's display ... and also make sure that the new 3D designs do not overheat my devices"; "I want the option to
+  clear the home page and only have the text box and astrolabe in view without the three cards at the bottom"; "I want clicking on the
+  "Browse" button on the search engine page to open up the web browser home page instead of just changing the text of the search box";
+  "The top header area of the new search engine page does look a bit weird, please fix it"; "I approve of the previews, please commit and
+  push it everywhere".
+  HOME (src/home175.js, its rules at the foot of src/clavis.css under "build 175"). The astrolabe stands beside the search, painted by
+  Clavis's own code (LV.astro, src/astro3d.js), its parts in layers as src/seal_options.js stacks them: each kind of search turns its rule,
+  the letters typed turn the rete, a press plays the seal's spin and glint. Display, Look, Home: The astrolabe (the default) or The plate,
+  the welcome door's engraving (UI.doorPlate's lines) in three layers at their depths, the rete turning over the plate. The question in
+  the name's ink, the kinds of search raised in their tray, the search on its sill with the wisteria well and the door's Wisteria key,
+  and the hint with its / key. UI.home is replaced whole; the old one stays in src/ui.js, unused.
+  THE BOOKCASE (src/shelf175.js). The three folders are the three bays of a case: Pick up where you left off (the last five searches as
+  volumes, Choose and Remove, a x on each), On your desk (what waits for later, then History, Fontes, Travel and Interpres), Kept on this
+  device (the Library as a cover with its count, the two latest pages kept, Take a topic offline). The volumes are Carpe Diem's own
+  rules in Clavis's leathers (no red, no green). The ids stay for the tests: home-last, home-history, home-fontes, home-travel,
+  home-interpres, home-library, home-offline, home-choose, home-remove. A folder set aside in the Author Studio sets its bay aside
+  (LV.studio.hidden; the event homecards redraws the case). The case alone is drawn again when History, the library or the waiting list
+  change, never the whole page, so words being typed are kept.
+  CLEAR THE PAGE. A key on the fold line lays the bookcase away and brings it back (LV.S.homeClear, remembered; also in Display, Look,
+  The bookcase). Display changes Home in place (setLook, clear), so the Display sheet stays open.
+  THE MASTHEAD ON HOME. On the page's own ground until the page runs under it (html.cv-scrolled), its ends lined up with the page's column
+  (1060 px) and its gilt rule with them, the name and the date on one line. By night Home's ground is the welcome door's.
+  BROWSE. On Home and on the results page Browse opens the browser's Home: its tab where the app has tabs (src/tabs.js X.home), and where
+  it has none (the iPhone, the iPad, the Fire tablet, the web) the same Home drawn over the page (src/browser.js X.homeHere,
+  section#cv-webhome): a strip with the search's own tab to go back, the address (an address opens the page, words search the whole
+  web), and the hall (drawHome, now drawing into either). Escape, the search's tab or The search engine go back.
+  A FAULT FOUND AND MENDED. openHere was called by the New tab's site tiles and the rows under Pick up where you left off on the
+  browser's Home, and never written (not in the built page either), so pressing one threw and opened nothing. It opens the page in the
+  tab in use when that is one of the browser's own pages, else in a new tab, and outside the tabs as every link does.
+  LIGHT ON THE DEVICE (her rule). Home's scenes run in one loop (src/home175.js): one scene at a time (the astrolabe or the plate, or the
+  bookcase while the pointer is over it), at most 30 frames a second, painted at a pixel ratio of 1.25 at most, only while the scene is on
+  the screen and Clavis is in use, still after 30 seconds untouched (12 on a touch screen, Ingenium's own touch test from its
+  source/build/modules/r324.js), and at once when Clavis is hidden, left for another window, or covered by the door, the browser's Home or a
+  site. While Home's scene moves, the seal in the bar rests (html.cv-hero-live). The app's own rest (src/core.js, cv-rest) comes after 30
+  seconds untouched, 12 on a touch screen (40 before). LV.homeScene() tells the tests what moves, how often, and at what cost.
+  ALSO MENDED WHILE TESTING. (1) With every key on the bar, a window between 1100 and about 1360 px ran the bar's last keys past the
+  window, so the page could slide sideways (the language list closed itself on its first press). It was there before this build on every
+  page at 1180 px; Home's one-line masthead made it wider. The bar now measures itself (src/ui.js UI.fitBar, html.cv-bar-tight) and, where a
+  key would not fit, folds its wide keys into the Menu as it does under 1100 px; Home's column alignment is kept for the simple bar only.
+  Checked at nine widths from 800 to 1920 px, in English, French and Kreyòl, both bars, Home and History: never wider than the window.
+  (2) Motion Still (and a device asking for less motion) now keeps Home's scene loop off altogether, not only its movement. (3) An address
+  typed in the browser's Home drawn over the page opens the page and leaves Home's kind of search as it was; words still search the whole
+  web; Home follows Everyday or Scholarly chosen elsewhere. (4) A section added in the Author Studio at the top of Home stands under the
+  search (it went above everything, the old search card being gone). (5) tools/i18n.py reads browser.js, shelf175.js and home175.js: 0
+  lines without French, 0 without Kreyòl.
+  TESTS. New tests/t_home175.js (48 checks): the astrolabe by default, its scene at most 30 frames a second (29.6 measured), painted at a
+  pixel ratio of 1.25 on a screen of 2, the bar's seal resting while it moves, still when the window is left, under the door, under the
+  browser's Home and the browser's tab, on another page, with Motion Still, and after 12 seconds untouched on a phone; the plate chosen in
+  Display in place; Clear the page by its key and by Display, remembered; every key of the three folders kept; searches as volumes, Choose
+  and Remove; Browse with no tabs and with tabs; no sideways scrolling on a phone; the bar never wider than the window. Updated to the new
+  Home: t_browse, t_menu, t_smoke, t_status, t_studio. Before pushing: t_home175 48/0, t_browse 41/0, t_interpres 77/0, t_menu 22/0,
+  t_status 54/0, t_studio 99/0; t_smoke 184/1 before the bar fix (the language list, mended above); the full suite runs after the push.

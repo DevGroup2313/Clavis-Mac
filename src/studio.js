@@ -285,8 +285,11 @@ function boostRules(rules){var out=[];for(var i=0;i<rules.length;i++){var r=rule
     else if(r.cssRules&&r.conditionText!==undefined){var inner=boostRules(r.cssRules),head=r.cssText.slice(0,r.cssText.indexOf("{"));out.push(head+"{\n"+inner.join("\n")+"\n}");}
     else out.push(r.cssText);}return out;}
 function boost(css){try{if(typeof CSSStyleSheet!=="function")return css;var sh=new CSSStyleSheet();if(typeof sh.replaceSync!=="function")return css;sh.replaceSync(String(css));var t=boostRules(sh.cssRules).join("\n");return t||css;}catch(e){return css;}}
+var hideKey="";
 function applyStyles(){var css="";if(!SAFE){Y.styles.forEach(function(s){if(s.on!==false&&s.css)css+="\n/* "+String(s.name||"style").replace(/\*\//g,"")+" */\n"+boost(s.css);});
-    Y.hide.cards.forEach(function(c){css+='\n.catalogue > .icard[data-card="'+c.replace(/[^a-z]/g,"")+'"]{display:none!important}';});}
+    /* build 175: Home's three folders are the bookcase's three bays now (src/home175.js); a folder set aside sets its bay aside */
+    Y.hide.cards.forEach(function(c){c=c.replace(/[^a-z]/g,"");css+='\n.catalogue > .icard[data-card="'+c+'"],.bcase .bc-bay[data-card="'+c+'"]{display:none!important}';});}
+  var hk=SAFE?"":Y.hide.cards.join(",");if(hk!==hideKey){hideKey=hk;if(LV.emit)LV.emit("homecards");}
   var el=document.getElementById("cv-st-layers");if(!css){if(el)el.remove();return;}if(!el){el=document.createElement("style");el.id="cv-st-layers";}el.textContent=css;document.head.appendChild(el);}
 /* a page or a section of HTML runs in a frame of its own, as a preview does: it cannot read her data, and its links open in a new window */
 function frameDoc(html){html=String(html||"");var base='<base target="_blank">';return /<head[^>]*>/i.test(html)?html.replace(/<head([^>]*)>/i,"<head$1>"+base):base+html;}
@@ -302,7 +305,7 @@ function md(src){var esc=LV.esc||function(s){return String(s).replace(/[&<>"]/g,
 function sections(){var m=$("main"),v=m&&m.querySelector(".view");LV.qsa(".cv-lyr",m||document).forEach(function(e){e.remove();});if(!v||SAFE)return;var path=LV.route().path;
   Y.sections.filter(function(s){return s.on!==false&&s.page===path;}).forEach(function(s){
     var c=h("section.cv-lyr",{"data-lyr":s.id},[s.title?h("h2.cv-lyr-h",{text:s.title}):null,s.kind==="html"?frame(s.body,s.title||T("A section of yours","Une section à vous","Yon seksyon pa w"),"cv-lyr-frame"):h("div.cv-lyr-md",{html:md(s.body)})]);
-    if(s.place==="top"){var at=path==="home"?v.querySelector(".drawer"):v.querySelector("h1")||v.querySelector("#crumbs");if(at&&at.parentNode)at.parentNode.insertBefore(c,at.nextSibling);else v.insertBefore(c,v.firstChild);}
+    if(s.place==="top"){/* build 175: on the new Home, under the search (section#hero); .drawer was the search card before */var at=path==="home"?(v.querySelector(".drawer")||v.querySelector("#hero")):v.querySelector("h1")||v.querySelector("#crumbs");if(at&&at.parentNode)at.parentNode.insertBefore(c,at.nextSibling);else v.insertBefore(c,v.firstChild);}
     else v.appendChild(c);});}
 function applyLayers(){try{applyStyles();}catch(e){LV.err&&LV.err(e,"studio styles");}try{sections();}catch(e){LV.err&&LV.err(e,"studio sections");}}
 var RAN=false;
@@ -1100,5 +1103,7 @@ window.addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(askE
 LV.studio={open:open,close:close,go:function(r){open(r);},dock:setDock,check:runAll,pick:function(on){on===false?pickOff():pickOn();},
   state:function(){return {open:!!room,room:cur,docked:docked,picking:picking,changes:changes(),words:clone(S.words),look:clone(S.look),side:clone(S.side),log:S.log.length,checked:TS.at,results:clone(TS.res),
     layers:{pages:Y.pages.length,sections:Y.sections.length,scripts:Y.scripts.length,styles:Y.styles.length,hidden:Y.hide.cards.slice()},safe:SAFE?SAFEWHY:""};},
-  bringIn:bringIn,report:report,allowed:allowed,side:side,barKey:barKey,pageName:pageName,safe:function(){return SAFE;},safeStart:safeStart};
+  bringIn:bringIn,report:report,allowed:allowed,side:side,barKey:barKey,pageName:pageName,safe:function(){return SAFE;},safeStart:safeStart,
+  /* build 175: the folders set aside, for Home's bookcase (src/home175.js) */
+  hidden:function(){return SAFE?[]:Y.hide.cards.slice();}};
 })();

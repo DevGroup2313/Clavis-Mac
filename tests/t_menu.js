@@ -20,13 +20,15 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
   await p.goto(url + (url.includes('?') ? '&' : '?') + 'nosw'); await p.waitForFunction(() => window.__cvReady === true, null, { timeout: 30000 });
 
   // ---- Home: Interpres on the desk's folder, a ruled line after Travel; none on "Kept on this device" ----
+  // build 175: the desk is a bay of the bookcase; each way in is a volume (div.bk), its spine carrying the id
   const home = await p.evaluate(() => { const i = document.getElementById('home-interpres'), t = document.getElementById('home-travel');
-    const cardOf = e => e && e.closest('.icard, .card, section'); return { same: !!(i && t && i.parentElement === t.parentElement), after: !!(t && t.nextElementSibling === i),
-      kept: [...document.querySelectorAll('.icard, .card')].filter(c => /Kept on this device/.test(c.textContent)).some(c => c.contains(i)), cls: i ? i.className : '' }; });
-  ok(home.same && home.after && !home.kept, 'Home: Interpres is one of the desk\'s ruled lines, after Travel, and gone from "Kept on this device"');
+    const bk = e => e && (e.closest('.bk') || e), bay = e => e && e.closest('.bc-bay');
+    return { same: !!(i && t && bay(i) && bay(i) === bay(t) && bay(i).getAttribute('data-card') === 'desk'), after: !!(t && i && bk(t).nextElementSibling === bk(i)),
+      kept: !!(i && bay(i) && bay(i).getAttribute('data-card') === 'kept') }; });
+  ok(home.same && home.after && !home.kept, 'Home: Interpres is one of the desk\'s volumes, after Travel, and not on "Kept on this device"');
   const rows = await p.evaluate(() => { const i = document.getElementById('home-interpres'), t = document.getElementById('home-travel'), a = i.getBoundingClientRect(), c = t.getBoundingClientRect();
     return { w: Math.round(a.width) === Math.round(c.width), h: Math.abs(a.height - c.height) < 2 }; });
-  ok(rows.w && rows.h, 'and it has the same shape as Travel\'s line');
+  ok(rows.w && rows.h, 'and it has the same shape as Travel\'s volume');
 
   // ---- the Menu ----
   await p.click('#bar-menu'); await p.waitForSelector('.sheet.mn-sheet .mn'); await p.waitForTimeout(900);

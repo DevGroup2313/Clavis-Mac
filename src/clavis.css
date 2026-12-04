@@ -3996,3 +3996,467 @@ html[data-dress] .sheet.mn-sheet .key.cv-gem.cv-dock{padding:0 10px}
    white ground) are more particular than the clear one and stood over it, so the page over a site in the browser was white, hiding the
    site; the clear rule now carries an id's weight. ============ */
 html.cv-clear:not(#cv-none),html.cv-clear:not(#cv-none) body{background:transparent !important}
+
+/* ============ build 175: Home, the astrolabe beside the search (or the welcome door's plate behind it), and under it the bookcase ============
+   Her words (3 and 4 December 2026): "I choose this design, please build it into the app"; "I want you to build the plate option of the
+   search engine page as an alternate option for the app's display"; "I want the option to clear the home page and only have the text box
+   and astrolabe in view without the three cards at the bottom"; "The top header area of the new search engine page does look a bit weird,
+   please fix it"; "I approve of the previews, please commit and push it everywhere". The approved preview's rules, on the app's own
+   colours (src/home175.js draws it, src/shelf175.js the bookcase): the question in the name's ink, the strap's gilt lines, the kinds of
+   search raised in their tray, the search on its sill with the wisteria well and the door's Wisteria key, the astrolabe beside it (or the
+   plate behind it), the fold key, and the bookcase. ============ */
+.view.home.h175{--hl-q:var(--accent-edge);--hl-plum:var(--gold-ink);--hl-line:rgb(var(--gw));--hl-engr:var(--gold);--hl-engr-o:.16;--hl-lit:#a87a2a;--hl-lit-o:.5;
+  --hl-sill:linear-gradient(180deg,var(--paper),var(--paper-2));
+  --hl-sill-sh:0 0 0 1px rgba(var(--fam),.09),0 4px 0 -1px var(--key-lip),0 18px 32px -18px rgba(var(--fam),.42),inset 0 1px 0 rgba(255,255,255,.95);
+  --hl-well:var(--paper-3);--hl-well-edge:color-mix(in srgb,var(--t3,#b48cbb) 62%,transparent);--hl-well-in:inset 0 2px 5px rgba(var(--fam),.13);
+  --hl-well-ring:0 0 0 3px color-mix(in srgb,var(--t3,#b48cbb) 20%,transparent);--hl-gild:rgba(0,0,0,0);
+  --hl-on-in:inset 0 0 0 1px var(--prim-gilt),inset 0 1px 0 rgba(255,255,255,.18);--hl-on-cast:var(--key-cast);
+  display:block;max-width:none;margin:0;text-align:left;align-items:initial;overflow-x:clip;
+  padding:0 max(5vw,16px,env(safe-area-inset-right,0px)) 104px max(5vw,16px,env(safe-area-inset-left,0px))}
+html[data-dress="night"] .view.home.h175{--hl-q:var(--ink);--hl-plum:var(--gold);--hl-engr-o:.13;--hl-lit:#e8cf98;--hl-lit-o:.55;
+  --hl-sill:linear-gradient(180deg,#251d2b,#1d1622);
+  --hl-sill-sh:0 0 0 1px rgba(220,200,232,.12),0 4px 0 -1px #030304,0 4px 0 0 rgba(226,205,160,.1),0 20px 34px -16px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.06);
+  --hl-well:#111114;--hl-well-edge:rgba(226,205,160,.66);--hl-well-in:inset 0 2px 6px rgba(0,0,0,.7);--hl-well-ring:0 0 0 3px rgba(226,205,160,.14);--hl-gild:rgba(226,205,160,.16);
+  --hl-on-in:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(90,50,110,.22),inset 0 0 0 1px rgba(255,250,255,.5);--hl-on-cast:0 4.5px 7px -4px rgba(190,150,220,.13)}
+/* the rosette behind the old Home is not this Home's: the plate is */
+.view.home.h175::before{content:none;animation:none}
+
+/* the hero: the plate behind the search, centred; or the astrolabe beside it */
+.h175 .hero{position:relative;display:grid;justify-content:center;justify-items:center;grid-template-columns:minmax(0,680px);grid-template-areas:"q" "seg" "form" "hint";
+  padding:clamp(40px,10.5vh,120px) 0 clamp(44px,8vh,92px);text-align:center}
+.h175 .hq{grid-area:q;position:relative;z-index:1;margin:0 0 18px;font:italic 500 clamp(31px,3.6vw,44px)/1.1 var(--serif);letter-spacing:.004em;color:var(--hl-q)}
+.h175 .h-strap{grid-area:seg;position:relative;z-index:1;display:flex;align-items:center;gap:14px;justify-content:center;width:100%;margin:0 0 22px}
+.h175 .h-strap::before,.h175 .h-strap::after{content:"";flex:1;max-width:110px;height:1px;background:var(--hl-line);opacity:.7}
+/* the kinds of search: raised keys in their sunk tray, the chosen one onyx by day and lilac by night (the door's own keys) */
+.view.home.h175 .modes{display:inline-flex;flex-wrap:nowrap;gap:3px;padding:3px;border-radius:20px;background:var(--track);
+  box-shadow:inset 0 2px 4px rgba(var(--fam),.16),inset 0 0 0 1px rgba(var(--fam),.07),0 1px 0 rgba(255,255,255,.8)}
+html[data-dress="night"] .view.home.h175 .modes{box-shadow:inset 0 2px 4px rgba(0,0,0,.55),inset 0 0 0 1px rgba(220,200,232,.07),0 1px 0 rgba(255,255,255,.05)}
+.view.home.h175 .modes .key{--l:2.5px;min-height:30px;height:auto;padding:0 13px;gap:6px;border-radius:999px;border:1px solid transparent;background:var(--key-face);color:var(--ink-2);filter:none;
+  font:600 13.4px/1.2 var(--sans);letter-spacing:.005em;transform:translateY(0);
+  box-shadow:0 var(--l) 0 var(--key-lip),0 var(--l) 0 1px var(--hl-gild),var(--key-cast),var(--key-in);
+  transition:transform .14s cubic-bezier(.3,1.5,.6,1),box-shadow .14s ease,color .16s ease}
+.view.home.h175 .modes .key:not([aria-pressed="true"]):hover,.view.home.h175 .modes .key:not([aria-pressed="true"]):focus-visible{--l:4.5px;transform:translateY(-2px);color:var(--ink);background:var(--key-face);
+  box-shadow:0 var(--l) 0 var(--key-lip),0 var(--l) 0 1px var(--hl-gild),var(--key-cast),var(--key-in)}
+.view.home.h175 .modes .key:active{--l:0px;transform:translateY(2.5px);transition-duration:.05s}
+.view.home.h175 .modes .key[aria-pressed="true"]{background:var(--prim-face);color:var(--on-prim);border-color:var(--prim-line);
+  box-shadow:0 var(--l) 0 var(--prim-lip),var(--hl-on-cast),var(--hl-on-in)}
+.view.home.h175 .modes .key[aria-pressed="true"]:hover{--l:4.5px;transform:translateY(-2px);color:var(--on-prim);background:var(--prim-face);filter:none;box-shadow:0 var(--l) 0 var(--prim-lip),var(--hl-on-cast),var(--hl-on-in)}
+.h175 .modes .ix{font:700 10.5px/1 var(--caps);letter-spacing:.14em;color:var(--hl-plum);opacity:.8}
+.h175 .modes .key[aria-pressed="true"] .ix{color:inherit;opacity:.75}
+/* the search: the well set in its sill */
+.view.home.h175 .qform{grid-area:form;position:relative;z-index:2;width:100%;max-width:680px;margin:0;padding:6px;border-radius:999px;background:var(--hl-sill);box-shadow:var(--hl-sill-sh);
+  transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.view.home.h175 .qform:hover{transform:translateY(-1px)}
+.view.home.h175 .qbox{display:flex;align-items:center;gap:6px;min-height:56px;padding:5px 5px 5px 18px;border-radius:999px;background:var(--hl-well);border:1px solid var(--hl-well-edge);
+  box-shadow:var(--hl-well-in);transform:none;transition:box-shadow .2s ease}
+.view.home.h175 .qbox:hover{transform:none;border-color:var(--hl-well-edge);box-shadow:var(--hl-well-in)}
+.view.home.h175 .qform:focus-within .qbox{border-color:var(--hl-well-edge);box-shadow:var(--hl-well-in),var(--hl-well-ring)}
+.view.home.h175 .qbox .glass{width:20px;height:20px;color:var(--ink-3)}
+.view.home.h175 .qbox input{height:44px;padding:0 6px;font:400 17px/1.2 var(--sans);color:var(--ink)}
+.view.home.h175 .qbox input::placeholder{color:var(--ink-3);opacity:.9}
+.view.home.h175 .qbox .clear{width:30px;height:30px;font:500 18px/1 var(--sans)}
+/* Search wears the door's Wisteria key (the main keys' own rule, build 170, sets its face with !important everywhere; this one stands over it) */
+html[data-dress] .view.home.h175 .qbox .key.primary:not(#sn-new){min-height:44px !important;height:auto !important;padding:0 22px !important;border-radius:999px !important;
+  color:#61386a !important;text-shadow:none !important;font:600 17.9px/1.1 var(--serif) !important;letter-spacing:.01em;
+  background:linear-gradient(180deg,#f8f1fa,#ecdff1) !important;border:1px solid rgba(97,56,106,.22) !important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -3px 5px rgba(97,56,106,.16),0 1px 1px rgba(74,44,62,.3),0 3px 4px rgba(74,44,62,.22),0 6px 9px rgba(74,44,62,.16),0 12px 20px rgba(74,44,62,.1) !important;
+  transition:transform .09s cubic-bezier(.3,1.5,.6,1),box-shadow .09s ease,background .14s ease !important}
+html[data-dress] .view.home.h175 .qbox .key.primary:not(#sn-new):hover,html[data-dress] .view.home.h175 .qbox .key.primary:not(#sn-new):focus-visible{transform:translateY(-3px);filter:none !important;
+  color:#4f2b58 !important;background:linear-gradient(180deg,#fbf6fc,#efe3f3) !important;
+  box-shadow:inset 0 1.5px 0 #ffffff,0 3px 4px rgba(74,44,62,.22),0 9px 16px rgba(74,44,62,.17),0 18px 32px rgba(74,44,62,.12) !important}
+html[data-dress] .view.home.h175 .qbox .key.primary:not(#sn-new):active{transform:translateY(1px);transition-duration:.04s !important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -3px 5px rgba(97,56,106,.16),0 1px 1px rgba(74,44,62,.3),0 3px 4px rgba(74,44,62,.22) !important}
+html[data-dress="night"] .view.home.h175 .qbox .key.primary:not(#sn-new){color:#d4bde2 !important;background:linear-gradient(180deg,#3a2c44,#2b2033) !important;border-color:rgba(212,189,226,.2) !important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.16),inset 0 -3px 5px rgba(0,0,0,.45),0 1px 1px rgba(0,0,0,.65),0 3px 4px rgba(0,0,0,.55),0 6px 9px rgba(0,0,0,.45),0 12px 20px rgba(0,0,0,.32) !important}
+html[data-dress="night"] .view.home.h175 .qbox .key.primary:not(#sn-new):hover,html[data-dress="night"] .view.home.h175 .qbox .key.primary:not(#sn-new):focus-visible{color:#e6d6ef !important;
+  background:linear-gradient(180deg,#42324d,#302439) !important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.2),0 3px 4px rgba(0,0,0,.55),0 9px 16px rgba(0,0,0,.45),0 18px 32px rgba(0,0,0,.35) !important}
+html[data-dress="night"] .view.home.h175 .qbox .key.primary:not(#sn-new):active{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.16),inset 0 -3px 5px rgba(0,0,0,.45),0 1px 1px rgba(0,0,0,.65),0 3px 4px rgba(0,0,0,.55) !important}
+/* the line under the search, with the / key raised as a key */
+.view.home.h175 .qhint{grid-area:hint;position:relative;z-index:1;margin:16px 0 0;font:italic 500 17px/1.45 var(--serif);color:var(--ink-3);text-align:inherit}
+.h175 .qhint kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin:0 2px;border-radius:7px;border:1px solid var(--key-line);background:var(--key-face);color:var(--ink-2);
+  font:600 13px/1 var(--sans);font-style:normal;box-shadow:0 2px 0 var(--key-lip),var(--key-in);vertical-align:2px}
+
+/* I · the plate: the door's engraving, in depth */
+.h175 .plate3d{position:absolute;left:50%;top:var(--pt,-200px);width:var(--P);height:var(--P);margin-left:calc(var(--P) / -2);--P:max(118vmin,880px);perspective:1800px;pointer-events:none;z-index:0}
+.h175 .p-tilt,.h175 .p-lay,.h175 .p-rot,.h175 .p-base,.h175 .p-lit{position:absolute;inset:0}
+.h175 .p-tilt{transform-style:preserve-3d}
+.h175 .p-lay svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.h175 .p-base{color:var(--hl-engr);opacity:var(--hl-engr-o)}
+.h175 .p-lit{color:var(--hl-lit);opacity:var(--hl-lit-o);
+  -webkit-mask-image:radial-gradient(circle var(--lr,230px) at var(--lx,30%) var(--ly,30%),#000 0%,rgba(0,0,0,.42) 46%,rgba(0,0,0,0) 100%);
+  mask-image:radial-gradient(circle var(--lr,230px) at var(--lx,30%) var(--ly,30%),#000 0%,rgba(0,0,0,.42) 46%,rgba(0,0,0,0) 100%)}
+.h175 .p-grid{transform:translateZ(-36px)}
+.h175 .p-rete{transform:translateZ(56px)}
+
+/* II · the astrolabe: Clavis's own, painted by its own code, its parts standing in layers */
+.h175 .inst{grid-area:inst;display:none;position:relative;width:var(--S);height:var(--S);--S:300px;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:30%;outline:none}
+.h175 .i-halo{position:absolute;left:50%;top:61.667%;width:calc(var(--S) * 2.15);height:calc(var(--S) * 2.15);translate:-50% -50%;color:var(--hl-engr);opacity:var(--hl-engr-o);pointer-events:none}
+.h175 .i-halo svg{width:100%;height:100%;display:block}
+.h175 .i-tilt,.h175 .i-sway{position:absolute;inset:0}
+.h175 .i-sway{transform-origin:50% 3.3%}
+.h175 .i-sway canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.h175 .ax-rete,.h175 .ax-rule{transform-origin:50% 61.667%}
+.h175 .ax-rete-cast{transform-origin:50.735% 62.577%}
+.h175 .ax-rule-cast{transform-origin:51.207% 63.162%}
+.h175 .ax-glint{opacity:0;transition:opacity .16s ease}
+.h175 .ax-glint.on{opacity:1}
+.h175 .inst:focus-visible .i-sway{filter:drop-shadow(0 6px 0 rgba(var(--gw),.28))}
+.h175[data-look="astro"] .plate3d{display:none}
+.h175[data-look="astro"] .inst{display:block}
+.h175[data-look="astro"] .hero{max-width:1060px;margin:0 auto;justify-content:stretch;grid-template-columns:calc((100% - 36px) / 3) minmax(0,1fr);
+  grid-template-areas:"inst q" "inst seg" "inst form" "inst hint";column-gap:18px;justify-items:start;align-items:center;text-align:left;align-content:center}
+.h175[data-look="astro"] .inst{align-self:center;justify-self:center;grid-row:1 / span 4}
+.view.home.h175[data-look="astro"] .qform{max-width:640px}
+.h175[data-look="astro"] .hq{font-size:clamp(32px,3.7vw,46px);margin-bottom:16px}
+.h175[data-look="astro"] .h-strap{justify-content:flex-start;margin-bottom:20px}
+.h175[data-look="astro"] .h-strap::before{display:none}
+.h175[data-look="astro"] .h-strap::after{max-width:150px}
+
+/* the fold: the key that clears the page, or brings the bookcase back */
+.h175 .fold-line{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:14px;max-width:1060px;margin:0 auto 20px}
+.h175 .fold-line::before,.h175 .fold-line::after{content:"";flex:1;max-width:230px;height:1px;background:linear-gradient(90deg,rgba(0,0,0,0),var(--hl-line));opacity:.6}
+.h175 .fold-line::after{background:linear-gradient(270deg,rgba(0,0,0,0),var(--hl-line))}
+.view.home.h175 .fold-k{min-height:30px;padding:0 14px 0 11px;font-size:12.8px;gap:7px}
+.h175 .fold-k .fold-ico{display:inline-flex}
+.h175 .fold-k svg{width:11px;height:11px;transition:transform .35s var(--ease)}
+.h175[data-cards="clear"] .fold-k svg{transform:rotate(180deg)}
+.h175 .cards-wrap{transition:opacity .32s var(--ease),translate .38s var(--ease)}
+.h175[data-cards="leaving"] .cards-wrap,.h175[data-cards="clear"] .cards-wrap{opacity:0;translate:0 18px;pointer-events:none}
+.view.home.h175[data-cards="clear"]{padding-bottom:84px}
+.h175[data-cards="clear"] .hero{min-height:calc(100svh - 4.375rem - 70px - 84px);align-content:center}
+
+/* the masthead on Home: on the page's own ground until the page runs under it, its ends lined up with the page's column and its gilt rule
+   with them, the name and the date on one line (the approved preview's masthead) */
+html.cv-home .bar{transition:background-color .3s var(--ease),box-shadow .3s var(--ease)}
+/* lined up with the page's column only with the simple bar: with every key on it, the bar keeps its own ends, so no key runs past the window */
+html.cv-home[data-bar="simple"] .bar{padding-left:max(5vw,16px,calc((100% - 1060px) / 2));padding-right:max(5vw,16px,calc((100% - 1060px) / 2));
+  background-size:calc(100% - 2 * max(5vw,16px,calc((100% - 1060px) / 2))) 1px;background-position:center bottom}
+html.cv-home:not(.cv-scrolled) .bar{background-color:transparent !important;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.cv-home .bar{min-height:4.375rem}
+@media (max-width:720px){html.cv-home .bar{min-height:3.9rem}}
+/* the page's ground on Home by night is the welcome door's (as in the approved preview): the aubergine lit softly from above */
+html.cv-home[data-dress="night"]:not(.cv-clear) body{background:radial-gradient(130% 90% at 50% 0%,color-mix(in srgb,var(--paper) 88%,#ffffff 12%) 0%,var(--paper) 45%,var(--bg) 100%)}
+html.cv-home .brand > span{flex-direction:row;align-items:center;gap:15px}
+html.cv-home .brand b{font-size:1.75rem}
+html.cv-home .brand small{position:relative;padding-left:16px}
+html.cv-home .brand small::before{content:"";position:absolute;left:0;top:50%;width:1px;height:20px;translate:0 -50%;background:rgb(var(--gw));opacity:.75}
+@media (max-width:720px){html.cv-home .brand b{font-size:1.3rem}}
+/* one scene moves at a time: while Home's moves, the seal in the bar rests where it stands (it moves again under the pointer) */
+html.cv-hero-live .bar .seal3d:not(.s3-live):not(.s3-hover):not(.s3-down),html.cv-hero-live .bar .seal3d:not(.s3-live):not(.s3-hover):not(.s3-down) *{animation-play-state:paused !important}
+
+@media (max-width:960px){.h175[data-look="astro"] .inst{--S:240px}}
+@media (max-width:640px){
+  .h175 .hero{padding:clamp(30px,6vh,56px) 0 40px}
+  .view.home.h175 .modes .key{padding:0 10px;font-size:12.8px}
+  .h175 .h-strap{gap:10px}.h175 .h-strap::before,.h175 .h-strap::after{max-width:24px}
+  .view.home.h175 .qbox{min-height:52px;padding-left:14px}
+  html[data-dress] .view.home.h175 .qbox .key.primary:not(#sn-new){min-height:40px !important;padding:0 16px !important;font-size:16.5px !important}
+  .view.home.h175 .qhint{font-size:16px}
+  .h175 .fold-line::before,.h175 .fold-line::after{max-width:60px}
+  .h175[data-cards="clear"] .hero{min-height:calc(100svh - 6rem - 70px - 84px)}
+  .h175[data-look="astro"] .hero{grid-template-columns:minmax(0,1fr) 112px;grid-template-areas:"q inst" "seg seg" "form form" "hint hint";column-gap:14px}
+  .h175[data-look="astro"] .inst{--S:112px;grid-row:auto;align-self:center}
+  .h175[data-look="astro"] .hq{font-size:31px;margin:0}
+  .h175[data-look="astro"] .h-strap{margin:18px 0 18px}
+}
+@media (max-width:380px){.view.home.h175 .modes .key{padding:0 8px}.h175 .modes .key .ix{display:none}}
+@media (prefers-reduced-motion:reduce){.h175 .key,.h175 .qform,.h175 .cards-wrap,.h175 .fold-k svg{transition-duration:.01s !important}}
+html[data-motion="still"] .h175 :is(.key,.qform,.cards-wrap,.fold-k svg){transition-duration:.01s !important}
+html[data-motion="still"] .view.home.h175 .qform:hover,html[data-motion="still"] .view.home.h175 .modes .key:hover,
+html[data-dress][data-motion="still"] .view.home.h175 .qbox .key.primary:not(#sn-new):hover{transform:none}
+html[data-depth="flat"] .view.home.h175 .qform{box-shadow:0 0 0 1px rgba(var(--fam),.09)}
+
+/* the browser's own Home drawn over the page where the app has no tabs (src/browser.js X.homeHere): its strip with the search's own tab,
+   the address, and the hall the tab shows (the same rules, .nh-hall and its parts). The search's tab and "The search engine" go back. */
+#cv-webhome{position:fixed;inset:0;z-index:85;display:flex;flex-direction:column;overflow:auto;scrollbar-width:none;background:var(--bg);color:var(--ink);
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);animation:viewIn calc(.24s * var(--dur)) var(--ease)}
+#cv-webhome::-webkit-scrollbar{display:none}
+html.cv-webhome-on body{overflow:hidden}
+#cv-webhome .wh-strip{position:sticky;top:0;z-index:2;display:flex;align-items:flex-end;gap:3px;height:38px;flex:none;padding:6px 10px 0;background:var(--bg-2);border-bottom:1px solid var(--hair);overflow:hidden}
+#cv-webhome .wh-tab{position:relative;display:flex;align-items:center;gap:7px;flex:0 1 210px;min-width:84px;max-width:240px;height:31px;margin-bottom:-1px;padding:0 12px 0 11px;border-radius:10px 10px 0 0;
+  border:1px solid transparent;border-bottom:0;background:none;color:var(--ink-3);font:500 12.5px/1 var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background-color .15s ease,color .15s ease,transform .16s cubic-bezier(.3,1.5,.6,1)}
+#cv-webhome .wh-tab:not(.on):hover{transform:translateY(-1px);background:color-mix(in srgb,var(--paper) 55%,transparent);color:var(--ink-2)}
+#cv-webhome .wh-tab.on{background:var(--paper);color:var(--ink);border-color:var(--key-line);z-index:1;cursor:default;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 -2px 6px -2px rgba(var(--fam),.12)}
+html[data-dress="night"] #cv-webhome .wh-tab.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 -2px 8px -2px rgba(0,0,0,.5)}
+#cv-webhome .wh-clv{flex:0 0 auto;min-width:0;padding-right:14px;font:600 15.5px/1 var(--serif);letter-spacing:.01em;color:var(--ink)}
+#cv-webhome .wh-clv .seal-mini{width:18px;height:18px}
+#cv-webhome .wh-ic{display:inline-flex}
+#cv-webhome .wh-ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#cv-webhome .wh-tab.on .wh-ic{color:var(--gold-ink)}
+html[data-dress="night"] #cv-webhome .wh-tab.on .wh-ic{color:var(--gold-hi)}
+#cv-webhome .wh-row{display:flex;align-items:center;gap:6px;flex:none;padding:8px max(16px,2vw);background:var(--paper);border-bottom:1px solid var(--hair);box-shadow:0 8px 22px -18px rgba(var(--fam),.45)}
+#cv-webhome .wh-addr{flex:1;min-width:0;display:flex;margin:0}
+#cv-webhome .wh-addr input{flex:1;min-width:0;height:34px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--t3,#b48cbb) 62%,transparent);background:var(--paper-3);color:var(--ink);
+  font:400 14.5px/1 var(--sans);box-shadow:inset 0 2px 5px rgba(var(--fam),.13);transition:box-shadow .2s ease;outline:none}
+#cv-webhome .wh-addr input:focus{box-shadow:inset 0 2px 5px rgba(var(--fam),.13),0 0 0 3px color-mix(in srgb,var(--t3,#b48cbb) 20%,transparent)}
+html[data-dress="night"] #cv-webhome .wh-addr input{background:#111114;border-color:rgba(226,205,160,.66);box-shadow:inset 0 2px 6px rgba(0,0,0,.7)}
+html[data-dress="night"] #cv-webhome .wh-addr input:focus{box-shadow:inset 0 2px 6px rgba(0,0,0,.7),0 0 0 3px rgba(226,205,160,.14)}
+#cv-webhome .wh-addr input::placeholder{color:var(--ink-3)}
+#cv-webhome .nt-wrap{width:100%}
+#cv-webhome .nh-hall{padding-top:6vh}
+@media (prefers-reduced-motion:reduce){#cv-webhome{animation:none}}
+html[data-motion="still"] #cv-webhome{animation:none}
+
+/* ============ build 175: the bookcase (src/shelf175.js), as approved in the preview ============ */
+/* ======================================================================================
+   THE BOOKCASE at its first size: the first preview's case (src/shelf175.js), and in it Carpe Diem's own volumes (its .book-spine,
+   .sp-, .cov-, gilt and leather rules and its volume's card, copied as they are, less its red and green leathers), with Clavis's
+   leathers and the few rules Clavis adds at the foot.
+   ====================================================================================== */
+/* Carpe Diem's own two type stacks. Carpe Diem carries no fonts of its own, so its "Cinzel" is found only when Cinzel is installed on
+   the device; Clavis carries Cinzel, so the volumes name it through a local-only alias and resolve as Carpe Diem's do. */
+@font-face{font-family:"CD Cinzel";src:local("Cinzel Regular"),local("Cinzel-Regular");font-weight:400 600}
+@font-face{font-family:"CD Cinzel";src:local("Cinzel Bold"),local("Cinzel-Bold");font-weight:700 900}
+.bcase,#lib-preview{--cd-serif:Georgia,"Iowan Old Style","Times New Roman",serif;--cd-display:"CD Cinzel","Trajan Pro","Optima",Georgia,"Times New Roman",serif}
+/* ---------- the case (the first preview) ---------- */
+:root{--bc-1:#f6f0f9;--bc-2:#ede3f2;--bc-3:#e2d5e9;--bc-rim:rgba(97,56,106,.17);--bc-lip:#d8c7e1;--bc-cast:rgba(74,44,62,.34);
+  --bc-in:inset 0 3px 14px rgba(74,44,62,.14),inset 0 -3px 10px rgba(74,44,62,.1);
+  --bc-f1:#f4edf8;--bc-f2:#e9deef;--bc-f3:#dacbe3;--bc-f-in:inset 0 2px 4px rgba(74,44,62,.2),inset 0 -1px 2px rgba(74,44,62,.14);
+  --bc-p1:#ece2f1;--bc-p2:#ddcfe5;--bc-p3:#cdbcd7;
+  --bc-n1:rgba(84,48,94,.3);--bc-n2:rgba(84,48,94,.15);--bc-n3:rgba(84,48,94,.06);--bc-n4:rgba(84,48,94,.02);--bc-nc:#f2ebf5;
+  --bc-nsh:rgba(64,32,74,.46);--bc-nsh2:rgba(64,32,74,.24);
+  --bc-b1:#f7f1fa;--bc-b2:#ebe1f0;--bc-b3:#dccee3;--bc-b4:#c5b2cf;--bc-bcast:rgba(64,32,74,.3);--bc-bhi:rgba(255,255,255,.92);--bc-blo:rgba(64,32,74,.16);
+  --bc-gl:rgba(176,130,44,.9);--bc-label:#7c5a17;--bc-label-sh:0 1px 0 rgba(255,255,255,.85);--bc-ix:#7a416f;
+  --bc-grain-o:1;--bk-cast:rgba(52,24,60,.34);--bk-cast-h:rgba(52,24,60,.3);
+  --sp-e0:rgba(52,24,62,.34);--sp-e1:rgba(52,24,62,.1);--sp-band-hi:rgba(255,255,255,.4);--sp-band-lo:rgba(52,24,62,.3);
+  --pg:#fbf5e8;--pg-2:#efe3c8;--pg-gilt:#c9a250;--bk-tip-bg:var(--face)}
+html[data-dress=night]{--bc-1:#24171f;--bc-2:#1a1017;--bc-3:#0e080c;--bc-rim:rgba(226,205,160,.15);--bc-lip:#050306;--bc-cast:rgba(0,0,0,.72);
+  --bc-in:inset 0 3px 16px rgba(0,0,0,.72),inset 0 -3px 12px rgba(0,0,0,.6);
+  --bc-f1:#3d2834;--bc-f2:#2c1b26;--bc-f3:#1a0f17;--bc-f-in:inset 0 2px 4px rgba(0,0,0,.5),inset 0 -1px 2px rgba(0,0,0,.35);
+  --bc-p1:#36232e;--bc-p2:#271820;--bc-p3:#170d14;
+  --bc-n1:rgba(0,0,0,.62);--bc-n2:rgba(0,0,0,.34);--bc-n3:rgba(0,0,0,.14);--bc-n4:rgba(0,0,0,.05);--bc-nc:#1b1018;
+  --bc-nsh:rgba(0,0,0,.85);--bc-nsh2:rgba(0,0,0,.6);
+  --bc-b1:#3f2a35;--bc-b2:#2e1d27;--bc-b3:#1c1118;--bc-b4:#080406;--bc-bcast:rgba(0,0,0,.78);--bc-bhi:rgba(255,220,168,.12);--bc-blo:rgba(0,0,0,.66);
+  --bc-gl:rgba(232,201,106,.5);--bc-label:#d9bd7a;--bc-label-sh:0 1px 1px rgba(0,0,0,.6);--bc-ix:#cdb0dc;
+  --bk-cast:rgba(0,0,0,.72);--bk-cast-h:rgba(0,0,0,.62);
+  --sp-e0:rgba(0,0,0,.5);--sp-e1:rgba(0,0,0,.16);--sp-band-hi:rgba(255,240,208,.2);--sp-band-lo:rgba(0,0,0,.42);
+  --pg:#d8caa9;--pg-2:#b9a77f;--pg-gilt:#d6b46a}
+.bcase{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:14px 24px 0;border-radius:8px;
+  background-color:var(--bc-2);background-image:var(--grain-v),linear-gradient(180deg,var(--bc-1) 0%,var(--bc-2) 62%,var(--bc-3) 100%);background-size:380px 100%,auto;
+  box-shadow:var(--bc-in),0 0 0 1px var(--bc-rim),0 4px 0 -1px var(--bc-lip),0 24px 38px -22px var(--bc-cast),0 46px 80px -46px var(--bc-cast);
+  transform-origin:50% 100%;will-change:transform}
+.bcase::before,.bcase::after{content:"";position:absolute;top:0;bottom:0;width:15px;z-index:4;pointer-events:none;background-color:var(--bc-p2);
+  background-image:var(--orn-side),var(--grain-v),linear-gradient(90deg,var(--bc-p3),var(--bc-p1) 50%,var(--bc-p3));background-repeat:repeat-y,repeat,no-repeat;background-position:center top,center,center;background-size:15px 21px,60px 100%,auto}
+.bcase::before{left:0;border-radius:8px 0 0 8px;box-shadow:inset -5px 0 9px var(--bc-nsh2),inset 3px 0 3px var(--bc-bhi)}
+.bcase::after{right:0;border-radius:0 8px 8px 0;box-shadow:inset 5px 0 8px var(--bc-nsh2),inset -3px 0 3px var(--bc-bhi)}
+.bc-frieze{position:relative;height:30px;margin:-4px -9px 12px;border-radius:4px;
+  background-image:var(--orn-frieze),var(--grain-h),linear-gradient(180deg,var(--bc-f1) 0%,var(--bc-f2) 55%,var(--bc-f3) 100%);
+  background-size:24px 30px,1400px 30px,auto;background-repeat:repeat-x,no-repeat,no-repeat;background-position:center;box-shadow:var(--bc-f-in)}
+.bc-plinth{position:relative;height:24px;margin:12px -9px 0;border-radius:3px 3px 6px 6px;
+  background-image:var(--orn-board),var(--grain-h),linear-gradient(180deg,var(--bc-f1) 0%,var(--bc-f2) 45%,var(--bc-f3) 100%);
+  background-size:12px 14px,1400px 25px,auto;background-repeat:repeat-x,no-repeat,no-repeat;background-position:center;box-shadow:var(--bc-f-in)}
+.bc-ros{position:absolute;width:20px;height:20px;background:var(--orn-ros) center/contain no-repeat;pointer-events:none;z-index:5}
+.bc-ros.tl{top:15px;left:-3px}
+.bc-ros.tr{top:15px;right:-3px}
+.bc-ros.bl{bottom:2px;left:-3px}
+.bc-ros.br{bottom:2px;right:-3px}
+.bc-bays{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr);column-gap:10px;align-items:stretch}
+.bc-side{border-radius:3px;background-image:var(--orn-side),linear-gradient(90deg,var(--bc-p3) 0%,var(--bc-p1) 50%,var(--bc-p3) 100%);background-repeat:repeat-y,no-repeat;
+  background-position:center top,center;background-size:16px 21px,auto;box-shadow:inset 0 1px 3px var(--bc-nsh2),inset 0 -1px 3px var(--bc-nsh2);pointer-events:none}
+.bc-bay{position:relative;display:flex;flex-direction:column;min-width:0}
+.bc-lab{display:flex;align-items:center;gap:8px;min-height:30px;margin:0 0 6px 4px}
+.bc-label{flex:1;margin:0;font:700 10.6px/1.3 var(--caps);letter-spacing:.16em;text-transform:uppercase;color:var(--bc-label);text-shadow:var(--bc-label-sh)}
+.bc-label .ix{color:var(--bc-ix);margin-right:.2em}
+.bc-tools{display:flex;gap:6px;flex:none}
+.bc-tools .key{min-height:26px;padding:0 11px;font-size:12px}
+.bc-tools .key[disabled]{opacity:.45;pointer-events:none;box-shadow:none}
+.bc-books{position:relative;display:flex;align-items:flex-end;gap:5px;min-height:226px;padding:30px 12px 0;border-radius:4px 4px 0 0;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;background-color:var(--bc-nc);background-image:linear-gradient(180deg,var(--bc-n1),var(--bc-n2) 32%,var(--bc-n3) 62%,var(--bc-n4)),var(--grain-v);background-size:auto,300px 100%;
+  box-shadow:inset 0 18px 30px -10px var(--bc-nsh),inset 0 -22px 30px -12px var(--bc-nsh2),inset 6px 0 12px -6px var(--bc-nsh2),inset -6px 0 12px -6px var(--bc-nsh2);
+  perspective:640px;perspective-origin:var(--ex,50%) var(--ey,-20%)}
+.bc-books::-webkit-scrollbar{display:none}
+.bc-empty{align-self:center;margin:0 auto 64px;max-width:17rem;font:italic 500 16px/1.4 var(--serif);color:var(--ink-3);text-align:center}
+.bc-board{position:relative;height:24px;border-radius:2px 2px 4px 4px;
+  background-image:var(--orn-board),var(--grain-h),linear-gradient(180deg,var(--bc-b1) 0%,var(--bc-b2) 32%,var(--bc-b3) 70%,var(--bc-b4) 100%);
+  background-size:12px 14px,1400px 25px,auto;background-repeat:repeat-x,no-repeat,no-repeat;background-position:center,0 0,0 0;
+  box-shadow:0 16px 24px -8px var(--bc-bcast),inset 0 1px 0 var(--bc-bhi),inset 0 -6px 8px var(--bc-blo)}
+.bc-board::after{content:"";position:absolute;left:0;right:0;top:1px;height:1px;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,0),var(--bc-gl) 20%,var(--bc-gl) 80%,rgba(0,0,0,0))}
+.bc-lamp{position:absolute;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:7;opacity:0;display:none;
+  background:radial-gradient(closest-side,rgba(255,214,150,.15),rgba(255,214,150,.06) 48%,rgba(255,214,150,0) 100%)}
+html[data-dress=night] .bc-lamp{display:block}
+@media (max-width:1100px){.bcase{padding:14px 18px 0}.bc-bays{column-gap:7px;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr)}.bc-books{padding:30px 8px 0}}
+@media (max-width:960px){.bc-bays{grid-template-columns:minmax(0,1fr)}.bc-side{display:none}.bc-bay+.bc-side+.bc-bay{margin-top:14px}.bc-books{justify-content:flex-start}}
+@media (max-width:640px){.bcase{padding:12px 14px 0}.bc-label{font-size:10px;letter-spacing:.13em}.bc-frieze,.bc-plinth{margin-left:-5px;margin-right:-5px}}
+/* ---------- the volumes (Carpe Diem) ---------- */
+.book-spine{position: relative; border-radius: 2px 5px 5px 2px; cursor: pointer; display: flex; flex-direction: column; align-items: stretch; overflow: hidden; padding: 8px 0; --gilt: #c9a45e; box-shadow: inset 4px 0 8px -3px rgba(0,0,0,0.5), inset -4px 0 8px -3px rgba(0,0,0,0.55), inset 0 3px 2px -1px rgba(255,236,190,0.22), inset 0 -5px 7px -2px rgba(0,0,0,0.5), 2px 13px 22px rgba(0,0,0,0.72); transition: transform 0.22s cubic-bezier(0.25,0.7,0.3,1), box-shadow 0.22s ease;}
+.book-spine::before{content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; background-image: linear-gradient(90deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.16) 9%, rgba(255,255,255,0.13) 34%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.13) 66%, rgba(0,0,0,0.2) 91%, rgba(0,0,0,0.5) 100%), radial-gradient(140% 92% at 38% 46%, rgba(255,255,255,0.08), transparent 44%, rgba(0,0,0,0.34) 100%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='5'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23l)' opacity='0.45'/%3E%3C/svg%3E"); background-size: auto, auto, 90px 90px; mix-blend-mode: soft-light; opacity: 0.97;}
+.book-spine::after{display: none;}
+.book-spine.bd-double::after{box-shadow: inset 1.5px 0 0 -0.5px rgba(255,240,200,0.55), inset -1.5px 0 0 -0.5px rgba(255,240,200,0.5), inset 3.5px 0 1px -1.5px rgba(0,0,0,0.5), inset -3.5px 0 1px -1.5px rgba(0,0,0,0.5);}
+.book-spine.bd-plain::after{opacity: 0.3;}
+.book-spine > *{position: relative; z-index: 2;}
+.book-spine .sp-band{flex: 0 0 auto; height: 5.5px; margin: 2.5px 3px; border-radius: 2.5px; position: relative; z-index: 2; background: linear-gradient(180deg, rgba(255,240,208,0.0) 0%, rgba(255,240,208,0.22) 24%, rgba(0,0,0,0.0) 56%, rgba(0,0,0,0.42) 100%); box-shadow: 0 1.5px 2.5px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,240,208,0.18);}
+.book-spine .sp-band::before{content: ""; position: absolute; left: 7px; right: 7px; top: 1.5px; height: 1px; background: linear-gradient(90deg, transparent, var(--gilt) 25%, var(--gilt) 75%, transparent); opacity: 0.25;}
+.book-spine .sp-panel{flex: 0 0 auto; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; z-index: 2;}
+.book-spine .sp-p-title{flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 3px 4px; justify-content: center;}
+.book-spine .sp-rule2{flex: 0 0 auto; height: 7px; margin: 3px 7px; position: relative; z-index: 2; background: none;}
+.book-spine .sp-rule2::before{content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 1px; transform: translateY(-50%); background: linear-gradient(90deg, transparent, var(--gilt) 18%, var(--gilt) 82%, transparent); box-shadow: 0 1px 0 rgba(0,0,0,0.45); opacity: 0.5;}
+.book-spine .sp-rule2::after{content: ""; position: absolute; top: 50%; left: 50%; width: 4px; height: 4px; transform: translate(-50%,-50%) rotate(45deg); background: var(--gilt); box-shadow: 0 1px 1px rgba(0,0,0,0.5), inset 0 0.5px 0 rgba(255,245,215,0.6); opacity: 0.62;}
+.book-spine .sp-frame{position: absolute; top: 8px; bottom: 8px; left: 6px; right: 6px; border: 1px solid var(--gilt); border-radius: 1px; opacity: 0.5; box-shadow: 0 1px 2px rgba(0,0,0,0.3), inset 0 0 5px rgba(0,0,0,0.28); pointer-events: none; z-index: 1;}
+.book-spine.spd-frame .sp-panel{padding-left: 4px; padding-right: 4px;}
+.book-spine .sp-p-motif{padding-top: 1px;}
+.book-spine .sp-p-author{padding-bottom: 2px;}
+.book-spine .sp-p-blank{flex: 0 1 auto; min-height: 7px;}
+.book-spine:hover{transform: translateY(-12px) rotate(-0.4deg); box-shadow: inset 4px 0 8px -3px rgba(0,0,0,0.45), inset -4px 0 8px -3px rgba(0,0,0,0.5), 4px 16px 24px rgba(0,0,0,0.62); z-index: 5;}
+.book-spine .sp-rule{height: 1px; flex: 0 0 auto; margin: 0 9px; background: linear-gradient(90deg, transparent, var(--gilt), transparent); box-shadow: 0 1px 0 rgba(0,0,0,0.55); opacity: 0.72;}
+.book-spine .sp-crule{position: absolute; top: 16px; bottom: 16px; left: 50%; width: 1px; transform: translateX(-50%); background: linear-gradient(180deg, transparent, var(--gilt) 20%, var(--gilt) 80%, transparent); opacity: 0.22; z-index: 1;}
+.book-spine .spine-motif{flex: 0 0 auto; text-align: center; line-height: 1; color: var(--gilt); text-shadow: 0 1px 1px rgba(0,0,0,0.78), 0 -0.5px 0 rgba(255,242,205,0.35), 0 0 3px rgba(227,192,116,0.28); padding: 2px 0;}
+.book-spine .sp-orn-top{font-size: 12px;}
+.book-spine .sp-orn-bot{font-size: 8.5px; opacity: 0.82;}
+.book-spine .sp-orn-top::before, .book-spine .sp-orn-top::after{content: "\2666"; font-size: 0.42em; opacity: 0.5; margin: 0 0.45em; vertical-align: 0.18em;}
+.book-spine .sp-p-end{flex: 0 0 auto; padding-bottom: 3px;}
+.book-spine .sp-title-stack{flex: 1 1 auto; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0px; overflow: hidden; padding: 3px 6px 1px; font-size: 7.5px;}
+.book-spine .sp-word{font-family: var(--cd-display); font-size: 1em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.0; color: var(--gilt); background-image: linear-gradient(180deg, #fdf4d2 0%, #eed79a 40%, #dcc078 70%, #f4e6b2 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-align: center; white-space: nowrap; overflow-wrap: normal; text-shadow: 0 1px 1.5px rgba(0,0,0,0.9), 0 0 2px rgba(245,220,150,0.3);}
+.book-spine .sp-word.conn{font-size: 0.78em; text-transform: lowercase; font-style: italic; font-weight: 600; letter-spacing: 0.01em; opacity: 0.9;}
+.book-spine .sp-author2{flex: 0 0 auto; max-width: 100%; margin-top: auto; font-family: var(--cd-serif); font-style: italic; font-size: 7px; font-weight: 600; letter-spacing: 0.02em; color: var(--gilt); opacity: 0.86; text-align: center; white-space: nowrap; overflow: hidden; padding: 0 5px; text-shadow: 0 1px 1px rgba(0,0,0,0.6);}
+.book-spine.gilt-bright{--gilt: #e6c878;}
+.book-spine.gilt-antique{--gilt: #b6913e;}
+.book-spine.gilt-deep{--gilt: #8c6c2e;}
+.book-cover.gilt-deep{--gilt: #8c6c2e;}
+.book-cover{content-visibility: auto; contain-intrinsic-size: 176px 122px; position: relative; width: 122px; height: 176px; border-radius: 3px 7px 7px 3px; cursor: pointer; padding: 0; display: flex; flex-direction: column; box-shadow: inset 1px 0 2px rgba(255,255,255,0.12), inset 12px 0 15px -6px rgba(0,0,0,0.62), inset 8px 0 0 -7px rgba(255,238,205,0.13), inset -3px 0 6px -3px rgba(0,0,0,0.32), inset 0 0 0 1px rgba(0,0,0,0.4), 4px 14px 32px rgba(0,0,0,0.72); transition: transform 0.2s ease, box-shadow 0.2s ease; border-left: 7px solid rgba(0,0,0,0.58); overflow: hidden;}
+.book-cover::before{content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(105deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02) 22%, transparent 50%, rgba(0,0,0,0.3)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='5'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23l)' opacity='0.45'/%3E%3C/svg%3E"); background-size: auto, 90px 90px; mix-blend-mode: soft-light; opacity: 0.9;}
+.book-cover:hover{transform: translateY(-9px) rotate(-0.6deg); box-shadow: 6px 14px 30px rgba(0,0,0,0.66);}
+.book-cover .cov-frame{position: absolute; inset: 8px; border: 1.2px solid; border-image: linear-gradient(135deg,#c7ad72,#7a5d2b,#b89f5c,#7a5d2b,#c7ad72) 1; box-shadow: inset 0 0 2px rgba(0,0,0,0.3), 0 0.5px 0.3px rgba(0,0,0,0.5); opacity: 0.74; pointer-events: none;}
+.book-cover .cov-frame2{position: absolute; inset: 12px; border: 0.75px solid rgba(210,180,100,0.4); opacity: 0.8; pointer-events: none;}
+.book-cover .cov-corner{position: absolute; width: 9px; height: 9px; color: #d9b96a; font-size: 9px; line-height: 1; z-index: 2; text-shadow: 0 1px 1px rgba(0,0,0,0.5);}
+.book-cover .cov-inner{position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 18px 14px 38px;}
+.book-cover .cov-motif-top{font-size: 14px; color: #d9b96a; text-shadow: 0 0 5px rgba(232,201,106,0.45); margin-bottom: 6px;}
+.book-cover .cov-title{font-family: var(--cd-display); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; color: #e9d49a; background-image: linear-gradient(180deg, #e6cf94 0%, #cdb068 45%, #b89a52 74%, #ddc684 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.18; text-shadow: 0 1px 1px rgba(0,0,0,0.7), 0 0 2px rgba(232,201,106,0.14);}
+.book-cover .cov-rule{width: 36px; height: 1px; background: linear-gradient(90deg, transparent, #d9b96a, transparent); box-shadow: 0 1px 0 rgba(0,0,0,0.5); margin: 8px 0;}
+.cov2-art{position: absolute; inset: 0; pointer-events: none; z-index: 1; background-repeat: no-repeat; background-position: center; background-size: 100% 100%; opacity: 0.8; filter: drop-shadow(0 0.5px 0.35px rgba(0,0,0,0.5));}
+.book-cover.cv-dentelle .cov2-art{background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 122 176'%3E%3Cg fill='none' stroke='%23bd9f57' stroke-width='1.4'%3E%3Crect x='6' y='6' width='110' height='164'/%3E%3C/g%3E%3Cg fill='none' stroke='%23bd9f57' stroke-width='0.55'%3E%3Crect x='9' y='9' width='104' height='158'/%3E%3Crect x='19.5' y='19.5' width='83' height='137'/%3E%3C/g%3E%3Cg fill='none' stroke='%23bd9f57' stroke-width='1'%3E%3Crect x='17' y='17' width='88' height='142'/%3E%3C/g%3E%3Cg fill='none' stroke='%23bd9f57' stroke-width='0.9'%3E%3Ccircle cx='12' cy='7' r='2.6'/%3E%3Ccircle cx='12' cy='17' r='2.6'/%3E%3Ccircle cx='7' cy='12' r='2.6'/%3E%3Ccircle cx='17' cy='12' r='2.6'/%3E%3Ccircle cx='110' cy='7' r='2.6'/%3E%3Ccircle cx='110' cy='17' r='2.6'/%3E%3Ccircle cx='105' cy='12' r='2.6'/%3E%3Ccircle cx='115' cy='12' r='2.6'/%3E%3Ccircle cx='12' cy='159' r='2.6'/%3E%3Ccircle cx='12' cy='169' r='2.6'/%3E%3Ccircle cx='7' cy='164' r='2.6'/%3E%3Ccircle cx='17' cy='164' r='2.6'/%3E%3Ccircle cx='110' cy='159' r='2.6'/%3E%3Ccircle cx='110' cy='169' r='2.6'/%3E%3Ccircle cx='105' cy='164' r='2.6'/%3E%3Ccircle cx='115' cy='164' r='2.6'/%3E%3Cpath d='M55 12 Q61 7 67 12 Q61 17 55 12 Z'/%3E%3Cpath d='M55 164 Q61 159 67 164 Q61 169 55 164 Z'/%3E%3Cpath d='M6 88 Q12 83 18 88 Q12 93 6 88 Z'/%3E%3Cpath d='M104 88 Q110 83 116 88 Q110 93 104 88 Z'/%3E%3C/g%3E%3Cg fill='%23bd9f57'%3E%3Ccircle cx='12' cy='12' r='1.3'/%3E%3Ccircle cx='110' cy='12' r='1.3'/%3E%3Ccircle cx='12' cy='164' r='1.3'/%3E%3Ccircle cx='110' cy='164' r='1.3'/%3E%3Ccircle cx='61' cy='12' r='1.3'/%3E%3Ccircle cx='61' cy='164' r='1.3'/%3E%3Ccircle cx='12' cy='88' r='1.3'/%3E%3Ccircle cx='110' cy='88' r='1.3'/%3E%3C/g%3E%3C/svg%3E");}
+.cov2-title, .cov2-title-top{font-family: var(--cd-display); font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.18; background-image: linear-gradient(180deg,#e6cf94,#cdb068 50%,#b89a52 78%,#ddc684); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 1px 1px rgba(0,0,0,0.6);}
+.cov2-rule{width: 28px; height: 1px; margin: 6px auto; background: linear-gradient(90deg,transparent,#cdb068,transparent);}
+.cov2-author, .cov2-author-bot{font-family: var(--cd-display); font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; background-image: linear-gradient(180deg,#e8d6a0,#b8923f); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;}
+.cov2-title-hi{position: absolute; top: 27%; left: 11px; right: 11px; z-index: 2; text-align: center;}
+.cov2-author-lo{position: absolute; top: 78%; left: 0; right: 0; padding: 0 14px; z-index: 2; text-align: center; font-family: var(--cd-display); font-style: normal; text-transform: uppercase; letter-spacing: 0.06em; font-size: 9px; font-weight: 700; background-image: linear-gradient(180deg,#d9c074,#9c7a2f); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;}
+.book-cover.cv-panels .cov-frame, .book-cover.cv-panels .cov-frame2, .book-cover.cv-panels .cov-corner{display: none;}
+.book-cover.cv-panels .cov-panels{position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; gap: 5px; padding: 9px;}
+.book-cover.cv-panels .cov-pnl{border: 1px solid rgba(205,176,104,0.82); border-radius: 1px; box-shadow: inset 0 0 0 0.5px rgba(0,0,0,0.45), inset 0 0 6px rgba(0,0,0,0.35), 0 0.5px 0 rgba(232,201,106,0.18); position: relative;}
+.book-cover.cv-panels .cov-pnl-geo{flex: 1 1 auto; min-height: 15px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cg fill='none' stroke='%23cdb068' stroke-width='1'%3E%3Crect x='3' y='3' width='16' height='16'/%3E%3Crect x='8.5' y='8.5' width='5' height='5'/%3E%3Cpath d='M3 11H8.5M13.5 11H19M11 3V8.5M11 13.5V19'/%3E%3C/g%3E%3C/svg%3E"); background-size: 22px 22px; background-position: center; background-repeat: repeat; opacity: 0.9;}
+.book-cover.cv-panels .cov-pnl-geo-lg{flex: 1.7 1 auto;}
+.book-cover.cv-panels .cov-pnl-title, .book-cover.cv-panels .cov-pnl-author{flex: 0 0 auto; display: flex; align-items: center; justify-content: center; text-align: center; padding: 7px 6px;}
+.book-cover.cv-panels .cov-pnl-title span{font-family: var(--cd-display); font-size: 12px; font-weight: 700; letter-spacing: 0.05em; line-height: 1.16; background-image: linear-gradient(180deg, #e6cf94 0%, #cdb068 45%, #b89a52 74%, #ddc684 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 1px 1px rgba(0,0,0,0.6);}
+.book-cover.cv-panels .cov-pnl-author span{font-family: var(--cd-display); font-size: 8.5px; letter-spacing: 0.12em; text-transform: uppercase; background-image: linear-gradient(180deg, #e8d6a0, #b8923f); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;}
+.cov-author{position: absolute; bottom: 22px; left: 0; right: 0; box-sizing: border-box; padding: 0 16px; font-family: var(--cd-display); font-size: 9px; font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #cdb074; background-image: linear-gradient(180deg, #e8d6a0, #b8923f); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; z-index: 2;}
+.book-cover .cov-check, .book-spine .spine-check{position: absolute; top: 6px; right: 7px; font-size: 11px; color: #f3e2a8; z-index: 3; text-shadow: 0 1px 2px rgba(0,0,0,0.6);}
+.book-cover.cv-single .cov-frame2{display: none;}
+.book-cover.cv-single .cov-frame{inset: 9px;}
+.book-cover.cv-banded .cov-frame{border: none; border-top: 2px solid; border-bottom: 2px solid; border-image: linear-gradient(90deg,#e8c96a,#b9892f,#e8c96a) 1; inset: 14px 8px;}
+.book-cover.cv-banded .cov-frame2{display: none;}
+.book-cover.cv-banded .cov-corner{display: none;}
+.book-cover.cv-double .cov-frame2{display: block;}
+#lib-preview{position: fixed; z-index: 120; display: none; pointer-events: none; width: max-content; max-width: 240px; padding: 12px 16px 13px; border-radius: 9px; background: linear-gradient(180deg,#241813,#180f08); border: 1px solid rgba(232,201,106,0.55); box-shadow: 0 0 0 1px rgba(0,0,0,0.45), 0 18px 44px rgba(0,0,0,0.62); text-align: center; opacity: 0; transition: opacity 0.12s ease;}
+#lib-preview.show{opacity: 1;}
+#lib-preview .libp-motif{color: #e3c074; font-size: 14px; line-height: 1; margin-bottom: 5px; text-shadow: 0 0 6px rgba(227,192,116,0.5);}
+#lib-preview .libp-title{font-family: var(--cd-serif); font-size: 15px; font-weight: 700; color: #f3e2a8; line-height: 1.25;}
+#lib-preview .libp-author{font-family: var(--cd-serif); font-style: italic; font-size: 12px; color: #cbb274; margin-top: 4px;}
+#lib-preview .libp-note{font-size: 11px; letter-spacing: 0.04em; color: #9a854f; margin-top: 7px; text-transform: uppercase;}
+#lib-preview::after{content: ""; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%) rotate(45deg); width: 11px; height: 11px; background: #180f08; border-right: 1px solid rgba(232,201,106,0.55); border-bottom: 1px solid rgba(232,201,106,0.55);}
+#lib-preview.below::after{bottom: auto; top: -6px; background: #241813; border: none; border-left: 1px solid rgba(232,201,106,0.55); border-top: 1px solid rgba(232,201,106,0.55);}
+.lthr-raven{background: linear-gradient(118deg,#23262e 0%,#15171c 50%,#0c0d11 100%);}
+.lthr-sapphire{background: linear-gradient(118deg,#1f3a72 0%,#142a55 50%,#0c1a38 100%);}
+.lthr-amethyst{background: linear-gradient(118deg,#3a2456 0%,#27163c 50%,#180c26 100%);}
+.lthr-chocolate{background: linear-gradient(118deg,#4a3120 0%,#33210f 50%,#1d1208 100%);}
+.lthr-tan{background: linear-gradient(118deg,#7c5c38 0%,#5c4226 50%,#3a2814 100%);}
+.lthr-navy{background: linear-gradient(118deg,#1c3560 0%,#122444 50%,#0a162e 100%);}
+.lthr-ochre{background: linear-gradient(118deg,#7c5a22 0%,#5c4218 50%,#3a280e 100%);}
+.lthr-aubergine{background: linear-gradient(118deg,#3e2438 0%,#2a1726 50%,#170c15 100%);}
+.lthr-marine{background: linear-gradient(118deg,#1d6a92 0%,#124a6e 50%,#0a2e48 100%);}
+.lthr-slate{background: linear-gradient(118deg,#3a4a64 0%,#2a3850 50%,#1b2638 100%);}
+.lthr-stone{background: linear-gradient(118deg,#54514a 0%,#3e3b34 50%,#282621 100%);}
+.lthr-graphite{background: linear-gradient(118deg,#3b3d41 0%,#2b2d31 50%,#1b1c1f 100%);}
+.lthr-ebony{background: linear-gradient(118deg,#201e1b 0%,#141210 50%,#0a0908 100%);}
+.book-cover.cv-dentelle .cov2-art{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 122 176'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%238c7039'/%3E%3Cstop offset='0.5' stop-color='%236a531f'/%3E%3Cstop offset='0.82' stop-color='%23463213'/%3E%3Cstop offset='1' stop-color='%2371562a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='1.4'%3E%3Crect x='6' y='6' width='110' height='164'/%3E%3C/g%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='0.55'%3E%3Crect x='9' y='9' width='104' height='158'/%3E%3Crect x='19.5' y='19.5' width='83' height='137'/%3E%3C/g%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='1'%3E%3Crect x='17' y='17' width='88' height='142'/%3E%3C/g%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='0.9'%3E%3Ccircle cx='12' cy='7' r='2.6'/%3E%3Ccircle cx='12' cy='17' r='2.6'/%3E%3Ccircle cx='7' cy='12' r='2.6'/%3E%3Ccircle cx='17' cy='12' r='2.6'/%3E%3Ccircle cx='110' cy='7' r='2.6'/%3E%3Ccircle cx='110' cy='17' r='2.6'/%3E%3Ccircle cx='105' cy='12' r='2.6'/%3E%3Ccircle cx='115' cy='12' r='2.6'/%3E%3Ccircle cx='12' cy='159' r='2.6'/%3E%3Ccircle cx='12' cy='169' r='2.6'/%3E%3Ccircle cx='7' cy='164' r='2.6'/%3E%3Ccircle cx='17' cy='164' r='2.6'/%3E%3Ccircle cx='110' cy='159' r='2.6'/%3E%3Ccircle cx='110' cy='169' r='2.6'/%3E%3Ccircle cx='105' cy='164' r='2.6'/%3E%3Ccircle cx='115' cy='164' r='2.6'/%3E%3Cpath d='M55 12 Q61 7 67 12 Q61 17 55 12 Z'/%3E%3Cpath d='M55 164 Q61 159 67 164 Q61 169 55 164 Z'/%3E%3Cpath d='M6 88 Q12 83 18 88 Q12 93 6 88 Z'/%3E%3Cpath d='M104 88 Q110 83 116 88 Q110 93 104 88 Z'/%3E%3C/g%3E%3Cg fill='url(%23g)'%3E%3Ccircle cx='12' cy='12' r='1.3'/%3E%3Ccircle cx='110' cy='12' r='1.3'/%3E%3Ccircle cx='12' cy='164' r='1.3'/%3E%3Ccircle cx='110' cy='164' r='1.3'/%3E%3Ccircle cx='61' cy='12' r='1.3'/%3E%3Ccircle cx='61' cy='164' r='1.3'/%3E%3Ccircle cx='12' cy='88' r='1.3'/%3E%3Ccircle cx='110' cy='88' r='1.3'/%3E%3C/g%3E%3C/svg%3E");}
+.cov2-author-lo{background-image:linear-gradient(180deg,#d8be7e,#bd9f57 50%,#a3863f 78%,#cdb069); text-shadow:0 1px 1px rgba(0,0,0,0.6);}
+.cov2-emblem{position:absolute; left:50%; top:52%; transform:translate(-50%,-50%); width:44px; height:44px; z-index:2; background-position:center; background-repeat:no-repeat; background-size:contain; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%238c7039'/%3E%3Cstop offset='0.5' stop-color='%236a531f'/%3E%3Cstop offset='0.82' stop-color='%23463213'/%3E%3Cstop offset='1' stop-color='%2371562a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M14 54 L46 14'/%3E%3Cpath d='M50 54 L18 14'/%3E%3C/g%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M9 47 L21 53'/%3E%3Cpath d='M55 47 L43 53'/%3E%3C/g%3E%3Cg fill='url(%23g)'%3E%3Ccircle cx='12' cy='56' r='2.3'/%3E%3Ccircle cx='52' cy='56' r='2.3'/%3E%3Ccircle cx='46' cy='13' r='1.3'/%3E%3Ccircle cx='18' cy='13' r='1.3'/%3E%3C/g%3E%3C/svg%3E"); filter:drop-shadow(0 0.5px 0.4px rgba(0,0,0,0.55)); opacity:0.96;}
+.book-cover.cv-panels .cov-pnl{border:1px solid transparent; border-image:linear-gradient(180deg,#8c7039,#6a531f 50%,#463213 82%,#71562a) 1;}
+.book-cover.cv-panels .cov-pnl-title span{background-image:linear-gradient(180deg,#e6cf94,#cdb068 50%,#b89a52 78%,#ddc684);}
+.book-cover.cv-panels .cov-pnl-author span{background-image:linear-gradient(180deg,#d8be7e,#bd9f57 50%,#a3863f 78%,#cdb069); text-shadow:0 1px 1px rgba(0,0,0,0.6);}
+.book-cover.cv-panels .cov-pnl-flora{flex:1 1 auto; min-height:15px; background-position:center; background-repeat:repeat; background-size:26px 26px; opacity:0.96; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%238c7039'/%3E%3Cstop offset='0.5' stop-color='%236a531f'/%3E%3Cstop offset='0.82' stop-color='%23463213'/%3E%3Cstop offset='1' stop-color='%2371562a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='0.9'%3E%3Ccircle cx='15' cy='9' r='2.7'/%3E%3Ccircle cx='15' cy='21' r='2.7'/%3E%3Ccircle cx='9' cy='15' r='2.7'/%3E%3Ccircle cx='21' cy='15' r='2.7'/%3E%3C/g%3E%3Ccircle cx='15' cy='15' r='1.5' fill='url(%23g)'/%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='0.6'%3E%3Cpath d='M3 3 Q9 9 12.5 12.5'/%3E%3Cpath d='M27 3 Q21 9 17.5 12.5'/%3E%3Cpath d='M3 27 Q9 21 12.5 17.5'/%3E%3Cpath d='M27 27 Q21 21 17.5 17.5'/%3E%3C/g%3E%3Cg fill='url(%23g)'%3E%3Ccircle cx='3' cy='3' r='1'/%3E%3Ccircle cx='27' cy='3' r='1'/%3E%3Ccircle cx='3' cy='27' r='1'/%3E%3Ccircle cx='27' cy='27' r='1'/%3E%3C/g%3E%3C/svg%3E");}
+.book-cover.cv-panels .cov-pnl-flora-lg{flex:1.7 1 auto;}
+.book-cover.cv-panels .cov-pnl-grid{flex:1 1 auto; min-height:15px; background-position:center; background-repeat:repeat; background-size:30px 30px; opacity:0.95; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%238c7039'/%3E%3Cstop offset='0.5' stop-color='%236a531f'/%3E%3Cstop offset='0.82' stop-color='%23463213'/%3E%3Cstop offset='1' stop-color='%2371562a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='1.1'%3E%3Cpath d='M0 0H40M0 40H40M0 0V40M40 0V40'/%3E%3Ccircle cx='20' cy='20' r='3.3'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='40' cy='0' r='4'/%3E%3Ccircle cx='0' cy='40' r='4'/%3E%3Ccircle cx='40' cy='40' r='4'/%3E%3C/g%3E%3Cg fill='url(%23g)'%3E%3Ccircle cx='0' cy='0' r='1.2'/%3E%3Ccircle cx='40' cy='0' r='1.2'/%3E%3Ccircle cx='0' cy='40' r='1.2'/%3E%3Ccircle cx='40' cy='40' r='1.2'/%3E%3C/g%3E%3C/svg%3E");}
+.book-cover.cv-panels .cov-pnl-grid-lg{flex:1.7 1 auto;}
+.book-spine,.book-cover{outline:none;flex:none}
+.book-spine:focus-visible{transform:translateY(-12px) rotate(-0.4deg);z-index:5}
+.book-cover:focus-visible{transform:translateY(-9px) rotate(-0.6deg)}
+/* ---------- Clavis: the volumes at four-fifths of Carpe Diem's size, in holders that keep their keys ---------- */
+.bk{position:relative;flex:none;display:flex;align-items:flex-end}
+.bk .book-spine,.bk .book-cover{zoom:.8}
+.bk.cover .book-cover{zoom:.9}
+.bc-books{gap:5px;align-items:flex-end}
+.bk .book-spine:focus-visible{transform:translateY(-12px) rotate(-0.4deg);z-index:5}
+.bk .book-cover:focus-visible{transform:translateY(-9px) rotate(-0.6deg)}
+/* Clavis's leathers, in Carpe Diem's manner: three stops at 118 degrees (its .lthr- rules) */
+.lthr-plum{background:linear-gradient(118deg,#74406c 0%,#56294f 50%,#36172f 100%)}
+.lthr-wisteria{background:linear-gradient(118deg,#8f7cb4 0%,#6f5d95 50%,#4c3f6c 100%)}
+.lthr-lavender{background:linear-gradient(118deg,#c6b6da 0%,#a593c1 50%,#7f6e9d 100%)}
+.lthr-periwinkle{background:linear-gradient(118deg,#7183bd 0%,#56679f 50%,#3b4977 100%)}
+.lthr-mist{background:linear-gradient(118deg,#b5c0cf 0%,#95a2b3 50%,#707c8e 100%)}
+.lthr-heather{background:linear-gradient(118deg,#a48aa6 0%,#846a87 50%,#5f4b63 100%)}
+.lthr-dove{background:linear-gradient(118deg,#cdc4cc 0%,#ada3ad 50%,#877d88 100%)}
+.lthr-vellum{background:linear-gradient(118deg,#f0e6ce 0%,#dacaa7 50%,#b9a67f 100%)}
+.lthr-sand{background:linear-gradient(118deg,#d3bb92 0%,#b49a70 50%,#8d744e 100%)}
+.lthr-ink{background:linear-gradient(118deg,#36426e 0%,#262f52 50%,#161c34 100%)}
+/* by night the same bindings in lamplight: deeper, all gilt */
+html[data-dress=night] .lthr-plum{background:linear-gradient(118deg,#55304f 0%,#3d1d39 50%,#241022 100%)}
+html[data-dress=night] .lthr-wisteria{background:linear-gradient(118deg,#5e4f7b 0%,#46395f 50%,#2c2440 100%)}
+html[data-dress=night] .lthr-lavender{background:linear-gradient(118deg,#7a6c93 0%,#5f5278 50%,#423856 100%)}
+html[data-dress=night] .lthr-periwinkle{background:linear-gradient(118deg,#485680 0%,#354066 50%,#222a45 100%)}
+html[data-dress=night] .lthr-mist{background:linear-gradient(118deg,#606c7d 0%,#495465 50%,#313946 100%)}
+html[data-dress=night] .lthr-heather{background:linear-gradient(118deg,#654f67 0%,#4c3a4e 50%,#322534 100%)}
+html[data-dress=night] .lthr-dove{background:linear-gradient(118deg,#6d666d 0%,#544d54 50%,#393439 100%)}
+html[data-dress=night] .lthr-vellum{background:linear-gradient(118deg,#8e7b63 0%,#6c5c48 50%,#4a3e31 100%)}
+html[data-dress=night] .lthr-sand{background:linear-gradient(118deg,#806d4f 0%,#63533b 50%,#443827 100%)}
+html[data-dress=night] .lthr-ink{background:linear-gradient(118deg,#27314f 0%,#1c233c 50%,#101525 100%)}
+/* by day: the pale bindings carry their titles in bronze, as gold reads on vellum; the volumes cast plum shadows on the pale case */
+html:not([data-dress=night]) .book-spine.pale{--gilt:#6f5220}
+html:not([data-dress=night]) .book-spine.pale .sp-word{background-image:linear-gradient(180deg,#8d6c2d 0%,#6c501d 45%,#574110 75%,#7c6027 100%);text-shadow:0 1px 0 rgba(255,250,238,.55),0 0 1px rgba(80,60,20,.2)}
+html:not([data-dress=night]) .book-spine.pale .sp-author2{color:#5e4820;text-shadow:0 1px 0 rgba(255,250,238,.5)}
+html:not([data-dress=night]) .book-spine.pale .spine-motif{color:#6f5220;text-shadow:0 1px 0 rgba(255,250,238,.6)}
+html:not([data-dress=night]) .book-spine{box-shadow:inset 4px 0 8px -3px rgba(0,0,0,0.42),inset -4px 0 8px -3px rgba(0,0,0,0.46),inset 0 3px 2px -1px rgba(255,236,190,0.24),inset 0 -5px 7px -2px rgba(0,0,0,0.38),2px 12px 20px rgba(52,24,60,.36)}
+html:not([data-dress=night]) .book-spine:hover,html:not([data-dress=night]) .book-spine:focus-visible{box-shadow:inset 4px 0 8px -3px rgba(0,0,0,0.38),inset -4px 0 8px -3px rgba(0,0,0,0.42),4px 16px 24px rgba(52,24,60,.32)}
+html:not([data-dress=night]) .book-cover{box-shadow:inset 1px 0 2px rgba(255,255,255,0.12),inset 12px 0 15px -6px rgba(0,0,0,0.5),inset 8px 0 0 -7px rgba(255,238,205,0.13),inset -3px 0 6px -3px rgba(0,0,0,0.28),inset 0 0 0 1px rgba(0,0,0,0.3),4px 14px 30px rgba(52,24,60,.38)}
+/* a volume left blank, to be written (Take a topic offline): its words faint, as if pencilled */
+.book-spine.blank .sp-word,.book-spine.blank .sp-author2{opacity:.7}
+/* the library's own volume: its count in the case's capitals */
+.cov-big{font-family:var(--cd-display);font-size:24px;font-weight:700;line-height:1;margin:2px 0 0;color:#e9d49a;background-image:linear-gradient(180deg,#f1dfa6,#cdb068 50%,#b89a52);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 1px 1px rgba(0,0,0,.6)}
+.cov-motif-top svg{width:15px;height:15px}
+/* Choose: the chosen volume comes forward and its mark becomes Carpe Diem's gilt tick */
+.bk-check{display:none}
+.bk-check svg,.bk-mot svg{display:block;margin:0 auto}
+.choosing .bk.picked .bk-check{display:block}
+.choosing .bk.picked .bk-mot{display:none}
+.choosing .bk.picked .book-spine{transform:translateY(-12px) rotate(-0.4deg)}
+/* a past search's own remove key, at the head of its spine, risen with it */
+.bk-x{position:absolute;top:-6px;right:-7px;z-index:6;display:grid;place-items:center;width:20px;height:20px;padding:0;border-radius:50%;cursor:pointer;
+  font:600 13px/1 var(--cd-serif);color:#f0dca6;background:radial-gradient(circle at 40% 35%,#3c2a1c,#1d130b);border:1px solid rgba(232,201,106,.6);
+  box-shadow:0 2px 4px rgba(0,0,0,.35);opacity:0;transition:opacity .15s ease,transform .2s cubic-bezier(.25,.7,.3,1)}
+.bk:hover .bk-x,.bk:focus-within .bk-x{opacity:1;transform:translateY(-10px)}
+.bk-x:focus-visible{outline:2px solid rgba(232,201,106,.8);outline-offset:1px}
+.choosing .bk-x{display:none}
+/* what waits for you: a slip of paper standing out of the volume, risen with it */
+.bk-slip{position:absolute;bottom:100%;left:58%;width:10px;height:15px;margin-bottom:-5px;z-index:-1;pointer-events:none;border-radius:1px 1px 0 0;
+  background:linear-gradient(180deg,#fbf5e8,#efe3c8);box-shadow:0 0 0 .5px rgba(90,60,30,.25),0 -1px 2px rgba(60,40,20,.12);transition:transform .22s cubic-bezier(.25,.7,.3,1)}
+html[data-dress=night] .bk-slip{background:linear-gradient(180deg,#d8caa9,#b9a77f)}
+.bk:hover .bk-slip,.bk:focus-within .bk-slip{transform:translateY(-10px)}
+/* a volume taken away slides out of the shelf */
+.bk.going{opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .32s ease}
+/* by day the volume's card is a pearl sheet with a gilt edge (Carpe Diem's own, dark, by night) */
+html:not([data-dress=night]) #lib-preview{background:linear-gradient(180deg,#ffffff,#fbf6fb);border-color:rgba(176,130,44,.55);box-shadow:0 0 0 1px rgba(74,44,62,.07),0 18px 40px -14px rgba(74,44,62,.4)}
+html:not([data-dress=night]) #lib-preview .libp-motif{color:#a97b2a;text-shadow:none}
+html:not([data-dress=night]) #lib-preview .libp-title{color:#3a2238}
+html:not([data-dress=night]) #lib-preview .libp-author{color:#7a416f}
+html:not([data-dress=night]) #lib-preview .libp-note{color:#7c5a17}
+html:not([data-dress=night]) #lib-preview::after{background:#fbf6fb;border-color:rgba(176,130,44,.55)}
+html:not([data-dress=night]) #lib-preview.below::after{background:#ffffff}
+#lib-preview .libp-motif svg{width:14px;height:14px;display:block;margin:0 auto}
+@media (prefers-reduced-motion:reduce){.book-spine,.book-cover,.bk-x,.bk-slip,.bk.going{transition-duration:.01s}}
+
+/* build 175: a section of hers (the Author Studio) under the search keeps to the page's column, above the plate */
+.view.home.h175 > .cv-lyr{position:relative;z-index:1;max-width:1060px;margin:0 auto 24px}
+
+/* build 175: where every key would not fit, the bar folds its wide keys into the Menu, as under 1100 px (src/ui.js UI.fitBar) */
+html.cv-bar-tight .bar .cluster .wide,html.cv-bar-tight .bar .cluster .dd-wide,html.cv-bar-tight .bar .cluster .dd:has(.dd-wide),html.cv-bar-tight .bar .cluster .cl-sep{display:none}
+html.cv-bar-tight .bar .cluster .menu-key{display:inline-flex}

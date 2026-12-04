@@ -127,6 +127,12 @@ function siteLabel(titles,host){titles=(titles||[]).map(function(t){return Strin
   if(titles.length>1&&n>=2)return best;
   if(titles.length===1){var parts=titles[0].split(SEP);if(parts.length>1){var last=parts[parts.length-1].trim();if(last.length>=2&&last.length<=24)return last;}}
   return nameOf(host);}
+/* build 175: a site's tile or a row of the History opens its page here: in the tab in use when it is one of the browser's own pages (the
+   New tab, the Home), else in a new tab beside it; where the app has no tabs, as every link in Clavis opens. (It was called and never written,
+   so a tile or a row opened nothing.) */
+function openHere(u){u=LV.safeUrl(u);if(!u)return;
+  if(X.able()){var id=X.active(),c=X.list().filter(function(t){return t.id===id;})[0];X.open(u,c&&c.internal?{replace:c.id}:{});return;}
+  if(X.homeShut)X.homeShut(true);LV.hist.add({kind:"open",title:u,url:u});LV.openUrl(u);}
 function tile(url,title,big,onRemove){var host=LV.host(url);var t=h("a.nt-tile"+(big?".big":""),{href:url,title:(Array.isArray(title)?host:(title||host))+" — "+url},[h("span.nt-plate",null,X.face({url:url,icon:X.iconOf(host)})),
     h("span.nt-name",{text:big?LV.trunc(title||nameOf(host),30):(Array.isArray(title)?siteLabel(title,host):siteLabel([title],host))})]);
   t.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();if(editing&&big)return;openHere(url);});
@@ -253,23 +259,56 @@ function way(ico,title,go,id){var c=h("div.nh-way",{role:"button",tabindex:"0",i
    the day in Latin, the greeting, one line); four small ways to begin under it, round keys of their own; and, a little below, only where she
    left off, a few pages in one slim card. The favourites, the reading list and the rest are the New tab's. The offer to make Clavis the
    browser is no longer a card here: it is a popup of its own (X.askPop). */
-function drawHome(wrap,y){
+function drawHome(wrap,y,box,here){box=box||view;
   var hall=h("div.nh-hall");wrap.appendChild(hall);
   hall.appendChild(h("div.nh-hero",null,[UI.seal?h("span.nh-seal.nh-seal-hero",null,UI.seal("seal-mini")):null,
     h("div.nt-day",{text:LV.latinDate(new Date())}),h("h1.nh-title",{text:greet()}),
     h("p.nh-sub",{text:T("Type an address or words in the bar above, or begin here.","Tapez une adresse ou des mots dans la barre ci‑dessus, ou commencez ici.","Tape yon adrès oswa kèk mo nan ba anwo a, oswa kòmanse isit la.")})]));
+  /* (drawn over the page, where there are no tabs, there is no new tab to open: three ways) */
+  var back=function(){if(here){if(X.homeShut)X.homeShut(true);}else X.show(0);};
   hall.appendChild(h("div.nh-ways",null,[
-    way("tab",T("A new tab","Un nouvel onglet","Yon nouvo onglè"),function(){X.newTab();},"nh-new"),
-    way("find",T("The search engine","Le moteur de recherche","Motè rechèch la"),function(){LV.set("mode","everyday");X.show(0);LV.go("home");},"nh-find"),
-    way("hist",T("History","Historique","Istwa"),function(){X.show(0);LV.go("history");},"nh-hist"),
+    here?null:way("tab",T("A new tab","Un nouvel onglet","Yon nouvo onglè"),function(){X.newTab();},"nh-new"),
+    way("find",T("The search engine","Le moteur de recherche","Motè rechèch la"),function(){LV.set("mode","everyday");back();LV.go("home");},"nh-find"),
+    way("hist",T("History","Historique","Istwa"),function(){back();LV.go("history");},"nh-hist"),
     way("shield",T("Clear browsing data","Effacer les données","Efase done yo"),function(){X.clearSheet();},"nh-clear")]));
   var ps=h("section.nh-pick",null,[h("h2.nh-pick-h",{text:T("Pick up where you left off","Reprendre où vous en étiez","Kontinye kote ou te rive a")})]);hall.appendChild(ps);
-  var ls=X.lastSession,open={};X.list().forEach(function(t){open[t.url]=1;});var left=ls?ls.tabs.filter(function(t){return !t.pinned&&!open[t.url];}):[];
+  var ls=here?null:X.lastSession,open={};X.list().forEach(function(t){open[t.url]=1;});var left=ls?ls.tabs.filter(function(t){return !t.pinned&&!open[t.url];}):[];
   if(left.length)ps.appendChild(h("div.nt-last",null,[h("span",{text:W("last")+": "+left.length+" "+(left.length===1?T("tab","onglet","onglè"):T("tabs","onglets","onglè"))}),UI.key(W("reopenAll"),function(){X.reopenLast();},"small")]));
-  (LV.hist?LV.hist.all():Promise.resolve([])).then(function(all){if(!view.isConnected)return;var seen={},n=0;
+  (LV.hist?LV.hist.all():Promise.resolve([])).then(function(all){if(!box||!box.isConnected)return;var seen={},n=0;
     (all||[]).slice().sort(function(a,b){return (b.at||0)-(a.at||0);}).forEach(function(e){if(n>=4||e.kind!=="page"||!e.url||seen[e.url])return;seen[e.url]=1;n++;ps.appendChild(row(e));});
     if(!n&&!left.length)ps.appendChild(h("p.nt-none",{text:T("The pages you open will wait here, the latest first.","Les pages que vous ouvrez attendront ici, les plus récentes d’abord.","Paj ou louvri yo ap tann isit la, dènye yo an premye.")}));
-    view.scrollTop=y;});}
+    box.scrollTop=y;});}
+/* build 175, her words (4 December 2026): "I want clicking on the "Browse" button on the search engine page to open up the web browser home page
+   instead of just changing the text of the search box". Where the app has tabs, Browse opens the browser's Home tab (src/tabs.js X.home).
+   Where it has none (the iPhone, the iPad, the Fire tablet, the web), the same Home is drawn over the page: a slim strip with the search's
+   own tab to go back, the address (an address opens the page; words search the whole web), and the hall the tab shows. Escape, the search's
+   tab or "The search engine" bring the search back. */
+var HOUSE='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11.2L12 4.5l8 6.7M6.4 9.4V19.5h4.2v-5.2h2.8v5.2h4.2V9.4"/></svg>';
+X.homeHere=function(){var D=document,old=D.getElementById("cv-webhome");if(old){var i0=old.querySelector("input");if(i0)i0.focus();return;}
+  var box=h("section#cv-webhome",{role:"region","aria-label":W("homeTitle")});
+  function esc(e){if(e.key==="Escape"&&!D.querySelector(".sheet")){e.preventDefault();shut();}}
+  function shut(quiet){if(!box.isConnected)return;box.remove();D.documentElement.classList.remove("cv-webhome-on");D.removeEventListener("keydown",esc,true);
+    if(X.homeShut===shut)X.homeShut=null;if(!quiet){var q=D.getElementById("q");if(q)try{q.focus({preventScroll:true});}catch(e){}}}
+  X.homeShut=shut;
+  var clv=h("button.wh-tab.wh-clv",{type:"button",role:"tab","aria-selected":"false",title:T("Back to the search engine","Retour au moteur de recherche","Retounen nan motè rechèch la")},
+    [UI.seal?UI.seal("seal-mini"):null,h("span",{text:"Clavis"})]);
+  clv.addEventListener("click",function(){shut();});
+  var here=h("div.wh-tab.on",{role:"tab","aria-selected":"true"},[h("span.wh-ic",{"aria-hidden":"true",html:HOUSE}),h("span",{text:T("Home","Accueil","Akèy")})]);
+  var inp=h("input",{type:"text",id:"wh-addr","aria-label":T("Address or words","Adresse ou mots","Adrès oswa mo"),
+    placeholder:T("Type an address, or words to search the whole web","Tapez une adresse, ou des mots pour chercher dans tout le web","Tape yon adrès, oswa kèk mo pou chèche nan tout entènèt la"),
+    enterkeyhint:"go",spellcheck:"false",autocomplete:"off",autocapitalize:"off"});
+  var form=h("form.wh-addr",{role:"search",autocomplete:"off"},[inp]);
+  form.addEventListener("submit",function(e){e.preventDefault();var v=inp.value.trim();if(!v)return;shut(true);
+    /* an address opens the page and leaves Home's own kind of search as it was; words search the whole web (Browse) */
+    var addr=UI.asAddress?UI.asAddress(v):null;if(addr){LV.hist.add({kind:"open",title:addr,url:addr});LV.openUrl(addr);return;}
+    LV.set("mode","browse");if(UI.bar)UI.bar();UI.submit(v);});
+  box.appendChild(h("div.wh-strip",{role:"tablist","aria-label":T("The browser","Le navigateur","Navigatè a")},[clv,here]));
+  box.appendChild(h("div.wh-row",null,[form]));
+  var wrap=h("div.nt-wrap");box.appendChild(wrap);
+  D.body.appendChild(box);D.documentElement.classList.add("cv-webhome-on");
+  drawHome(wrap,0,box,true);
+  D.addEventListener("keydown",esc,true);
+  setTimeout(function(){if(box.isConnected&&window.matchMedia&&matchMedia("(min-width:721px)").matches)inp.focus();},60);};
 function customise(anchor){var items=[["fav",W("favs")],["freq",W("freq")],["read",W("read")],["priv",W("priv")],["closed",W("closed")]];
   var box=h("div.cv-tabmenu.nt-cust",{role:"dialog","aria-label":W("custom")});
   items.forEach(function(it){var c=h("input",{type:"checkbox"});c.checked=shows(it[0]);c.addEventListener("change",function(){var s=Object.assign({},LV.S.ntShow||{});s[it[0]]=c.checked;LV.S.ntShow=s;LV.save();draw();});

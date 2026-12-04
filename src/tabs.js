@@ -481,7 +481,8 @@ X.copy=function(id){var t=id?byId(id):cur();if(!t||!t.url)return;call("write_cli
 /* build 160, her words (29 November 2026): "give Clavis' web browser its own Home page instead of using the "New tab" page. I want both the web
    browser Home page and the "New tab" page. When I click to open the web browser, it should open to its own Home page the same way when I click to
    open the search engine it opens to the search engine's Home page". One Home tab: shown again if it is open, else opened (src/browser.js draws it) */
-X.home=function(){if(!ready){LV.set("mode","browse");if(UI.bar)UI.bar();LV.go("home");return;}
+/* build 175: with no tabs (the iPhone, the iPad, the Fire tablet, the web) the same Home is drawn over the page (src/browser.js X.homeHere) */
+X.home=function(){if(!ready){if(X.homeHere){X.homeHere();return;}LV.set("mode","browse");if(UI.bar)UI.bar();LV.go("home");return;}
   var h0=list.filter(function(t){return t.internal==="home";})[0];if(h0){X.show(h0.id);return;}
   var t=upsert({id:nextNew--,internal:"home",title:W("homeTitle")});active=t.id;closeMenu();hideOffer(true);render();call("tabs_show",0);};
 X.newTab=function(){if(!ready){LV.go("home");setTimeout(function(){focusSearch(true);},60);return;}

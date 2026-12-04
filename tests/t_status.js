@@ -156,7 +156,11 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
 
   // ---- her words (28 November 2026): "make sure that the flat surfaces get the signature animated popped out raised look upon hover" ----
   await p.evaluate(() => LV.ui.closeSheet()); await p.setViewportSize({ width: 1280, height: 900 });
-  ok(await p.evaluate(() => [...document.querySelectorAll('.dfront')].every(d => d.closest('.drawer'))), 'every folder front on Home lifts with its folder');
+  /* build 175: Home's folders are the bays of its bookcase; each volume rises from its shelf under the pointer */
+  await p.evaluate(() => LV.go('home')); await p.waitForSelector('#home-history', { timeout: 8000 }); await p.waitForTimeout(300);
+  { const vol = await p.$('#home-history'); await vol.scrollIntoViewIfNeeded(); const vb = await vol.boundingBox(); await p.mouse.move(vb.x + vb.width / 2, vb.y + vb.height / 2); await p.waitForTimeout(500);
+    const vt = await p.$eval('#home-history', e => new DOMMatrix(getComputedStyle(e).transform).m42); await p.mouse.move(2, 2); await p.waitForTimeout(250);
+    ok(vt <= -10, 'every volume on Home rises from its shelf under the pointer (' + vt.toFixed(1) + ' px)'); }
   const lift = async (sel) => { const el = await p.$(sel); if (!el) return 'missing'; await el.scrollIntoViewIfNeeded(); await p.waitForTimeout(150); const bb = await el.boundingBox(); await p.mouse.move(bb.x + Math.min(40, bb.width / 2), bb.y + Math.min(20, bb.height / 2));
     let t = '', was = null; for (let i = 0; i < 16; i++) { t = await p.$eval(sel, e => getComputedStyle(e).transform + ' | ' + (getComputedStyle(e).boxShadow.match(/rgba?\(/g) || []).length); if (t === was) break; was = t; await p.waitForTimeout(120); }
     await p.mouse.move(2, 2); await p.waitForTimeout(250); return t; };

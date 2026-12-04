@@ -66,15 +66,19 @@ const searx = (pageno) => ({ query: 'lantern', number_of_results: 0, suggestions
 
   // ---- the only change to the layout: a third button, Browse ----
   await p.evaluate(() => LV.go('home')); await p.waitForSelector('#dtab-browse');
-  const tabs = await p.$$eval('.home .dtabs .dtab', l => l.map(b => b.id + ':' + b.textContent.replace(/\s+/g, ' ').trim()));
+  // build 175: the kinds of search are raised keys in their tray on the new Home (.h175 .modes); Browse opens the browser's Home
+  const tabs = await p.$$eval('.h175 .modes [data-mode]', l => l.map(b => b.id + ':' + b.textContent.replace(/\s+/g, ' ').trim()));
   ok(tabs.join('|') === 'dtab-everyday:IEveryday|dtab-scholarly:IIScholarly|dtab-browse:IIIBrowse', 'beside Everyday and Scholarly, one more button: ' + tabs.join(', '));
-  await p.click('#dtab-browse'); await p.waitForTimeout(300);
-  ok(await p.evaluate(() => LV.S.mode === 'browse') && /Search the whole web, or type an address/.test(await p.getAttribute('#q', 'placeholder')), 'Browse: the search box says it searches the whole web or opens an address');
+  await p.click('#dtab-browse'); await p.waitForSelector('#cv-webhome', { timeout: 3000 }).catch(() => {});
+  ok(await p.isVisible('#cv-webhome') && await p.isVisible('#wh-addr') && /Type an address, or words to search the whole web/.test(await p.getAttribute('#wh-addr', 'placeholder')),
+    'Browse opens the browser’s Home (here, with no tabs, drawn over the page), its address saying it opens an address or searches the whole web');
   // an address opens the page itself
   await p.evaluate(() => { window.__opened = []; LV.openUrl = u => window.__opened.push(u); });
-  await p.fill('#q', 'example.org/lanterns'); await p.press('#q', 'Enter'); await p.waitForTimeout(300);
-  ok((await p.evaluate(() => window.__opened)).join() === 'https://example.org/lanterns', 'an address typed in Browse opens the page, not a search');
+  await p.fill('#wh-addr', 'example.org/lanterns'); await p.press('#wh-addr', 'Enter'); await p.waitForTimeout(300);
+  ok((await p.evaluate(() => window.__opened)).join() === 'https://example.org/lanterns', 'an address typed there opens the page, not a search');
+  ok(await p.evaluate(() => LV.S.mode === 'everyday' && !document.getElementById('cv-webhome')), 'the browser’s Home steps aside, Home’s own kind of search left as it was');
   ok(await p.evaluate(() => LV.hist.all().then(a => a.some(e => e.kind === 'open' && e.url === 'https://example.org/lanterns'))), 'and History keeps it');
+  ok(await p.evaluate(() => document.getElementById('dtab-everyday').getAttribute('aria-pressed') === 'true' && document.querySelector('.h175 .hq').textContent === 'What are you looking for?'), 'and Home still asks its question, Everyday in use');
   ok(await p.evaluate(() => [LV.ui.asAddress('two words'), LV.ui.asAddress('3.14'), LV.ui.asAddress('https://a.example/x?y=1')].join('|')) === '||https://a.example/x?y=1', 'words, and a number, are searched; only an address is opened');
 
   // ---- not yet connected: Browse says how to reach the whole web ----

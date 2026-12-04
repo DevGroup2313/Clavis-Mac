@@ -232,7 +232,7 @@ const HEAD = 'What are you looking for?', MINE = 'What shall we find today?';
   await p.evaluate(() => LV.go('home')); await p.waitForTimeout(300);
   await p.evaluate(() => LV.studio.open('adds')); await p.click('#st-lt-sections'); await p.click('#st-add-sections');
   await p.fill('#st-lf-title', 'My reminders'); await p.fill('#st-lf-body', '**Read** the abstract first\n- Keep what I cite'); await p.click('#st-lf-keep'); await p.waitForTimeout(200);
-  ok(await p.evaluate(() => { const c = document.querySelector('main .cv-lyr'); return !!c && c.querySelector('h2').textContent === 'My reminders' && c.querySelector('.cv-lyr-md b').textContent === 'Read' && !!c.querySelector('li') && !!c.previousElementSibling && c.previousElementSibling.classList.contains('drawer'); }),
+  ok(await p.evaluate(() => { const c = document.querySelector('main .cv-lyr'); return !!c && c.querySelector('h2').textContent === 'My reminders' && c.querySelector('.cv-lyr-md b').textContent === 'Read' && !!c.querySelector('li') && !!c.previousElementSibling && c.previousElementSibling.id === 'hero'; }),
     'Add a section: on Home, at the top, under the search, in written text');
   await p.click('#st-lt-styles'); await p.click('#st-add-styles'); await p.fill('#st-lf-name', 'Wide titles'); await p.fill('#st-lf-css', '.hq { letter-spacing: 6px; }'); await p.click('#st-lf-keep'); await p.waitForTimeout(200);
   ok(await p.$eval('main h1.hq', e => getComputedStyle(e).letterSpacing) === '6px', 'Add a style: it wins over Clavis’s own at once');
@@ -243,7 +243,9 @@ const HEAD = 'What are you looking for?', MINE = 'What shall we find today?';
   await p.click('#cv-studio .st-lcards .st-item:last-child [data-act="run"]'); await p.waitForTimeout(300);
   ok(/stopped with an error: studio boom/.test(await p.textContent('#cv-studio .st-lcards')), 'a script that stops says so, with its error');
   await p.click('#st-lt-hide'); await p.waitForSelector('#st-card-kept'); await p.click('#st-card-kept'); await p.waitForTimeout(250);
-  ok(await p.$eval('.catalogue > .icard[data-card="kept"]', e => getComputedStyle(e).display === 'none'), 'Hidden: Home’s folder Kept on this device set aside');
+  await p.waitForTimeout(400);
+  ok(await p.evaluate(() => { const k = document.querySelector('.bcase .bc-bay[data-card="kept"]'); return (!k || getComputedStyle(k).display === 'none') && document.querySelectorAll('.bcase .bc-bay:not([data-card="kept"])').length === 2; }),
+    'Hidden: Home’s folder Kept on this device set aside (its bay of the bookcase, build 175), the other two kept');
   await p.screenshot({ path: out + '/studio-additions.png' });
   // a layer removed, and brought back from the Change log
   await p.click('#st-lt-pages'); await p.click('#cv-studio .st-item [data-act="remove"]'); await p.waitForTimeout(200);

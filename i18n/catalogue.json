@@ -226,6 +226,15 @@
 "ht": " ki pi ansyen; rapò a kenbe dis dènye yo."
 },
 {
+"en": " pages, papers, books and files to search with no connection",
+"fr": " pages, articles, livres et fichiers à chercher sans connexion",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": " paj, atik, liv ak fichye pou chèche san koneksyon"
+},
+{
 "en": " rounds); a ten-word recovery phrase opens it too. Your library, history, notes, sources and settings are sealed on this device.",
 "fr": " tours) ; une phrase de récupération de dix mots l’ouvre aussi. Votre bibliothèque, votre historique, vos notes, vos sources et vos réglages sont scellés sur cet appareil.",
 "where": [
@@ -323,6 +332,15 @@
 "bare": true
 },
 {
+"en": ", scholarly",
+"fr": ", savant",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": ", akademik"
+},
+{
 "en": "- Read the abstract first\n- Keep what I cite in Fontes",
 "fr": "- Lire d’abord le résumé\n- Garder ce que je cite dans Fontes",
 "where": [
@@ -377,6 +395,24 @@
 "ht": ". Vid, li tounen Clavis."
 },
 {
+"en": ". Open the library",
+"fr": ". Ouvrir la bibliothèque",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": ". Louvri bibliyotèk la"
+},
+{
+"en": ". Open the page",
+"fr": ". Ouvrir la page",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": ". Louvri paj la"
+},
+{
 "en": ". Press a line to see why.",
 "fr": ". Appuyez sur une ligne pour voir pourquoi.",
 "where": [
@@ -384,6 +420,24 @@
 ],
 "kind": "line",
 "ht": ". Peze yon liy pou wè poukisa."
+},
+{
+"en": ". Read it",
+"fr": ". Le lire",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": ". Li l"
+},
+{
+"en": ". Search it now",
+"fr": ". Le chercher maintenant",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": ". Chèche l kounye a"
 },
 {
 "en": ". Send each one where it belongs, or let it go.",
@@ -445,6 +499,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": ": search again",
+"fr": " : chercher à nouveau",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": ": chèche ankò"
 },
 {
 "en": "; peer review not independently confirmed",
@@ -637,6 +700,15 @@
 "ht": "Yon nouvo stil"
 },
 {
+"en": "A new tab",
+"fr": "Un nouvel onglet",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Yon nouvo onglè"
+},
+{
 "en": "A one-off summary when reminders wait, shown while the app is open.",
 "fr": "Un résumé unique quand des rappels attendent, montré tant que l’app est ouverte.",
 "where": [
@@ -644,6 +716,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "A page kept",
+"fr": "Une page gardée",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "Yon paj kenbe"
 },
 {
 "en": "A page of your own",
@@ -1218,6 +1299,15 @@
 "ht": "Ajoute nan Fontes, pi sous yo."
 },
 {
+"en": "Added to your favourites.",
+"fr": "Ajouté à vos favoris.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Mete nan favori ou yo."
+},
+{
 "en": "Additions",
 "fr": "Ajouts",
 "where": [
@@ -1225,6 +1315,15 @@
 ],
 "kind": "line",
 "ht": "Ajou"
+},
+{
+"en": "Address or words",
+"fr": "Adresse ou mots",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Adrès oswa mo"
 },
 {
 "en": "adult explicit",
@@ -1306,6 +1405,15 @@
 ],
 "kind": "line",
 "ht": "Tout dwa rezève."
+},
+{
+"en": "All the history",
+"fr": "Tout l’historique",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Tout istwa a"
 },
 {
 "en": "All you keep, newest first.",
@@ -2003,6 +2111,15 @@
 "bare": true
 },
 {
+"en": "Back to the search engine",
+"fr": "Retour au moteur de recherche",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Retounen nan motè rechèch la"
+},
+{
 "en": "Back to where you were",
 "fr": "Retour où vous étiez",
 "where": [
@@ -2157,6 +2274,15 @@
 "kind": "panel"
 },
 {
+"en": "Bring back the bookcase: your searches, your desk and what you keep",
+"fr": "Ramener les rayonnages : vos recherches, votre bureau et ce que vous gardez",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "Remete etajè liv yo: rechèch ou yo, biwo ou ak sa ou kenbe"
+},
+{
 "en": "Bring back your thought",
 "fr": "Rouvrir votre pensée",
 "where": [
@@ -2203,7 +2329,8 @@
 "en": "Browse",
 "fr": "Naviguer",
 "where": [
-"ui.js"
+"ui.js",
+"home174.js"
 ],
 "kind": "line",
 "ht": "Navige"
@@ -2216,6 +2343,15 @@
 ],
 "kind": "line",
 "ht": "Navige nan pwòp onglè ou"
+},
+{
+"en": "Browse opens the web browser's own Home, wherever you press it: its tab on a computer, and the same Home over the page on the iPhone, the iPad and the tablet.",
+"fr": "Naviguer ouvre l’accueil du navigateur web, où que vous appuyiez : son onglet sur un ordinateur, et le même accueil par-dessus la page sur l’iPhone, l’iPad et la tablette.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Navige louvri paj akèy navigatè entènèt la, kèlkeswa kote ou peze l: onglè li sou yon òdinatè, ak menm paj akèy la sou paj la sou iPhone, iPad ak tablèt la."
 },
 {
 "en": "Browse searches the whole web ten results at a time, as Google and DuckDuckGo do, with Brave Search (an independent index of billions of pages, with your own key from Brave) and your own SearXNG (on your Mac mini, it asks Google, Bing, DuckDuckGo and others for you), one or both. The key stays in Clavis’s settings, sealed when Clavis is protected; in the Mac and Windows apps Clavis asks them itself, since neither answers a page directly. SearXNG must have its JSON form turned on.",
@@ -2234,6 +2370,15 @@
 ],
 "kind": "line",
 "ht": "Navige sou entènèt la"
+},
+{
+"en": "Browse: the web browser’s own Home, to open a page or search the whole web",
+"fr": "Naviguer : l’accueil du navigateur web, pour ouvrir une page ou chercher dans tout le web",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "Navige: paj akèy navigatè entènèt la, pou louvri yon paj oswa chèche nan tout entènèt la"
 },
 {
 "en": "Browse: the whole web, ten results at a time, or type an address to open the page",
@@ -2320,6 +2465,15 @@
 "ht": "Kabin"
 },
 {
+"en": "Cached pictures and files",
+"fr": "Images et fichiers en cache",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Foto ak fichye nan kach"
+},
+{
 "en": "Calm",
 "fr": "Calme",
 "where": [
@@ -2363,7 +2517,8 @@
 "fr": "Annuler",
 "where": [
 "studio.js",
-"status.js"
+"status.js",
+"browser.js"
 ],
 "kind": "line",
 "ht": "Anile"
@@ -2660,10 +2815,20 @@
 "en": "Choose",
 "fr": "Choisir",
 "where": [
-"ui.js"
+"ui.js",
+"home174.js"
 ],
 "kind": "line",
 "ht": "Chwazi"
+},
+{
+"en": "Choose a subject",
+"fr": "Choisir un sujet",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "Chwazi yon sijè"
 },
 {
 "en": "Choose a topic…",
@@ -3163,6 +3328,15 @@
 "ht": "Clavis: rechèch ou yo, bibliyotèk ou ak sal ou yo"
 },
 {
+"en": "Clavis’s astrolabe: press to turn it",
+"fr": "L’astrolabe de Clavis : appuyez pour le faire tourner",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "Astwolab Clavis la: peze pou fè l vire"
+},
+{
 "en": "Clavis’s letters",
 "fr": "Les lettres de Clavis",
 "where": [
@@ -3203,7 +3377,8 @@
 "fr": "Effacer",
 "where": [
 "ui.js",
-"schedae.js"
+"schedae.js",
+"browser.js"
 ],
 "kind": "line",
 "bare": true,
@@ -3228,11 +3403,21 @@
 "bare": true
 },
 {
+"en": "Clear browsing data",
+"fr": "Effacer les données de navigation",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Efase done navigasyon yo"
+},
+{
 "en": "Clear browsing data…",
 "fr": "Effacer les données de navigation…",
 "where": [
 "ui2.js",
-"tabs.js"
+"tabs.js",
+"browser.js"
 ],
 "kind": "line",
 "ht": "Efase done navigasyon yo…"
@@ -3265,6 +3450,15 @@
 "ht": "Netwaye lis la"
 },
 {
+"en": "Clear the page",
+"fr": "Dégager la page",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "Debarase paj la"
+},
+{
 "en": "Clear them",
 "fr": "Les effacer",
 "where": [
@@ -3272,6 +3466,24 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Cleared",
+"fr": "Rangés",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Sere"
+},
+{
+"en": "Cleared.",
+"fr": "Effacé.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Efase."
 },
 {
 "en": "Cleared. Your library is untouched.",
@@ -3308,6 +3520,7 @@
 "ui.js",
 "desk.js",
 "studio.js",
+"browser.js",
 "shared panels"
 ],
 "kind": "line",
@@ -3418,6 +3631,15 @@
 ],
 "kind": "line",
 "ht": "Fèmen onglè sa a"
+},
+{
+"en": "Closed tabs",
+"fr": "Onglets fermés",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Onglè ki fèmen"
 },
 {
 "en": "Code",
@@ -3574,6 +3796,15 @@
 "bare": true
 },
 {
+"en": "Cookies and site data",
+"fr": "Cookies et données des sites",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Bonbon ak done sit yo"
+},
+{
 "en": "Copied",
 "fr": "Copié",
 "where": [
@@ -3720,6 +3951,15 @@
 ],
 "kind": "line",
 "ht": "Custodia · siveyans lan"
+},
+{
+"en": "Customise",
+"fr": "Personnaliser",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Pèsonalize"
 },
 {
 "en": "Cut",
@@ -4119,6 +4359,8 @@
 "ui.js",
 "ui2.js",
 "studio.js",
+"browser.js",
+"home174.js",
 "shared panels"
 ],
 "kind": "line",
@@ -4145,7 +4387,8 @@
 "en": "Don’t ask again",
 "fr": "Ne plus demander",
 "where": [
-"tabs.js"
+"tabs.js",
+"browser.js"
 ],
 "kind": "line",
 "ht": "Pa mande ankò"
@@ -4423,7 +4666,8 @@
 "fr": "Édition",
 "where": [
 "edit.js",
-"studio.js"
+"studio.js",
+"browser.js"
 ],
 "kind": "line",
 "ht": "Modifye"
@@ -4620,6 +4864,24 @@
 "ht": "Chak chanjman, jou apre jou, chak ak Anile li. Anyen pa pèdi isit la."
 },
 {
+"en": "Every link you open, from any app, will open here, in a tab of its own.",
+"fr": "Chaque lien que vous ouvrez, depuis n’importe quelle application, s’ouvrira ici, dans son propre onglet.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Chak lyen ou louvri, nan nenpòt aplikasyon, ap louvri isit la, nan pwòp onglè li."
+},
+{
+"en": "Every link you open, from any app, will open here, in Clavis’s own browser.",
+"fr": "Chaque lien que vous ouvrez, depuis n’importe quelle application, s’ouvrira ici, dans le navigateur de Clavis.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Chak lyen ou louvri, nan nenpòt aplikasyon, ap louvri isit la, nan navigatè Clavis la."
+},
+{
 "en": "Every page opens in a tab of Clavis, your notes and side buttons beside you, and nothing of yours is handed to the site.",
 "fr": "Chaque page s’ouvre dans un onglet de Clavis, vos notes et vos boutons latéraux à vos côtés, et rien de vous n’est donné au site.",
 "where": [
@@ -4665,11 +4927,21 @@
 "ht": "Chak erè script Clavis rankontre, dènye a an premye; dènye yo kenbe menm apre ou rekòmanse."
 },
 {
+"en": "Every search",
+"fr": "Chaque recherche",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "Chak rechèch"
+},
+{
 "en": "Every search and page, in order",
 "fr": "Chaque recherche et chaque page, dans l’ordre",
 "where": [
 "ui.js",
-"studio.js"
+"studio.js",
+"home174.js"
 ],
 "kind": "line",
 "ht": "Chak rechèch ak chak paj, nan lòd"
@@ -4702,6 +4974,15 @@
 "bare": true
 },
 {
+"en": "Every site you have visited. You will be signed out of most of them.",
+"fr": "Tous les sites visités. Vous serez déconnecté de la plupart.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Tout sit ou te vizite. Y ap dekonekte w nan pifò ladan yo."
+},
+{
 "en": "Every source for this tab is switched off in Display.",
 "fr": "Toutes les sources de cet onglet sont désactivées dans Affichage.",
 "where": [
@@ -4724,10 +5005,12 @@
 "fr": "Au quotidien",
 "where": [
 "ui.js",
-"studio.js"
+"studio.js",
+"home174.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Chak jou"
 },
 {
 "en": "Everyday or Scholarly",
@@ -4769,7 +5052,8 @@
 "en": "Everyday: the open web, encyclopaedias, pictures, books, places and news",
 "fr": "Au quotidien : le web, les encyclopédies, les images, les livres, les lieux et l’actualité",
 "where": [
-"ui.js"
+"ui.js",
+"home174.js"
 ],
 "kind": "line",
 "ht": "Chak jou: entènèt la, ansiklopedi, foto, liv, kote ak nouvèl"
@@ -4779,7 +5063,8 @@
 "fr": "Tout",
 "where": [
 "ui2.js",
-"studio.js"
+"studio.js",
+"browser.js"
 ],
 "kind": "line",
 "bare": true,
@@ -4948,6 +5233,24 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Fares",
+"fr": "Tarifs",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "Pri"
+},
+{
+"en": "Favourites",
+"fr": "Favoris",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Favori"
 },
 {
 "en": "Favourites bar",
@@ -5261,7 +5564,8 @@
 "en": "Flights, trains and fares: compare, book with the airline, and see when fares are lowest",
 "fr": "Vols, trains et tarifs : comparer, réserver auprès de la compagnie, et voir quand les tarifs sont les plus bas",
 "where": [
-"ui.js"
+"ui.js",
+"home174.js"
 ],
 "kind": "line",
 "ht": "Vòl, tren ak pri: konpare, rezève ak konpayi a epi wè ki lè pri yo pi ba"
@@ -5369,7 +5673,8 @@
 "en": "Fontes: the well of sources",
 "fr": "Fontes : le puits des sources",
 "where": [
-"fontes.js"
+"fontes.js",
+"home174.js"
 ],
 "kind": "line",
 "ht": "Fontes: pi sous yo"
@@ -5536,6 +5841,15 @@
 "kind": "panel"
 },
 {
+"en": "Frequently visited",
+"fr": "Visités souvent",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Vizite souvan"
+},
+{
 "en": "Friday",
 "fr": "vendredi",
 "where": [
@@ -5563,6 +5877,24 @@
 "ht": "Soti"
 },
 {
+"en": "From last time",
+"fr": "De la dernière fois",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Sot dènye fwa a"
+},
+{
+"en": "From the time you choose below.",
+"fr": "Depuis le moment choisi ci-dessous.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Depi lè ou chwazi anba a."
+},
+{
 "en": "From this device only",
 "fr": "De cet appareil seulement",
 "where": [
@@ -5570,6 +5902,15 @@
 ],
 "kind": "line",
 "ht": "Sou aparèy sa a sèlman"
+},
+{
+"en": "From when",
+"fr": "Depuis quand",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Depi kilè"
 },
 {
 "en": "From Wikipedia",
@@ -5705,6 +6046,42 @@
 ],
 "kind": "line",
 "ht": "Bay je ou ven segonn sou yon bagay ki byen lwen. Yo kenbe pwòp kont pa yo."
+},
+{
+"en": "Good afternoon",
+"fr": "Bon après-midi",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Bon apremidi"
+},
+{
+"en": "Good evening",
+"fr": "Bonsoir",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Bonswa"
+},
+{
+"en": "Good morning",
+"fr": "Bonjour",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Bonjou"
+},
+{
+"en": "Good night",
+"fr": "Bonne nuit",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Bòn nwit"
 },
 {
 "en": "Good to know",
@@ -5869,11 +6246,22 @@
 "ui2.js",
 "studio.js",
 "status.js",
-"tabs.js"
+"tabs.js",
+"browser.js",
+"home174.js"
 ],
 "kind": "line",
 "bare": true,
 "ht": "Istwa"
+},
+{
+"en": "History is paused in Display, so no search is kept.",
+"fr": "L’historique est en pause dans Affichage : aucune recherche n’est gardée.",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "Istwa a an poz nan Afichaj, kidonk okenn rechèch pa kenbe."
 },
 {
 "en": "History is paused: nothing new is written down.",
@@ -5907,11 +6295,22 @@
 "fr": "Accueil",
 "where": [
 "ui.js",
+"ui2.js",
 "studio.js",
-"tabs.js"
+"tabs.js",
+"browser.js"
 ],
 "kind": "line",
 "ht": "Akèy"
+},
+{
+"en": "Home has a new look: Clavis's astrolabe beside the search, turning to each kind of search and with the letters you type; in Display, Look, Home, the welcome door's engraved plate can turn behind the search instead.",
+"fr": "L’accueil change d’aspect : l’astrolabe de Clavis à côté de la recherche, qui tourne avec chaque type de recherche et avec les lettres tapées ; dans Affichage, Apparence, Accueil, le tympan gravé de la porte d’accueil peut tourner derrière la recherche à la place.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Akèy la gen yon nouvo aparans: astwolab Clavis la bò kote rechèch la, ki vire ak chak kalite rechèch ak lèt ou tape yo; nan Afichaj, Aparans, Akèy, plak grave pòt akèy la ka vire dèyè rechèch la pito."
 },
 {
 "en": "Home has more room; History heads the desk with its own clock; the library's keys sit higher; past searches can be removed from Pick up where you left off, one or several, and a search removed in History leaves Home too.",
@@ -5921,6 +6320,15 @@
 ],
 "kind": "line",
 "ht": "Akèy la gen plis espas; Istwa a an tèt biwo a ak pwòp revèy li; touch bibliyotèk la pi wo; ou ka retire ansyen rechèch nan Repran kote ou te kite a, youn oswa plizyè, epi yon rechèch ou retire nan Istwa a kite akèy la tou."
+},
+{
+"en": "Home's picture: Clavis's astrolabe beside the search, or the welcome door's engraved plate turning behind it. Either moves only while you use Clavis, and rests after 30 seconds untouched (12 on a touch screen).",
+"fr": "L’image de l’accueil : l’astrolabe de Clavis à côté de la recherche, ou le tympan gravé de la porte d’accueil qui tourne derrière elle. L’un ou l’autre ne bouge que quand vous utilisez Clavis, et s’arrête après 30 secondes sans contact (12 sur un écran tactile).",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Imaj paj akèy la: astwolab Clavis la bò kote rechèch la, oswa plak grave pòt akèy la k ap vire dèyè l. Youn oswa lòt bouje sèlman pandan w ap sèvi ak Clavis, epi li kanpe apre 30 segonn san manyen (12 sou yon ekran tactile)."
 },
 {
 "en": "Home: the search and your folders",
@@ -6750,7 +7158,8 @@
 "en": "Keep the first encyclopaedia articles on a subject, to read with no connection",
 "fr": "Garder les premiers articles d’encyclopédie sur un sujet, à lire sans connexion",
 "where": [
-"ui.js"
+"ui.js",
+"home174.js"
 ],
 "kind": "line",
 "ht": "Kenbe premye atik ansiklopedi sou yon sijè, pou li san koneksyon"
@@ -6835,6 +7244,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Kept",
+"fr": "Gardé",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "Kenbe"
 },
 {
 "en": "kept ",
@@ -6922,10 +7340,12 @@
 "where": [
 "ui.js",
 "ui2.js",
-"studio.js"
+"studio.js",
+"home174.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Kenbe sou aparèy sa a"
 },
 {
 "en": "kept safe",
@@ -6944,6 +7364,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Kept: ",
+"fr": "Gardé : ",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "Kenbe: "
 },
 {
 "en": "Kept: the new words are in place.",
@@ -6976,10 +7405,12 @@
 "en": "Kind of search",
 "fr": "Type de recherche",
 "where": [
-"ui.js"
+"ui.js",
+"home174.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Kalite rechèch"
 },
 {
 "en": "Kind of work",
@@ -7074,6 +7505,15 @@
 "bare": true
 },
 {
+"en": "Last 30 days",
+"fr": "30 derniers jours",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "30 dènye jou yo"
+},
+{
 "en": "Last library file",
 "fr": "Dernier fichier de bibliothèque",
 "where": [
@@ -7127,6 +7567,15 @@
 ],
 "kind": "line",
 "ht": "Lavand"
+},
+{
+"en": "Lay the bookcase away, so only the search and the astrolabe stay",
+"fr": "Ranger les rayonnages, pour ne garder que la recherche et l’astrolabe",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "Sere etajè liv yo, pou se sèl rechèch la ak astwolab la ki rete"
 },
 {
 "en": "Leave",
@@ -7242,6 +7691,15 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "Lighter on your device: Home's moving picture draws at most 30 times a second, only while you use Clavis, and rests after 30 seconds untouched (12 on a touch screen); the site tiles and the pages to pick up on the browser's pages open again.",
+"fr": "Plus léger pour votre appareil : l’image animée de l’accueil se dessine au plus 30 fois par seconde, seulement quand vous utilisez Clavis, et s’arrête après 30 secondes sans contact (12 sur un écran tactile) ; les tuiles des sites et les pages à reprendre des pages du navigateur s’ouvrent de nouveau.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Pi lejè pou aparèy ou: imaj k ap bouje sou paj akèy la desine 30 fwa pa segonn pou pi plis, sèlman pandan w ap sèvi ak Clavis, epi li kanpe apre 30 segonn san manyen (12 sou yon ekran tactile); ti kare sit yo ak paj pou kontinye yo sou paj navigatè a louvri ankò."
 },
 {
 "en": "like ",
@@ -7465,7 +7923,8 @@
 "en": "Make Clavis my default browser",
 "fr": "Faire de Clavis mon navigateur par défaut",
 "where": [
-"ui2.js"
+"ui2.js",
+"browser.js"
 ],
 "kind": "line",
 "ht": "Fè Clavis navigatè pa defo mwen"
@@ -7478,6 +7937,24 @@
 ],
 "kind": "line",
 "ht": "Fè Clavis navigatè ki louvri chak lyen sou aparèy sa a, nan nenpòt aplikasyon."
+},
+{
+"en": "Make Clavis this computer’s browser",
+"fr": "Faire de Clavis le navigateur de cet ordinateur",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Fè Clavis navigatè òdinatè sa a"
+},
+{
+"en": "Make Clavis this tablet’s browser",
+"fr": "Faire de Clavis le navigateur de cette tablette",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Fè Clavis navigatè tablèt sa a"
 },
 {
 "en": "Map",
@@ -8004,10 +8481,11 @@
 "en": "No AI",
 "fr": "Aucune IA",
 "where": [
-"ui2.js"
+"ui2.js",
+"home174.js"
 ],
 "kind": "line",
-"ht": "Pa gen IA"
+"ht": "San IA"
 },
 {
 "en": "No answer",
@@ -8077,10 +8555,12 @@
 "fr": "Pas de connexion : Clavis cherche dans ce que cet appareil garde.",
 "where": [
 "ui.js",
-"app.js"
+"app.js",
+"home174.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Pa gen koneksyon: Clavis chèche nan sa aparèy sa a kenbe."
 },
 {
 "en": "No connection: the sources can be checked once it returns.",
@@ -8197,6 +8677,15 @@
 ],
 "kind": "line",
 "ht": "Pa gen paj konsa"
+},
+{
+"en": "No tab closed yet.",
+"fr": "Aucun onglet fermé pour l’instant.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Pa gen onglè ki fèmen pou kounye a."
 },
 {
 "en": "No words there: press on the words themselves.",
@@ -8342,6 +8831,15 @@
 ],
 "kind": "line",
 "ht": "Poko konekte: Navige mande endèks ouvè yo."
+},
+{
+"en": "Not everything could be cleared.",
+"fr": "Tout n’a pas pu être effacé.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Pa t ka efase tout bagay."
 },
 {
 "en": "Not found",
@@ -9021,6 +9519,15 @@
 "ht": "sou aparèy sa a"
 },
 {
+"en": "On this device",
+"fr": "Sur cet appareil",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "Sou aparèy sa a"
+},
+{
 "en": "On Windows, the side buttons and your notes now float over the website, with no column of their own, and the website keeps running under them. Only a sheet over the whole window, such as Display, still shows a picture of the site while it is open.",
 "fr": "Sous Windows, les boutons latéraux et vos notes flottent maintenant sur le site, sans colonne à part, et le site continue de fonctionner dessous. Seul un panneau qui couvre toute la fenêtre, comme Affichage, montre encore une image du site pendant qu’il est ouvert.",
 "where": [
@@ -9033,7 +9540,8 @@
 "en": "On your desk",
 "fr": "Sur votre bureau",
 "where": [
-"ui.js"
+"ui.js",
+"home174.js"
 ],
 "kind": "line",
 "ht": "Sou biwo ou"
@@ -9162,10 +9670,12 @@
 "fr": "Ouvrir",
 "where": [
 "ui.js",
-"ui2.js"
+"ui2.js",
+"home174.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Louvri"
 },
 {
 "en": "Open ",
@@ -9319,16 +9829,19 @@
 "fr": "Ouvrir la bibliothèque",
 "where": [
 "ui.js",
-"ui2.js"
+"ui2.js",
+"home174.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Louvri bibliyotèk la"
 },
 {
 "en": "Open the page you kept for later",
 "fr": "Ouvrir la page gardée pour plus tard",
 "where": [
-"ui.js"
+"ui.js",
+"home174.js"
 ],
 "kind": "line",
 "ht": "Louvri paj ou te kenbe pou pita"
@@ -9573,7 +10086,8 @@
 "en": "page",
 "fr": "page",
 "where": [
-"studio.js"
+"studio.js",
+"browser.js"
 ],
 "kind": "line",
 "ht": "paj",
@@ -9588,6 +10102,24 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "page kept",
+"fr": "page gardée",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "paj kenbe"
+},
+{
+"en": "page kept on this device",
+"fr": "page gardée sur cet appareil",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "paj kenbe sou aparèy sa a"
 },
 {
 "en": "page or paper kept",
@@ -9613,10 +10145,12 @@
 "en": "pages",
 "fr": "pages",
 "where": [
-"studio.js"
+"studio.js",
+"browser.js"
 ],
 "kind": "word",
-"bare": true
+"bare": true,
+"ht": "paj"
 },
 {
 "en": "pages and papers kept",
@@ -9644,6 +10178,33 @@
 ],
 "kind": "line",
 "ht": "Paj yo lajounen ak lannwit"
+},
+{
+"en": "pages kept",
+"fr": "pages gardées",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "paj kenbe"
+},
+{
+"en": "pages kept on this device",
+"fr": "pages gardées sur cet appareil",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "paj kenbe sou aparèy sa a"
+},
+{
+"en": "Pages may take a moment longer the first time.",
+"fr": "Les pages peuvent mettre un peu plus de temps la première fois.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Paj yo ka pran yon ti tan anplis premye fwa a."
 },
 {
 "en": "Pages on other sites: their titles and words are kept, and the link to the page.",
@@ -9856,10 +10417,13 @@
 "fr": "Reprendre où vous en étiez",
 "where": [
 "ui.js",
-"studio.js"
+"studio.js",
+"browser.js",
+"home174.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Kontinye kote ou te rive a"
 },
 {
 "en": "Pick words on the page",
@@ -10027,10 +10591,12 @@
 "en": "Press / to search from anywhere. Nothing you keep leaves this device.",
 "fr": "Appuyez sur / pour chercher de partout. Rien de ce que vous gardez ne quitte cet appareil.",
 "where": [
-"ui.js"
+"ui.js",
+"home174.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Peze / pou chèche kèlkeswa kote ou ye. Anyen ou kenbe pa kite aparèy sa a."
 },
 {
 "en": "Press a line to see why, and what to do.",
@@ -10090,10 +10656,12 @@
 "en": "Press Keep on any result and it stays here, searchable offline.",
 "fr": "Appuyez sur Garder sur un résultat et il reste ici, cherchable hors ligne.",
 "where": [
-"ui.js"
+"ui.js",
+"home174.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Peze Kenbe sou nenpòt rezilta epi l ap rete la a, ou ka chèche l san koneksyon."
 },
 {
 "en": "Press Pick words",
@@ -10112,6 +10680,15 @@
 ],
 "kind": "line",
 "ht": "Peze bouton jou oswa lannwit sou kote a yon fwa, oswa louvri Clavis ankò."
+},
+{
+"en": "Press ☆ in the address of any page to keep it here.",
+"fr": "Appuyez sur ☆ dans l’adresse d’une page pour la garder ici.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Peze ☆ nan adrès nenpòt paj pou kenbe l isit la."
 },
 {
 "en": "Previous match",
@@ -10153,7 +10730,8 @@
 "en": "Privacy",
 "fr": "Confidentialité",
 "where": [
-"status.js"
+"status.js",
+"browser.js"
 ],
 "kind": "line",
 "ht": "Vi prive"
@@ -10380,6 +10958,15 @@
 "ht": "Remete nòt sa a sou paj la"
 },
 {
+"en": "Put this site away",
+"fr": "Retirer ce site",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Retire sit sa a"
+},
+{
 "en": "Q&A",
 "fr": "Q&R",
 "where": [
@@ -10499,6 +11086,15 @@
 "ht": "Li l an kreyòl"
 },
 {
+"en": "Read it with no connection",
+"fr": "Le lire sans connexion",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "Li l san koneksyon"
+},
+{
 "en": "read live",
 "fr": "lu en direct",
 "where": [
@@ -10535,6 +11131,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Reading list",
+"fr": "Liste de lecture",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Lis lekti"
 },
 {
 "en": "Reading ruler",
@@ -10656,6 +11261,15 @@
 "ht": "Rechaje"
 },
 {
+"en": "Remind me later",
+"fr": "Me le rappeler plus tard",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Raple m pita"
+},
+{
 "en": "Reminders off",
 "fr": "Rappels désactivés",
 "where": [
@@ -10669,11 +11283,22 @@
 "where": [
 "ui.js",
 "ui2.js",
-"studio.js"
+"studio.js",
+"shelf174.js",
+"home174.js"
 ],
 "kind": "line",
 "ht": "Retire",
 "bare": true
+},
+{
+"en": "Remove from the reading list",
+"fr": "Retirer de la liste de lecture",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Retire l nan lis lekti a"
 },
 {
 "en": "Remove from your favourites",
@@ -10706,7 +11331,8 @@
 "en": "Remove this search",
 "fr": "Retirer cette recherche",
 "where": [
-"ui.js"
+"ui.js",
+"home174.js"
 ],
 "kind": "line",
 "ht": "Retire rechèch sa a"
@@ -10719,6 +11345,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Removed from your favourites.",
+"fr": "Retiré de vos favoris.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Retire nan favori ou yo."
 },
 {
 "en": "Removed the page “",
@@ -10791,6 +11426,15 @@
 ],
 "kind": "line",
 "ht": "Relouvri onglè ou te fèmen an (Ctrl oswa ⌘ Shift T)"
+},
+{
+"en": "Reopen them",
+"fr": "Les rouvrir",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Relouvri yo"
 },
 {
 "en": "Research articles",
@@ -11273,7 +11917,8 @@
 "where": [
 "ui.js",
 "studio.js",
-"status.js"
+"status.js",
+"home174.js"
 ],
 "kind": "line",
 "bare": true,
@@ -11346,7 +11991,8 @@
 "en": "Scholarly: papers, books and theses from the scholarly record, vetted and citable",
 "fr": "Savant : articles, livres et thèses de la recherche, vérifiés et citables",
 "where": [
-"ui.js"
+"ui.js",
+"home174.js"
 ],
 "kind": "line",
 "ht": "Akademik: atik, liv ak tèz rechèch yo, verifye epi ou ka site yo"
@@ -11521,10 +12167,12 @@
 "en": "Search articles, books and authors…",
 "fr": "Cherchez des articles, des livres, des auteurs…",
 "where": [
-"ui.js"
+"ui.js",
+"home174.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Chèche atik, liv ak otè…"
 },
 {
 "en": "Search elsewhere",
@@ -11539,7 +12187,8 @@
 "en": "Search for this again",
 "fr": "Chercher ceci à nouveau",
 "where": [
-"ui.js"
+"ui.js",
+"home174.js"
 ],
 "kind": "line",
 "ht": "Chèche sa ankò"
@@ -11558,7 +12207,8 @@
 "fr": "Le chercher maintenant",
 "where": [
 "ui.js",
-"ui2.js"
+"ui2.js",
+"home174.js"
 ],
 "kind": "line",
 "ht": "Chèche l kounye a",
@@ -11577,7 +12227,8 @@
 "en": "Search removed.",
 "fr": "Recherche retirée.",
 "where": [
-"ui.js"
+"ui.js",
+"home174.js"
 ],
 "kind": "line",
 "ht": "Rechèch la retire."
@@ -11586,7 +12237,8 @@
 "en": "Search the scholarly record again for this",
 "fr": "Chercher à nouveau ceci dans la recherche savante",
 "where": [
-"ui.js"
+"ui.js",
+"home174.js"
 ],
 "kind": "line",
 "ht": "Chèche sa ankò nan rechèch akademik"
@@ -11605,11 +12257,12 @@
 "fr": "Cherchez sur le web, ou dans ce que vous gardez…",
 "where": [
 "ui.js",
-"studio.js"
+"studio.js",
+"home174.js"
 ],
 "kind": "line",
 "bare": true,
-"ht": "Chèche sou entènèt, oswa nan sa ou kenbe…"
+"ht": "Chèche sou entènèt la, oswa nan sa ou kenbe…"
 },
 {
 "en": "Search the whole web, or type an address…",
@@ -11669,7 +12322,8 @@
 "en": "Searches removed.",
 "fr": "Recherches retirées.",
 "where": [
-"ui.js"
+"ui.js",
+"home174.js"
 ],
 "kind": "line",
 "ht": "Rechèch yo retire."
@@ -11883,6 +12537,15 @@
 "ht": "Pataje paj sa a"
 },
 {
+"en": "Share ⇪, then Add to the reading list, keeps a page here to read later.",
+"fr": "Partager ⇪, puis Ajouter à la liste de lecture, garde une page ici pour plus tard.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Pataje ⇪, epi Mete l nan lis lekti a, kenbe yon paj isit la pou pita."
+},
+{
 "en": "Sheets: figures, formulas and tables",
 "fr": "Feuilles : chiffres, formules et tableaux",
 "where": [
@@ -12018,6 +12681,15 @@
 "ht": "Montre oswa sere nòt ou kole yo sou paj la"
 },
 {
+"en": "Show the bookcase",
+"fr": "Montrer les rayonnages",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "Montre etajè liv yo"
+},
+{
 "en": "Show the Downloads folder",
 "fr": "Afficher le dossier Téléchargements",
 "where": [
@@ -12099,6 +12771,15 @@
 "ht": "Montre "
 },
 {
+"en": "Shown",
+"fr": "Montrés",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Parèt"
+},
+{
 "en": "Sign out",
 "fr": "Se déconnecter",
 "where": [
@@ -12160,6 +12841,15 @@
 ],
 "kind": "line",
 "ht": "Depi li louvri"
+},
+{
+"en": "sites visited, kept only here",
+"fr": "sites visités, gardés seulement ici",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "sit vizite, kenbe sèlman isit la"
 },
 {
 "en": "Size",
@@ -12336,10 +13026,11 @@
 "en": "Sources",
 "fr": "Sources",
 "where": [
-"status.js"
+"status.js",
+"home174.js"
 ],
 "kind": "line",
-"ht": "Sous yo"
+"ht": "Sous"
 },
 {
 "en": "Sources and credits",
@@ -12421,6 +13112,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Start page",
+"fr": "Page de démarrage",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Paj kòmansman"
 },
 {
 "en": "Start with your layers again",
@@ -12649,6 +13349,15 @@
 "bare": true
 },
 {
+"en": "Strict tracking prevention, as Edge has it, in every tab.",
+"fr": "La prévention stricte du pistage, comme dans Edge, dans chaque onglet.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Prevansyon swivi strik, jan Edge genyen l, nan chak onglè."
+},
+{
 "en": "Strikethrough",
 "fr": "Barré",
 "where": [
@@ -12749,6 +13458,15 @@
 "ht": "Ale nan onglè sa a"
 },
 {
+"en": "tab",
+"fr": "onglet",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "onglè"
+},
+{
 "en": "Tabs",
 "fr": "Onglets",
 "where": [
@@ -12756,6 +13474,15 @@
 ],
 "kind": "line",
 "ht": "Onglè"
+},
+{
+"en": "tabs",
+"fr": "onglets",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "onglè"
 },
 {
 "en": "Tabs on the results",
@@ -12780,10 +13507,12 @@
 "fr": "Emporter un sujet hors ligne",
 "where": [
 "ui.js",
-"ui2.js"
+"ui2.js",
+"home174.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Pran yon sijè san koneksyon"
 },
 {
 "en": "Take it offline",
@@ -12922,6 +13651,15 @@
 "ht": "Aplikasyon ki antoure Clavis"
 },
 {
+"en": "The astrolabe",
+"fr": "L’astrolabe",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Astwolab la"
+},
+{
 "en": "The Author Studio: change Clavis’s words, names, Menu and look",
 "fr": "L’atelier de l’auteur : changer les mots, les noms, le Menu et l’apparence de Clavis",
 "where": [
@@ -12938,6 +13676,24 @@
 ],
 "kind": "line",
 "ht": "Ba a, ak tout bouton yo deyò"
+},
+{
+"en": "The bookcase",
+"fr": "Les rayonnages",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Etajè liv yo"
+},
+{
+"en": "The browser",
+"fr": "Le navigateur",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Navigatè a"
 },
 {
 "en": "The browser declined; a sealed backup keeps it safe all the same.",
@@ -12988,7 +13744,8 @@
 "en": "The browser’s Home",
 "fr": "L’accueil du navigateur",
 "where": [
-"tabs.js"
+"tabs.js",
+"browser.js"
 ],
 "kind": "line",
 "ht": "Akèy navigatè a"
@@ -13139,6 +13896,15 @@
 "ht": "aparèy la mande mwens mouvman"
 },
 {
+"en": "The device could not be asked.",
+"fr": "L’appareil n’a pas pu être sollicité.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Yo pa t ka mande aparèy la."
+},
+{
 "en": "The device draws these words in a stand-in face.",
 "fr": "L’appareil dessine ces mots dans une police de remplacement.",
 "where": [
@@ -13245,6 +14011,15 @@
 ],
 "kind": "line",
 "ht": "Motè pri ki dèyè Google Flights, pou règ egzat yo ak wout la (antre vwayaj la la)"
+},
+{
+"en": "The favourites bar under the address",
+"fr": "La barre des favoris sous l’adresse",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Ba favori yo anba adrès la"
 },
 {
 "en": "The file could not be made.",
@@ -13364,6 +14139,15 @@
 "ht": "Lèt tit yo"
 },
 {
+"en": "The History: searches and pages",
+"fr": "L’historique : recherches et pages",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Istwa a: rechèch ak paj"
+},
+{
 "en": "The Inbox",
 "fr": "La Boîte",
 "where": [
@@ -13416,6 +14200,24 @@
 "ht": "Rezèv la la men li poko gen anyen."
 },
 {
+"en": "The last 7 days",
+"fr": "Les 7 derniers jours",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "7 dènye jou yo"
+},
+{
+"en": "The last hour",
+"fr": "La dernière heure",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Dènye inè a"
+},
+{
 "en": "The last start stopped while your script “",
 "fr": "Le dernier démarrage s’est arrêté pendant que tournait votre script « ",
 "where": [
@@ -13443,6 +14245,24 @@
 "ht": "Dènye vèsyon yo, sa ki pi nouvo yo an premye"
 },
 {
+"en": "The Library",
+"fr": "La Bibliothèque",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "Bibliyotèk la"
+},
+{
+"en": "The library",
+"fr": "La bibliothèque",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "Bibliyotèk la"
+},
+{
 "en": "The library and the history open and read back.",
 "fr": "La bibliothèque et l’historique s’ouvrent et se relisent.",
 "where": [
@@ -13450,6 +14270,15 @@
 ],
 "kind": "line",
 "ht": "Bibliyotèk la ak istwa a louvri e yo li ankò."
+},
+{
+"en": "The library: ",
+"fr": "La bibliothèque : ",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "Bibliyotèk la: "
 },
 {
 "en": "The library’s database",
@@ -13633,6 +14462,15 @@
 "ht": "Paj la, antye"
 },
 {
+"en": "The pages you open will wait here, the latest first.",
+"fr": "Les pages que vous ouvrez attendront ici, les plus récentes d’abord.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Paj ou louvri yo ap tann isit la, dènye yo an premye."
+},
+{
 "en": "The PDF reader could not be opened.",
 "fr": "Le lecteur PDF n’a pas pu s’ouvrir.",
 "where": [
@@ -13649,6 +14487,15 @@
 ],
 "kind": "line",
 "ht": "Fraz la bezwen 12 karaktè oswa plis."
+},
+{
+"en": "The plate",
+"fr": "Le tympan",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Plak la"
 },
 {
 "en": "The Quiet screen's key is a dove.",
@@ -13795,6 +14642,15 @@
 "ht": "Script “"
 },
 {
+"en": "The search",
+"fr": "La recherche",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "Rechèch la"
+},
+{
 "en": "The search and your folders",
 "fr": "La recherche et vos dossiers",
 "where": [
@@ -13812,6 +14668,15 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "The search engine",
+"fr": "Le moteur de recherche",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Motè rechèch la"
 },
 {
 "en": "The section “",
@@ -13848,6 +14713,15 @@
 ],
 "kind": "line",
 "ht": "Sele koneksyon an"
+},
+{
+"en": "The sites you visit most will gather here, each with its own logo.",
+"fr": "Les sites que vous visitez le plus se réuniront ici, chacun avec son logo.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Sit ou vizite plis yo ap rasanble isit la, chak ak pwòp logo li."
 },
 {
 "en": "The size, spacing and letters of everything you read here.",
@@ -13966,6 +14840,15 @@
 ],
 "kind": "line",
 "ht": "aplikasyon tablèt la"
+},
+{
+"en": "The tablet could not be asked.",
+"fr": "La tablette n’a pas pu être sollicitée.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Yo pa t ka mande tablèt la."
 },
 {
 "en": "The tablet did not say which browser opens its links.",
@@ -14732,7 +15615,9 @@
 "fr": "Aujourd’hui",
 "where": [
 "answers.js",
-"studio.js"
+"studio.js",
+"browser.js",
+"home174.js"
 ],
 "kind": "line",
 "bare": true,
@@ -14781,6 +15666,15 @@
 "bare": true
 },
 {
+"en": "tracking marks cut from addresses Clavis opened",
+"fr": "marques de pistage retirées des adresses ouvertes par Clavis",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "mak swivi yo retire nan adrès Clavis louvri"
+},
+{
 "en": "Trains and coaches, booked with the operators themselves.",
 "fr": "Trains et cars, réservés auprès des transporteurs eux-mêmes.",
 "where": [
@@ -14812,7 +15706,8 @@
 "en": "Translate words and sentences, from dictionaries and people, with no AI",
 "fr": "Traduire mots et phrases, d’après les dictionnaires et les gens, sans IA",
 "where": [
-"ui.js"
+"ui.js",
+"home174.js"
 ],
 "kind": "line",
 "ht": "Tradui mo ak fraz, dapre diksyonè ak moun, san IA"
@@ -14841,7 +15736,8 @@
 "where": [
 "ui.js",
 "studio.js",
-"travel.js"
+"travel.js",
+"home174.js"
 ],
 "kind": "line",
 "ht": "Vwayaj"
@@ -15092,6 +15988,24 @@
 "ht": "Tape kèk mo, e chak kote Clavis di yo ap parèt isit la."
 },
 {
+"en": "Type an address or words in the bar above, or begin here.",
+"fr": "Tapez une adresse ou des mots dans la barre ci‑dessus, ou commencez ici.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Tape yon adrès oswa kèk mo nan ba anwo a, oswa kòmanse isit la."
+},
+{
+"en": "Type an address, or words to search the whole web",
+"fr": "Tapez une adresse, ou des mots pour chercher dans tout le web",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Tape yon adrès, oswa kèk mo pou chèche nan tout entènèt la"
+},
+{
 "en": "Type what you are looking for and press Search. Press / from anywhere to come back here. Suggestions come only from your own earlier searches and your library.",
 "fr": "Tapez ce que vous cherchez et appuyez sur Chercher. Appuyez sur / de partout pour revenir ici. Les suggestions viennent seulement de vos recherches et de votre bibliothèque.",
 "where": [
@@ -15135,6 +16049,15 @@
 ],
 "kind": "line",
 "ht": "nòmal "
+},
+{
+"en": "Under the search, the bookcase holds your recent searches, your desk and what you keep. Cleared, Home shows only the search and the astrolabe (or the plate); the key under the search does the same.",
+"fr": "Sous la recherche, les rayonnages portent vos recherches récentes, votre bureau et ce que vous gardez. Rangés, l’accueil ne montre que la recherche et l’astrolabe (ou le tympan) ; la touche sous la recherche fait de même.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Anba rechèch la, etajè liv yo kenbe dènye rechèch ou yo, biwo ou ak sa ou kenbe. Lè yo sere, paj akèy la montre sèlman rechèch la ak astwolab la (oswa plak la); touch anba rechèch la fè menm bagay la."
 },
 {
 "en": "Underline",
@@ -15338,13 +16261,33 @@
 "bare": true
 },
 {
+"en": "Waiting",
+"fr": "En attente",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "Ap tann"
+},
+{
 "en": "Waiting for you",
 "fr": "Ce qui vous attend",
 "where": [
-"ui.js"
+"ui.js",
+"home174.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Sa k ap tann ou"
+},
+{
+"en": "Waiting for you: ",
+"fr": "Ce qui vous attend : ",
+"where": [
+"home174.js"
+],
+"kind": "line",
+"ht": "Sa k ap tann ou: "
 },
 {
 "en": "Waiting list",
@@ -15394,6 +16337,15 @@
 "ht": "Web · "
 },
 {
+"en": "WebKit’s protection: cookies from one site cannot follow you onto another.",
+"fr": "La protection de WebKit : les cookies d’un site ne vous suivent pas sur un autre.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Pwoteksyon WebKit: bonbon yon sit pa ka swiv ou sou yon lòt."
+},
+{
 "en": "Website",
 "fr": "Site web",
 "where": [
@@ -15425,7 +16377,8 @@
 "fr": "Que cherchez-vous ?",
 "where": [
 "ui.js",
-"studio.js"
+"studio.js",
+"home174.js"
 ],
 "kind": "line",
 "ht": "Kisa w ap chèche?"
@@ -15435,7 +16388,8 @@
 "fr": "Que dit la recherche ?",
 "where": [
 "ui.js",
-"studio.js"
+"studio.js",
+"home174.js"
 ],
 "kind": "line",
 "ht": "Kisa rechèch yo di?"
@@ -15782,6 +16736,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Windows has opened its Default apps: choose Clavis as your web browser.",
+"fr": "Windows a ouvert ses Applications par défaut : choisissez Clavis comme navigateur web.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Windows louvri Aplikasyon pa defo li yo: chwazi Clavis kòm navigatè entènèt ou."
 },
 {
 "en": "Wisteria",
@@ -16167,7 +17130,8 @@
 "en": "Yesterday",
 "fr": "Hier",
 "where": [
-"studio.js"
+"studio.js",
+"home174.js"
 ],
 "kind": "line",
 "ht": "Yè"
@@ -16326,6 +17290,24 @@
 "bare": true
 },
 {
+"en": "Your History and favourites are sealed with your library.",
+"fr": "Votre historique et vos favoris sont scellés avec votre bibliothèque.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Istwa ak favori ou yo sele ak bibliyotèk ou."
+},
+{
+"en": "Your History and favourites stay on this device.",
+"fr": "Votre historique et vos favoris restent sur cet appareil.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Istwa ak favori ou yo rete sou aparèy sa a."
+},
+{
 "en": "Your last saved copy",
 "fr": "Votre dernière copie enregistrée",
 "where": [
@@ -16411,6 +17393,24 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Your library, your notes, your thoughts and your settings are never touched.",
+"fr": "Votre bibliothèque, vos notes, vos pensées et vos réglages ne sont jamais touchés.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Bibliyotèk ou, nòt ou, panse ou ak paramèt ou pa janm touche."
+},
+{
+"en": "Your Mac is asking you to confirm.",
+"fr": "Votre Mac vous demande de confirmer.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Mac ou a ap mande w konfime."
 },
 {
 "en": "Your Menu",
@@ -16514,10 +17514,12 @@
 "en": "Your recent searches appear here (History can be paused in Display).",
 "fr": "Vos recherches récentes apparaissent ici (l’historique peut être mis en pause dans Affichage).",
 "where": [
-"ui.js"
+"ui.js",
+"home174.js"
 ],
 "kind": "line",
-"bare": true
+"bare": true,
+"ht": "Dènye rechèch ou yo parèt isit la (ou ka mete Istwa a an poz nan Afichaj)."
 },
 {
 "en": "Your rewrites",
@@ -16547,6 +17549,15 @@
 "ht": "script ou "
 },
 {
+"en": "Your searches, your desk and what you keep stand on a bookcase under the search. Clear the page lays it away, so only the search and the astrolabe stay; the same key, or Display, brings it back.",
+"fr": "Vos recherches, votre bureau et ce que vous gardez se tiennent sur des rayonnages sous la recherche. Dégager la page les range, pour ne garder que la recherche et l’astrolabe ; la même touche, ou Affichage, les ramène.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Rechèch ou yo, biwo ou ak sa ou kenbe kanpe sou yon etajè liv anba rechèch la. Debarase paj la sere l, pou se sèl rechèch la ak astwolab la ki rete; menm touch la, oswa Afichaj, remete l."
+},
+{
 "en": "Your settings, notes, sources, studio and the apps’ work all read back.",
 "fr": "Vos réglages, notes, sources, l’atelier et le travail des apps se relisent tous.",
 "where": [
@@ -16572,6 +17583,24 @@
 ],
 "kind": "line",
 "ht": "Sous ou yo, nòt ou yo ak tras sa w te chèche."
+},
+{
+"en": "Your tablet has opened its Default apps: choose Clavis as your browser app.",
+"fr": "Votre tablette a ouvert ses Applications par défaut : choisissez Clavis comme navigateur.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Tablèt ou a louvri Aplikasyon pa defo li yo: chwazi Clavis kòm navigatè ou."
+},
+{
+"en": "Your tablet is asking you to confirm.",
+"fr": "Votre tablette vous demande de confirmer.",
+"where": [
+"browser.js"
+],
+"kind": "line",
+"ht": "Tablèt ou a ap mande w konfime."
 },
 {
 "en": "Your thought",

@@ -80,7 +80,15 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
   /* build 112: her words (26 November 2026), "The search bar already has the Everyday/Scholarly toggle on top of its text box but the same
      toggle buttons are duplicated on Clavis' header ... please remove the Everyday/Scholarly button toggle from Clavis' header and only leave
      the one that is on top of the search bar". The two index tabs stand on the search, on Home and on the results page (UI.modeTabs). */
-  b.appendChild(h("div.brandrow",null,[sm,brand]));b.appendChild(h("div.spacer"));b.appendChild(pills);UI.fold(UI.folded(),true);if(LV.studio&&LV.studio.side)LV.studio.side(b);};
+  b.appendChild(h("div.brandrow",null,[sm,brand]));b.appendChild(h("div.spacer"));b.appendChild(pills);UI.fold(UI.folded(),true);if(LV.studio&&LV.studio.side)LV.studio.side(b);UI.fitBar();};
+/* build 175: the bar measures itself. With every key on it, wherever a key would run past the window (a window a little over 1100 px,
+   a longer language, Home's masthead on one line), it folds as it does under 1100 px: the wide keys go into the Menu (html.cv-bar-tight). */
+UI.fitBar=function(){var de=document.documentElement,b=$("bar");if(!b)return;de.classList.remove("cv-bar-tight");if(de.getAttribute("data-bar")!=="full")return;
+  var W=window.innerWidth||de.clientWidth,ks=b.querySelectorAll(".cluster .key,.cluster .dd-btn");
+  for(var i=0;i<ks.length;i++){var k=ks[i];if(!k.offsetParent)continue;var r=k.getBoundingClientRect();if(r.right>W+1||r.left<-1){de.classList.add("cv-bar-tight");return;}}};
+(function(){var t=0;function soon(){if(t)return;t=requestAnimationFrame(function(){t=0;UI.fitBar();});}
+  window.addEventListener("resize",soon);LV.on("rendered",soon);LV.on("settings",function(k){if(k==="bar"||k==="lang"||k==="size"||k==="font"||k==="spacing")soon();});
+  try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(soon);}catch(e){}})();
 UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
   /* build 137, her words (28 November 2026): "The language toggle is far too low on the menu panel, it looks hidden when it should be easily
      found"; "The menu panel looks really plain and ugly, it needs a redesign as well". The language is the first thing in the Menu now; then
@@ -313,7 +321,7 @@ UI.modeTabs=function(mode){return h("div.dtabs",{role:"group","aria-label":T("Ki
     /* build 146, her words (29 November 2026): "The current layout's only change should be an added button next to everyday and scholarly buttons
        for browsing" */
     ["browse",T("Browse","Naviguer","Navige"),"III",T("Browse: the whole web, ten results at a time, or type an address to open the page","Naviguer : tout le web, dix résultats à la fois, ou tapez une adresse pour ouvrir la page","Navige: tout entènèt la, dis rezilta alafwa, oswa tape yon adrès pou louvri paj la")]].map(function(x){
-    return h("button.dtab",{type:"button",id:"dtab-"+x[0],"aria-pressed":mode===x[0]?"true":"false","data-tip":x[3],on:{click:function(){/* build 158, her words: "I want clicking on the \u201cBrowse\u201d tab on Clavis\u2019 homepage search text box to actually change and open the new page tab on Clavis\u2019 web browser page" */if(x[0]==="browse"&&LV.tabs&&LV.tabs.able&&LV.tabs.able()){LV.tabs.home();return;}if(LV.S.mode===x[0])return;UI.setMode(x[0]);if(LV.route().path==="home")UI.render();}}},[h("span.ix",{"aria-hidden":"true",text:x[2]}),x[1]]);}));};
+    return h("button.dtab",{type:"button",id:"dtab-"+x[0],"aria-pressed":mode===x[0]?"true":"false","data-tip":x[3],on:{click:function(){/* build 158, her words: "I want clicking on the \u201cBrowse\u201d tab on Clavis\u2019 homepage search text box to actually change and open the new page tab on Clavis\u2019 web browser page" */if(x[0]==="browse"){/* build 175: always the browser's Home (src/home175.js UI.browseHome) */if(UI.browseHome){UI.browseHome();return;}if(LV.tabs&&LV.tabs.able&&LV.tabs.able()){LV.tabs.home();return;}}if(LV.S.mode===x[0])return;UI.setMode(x[0]);if(LV.route().path==="home")UI.render();}}},[h("span.ix",{"aria-hidden":"true",text:x[2]}),x[1]]);}));};
 
 /* ---------- home ---------- */
 /* build 109: her words (22 November 2026), "Clavis does not need to mimick Google and have an oversized logo and Title directly above the

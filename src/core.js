@@ -149,7 +149,7 @@ LV.hl=function(text,words,max){text=String(text||"");if(max)text=LV.trunc(text,m
 var SKEY="clavis_settings";
 LV.DEFAULTS={libLink:"",libLinkUrl:"",libLinkName:"",lang:(function(l){l=(l||"en").slice(0,2);return l==="fr"||l==="ht"?l:"en";})(navigator.language),dress:"auto",depth:"raised",text:"m",gap:"normal",font:"family",motion:"full",
   links:"underline",snippets:"full",thumbs:true,calmResults:false,perPage:10,ruler:false,
-  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",tabOffer:true,tabDock:"open",pageDark:"auto",ntHide:[],favBar:true,ntShow:{},seal:"instrument",gold:"polished",tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,dressHoldDark:null,ground:"tint",bar:"simple",
+  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",tabOffer:true,tabDock:"open",pageDark:"auto",ntHide:[],favBar:true,ntShow:{},seal:"instrument",gold:"polished",homeLook:"astro",homeClear:false,tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,dressHoldDark:null,ground:"tint",bar:"simple",
   wikiLang:"auto",safe:true,seSite:"stackoverflow",marginaliaKey:"",openalexKey:"",mailto:"",
   ipFrom:"auto",ipTo:"",ipRecent:[],suggestWeb:"off",offlineOnly:false,braveKey:"",searxUrl:"",adLinks:"down",
   tabs:["all","web","images","videos","books","places"],
@@ -267,13 +267,17 @@ LV.night=function(){return document.documentElement.getAttribute("data-dress")==
    window again 60 to 120 times a second, for as long as the app is open. Now the decorative motion plays while she uses Clavis; when she has
    left it alone for 40 seconds, or another window is in front, or Clavis is hidden, it rests where it stands, and it comes back at her first
    move. What says Clavis is working (a page loading, a source being asked, a download, a bell that rings) never rests. */
-(function(){var de=document.documentElement,t=0,last=0,IDLE=40000;
+/* build 175: her rule for every scene, "still when untouched (30 seconds; 12 on a touch screen; at once when hidden)": the rest comes after 30
+   seconds untouched (12 on a touch screen), as Ingenium's does (its source/build/modules/r324.js, the same touch test) */
+(function(){var de=document.documentElement,t=0,last=0,touch=false;
+  try{touch=!!(window.matchMedia&&matchMedia("(pointer: coarse)").matches)||(navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<900);}catch(e){}
+  var IDLE=touch?12000:30000;
   function rest(on){if(de.classList.contains("cv-rest")!==on)de.classList.toggle("cv-rest",on);}
   function wake(){var n=Date.now();if(de.classList.contains("cv-rest"))rest(false);if(n-last<1000)return;last=n;clearTimeout(t);t=setTimeout(function(){rest(true);},IDLE);}
   ["pointermove","pointerdown","keydown","wheel","touchstart","focus"].forEach(function(e){window.addEventListener(e,wake,{passive:true,capture:true});});
   window.addEventListener("blur",function(){clearTimeout(t);rest(true);});
   document.addEventListener("visibilitychange",function(){if(document.hidden){clearTimeout(t);rest(true);}else wake();});
-  LV.rest=function(){return de.classList.contains("cv-rest");};LV.wake=wake;wake();})();
+  LV.rest=function(){return de.classList.contains("cv-rest");};LV.restAfter=IDLE;LV.wake=wake;wake();})();
 LV.still=function(){var m=LV.S.motion;return m==="still"||(m!=="full"&&!!(mqStill&&mqStill.matches))||document.documentElement.hasAttribute("data-sc-calm");};
 LV.dress=function(){var r=document.documentElement,S=LV.S;if(S.dress==="dusk")S.dress="auto";var d=S.dress==="auto"?(deviceDark()?"night":"day"):S.dress;
   r.setAttribute("data-dress",d);r.setAttribute("data-depth",S.depth);r.setAttribute("data-text",S.text);r.setAttribute("data-gap",S.gap);
