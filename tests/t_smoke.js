@@ -420,14 +420,16 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
       ok(!/203, 180, 134|201, 176, 122/.test(lip), 'no deep tan in the drawn edges');
     } else ok(true, 'the test machine is in ' + v.dress + '; the day check is for the day');
   });
-  await step('build 118: the door and its seal stand at once (no blur, no layer-by-layer entrance)', async () => {
+  await step('build 118: the door and its logo stand at once (no blur, no layer-by-layer entrance)', async () => {
     const c2 = await b.newContext({ viewport: { width: 1000, height: 760 } }); await mock.install(c2); const q = await c2.newPage();
-    await q.goto(URL0, { waitUntil: 'load' }); await q.waitForSelector('#door .seal3d');
-    const v = await q.evaluate(() => { const s = document.querySelector('#door .seal3d'), fx = s.querySelector('.s3-fx'), card = document.querySelector('.door-card'), boot = document.getElementById('cv-boot');
-      return { fx: getComputedStyle(fx).animationName, card: getComputedStyle(card).animationName, boot: boot ? getComputedStyle(boot).transitionDuration : '0s', wait: s.classList.contains('s3-wait'), layers: s.querySelectorAll('.so-l, img.s3-l, canvas.ax-l').length }; });
-    ok(v.fx === 'none' && v.card === 'none', 'the seal does not spring in and the door does not rise in under it (' + v.fx + ', ' + v.card + ')');
+    /* build 176: the door's logo is Clavis's astrolabe beside the words (no seal over the name, at her word); it stands at once as the seal did */
+    await q.goto(URL0, { waitUntil: 'load' }); await q.waitForSelector('#door .door-art .inst canvas');
+    const v = await q.evaluate(() => { const i = document.querySelector('#door .door-art .inst'), card = document.querySelector('.door-card'), boot = document.getElementById('cv-boot');
+      return { inst: getComputedStyle(i).animationName, card: getComputedStyle(card).animationName, boot: boot ? getComputedStyle(boot).transitionDuration : '0s',
+        layers: [...i.querySelectorAll('canvas')].filter(c => c.width > 8).length, seal: !!document.querySelector('#door .seal3d') }; });
+    ok(v.inst === 'none' && v.card === 'none', 'the astrolabe does not spring in and the door does not rise in under it (' + v.inst + ', ' + v.card + ')');
     ok(/^0s(, 0s)*$/.test(v.boot), 'the loading page steps aside in one frame, never fading its logo over the door’s (' + v.boot + ')');
-    ok(!v.wait && v.layers >= 4, 'the seal stands whole, every layer at once (' + v.layers + ' layers)');
+    ok(v.layers >= 5 && !v.seal, 'the astrolabe stands whole, every layer at once, the one logo on the door (' + v.layers + ' layers)');
     await c2.close();
   });
   /* build 126. Her words (27 November 2026): "Clavis' logo still layers on on both the introduction door and the app's header ... also remove
@@ -436,9 +438,10 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
      choice of shade is still to come, so the gold is not tested here yet) */
   await step('build 126: the logo in one sharp piece, and a door with room', async () => {
     const c3 = await b.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'dark' }); await mock.install(c3); const q = await c3.newPage();
-    await q.goto(URL0, { waitUntil: 'load' }); await q.waitForSelector('#door .seal3d'); await q.waitForTimeout(600);
+    /* build 176: the door carries Clavis's astrolabe (Home's own) as its logo, so the logo's one-piece rules are read on the bar's seal */
+    await q.goto(URL0, { waitUntil: 'load' }); await q.waitForSelector('#door .door-art .inst canvas'); await q.waitForTimeout(600);
     const v = await q.evaluate(() => { const out = {};
-      ['#door .seal3d', '#bar-seal'].forEach(sel => { const s = document.querySelector(sel); if (!s) return;
+      ['#bar-seal'].forEach(sel => { const s = document.querySelector(sel); if (!s) return;
         /* build 153: the parts are painted pictures (src/astro3d.js), their shadows painted in them */
         const parts = [...s.querySelectorAll('.so-l, canvas.ax-l')], idle = s.querySelector('.s3-idle');
         out[sel] = { parts: parts.length, painted: s.classList.contains('sopt-painted'), flat: parts.every(l => getComputedStyle(l).transform === 'none' && getComputedStyle(l).animationName === 'none'),
@@ -447,7 +450,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
       const c = document.querySelector('.door-card').getBoundingClientRect(); out.card = [Math.round(c.width), Math.round(c.height)];
       out.fits = document.getElementById('door').scrollHeight <= document.getElementById('door').clientHeight + 1;
       return out; });
-    ['#door .seal3d', '#bar-seal'].forEach(k => { const x = v[k];
+    ['#bar-seal'].forEach(k => { const x = v[k];
       ok(x && x.painted && x.parts === 8 && x.flat && x.one, k + ': its painted parts lie in one plane at rest (' + JSON.stringify(x) + ')');
       ok(x && !x.soft, k + ': no soft shadow anywhere on the logo');
       ok(x && /^cvSway[MHB]$/.test(x.sway) && x.persp === 'none', k + ': the family sway carries its own depth, so the browser draws it sharp (' + (x && x.sway) + ')'); });

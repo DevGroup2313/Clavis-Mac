@@ -1530,3 +1530,7 @@ THE FAMILY'S CONVENTIONS (keep them)
   astrolabe above the name and nothing wider than the screen, moving when touched and resting after 12 seconds. Updated: t_home175 (under
   the door, the door's own astrolabe is the scene that moves) and t_smoke (the astrolabe's size on the door, not the seal's). Before
   pushing: t_door176 37/0, t_home175 48/0; the full suite runs after the push.
+  AFTER THE PUSH (follow-up, no new build). The full suite: 1,131 checks in 32 files passed, and t_lang passed; nothing failed in the app.
+  Two tests still looked for the seal the door no longer carries and needed mending, not the app: t_browser155 now presses the door's
+  astrolabe six times (it stays in view, whole and painted, the one logo on the door) and t_smoke reads the astrolabe standing at once on
+  the door, with the logo's one-piece rules read on the bar's seal. Then t_browser155 23/0 and t_smoke 188/0.

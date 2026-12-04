@@ -87,23 +87,25 @@ const BRIDGE = () => {
   ok(errs.length === 0, 'no page error (' + errs.join(' | ') + ')');
   await ctx.close();
 
-  console.log('5. the astrolabe never vanishes after a press, on the door and in the top bar');
+  console.log('5. the astrolabe never vanishes after a press, on the door (Clavis\'s astrolabe, build 176) and in the top bar');
   const c2 = await b.newContext({ viewport: { width: 1280, height: 820 }, deviceScaleFactor: 2, colorScheme: 'light' });
   await mock.install(c2);
   await c2.addInitScript(() => { try { localStorage.setItem('clavis_settings', JSON.stringify({ door: true, lang: 'en', dress: 'day' })); localStorage.setItem('clavis_bar126', '1'); } catch (e) {} });
   const q = await c2.newPage(); const errs2 = []; q.on('pageerror', e => errs2.push(e.message));
   await q.goto(url + (url.includes('?') ? '&' : '?') + 'nosw', { waitUntil: 'load' });
-  await q.waitForSelector('.door .seal3d.sopt-painted', { timeout: 30000 }); await q.waitForTimeout(3500);
+  /* build 176: the door's logo is Clavis's astrolabe beside the words (Home's own, LV.doorScene), with no seal over the name, at her word */
+  await q.waitForSelector('#door .door-art .inst canvas', { timeout: 30000 }); await q.waitForTimeout(3500);
   /* the seal's own whole opacity, every frame, for 1.6 seconds after a press (the blink was its arrival played again: 0 at 0.7 s) */
   const watch = (sel) => q.evaluate((sel) => new Promise((res) => { const w = document.querySelector(sel), t0 = performance.now(); let low = 1, at = 0;
     (function tick() { const t = performance.now() - t0; let op = 1, e = w; while (e && e.nodeType === 1) { op *= parseFloat(getComputedStyle(e).opacity); e = e.parentElement; }
       if (op < low) { low = op; at = Math.round(t); } if (t < 1600) requestAnimationFrame(tick); else res({ low: +low.toFixed(3), at }); })(); }), sel);
   let worst = 1, where = '';
-  for (let k = 0; k < 6; k++) { const pr = watch('.door .seal3d'); await q.click('.door .seal3d'); const r = await pr; const fl = await q.evaluate(() => document.querySelector('.door .seal3d').getAttribute('data-flourish') || 'ended');
+  for (let k = 0; k < 6; k++) { const pr = watch('#door .door-art .inst'); await q.click('#door .door-art .inst'); const r = await pr;
     if (r.low < worst) { worst = r.low; where = 'press ' + (k + 1) + ' at ' + r.at + ' ms'; } await q.waitForTimeout(500); }
-  ok(worst > 0.9, 'on the door, six presses: the logo stays in view, its lowest opacity ' + worst + (where ? ' (' + where + ')' : ''));
-  const knockOn = await q.evaluate(() => { const w = document.querySelector('.door .seal3d'); w.classList.add('s3-knock'); const a = getComputedStyle(w).animationName, f = getComputedStyle(w.querySelector('.s3-fx')).animationName; w.classList.remove('s3-knock'); return { a, f }; });
-  ok(knockOn.f === 's3Knock' && knockOn.a !== 's3Knock', 'the knock plays on the seal\'s own layer, never on the seal the door brings in (' + knockOn.a + ', ' + knockOn.f + ')');
+  ok(worst > 0.9, 'on the door, six presses: the astrolabe stays in view, its lowest opacity ' + worst + (where ? ' (' + where + ')' : ''));
+  const kept = await q.evaluate(() => { const i = document.querySelector('#door .door-art .inst'), r = i && i.getBoundingClientRect();
+    return { there: !!i && r.width > 200 && r.height > 200, painted: !!i && [...i.querySelectorAll('canvas')].filter(c => c.width > 8 && c.offsetWidth > 8).length >= 5, seal: !!document.querySelector('#door .seal3d') }; });
+  ok(kept.there && kept.painted && !kept.seal, 'after the presses the astrolabe stands whole and painted, the one logo on the door (' + JSON.stringify(kept) + ')');
   /* the door goes softly */
   await q.keyboard.press('Escape'); const leaving = await q.evaluate(() => { const d = document.getElementById('door'); return d ? d.classList.contains('door-leaving') : 'gone'; });
   await q.waitForTimeout(500);
