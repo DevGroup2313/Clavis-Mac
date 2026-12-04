@@ -152,6 +152,10 @@ LV.DEFAULTS={libLink:"",libLinkUrl:"",libLinkName:"",lang:(function(l){l=(l||"en
   pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",tabOffer:true,tabDock:"open",pageDark:"auto",ntHide:[],favBar:true,ntShow:{},seal:"instrument",gold:"polished",homeLook:"astro",homeClear:false,tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,dressHoldDark:null,ground:"tint",bar:"simple",bellDesk:false,defBrowserAsk:0,
   wikiLang:"auto",safe:true,seSite:"stackoverflow",marginaliaKey:"",openalexKey:"",mailto:"",
   ipFrom:"auto",ipTo:"",ipRecent:[],suggestWeb:"off",offlineOnly:false,braveKey:"",searxUrl:"",adLinks:"down",
+  /* build 177: the sky and the day (src/sky.js), and the Clepsydra's own settings (src/side.js), which were kept when chosen and dropped at
+     the next start, as any setting not named here is */
+  sky:"",skyPrev:null,skyLook:true,skySeason:"auto",skyCountry:"",skyHemi:"north",skyTz:"",skyOwn:[],skyHidden:[],dayShape:{d:"",v:""},dayLines:{},
+  clepFocus:25,clepShort:5,clepLong:15,clepEvery:4,clepChime:true,clepAuto:true,clepLive:true,clepGuard:true,clepGuardMin:50,
   tabs:["all","web","images","videos","books","places"],
   src:{marginalia:true,wikipedia:true,ddg:true,wikidata:true,openlibrary:true,archive:true,stackexchange:true,hn:true,github:true,commons:true,openverse:true,osm:true,gdelt:true,wiktionary:true,
     openalex:true,crossref:true,europepmc:true,pubmed:true,doaj:true,s2:true,peertube:true,archivevideo:true,commonsvideo:true,brave:true,searxng:true,photon:true}};

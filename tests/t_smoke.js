@@ -291,7 +291,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await shot('13-quiet'); await p.keyboard.press('Escape'); await p.waitForSelector('.qsc-screen[hidden]', { state: 'attached' }); ok(true, 'Esc brings you back');
     await p.click('#fab-clock'); await p.waitForSelector('.sheet'); ok(await p.$eval('.sheet', e => /Clepsydra/.test(e.textContent)), 'the Clepsydra opens'); await p.keyboard.press('Escape');
     await p.click('#bar-guide'); await p.waitForSelector('.tour-card'); for (let i = 0; i < 3; i++) await p.click('#tour-next');
-    ok(await p.$eval('.tour-card', e => /4 \/ 17/.test(e.textContent)), 'the tour moves card by card (17 cards with Interpres\'s)'); await shot('14-tour');
+    ok(await p.$eval('.tour-card', e => /4 \/ 18/.test(e.textContent)), 'the tour moves card by card (18 cards with Interpres\'s and, from build 177, the time and the sky)'); await shot('14-tour');
     await p.keyboard.press('Escape'); ok(!(await p.$('.tour-card')), 'Esc ends the tour');
   });
 

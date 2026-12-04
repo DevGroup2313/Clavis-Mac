@@ -4532,3 +4532,58 @@ html[data-dress] .door157 .door176 .acts #door-open.key.primary:not(#sn-new){min
   .door157 .door176 .dl{gap:.85rem;padding:.7rem .9rem}
   .door157 .door176 .dl-mark.dl-plate{width:2.75rem;height:2.75rem}
 }
+
+/* ============ build 177: the live time on the top bar, and the sky and the day (src/sky.js) ============
+   Her words (29 November 2026): "I want the live time added as a third button to Clavis' top bar", and the Sky page of Carpe Diem
+   "and all of its functions", opened by the live time. The key reads the hour in the bar's own small type, its figures of even width so
+   the key does not shift as the minutes turn; a worn sky lends it a small line drawing of itself; the Clepsydra's minutes follow the hour
+   while the water runs. The sheet is the Status sheet's (build 145): the champagne rim, the day in Latin capitals with the season's Latin
+   name, a raised face with the hour and the day's two lines, the skies as small raised tiles with their medallions, and the settings in
+   the panes beneath. */
+.bar .cluster .key.bar-time{gap:.3rem;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.bar-time .bt-g{display:inline-grid;place-items:center;width:.95rem;height:.95rem;margin-left:-.15rem;color:#7d4f86}
+html[data-dress="night"] .bar-time .bt-g{color:#d4bde2}
+.bar-time .bt-g svg{display:block;width:100%;height:100%}
+.bar-time .bt-left,.bar-time .bt-short{color:var(--ink-3);font-weight:600;white-space:pre}
+.bar-time .bt-short{display:none}
+@media (max-width:720px){.bar-time .bt-left{display:none}.bar-time .bt-short{display:inline}}
+.bar .cluster .key.bar-time[data-run="focus"] .bt-t{color:#6a3f73}
+html[data-dress="night"] .bar .cluster .key.bar-time[data-run="focus"] .bt-t{color:#e3cfee}
+.sheet.cs-sheet.sky-sheet{width:min(470px,calc(100vw - 1.5rem))}
+.sky-panel.sky-drawn .cs-tile,.sky-panel.sky-drawn .cs-motto,.sky-panel.sky-drawn .cs-pane{animation:none}
+.sky-face{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:.95rem;row-gap:.3rem;padding:.95rem 1.05rem .9rem;border-radius:16px;
+  background:radial-gradient(120% 80% at 0% 0%,rgba(125,79,134,.07),rgba(125,79,134,0) 60%),linear-gradient(180deg,var(--paper),var(--paper-2));
+  box-shadow:0 0 0 1px var(--hair),0 1px 0 rgba(255,255,255,.7) inset,0 6px 16px -10px rgba(60,40,80,.35)}
+html[data-dress="night"] .sky-face{background:radial-gradient(120% 80% at 0% 0%,rgba(195,166,214,.09),rgba(195,166,214,0) 60%),linear-gradient(180deg,var(--paper),var(--paper-2));
+  box-shadow:0 0 0 1px var(--hair),0 6px 18px -10px rgba(0,0,0,.7)}
+.sky-face .cs-medal.sky-big{width:3.35rem;height:3.35rem}
+.sky-fw{min-width:0}
+.sky-time{font:600 2.05rem/1 var(--caps);letter-spacing:.06em;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}   /* Cinzel's figures stand straight (Cormorant's old-style 1 read as an I) */
+.sky-date{margin-top:.28rem;font-size:.8rem;line-height:1.35;color:var(--ink-3);overflow-wrap:anywhere}
+.sky-greet{grid-column:1/-1;margin:.35rem 0 0;font:600 1.04rem/1.4 var(--serif);color:var(--ink);overflow-wrap:anywhere}
+.sky-vibe{grid-column:1/-1;margin:0;font:italic 500 .95rem/1.5 var(--serif);color:#7d4f86;overflow-wrap:anywhere}
+html[data-dress="night"] .sky-vibe{color:#c3a6d6}
+.sky-part{display:grid;gap:.5rem}
+.sky-gh{margin:.05rem 0 0 .15rem}
+.sky-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:430px){.sky-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sky-cell{position:relative;display:grid;min-width:0}
+.sky-x{position:absolute;top:-.32rem;right:-.32rem;z-index:2;display:grid;place-items:center;width:1.35rem;height:1.35rem;padding:0;border-radius:50%;cursor:pointer;
+  border:1px solid var(--key-line,var(--hair-2));background:var(--key-face,var(--paper));color:var(--ink-3);box-shadow:0 1px 0 var(--key-lip,rgba(0,0,0,.08)),var(--key-drop,0 2px 4px rgba(0,0,0,.12));
+  opacity:0;transform:scale(.8);transition:opacity .15s ease,transform calc(.15s * var(--dur)) ease,color .15s ease}
+.sky-x svg{display:block;width:.62rem;height:.62rem}
+.sky-cell:hover .sky-x,.sky-cell:focus-within .sky-x{opacity:1;transform:none}
+@media (pointer:coarse){.sky-x{opacity:1;transform:none}}
+.sky-x:hover{color:#8f2d3e}
+html[data-dress="night"] .sky-x:hover{color:#e8a3b0}
+.sky-x:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.sky-own-row{display:flex;gap:.45rem;align-items:center}
+.sky-own-row .field{flex:1;min-width:0}
+.sky-sel{max-width:100%}
+.sky-sub{margin-top:.4rem}
+.sky-lines{margin-top:.1rem}
+.sky-lines summary{cursor:pointer;font-size:.84rem;font-weight:600;color:var(--ink);padding:.15rem 0}
+.sky-lines summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+.sky-lines[open] summary{margin-bottom:.3rem}
+.sky-line{display:grid;gap:.2rem;margin-top:.45rem;font-size:.76rem;font-weight:600;color:var(--ink-3)}
+.sky-foot{justify-content:flex-end}

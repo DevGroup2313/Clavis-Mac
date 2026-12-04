@@ -341,6 +341,15 @@
 "ht": ", akademik"
 },
 {
+"en": ", with ",
+"fr": ", avec ",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": ", ak "
+},
+{
 "en": "- Read the abstract first\n- Keep what I cite in Fontes",
 "fr": "- Lire d’abord le résumé\n- Garder ce que je cite dans Fontes",
 "where": [
@@ -1153,6 +1162,15 @@
 ],
 "kind": "line",
 "ht": "lyen piblisite retire"
+},
+{
+"en": "Add",
+"fr": "Ajouter",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Ajoute"
 },
 {
 "en": "Add a date for advice on when to fly",
@@ -1993,6 +2011,15 @@
 "bare": true
 },
 {
+"en": "Auto",
+"fr": "Auto",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Oto"
+},
+{
 "en": "Auto follows the device (the Mac and Windows apps ask the system itself).",
 "fr": "Auto suit l’appareil (les apps Mac et Windows interrogent le système lui-même).",
 "where": [
@@ -2000,6 +2027,15 @@
 ],
 "kind": "line",
 "ht": "Oto swiv aparèy la (aplikasyon Mac ak Windows mande sistèm nan li menm)."
+},
+{
+"en": "Auto follows the month and the hemisphere: now, ",
+"fr": "Auto suit le mois et l’hémisphère : en ce moment, ",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Oto swiv mwa a ak emisfè a: kounye a, "
 },
 {
 "en": "Auto is off: Clavis keeps the dress you chose.",
@@ -2036,6 +2072,15 @@
 ],
 "kind": "line",
 "ht": "Oto: swiv jou ak lannwit aparèy sa a"
+},
+{
+"en": "Autumn",
+"fr": "Automne",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Otòn"
 },
 {
 "en": "available: sealing works here",
@@ -2283,6 +2328,15 @@
 "kind": "panel"
 },
 {
+"en": "Bright",
+"fr": "Lumineux",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Klere"
+},
+{
 "en": "Bring back the bookcase: your searches, your desk and what you keep",
 "fr": "Ramener les rayonnages : vos recherches, votre bureau et ce que vous gardez",
 "where": [
@@ -2488,7 +2542,8 @@
 "where": [
 "ui2.js",
 "support.js",
-"studio.js"
+"studio.js",
+"sky.js"
 ],
 "kind": "line",
 "bare": true,
@@ -2502,6 +2557,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "calm motion",
+"fr": "mouvement calme",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "mouvman kalm"
 },
 {
 "en": "Calm results",
@@ -2520,6 +2584,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Calm slows the motion. Bright is Day. Dark is Night and calm. Cosy is Night.",
+"fr": "Paisible ralentit le mouvement. Lumineux, c’est le Jour. Sombre, la Nuit au calme. Feutré, la Nuit.",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Kalm ralanti mouvman an. Klere se Jou. Fènwa se Lannwit ak kalm. Dous se Lannwit."
 },
 {
 "en": "Cancel",
@@ -2894,6 +2967,15 @@
 "ht": "Chwazi: "
 },
 {
+"en": "Choose…",
+"fr": "Choisir…",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Chwazi…"
+},
+{
 "en": "Chose a look: ",
 "fr": "Choisi une apparence : ",
 "where": [
@@ -2901,6 +2983,15 @@
 ],
 "kind": "line",
 "ht": "Chwazi yon aparans: "
+},
+{
+"en": "Chosen by you. Auto would follow the month and the hemisphere.",
+"fr": "Choisie par vous. Auto suivrait le mois et l’hémisphère.",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Se ou ki chwazi l. Oto ta swiv mwa a ak emisfè a."
 },
 {
 "en": "Chosen by you: ",
@@ -3513,6 +3604,15 @@
 "ht": "Klepsid"
 },
 {
+"en": "Clepsydra: ",
+"fr": "Clepsydre : ",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Klepsid: "
+},
+{
 "en": "Clepsydra: the focus clock",
 "fr": "Clepsydre : le minuteur de concentration",
 "where": [
@@ -3927,6 +4027,15 @@
 "bare": true
 },
 {
+"en": "Cosy",
+"fr": "Feutré",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Dous"
+},
+{
 "en": "Country",
 "fr": "Pays",
 "where": [
@@ -3980,6 +4089,15 @@
 "ht": "Koupe"
 },
 {
+"en": "Dark",
+"fr": "Sombre",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Fènwa"
+},
+{
 "en": "Data saver",
 "fr": "Économie de données",
 "where": [
@@ -4031,7 +4149,8 @@
 "fr": "Jour",
 "where": [
 "ui.js",
-"support.js"
+"support.js",
+"sky.js"
 ],
 "kind": "line",
 "ht": "Jou",
@@ -4129,6 +4248,15 @@
 "ht": "Jou ki rete jiska "
 },
 {
+"en": "Deadline",
+"fr": "Échéance",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Dat limit"
+},
+{
 "en": "Deep",
 "fr": "Profonde",
 "where": [
@@ -4154,6 +4282,15 @@
 ],
 "kind": "line",
 "ht": "Efase nòt la"
+},
+{
+"en": "Delete this sky",
+"fr": "Supprimer ce ciel",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Efase syèl sa a"
 },
 {
 "en": "Depth",
@@ -4370,6 +4507,7 @@
 "studio.js",
 "browser.js",
 "home175.js",
+"sky.js",
 "shared panels"
 ],
 "kind": "line",
@@ -5008,6 +5146,15 @@
 ],
 "kind": "line",
 "ht": "Chak depo li ankò"
+},
+{
+"en": "Every time zone",
+"fr": "Tous les fuseaux",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Tout fizo orè yo"
 },
 {
 "en": "Everyday",
@@ -5962,11 +6109,21 @@
 "fr": "Complets",
 "where": [
 "ui2.js",
-"studio.js"
+"studio.js",
+"sky.js"
 ],
 "kind": "line",
 "bare": true,
 "ht": "Konplè"
+},
+{
+"en": "full motion",
+"fr": "mouvement complet",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "tout mouvman"
 },
 {
 "en": "Gave back ",
@@ -6001,6 +6158,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "Gently does it today",
+"fr": "Tout en douceur aujourd’hui",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Dousman dousman jodi a"
 },
 {
 "en": "Georgia (a serif)",
@@ -6055,6 +6221,15 @@
 ],
 "kind": "line",
 "ht": "Bay je ou ven segonn sou yon bagay ki byen lwen. Yo kenbe pwòp kont pa yo."
+},
+{
+"en": "Gloomy",
+"fr": "Maussade",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Tan gri"
 },
 {
 "en": "Good afternoon",
@@ -6367,6 +6542,15 @@
 "ht": "Dosye Akèy sou kote: "
 },
 {
+"en": "Hot",
+"fr": "Chaleur",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Chalè"
+},
+{
 "en": "hour",
 "fr": "heure",
 "where": [
@@ -6600,6 +6784,15 @@
 "bare": true
 },
 {
+"en": "in sun and wind",
+"fr": "dans le soleil et le vent",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "nan solèy ak van"
+},
+{
 "en": "In the bar",
 "fr": "Dans la barre",
 "where": [
@@ -6625,6 +6818,15 @@
 ],
 "kind": "line",
 "ht": "Nan aplikasyon Clavis sou yon Mac, yon òdinatè Windows oswa yon tablèt Fire, Clavis ka navigatè ou: chak lyen louvri isit la."
+},
+{
+"en": "in the heat",
+"fr": "dans la chaleur",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "nan chalè a"
 },
 {
 "en": "in the look",
@@ -6956,6 +7158,15 @@
 "ht": "Liy li nan Meni an"
 },
 {
+"en": "Its mood",
+"fr": "Son humeur",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Atitid li"
+},
+{
 "en": "Its name",
 "fr": "Son nom",
 "where": [
@@ -7181,6 +7392,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Keep the time in ",
+"fr": "Prendre l’heure : ",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Pran lè "
 },
 {
 "en": "Keep them",
@@ -7596,6 +7816,15 @@
 "ht": "Depa"
 },
 {
+"en": "Leave a line blank to keep the original.",
+"fr": "Laissez une ligne vide pour garder l’originale.",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Kite yon liy vid pou kenbe orijinal la."
+},
+{
 "en": "Leave out explicit pictures and pages where a source allows it",
 "fr": "Écarter les images et pages explicites quand une source le permet",
 "where": [
@@ -7672,6 +7901,15 @@
 ],
 "kind": "line",
 "ht": "Lèt"
+},
+{
+"en": "Letting the sky go gives back the look you had. A sky never stirs Clavis while Motion is Still, and a look you choose yourself is kept.",
+"fr": "Quitter le ciel rend l’apparence d’avant. Un ciel n’anime jamais Clavis quand le Mouvement est Immobile, et l’apparence que vous choisissez vous-même est gardée.",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Lè ou kite syèl la, aparans ou te genyen an tounen. Yon syèl pa janm fè Clavis bouje lè Mouvman an Imobil, epi aparans ou chwazi tèt ou rete."
 },
 {
 "en": "Library",
@@ -8226,6 +8464,15 @@
 "bare": true
 },
 {
+"en": "Name your own sky",
+"fr": "Nommez votre propre ciel",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Bay pwòp syèl ou yon non"
+},
+{
 "en": "Named. Clavis says it your way now.",
 "fr": "Nommé. Clavis le dit à votre façon maintenant.",
 "where": [
@@ -8417,7 +8664,8 @@
 "fr": "Nuit",
 "where": [
 "ui.js",
-"support.js"
+"support.js",
+"sky.js"
 ],
 "kind": "line",
 "ht": "Lannwit",
@@ -8679,6 +8927,24 @@
 "bare": true
 },
 {
+"en": "No sky",
+"fr": "Aucun ciel",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Pa gen syèl"
+},
+{
+"en": "No sky: Clavis keeps the look you set in Display",
+"fr": "Aucun ciel : Clavis garde l’apparence réglée dans Affichage",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Pa gen syèl: Clavis kenbe aparans ou regle nan Afichaj"
+},
+{
 "en": "No such page",
 "fr": "Pas de telle page",
 "where": [
@@ -8709,7 +8975,8 @@
 "en": "None",
 "fr": "Aucune",
 "where": [
-"ui2.js"
+"ui2.js",
+"sky.js"
 ],
 "kind": "line",
 "ht": "Okenn"
@@ -8749,6 +9016,15 @@
 ],
 "kind": "line",
 "ht": "San eskal · ak yon eskal anviwon 22% mwens"
+},
+{
+"en": "Northern",
+"fr": "Nord",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Nò"
 },
 {
 "en": "Not answered yet",
@@ -9437,6 +9713,15 @@
 "ht": "Rezèv san entènèt"
 },
 {
+"en": "Often chosen",
+"fr": "Souvent choisis",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Sa moun chwazi souvan"
+},
+{
 "en": "Often: about every hour",
 "fr": "Souvent : environ toutes les heures",
 "where": [
@@ -9608,6 +9893,15 @@
 ],
 "kind": "line",
 "ht": "Aktive: konekte kòm "
+},
+{
+"en": "One thing matters today",
+"fr": "Une seule chose compte aujourd’hui",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Yon sèl bagay konte jodi a"
 },
 {
 "en": "One thought is waiting in the Inbox.",
@@ -9874,6 +10168,15 @@
 "ht": "Louvri motè rechèch la"
 },
 {
+"en": "Open the sky and the day",
+"fr": "Ouvrir le ciel et la journée",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Louvri syèl la ak jounen an"
+},
+{
 "en": "Open the web browser",
 "fr": "Ouvrir le navigateur web",
 "where": [
@@ -10081,6 +10384,15 @@
 ],
 "kind": "word",
 "bare": true
+},
+{
+"en": "Other",
+"fr": "Autre",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Lòt"
 },
 {
 "en": "others",
@@ -10617,6 +10929,15 @@
 "ht": "Peze yon liy pou wè poukisa, ak kisa pou fè."
 },
 {
+"en": "Press a sky to wear it, and press it again to let it go. Its × or a right click removes it from the list.",
+"fr": "Appuyez sur un ciel pour le porter, et encore pour le quitter. Son × ou un clic droit le retire de la liste.",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Peze yon syèl pou mete l, epi peze l ankò pou kite l. × li a oswa yon klik dwat retire l nan lis la."
+},
+{
 "en": "Press again to replace",
 "fr": "Appuyez encore pour remplacer",
 "where": [
@@ -11022,6 +11343,15 @@
 "bare": true
 },
 {
+"en": "Rainy",
+"fr": "Pluie",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Lapli"
+},
+{
 "en": "Raised",
 "fr": "En relief",
 "where": [
@@ -11117,7 +11447,8 @@
 "fr": "Lecture",
 "where": [
 "ui.js",
-"ui2.js"
+"ui2.js",
+"sky.js"
 ],
 "kind": "line",
 "ht": "Lekti",
@@ -11195,6 +11526,15 @@
 ],
 "kind": "line",
 "ht": "Pare pou voye bay otè Clavis la. Anyen pa kite aparèy sa a si ou pa voye l."
+},
+{
+"en": "Recovery",
+"fr": "Récupération",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Repo"
 },
 {
 "en": "Redo",
@@ -11347,6 +11687,15 @@
 "ht": "Retire rechèch sa a"
 },
 {
+"en": "Remove this sky",
+"fr": "Retirer ce ciel",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Retire syèl sa a"
+},
+{
 "en": "Remove? Press again",
 "fr": "Retirer ? Appuyez encore",
 "where": [
@@ -11446,6 +11795,15 @@
 "ht": "Relouvri yo"
 },
 {
+"en": "Research",
+"fr": "Recherche",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Rechèch"
+},
+{
 "en": "Research articles",
 "fr": "Articles de recherche",
 "where": [
@@ -11507,6 +11865,15 @@
 ],
 "kind": "line",
 "ht": "Retabli"
+},
+{
+"en": "Restore removed skies",
+"fr": "Restaurer les ciels retirés",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Remete syèl ou te retire yo"
 },
 {
 "en": "Restore the original",
@@ -12501,6 +12868,15 @@
 "ht": "An plas, ap ranpli"
 },
 {
+"en": "sets ",
+"fr": "règle ",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "mete "
+},
+{
 "en": "Settings",
 "fr": "Réglages",
 "where": [
@@ -13069,6 +13445,15 @@
 "bare": true
 },
 {
+"en": "Southern",
+"fr": "Sud",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Sid"
+},
+{
 "en": "Space",
 "fr": "Espace",
 "where": [
@@ -13094,6 +13479,15 @@
 ],
 "kind": "line",
 "ht": "Pale, li ekri: dikte, sou aparèy sa a"
+},
+{
+"en": "Spring",
+"fr": "Printemps",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Prentan"
 },
 {
 "en": "Standard",
@@ -13358,6 +13752,15 @@
 "bare": true
 },
 {
+"en": "Stormy",
+"fr": "Orage",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Loraj"
+},
+{
 "en": "Strict tracking prevention, as Edge has it, in every tab.",
 "fr": "La prévention stricte du pistage, comme dans Edge, dans chaque onglet.",
 "where": [
@@ -13449,6 +13852,15 @@
 "ht": "Sijesyon pandan w ap tape"
 },
 {
+"en": "Summer",
+"fr": "Été",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Ete"
+},
+{
 "en": "Sunday",
 "fr": "dimanche",
 "where": [
@@ -13456,6 +13868,15 @@
 ],
 "kind": "line",
 "ht": "dimanch"
+},
+{
+"en": "Sunny",
+"fr": "Soleil",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Solèy"
 },
 {
 "en": "Switch to this tab",
@@ -13769,6 +14190,15 @@
 "ht": "Nimewo a se sa Apropo montre e piblikasyon yo pote; bay li ak nenpòt rapò."
 },
 {
+"en": "The chair and the page are waiting",
+"fr": "Le fauteuil et la page vous attendent",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Fotèy la ak paj la ap tann ou"
+},
+{
 "en": "The cheapest places to fly to from here",
 "fr": "Les destinations les moins chères au départ d’ici",
 "where": [
@@ -13851,6 +14281,24 @@
 "ht": "Koneksyon an ak sous yo"
 },
 {
+"en": "The country",
+"fr": "Le pays",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Peyi a"
+},
+{
+"en": "The country sets the hemisphere, and the hemisphere turns the Auto season.",
+"fr": "Le pays fixe l’hémisphère, et l’hémisphère règle la saison Auto.",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Peyi a fikse emisfè a, epi emisfè a regle sezon Oto a."
+},
+{
 "en": "The date is written in Latin in the family's one spelling, with V for U, as in all the family's apps: II · DECEMBRIS · MMXXVI, and IANVARII, IVNII, IVLII and AVGVSTI.",
 "fr": "La date est écrite en latin dans l’orthographe unique de la famille, avec V pour U, comme dans toutes les applications de la famille : II · DECEMBRIS · MMXXVI, et IANVARII, IVNII, IVLII et AVGVSTI.",
 "where": [
@@ -13858,6 +14306,15 @@
 ],
 "kind": "line",
 "ht": "Dat la ekri an laten ak menm òtograf ak tout aplikasyon fanmi an, ak V olye U : II · DECEMBRIS · MMXXVI, ak IANVARII, IVNII, IVLII ak AVGVSTI."
+},
+{
+"en": "The day is yours to shape",
+"fr": "La journée est à vous",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Jounen an se pou ou"
 },
 {
 "en": "The day you book matters little: the cheapest day to book has on average been only about 1.3 to 1.4% cheaper than the dearest (Sunday).",
@@ -14148,6 +14605,15 @@
 "ht": "Lèt tit yo"
 },
 {
+"en": "The hemisphere",
+"fr": "L’hémisphère",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Emisfè a"
+},
+{
 "en": "The History: searches and pages",
 "fr": "L’historique : recherches et pages",
 "where": [
@@ -14299,6 +14765,15 @@
 "ht": "Baz done bibliyotèk la"
 },
 {
+"en": "The line that greets you today. It lasts until midnight.",
+"fr": "La ligne qui vous accueille aujourd’hui. Elle dure jusqu’à minuit.",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Liy ki salye w jodi a. Li dire jiska minwi."
+},
+{
 "en": "The link could not be copied.",
 "fr": "Le lien n’a pas pu être copié.",
 "where": [
@@ -14324,6 +14799,33 @@
 ],
 "kind": "line",
 "ht": "Lis fraz Clavis yo pa t ka louvri isit la."
+},
+{
+"en": "The live time on the top bar keeps this zone.",
+"fr": "L’heure en direct de la barre du haut suit ce fuseau.",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Lè an dirèk sou ba anlè a swiv fizo sa a."
+},
+{
+"en": "The live time stands on the top bar, beside Online. Press it for the sky and the day, from Carpe Diem: a sky sets Day or Night and the motion, and gives your own look back when you let it go; the season, the place, the time zone and the shape of today give the day its line. While the Clepsydra runs, the minutes left stand beside the time.",
+"fr": "L’heure en direct se tient sur la barre du haut, à côté d’En ligne. Appuyez dessus pour le ciel et la journée, venus de Carpe Diem : un ciel règle le Jour ou la Nuit et le mouvement, et vous rend votre propre apparence quand vous le quittez ; la saison, le lieu, le fuseau horaire et la forme du jour donnent sa ligne à la journée. Pendant que la Clepsydre coule, les minutes restantes se tiennent à côté de l’heure.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Lè a an dirèk kanpe sou ba anwo a, bò kote Konekte. Peze l pou syèl la ak jounen an, ki soti nan Carpe Diem: yon syèl regle Jou oswa Lannwit ak mouvman an, epi li remèt ou pwòp aparans ou lè ou kite l; sezon an, kote a, fizo orè a ak fòm jounen an bay jounen an liy li. Pandan Klepsid la ap koule, minit ki rete yo kanpe bò kote lè a."
+},
+{
+"en": "The live time. Press it for the sky and the day: a sky sets Day or Night and the motion, and the season, the place and the shape of today give the day its line.",
+"fr": "L’heure en direct. Appuyez dessus pour le ciel et la journée : un ciel règle le Jour ou la Nuit et le mouvement, et la saison, le lieu et la forme du jour donnent sa ligne à la journée.",
+"where": [
+"support.js"
+],
+"kind": "table",
+"bare": true
 },
 {
 "en": "the look: ",
@@ -14688,6 +15190,33 @@
 "ht": "Motè rechèch la"
 },
 {
+"en": "The search leads today",
+"fr": "La recherche mène aujourd’hui",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Rechèch la mennen jodi a"
+},
+{
+"en": "The season",
+"fr": "La saison",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Sezon an"
+},
+{
+"en": "The season and the place",
+"fr": "La saison et le lieu",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Sezon an ak kote a"
+},
+{
 "en": "The section “",
 "fr": "La section « ",
 "where": [
@@ -14695,6 +15224,15 @@
 ],
 "kind": "line",
 "ht": "Seksyon “"
+},
+{
+"en": "The shape of today",
+"fr": "La forme du jour",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Fòm jounen an"
 },
 {
 "en": "the sheet “",
@@ -14740,6 +15278,33 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "The sky",
+"fr": "Le ciel",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Syèl la"
+},
+{
+"en": "The sky and the day",
+"fr": "Le ciel et la journée",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Syèl la ak jounen an"
+},
+{
+"en": "The sky sets Day or Night and the motion",
+"fr": "Le ciel règle le Jour ou la Nuit et le mouvement",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Syèl la regle Jou oswa Lannwit ak mouvman an"
 },
 {
 "en": "The source answered, but slowly: searches that ask it will wait for it.",
@@ -14878,6 +15443,15 @@
 "ht": "Lèt tèks la"
 },
 {
+"en": "The time and the sky",
+"fr": "L’heure et le ciel",
+"where": [
+"support.js"
+],
+"kind": "table",
+"bare": true
+},
+{
 "en": "The time on this device",
 "fr": "L’heure sur cet appareil",
 "where": [
@@ -14885,6 +15459,33 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "The time zone",
+"fr": "Le fuseau horaire",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Fizo orè a"
+},
+{
+"en": "The time, ",
+"fr": "L’heure, ",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Lè a, "
+},
+{
+"en": "The time. Press it for the sky and the day.",
+"fr": "L’heure. Appuyez pour le ciel et la journée.",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Lè a. Peze l pou syèl la ak jounen an."
 },
 {
 "en": "the top bar",
@@ -15290,7 +15891,8 @@
 "en": "This device",
 "fr": "Cet appareil",
 "where": [
-"studio.js"
+"studio.js",
+"sky.js"
 ],
 "kind": "line",
 "ht": "Aparèy sa a"
@@ -16060,6 +16662,33 @@
 "ht": "nòmal "
 },
 {
+"en": "under a bright sky",
+"fr": "sous un ciel radieux",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "anba yon syèl klere"
+},
+{
+"en": "under a heavy grey",
+"fr": "sous un gris lourd",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "anba yon syèl gri e lou"
+},
+{
+"en": "under a night sky",
+"fr": "sous un ciel de nuit",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "anba yon syèl lannwit"
+},
+{
 "en": "Under the search, the bookcase holds your recent searches, your desk and what you keep. Cleared, Home shows only the search and the astrolabe (or the plate); the key under the search does the same.",
 "fr": "Sous la recherche, les rayonnages portent vos recherches récentes, votre bureau et ce que vous gardez. Rangés, l’accueil ne montre que la recherche et l’astrolabe (ou le tympan) ; la touche sous la recherche fait de même.",
 "where": [
@@ -16756,6 +17385,24 @@
 "ht": "Windows louvri Aplikasyon pa defo li yo: chwazi Clavis kòm navigatè entènèt ou."
 },
 {
+"en": "Windy",
+"fr": "Vent",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Van"
+},
+{
+"en": "Winter",
+"fr": "Hiver",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Ivè"
+},
+{
 "en": "Wisteria",
 "fr": "Glycine",
 "where": [
@@ -16808,6 +17455,24 @@
 ],
 "kind": "line",
 "ht": "Avèk yon koneksyon, bibliyotèk, istwa, nòt, sous ak reglaj ou yo sele sou aparèy sa a ak AES-256-GCM, louvri sèlman ak modpas ou oswa fraz rekiperasyon dis mo ou, jan Ingenium sele biwo li."
+},
+{
+"en": "with rain at the glass",
+"fr": "avec la pluie à la vitre",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "ak lapli sou vitraj la"
+},
+{
+"en": "with the storm overhead",
+"fr": "sous l’orage",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "ak loraj la anlè tèt ou"
 },
 {
 "en": "word or name",
@@ -17484,6 +18149,24 @@
 "bare": true
 },
 {
+"en": "Your own line for each shape of day",
+"fr": "Votre propre ligne pour chaque forme de journée",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Pwòp liy pa w pou chak fòm jounen"
+},
+{
+"en": "Your own look",
+"fr": "Votre réglage",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Pwòp aparans ou"
+},
+{
 "en": "Your own searches and your library always suggest. With Wikipedia, each letter you type is also sent to Wikipedia, to suggest its articles.",
 "fr": "Vos recherches et votre bibliothèque suggèrent toujours. Avec Wikipédia, chaque lettre tapée est aussi envoyée à Wikipédia, pour suggérer ses articles.",
 "where": [
@@ -17500,6 +18183,24 @@
 ],
 "kind": "table",
 "bare": true
+},
+{
+"en": "Your own sky",
+"fr": "Votre propre ciel",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Pwòp syèl pa w"
+},
+{
+"en": "Your own sky (mist, snow…)",
+"fr": "Votre propre ciel (brume, neige…)",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Pwòp syèl pa w (bwouya, nèj…)"
 },
 {
 "en": "Your page",

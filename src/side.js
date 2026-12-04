@@ -122,8 +122,14 @@ SP.clepPill=function(){var fab=$("fab-clock");if(!fab)return;
   if(mode==="live"){var total=phaseLen(pomo.phase)||1;
     fab.appendChild(h("span.horo-ring",{"aria-hidden":"true",html:'<svg width="30" height="30" viewBox="0 0 46 46"><circle class="track" cx="23" cy="23" r="20" fill="none" stroke-width="3"></circle><circle class="prog" cx="23" cy="23" r="20" fill="none" stroke-width="3" stroke-linecap="round" transform="rotate(-90 23 23)" stroke-dasharray="125.66" stroke-dashoffset="'+(125.66*(1-pomo.remaining/total)).toFixed(2)+'"></circle></svg>'}));
     fab.appendChild(h("span.horo-num",{"aria-hidden":"true",text:fmt(pomo.remaining)}));}
-  else if(mode==="dot")fab.appendChild(h("span.horo-dot",{"aria-hidden":"true"}));};
-SP.timerText=function(){return "";};
+  else if(mode==="dot")fab.appendChild(h("span.horo-dot",{"aria-hidden":"true"}));
+  if(LV.sky&&LV.sky.tick)LV.sky.tick();};   /* build 177: the live time on the top bar carries the water's minutes */
+/* build 177: the minutes left, for the live time on the top bar, as Ingenium's clock carries them (" · 12 min left", " · break, 4 min");
+   short, for a narrow window ("12 min") */
+SP.timerText=function(short){if(!pomo.running)return "";var m=Math.max(1,Math.ceil(pomo.remaining/60));if(short)return m+" min";
+  if(pomo.phase==="focus")return T(m+" min left",m+" min "+(m===1?"restante":"restantes"),m+" min ki rete");
+  return T("break, "+m+" min","pause, "+m+" min","poz, "+m+" min");};
+SP.clepPhase=function(){return pomo.phase;};
 /* the water's run */
 function advance(auto){chime();
   if(pomo.phase==="focus"){pomo.done++;var o=today();o.n++;put(TK,o);custodiaReset();pomo.phase=(pomo.done>=cfg().perSet)?"long":"short";}
@@ -142,6 +148,8 @@ function skip(){
   pomo.remaining=phaseLen(pomo.phase);pomo.endsAt=Date.now()+pomo.remaining*1000;render();SP.clepPill();}
 SP.clepRunning=function(){return pomo.running;};
 SP.clepReset=reset;
+/* build 177: a length changed anywhere (the card, or a page of settings) reaches still water at once, as the card's own field does */
+LV.on("settings",function(k){if(!pomo.running&&(k==="clepFocus"||k==="clepShort"||k==="clepLong")){pomo.remaining=phaseLen(pomo.phase);render();SP.clepPill();}});
 /* the hourglass pressed: still running water, or open the card */
 SP.clockPress=function(){if(pomo.running)reset();else SP.clockSheet();};
 

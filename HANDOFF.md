@@ -1267,8 +1267,9 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_seal153.js http://127.0.0.1:8151/clavis.html (the gold astrolabe), python3 -I tests/t_icons153.py (certificates, the logo cache)
   node tests/t_browser155.js http://127.0.0.1:8151/clavis.html (the side buttons over a website, the logo shown now, the astrolabe in view), python3 -I tests/t_icons155.py
   node tests/t_default164.js http://127.0.0.1:8151/clavis.html (Clavis as the device's browser: the Mac, the tablet and the iPhone)
+  node tests/t_sky177.js http://127.0.0.1:8151/clavis.html (the live time on the top bar, and the sky and the day it opens)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 170.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 177.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
@@ -1534,3 +1535,48 @@ THE FAMILY'S CONVENTIONS (keep them)
   Two tests still looked for the seal the door no longer carries and needed mending, not the app: t_browser155 now presses the door's
   astrolabe six times (it stays in view, whole and painted, the one logo on the door) and t_smoke reads the astrolabe standing at once on
   the door, with the logo's one-piece rules read on the bar's seal. Then t_browser155 23/0 and t_smoke 188/0.
+- Build 177 (4 December): the live time on the top bar, and Carpe Diem's Sky, reworked for Clavis, which it opens.
+  HER WORDS (29 November): "I want the live time added as a third button to Clavis' top bar, I think that it would really benefit the
+  app", and "I want the Sky page and all of its functions to be added from Carpe Diem to Clavis and Ingenium. I want you to make clicking
+  on the live time to open up the Sky page panel instead of the Vesta page". (Ingenium and Phaistos follow in their own builds.)
+  THE KEY (src/sky.js barKey, set in src/ui.js UI.bar after Online). The third key of the simple bar: the fold, Online, the time, the
+  Menu; on the full bar it stands beside Online. It reads HH:MM in the chosen zone (the device's until one is chosen) and turns on the
+  minute (one timeout to the next minute, woken again when the window comes back). A worn sky lends it a small drawing of itself and its
+  name in the tip. While the Clepsydra runs it carries the minutes left, as Ingenium's clock does ("· 25 min left", "· break, 4 min";
+  "· 25 min" under 721 px), the time in violet while focusing, and says them to a screen reader.
+  THE SHEET (src/sky.js open and draw; its rules at the foot of src/clavis.css under "build 177"), in the Status sheet's own anatomy (the
+  motto, the medallion tiles, the panes, the tips) and three languages. The motto is the Latin date with the season's Latin name (VER,
+  AESTAS, AVTVMNVS, HIEMS). The face: the sky's medallion, the hour in Cinzel's lining figures, the date with the place, the day's line
+  and the season's line. Then, in Carpe Diem's order: No sky and its seven skies (Sunny, Windy, Gloomy, Rainy, Stormy, Hot, Night), each
+  with the look it sets as Carpe Diem's cdSetWeather (Sunny and Windy: Day, full motion; Gloomy, Rainy, Stormy: calm motion; Hot: Day,
+  calm; Night: Night, calm); your own skies (a name of up to 24 letters, one of the four moods of SKY_MOODS: Bright, Calm, Dark, Cosy;
+  at most 24); removing a sky by its corner × or a right press, and Restore removed skies; the season (Auto by the month, turned in the
+  south, or chosen); the country (Carpe Diem's 27, each with its hemisphere, and its time zone offered by a key, "Keep the time in Haiti
+  (09:02)"; Other); the time zone (this device, the often chosen zones with their hours, and every zone the device knows); the shape of
+  today (None, Research, Reading, Recovery, Deadline: Carpe Diem's day moods, with Proposal made Research for a search engine), with your
+  own line for each in place of the original, kept for today only; and the switch for the sky's hold on the look.
+  THE LOOK. A sky keeps the look from before, part by part (the dress with its hold, and the motion), the first time it changes that
+  part, and gives it back when it is let go (No sky, or the worn sky pressed again, or deleted). Two rules of Clavis's own, beyond Carpe
+  Diem's: a sky never stirs a Clavis held Still; and a part of the look she sets by hand while a sky is worn is hers, so letting the sky
+  go leaves that part as she set it and gives back only what a sky took. With the switch off, a sky is worn for its lines alone.
+  THE LINES. The season's line for each sky is Carpe Diem's (32 lines in all), with French and my Kreyòl; the summer "hot" line is made
+  general ("A hot summer's day, an event of its own"). The day's line: the shape's line (or "The day is yours to shape") with the sky's
+  phrase ("with rain at the glass"), or her own sky's name after a middle dot.
+  SETTINGS (src/core.js LV.DEFAULTS): sky, skyPrev, skyLook, skySeason, skyCountry, skyHemi, skyTz, skyOwn, skyHidden, dayShape,
+  dayLines. All are kept after a new start.
+  ALSO MENDED. The Clepsydra's nine settings (clepFocus, clepShort, clepLong, clepEvery, clepChime, clepAuto, clepLive, clepGuard,
+  clepGuardMin) were not in LV.DEFAULTS, so a length or a switch she set was dropped at every start; they are now kept. A length changed
+  anywhere reaches still water at once (src/side.js), as the card's own field does. The guided tour has a step for the time (#bar-time).
+  What's new has build 177 in three languages.
+  FOR HER REVIEW. My Kreyòl lines in the sheet (the season's lines, the countries, the moods, the shapes) are not a native speaker's:
+  the Author Studio's Find words can change any of them. The sky's line could also stand on the door or on Home; I left both as she
+  approved them, until she says.
+  TESTS. New tests/t_sky177.js (77 checks): the key's place on both bars, its name and tip, the device's hour, the turn of the minute
+  (a set clock); the sheet and each part; every sky's look and the look given back; Still kept; her own Day kept, and given back after a
+  later sky turned it; the switch; her own skies (the name tidied and held to 24 letters, the mood, the line, the × deleting it); removing
+  and restoring; the season by the month and the hemisphere, and chosen; Australia, Haiti and its hour on the bar, Tokyo by the list, a
+  false zone falling back; the shape and the sky making the day's line, her own line, yesterday's shape gone; Carpe Diem's season line;
+  the Clepsydra's minutes beside the time; all kept after a new start, with the Clepsydra's nine settings; French, Kreyòl, Night and a
+  phone (three skies to a row, nothing wider than the screen); no errors.
+  THE SUITE on build 177 (34 files): every file passes, 0 failures. t_smoke now counts 18 tour cards (the time's step is new), so
+  its line reads "4 / 18". Served page checked by its SHA-256 before the tests.

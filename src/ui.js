@@ -58,7 +58,9 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
      the status; the rooms (the library, Fontes, Travel, now on the bar itself, and the history); and the app's own (Display, the Guide,
      About, the language). The rooms are named alike, with no stray glyph before one and not the others; Fontes keeps the family's mark. */
   var sep=function(){return h("i.cl-sep",{"aria-hidden":"true"});};
-  var pills=h("div.cluster",null,[fold,h("div.cl-row",null,[net,sep(),
+  /* build 177, her words (29 November 2026): "I want the live time added as a third button to Clavis' top bar": the live time, beside
+     Online (the third key of the simple bar, before the Menu); pressed, it opens the sky and the day (src/sky.js) */
+  var pills=h("div.cluster",null,[fold,h("div.cl-row",null,[net,LV.sky&&LV.sky.barKey?LV.sky.barKey():null,sep(),
     UI.key(T("Library","Bibliothèque","Bibliyotèk"),function(){LV.go("library");},"small wide",{id:"bar-library"}),
     LV.fontes&&LV.fontes.key?LV.fontes.key("wide",{id:"bar-fontes"}):UI.key("Fontes",function(){LV.fontes&&LV.fontes.open();},"small wide",{id:"bar-fontes"}),
     UI.key(T("Travel","Voyages","Vwayaj"),function(){LV.go("travel");},"small wide",{id:"bar-travel","data-tip":T("Flights, trains and fares: compare, book with the airline, and see when fares are lowest","Vols, trains et tarifs : comparer, réserver auprès de la compagnie, et voir quand les tarifs sont les plus bas","Vòl, tren ak pri: konpare, rezève ak konpayi a, epi wè kilè pri yo pi ba")}),
