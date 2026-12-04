@@ -41,9 +41,9 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
   await step('opens with the welcome card', async () => {
     await p.goto(URL0, { waitUntil: 'load' }); await p.waitForSelector('#door');
     ok(await p.isVisible('#door-title'), 'the welcome card shows the name');
-    const box = await p.$eval('.door-card .seal-big', e => e.getBoundingClientRect().height);
-    // build 108: the seal is smaller by her wish (5.5rem, 88 px; 7.5rem before), so its proper size is checked round that
-    ok(box > 70 && box < 130, 'the seal on the welcome card is its proper size (' + Math.round(box) + 'px)');
+    /* build 176: the astrolabe beside the words is the door's one logo (her wish: no smaller seal over the name), so its size is checked */
+    const box = await p.$eval('.door-card .door-art .inst', e => e.getBoundingClientRect().height);
+    ok(box > 300 && box < 400 && !(await p.$('.door-card .seal-big')), 'the astrolabe on the welcome card is its proper size, the one logo there (' + Math.round(box) + 'px)');
     await shot('01-door');
     /* build 155: the door goes softly (its veil fades for about a quarter of a second), so the check waits for it to be gone */
     await p.click('#door-open'); await p.waitForSelector('#door', { state: 'detached', timeout: 3000 }).catch(() => {}); ok(!(await p.$('#door')), 'Open the search closes the card');

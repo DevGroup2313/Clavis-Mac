@@ -218,7 +218,7 @@ UI.door=function(force){if(!force&&(LV.straightIn||!LV.S.door||sessionStorage.ge
   d.appendChild(h("div.door-plate",{"aria-hidden":"true",html:UI.doorPlate()}));
   /* build 155: the door goes softly (its veil fades), then is taken away */
   function shut(then,now){document.removeEventListener("keydown",esc,true);if(d.__leaving)return;d.__leaving=true;UI.doorShut=null;
-    function gone(){d.remove();if(then)then();else if(!now){var q=$("q");if(q)q.focus();}}
+    function gone(){d.remove();if(LV.doorScene&&LV.doorScene.gone){try{LV.doorScene.gone();}catch(e){}}if(then)then();else if(!now){var q=$("q");if(q)q.focus();}}
     if(now||LV.still()){gone();return;}d.classList.add("door-leaving");setTimeout(gone,Math.round(230*(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dur"))||1)));}
   function esc(e){if(e.key==="Escape"){e.preventDefault();shut();}}
   /* build 173: something handed to Clavis to open takes it straight past the door, at once (src/tabs.js X.straight) */
@@ -245,13 +245,21 @@ UI.door=function(force){if(!force&&(LV.straightIn||!LV.S.door||sessionStorage.ge
   var M={search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>',
     browse:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 9h17M7 7h.01M9.5 7h.01"/></svg>',
     keep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5h10v15l-5-3.4-5 3.4z"/></svg>'};
-  var tour=h("p.door-tour",null,[T("New here? ","Nouveau ici ? ","Nouvo isit la? "),h("a",{href:"#",on:{click:function(e){e.preventDefault();shut(function(){LV.tour&&LV.tour.start();});}},style:{"font-weight":"650"}},T("Take the guided tour","Faire la visite guidée","Fè vizit gide a"))]);
+  /* build 176: the guided tour is a raised key, as every key on the door is (nothing flat) */
+  var tour=h("p.door-tour",null,[T("New here? ","Nouveau ici ? ","Nouvo isit la? "),UI.key(T("Take the guided tour","Faire la visite guidée","Fè vizit gide a"),function(){shut(function(){LV.tour&&LV.tour.start();});},"small",{id:"door-tour"})]);
   d.appendChild(dress);
   /* build 173, her words (3 December 2026): "The language option should be added to Clavis' introduction door to make it more accessible to
      bilingual users". English, Français or Kreyòl, at the door's top left: the door is drawn again in the language chosen, and so is Clavis */
   var langs=UI.seg(LV.LANGS,LV.lang(),function(v){LV.set("lang",v);try{UI.bar();UI.render();}catch(e){}var keep=d.__leaving;d.__leaving=true;document.removeEventListener("keydown",esc,true);d.remove();if(!keep)UI.door(true);},T("Language","Langue","Lang"));
   langs.classList.add("door-langs");d.appendChild(langs);
-  var card=h("div.door-card.door148",null,[UI.seal("seal-big"),h("h1",{id:"door-title",tabindex:"-1",text:"Clavis"}),
+  /* build 176, her words (4 December 2026): "I choose this design for the introduction door, please commit and push it everywhere" (I, Beside,
+     of three live designs), then "remove the superfluous ... logo that is on top of the Clavis title on the introduction door, it makes no
+     sense there". The logo is the astrolabe itself, at its full size beside the words (src/home175.js LV.doorScene: Home's own astrolabe,
+     under Home's rule for light on the device), so no smaller seal stands above the name (it stands there only if the astrolabe cannot be
+     drawn); the door is laid out as Home is, the three cards as three rows, the signature under both. On a phone the astrolabe stands
+     above the words. */
+  var art=null;try{art=LV.doorScene?LV.doorScene():null;}catch(e){art=null;if(LV.err)LV.err(e,"door astrolabe");}
+  var words=h("div.door-words",null,[art?null:UI.seal("seal-big"),h("h1",{id:"door-title",tabindex:"-1",text:"Clavis"}),
     h("div.strap",null,h("span",{text:T("Search · Browse · Keep","Chercher · Naviguer · Garder","Chèche · Navige · Kenbe")})),
     h("p.motto",{text:T("A key to what you are looking for.","Une clé pour ce que vous cherchez.","Yon kle pou sa w ap chèche.")}),
     /* build 157, her words: "The 'New here? Take the Guided Tour' prompt looks off being placed so low on the introduction door ... it should be
@@ -261,15 +269,19 @@ UI.door=function(force){if(!force&&(LV.straightIn||!LV.S.door||sessionStorage.ge
       line("🔎",T("Search the web","Chercher sur le web","Chèche sou entènèt la"),T("The open web and the scholarly record, every result saying where it came from. No AI writes your answers.","Le web ouvert et les travaux savants, chaque résultat disant d’où il vient. Aucune IA n’écrit vos réponses.","Entènèt ouvè a ak travay akademik yo, chak rezilta di ki kote li soti. Pa gen IA k ap ekri repons ou."),function(){var k=document.getElementById("door-open");if(k)k.click();}),
       line("🧭",T("Browse in your own tabs","Naviguer dans vos onglets","Navige nan pwòp onglè ou"),T("Every page opens in a tab of Clavis, your notes and side buttons beside you, and nothing of yours is handed to the site.","Chaque page s’ouvre dans un onglet de Clavis, vos notes et vos boutons latéraux à vos côtés, et rien de vous n’est donné au site.","Chak paj louvri nan yon onglè Clavis, nòt ou ak bouton akote ou yo kote w, epi yo pa bay sit la anyen ki pou ou."),function(){var k=document.getElementById("door-browse");if(k)k.click();}),
       line("🗝️",T("Keep what you find","Garder ce que vous trouvez","Kenbe sa ou jwenn"),T("What you keep stays on this device, sealed when you sign in, and ready with no connection.","Ce que vous gardez reste sur cet appareil, scellé quand vous vous connectez, et prêt sans connexion.","Sa w kenbe rete sou aparèy sa a, sele lè w konekte, epi pare san koneksyon."),function(){shut(function(){LV.go("library");});})]),
-    h("div.acts",null,[UI.key(T("Open the search engine","Ouvrir le moteur de recherche","Louvri motè rechèch la"),function(){LV.set("mode","everyday");UI.bar();shut();if(LV.route().path!=="home")LV.go("home");else UI.render();},"primary",{id:"door-open"}),
+    /* build 176: the door opens onto Home, and Home's astrolabe (or its plate) turns once round, as a key turns in a lock */
+    h("div.acts",null,[UI.key(T("Open the search engine","Ouvrir le moteur de recherche","Louvri motè rechèch la"),function(){LV.set("mode","everyday");UI.bar();
+        shut(function(){var q=$("q");if(q)q.focus();if(LV.homeSpin)LV.homeSpin();});if(LV.route().path!=="home")LV.go("home");else UI.render();},"primary",{id:"door-open"}),
       tabs?UI.key(T("Open the web browser","Ouvrir le navigateur web","Louvri navigatè entènèt la"),function(){shut(function(){LV.tabs.home();});},"",{id:"door-browse"})
         :UI.key(T("Browse the web","Naviguer sur le web","Navige sou entènèt la"),function(){
           /* build 158, her words: "I shouldn't see the search engine page when I click on to go to the web browser page from the introduction door": the
              door may be drawn before the app has said it has tabs, so the choice is made when it is pressed: the browser's New tab in the computer apps */
           if(LV.tabs&&LV.tabs.able&&LV.tabs.able()){shut(function(){LV.tabs.home();});return;}   /* build 160: the browser's own Home */
           LV.set("mode","browse");UI.bar();shut();if(LV.route().path!=="home")LV.go("home");else UI.render();},"",{id:"door-browse"})]),
-    h("label.switch",null,[straight,h("span.track",{"aria-hidden":"true"}),T("Open straight to the search from now on","Ouvrir directement la recherche désormais","Louvri rechèch la tou dwat apati kounye a")]),
-    h("hr.rule"),h("div.sign",{text:T("Designed and built by ","Conçu et réalisé par ","Konsepsyon ak fabrikasyon pa ")+LV.AUTHOR}),h("div.copy",{text:"© "+LV.YEAR+" "+LV.AUTHOR+T(". All rights reserved.",". Tous droits réservés.",". Tout dwa rezève.")})]);
+    h("label.switch",null,[straight,h("span.track",{"aria-hidden":"true"}),T("Open straight to the search from now on","Ouvrir directement la recherche désormais","Louvri rechèch la tou dwat apati kounye a")])]);
+  var foot=h("div.door-foot",null,[h("hr.rule"),h("div.sign",{text:T("Designed and built by ","Conçu et réalisé par ","Konsepsyon ak fabrikasyon pa ")+LV.AUTHOR}),h("div.copy",{text:"© "+LV.YEAR+" "+LV.AUTHOR+T(". All rights reserved.",". Tous droits réservés.",". Tout dwa rezève.")})]);
+  var card=h("div.door-card.door148.door176",null,art?[art,words,foot]:[words,foot]);
+  if(art)d.classList.add("door-beside");
   d.appendChild(card);document.body.appendChild(d);document.addEventListener("keydown",esc,true);setTimeout(function(){var t=$("door-title");if(t)t.focus({preventScroll:true});},50);};
 
 /* build 157: the door's engraving, the astrolabe's own plate (its almucantars, the hour lines, the tropics and the ecliptic, the rete's star

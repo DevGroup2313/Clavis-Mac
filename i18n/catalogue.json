@@ -709,6 +709,15 @@
 "ht": "Yon nouvo onglè"
 },
 {
+"en": "A new welcome door: Clavis's astrolabe stands beside the words (above them on a phone), the one logo on the door, and turns when you press it; the guided tour is a raised key; the three lines stand as three rows; Open the search engine opens Home, whose astrolabe turns once round.",
+"fr": "Une nouvelle porte d’accueil : l’astrolabe de Clavis se tient à côté des mots (au-dessus sur un téléphone), seul logo de la porte, et tourne quand vous appuyez dessus ; la visite guidée est une touche en relief ; les trois lignes se tiennent en trois rangées ; Ouvrir le moteur de recherche ouvre l’accueil, dont l’astrolabe fait un tour complet.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Yon nouvo pòt akèy: astwolab Clavis la kanpe bò kote mo yo (anwo yo sou yon telefòn), sèl logo sou pòt la, epi li vire lè ou peze l; vizit gide a se yon touch ki leve; twa liy yo kanpe tankou twa ranje; Louvri motè rechèch la louvri paj akèy la, epi astwolab li a fè yon tou konplè."
+},
+{
 "en": "A one-off summary when reminders wait, shown while the app is open.",
 "fr": "Un résumé unique quand des rappels attendent, montré tant que l’app est ouverte.",
 "where": [

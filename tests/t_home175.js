@@ -53,7 +53,8 @@ const BRIDGE = () => { let next = 1; const r = (v) => () => Promise.resolve(v);
   ok((await scene(p)).running, 'back in Clavis, it moves again');
   await p.click('#bar-seal'); await p.waitForSelector('#door', { timeout: 5000 }).catch(() => {});
   await nudge(p); s = await scene(p);
-  ok(s.covered && !s.running, 'under the welcome door it stays still (' + JSON.stringify(s) + ')');
+  /* build 176: under the welcome door Home's own scene waits; the door's own astrolabe, beside its words, is the one scene that moves */
+  ok(s.covered && s.scene === 'door' && s.running, 'under the welcome door Home\'s scene waits, and the door\'s own astrolabe is the one that moves (' + JSON.stringify(s) + ')');
   await p.keyboard.press('Escape'); await p.waitForSelector('#door', { state: 'detached', timeout: 3000 }).catch(() => {});
   await nudge(p); ok((await scene(p)).running, 'the door gone, it moves again');
   await p.evaluate(() => LV.set('motion', 'still')); await p.waitForTimeout(120); await nudge(p);

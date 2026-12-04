@@ -227,6 +227,9 @@ UI.history=function(m,p,g){var v=h("div.view");m.appendChild(v);document.title=T
    folded away until asked for. */
 /* build 167, her words (as for every app of hers): "What's new": the latest builds, newest first, folded in About */
 var NEWS=[
+  ["176",T("A new welcome door: Clavis's astrolabe stands beside the words (above them on a phone), the one logo on the door, and turns when you press it; the guided tour is a raised key; the three lines stand as three rows; Open the search engine opens Home, whose astrolabe turns once round.",
+    "Une nouvelle porte d’accueil : l’astrolabe de Clavis se tient à côté des mots (au-dessus sur un téléphone), seul logo de la porte, et tourne quand vous appuyez dessus ; la visite guidée est une touche en relief ; les trois lignes se tiennent en trois rangées ; Ouvrir le moteur de recherche ouvre l’accueil, dont l’astrolabe fait un tour complet.",
+    "Yon nouvo pòt akèy: astwolab Clavis la kanpe bò kote mo yo (anwo yo sou yon telefòn), sèl logo sou pòt la, epi li vire lè ou peze l; vizit gide a se yon touch ki leve; twa liy yo kanpe tankou twa ranje; Louvri motè rechèch la louvri paj akèy la, epi astwolab li a fè yon tou konplè.")],
   ["175",T("Home has a new look: Clavis's astrolabe beside the search, turning to each kind of search and with the letters you type; in Display, Look, Home, the welcome door's engraved plate can turn behind the search instead.",
     "L’accueil change d’aspect : l’astrolabe de Clavis à côté de la recherche, qui tourne avec chaque type de recherche et avec les lettres tapées ; dans Affichage, Apparence, Accueil, le tympan gravé de la porte d’accueil peut tourner derrière la recherche à la place.",
     "Akèy la gen yon nouvo aparans: astwolab Clavis la bò kote rechèch la, ki vire ak chak kalite rechèch ak lèt ou tape yo; nan Afichaj, Aparans, Akèy, plak grave pòt akèy la ka vire dèyè rechèch la pito.")],

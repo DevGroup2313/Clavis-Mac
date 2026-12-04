@@ -4460,3 +4460,75 @@ html:not([data-dress=night]) #lib-preview.below::after{background:#ffffff}
 /* build 175: where every key would not fit, the bar folds its wide keys into the Menu, as under 1100 px (src/ui.js UI.fitBar) */
 html.cv-bar-tight .bar .cluster .wide,html.cv-bar-tight .bar .cluster .dd-wide,html.cv-bar-tight .bar .cluster .dd:has(.dd-wide),html.cv-bar-tight .bar .cluster .cl-sep{display:none}
 html.cv-bar-tight .bar .cluster .menu-key{display:inline-flex}
+
+/* ============ build 176: the welcome door beside the astrolabe ============
+   Her words (4 December 2026): "I choose this design for the introduction door, please commit and push it everywhere" (I, Beside, of three
+   live designs), then "remove the superfluous ... logo that is on top of the Clavis title on the introduction door, it makes no sense
+   there". The door is laid out as Home is: Clavis's astrolabe, the logo itself at its full size, at the left (Home's own, src/home175.js
+   LV.doorScene, dressed by Home's own rules, .h175 .inst and its parts), the words at the right with no smaller seal over the name, the
+   three cards as three rows, the signature under both. On a phone the astrolabe stands above the words. (Should the astrolabe not be
+   drawn, the door keeps the seal above the name: the layout below holds only with .door-beside.) */
+.door176 .door-art{display:none}
+.door176 .door-words{display:flex;flex-direction:column;align-items:center;width:100%}
+.door176 .door-foot{width:100%;text-align:center}
+.door.door-beside{overflow-x:hidden}
+.door.door-beside .door-plate{display:none}
+.door.door-beside .door-art.h175{--hl-engr:var(--gold);--hl-engr-o:.16}
+html[data-dress="night"] .door.door-beside .door-art.h175{--hl-engr-o:.13}
+.door-beside .door176 .door-art{display:block;position:relative}
+/* the guided tour, a raised key in the family's serif */
+.door157 .door176 .door-tour{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.45rem .6rem}
+.door157 .door176 .door-tour .key{min-height:1.95rem;padding:0 .85rem;font:600 1rem/1.1 var(--serif);letter-spacing:.01em;color:var(--link,#61386a)}
+/* the three cards as three rows: the porcelain plate at the left, its words beside it */
+.door157 .door176 .door-lines{grid-template-columns:minmax(0,1fr);gap:.65rem;max-width:37.5rem}
+.door157 .door176 .dl{flex-direction:row;align-items:center;gap:1rem;padding:.75rem 1.15rem .75rem .9rem}
+.door157 .door176 .dl-mark.dl-plate{width:2.875rem;height:2.875rem}
+.door157 .door176 .dl-t span{font-size:1rem;line-height:1.4}
+@media (min-width:721px){
+  .door-beside .door-card.door176{display:grid;width:min(1120px,100%);grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"art words" "foot foot";
+    column-gap:clamp(1.75rem,4.5vw,4rem);align-items:center;align-content:center;justify-items:start;text-align:left;
+    padding:clamp(2.6rem,6vh,4.4rem) clamp(1.2rem,4vw,3rem) clamp(.7rem,1.8vh,1.4rem)}
+  .door-beside .door176 .door-art{grid-area:art;justify-self:center}
+  .door-beside .door176 .door-art .inst{--S:clamp(230px,27vw,370px)}
+  .door-beside .door176 .door-words{grid-area:words;align-items:flex-start}
+  .door-beside .door176 .door-foot{grid-area:foot;margin-top:clamp(.6rem,2vh,1.4rem)}
+  .door-beside .door176 h1{font-size:clamp(3.625rem,6.4vw,5.375rem);margin:0 0 clamp(.55rem,1.4vh,.9rem)}
+  .door-beside .door176 .strap{width:100%;justify-content:flex-start;margin:0 0 clamp(.65rem,1.6vh,1rem)}
+  .door-beside .door176 .strap::before{display:none}
+  .door-beside .door176 .strap::after{max-width:150px}
+  .door-beside .door176 .door-tour{justify-content:flex-start;margin:clamp(.6rem,1.6vh,.9rem) 0 0}
+  .door-beside .door176 .door-lines{margin:clamp(1.1rem,3vh,1.9rem) 0 0;width:100%}
+  .door-beside .door176 .acts{justify-content:flex-start;margin:clamp(1.1rem,3vh,1.9rem) 0 clamp(.7rem,2vh,1.1rem)}
+  .door-beside .door176 .switch{margin:0}
+  .door-beside .door176 .door-foot hr.rule{margin:0 auto clamp(.6rem,1.6vh,1rem)}
+}
+/* a shorter window: everything a little smaller, so the whole door stands in view */
+@media (min-width:721px) and (max-height:860px){
+  .door-beside .door176 h1{font-size:clamp(3.2rem,5.2vw,4.4rem)}
+  .door-beside .door148.door176 .motto{font-size:1.16rem}
+  .door-beside .door176 .dl-t b{font-size:1.06rem}
+  .door-beside .door176 .dl-t span{font-size:.94rem;line-height:1.36}
+  .door-beside .door176 .dl-mark.dl-plate{width:2.6rem;height:2.6rem}
+  .door-beside .door176 .door-art .inst{--S:clamp(220px,25vw,330px)}
+}
+@media (min-width:721px) and (max-height:760px){
+  .door-beside .door-card.door176{padding-top:clamp(1.6rem,4vh,2.6rem);padding-bottom:.6rem}
+  .door-beside .door176 h1{font-size:3rem}
+  .door-beside .door176 .door-lines{gap:.5rem;margin-top:.8rem}
+  .door-beside .door176 .dl{padding:.5rem 1rem .5rem .8rem}
+  .door-beside .door176 .acts{margin:.8rem 0 .5rem}
+}
+/* by night the switch's knob is lit, as in the design she chose (the paper's own colour lost it in the dark) */
+html[data-dress="night"] .door157 .door176 .switch .track::after{background:linear-gradient(180deg,#d9cbe2,#b9a6c6)}
+/* the two keys stand at one height (the main keys' rule, build 170, made Open the search engine the shorter of the two) */
+html[data-dress] .door157 .door176 .acts #door-open.key.primary:not(#sn-new){min-height:2.875rem !important;padding:0 1.65rem !important}
+@media (max-width:600px){html[data-dress] .door157 .door176 .acts #door-open.key.primary:not(#sn-new){min-height:2.6rem !important;padding:0 1.3rem !important}}
+/* a phone: the astrolabe above the words */
+@media (max-width:720px){
+  .door-beside .door-card.door176{overflow-x:clip}   /* (the astrolabe's engraved rings reach past a phone's edges) */
+  .door-beside .door176 .door-art{margin:0 auto .35rem}
+  .door-beside .door176 .door-art .inst{--S:min(58vw,250px)}
+  .door157 .door176 .door-lines{margin:0 auto}
+  .door157 .door176 .dl{gap:.85rem;padding:.7rem .9rem}
+  .door157 .door176 .dl-mark.dl-plate{width:2.75rem;height:2.75rem}
+}

@@ -1500,3 +1500,33 @@ THE FAMILY'S CONVENTIONS (keep them)
   Two tests needed mending, not the app: with the bar folding its wide keys, the language list stands in the Menu at 1440 in French, so
   t_lang widens the window to 1920 while it reads the bar's own list and puts it back after, and t_smoke sets the list's value through
   the page (setLangList) instead of choosing it with the pointer. Then t_lang all passed and t_smoke 191/0.
+- Build 176 (4 December): the welcome door redesigned as design I, Beside, of three live designs she was shown.
+  HER WORDS. "I choose this design for the introduction door, please commit and push it everywhere"; then, of a first build with the
+  seal over the name, "You have to remove the superfluous [smaller] logo that is on top of the Clavis title on the introduction door, it
+  makes no sense there". Earlier, of a design that put a key in the logo's place: "Bring back my logo". So the astrolabe is the logo and
+  the door carries it once: never a second, smaller seal over the name, and never anything in the logo's place.
+  THE DOOR (src/ui.js UI.door; its rules at the foot of src/clavis.css under "build 176"). Home's own astrolabe (LV.doorScene in
+  src/home175.js, the same makeAstro and LV.astro as Home, its .h175 rules reused through the class h175 and data-look="astro") stands at
+  the left, the words at the right: the name, the strap with its rule, the motto, the guided tour as a raised key (it was a flat link),
+  the three lines as three rows, the two keys at one height, the switch; the maker's lines under both. Under 721 px the astrolabe stands
+  above the name, centred, and its rings stop at the screen's edges (overflow-x: clip on the card). The engraved plate behind the door gives
+  way to the astrolabe's own engraving. Should the astrolabe fail to draw, the door falls back to the seal over the name (UI.seal), so it
+  never stands without a logo. Pressing the astrolabe turns its rete; by night it is painted again; a new language draws the door again with
+  its astrolabe named in that language.
+  OPENING. Open the search engine closes the door onto Home, puts the search box in focus and turns Home's astrolabe once round
+  (LV.homeSpin), as a key turns in a lock.
+  LIGHT ON THE DEVICE. The door's astrolabe is a scene of Home's one loop (named "door"): one scene at a time, at most 30 frames a second,
+  a pixel ratio of 1.25 at most, still after 30 seconds untouched (12 on a touch screen), when the window is left, and with Motion Still.
+  While the door stands, Home's own scene waits (hidden() is true; covered() asks whether the scene in hand is itself covered), and no
+  other scene can take the loop (activate). When the door goes, LV.doorScene.gone hands the loop back to Home.
+  FITTED. All in view, with nothing to scroll, at 1440 by 900, 1366 by 768, 1280 by 800, 1280 by 720, 1180 by 820, 1024 by 768 and 800 by
+  1280, by Day and by Night (two steps for shorter windows, at 860 and 760 px high); on a phone (390 by 844) it scrolls down only.
+  ALSO MENDED. The door's Open key on a phone stood 30 px high beside a 42 px Browse key (build 170's key rule); both now stand at one height.
+  By night the switch's knob is lit, as in the preview.
+  TESTS. New tests/t_door176.js (37 checks): one logo on the door, the astrolabe beside the words and named for a screen reader, painted in
+  layers, the plate giving way, the tour a key, the three rows, the keys at one height; the door's scene at most 30 frames a second, a ratio
+  of 1.25 at most on a screen of 2, nothing else swaying while it moves, still when the window is left and with Motion Still; pressed, by
+  Night, in French; Open onto Home with its astrolabe turning and the search box in focus; four shorter windows all in view; a phone with the
+  astrolabe above the name and nothing wider than the screen, moving when touched and resting after 12 seconds. Updated: t_home175 (under
+  the door, the door's own astrolabe is the scene that moves) and t_smoke (the astrolabe's size on the door, not the seal's). Before
+  pushing: t_door176 37/0, t_home175 48/0; the full suite runs after the push.

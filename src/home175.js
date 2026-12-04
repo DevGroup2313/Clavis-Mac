@@ -33,9 +33,12 @@ const EASE_TURN=bez(.25,.9,.3,1);
 let touch=false;try{touch=!!(W.matchMedia&&matchMedia("(pointer: coarse)").matches)||(navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<900);}catch(e){}
 const AFTER=touch?12000:30000;
 const G={scene:null,raf:0,last:0,input:performance.now(),seen:true,away:false,frames:0,cost:0};
-/* the page is covered: the welcome door, the browser's own Home drawn over the page, or a site shown in the browser's tab */
-function covered(){if(D.getElementById("door")||D.getElementById("cv-webhome"))return true;
+let DOOR=null;   /* build 176: the welcome door's own astrolabe, while the door stands (LV.doorScene) */
+/* the page is covered: the welcome door, the browser's own Home drawn over the page, or a site shown in the browser's tab
+   (build 176: while the door stands, its own astrolabe is the one scene that moves, and Home's waits behind it) */
+function hidden(){if(D.getElementById("door")||D.getElementById("cv-webhome"))return true;
   try{const X=LV.tabs;if(X&&X.able&&X.able()&&X.active&&X.active()!==0)return true;}catch(e){}return false;}
+function covered(){if(DOOR&&G.scene===DOOR){const dr=D.getElementById("door");return !(dr&&dr.contains(DOOR.el));}return hidden();}
 function want(){const s=G.scene;return !!s&&!!s.el&&s.el.isConnected&&!STILL()&&!D.hidden&&!G.away&&G.seen&&(performance.now()-G.input)<AFTER&&!covered();}
 function live(on){if(HTML.classList.contains("cv-hero-live")!==on)HTML.classList.toggle("cv-hero-live",on);}
 function tick(t){G.raf=0;if(!want()){live(false);return;}G.raf=requestAnimationFrame(tick);if(t-G.last<33)return;
@@ -50,9 +53,9 @@ function wake(){G.input=performance.now();run();}
 D.addEventListener("visibilitychange",()=>{if(D.hidden)stop();else wake();});
 W.addEventListener("blur",()=>{G.away=true;stop();});W.addEventListener("focus",()=>{G.away=false;wake();});
 let seenObs=null;try{seenObs=new IntersectionObserver(es=>{es.forEach(e=>{G.seen=e.isIntersecting;});if(G.seen)wake();else stop();},{threshold:0});}catch(e){}
-function activate(s){if(!s||G.scene===s)return;stop();G.scene=s;if(seenObs){seenObs.disconnect();G.seen=true;if(s.el)seenObs.observe(s.el);}run();}
+function activate(s){if(!s||G.scene===s)return;if(DOOR&&s!==DOOR&&DOOR.el.isConnected)return;stop();G.scene=s;if(seenObs){seenObs.disconnect();G.seen=true;if(s.el)seenObs.observe(s.el);}run();}
 /* for the tests and the Author Studio's Check: what moves, how often, and at what cost */
-LV.homeScene=function(){return {running:!!G.raf,frames:G.frames,after:AFTER,scene:G.scene&&G.scene.name,cost:+G.cost.toFixed(3),covered:covered()};};
+LV.homeScene=function(){return {running:!!G.raf,frames:G.frames,after:AFTER,scene:G.scene&&G.scene.name,cost:+G.cost.toFixed(3),covered:hidden()};};   /* (covered: Home itself, under the door or a site) */
 
 /* ---------- the door's engraved plate (src/ui.js UI.doorPlate, its lines exactly), in its three parts ---------- */
 function plateParts(){const c=500;let limb="",grid="",rete="";
@@ -114,7 +117,7 @@ function makePlate(el,tilt,form){
 let FONTED=false;
 function fontsReady(then){if(FONTED){then();return;}let done=false;const go=()=>{if(done)return;done=true;FONTED=true;then();};
   try{if(D.fonts&&D.fonts.load){D.fonts.load('700 12px "Clavis Cinzel"').then(go,go);setTimeout(go,3000);}else go();}catch(e){go();}}
-function makeAstro(el,halo,tilt,sway,mode){
+function makeAstro(el,halo,tilt,sway,mode,own){
   const A={};halo.innerHTML=svgOf(parts().whole);
   ["base","rete-cast","rete","rule-cast","rule","pin-cast","pin","glint"].forEach(k=>{const c=D.createElement("canvas");c.className="ax-l ax-"+k;c.setAttribute("aria-hidden","true");sway.appendChild(c);A[k]=c;});
   const GLIDE=[["rete-cast",.22],["rete",.6],["rule-cast",.42],["rule",1.1],["pin-cast",.55],["pin",1.35]];
@@ -135,7 +138,7 @@ function makeAstro(el,halo,tilt,sway,mode){
   /* the old picture, turned as it was, laid over the new one and faded, so the light settles instead of jumping (axGhost) */
   function ghost(c,deg){const g=D.createElement("canvas");g.className=c.className+" ax-ghost";g.width=c.width;g.height=c.height;try{g.getContext("2d").drawImage(c,0,0);}catch(e){return null;}
     g.style.transform="rotate("+deg+"deg)";g.style.translate=c.style.translate;c.parentNode.insertBefore(g,c.nextSibling);return g;}
-  const isHero=()=>!!cur&&cur.hero===me;
+  const isHero=()=>own?el.isConnected:(!!cur&&cur.hero===me);   /* (own: the door's astrolabe, the one scene while the door stands) */
   function turnPart(p,by,ms,repaint){if(STILL()||!isHero()){if(repaint){pose[p]=Math.round(((pose[p]+by)%360+360)%360*2)/2;if(pose[p]>180)pose[p]-=360;paint();}return;}
     turns.push({p,by,t0:performance.now(),ms,repaint});activate(me);wake();}
   /* (a part turned while the plate is in use is set where it rests, and painted when the astrolabe comes back) */
@@ -170,6 +173,26 @@ function makeAstro(el,halo,tilt,sway,mode){
     leave(){tgt.rx=tgt.ry=tgt.px=tgt.py=0;}};
   fontsReady(()=>{if(!paint(true))requestAnimationFrame(()=>paint(true));});
   return me;}
+
+/* ======================================================================================
+   THE WELCOME DOOR'S ASTROLABE (build 176). Her choice of three live designs (4 December 2026), I, Beside: Home's own astrolabe stands beside
+   the door's words as it stands beside the search, made by the same code (makeAstro) and dressed by the same rules (.h175 .inst and its
+   parts), and it keeps Home's rule for light: while the door stands it is the one scene that moves, at most 30 frames a second, still after
+   30 seconds untouched (12 on a touch screen) and at once when Clavis is hidden. The seal above the name stays the logo, drawn by its own
+   code (src/seal3d.js). Opened onto Home, Home's own astrolabe (or its plate) turns once round.
+   ====================================================================================== */
+LV.doorScene=function(){
+  const lab=T("Clavis’s astrolabe: press to turn it","L’astrolabe de Clavis : appuyez pour le faire tourner","Astwolab Clavis la: peze pou fè l vire");
+  const halo=h("div.i-halo",{"aria-hidden":"true"}),sway=h("div.i-sway"),tiltA=h("div.i-tilt",null,[sway]);
+  const inst=h("div.inst",{role:"button",tabindex:"0","aria-label":lab,"data-tip":lab},[halo,tiltA]);
+  const box=h("div.door-art.h175",{"data-look":"astro"},[inst]);
+  const me=makeAstro(inst,halo,tiltA,sway,LV.S.mode==="scholarly"?"scholarly":"everyday",true);me.name="door";DOOR=me;
+  requestAnimationFrame(()=>{if(!inst.isConnected||DOOR!==me)return;me.paint(true);G.scene=null;activate(me);});
+  return box;};
+/* the door gone: Home's own scene takes its turn again */
+LV.doorScene.gone=function(){const was=!!DOOR&&G.scene===DOOR;DOOR=null;if(was){stop();G.scene=null;}if(cur&&cur.view.isConnected)activate(cur.hero);wake();};
+/* opened onto Home: its astrolabe (or its plate) turns once round, as a key turns in a lock */
+LV.homeSpin=function(){if(!cur||!cur.view.isConnected||!cur.hero)return;try{cur.hero.spin();}catch(e){}};
 
 /* ---------- the day of a past search, as a spine says it ---------- */
 function dayWord(at){if(!at)return "";const d=new Date(at),n=new Date(),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),diff=Math.round((day(n)-day(d))/864e5);
@@ -303,15 +326,18 @@ function shelves(me,bcase){
     if(!qs.length)return;recent=qs;draw();}).catch(()=>{});}
 
 /* ---------- the page's own keys, once for every Home ---------- */
-W.addEventListener("pointermove",e=>{if(!cur||!cur.view.isConnected)return;const SH=LV.shelf.scene;SH.move(e,STILL());if(SH.over())activate(SH);else if(G.scene!==SH)cur.hero.move(e);},{passive:true});
-HTML.addEventListener("pointerleave",()=>{if(!cur)return;cur.plate.leave();cur.astro.leave();LV.shelf.scene.leave();});
-let rsT=0;W.addEventListener("resize",()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(!cur||!cur.view.isConnected)return;cur.plate.place();cur.astro.paint();},120);});
+W.addEventListener("pointermove",e=>{
+  if(DOOR){if(DOOR.el.isConnected){DOOR.move(e);return;}DOOR=null;if(cur&&cur.view.isConnected)activate(cur.hero);}   /* (the door's astrolabe, while it stands) */
+  if(!cur||!cur.view.isConnected)return;const SH=LV.shelf.scene;SH.move(e,STILL());if(SH.over())activate(SH);else if(G.scene!==SH)cur.hero.move(e);},{passive:true});
+HTML.addEventListener("pointerleave",()=>{if(DOOR)DOOR.leave();if(!cur)return;cur.plate.leave();cur.astro.leave();LV.shelf.scene.leave();});
+let rsT=0;W.addEventListener("resize",()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(DOOR&&DOOR.el.isConnected)DOOR.paint();if(!cur||!cur.view.isConnected)return;cur.plate.place();cur.astro.paint();},120);});
 /* the masthead takes its ground only once the page runs under it */
 let scr=null;const onScroll=()=>{const on=(W.scrollY||D.documentElement.scrollTop||0)>2;if(on!==scr){scr=on;HTML.classList.toggle("cv-scrolled",on);}};W.addEventListener("scroll",onScroll,{passive:true});onScroll();
 /* another page: Home's marks go, and its scene stops */
-LV.on("rendered",r=>{const home=r&&r.path==="home";HTML.classList.toggle("cv-home",home);if(!home){stop();G.scene=null;cur=null;}onScroll();});
+LV.on("rendered",r=>{const home=r&&r.path==="home";HTML.classList.toggle("cv-home",home);
+  if(!home){if(!(DOOR&&G.scene===DOOR&&DOOR.el.isConnected)){stop();G.scene=null;}cur=null;}onScroll();});   /* (the door's astrolabe goes on while the door stands) */
 /* the day and the night, and the gold's finish: the astrolabe painted again, the bookcase dressed again */
-function redress(){if(!cur||!cur.view.isConnected)return;LV.shelf.dress();cur.astro.paint(true);}
+function redress(){if(DOOR&&DOOR.el.isConnected)DOOR.paint(true);if(!cur||!cur.view.isConnected)return;LV.shelf.dress();cur.astro.paint(true);}
 LV.on("dress",()=>setTimeout(redress,0));
 LV.on("settings",k=>{if(k==="dress"||k==="gold"||k==="tintDay"||k==="ground")setTimeout(redress,0);
   if(k==="motion"){if(STILL())stop();else wake();}
