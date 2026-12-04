@@ -229,7 +229,7 @@
 "en": " pages, papers, books and files to search with no connection",
 "fr": " pages, articles, livres et fichiers à chercher sans connexion",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": " paj, atik, liv ak fichye pou chèche san koneksyon"
@@ -335,7 +335,7 @@
 "en": ", scholarly",
 "fr": ", savant",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": ", akademik"
@@ -398,7 +398,7 @@
 "en": ". Open the library",
 "fr": ". Ouvrir la bibliothèque",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": ". Louvri bibliyotèk la"
@@ -407,7 +407,7 @@
 "en": ". Open the page",
 "fr": ". Ouvrir la page",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": ". Louvri paj la"
@@ -425,7 +425,7 @@
 "en": ". Read it",
 "fr": ". Le lire",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": ". Li l"
@@ -434,7 +434,7 @@
 "en": ". Search it now",
 "fr": ". Le chercher maintenant",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": ". Chèche l kounye a"
@@ -504,7 +504,7 @@
 "en": ": search again",
 "fr": " : chercher à nouveau",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": ": chèche ankò"
@@ -721,7 +721,7 @@
 "en": "A page kept",
 "fr": "Une page gardée",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Yon paj kenbe"
@@ -2277,7 +2277,7 @@
 "en": "Bring back the bookcase: your searches, your desk and what you keep",
 "fr": "Ramener les rayonnages : vos recherches, votre bureau et ce que vous gardez",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Remete etajè liv yo: rechèch ou yo, biwo ou ak sa ou kenbe"
@@ -2330,7 +2330,7 @@
 "fr": "Naviguer",
 "where": [
 "ui.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Navige"
@@ -2375,7 +2375,7 @@
 "en": "Browse: the web browser’s own Home, to open a page or search the whole web",
 "fr": "Naviguer : l’accueil du navigateur web, pour ouvrir une page ou chercher dans tout le web",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Navige: paj akèy navigatè entènèt la, pou louvri yon paj oswa chèche nan tout entènèt la"
@@ -2816,7 +2816,7 @@
 "fr": "Choisir",
 "where": [
 "ui.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Chwazi"
@@ -2825,7 +2825,7 @@
 "en": "Choose a subject",
 "fr": "Choisir un sujet",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Chwazi yon sijè"
@@ -3331,7 +3331,7 @@
 "en": "Clavis’s astrolabe: press to turn it",
 "fr": "L’astrolabe de Clavis : appuyez pour le faire tourner",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Astwolab Clavis la: peze pou fè l vire"
@@ -3453,7 +3453,7 @@
 "en": "Clear the page",
 "fr": "Dégager la page",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Debarase paj la"
@@ -4360,7 +4360,7 @@
 "ui2.js",
 "studio.js",
 "browser.js",
-"home174.js",
+"home175.js",
 "shared panels"
 ],
 "kind": "line",
@@ -4930,7 +4930,7 @@
 "en": "Every search",
 "fr": "Chaque recherche",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Chak rechèch"
@@ -4941,7 +4941,7 @@
 "where": [
 "ui.js",
 "studio.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Chak rechèch ak chak paj, nan lòd"
@@ -5006,7 +5006,7 @@
 "where": [
 "ui.js",
 "studio.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "bare": true,
@@ -5053,7 +5053,7 @@
 "fr": "Au quotidien : le web, les encyclopédies, les images, les livres, les lieux et l’actualité",
 "where": [
 "ui.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Chak jou: entènèt la, ansiklopedi, foto, liv, kote ak nouvèl"
@@ -5238,7 +5238,7 @@
 "en": "Fares",
 "fr": "Tarifs",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Pri"
@@ -5565,7 +5565,7 @@
 "fr": "Vols, trains et tarifs : comparer, réserver auprès de la compagnie, et voir quand les tarifs sont les plus bas",
 "where": [
 "ui.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Vòl, tren ak pri: konpare, rezève ak konpayi a epi wè ki lè pri yo pi ba"
@@ -5674,7 +5674,7 @@
 "fr": "Fontes : le puits des sources",
 "where": [
 "fontes.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Fontes: pi sous yo"
@@ -6248,7 +6248,7 @@
 "status.js",
 "tabs.js",
 "browser.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "bare": true,
@@ -6258,7 +6258,7 @@
 "en": "History is paused in Display, so no search is kept.",
 "fr": "L’historique est en pause dans Affichage : aucune recherche n’est gardée.",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Istwa a an poz nan Afichaj, kidonk okenn rechèch pa kenbe."
@@ -7159,7 +7159,7 @@
 "fr": "Garder les premiers articles d’encyclopédie sur un sujet, à lire sans connexion",
 "where": [
 "ui.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Kenbe premye atik ansiklopedi sou yon sijè, pou li san koneksyon"
@@ -7249,7 +7249,7 @@
 "en": "Kept",
 "fr": "Gardé",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Kenbe"
@@ -7341,7 +7341,7 @@
 "ui.js",
 "ui2.js",
 "studio.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "bare": true,
@@ -7369,7 +7369,7 @@
 "en": "Kept: ",
 "fr": "Gardé : ",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Kenbe: "
@@ -7406,7 +7406,7 @@
 "fr": "Type de recherche",
 "where": [
 "ui.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "bare": true,
@@ -7572,7 +7572,7 @@
 "en": "Lay the bookcase away, so only the search and the astrolabe stay",
 "fr": "Ranger les rayonnages, pour ne garder que la recherche et l’astrolabe",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Sere etajè liv yo, pou se sèl rechèch la ak astwolab la ki rete"
@@ -8482,7 +8482,7 @@
 "fr": "Aucune IA",
 "where": [
 "ui2.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "San IA"
@@ -8556,7 +8556,7 @@
 "where": [
 "ui.js",
 "app.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "bare": true,
@@ -9522,7 +9522,7 @@
 "en": "On this device",
 "fr": "Sur cet appareil",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Sou aparèy sa a"
@@ -9541,7 +9541,7 @@
 "fr": "Sur votre bureau",
 "where": [
 "ui.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Sou biwo ou"
@@ -9671,7 +9671,7 @@
 "where": [
 "ui.js",
 "ui2.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "bare": true,
@@ -9830,7 +9830,7 @@
 "where": [
 "ui.js",
 "ui2.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "bare": true,
@@ -9841,7 +9841,7 @@
 "fr": "Ouvrir la page gardée pour plus tard",
 "where": [
 "ui.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Louvri paj ou te kenbe pou pita"
@@ -10107,7 +10107,7 @@
 "en": "page kept",
 "fr": "page gardée",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "paj kenbe"
@@ -10116,7 +10116,7 @@
 "en": "page kept on this device",
 "fr": "page gardée sur cet appareil",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "paj kenbe sou aparèy sa a"
@@ -10183,7 +10183,7 @@
 "en": "pages kept",
 "fr": "pages gardées",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "paj kenbe"
@@ -10192,7 +10192,7 @@
 "en": "pages kept on this device",
 "fr": "pages gardées sur cet appareil",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "paj kenbe sou aparèy sa a"
@@ -10419,7 +10419,7 @@
 "ui.js",
 "studio.js",
 "browser.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "bare": true,
@@ -10592,7 +10592,7 @@
 "fr": "Appuyez sur / pour chercher de partout. Rien de ce que vous gardez ne quitte cet appareil.",
 "where": [
 "ui.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "bare": true,
@@ -10657,7 +10657,7 @@
 "fr": "Appuyez sur Garder sur un résultat et il reste ici, cherchable hors ligne.",
 "where": [
 "ui.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "bare": true,
@@ -11089,7 +11089,7 @@
 "en": "Read it with no connection",
 "fr": "Le lire sans connexion",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Li l san koneksyon"
@@ -11284,8 +11284,8 @@
 "ui.js",
 "ui2.js",
 "studio.js",
-"shelf174.js",
-"home174.js"
+"shelf175.js",
+"home175.js"
 ],
 "kind": "line",
 "ht": "Retire",
@@ -11332,7 +11332,7 @@
 "fr": "Retirer cette recherche",
 "where": [
 "ui.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Retire rechèch sa a"
@@ -11918,7 +11918,7 @@
 "ui.js",
 "studio.js",
 "status.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "bare": true,
@@ -11992,7 +11992,7 @@
 "fr": "Savant : articles, livres et thèses de la recherche, vérifiés et citables",
 "where": [
 "ui.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Akademik: atik, liv ak tèz rechèch yo, verifye epi ou ka site yo"
@@ -12168,7 +12168,7 @@
 "fr": "Cherchez des articles, des livres, des auteurs…",
 "where": [
 "ui.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "bare": true,
@@ -12188,7 +12188,7 @@
 "fr": "Chercher ceci à nouveau",
 "where": [
 "ui.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Chèche sa ankò"
@@ -12208,7 +12208,7 @@
 "where": [
 "ui.js",
 "ui2.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Chèche l kounye a",
@@ -12228,7 +12228,7 @@
 "fr": "Recherche retirée.",
 "where": [
 "ui.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Rechèch la retire."
@@ -12238,7 +12238,7 @@
 "fr": "Chercher à nouveau ceci dans la recherche savante",
 "where": [
 "ui.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Chèche sa ankò nan rechèch akademik"
@@ -12258,7 +12258,7 @@
 "where": [
 "ui.js",
 "studio.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "bare": true,
@@ -12323,7 +12323,7 @@
 "fr": "Recherches retirées.",
 "where": [
 "ui.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Rechèch yo retire."
@@ -12684,7 +12684,7 @@
 "en": "Show the bookcase",
 "fr": "Montrer les rayonnages",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Montre etajè liv yo"
@@ -13027,7 +13027,7 @@
 "fr": "Sources",
 "where": [
 "status.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Sous"
@@ -13508,7 +13508,7 @@
 "where": [
 "ui.js",
 "ui2.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "bare": true,
@@ -14248,7 +14248,7 @@
 "en": "The Library",
 "fr": "La Bibliothèque",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Bibliyotèk la"
@@ -14257,7 +14257,7 @@
 "en": "The library",
 "fr": "La bibliothèque",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Bibliyotèk la"
@@ -14275,7 +14275,7 @@
 "en": "The library: ",
 "fr": "La bibliothèque : ",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Bibliyotèk la: "
@@ -14645,7 +14645,7 @@
 "en": "The search",
 "fr": "La recherche",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Rechèch la"
@@ -15617,7 +15617,7 @@
 "answers.js",
 "studio.js",
 "browser.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "bare": true,
@@ -15707,7 +15707,7 @@
 "fr": "Traduire mots et phrases, d’après les dictionnaires et les gens, sans IA",
 "where": [
 "ui.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Tradui mo ak fraz, dapre diksyonè ak moun, san IA"
@@ -15737,7 +15737,7 @@
 "ui.js",
 "studio.js",
 "travel.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Vwayaj"
@@ -16264,7 +16264,7 @@
 "en": "Waiting",
 "fr": "En attente",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Ap tann"
@@ -16274,7 +16274,7 @@
 "fr": "Ce qui vous attend",
 "where": [
 "ui.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "bare": true,
@@ -16284,7 +16284,7 @@
 "en": "Waiting for you: ",
 "fr": "Ce qui vous attend : ",
 "where": [
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Sa k ap tann ou: "
@@ -16378,7 +16378,7 @@
 "where": [
 "ui.js",
 "studio.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Kisa w ap chèche?"
@@ -16389,7 +16389,7 @@
 "where": [
 "ui.js",
 "studio.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Kisa rechèch yo di?"
@@ -17131,7 +17131,7 @@
 "fr": "Hier",
 "where": [
 "studio.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "ht": "Yè"
@@ -17515,7 +17515,7 @@
 "fr": "Vos recherches récentes apparaissent ici (l’historique peut être mis en pause dans Affichage).",
 "where": [
 "ui.js",
-"home174.js"
+"home175.js"
 ],
 "kind": "line",
 "bare": true,

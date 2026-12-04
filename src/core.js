@@ -149,12 +149,16 @@ LV.hl=function(text,words,max){text=String(text||"");if(max)text=LV.trunc(text,m
 var SKEY="clavis_settings";
 LV.DEFAULTS={libLink:"",libLinkUrl:"",libLinkName:"",lang:(function(l){l=(l||"en").slice(0,2);return l==="fr"||l==="ht"?l:"en";})(navigator.language),dress:"auto",depth:"raised",text:"m",gap:"normal",font:"family",motion:"full",
   links:"underline",snippets:"full",thumbs:true,calmResults:false,perPage:10,ruler:false,
-  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",tabOffer:true,tabDock:"open",pageDark:"auto",ntHide:[],favBar:true,ntShow:{},seal:"instrument",gold:"polished",homeLook:"astro",homeClear:false,tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,dressHoldDark:null,ground:"tint",bar:"simple",
+  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",tabOffer:true,tabDock:"open",pageDark:"auto",ntHide:[],favBar:true,ntShow:{},seal:"instrument",gold:"polished",homeLook:"astro",homeClear:false,tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,dressHoldDark:null,ground:"tint",bar:"simple",bellDesk:false,defBrowserAsk:0,
   wikiLang:"auto",safe:true,seSite:"stackoverflow",marginaliaKey:"",openalexKey:"",mailto:"",
   ipFrom:"auto",ipTo:"",ipRecent:[],suggestWeb:"off",offlineOnly:false,braveKey:"",searxUrl:"",adLinks:"down",
   tabs:["all","web","images","videos","books","places"],
   src:{marginalia:true,wikipedia:true,ddg:true,wikidata:true,openlibrary:true,archive:true,stackexchange:true,hn:true,github:true,commons:true,openverse:true,osm:true,gdelt:true,wiktionary:true,
     openalex:true,crossref:true,europepmc:true,pubmed:true,doaj:true,s2:true,peertube:true,archivevideo:true,commonsvideo:true,brave:true,searxng:true,photon:true}};
+/* build 174: two more settings named among the defaults, so that they are read back at the start: the bell's notices on the desktop and the
+   browser's "Don't ask again" (each was kept when chosen and dropped at the next start, as a setting not named here is). Her words
+   (3 December 2026): "Clavis does not seem to remember my display settings ... please investigate this issue and fix it at its root".
+   tests/t_kept174.js chooses each and starts again. */
 LV.S=(function(){var s={};try{s=JSON.parse(localStorage.getItem(SKEY)||"{}")||{};}catch(e){}
   var o=JSON.parse(JSON.stringify(LV.DEFAULTS));for(var k in s)if(k in o){if(k==="src"&&s.src&&typeof s.src==="object"){for(var j in s.src)if(j in o.src)o.src[j]=!!s.src[j];}else o[k]=s[k];}
   /* build 143: the Videos tab joins a row of tabs left as it was built */

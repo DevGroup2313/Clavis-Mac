@@ -2,13 +2,13 @@
 <!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. No copying, adaptation,
      redistribution, reverse engineering or commercial use without the author's written permission. The parts carried
      inside under their own licences (WordNet, SCOWL, citeproc-js, the CSL styles, PDF.js and the fonts) keep them; see
-     the vendor and fonts folders. Build bde0f5c0d8. -->
+     the vendor and fonts folders. Build 49a2f06016. -->
 <html lang="en" data-dress="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Clavis</title>
-<meta name="version" content="174">
+<meta name="version" content="175">
 
 <meta name="description" content="Clavis, the Offline Project's search engine: the open web and the scholarly record online, everything you keep offline. No AI, no adverts, no tracking.">
 <meta name="theme-color" content="#f5f2ea">
@@ -4408,15 +4408,15 @@ html[data-dress] .sheet.mn-sheet .key.cv-gem.cv-dock{padding:0 10px}
    site; the clear rule now carries an id's weight. ============ */
 html.cv-clear:not(#cv-none),html.cv-clear:not(#cv-none) body{background:transparent !important}
 
-/* ============ build 174: Home, the astrolabe beside the search (or the welcome door's plate behind it), and under it the bookcase ============
+/* ============ build 175: Home, the astrolabe beside the search (or the welcome door's plate behind it), and under it the bookcase ============
    Her words (3 and 4 December 2026): "I choose this design, please build it into the app"; "I want you to build the plate option of the
    search engine page as an alternate option for the app's display"; "I want the option to clear the home page and only have the text box
    and astrolabe in view without the three cards at the bottom"; "The top header area of the new search engine page does look a bit weird,
    please fix it"; "I approve of the previews, please commit and push it everywhere". The approved preview's rules, on the app's own
-   colours (src/home174.js draws it, src/shelf174.js the bookcase): the question in the name's ink, the strap's gilt lines, the kinds of
+   colours (src/home175.js draws it, src/shelf175.js the bookcase): the question in the name's ink, the strap's gilt lines, the kinds of
    search raised in their tray, the search on its sill with the wisteria well and the door's Wisteria key, the astrolabe beside it (or the
    plate behind it), the fold key, and the bookcase. ============ */
-.view.home.h174{--hl-q:var(--accent-edge);--hl-plum:var(--gold-ink);--hl-line:rgb(var(--gw));--hl-engr:var(--gold);--hl-engr-o:.16;--hl-lit:#a87a2a;--hl-lit-o:.5;
+.view.home.h175{--hl-q:var(--accent-edge);--hl-plum:var(--gold-ink);--hl-line:rgb(var(--gw));--hl-engr:var(--gold);--hl-engr-o:.16;--hl-lit:#a87a2a;--hl-lit-o:.5;
   --hl-sill:linear-gradient(180deg,var(--paper),var(--paper-2));
   --hl-sill-sh:0 0 0 1px rgba(var(--fam),.09),0 4px 0 -1px var(--key-lip),0 18px 32px -18px rgba(var(--fam),.42),inset 0 1px 0 rgba(255,255,255,.95);
   --hl-well:var(--paper-3);--hl-well-edge:color-mix(in srgb,var(--t3,#b48cbb) 62%,transparent);--hl-well-in:inset 0 2px 5px rgba(var(--fam),.13);
@@ -4424,118 +4424,118 @@ html.cv-clear:not(#cv-none),html.cv-clear:not(#cv-none) body{background:transpar
   --hl-on-in:inset 0 0 0 1px var(--prim-gilt),inset 0 1px 0 rgba(255,255,255,.18);--hl-on-cast:var(--key-cast);
   display:block;max-width:none;margin:0;text-align:left;align-items:initial;overflow-x:clip;
   padding:0 max(5vw,16px,env(safe-area-inset-right,0px)) 104px max(5vw,16px,env(safe-area-inset-left,0px))}
-html[data-dress="night"] .view.home.h174{--hl-q:var(--ink);--hl-plum:var(--gold);--hl-engr-o:.13;--hl-lit:#e8cf98;--hl-lit-o:.55;
+html[data-dress="night"] .view.home.h175{--hl-q:var(--ink);--hl-plum:var(--gold);--hl-engr-o:.13;--hl-lit:#e8cf98;--hl-lit-o:.55;
   --hl-sill:linear-gradient(180deg,#251d2b,#1d1622);
   --hl-sill-sh:0 0 0 1px rgba(220,200,232,.12),0 4px 0 -1px #030304,0 4px 0 0 rgba(226,205,160,.1),0 20px 34px -16px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.06);
   --hl-well:#111114;--hl-well-edge:rgba(226,205,160,.66);--hl-well-in:inset 0 2px 6px rgba(0,0,0,.7);--hl-well-ring:0 0 0 3px rgba(226,205,160,.14);--hl-gild:rgba(226,205,160,.16);
   --hl-on-in:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(90,50,110,.22),inset 0 0 0 1px rgba(255,250,255,.5);--hl-on-cast:0 4.5px 7px -4px rgba(190,150,220,.13)}
 /* the rosette behind the old Home is not this Home's: the plate is */
-.view.home.h174::before{content:none;animation:none}
+.view.home.h175::before{content:none;animation:none}
 
 /* the hero: the plate behind the search, centred; or the astrolabe beside it */
-.h174 .hero{position:relative;display:grid;justify-content:center;justify-items:center;grid-template-columns:minmax(0,680px);grid-template-areas:"q" "seg" "form" "hint";
+.h175 .hero{position:relative;display:grid;justify-content:center;justify-items:center;grid-template-columns:minmax(0,680px);grid-template-areas:"q" "seg" "form" "hint";
   padding:clamp(40px,10.5vh,120px) 0 clamp(44px,8vh,92px);text-align:center}
-.h174 .hq{grid-area:q;position:relative;z-index:1;margin:0 0 18px;font:italic 500 clamp(31px,3.6vw,44px)/1.1 var(--serif);letter-spacing:.004em;color:var(--hl-q)}
-.h174 .h-strap{grid-area:seg;position:relative;z-index:1;display:flex;align-items:center;gap:14px;justify-content:center;width:100%;margin:0 0 22px}
-.h174 .h-strap::before,.h174 .h-strap::after{content:"";flex:1;max-width:110px;height:1px;background:var(--hl-line);opacity:.7}
+.h175 .hq{grid-area:q;position:relative;z-index:1;margin:0 0 18px;font:italic 500 clamp(31px,3.6vw,44px)/1.1 var(--serif);letter-spacing:.004em;color:var(--hl-q)}
+.h175 .h-strap{grid-area:seg;position:relative;z-index:1;display:flex;align-items:center;gap:14px;justify-content:center;width:100%;margin:0 0 22px}
+.h175 .h-strap::before,.h175 .h-strap::after{content:"";flex:1;max-width:110px;height:1px;background:var(--hl-line);opacity:.7}
 /* the kinds of search: raised keys in their sunk tray, the chosen one onyx by day and lilac by night (the door's own keys) */
-.view.home.h174 .modes{display:inline-flex;flex-wrap:nowrap;gap:3px;padding:3px;border-radius:20px;background:var(--track);
+.view.home.h175 .modes{display:inline-flex;flex-wrap:nowrap;gap:3px;padding:3px;border-radius:20px;background:var(--track);
   box-shadow:inset 0 2px 4px rgba(var(--fam),.16),inset 0 0 0 1px rgba(var(--fam),.07),0 1px 0 rgba(255,255,255,.8)}
-html[data-dress="night"] .view.home.h174 .modes{box-shadow:inset 0 2px 4px rgba(0,0,0,.55),inset 0 0 0 1px rgba(220,200,232,.07),0 1px 0 rgba(255,255,255,.05)}
-.view.home.h174 .modes .key{--l:2.5px;min-height:30px;height:auto;padding:0 13px;gap:6px;border-radius:999px;border:1px solid transparent;background:var(--key-face);color:var(--ink-2);filter:none;
+html[data-dress="night"] .view.home.h175 .modes{box-shadow:inset 0 2px 4px rgba(0,0,0,.55),inset 0 0 0 1px rgba(220,200,232,.07),0 1px 0 rgba(255,255,255,.05)}
+.view.home.h175 .modes .key{--l:2.5px;min-height:30px;height:auto;padding:0 13px;gap:6px;border-radius:999px;border:1px solid transparent;background:var(--key-face);color:var(--ink-2);filter:none;
   font:600 13.4px/1.2 var(--sans);letter-spacing:.005em;transform:translateY(0);
   box-shadow:0 var(--l) 0 var(--key-lip),0 var(--l) 0 1px var(--hl-gild),var(--key-cast),var(--key-in);
   transition:transform .14s cubic-bezier(.3,1.5,.6,1),box-shadow .14s ease,color .16s ease}
-.view.home.h174 .modes .key:not([aria-pressed="true"]):hover,.view.home.h174 .modes .key:not([aria-pressed="true"]):focus-visible{--l:4.5px;transform:translateY(-2px);color:var(--ink);background:var(--key-face);
+.view.home.h175 .modes .key:not([aria-pressed="true"]):hover,.view.home.h175 .modes .key:not([aria-pressed="true"]):focus-visible{--l:4.5px;transform:translateY(-2px);color:var(--ink);background:var(--key-face);
   box-shadow:0 var(--l) 0 var(--key-lip),0 var(--l) 0 1px var(--hl-gild),var(--key-cast),var(--key-in)}
-.view.home.h174 .modes .key:active{--l:0px;transform:translateY(2.5px);transition-duration:.05s}
-.view.home.h174 .modes .key[aria-pressed="true"]{background:var(--prim-face);color:var(--on-prim);border-color:var(--prim-line);
+.view.home.h175 .modes .key:active{--l:0px;transform:translateY(2.5px);transition-duration:.05s}
+.view.home.h175 .modes .key[aria-pressed="true"]{background:var(--prim-face);color:var(--on-prim);border-color:var(--prim-line);
   box-shadow:0 var(--l) 0 var(--prim-lip),var(--hl-on-cast),var(--hl-on-in)}
-.view.home.h174 .modes .key[aria-pressed="true"]:hover{--l:4.5px;transform:translateY(-2px);color:var(--on-prim);background:var(--prim-face);filter:none;box-shadow:0 var(--l) 0 var(--prim-lip),var(--hl-on-cast),var(--hl-on-in)}
-.h174 .modes .ix{font:700 10.5px/1 var(--caps);letter-spacing:.14em;color:var(--hl-plum);opacity:.8}
-.h174 .modes .key[aria-pressed="true"] .ix{color:inherit;opacity:.75}
+.view.home.h175 .modes .key[aria-pressed="true"]:hover{--l:4.5px;transform:translateY(-2px);color:var(--on-prim);background:var(--prim-face);filter:none;box-shadow:0 var(--l) 0 var(--prim-lip),var(--hl-on-cast),var(--hl-on-in)}
+.h175 .modes .ix{font:700 10.5px/1 var(--caps);letter-spacing:.14em;color:var(--hl-plum);opacity:.8}
+.h175 .modes .key[aria-pressed="true"] .ix{color:inherit;opacity:.75}
 /* the search: the well set in its sill */
-.view.home.h174 .qform{grid-area:form;position:relative;z-index:2;width:100%;max-width:680px;margin:0;padding:6px;border-radius:999px;background:var(--hl-sill);box-shadow:var(--hl-sill-sh);
+.view.home.h175 .qform{grid-area:form;position:relative;z-index:2;width:100%;max-width:680px;margin:0;padding:6px;border-radius:999px;background:var(--hl-sill);box-shadow:var(--hl-sill-sh);
   transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
-.view.home.h174 .qform:hover{transform:translateY(-1px)}
-.view.home.h174 .qbox{display:flex;align-items:center;gap:6px;min-height:56px;padding:5px 5px 5px 18px;border-radius:999px;background:var(--hl-well);border:1px solid var(--hl-well-edge);
+.view.home.h175 .qform:hover{transform:translateY(-1px)}
+.view.home.h175 .qbox{display:flex;align-items:center;gap:6px;min-height:56px;padding:5px 5px 5px 18px;border-radius:999px;background:var(--hl-well);border:1px solid var(--hl-well-edge);
   box-shadow:var(--hl-well-in);transform:none;transition:box-shadow .2s ease}
-.view.home.h174 .qbox:hover{transform:none;border-color:var(--hl-well-edge);box-shadow:var(--hl-well-in)}
-.view.home.h174 .qform:focus-within .qbox{border-color:var(--hl-well-edge);box-shadow:var(--hl-well-in),var(--hl-well-ring)}
-.view.home.h174 .qbox .glass{width:20px;height:20px;color:var(--ink-3)}
-.view.home.h174 .qbox input{height:44px;padding:0 6px;font:400 17px/1.2 var(--sans);color:var(--ink)}
-.view.home.h174 .qbox input::placeholder{color:var(--ink-3);opacity:.9}
-.view.home.h174 .qbox .clear{width:30px;height:30px;font:500 18px/1 var(--sans)}
+.view.home.h175 .qbox:hover{transform:none;border-color:var(--hl-well-edge);box-shadow:var(--hl-well-in)}
+.view.home.h175 .qform:focus-within .qbox{border-color:var(--hl-well-edge);box-shadow:var(--hl-well-in),var(--hl-well-ring)}
+.view.home.h175 .qbox .glass{width:20px;height:20px;color:var(--ink-3)}
+.view.home.h175 .qbox input{height:44px;padding:0 6px;font:400 17px/1.2 var(--sans);color:var(--ink)}
+.view.home.h175 .qbox input::placeholder{color:var(--ink-3);opacity:.9}
+.view.home.h175 .qbox .clear{width:30px;height:30px;font:500 18px/1 var(--sans)}
 /* Search wears the door's Wisteria key (the main keys' own rule, build 170, sets its face with !important everywhere; this one stands over it) */
-html[data-dress] .view.home.h174 .qbox .key.primary:not(#sn-new){min-height:44px !important;height:auto !important;padding:0 22px !important;border-radius:999px !important;
+html[data-dress] .view.home.h175 .qbox .key.primary:not(#sn-new){min-height:44px !important;height:auto !important;padding:0 22px !important;border-radius:999px !important;
   color:#61386a !important;text-shadow:none !important;font:600 17.9px/1.1 var(--serif) !important;letter-spacing:.01em;
   background:linear-gradient(180deg,#f8f1fa,#ecdff1) !important;border:1px solid rgba(97,56,106,.22) !important;
   box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -3px 5px rgba(97,56,106,.16),0 1px 1px rgba(74,44,62,.3),0 3px 4px rgba(74,44,62,.22),0 6px 9px rgba(74,44,62,.16),0 12px 20px rgba(74,44,62,.1) !important;
   transition:transform .09s cubic-bezier(.3,1.5,.6,1),box-shadow .09s ease,background .14s ease !important}
-html[data-dress] .view.home.h174 .qbox .key.primary:not(#sn-new):hover,html[data-dress] .view.home.h174 .qbox .key.primary:not(#sn-new):focus-visible{transform:translateY(-3px);filter:none !important;
+html[data-dress] .view.home.h175 .qbox .key.primary:not(#sn-new):hover,html[data-dress] .view.home.h175 .qbox .key.primary:not(#sn-new):focus-visible{transform:translateY(-3px);filter:none !important;
   color:#4f2b58 !important;background:linear-gradient(180deg,#fbf6fc,#efe3f3) !important;
   box-shadow:inset 0 1.5px 0 #ffffff,0 3px 4px rgba(74,44,62,.22),0 9px 16px rgba(74,44,62,.17),0 18px 32px rgba(74,44,62,.12) !important}
-html[data-dress] .view.home.h174 .qbox .key.primary:not(#sn-new):active{transform:translateY(1px);transition-duration:.04s !important;
+html[data-dress] .view.home.h175 .qbox .key.primary:not(#sn-new):active{transform:translateY(1px);transition-duration:.04s !important;
   box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -3px 5px rgba(97,56,106,.16),0 1px 1px rgba(74,44,62,.3),0 3px 4px rgba(74,44,62,.22) !important}
-html[data-dress="night"] .view.home.h174 .qbox .key.primary:not(#sn-new){color:#d4bde2 !important;background:linear-gradient(180deg,#3a2c44,#2b2033) !important;border-color:rgba(212,189,226,.2) !important;
+html[data-dress="night"] .view.home.h175 .qbox .key.primary:not(#sn-new){color:#d4bde2 !important;background:linear-gradient(180deg,#3a2c44,#2b2033) !important;border-color:rgba(212,189,226,.2) !important;
   box-shadow:inset 0 1.5px 0 rgba(255,255,255,.16),inset 0 -3px 5px rgba(0,0,0,.45),0 1px 1px rgba(0,0,0,.65),0 3px 4px rgba(0,0,0,.55),0 6px 9px rgba(0,0,0,.45),0 12px 20px rgba(0,0,0,.32) !important}
-html[data-dress="night"] .view.home.h174 .qbox .key.primary:not(#sn-new):hover,html[data-dress="night"] .view.home.h174 .qbox .key.primary:not(#sn-new):focus-visible{color:#e6d6ef !important;
+html[data-dress="night"] .view.home.h175 .qbox .key.primary:not(#sn-new):hover,html[data-dress="night"] .view.home.h175 .qbox .key.primary:not(#sn-new):focus-visible{color:#e6d6ef !important;
   background:linear-gradient(180deg,#42324d,#302439) !important;
   box-shadow:inset 0 1.5px 0 rgba(255,255,255,.2),0 3px 4px rgba(0,0,0,.55),0 9px 16px rgba(0,0,0,.45),0 18px 32px rgba(0,0,0,.35) !important}
-html[data-dress="night"] .view.home.h174 .qbox .key.primary:not(#sn-new):active{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.16),inset 0 -3px 5px rgba(0,0,0,.45),0 1px 1px rgba(0,0,0,.65),0 3px 4px rgba(0,0,0,.55) !important}
+html[data-dress="night"] .view.home.h175 .qbox .key.primary:not(#sn-new):active{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.16),inset 0 -3px 5px rgba(0,0,0,.45),0 1px 1px rgba(0,0,0,.65),0 3px 4px rgba(0,0,0,.55) !important}
 /* the line under the search, with the / key raised as a key */
-.view.home.h174 .qhint{grid-area:hint;position:relative;z-index:1;margin:16px 0 0;font:italic 500 17px/1.45 var(--serif);color:var(--ink-3);text-align:inherit}
-.h174 .qhint kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin:0 2px;border-radius:7px;border:1px solid var(--key-line);background:var(--key-face);color:var(--ink-2);
+.view.home.h175 .qhint{grid-area:hint;position:relative;z-index:1;margin:16px 0 0;font:italic 500 17px/1.45 var(--serif);color:var(--ink-3);text-align:inherit}
+.h175 .qhint kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin:0 2px;border-radius:7px;border:1px solid var(--key-line);background:var(--key-face);color:var(--ink-2);
   font:600 13px/1 var(--sans);font-style:normal;box-shadow:0 2px 0 var(--key-lip),var(--key-in);vertical-align:2px}
 
 /* I · the plate: the door's engraving, in depth */
-.h174 .plate3d{position:absolute;left:50%;top:var(--pt,-200px);width:var(--P);height:var(--P);margin-left:calc(var(--P) / -2);--P:max(118vmin,880px);perspective:1800px;pointer-events:none;z-index:0}
-.h174 .p-tilt,.h174 .p-lay,.h174 .p-rot,.h174 .p-base,.h174 .p-lit{position:absolute;inset:0}
-.h174 .p-tilt{transform-style:preserve-3d}
-.h174 .p-lay svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.h174 .p-base{color:var(--hl-engr);opacity:var(--hl-engr-o)}
-.h174 .p-lit{color:var(--hl-lit);opacity:var(--hl-lit-o);
+.h175 .plate3d{position:absolute;left:50%;top:var(--pt,-200px);width:var(--P);height:var(--P);margin-left:calc(var(--P) / -2);--P:max(118vmin,880px);perspective:1800px;pointer-events:none;z-index:0}
+.h175 .p-tilt,.h175 .p-lay,.h175 .p-rot,.h175 .p-base,.h175 .p-lit{position:absolute;inset:0}
+.h175 .p-tilt{transform-style:preserve-3d}
+.h175 .p-lay svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.h175 .p-base{color:var(--hl-engr);opacity:var(--hl-engr-o)}
+.h175 .p-lit{color:var(--hl-lit);opacity:var(--hl-lit-o);
   -webkit-mask-image:radial-gradient(circle var(--lr,230px) at var(--lx,30%) var(--ly,30%),#000 0%,rgba(0,0,0,.42) 46%,rgba(0,0,0,0) 100%);
   mask-image:radial-gradient(circle var(--lr,230px) at var(--lx,30%) var(--ly,30%),#000 0%,rgba(0,0,0,.42) 46%,rgba(0,0,0,0) 100%)}
-.h174 .p-grid{transform:translateZ(-36px)}
-.h174 .p-rete{transform:translateZ(56px)}
+.h175 .p-grid{transform:translateZ(-36px)}
+.h175 .p-rete{transform:translateZ(56px)}
 
 /* II · the astrolabe: Clavis's own, painted by its own code, its parts standing in layers */
-.h174 .inst{grid-area:inst;display:none;position:relative;width:var(--S);height:var(--S);--S:300px;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:30%;outline:none}
-.h174 .i-halo{position:absolute;left:50%;top:61.667%;width:calc(var(--S) * 2.15);height:calc(var(--S) * 2.15);translate:-50% -50%;color:var(--hl-engr);opacity:var(--hl-engr-o);pointer-events:none}
-.h174 .i-halo svg{width:100%;height:100%;display:block}
-.h174 .i-tilt,.h174 .i-sway{position:absolute;inset:0}
-.h174 .i-sway{transform-origin:50% 3.3%}
-.h174 .i-sway canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.h174 .ax-rete,.h174 .ax-rule{transform-origin:50% 61.667%}
-.h174 .ax-rete-cast{transform-origin:50.735% 62.577%}
-.h174 .ax-rule-cast{transform-origin:51.207% 63.162%}
-.h174 .ax-glint{opacity:0;transition:opacity .16s ease}
-.h174 .ax-glint.on{opacity:1}
-.h174 .inst:focus-visible .i-sway{filter:drop-shadow(0 6px 0 rgba(var(--gw),.28))}
-.h174[data-look="astro"] .plate3d{display:none}
-.h174[data-look="astro"] .inst{display:block}
-.h174[data-look="astro"] .hero{max-width:1060px;margin:0 auto;justify-content:stretch;grid-template-columns:calc((100% - 36px) / 3) minmax(0,1fr);
+.h175 .inst{grid-area:inst;display:none;position:relative;width:var(--S);height:var(--S);--S:300px;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:30%;outline:none}
+.h175 .i-halo{position:absolute;left:50%;top:61.667%;width:calc(var(--S) * 2.15);height:calc(var(--S) * 2.15);translate:-50% -50%;color:var(--hl-engr);opacity:var(--hl-engr-o);pointer-events:none}
+.h175 .i-halo svg{width:100%;height:100%;display:block}
+.h175 .i-tilt,.h175 .i-sway{position:absolute;inset:0}
+.h175 .i-sway{transform-origin:50% 3.3%}
+.h175 .i-sway canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.h175 .ax-rete,.h175 .ax-rule{transform-origin:50% 61.667%}
+.h175 .ax-rete-cast{transform-origin:50.735% 62.577%}
+.h175 .ax-rule-cast{transform-origin:51.207% 63.162%}
+.h175 .ax-glint{opacity:0;transition:opacity .16s ease}
+.h175 .ax-glint.on{opacity:1}
+.h175 .inst:focus-visible .i-sway{filter:drop-shadow(0 6px 0 rgba(var(--gw),.28))}
+.h175[data-look="astro"] .plate3d{display:none}
+.h175[data-look="astro"] .inst{display:block}
+.h175[data-look="astro"] .hero{max-width:1060px;margin:0 auto;justify-content:stretch;grid-template-columns:calc((100% - 36px) / 3) minmax(0,1fr);
   grid-template-areas:"inst q" "inst seg" "inst form" "inst hint";column-gap:18px;justify-items:start;align-items:center;text-align:left;align-content:center}
-.h174[data-look="astro"] .inst{align-self:center;justify-self:center;grid-row:1 / span 4}
-.view.home.h174[data-look="astro"] .qform{max-width:640px}
-.h174[data-look="astro"] .hq{font-size:clamp(32px,3.7vw,46px);margin-bottom:16px}
-.h174[data-look="astro"] .h-strap{justify-content:flex-start;margin-bottom:20px}
-.h174[data-look="astro"] .h-strap::before{display:none}
-.h174[data-look="astro"] .h-strap::after{max-width:150px}
+.h175[data-look="astro"] .inst{align-self:center;justify-self:center;grid-row:1 / span 4}
+.view.home.h175[data-look="astro"] .qform{max-width:640px}
+.h175[data-look="astro"] .hq{font-size:clamp(32px,3.7vw,46px);margin-bottom:16px}
+.h175[data-look="astro"] .h-strap{justify-content:flex-start;margin-bottom:20px}
+.h175[data-look="astro"] .h-strap::before{display:none}
+.h175[data-look="astro"] .h-strap::after{max-width:150px}
 
 /* the fold: the key that clears the page, or brings the bookcase back */
-.h174 .fold-line{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:14px;max-width:1060px;margin:0 auto 20px}
-.h174 .fold-line::before,.h174 .fold-line::after{content:"";flex:1;max-width:230px;height:1px;background:linear-gradient(90deg,rgba(0,0,0,0),var(--hl-line));opacity:.6}
-.h174 .fold-line::after{background:linear-gradient(270deg,rgba(0,0,0,0),var(--hl-line))}
-.view.home.h174 .fold-k{min-height:30px;padding:0 14px 0 11px;font-size:12.8px;gap:7px}
-.h174 .fold-k .fold-ico{display:inline-flex}
-.h174 .fold-k svg{width:11px;height:11px;transition:transform .35s var(--ease)}
-.h174[data-cards="clear"] .fold-k svg{transform:rotate(180deg)}
-.h174 .cards-wrap{transition:opacity .32s var(--ease),translate .38s var(--ease)}
-.h174[data-cards="leaving"] .cards-wrap,.h174[data-cards="clear"] .cards-wrap{opacity:0;translate:0 18px;pointer-events:none}
-.view.home.h174[data-cards="clear"]{padding-bottom:84px}
-.h174[data-cards="clear"] .hero{min-height:calc(100svh - 4.375rem - 70px - 84px);align-content:center}
+.h175 .fold-line{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:14px;max-width:1060px;margin:0 auto 20px}
+.h175 .fold-line::before,.h175 .fold-line::after{content:"";flex:1;max-width:230px;height:1px;background:linear-gradient(90deg,rgba(0,0,0,0),var(--hl-line));opacity:.6}
+.h175 .fold-line::after{background:linear-gradient(270deg,rgba(0,0,0,0),var(--hl-line))}
+.view.home.h175 .fold-k{min-height:30px;padding:0 14px 0 11px;font-size:12.8px;gap:7px}
+.h175 .fold-k .fold-ico{display:inline-flex}
+.h175 .fold-k svg{width:11px;height:11px;transition:transform .35s var(--ease)}
+.h175[data-cards="clear"] .fold-k svg{transform:rotate(180deg)}
+.h175 .cards-wrap{transition:opacity .32s var(--ease),translate .38s var(--ease)}
+.h175[data-cards="leaving"] .cards-wrap,.h175[data-cards="clear"] .cards-wrap{opacity:0;translate:0 18px;pointer-events:none}
+.view.home.h175[data-cards="clear"]{padding-bottom:84px}
+.h175[data-cards="clear"] .hero{min-height:calc(100svh - 4.375rem - 70px - 84px);align-content:center}
 
 /* the masthead on Home: on the page's own ground until the page runs under it, its ends lined up with the page's column and its gilt rule
    with them, the name and the date on one line (the approved preview's masthead) */
@@ -4556,27 +4556,27 @@ html.cv-home .brand small::before{content:"";position:absolute;left:0;top:50%;wi
 /* one scene moves at a time: while Home's moves, the seal in the bar rests where it stands (it moves again under the pointer) */
 html.cv-hero-live .bar .seal3d:not(.s3-live):not(.s3-hover):not(.s3-down),html.cv-hero-live .bar .seal3d:not(.s3-live):not(.s3-hover):not(.s3-down) *{animation-play-state:paused !important}
 
-@media (max-width:960px){.h174[data-look="astro"] .inst{--S:240px}}
+@media (max-width:960px){.h175[data-look="astro"] .inst{--S:240px}}
 @media (max-width:640px){
-  .h174 .hero{padding:clamp(30px,6vh,56px) 0 40px}
-  .view.home.h174 .modes .key{padding:0 10px;font-size:12.8px}
-  .h174 .h-strap{gap:10px}.h174 .h-strap::before,.h174 .h-strap::after{max-width:24px}
-  .view.home.h174 .qbox{min-height:52px;padding-left:14px}
-  html[data-dress] .view.home.h174 .qbox .key.primary:not(#sn-new){min-height:40px !important;padding:0 16px !important;font-size:16.5px !important}
-  .view.home.h174 .qhint{font-size:16px}
-  .h174 .fold-line::before,.h174 .fold-line::after{max-width:60px}
-  .h174[data-cards="clear"] .hero{min-height:calc(100svh - 6rem - 70px - 84px)}
-  .h174[data-look="astro"] .hero{grid-template-columns:minmax(0,1fr) 112px;grid-template-areas:"q inst" "seg seg" "form form" "hint hint";column-gap:14px}
-  .h174[data-look="astro"] .inst{--S:112px;grid-row:auto;align-self:center}
-  .h174[data-look="astro"] .hq{font-size:31px;margin:0}
-  .h174[data-look="astro"] .h-strap{margin:18px 0 18px}
+  .h175 .hero{padding:clamp(30px,6vh,56px) 0 40px}
+  .view.home.h175 .modes .key{padding:0 10px;font-size:12.8px}
+  .h175 .h-strap{gap:10px}.h175 .h-strap::before,.h175 .h-strap::after{max-width:24px}
+  .view.home.h175 .qbox{min-height:52px;padding-left:14px}
+  html[data-dress] .view.home.h175 .qbox .key.primary:not(#sn-new){min-height:40px !important;padding:0 16px !important;font-size:16.5px !important}
+  .view.home.h175 .qhint{font-size:16px}
+  .h175 .fold-line::before,.h175 .fold-line::after{max-width:60px}
+  .h175[data-cards="clear"] .hero{min-height:calc(100svh - 6rem - 70px - 84px)}
+  .h175[data-look="astro"] .hero{grid-template-columns:minmax(0,1fr) 112px;grid-template-areas:"q inst" "seg seg" "form form" "hint hint";column-gap:14px}
+  .h175[data-look="astro"] .inst{--S:112px;grid-row:auto;align-self:center}
+  .h175[data-look="astro"] .hq{font-size:31px;margin:0}
+  .h175[data-look="astro"] .h-strap{margin:18px 0 18px}
 }
-@media (max-width:380px){.view.home.h174 .modes .key{padding:0 8px}.h174 .modes .key .ix{display:none}}
-@media (prefers-reduced-motion:reduce){.h174 .key,.h174 .qform,.h174 .cards-wrap,.h174 .fold-k svg{transition-duration:.01s !important}}
-html[data-motion="still"] .h174 :is(.key,.qform,.cards-wrap,.fold-k svg){transition-duration:.01s !important}
-html[data-motion="still"] .view.home.h174 .qform:hover,html[data-motion="still"] .view.home.h174 .modes .key:hover,
-html[data-dress][data-motion="still"] .view.home.h174 .qbox .key.primary:not(#sn-new):hover{transform:none}
-html[data-depth="flat"] .view.home.h174 .qform{box-shadow:0 0 0 1px rgba(var(--fam),.09)}
+@media (max-width:380px){.view.home.h175 .modes .key{padding:0 8px}.h175 .modes .key .ix{display:none}}
+@media (prefers-reduced-motion:reduce){.h175 .key,.h175 .qform,.h175 .cards-wrap,.h175 .fold-k svg{transition-duration:.01s !important}}
+html[data-motion="still"] .h175 :is(.key,.qform,.cards-wrap,.fold-k svg){transition-duration:.01s !important}
+html[data-motion="still"] .view.home.h175 .qform:hover,html[data-motion="still"] .view.home.h175 .modes .key:hover,
+html[data-dress][data-motion="still"] .view.home.h175 .qbox .key.primary:not(#sn-new):hover{transform:none}
+html[data-depth="flat"] .view.home.h175 .qform{box-shadow:0 0 0 1px rgba(var(--fam),.09)}
 
 /* the browser's own Home drawn over the page where the app has no tabs (src/browser.js X.homeHere): its strip with the search's own tab,
    the address, and the hall the tab shows (the same rules, .nh-hall and its parts). The search's tab and "The search engine" go back. */
@@ -4610,9 +4610,9 @@ html[data-dress="night"] #cv-webhome .wh-addr input:focus{box-shadow:inset 0 2px
 @media (prefers-reduced-motion:reduce){#cv-webhome{animation:none}}
 html[data-motion="still"] #cv-webhome{animation:none}
 
-/* ============ build 174: the bookcase (src/shelf174.js), as approved in the preview ============ */
+/* ============ build 175: the bookcase (src/shelf175.js), as approved in the preview ============ */
 /* ======================================================================================
-   THE BOOKCASE at its first size: the first preview's case (src/shelf174.js), and in it Carpe Diem's own volumes (its .book-spine,
+   THE BOOKCASE at its first size: the first preview's case (src/shelf175.js), and in it Carpe Diem's own volumes (its .book-spine,
    .sp-, .cov-, gilt and leather rules and its volume's card, copied as they are, less its red and green leathers), with Clavis's
    leathers and the few rules Clavis adds at the foot.
    ====================================================================================== */
@@ -4865,10 +4865,10 @@ html:not([data-dress=night]) #lib-preview.below::after{background:#ffffff}
 #lib-preview .libp-motif svg{width:14px;height:14px;display:block;margin:0 auto}
 @media (prefers-reduced-motion:reduce){.book-spine,.book-cover,.bk-x,.bk-slip,.bk.going{transition-duration:.01s}}
 
-/* build 174: a section of hers (the Author Studio) under the search keeps to the page's column, above the plate */
-.view.home.h174 > .cv-lyr{position:relative;z-index:1;max-width:1060px;margin:0 auto 24px}
+/* build 175: a section of hers (the Author Studio) under the search keeps to the page's column, above the plate */
+.view.home.h175 > .cv-lyr{position:relative;z-index:1;max-width:1060px;margin:0 auto 24px}
 
-/* build 174: where every key would not fit, the bar folds its wide keys into the Menu, as under 1100 px (src/ui.js UI.fitBar) */
+/* build 175: where every key would not fit, the bar folds its wide keys into the Menu, as under 1100 px (src/ui.js UI.fitBar) */
 html.cv-bar-tight .bar .cluster .wide,html.cv-bar-tight .bar .cluster .dd-wide,html.cv-bar-tight .bar .cluster .dd:has(.dd-wide),html.cv-bar-tight .bar .cluster .cl-sep{display:none}
 html.cv-bar-tight .bar .cluster .menu-key{display:inline-flex}
 </style>
@@ -6638,7 +6638,7 @@ window.LV_PANELS={
    browser's own Back key always goes back one step. Nothing here sends anything anywhere by itself. */
 (function(){
 "use strict";
-var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"174",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
+var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"175",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
 LV.SEAL_DAY=(window.LV_SEALS||{}).day||"";LV.SEAL_NIGHT=(window.LV_SEALS||{}).night||"";
 /* build 128: an edition (the Public sample, the Committee demo: tools/editions.py) names itself here; the full Clavis has none. Its
    pictures' keep has a name of its own, as its store has (src/edition.js) */
@@ -6783,12 +6783,16 @@ LV.hl=function(text,words,max){text=String(text||"");if(max)text=LV.trunc(text,m
 var SKEY="clavis_settings";
 LV.DEFAULTS={libLink:"",libLinkUrl:"",libLinkName:"",lang:(function(l){l=(l||"en").slice(0,2);return l==="fr"||l==="ht"?l:"en";})(navigator.language),dress:"auto",depth:"raised",text:"m",gap:"normal",font:"family",motion:"full",
   links:"underline",snippets:"full",thumbs:true,calmResults:false,perPage:10,ruler:false,
-  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",tabOffer:true,tabDock:"open",pageDark:"auto",ntHide:[],favBar:true,ntShow:{},seal:"instrument",gold:"polished",homeLook:"astro",homeClear:false,tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,dressHoldDark:null,ground:"tint",bar:"simple",
+  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",tabOffer:true,tabDock:"open",pageDark:"auto",ntHide:[],favBar:true,ntShow:{},seal:"instrument",gold:"polished",homeLook:"astro",homeClear:false,tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,dressHoldDark:null,ground:"tint",bar:"simple",bellDesk:false,defBrowserAsk:0,
   wikiLang:"auto",safe:true,seSite:"stackoverflow",marginaliaKey:"",openalexKey:"",mailto:"",
   ipFrom:"auto",ipTo:"",ipRecent:[],suggestWeb:"off",offlineOnly:false,braveKey:"",searxUrl:"",adLinks:"down",
   tabs:["all","web","images","videos","books","places"],
   src:{marginalia:true,wikipedia:true,ddg:true,wikidata:true,openlibrary:true,archive:true,stackexchange:true,hn:true,github:true,commons:true,openverse:true,osm:true,gdelt:true,wiktionary:true,
     openalex:true,crossref:true,europepmc:true,pubmed:true,doaj:true,s2:true,peertube:true,archivevideo:true,commonsvideo:true,brave:true,searxng:true,photon:true}};
+/* build 174: two more settings named among the defaults, so that they are read back at the start: the bell's notices on the desktop and the
+   browser's "Don't ask again" (each was kept when chosen and dropped at the next start, as a setting not named here is). Her words
+   (3 December 2026): "Clavis does not seem to remember my display settings ... please investigate this issue and fix it at its root".
+   tests/t_kept174.js chooses each and starts again. */
 LV.S=(function(){var s={};try{s=JSON.parse(localStorage.getItem(SKEY)||"{}")||{};}catch(e){}
   var o=JSON.parse(JSON.stringify(LV.DEFAULTS));for(var k in s)if(k in o){if(k==="src"&&s.src&&typeof s.src==="object"){for(var j in s.src)if(j in o.src)o.src[j]=!!s.src[j];}else o[k]=s[k];}
   /* build 143: the Videos tab joins a row of tabs left as it was built */
@@ -6901,7 +6905,7 @@ LV.night=function(){return document.documentElement.getAttribute("data-dress")==
    window again 60 to 120 times a second, for as long as the app is open. Now the decorative motion plays while she uses Clavis; when she has
    left it alone for 40 seconds, or another window is in front, or Clavis is hidden, it rests where it stands, and it comes back at her first
    move. What says Clavis is working (a page loading, a source being asked, a download, a bell that rings) never rests. */
-/* build 174: her rule for every scene, "still when untouched (30 seconds; 12 on a touch screen; at once when hidden)": the rest comes after 30
+/* build 175: her rule for every scene, "still when untouched (30 seconds; 12 on a touch screen; at once when hidden)": the rest comes after 30
    seconds untouched (12 on a touch screen), as Ingenium's does (its source/build/modules/r324.js, the same touch test) */
 (function(){var de=document.documentElement,t=0,last=0,touch=false;
   try{touch=!!(window.matchMedia&&matchMedia("(pointer: coarse)").matches)||(navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<900);}catch(e){}
@@ -8347,7 +8351,7 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
      toggle buttons are duplicated on Clavis' header ... please remove the Everyday/Scholarly button toggle from Clavis' header and only leave
      the one that is on top of the search bar". The two index tabs stand on the search, on Home and on the results page (UI.modeTabs). */
   b.appendChild(h("div.brandrow",null,[sm,brand]));b.appendChild(h("div.spacer"));b.appendChild(pills);UI.fold(UI.folded(),true);if(LV.studio&&LV.studio.side)LV.studio.side(b);UI.fitBar();};
-/* build 174: the bar measures itself. With every key on it, wherever a key would run past the window (a window a little over 1100 px,
+/* build 175: the bar measures itself. With every key on it, wherever a key would run past the window (a window a little over 1100 px,
    a longer language, Home's masthead on one line), it folds as it does under 1100 px: the wide keys go into the Menu (html.cv-bar-tight). */
 UI.fitBar=function(){var de=document.documentElement,b=$("bar");if(!b)return;de.classList.remove("cv-bar-tight");if(de.getAttribute("data-bar")!=="full")return;
   var W=window.innerWidth||de.clientWidth,ks=b.querySelectorAll(".cluster .key,.cluster .dd-btn");
@@ -8587,7 +8591,7 @@ UI.modeTabs=function(mode){return h("div.dtabs",{role:"group","aria-label":T("Ki
     /* build 146, her words (29 November 2026): "The current layout's only change should be an added button next to everyday and scholarly buttons
        for browsing" */
     ["browse",T("Browse","Naviguer","Navige"),"III",T("Browse: the whole web, ten results at a time, or type an address to open the page","Naviguer : tout le web, dix résultats à la fois, ou tapez une adresse pour ouvrir la page","Navige: tout entènèt la, dis rezilta alafwa, oswa tape yon adrès pou louvri paj la")]].map(function(x){
-    return h("button.dtab",{type:"button",id:"dtab-"+x[0],"aria-pressed":mode===x[0]?"true":"false","data-tip":x[3],on:{click:function(){/* build 158, her words: "I want clicking on the \u201cBrowse\u201d tab on Clavis\u2019 homepage search text box to actually change and open the new page tab on Clavis\u2019 web browser page" */if(x[0]==="browse"){/* build 174: always the browser's Home (src/home174.js UI.browseHome) */if(UI.browseHome){UI.browseHome();return;}if(LV.tabs&&LV.tabs.able&&LV.tabs.able()){LV.tabs.home();return;}}if(LV.S.mode===x[0])return;UI.setMode(x[0]);if(LV.route().path==="home")UI.render();}}},[h("span.ix",{"aria-hidden":"true",text:x[2]}),x[1]]);}));};
+    return h("button.dtab",{type:"button",id:"dtab-"+x[0],"aria-pressed":mode===x[0]?"true":"false","data-tip":x[3],on:{click:function(){/* build 158, her words: "I want clicking on the \u201cBrowse\u201d tab on Clavis\u2019 homepage search text box to actually change and open the new page tab on Clavis\u2019 web browser page" */if(x[0]==="browse"){/* build 175: always the browser's Home (src/home175.js UI.browseHome) */if(UI.browseHome){UI.browseHome();return;}if(LV.tabs&&LV.tabs.able&&LV.tabs.able()){LV.tabs.home();return;}}if(LV.S.mode===x[0])return;UI.setMode(x[0]);if(LV.route().path==="home")UI.render();}}},[h("span.ix",{"aria-hidden":"true",text:x[2]}),x[1]]);}));};
 
 /* ---------- home ---------- */
 /* build 109: her words (22 November 2026), "Clavis does not need to mimick Google and have an oversized logo and Title directly above the
@@ -9133,16 +9137,16 @@ UI.history=function(m,p,g){var v=h("div.view");m.appendChild(v);document.title=T
    folded away until asked for. */
 /* build 167, her words (as for every app of hers): "What's new": the latest builds, newest first, folded in About */
 var NEWS=[
-  ["174",T("Home has a new look: Clavis's astrolabe beside the search, turning to each kind of search and with the letters you type; in Display, Look, Home, the welcome door's engraved plate can turn behind the search instead.",
+  ["175",T("Home has a new look: Clavis's astrolabe beside the search, turning to each kind of search and with the letters you type; in Display, Look, Home, the welcome door's engraved plate can turn behind the search instead.",
     "L’accueil change d’aspect : l’astrolabe de Clavis à côté de la recherche, qui tourne avec chaque type de recherche et avec les lettres tapées ; dans Affichage, Apparence, Accueil, le tympan gravé de la porte d’accueil peut tourner derrière la recherche à la place.",
     "Akèy la gen yon nouvo aparans: astwolab Clavis la bò kote rechèch la, ki vire ak chak kalite rechèch ak lèt ou tape yo; nan Afichaj, Aparans, Akèy, plak grave pòt akèy la ka vire dèyè rechèch la pito.")],
-  ["174",T("Your searches, your desk and what you keep stand on a bookcase under the search. Clear the page lays it away, so only the search and the astrolabe stay; the same key, or Display, brings it back.",
+  ["175",T("Your searches, your desk and what you keep stand on a bookcase under the search. Clear the page lays it away, so only the search and the astrolabe stay; the same key, or Display, brings it back.",
     "Vos recherches, votre bureau et ce que vous gardez se tiennent sur des rayonnages sous la recherche. Dégager la page les range, pour ne garder que la recherche et l’astrolabe ; la même touche, ou Affichage, les ramène.",
     "Rechèch ou yo, biwo ou ak sa ou kenbe kanpe sou yon etajè liv anba rechèch la. Debarase paj la sere l, pou se sèl rechèch la ak astwolab la ki rete; menm touch la, oswa Afichaj, remete l.")],
-  ["174",T("Browse opens the web browser's own Home, wherever you press it: its tab on a computer, and the same Home over the page on the iPhone, the iPad and the tablet.",
+  ["175",T("Browse opens the web browser's own Home, wherever you press it: its tab on a computer, and the same Home over the page on the iPhone, the iPad and the tablet.",
     "Naviguer ouvre l’accueil du navigateur web, où que vous appuyiez : son onglet sur un ordinateur, et le même accueil par-dessus la page sur l’iPhone, l’iPad et la tablette.",
     "Navige louvri paj akèy navigatè entènèt la, kèlkeswa kote ou peze l: onglè li sou yon òdinatè, ak menm paj akèy la sou paj la sou iPhone, iPad ak tablèt la.")],
-  ["174",T("Lighter on your device: Home's moving picture draws at most 30 times a second, only while you use Clavis, and rests after 30 seconds untouched (12 on a touch screen); the site tiles and the pages to pick up on the browser's pages open again.",
+  ["175",T("Lighter on your device: Home's moving picture draws at most 30 times a second, only while you use Clavis, and rests after 30 seconds untouched (12 on a touch screen); the site tiles and the pages to pick up on the browser's pages open again.",
     "Plus léger pour votre appareil : l’image animée de l’accueil se dessine au plus 30 fois par seconde, seulement quand vous utilisez Clavis, et s’arrête après 30 secondes sans contact (12 sur un écran tactile) ; les tuiles des sites et les pages à reprendre des pages du navigateur s’ouvrent de nouveau.",
     "Pi lejè pou aparèy ou: imaj k ap bouje sou paj akèy la desine 30 fwa pa segonn pou pi plis, sèlman pandan w ap sèvi ak Clavis, epi li kanpe apre 30 segonn san manyen (12 sou yon ekran tactile); ti kare sit yo ak paj pou kontinye yo sou paj navigatè a louvri ankò.")],
   ["173",T("Opened to open something, a link or a page saved on your computer, Clavis goes straight to its browser and opens it, with no door first; on a Mac, an HTML file opens in Clavis when it is your browser.",
@@ -9246,9 +9250,9 @@ UI.settings=function(room){var S=LV.S,body=h("div"),rooms=h("div.seg",{role:"tab
         T("Wisteria's day is a white ground with Wisteria's trim on its cards, keys and tabs. Lapis and Lavender lay their colour on the ground, with their cards in it or in white. White is white throughout. The lettering and the gold stay Clavis's own.",
           "Le jour de Glycine est un fond blanc avec la touche de glycine sur ses cartes, ses touches et ses onglets. Lapis et Lavande posent leur couleur sur le fond, avec leurs cartes dans cette couleur ou en blanc. Blanc est blanc partout. Les lettres et l’or restent ceux de Clavis.",
           "Jou Glisin se yon fon blan ak ti koulè glisin sou kat yo, touch yo ak onglè yo. Lapis ak Lavand mete koulè yo sou fon an, ak kat yo nan koulè sa a oswa an blan. Blan se blan toupatou. Lèt yo ak lò a rete pa Clavis."),"white blanc blan background fond ground wisteria pink rose cards cartes kat"),
-      /* build 174, her words (4 December 2026): "I want you to build the plate option of the search engine page as an alternate option for the
+      /* build 175, her words (4 December 2026): "I want you to build the plate option of the search engine page as an alternate option for the
          app's display"; "I want the option to clear the home page and only have the text box and astrolabe in view without the three cards at
-         the bottom". Home changes in place, with no new drawing of the page (src/home174.js). */
+         the bottom". Home changes in place, with no new drawing of the page (src/home175.js). */
       opt("🧭",T("Home","Accueil","Akèy"),seg("homeLook",[["astro",T("The astrolabe","L’astrolabe","Astwolab la")],["plate",T("The plate","Le tympan","Plak la")]]),
         T("Home's picture: Clavis's astrolabe beside the search, or the welcome door's engraved plate turning behind it. Either moves only while you use Clavis, and rests after 30 seconds untouched (12 on a touch screen).",
           "L’image de l’accueil : l’astrolabe de Clavis à côté de la recherche, ou le tympan gravé de la porte d’accueil qui tourne derrière elle. L’un ou l’autre ne bouge que quand vous utilisez Clavis, et s’arrête après 30 secondes sans contact (12 sur un écran tactile).",
@@ -13683,7 +13687,7 @@ function boostRules(rules){var out=[];for(var i=0;i<rules.length;i++){var r=rule
 function boost(css){try{if(typeof CSSStyleSheet!=="function")return css;var sh=new CSSStyleSheet();if(typeof sh.replaceSync!=="function")return css;sh.replaceSync(String(css));var t=boostRules(sh.cssRules).join("\n");return t||css;}catch(e){return css;}}
 var hideKey="";
 function applyStyles(){var css="";if(!SAFE){Y.styles.forEach(function(s){if(s.on!==false&&s.css)css+="\n/* "+String(s.name||"style").replace(/\*\//g,"")+" */\n"+boost(s.css);});
-    /* build 174: Home's three folders are the bookcase's three bays now (src/home174.js); a folder set aside sets its bay aside */
+    /* build 175: Home's three folders are the bookcase's three bays now (src/home175.js); a folder set aside sets its bay aside */
     Y.hide.cards.forEach(function(c){c=c.replace(/[^a-z]/g,"");css+='\n.catalogue > .icard[data-card="'+c+'"],.bcase .bc-bay[data-card="'+c+'"]{display:none!important}';});}
   var hk=SAFE?"":Y.hide.cards.join(",");if(hk!==hideKey){hideKey=hk;if(LV.emit)LV.emit("homecards");}
   var el=document.getElementById("cv-st-layers");if(!css){if(el)el.remove();return;}if(!el){el=document.createElement("style");el.id="cv-st-layers";}el.textContent=css;document.head.appendChild(el);}
@@ -13701,7 +13705,7 @@ function md(src){var esc=LV.esc||function(s){return String(s).replace(/[&<>"]/g,
 function sections(){var m=$("main"),v=m&&m.querySelector(".view");LV.qsa(".cv-lyr",m||document).forEach(function(e){e.remove();});if(!v||SAFE)return;var path=LV.route().path;
   Y.sections.filter(function(s){return s.on!==false&&s.page===path;}).forEach(function(s){
     var c=h("section.cv-lyr",{"data-lyr":s.id},[s.title?h("h2.cv-lyr-h",{text:s.title}):null,s.kind==="html"?frame(s.body,s.title||T("A section of yours","Une section à vous","Yon seksyon pa w"),"cv-lyr-frame"):h("div.cv-lyr-md",{html:md(s.body)})]);
-    if(s.place==="top"){/* build 174: on the new Home, under the search (section#hero); .drawer was the search card before */var at=path==="home"?(v.querySelector(".drawer")||v.querySelector("#hero")):v.querySelector("h1")||v.querySelector("#crumbs");if(at&&at.parentNode)at.parentNode.insertBefore(c,at.nextSibling);else v.insertBefore(c,v.firstChild);}
+    if(s.place==="top"){/* build 175: on the new Home, under the search (section#hero); .drawer was the search card before */var at=path==="home"?(v.querySelector(".drawer")||v.querySelector("#hero")):v.querySelector("h1")||v.querySelector("#crumbs");if(at&&at.parentNode)at.parentNode.insertBefore(c,at.nextSibling);else v.insertBefore(c,v.firstChild);}
     else v.appendChild(c);});}
 function applyLayers(){try{applyStyles();}catch(e){LV.err&&LV.err(e,"studio styles");}try{sections();}catch(e){LV.err&&LV.err(e,"studio sections");}}
 var RAN=false;
@@ -14500,7 +14504,7 @@ LV.studio={open:open,close:close,go:function(r){open(r);},dock:setDock,check:run
   state:function(){return {open:!!room,room:cur,docked:docked,picking:picking,changes:changes(),words:clone(S.words),look:clone(S.look),side:clone(S.side),log:S.log.length,checked:TS.at,results:clone(TS.res),
     layers:{pages:Y.pages.length,sections:Y.sections.length,scripts:Y.scripts.length,styles:Y.styles.length,hidden:Y.hide.cards.slice()},safe:SAFE?SAFEWHY:""};},
   bringIn:bringIn,report:report,allowed:allowed,side:side,barKey:barKey,pageName:pageName,safe:function(){return SAFE;},safeStart:safeStart,
-  /* build 174: the folders set aside, for Home's bookcase (src/home174.js) */
+  /* build 175: the folders set aside, for Home's bookcase (src/home175.js) */
   hidden:function(){return SAFE?[]:Y.hide.cards.slice();}};
 })();
 
@@ -15156,7 +15160,7 @@ X.copy=function(id){var t=id?byId(id):cur();if(!t||!t.url)return;call("write_cli
 /* build 160, her words (29 November 2026): "give Clavis' web browser its own Home page instead of using the "New tab" page. I want both the web
    browser Home page and the "New tab" page. When I click to open the web browser, it should open to its own Home page the same way when I click to
    open the search engine it opens to the search engine's Home page". One Home tab: shown again if it is open, else opened (src/browser.js draws it) */
-/* build 174: with no tabs (the iPhone, the iPad, the Fire tablet, the web) the same Home is drawn over the page (src/browser.js X.homeHere) */
+/* build 175: with no tabs (the iPhone, the iPad, the Fire tablet, the web) the same Home is drawn over the page (src/browser.js X.homeHere) */
 X.home=function(){if(!ready){if(X.homeHere){X.homeHere();return;}LV.set("mode","browse");if(UI.bar)UI.bar();LV.go("home");return;}
   var h0=list.filter(function(t){return t.internal==="home";})[0];if(h0){X.show(h0.id);return;}
   var t=upsert({id:nextNew--,internal:"home",title:W("homeTitle")});active=t.id;closeMenu();hideOffer(true);render();call("tabs_show",0);};
@@ -15491,7 +15495,7 @@ function siteLabel(titles,host){titles=(titles||[]).map(function(t){return Strin
   if(titles.length>1&&n>=2)return best;
   if(titles.length===1){var parts=titles[0].split(SEP);if(parts.length>1){var last=parts[parts.length-1].trim();if(last.length>=2&&last.length<=24)return last;}}
   return nameOf(host);}
-/* build 174: a site's tile or a row of the History opens its page here: in the tab in use when it is one of the browser's own pages (the
+/* build 175: a site's tile or a row of the History opens its page here: in the tab in use when it is one of the browser's own pages (the
    New tab, the Home), else in a new tab beside it; where the app has no tabs, as every link in Clavis opens. (It was called and never written,
    so a tile or a row opened nothing.) */
 function openHere(u){u=LV.safeUrl(u);if(!u)return;
@@ -15642,7 +15646,7 @@ function drawHome(wrap,y,box,here){box=box||view;
     (all||[]).slice().sort(function(a,b){return (b.at||0)-(a.at||0);}).forEach(function(e){if(n>=4||e.kind!=="page"||!e.url||seen[e.url])return;seen[e.url]=1;n++;ps.appendChild(row(e));});
     if(!n&&!left.length)ps.appendChild(h("p.nt-none",{text:T("The pages you open will wait here, the latest first.","Les pages que vous ouvrez attendront ici, les plus récentes d’abord.","Paj ou louvri yo ap tann isit la, dènye yo an premye.")}));
     box.scrollTop=y;});}
-/* build 174, her words (4 December 2026): "I want clicking on the "Browse" button on the search engine page to open up the web browser home page
+/* build 175, her words (4 December 2026): "I want clicking on the "Browse" button on the search engine page to open up the web browser home page
    instead of just changing the text of the search box". Where the app has tabs, Browse opens the browser's Home tab (src/tabs.js X.home).
    Where it has none (the iPhone, the iPad, the Fire tablet, the web), the same Home is drawn over the page: a slim strip with the search's
    own tab to go back, the address (an address opens the page; words search the whole web), and the hall the tab shows. Escape, the search's
@@ -15707,8 +15711,8 @@ X.clearSheet=function(){var inApp=X.able(),range="hour";
           function(){s.close();LV.toast(T("Not everything could be cleared.","Tout n’a pas pu être effacé.","Pa t ka efase tout bagay."));});},"small gold",{id:"cb-go"})]});};
 })();
 
-/* ---- shelf174.js ---- */
-/* CLAVIS · THE BOOKCASE ON HOME (build 174)
+/* ---- shelf175.js ---- */
+/* CLAVIS · THE BOOKCASE ON HOME (build 175)
    Her words (3 and 4 December 2026): "I really like that shelf idea. I want to run with it and redesign the cards as a live 3D bookshelf
    exactly like the one from Carpe Diem's Library page ... using that as reference but repurposed to better with Clavis and its colour
    palette and visuals"; "I want the books on the shelf too look more real and be more defined and have more depth"; "the bookshelf is too
@@ -15719,7 +15723,7 @@ X.clearSheet=function(){var inApp=X.able(),range="hour";
    spineWidth, the volume's card), set at four-fifths of their size. The leathers are Clavis's colours, with no red and no green; the gilt
    marks are Clavis's own; pale bindings carry their titles in bronze by day, as gold reads on vellum. Two faults of Carpe Diem's own
    Library are mended here only: a plain cover's title no longer shrinks at every fitting (coverNeed), and a cover is never squeezed on a
-   phone (its shelf scrolls). The case moves only through Home's one scene loop (src/home174.js): at most 30 frames a second, and still
+   phone (its shelf scrolls). The case moves only through Home's one scene loop (src/home175.js): at most 30 frames a second, and still
    when untouched. */
 (function(){
 "use strict";
@@ -15996,8 +16000,8 @@ LV.shelf=(()=>{
 })();
 })();
 
-/* ---- home174.js ---- */
-/* CLAVIS · HOME (build 174): the astrolabe beside the search, or the door's engraved plate behind it, and under it the bookcase.
+/* ---- home175.js ---- */
+/* CLAVIS · HOME (build 175): the astrolabe beside the search, or the door's engraved plate behind it, and under it the bookcase.
    Her words (3 and 4 December 2026): "I choose this design, please build it into the app"; "I want you to build the plate option of the
    search engine page as an alternate option for the app's display, please build it into the app and also make sure that the new 3D designs do
    not overheat my devices"; "I want the option to clear the home page and only have the text box and astrolabe in view without the three
@@ -16006,7 +16010,7 @@ LV.shelf=(()=>{
    - The astrolabe is Clavis's own, painted by its own code (src/astro3d.js), its parts standing in layers as src/seal_options.js stacks
      them; each kind of search turns its rule to its own place, the letters typed turn the rete, and a press plays the seal's spin and glint.
    - The plate (Display, Look: Home) is the welcome door's engraving in three layers at their depths, the rete turning over the plate.
-   - The bookcase (src/shelf174.js) holds what the three cards held: Pick up where you left off, On your desk, Kept on this device.
+   - The bookcase (src/shelf175.js) holds what the three cards held: Pick up where you left off, On your desk, Kept on this device.
    - Clear the page lays the bookcase away, so only the search and the astrolabe (or the plate) stand on Home; the same key, or Display,
      brings it back, and Clavis remembers which.
    - Browse opens the web browser's own Home: its tab where the app has tabs, and where it has none (the tablet, the iPhone, the web) the
@@ -16198,7 +16202,7 @@ UI.home=function(m){
   /* Home's search is Everyday or Scholarly; Browse is the browser itself */
   if(LV.S.mode!=="everyday"&&LV.S.mode!=="scholarly"){LV.S.mode="everyday";LV.save();}
   let mode=LV.S.mode;const look=LV.S.homeLook==="plate"?"plate":"astro";
-  const v=h("div.view.home.h174",{"data-look":look});if(LV.S.homeClear)v.setAttribute("data-cards","clear");m.appendChild(v);
+  const v=h("div.view.home.h175",{"data-look":look});if(LV.S.homeClear)v.setAttribute("data-cards","clear");m.appendChild(v);
   HTML.classList.add("cv-home");
   /* the hero: the plate behind the search, or the astrolabe beside it */
   const tiltP=h("div.p-tilt"),plateEl=h("div.plate3d",{"aria-hidden":"true"},[tiltP]);
