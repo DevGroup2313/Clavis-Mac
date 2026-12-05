@@ -1297,13 +1297,21 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
     .zip with a passwords file and a cards file, where each thing goes, every record sealed, nothing sent, History › Brought in, Look
     through and Find, Night, a phone, Forget, a javascript: link never drawn as a link, Clavis locking in the middle)
   node tests/u_bringin185.js (the reader alone, in Node, on invented files that tests/bringin185_files.py makes; not a page test)
+  node tests/t_guard186.js http://127.0.0.1:8151/clavis.html (the page's guards: the map in its sandbox, its try to move the window
+    refused; a file dropped where Clavis takes nothing refused, while text fields, a note, the Library and the Desk's apps take theirs;
+    the keeper never asked for at the desktop apps' own address, asked for at once by the website's index.html and set up there, and
+    never by another copy. It stands up its own copies of the website, one at 127.0.0.1:42071: nothing else may hold that address then)
+  node tests/t_caret186.js http://127.0.0.1:8151/clavis.html (the caret stays in the box being written in: the sealed backup's form
+    and the sign-in's Protect form, a later box written in at once from inside the page, before their 40 ms caret is due)
+  TMPDIR=<a folder of your own> python3 -I tests/u_address186.py (the desktop app's own address and the bridge's guard, in Python, on
+    the app filled from app.json, with a stub webview package the test writes itself: pywebview is never imported; not a page test)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
   Every test that opens Clavis agrees to the terms first through tests/mock.js (install, or agreed(ctx) alone), as one who agreed
   before; t_terms178 alone meets the sheet, with install(ctx, { terms: false }).
 - python3 -I tools/make_notices.py -> THIRD_PARTY_NOTICES.txt; node tools/terms_txt.js -> TERMS.txt and PRIVACY.txt (the words
   of src/terms.js, in English). tools/make_apps.py runs both and puts LICENCE.txt, TERMS.txt, PRIVACY.txt and
   THIRD_PARTY_NOTICES.txt in every app; it stops if LICENCE.txt differs from Ingenium's source/licence/LICENCE_clavis.txt.
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 185.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 186.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
@@ -2107,3 +2115,93 @@ THE FAMILY'S CONVENTIONS (keep them)
   NEXT: the security review and hardening (a content security policy, every innerHTML, the desktop apps' local server, the sign-in's
   encryption, backups, the service worker); notes so far are in the scratchpad only. The live time opening Sky in Ingenium and
   Phaistos stays with the other session.
+- Build 186 (5 December): the security review, its first part. The desktop apps hold their own address, the bridge answers only
+  Clavis's own page, and the page refuses what could take its window away. The website's offline keep works again.
+  HER WORDS (29 November): "I want Clavis, Ingenium, Phaistos, Carpe Diem, Inkwell and all of my other apps to be unhackable and be
+  virtually bulletproof or as close as I can possibly get as far as its protection, safety and security systems and protections are
+  concerned, this is very important for all of my apps. Privacy, security and accuracy are core values of all my apps and projects."
+  WHAT THE REVIEW FOUND in the desktop apps (platforms/desktop/app.py, on pywebview 6.2.1, whose code was read and never run here).
+  Three weaknesses; none is known to have been used.
+  1. The address. Before 186 the app opened its window at http://127.0.0.1:42071 even when another program already held that address
+     (it logged the holder and opened anyway). That program's page would then have run in Clavis's window, with the bridge to her files.
+  2. The bridge's names. pywebview follows a dotted name through any attribute, so a page could reach past the app's calls (for
+     example "_window.evaluate_js", or a function's "__globals__").
+  3. Who may call. WebKit lets every frame in a window send to the bridge, and any page shown in the window could call it.
+  WHAT 186 DOES IN THE DESKTOP APPS (app.py; the same file makes the Mac and the Windows app).
+  - own_the_address: before any window exists, the app takes 127.0.0.1:42071 itself and serves its own page from memory. Windows: the
+    address held alone (SO_EXCLUSIVEADDRUSE), or "plain" only while the address still settles after an earlier copy and nothing answers
+    there. Mac: SO_REUSEADDR, never SO_REUSEPORT. When it cannot be taken within 10 s, the log names who holds it ("could not be taken
+    (...); held by ...; no window was opened"), she is told, and no window opens. pywebview starts no server of its own (no http_port).
+  - The page server answers GET and HEAD for "/" and /clavis.html, to Host 127.0.0.1:42071 or localhost:42071 only: 421 for another
+    Host, 404 for any other path (sw.js, the app's .py, ../), 501 for other methods; Range works. Its answers say no-store, nosniff,
+    X-Frame-Options SAMEORIGIN, frame-ancestors 'self' and Cross-Origin-Resource-Policy same-origin. An idle connection is closed after
+    30 s. Connections it ends, error replies and every connection at exit (release_the_address) close with a reset, so the address is
+    never left waiting (no TIME_WAIT) for the next opening.
+  - guard_the_bridge: the bridge answers only the app's own 26 calls, by their exact names (no dots, no private names), only from the
+    page itself (not a frame inside it), and only while that page is at the app's own address. The guard sits in pywebview's dispatcher
+    and in the platform's own (cocoa, edgechromium); the log says where ("bridge: in place in ..."). Refusals are logged without any
+    path or query ("bridge: refused 'name' from site (why)"), the first 40 and then one in a hundred.
+  - watch_the_page: if a window ever leaves the app's page, it is brought back ("page: a window left the app's page (for site); it is
+    brought back"). A new window starts at the same address with ?cvwin=N.
+  - The tabs: tab_url_ok also refuses the app's port at the other spellings of the loopback address (127.1, 2130706433, 0x7f.1,
+    0.0.0.0, [::1], "localhost." and LOCALHOST were tried).
+  WHAT 186 DOES IN THE PAGE.
+  - The map (Places) is OpenStreetMap's page in a sandbox: its own scripts at its own address and new windows only, never a move of
+    Clavis's window. The test's stand-in map tries to move the window as it loads and is refused (SecurityError).
+  - A file or a link dropped where Clavis takes nothing is refused (LV.guardDrops, on the page and in the Desk's apps), so a web view
+    never opens it in the app's place. Text fields, a note's body, Bring in, the Library's place for files and any place that takes a
+    drop take theirs as before: they say first that they take it, and the guard steps back.
+  - tools/build.py writes app.json's port into the page (LV.PORT), so the page knows the desktop apps' address before their bridge is
+    ready: LV.atAppAddress(), and LV.websiteCopy() for the website's index.html.
+  - THE KEEPER (sw.js), found during the review: since the app's scripts began to wait for the lock, the keeper waited for a "load" that
+    had already passed, so the website's offline keep was never set up (measured on build 185's page as well). It is now asked for at
+    once, and by the website's copy alone. The desktop, tablet and phone apps never ask for it (the tablet's page at
+    appassets.androidplatform.net/assets/clavis.html would only have sent a request out for nothing); the desktop server answers 404 for
+    sw.js. The Studio's check of the keep says so: "In the desktop app: not needed", or "Not used by this copy".
+  - At the desktop address the head no longer links the website's manifest and home-screen icon.
+  - BRING IN, the 185 mends: src/bringin_read.js's header now says what it does (the passwords file is read to no more than its first
+    kilobyte, and only its first line is looked at); what the caps drop is counted (R.empty's left.over, cap() in finish(), for
+    bookmarks, read later, visits newest first and searches) and named in the Left aside list ("entries past the most Clavis
+    takes in at once"). tests/u_bringin185.js section 15b proves both caps (CAP.bookmarks 2, CAP.visits 1, the newest kept).
+  - What's new opens with build 186, in English, French and Kreyòl (Bring in is "Pote soti nan yon lòt navigatè").
+  - THE CARET, found by the suite: the sealed backup's form (src/status.js) and each of the sign-in's views (src/lock.js) put the
+    caret in their first box 40 ms after they open. A box written in sooner (a password manager can fill a later box first, faster
+    than that) lost the caret to the first box, and what came next went there. In tests/t_custodia183.js the second backup phrase went
+    into the first box ("The two phrases differ"; one run in two or three, measured with a probe that logged each focus and input).
+    In the sign-in's Protect form, part of the password went into the user name box, which is plain text. Now the caret is moved only
+    when no box of the form is being written in already. tests/t_caret186.js writes a later box at once from inside the page: it
+    fails 2 of 6 on the page before the fix and passes 6 of 6 after; t_custodia183 then passed four runs in a row.
+  PROOF ON GITHUB'S MACHINES (platforms/workflows). mac.yml, the older-copy step, case 3: another program holds the address; the app
+  must end within 40 s with no window, the other program still running, and the log naming the holder. windows.yml, a new step
+  ("Open again at once, and another program at the app's address"): the app opened twice in a row (both hold the address, the second
+  "held alone"), then another program at the address (the app ends, no window, the same log line). tabs_test's build186_checks, in
+  the real web view: the held address and its mode, the guard in the platform's dispatcher, the page server's answers, six names that
+  reach past the app's calls refused with nothing changed, a frame refused (Mac), another page refused and the window brought back.
+  TESTS HERE. tests/u_address186.py 84 of 84 (the server, the address, the resets read from /proc/net/tcp, a squatter, the guard on stub
+  Mac and Windows dispatchers, the loopback spellings); tests/t_guard186.js 20 of 20; tests/t_caret186.js 6 of 6; tests/u_bringin185.js
+  53 of 53.
+  THE SUITE ON 186: the first run, on the page before the caret was mended (d55f2499…), passed every file but t_custodia183, whose
+  backup timed out (1,683 numbered checks passed, and t_lang's checks all passed); its cause was found and mended (THE CARET, above).
+  The second run, on the page as committed (f665d350…), passed every file: 46 files, 1,753 numbered checks, and t_lang's checks all
+  passed; the page served at the end was the page tested.
+  PICTURES (from the real page, sent in the chat): 1 What's new, build 186 first; 2 the Studio's offline keep row at the desktop
+  address ("Not here · In the desktop app: not needed"); 3 the same row on the website's copy ("Fine · 9 files kept").
+  BUILD 185'S GITHUB BUILDS: Mac (9e7764f), Windows (16634f3), iPhone and iPad, and the Fire tablet (3548185) all passed.
+  STILL OPEN, NEXT (build 187, drafted in the session's scratch folder, not yet in the sources): the window opens on a blank page of
+  the app's own; any keeper at the app's own address (one left by a program that held the address before 186 could still answer from
+  the web view's store) is cleared natively, with the copies it stored, and only then is the app's page opened; build 186's page
+  watcher waits meanwhile. Mac: WKWebsiteDataStore, service-worker registrations and the fetch cache, the 127.0.0.1 and localhost
+  records only. Windows: the DevTools method Storage.clearDataForOrigin, "service_workers,cache_storage", for those two origins only.
+  Proof on GitHub: a keeper planted at the address with marks for the library; the app without the clearing shows the planted page;
+  the app as it is shows its own page, nothing kept there, the marks kept. Whether macOS's web view keeps keepers at all for this app
+  is not known; the planting step reports it. THE PAGE'S HTML, read whole (127 places it writes HTML, and every address it draws): the
+  two cleaners (web.js's W.clean, edit.js's clean) are sound, and most places write fixed drawings or escaped text; two weaknesses, none
+  known to have been used: h() draws any address it is given (a record brought back from a backup could carry javascript:, and UI.link
+  trusts its caller), and a kept article is drawn as it was kept (ui2.js), trusting it was cleaned. Drafted for 187: LV.okRef in h()
+  (only the web's addresses, the page's own, mailto:, tel:, blob:, about:blank, and data:image as a picture's source), a kept article
+  cleaned again as it is drawn, and the cleaner made to leave its own work as it is (tests/t_refs187.js). The sign-in's own AES-GCM
+  checked against OpenSSL (tests/u_gcm187.js, run on 186's src/lock.js): 594 seals the very bytes OpenSSL makes, every one opened by
+  OpenSSL, 2,283 seals with one bit changed all refused. Then a baseline content security policy (measured first), the backups.
+  THE FAMILY: the same address and bridge pattern is likely in the family's other desktop apps made from the same templates (Ingenium,
+  Phaistos, Carpe Diem, The Forge, Inkwell). Not yet checked in their code. Her words ask the same protection for all of them.
+  The chosen key of a segmented choice by Day still waits on her word (the day's tint everywhere, as in Settings and Look through).

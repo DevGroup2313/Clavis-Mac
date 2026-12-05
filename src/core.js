@@ -4,7 +4,7 @@
    browser's own Back key always goes back one step. Nothing here sends anything anywhere by itself. */
 (function(){
 "use strict";
-var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"100",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
+var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"100",PORT:"0",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
 LV.SEAL_DAY=(window.LV_SEALS||{}).day||"";LV.SEAL_NIGHT=(window.LV_SEALS||{}).night||"";
 /* build 128: an edition (the Public sample, the Committee demo: tools/editions.py) names itself here; the full Clavis has none. Its
    pictures' keep has a name of its own, as its store has (src/edition.js) */
@@ -100,6 +100,20 @@ LV.copy=function(text){var done=function(){LV.toast(T("Copied.","Copié."));};
    (window.pywebview.api.save_file), the iPhone's and iPad's share sheet and the tablet's Save as (window.CarpeNative,
    the family's bridge name); in a browser, by a download */
 LV.shell=function(){try{if(window.pywebview&&window.pywebview.api&&window.pywebview.api.save_file)return "desktop";if(window.CarpeNative&&window.CarpeNative.saveFile)return "mobile";}catch(e){}return "";};
+/* build 186: the desktop apps' own address (127.0.0.1 and the port in app.json, which tools/build.py writes into PORT). The page knows it is
+   there before the app's bridge is ready, which LV.shell() needs. Only the desktop app serves Clavis there: it holds that address alone */
+LV.atAppAddress=function(){return location.protocol==="http:"&&location.hostname==="127.0.0.1"&&location.port===LV.PORT&&LV.PORT!=="0";};
+/* build 186: the website's copy of Clavis, whose page is index.html (or its folder): the only copy the keeper (sw.js) is made for, as it
+   holds index.html and the website's own files. The desktop, tablet and phone apps carry their page inside them and never ask for it */
+LV.websiteCopy=function(){return /^https?:$/.test(location.protocol)&&/(^|\/)(index\.html)?$/.test(location.pathname)&&!LV.atAppAddress();};
+/* build 186, the security review: a file or a link dropped where Clavis takes nothing is refused, so the window never leaves Clavis's page
+   for it (a web view otherwise opens what is dropped in the app's place). Bring in, a sticky note and the text fields take theirs as before:
+   they say first that they take it, and the refusal comes after them. The Desk's apps get the same guard in their own pages */
+LV.guardDrops=function(doc){if(!doc||doc.__cvDrops)return;doc.__cvDrops=1;
+  function free(e){if(e.defaultPrevented)return false;var t=e.target;if(t&&t.nodeType!==1)t=t.parentElement;
+    return !(t&&t.closest&&(t.closest("input,textarea,select")||t.isContentEditable));}
+  doc.addEventListener("dragover",function(e){if(!free(e))return;e.preventDefault();try{e.dataTransfer.dropEffect="none";}catch(x){}});
+  doc.addEventListener("drop",function(e){if(free(e))e.preventDefault();});};
 function b64utf8(text){var bytes=new TextEncoder().encode(String(text)),bin="";for(var i=0;i<bytes.length;i+=32768)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));return btoa(bin);}
 /* build 139, her words (28 November 2026): "I want Clavis to have its own browser, please build one for the app. I don't like being
    redirected to safari to view the results of my searches." Inside the apps a page opens in Clavis's own browser: on the Mac and

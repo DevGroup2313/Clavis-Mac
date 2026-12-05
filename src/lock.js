@@ -205,7 +205,11 @@ function door(){if(!DOOR){DOOR=D.createElement("div");DOOR.id="cvLockDoor";DOOR.
       b.setAttribute("aria-label",show?T("Hide the password","Masquer le mot de passe","Kache modpas la"):T("Show the password","Afficher le mot de passe","Montre modpas la"));
       b.setAttribute("title",b.getAttribute("aria-label"));b.innerHTML=show?EYE_OFF:EYE;try{i.focus();var n=i.value.length;i.setSelectionRange(n,n);}catch(_){}});}
   DOOR.hidden=false;return CARD;}
-function view(html){var c=door();c.innerHTML=html;c.scrollTop=0;setTimeout(function(){var ins=[].slice.call(c.querySelectorAll("input:not([type=hidden])")),f=null;
+/* build 186: the caret goes to the first empty box only when no box of the view is being written in already (a password manager can
+   fill a later box first, in less than the 40 ms, and its text would have gone into the first one) */
+function view(html){var c=door();c.innerHTML=html;c.scrollTop=0;setTimeout(function(){var a=document.activeElement;
+  if(a&&c.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
+  var ins=[].slice.call(c.querySelectorAll("input:not([type=hidden])")),f=null;
   for(var i=0;i<ins.length;i++)if(!ins[i].value){f=ins[i];break;}f=f||ins[0]||c.querySelector("button");try{if(f)f.focus();}catch(e){}},40);return c;}
 function closeDoor(){if(DOOR){DOOR.hidden=true;CARD.innerHTML="";}}
 /* a refusal, above the fields (Ingenium's err) */

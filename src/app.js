@@ -29,7 +29,12 @@ window.addEventListener("online",net);window.addEventListener("offline",net);
 document.addEventListener("keydown",function(e){var t=e.target,typing=t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable);
   if(e.key==="/"&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){var q=document.getElementById("q");if(q){e.preventDefault();q.focus();q.select();}}
   if(e.key==="Escape"){var n=document.getElementById("nudge");if(n)n.remove();}});
-/* the keeper: the app itself, and the files it reads later, kept for opening with no connection */
-if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)&&!/[?&]nosw\b/.test(location.search))
-  window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
+/* build 186: nothing dropped where Clavis takes nothing can take the window away from its page */
+LV.guardDrops(document);
+/* the keeper: the app itself, and the files it reads later, kept for opening with no connection. Build 186: asked for by the website's copy
+   alone, the one it is made for (never at the desktop apps' own address, where the app serves its page itself and answers nothing else).
+   The app's scripts start after the page has loaded (they wait for the lock), so the keeper is asked for at once when the load has passed.
+   Before, it waited for a load that had already happened, and the website's offline keep was never set up */
+if("serviceWorker" in navigator&&LV.websiteCopy()&&!/[?&]nosw\b/.test(location.search)){var keep=function(){navigator.serviceWorker.register("sw.js").catch(function(){});};
+  if(document.readyState==="complete")keep();else window.addEventListener("load",keep,{once:true});}
 })();

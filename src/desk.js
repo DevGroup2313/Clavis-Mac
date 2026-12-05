@@ -67,7 +67,9 @@ function frameFor(which,o){return kit().then(function(K){return LV.res("apps/"+w
   ifr.addEventListener("load",function(){themeTo(ifr);
     /* build 184: autocorrect in Tabula's pages, the Slides' boxes and Scriba's transcripts (their frames share this page's origin; a box
        an app marks not to be checked, as Tabula's when its spelling is off, is left alone) */
-    if(LV.ac&&/^(tabula|slides|scriba)$/.test(which))try{LV.ac.attach(ifr.contentDocument);}catch(e){}});
+    if(LV.ac&&/^(tabula|slides|scriba)$/.test(which))try{LV.ac.attach(ifr.contentDocument);}catch(e){}
+    /* build 186: a file dropped on an app where it takes nothing is refused there too, as on Clavis's own page */
+    try{LV.guardDrops(ifr.contentDocument);}catch(e){}});
   ifr.srcdoc=prep(which,html,K,o);return ifr;});});}
 /* what an app holds is written to its own store before its frame goes (Tabula's autosave, as Ingenium's capture asks it to) */
 function flush(ifr){try{var w=ifr&&ifr.contentWindow;if(w&&typeof w.__tabulaFlush==="function")w.__tabulaFlush();}catch(e){}}

@@ -338,7 +338,10 @@ function openForm(kind,hd){var err=h("p.cs-err",{id:"cs-bk-err",role:"alert"});
       LV.custodia.phraseFor(hd).then(function(t){if(t==null)return;f[1].value=t;go2.click();});},"small",{id:"cs-bk-custodia"}):null;
     form=h("div.cs-form",{id:"cs-bk-form","data-kind":"open"},[h("h4.cs-fh",{text:T("A sealed backup","Une sauvegarde scellée","Yon sovgad sele")}),
       dl([[T("Made","Faite","Fèt"),UI.when(hd.made)+(hd.build?" · "+T("build ","version ","vèsyon ")+hd.build:"")],[T("Sealed with","Scellée avec","Sele ak"),"AES-256-GCM · PBKDF2-SHA-256 ("+(+hd.kdf.iterations||0).toLocaleString(LV.loc())+")"]])].concat(f,[err,keys([go2,cu,UI.key(T("Cancel","Annuler","Anile"),function(){form=null;paint();},"small ghost",{id:"cs-bk-cancel"})])]));}
-  CUR="keep";tiles();paint();setTimeout(function(){var i=form&&form.querySelector("input");if(i)try{i.focus({preventScroll:true});}catch(e){}},40);}
+  /* build 186: the caret goes to the first box only when no box of the form is being written in already. A password manager fills
+     both boxes in less than the 40 ms, and the caret taken back to the first one put the second phrase in it */
+  CUR="keep";tiles();paint();setTimeout(function(){var i=form&&form.querySelector("input"),a=document.activeElement;
+    if(i&&!(a&&form.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))try{i.focus({preventScroll:true});}catch(e){}},40);}
 function pick(){var fi=h("input",{type:"file",accept:".clavis,.json,application/json",style:{display:"none"}});document.body.appendChild(fi);
   fi.addEventListener("change",function(){var f=fi.files&&fi.files[0];fi.remove();if(!f)return;f.text().then(function(t){var hd=readHeader(t);
     if(!hd){LV.toast(T("This file is not a sealed backup of Clavis.","Ce fichier n’est pas une sauvegarde scellée de Clavis.","Fichye sa a pa yon sovgad sele Clavis."));return;}openForm("open",hd);});});fi.click();}

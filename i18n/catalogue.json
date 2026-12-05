@@ -4177,6 +4177,15 @@
 "ht": "Clavis anfòm depi yon telefòn 360 piksèl rive sou pi gwo ekran an."
 },
 {
+"en": "Clavis guards your library more closely. On a Mac and on Windows, Clavis takes its own address on your computer before its window opens, and serves its page itself. If another program holds that address, no window opens, and Clavis tells you. Only Clavis’s own page can ask the app for anything, and only through Clavis’s own calls. The map can no longer move Clavis’s window, and a file dropped where Clavis takes nothing is refused. On the website, Clavis now keeps itself for opening with no connection, as it was meant to. Bring in from another browser now names what goes past the most it takes in at once.",
+"fr": "Clavis protège votre bibliothèque de plus près. Sur Mac et sur Windows, Clavis prend sa propre adresse sur votre ordinateur avant d’ouvrir sa fenêtre, et sert lui-même sa page. Si un autre programme tient cette adresse, aucune fenêtre ne s’ouvre, et Clavis vous le dit. Seule la page de Clavis peut demander quelque chose à l’app, et seulement par les appels propres à Clavis. La carte ne peut plus déplacer la fenêtre de Clavis, et un fichier déposé là où Clavis ne prend rien est refusé. Sur le site, Clavis se garde désormais pour s’ouvrir sans connexion, comme prévu. Importer depuis un autre navigateur nomme désormais ce qui dépasse ce que Clavis prend en une fois.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Clavis pwoteje bibliyotèk ou pi byen. Sou Mac ak sou Windows, Clavis pran pwòp adrès li sou òdinatè ou anvan fenèt li louvri, epi li bay paj li li menm. Si yon lòt pwogram kenbe adrès sa a, okenn fenèt pa louvri, epi Clavis di ou sa. Se sèlman paj Clavis la ki ka mande aplikasyon an yon bagay, e sèlman pa pwòp apèl Clavis yo. Kat la pa ka deplase fenèt Clavis ankò, epi yon fichye ou lage kote Clavis pa pran anyen refize. Sou sitwèb la, kounye a Clavis kenbe tèt li pou l louvri san koneksyon, jan sa te dwe ye. Pote soti nan yon lòt navigatè di kounye a sa ki depase limit Clavis pran an yon sèl fwa."
+},
+{
 "en": "Clavis is a search engine for study: the open web and the scholarly record when you are online, and everything you have kept when you are not. Every result says where it came from and what kind of source it is.",
 "fr": "Clavis est un moteur de recherche pour l’étude : le web ouvert et les travaux savants quand vous êtes en ligne, et tout ce que vous avez gardé quand vous ne l’êtes pas. Chaque résultat dit d’où il vient et de quel type de source il s’agit.",
 "where": [
@@ -8525,6 +8534,15 @@
 "ht": "Nan aplikasyon Clavis sou yon Mac, yon òdinatè Windows oswa yon tablèt Fire, Clavis ka navigatè ou: chak lyen louvri isit la."
 },
 {
+"en": "In the desktop app: not needed",
+"fr": "Dans l’app de bureau : inutile",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Nan aplikasyon biwo a: pa nesesè"
+},
+{
 "en": "in the heat",
 "fr": "dans la chaleur",
 "where": [
@@ -11300,6 +11318,15 @@
 ],
 "kind": "line",
 "ht": "Pa di isit la"
+},
+{
+"en": "Not used by this copy",
+"fr": "Non utilisée par cette copie",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Kopi sa a pa sèvi avè l"
 },
 {
 "en": "Note",
@@ -17212,6 +17239,15 @@
 "ht": "Pwofondè bouton yo"
 },
 {
+"en": "The desktop app serves Clavis’s page itself, from this computer only. No offline keep is needed here: the page opens with no connection all the same.",
+"fr": "L’app de bureau sert elle-même la page de Clavis, depuis cet ordinateur seulement. Aucune réserve hors ligne n’est utile ici : la page s’ouvre sans connexion tout de même.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Aplikasyon biwo a bay paj Clavis la li menm, sou òdinatè sa a sèlman. Pa bezwen rezèv san entènèt isit la: paj la louvri san koneksyon kanmenm."
+},
+{
 "en": "The Desk’s apps",
 "fr": "Les apps du Bureau",
 "where": [
@@ -17864,6 +17900,15 @@
 ],
 "kind": "line",
 "ht": "Rezèv san entènèt la"
+},
+{
+"en": "The offline keep is set up only by the website’s copy of Clavis. This copy does not use it.",
+"fr": "La réserve hors ligne n’est mise en place que par la copie web de Clavis. Cette copie ne s’en sert pas.",
+"where": [
+"studio.js"
+],
+"kind": "line",
+"ht": "Se sèlman kopi sitwèb Clavis la ki mete rezèv san entènèt la an plas. Kopi sa a pa sèvi avè l."
 },
 {
 "en": "The one thing",

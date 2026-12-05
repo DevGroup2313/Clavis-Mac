@@ -134,6 +134,7 @@ jobs:
           rm -f "$LOG"
 
       - name: An older copy still holding the app's address gives way
+        # Build 186 adds a third case below: another program holds the address and build 137's question is not asked.
         # Build 137. Her words (28 November 2026): "I keep on downloading Clavis version 111 but it still shows Build 108 in the
         # About panel and the old logo keeps on showing up on the app no matter what". An older copy left running kept the app's
         # address (127.0.0.1:@@PORT@@), and the new copy's window showed the old copy's page. Here an older copy (this very app,
@@ -180,6 +181,25 @@ jobs:
           cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null | grep -E "address:" || true
           cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null | grep -q "which is not @@NAME@@; nothing was ended" || { echo "THE APP DID NOT SAY ANOTHER PROGRAM HELD ITS ADDRESS"; cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null; exit 1; }
           echo "another program holding the address was left alone, and the app said so"
+          if grep -q "Traceback" "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null; then cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null; echo "a fault was recorded"; exit 1; fi
+          # 3. build 186: the same program holds the address, and the app is opened as the build's other tests open it (no TEST_STALE,
+          # so build 137's question is not asked). The app takes its address itself before its window exists; here it cannot, so it
+          # opens no window, leaves the other program alone, says so, and ends.
+          sleep 1
+          python3 -m http.server @@PORT@@ --bind 127.0.0.1 --directory "$OLD/page" > /dev/null 2>&1 &
+          SPID=$!
+          for i in $(seq 1 40); do curl -s -o /dev/null --max-time 2 "http://127.0.0.1:@@PORT@@/@@FILE@@.html" && break; sleep 0.25; done
+          rm -f "$LOG" "$HOME/@@FILE@@_crash.log"
+          @@NAME_UPPER@@_TEST_CLOSE=25 "$APP" > "$RUNNER_TEMP/foreign3.txt" 2>&1 &
+          PID=$!; T=0
+          while [ $T -lt 40 ] && kill -0 $PID 2>/dev/null; do sleep 1; T=$((T+1)); done
+          if kill -0 $PID 2>/dev/null; then kill -9 $PID; echo "THE APP DID NOT END"; cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null; kill -9 $SPID; exit 1; fi
+          kill -0 $SPID 2>/dev/null || { echo "ANOTHER PROGRAM WAS ENDED"; exit 1; }
+          kill -9 $SPID
+          cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null | grep -E "address:|window opened" || true
+          if cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null | grep -q "start: window opened"; then echo "THE APP OPENED A WINDOW OVER ANOTHER PROGRAM'S ADDRESS"; exit 1; fi
+          cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null | grep -q "could not be taken .*no window was opened" || { echo "THE APP DID NOT SAY IT COULD NOT TAKE ITS ADDRESS"; cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null; exit 1; }
+          echo "build 186: another program held the address; the app opened no window, left it alone and said so ($T seconds)"
           if grep -q "Traceback" "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null; then cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null; echo "a fault was recorded"; exit 1; fi
           rm -rf "$LOG" "$OLD"
 

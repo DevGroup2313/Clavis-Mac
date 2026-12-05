@@ -571,7 +571,10 @@ UI.imageStrip=function(q,g){var b=h("div.block",null,[h("div.bh",null,[h("h2",{t
   LV.search.imagesFor(q).then(function(items){if(UI.stale(g)||!items.length)return;items.forEach(function(x){s.appendChild(UI.imageTile(x));});b.hidden=false;});return b;};
 /* build 146: Places kept small (her words: "while keeping the size of the places page small"): a shorter map, each place one short line of
    where it is (town, region, country), the first named the best match, and the sources that found it */
-UI.places=function(list,items){var map=h("iframe",{title:T("Map","Carte"),style:{width:"100%",height:"260px",border:"0","border-radius":"var(--r-lg)","box-shadow":"var(--card)",background:"var(--bg-2)"},loading:"lazy",referrerpolicy:"no-referrer"});
+/* build 186, the security review: the map is OpenStreetMap's own page in a frame, held in a sandbox. It runs its own scripts at its own address
+   and may open its links in a new window, but it can never move Clavis's window to another page (no top navigation) */
+UI.places=function(list,items){var map=h("iframe",{title:T("Map","Carte"),style:{width:"100%",height:"260px",border:"0","border-radius":"var(--r-lg)","box-shadow":"var(--card)",background:"var(--bg-2)"},loading:"lazy",referrerpolicy:"no-referrer",
+  sandbox:"allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"});
   function show(x){var bb=x.place.bbox||[],b=bb.length===4?[+bb[2],+bb[0],+bb[3],+bb[1]]:[x.place.lon-.02,x.place.lat-.02,x.place.lon+.02,x.place.lat+.02];
     map.src="https://www.openstreetmap.org/export/embed.html?bbox="+b.map(function(n){return n.toFixed(5);}).join("%2C")+"&layer=mapnik&marker="+x.place.lat.toFixed(5)+"%2C"+x.place.lon.toFixed(5);}
   list.appendChild(h("div.block",null,[map,h("p.small.muted",{style:{margin:".35rem 0 0"}},[T("Map data © ","Données cartographiques © "),h("a",{href:"https://www.openstreetmap.org/copyright",target:"_blank",rel:"noopener noreferrer",text:T("OpenStreetMap contributors","contributeurs d’OpenStreetMap")})])]));

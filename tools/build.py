@@ -139,6 +139,11 @@ def build(edition=None):
     # the build number the app shows (About) is the one in app.json, never a number left in the source
     build_no = str(json.load(open(os.path.join(HERE, "app.json"), encoding="utf-8"))["pass"])
     scripts = re.sub(r'BUILD:"\d+"', f'BUILD:"{build_no}"', scripts, count=1)
+    # build 186: the desktop apps' own port (app.json), so the page knows their address before their bridge is ready (LV.atAppAddress)
+    app_port = int(json.load(open(os.path.join(HERE, "app.json"), encoding="utf-8"))["port"])
+    scripts, n_port = re.subn(r'PORT:"\d+"', f'PORT:"{app_port}"', scripts, count=1)
+    if n_port != 1 or not 1024 <= app_port <= 65535:
+        raise SystemExit("build: the desktop port was not written into the page (LV.PORT)")
     # build 105: the page also names its build number in its head (<meta name="version">), where Ingenium's Fabrica and its app
     # library read an app's number, so Fabrica's test says "build 105" and sees each build move forward. Her words (22 November
     # 2026): "I want you to add the build number to Clavis so that there are no issues with Fabrica's tests."
@@ -175,7 +180,8 @@ r.setAttribute("data-bar",s.bar==="full"?"full":"simple");r.setAttribute("data-p
     # (and in the apps' own folders), so their links are added when the page is served from the web (http or https), where those
     # files are, and not written into the page: a copy of the page alone (Ingenium's app library, Fabrica) names nothing that is not
     # there, and Fabrica's test of it finds every file it names. Chromium finds a manifest linked this way as it finds one written in.
-    webinstall = r"""(function(){try{if(/^https?:$/.test(location.protocol)){var h=document.head;[["manifest","manifest.webmanifest"],["apple-touch-icon","icons/apple-touch-icon.png"]].forEach(function(x){var l=document.createElement("link");l.rel=x[0];l.href=x[1];h.appendChild(l);});}}catch(e){}})();"""
+    # build 186: not at the desktop apps' own address either, where the app serves its page alone and those files are not
+    webinstall = r"""(function(){try{if(/^https?:$/.test(location.protocol)&&!(location.hostname==="127.0.0.1"&&location.port==="__CV_PORT__")){var h=document.head;[["manifest","manifest.webmanifest"],["apple-touch-icon","icons/apple-touch-icon.png"]].forEach(function(x){var l=document.createElement("link");l.rel=x[0];l.href=x[1];h.appendChild(l);});}}catch(e){}})();""".replace("__CV_PORT__", str(app_port))
     # build 128: an edition stores under its own names before anything else runs (src/edition.js), and names itself in its title and head
     ed_head, title, ed_meta = "", "Clavis", ""
     if edition:

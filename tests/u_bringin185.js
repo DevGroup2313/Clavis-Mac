@@ -114,6 +114,20 @@ const one = async (names) => R.read(names.map(n => Array.isArray(n) ? file(n[0],
   R._.limit(was);
   ok(o.files.some(f => f.what === 'toolarge') && o.visits.length === 0, 'a file that swells past the limit is stopped as it unpacks, even when the index lies about its size: ' + JSON.stringify(o.files));
 
+  /* 15b. build 186: what goes past the most Clavis takes in at once is counted ("Left aside"), never dropped without a word */
+  const caps = R._.CAP, keepCaps = Object.assign({}, caps);
+  caps.bookmarks = 2;
+  o = await one(['chrome_bookmarks.html']);
+  Object.assign(caps, keepCaps);
+  ok(o.bookmarks.length === 2 && o.left.over === 2, 'bookmarks past the cap are counted, not dropped without a word: ' + o.bookmarks.length + ' kept, ' + o.left.over + ' counted');
+  const every = await one(['BrowserHistory.json']);
+  caps.visits = 1;
+  o = await one(['BrowserHistory.json']);
+  Object.assign(caps, keepCaps);
+  const newest = Math.max.apply(null, every.visits.map(x => x.at));
+  ok(every.visits.length > 1 && every.left.over === 0 && o.visits.length === 1 && o.visits[0].at === newest && o.left.over === every.visits.length - 1,
+    'visits past the cap: the newest is kept and the rest are counted (' + o.left.over + ' of ' + every.visits.length + ')');
+
   /* 16. not a .zip, not a known file */
   o = await R.read([new File(['hello'], 'notes.zip'), new File(['plain words'], 'notes.txt'), new File(['{not json'], 'x.json')], '');
   ok(o.files.map(f => f.what).join(',') === 'notzip,other,broken', 'a broken .zip, a text and broken JSON are each named: ' + o.files.map(f => f.what).join(','));

@@ -13,11 +13,13 @@
      with its words in q); the HTML form of My Activity is read for its searches too, with their times when they can be read;
    - Chrome's Reading List from Google Takeout (an .html file of links) goes to Later;
    - a .zip of any of these (Google Takeout's, Safari's), read in place: only its index, then only the files Clavis can use.
-   What it does not take in, and says so: passwords (a .csv of them is plain text: Clavis reads no more than its first line, to know it
-   for what it is, and says to delete it), payment cards (recognised from the first lines, never read further), autofill, extensions,
+   What it does not take in, and says so: passwords (a .csv of them is plain text: Clavis reads no more than its first kilobyte, and
+   looks only at its first line, to know it for what it is, and says to delete it; build 186 put this sentence right), payment cards (recognised from the first lines, never read further), autofill, extensions,
    settings, and anything else.
    Guards: a file inside a .zip is unpacked as a stream and stopped once it passes 400 MB, so a .zip made to swell cannot fill the memory;
-   a text larger than 300 MB is left; folders nest at most 64 deep; a title is at most 300 letters, a link 2,048. */
+   a text larger than 300 MB is left; folders nest at most 64 deep; a title is at most 300 letters, a link 2,048. At most 200,000
+   bookmarks, 2,000,000 visits, 1,000,000 searches and 20,000 for later are taken at once (visits and searches newest first); since
+   build 186 what goes past these is counted in left.over, and Bring in names it under "Left aside". */
 (function(root){
 "use strict";
 var R={};
@@ -179,7 +181,7 @@ function readIn(name,u8,out,src){var lname=String(name||"").toLowerCase(),base=l
   out.files.push({name:name,what:"other"});}
 
 /* ---------- everything she brought: files, and .zips opened in place ---------- */
-R.empty=function(){return {bookmarks:[],visits:[],searches:[],later:[],files:[],left:{notweb:0,notime:0,other:0,dup:0},from:""};};
+R.empty=function(){return {bookmarks:[],visits:[],searches:[],later:[],files:[],left:{notweb:0,notime:0,other:0,dup:0,over:0},from:""};};
 var USEFUL=/\.(html?|json|csv)$/i;
 R.read=function(files,hint,step){var out=R.empty(),list=Array.prototype.slice.call(files||[]),i=0;
   function next(){if(i>=list.length)return Promise.resolve(finish(out));var f=list[i++],name=f.name||"file";if(step)step(name);
@@ -194,14 +196,15 @@ R.read=function(files,hint,step){var out=R.empty(),list=Array.prototype.slice.ca
     if(f.size>MAXTEXT){out.files.push({name:name,what:"toolarge"});return next();}
     return (/\.csv$/i.test(name)?f.slice(0,1024):f).arrayBuffer().then(function(a){R.readOne(name,new Uint8Array(a),out,hint);},function(){out.files.push({name:name,what:"broken"});}).then(next);}
   return next();};
-/* the same link, visit or search found twice counts once; newest first; within the caps */
+/* the same link, visit or search found twice counts once; newest first; within the caps, and what goes past them is counted (build 186) */
 function finish(out){var seen=new Set(),b=[];
-  out.bookmarks.forEach(function(o){if(seen.has(o.url)){out.left.dup++;return;}seen.add(o.url);b.push(o);});out.bookmarks=b.slice(0,CAP.bookmarks);
-  seen=new Set();var l=[];out.later.forEach(function(o){if(seen.has(o.url)){out.left.dup++;return;}seen.add(o.url);l.push(o);});out.later=l.slice(0,CAP.later);
+  function cap(a,n){if(a.length<=n)return a;out.left.over+=a.length-n;return a.slice(0,n);}
+  out.bookmarks.forEach(function(o){if(seen.has(o.url)){out.left.dup++;return;}seen.add(o.url);b.push(o);});out.bookmarks=cap(b,CAP.bookmarks);
+  seen=new Set();var l=[];out.later.forEach(function(o){if(seen.has(o.url)){out.left.dup++;return;}seen.add(o.url);l.push(o);});out.later=cap(l,CAP.later);
   seen=new Set();var v=[];out.visits.forEach(function(o){var k=o.at+" "+o.url;if(seen.has(k)){out.left.dup++;return;}seen.add(k);v.push(o);});
-  out.visits=v.sort(function(x,y){return y.at-x.at;}).slice(0,CAP.visits);
+  out.visits=cap(v.sort(function(x,y){return y.at-x.at;}),CAP.visits);
   seen=new Set();var s=[];out.searches.forEach(function(o){var k=o.at+" "+o.q;if(seen.has(k)){out.left.dup++;return;}seen.add(k);s.push(o);});
-  out.searches=s.sort(function(x,y){return y.at-x.at;}).slice(0,CAP.searches);
+  out.searches=cap(s.sort(function(x,y){return y.at-x.at;}),CAP.searches);
   var froms={};[out.bookmarks,out.visits,out.searches,out.later].forEach(function(a){a.forEach(function(o){if(o.src&&o.src.from)froms[o.src.from]=1;});});
   out.from=Object.keys(froms).join(",");
   return out;}

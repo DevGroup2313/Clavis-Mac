@@ -817,6 +817,17 @@ def tab_file_ok(url):
         return False
 
 
+def _loopback_spelling(host):
+    """build 186: whether a host is this computer written another way (127.1, 0x7f.1, 2130706433), as browsers read such numbers."""
+    try:
+        import socket
+        if host and all(c in "0123456789abcdefx." for c in host.lower()):
+            return socket.inet_aton(host)[0] in (0, 127)
+    except Exception:
+        pass
+    return False
+
+
 def tab_url_ok(url):
     """A tab opens a page on the web: http or https, of a sane length, never Clavis's own address; build 173: or a page on this computer
     that the computer handed Clavis (tab_file_ok)."""
@@ -831,7 +842,8 @@ def tab_url_ok(url):
         host = (p.hostname or "").lower()
         if not host or p.username or p.password:
             return False
-        if host in ("127.0.0.1", "localhost", "::1", "[::1]") and (p.port or 80) == APP_PORT:
+        if (p.port or 80) == APP_PORT and (host.rstrip(".") in ("127.0.0.1", "localhost", "::1", "[::1]", "0.0.0.0", "0")
+                                           or _loopback_spelling(host)):
             return False
     except Exception:
         return False
@@ -1660,18 +1672,16 @@ def new_window(url="", first=None, private=False):
     except Exception:
         return False
     try:
-        main = first or (webview.windows[0] if webview.windows else None)
-        base = (getattr(main, "real_url", None) or "") if main else ""
-        if not base.startswith("http"):
-            base = "http://127.0.0.1:%d/@@FILE@@.html" % APP_PORT
-        base = base.split("#")[0].split("?")[0]
+        base = APP_URL   # build 186: the app's own page at the address it holds, whatever another window shows
         with _TAB_STATE["lock"]:
             n = len(_TAB_STATE["hosts"]) + 1
         api = Api()
         width, height = last_window_size()
-        w = webview.create_window(WINDOW_TITLE, "%s?cvwin=%d%s" % (base, n, "&private=1" if private else ""), js_api=api, width=width, height=height,
+        home = "%s?cvwin=%d%s" % (base, n, "&private=1" if private else "")
+        w = webview.create_window(WINDOW_TITLE, home, js_api=api, width=width, height=height,
                                   min_size=(MIN_WIDTH, MIN_HEIGHT), background_color=BACKGROUND, text_select=True)
         api._window = w
+        watch_the_page(w, home)   # build 186
         api._host = TabHost(w, n, private)
         if url and tab_url_ok(url):
             api._host.pending = url
@@ -3489,6 +3499,113 @@ def tabs_test(window, api, folder):
         except Exception:
             pass
 
+    def build186_checks():
+        """build 186: the guard in front of the bridge, in the real web view. Names that reach past the app's calls are refused; a
+        frame inside the page cannot call (a Mac); another page shown in the window cannot call, and the app's page comes back; the
+        app's own page server answers with its page alone, and only for the app."""
+        import http.client
+        import http.server
+        import threading
+        log = ""
+        try:
+            with open(crash_log_path(), encoding="utf-8", errors="replace") as fh:
+                log = fh.read()
+        except Exception:
+            pass
+        held = re.findall(r"address: 127\.0\.0\.1:%d is this copy's own \(([^)]*)\)" % APP_PORT, log)
+        ok(bool(held), "build 186: the app holds its own address and serves its page itself (%s)" % (held[-1] if held else "not said"))
+        say("NOTE build 186: the address is held in the %r way" % (_OWN.get("mode") or "?"))
+        want = "cocoa" if sys.platform == "darwin" else "edgechromium"
+        placed = [ln for ln in log.splitlines() if "bridge: in place in" in ln]
+        ok(any(want in ln for ln in placed), "build 186: the guard is in the web view's own dispatcher (%s)" % (placed[-1:] or "not said"))
+
+        def ask(path, host=None):
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", APP_PORT, timeout=5)
+                c.request("GET", path, headers={"Host": host} if host else {})
+                r = c.getresponse()
+                r.read()
+                c.close()
+                return r.status, r.getheader("X-Frame-Options")
+            except Exception as e:
+                return str(e), None
+        answers = (ask(APP_PATH), ask("/@@FILE@@_app.py"), ask(APP_PATH, "evil.example:%d" % APP_PORT), ask("/sw.js"))
+        ok(answers[0] == (200, "SAMEORIGIN") and answers[1][0] == 404 and answers[2][0] == 421 and answers[3][0] == 404,
+           "build 186: the app's page server answers with its page alone, and only for the app (%s)" % (answers,))
+        # 1. names that reach past the app's calls
+        port0, url0 = APP_PORT, APP_URL
+        probes = (("_window.evaluate_js", ["window.__b186=1"]), ("_window.load_url", ["https://example.com/?b186load"]),
+                  ("__init__.__globals__.update", [{"APP_PORT": 1}]), ("tabs_open.__func__.__globals__.update", [{"APP_URL": "x"}]),
+                  ("_tabs", []), ("no_such_call", []))
+        js("window.__b186=0;0")
+        for name, params in probes:
+            js("window.pywebview._jsApiCallback(%s,%s,'b186');0" % (_json.dumps(name), _json.dumps(params)))
+        time.sleep(2.5)
+        refused = dict(_BRIDGE["refused"])
+        left = [n for n, _ in probes if refused.get(n) != "not one of the app's calls"]
+        ok(js("window.__b186") == 0 and APP_PORT == port0 and APP_URL == url0 and is_app_address(js("location.href")) and not left,
+           "build 186: names that reach past the app's calls are refused, and change nothing (%s)" % (left or "all refused"))
+        ok(not _BRIDGE["fallback"], "build 186: the web view named the sender of every call (the page itself, or a frame)")
+        # 2. a frame inside the page (WebKit lets every frame send to the app; WebView2 only a page's own document)
+        if sys.platform == "darwin":
+            frame = ("<script>try{window.webkit.messageHandlers.jsBridge.postMessage(JSON.stringify({funcName:'tabs_open',"
+                     "params:['https://example.com/?b186frame',false,false],id:'b186f'}));document.title='sent';}"
+                     "catch(e){document.title='none';}</script>")
+            js("(function(){var f=document.createElement('iframe');f.id='b186f';f.style.cssText='position:fixed;left:0;top:0;width:2px;"
+               "height:2px;opacity:0;border:0';f.srcdoc=%s;document.body.appendChild(f);})();0" % _json.dumps(frame))
+            time.sleep(2.5)
+            sent = js("(function(){try{return document.getElementById('b186f').contentDocument.title;}catch(e){return 'unread';}})()")
+            urls = js("LV.tabs.list().map(function(t){return t.url||'';}).join(' ')") or ""
+            framed = any(n == "tabs_open" and w == "a frame inside the page" for n, w in _BRIDGE["refused"])
+            ok("b186frame" not in str(urls) and (framed or sent == "none"),
+               "build 186: a frame inside the page cannot call the app (it sent: %s; refused as a frame: %s)" % (sent, framed))
+            js("var f=document.getElementById('b186f');if(f)f.remove();0")
+        else:
+            say("NOTE build 186: under WebView2 only a page's own document can send to the app, so no frame is tried")
+        # 3. another page shown in the window: it cannot call, and the app's page comes back
+        other = ("<!doctype html><html><head><meta charset='utf-8'><title>Another page</title></head><body><p>Another page.</p><script>"
+                 "(function(){var p=['https://example.com/?b186other',false,false];try{"
+                 "if(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.jsBridge)"
+                 "window.webkit.messageHandlers.jsBridge.postMessage(JSON.stringify({funcName:'tabs_open',params:p,id:'b186o'}));"
+                 "else window.chrome.webview.postMessage(['tabs_open',JSON.stringify(p),'b186o']);document.title='sent';}"
+                 "catch(e){document.title='none';}})();</script></body></html>").encode("utf-8")
+
+        class Other(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def do_GET(self):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(other)))
+                self.end_headers()
+                self.wfile.write(other)
+        try:
+            srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Other)
+        except Exception:
+            ok(False, "build 186: no page server for another page")
+            return
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        there = "http://127.0.0.1:%d" % srv.server_address[1]
+        before = len(_BRIDGE["refused"])
+        window.load_url(there + "/another.html")
+        t0, back = time.time(), False
+        while time.time() - t0 < 30 and not back:
+            time.sleep(1.0)
+            try:
+                with open(crash_log_path(), encoding="utf-8", errors="replace") as fh:
+                    log = fh.read()
+            except Exception:
+                log = ""
+            if "page: a window left the app's page (for %s)" % there in log:
+                back = is_app_address(js("location.href")) and js("typeof LV") == "object"
+        urls = js("LV.tabs.list().map(function(t){return t.url||'';}).join(' ')") or ""
+        theirs = [w for n, w in _BRIDGE["refused"][before:] if n == "tabs_open"]
+        ok(theirs[:1] == ["a page at another address"] and "b186other" not in str(urls),
+           "build 186: another page shown in the window cannot call the app (%s)" % (theirs or "it sent nothing"))
+        ok(back, "build 186: the window was brought back to the app's page by itself (%.0f s)" % (time.time() - t0))
+        srv.shutdown()
+
     def build148_checks(tid):
         host = api._host
         feats = host.native.features() if host.native is not None and hasattr(host.native, "features") else {}
@@ -3966,6 +4083,7 @@ def tabs_test(window, api, folder):
             time.sleep(0.5)
         ok(h2 is not None and any((i.get("title") or "") == "Example Domain" for i in h2.info.values()),
            "a new window: Clavis again, the page in its first tab")
+        build186_checks()   # last: it shows another page in the window, which then comes back
     except Exception:
         say("FAIL the test itself: %s" % traceback_text())
     say("TABS-TEST: %s %d/%d" % ("PASS" if passed[1] == 0 and passed[0] > 0 else "FAIL", passed[0], passed[0] + passed[1]))
@@ -4477,6 +4595,10 @@ def end_now(code=0):
     except Exception:
         pass
     time.sleep(1.0)
+    try:
+        release_the_address()   # build 186
+    except Exception:
+        pass
     os._exit(code)
 
 
@@ -4987,6 +5109,397 @@ def check_own_page_later(mine, wait_s=25.0):
 
 
 # ---------------------------------------------------------------------------------------------------------------
+# build 186: the security review. Her words (29 November 2026): "I want Clavis, Ingenium, Phaistos, Carpe Diem, Inkwell and all
+# of my other apps to be unhackable and be virtually bulletproof or as close as I can possibly get as far as its protection,
+# safety and security systems and protections are concerned". Three weaknesses of the desktop app, read in pywebview 6.2.1
+# (webview/http.py, webview/util.py, webview/platforms/cocoa.py and edgechromium.py):
+#  1. The window was pointed at 127.0.0.1:@@PORT@@ whatever answered there. pywebview's page server starts in a thread of its
+#     own and stops without a word when another program holds the address. Build 137 asks first, but it stood aside in the
+#     build's own tests, when its check failed, and after waiting 8 seconds ("opening anyway"). Now the app takes its address
+#     itself, before its window exists, and serves its own page there. When it cannot, no window opens.
+#  2. pywebview answers a call from the page by following its name through any attribute. A name such as
+#     "_window.evaluate_js" reached past the app's calls into the window itself, and "__init__.__globals__.update" into the
+#     app's own settings. Now only the app's own calls, by their exact names, are answered.
+#  3. Any page shown in the window could call the app, and on a Mac any frame inside the page could too (the map's frame, a
+#     page made in Studio). Now a call is answered only when it comes from the app's own page at the app's own address, from
+#     the page itself and never from a frame inside it. A window that leaves the app's page is brought back to it.
+# ---------------------------------------------------------------------------------------------------------------
+APP_PATH = "/@@FILE@@.html"
+APP_URL = "http://127.0.0.1:%d%s" % (APP_PORT, APP_PATH)
+IDLE_S = 30   # a connection the web view leaves open, sending nothing, is let go after this many seconds (build 107)
+_OWN = {"server": None, "page": b"", "mode": "", "open": set(), "reset": set(), "ending": False}
+_OWN_LOCK = _threading.Lock()
+_MODE_WORDS = {
+    "exclusive": "held alone: Windows lets no other program share it",
+    "plain": "held without Windows's exclusive hold, because the address was still settling after an earlier copy",
+    "own": "held alone: no other program can take the same address while the app is open",
+}
+
+
+def _reset(sock):
+    """A connection ended at once (an abortive close). Nothing of it lingers on this computer's side of the address, so the next
+    opening can take the address straight away (Windows otherwise keeps a closed connection's address for minutes)."""
+    import socket
+    import struct
+    try:
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("HH" if sys.platform.startswith("win") else "ii", 1, 0))
+    except Exception:
+        pass
+    try:
+        sock.close()
+    except Exception:
+        pass
+
+
+def _page_server(mode, unfixed):
+    """The app's own page server at 127.0.0.1:@@PORT@@. It answers with the page itself and nothing else, and only to a request
+    addressed to the app (a page elsewhere that renames itself 127.0.0.1 is refused)."""
+    import http.server
+    import socket
+    import socketserver
+    from urllib.parse import urlsplit
+
+    hosts = ("127.0.0.1:%d" % APP_PORT, "localhost:%d" % APP_PORT)
+    safe = (("Cache-Control", "no-cache, no-store, must-revalidate"), ("Pragma", "no-cache"), ("Expires", "0"),
+            ("X-Content-Type-Options", "nosniff"), ("X-Frame-Options", "SAMEORIGIN"),
+            ("Content-Security-Policy", "frame-ancestors 'self'"), ("Cross-Origin-Resource-Policy", "same-origin"))
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+        server_version = "@@NAME@@"
+        sys_version = ""
+        timeout = None if unfixed else IDLE_S
+
+        def version_string(self):
+            return self.server_version   # the app's name alone (no Python version)
+
+        def log_message(self, fmt, *args):
+            pass
+
+        def log_error(self, fmt, *args):
+            if str(fmt).startswith("Request timed out"):   # an idle connection let go: ended at once
+                with _OWN_LOCK:
+                    _OWN["reset"].add(self.request)
+
+        def send_error(self, code, message=None, explain=None):
+            """A request the app does not answer (another method, a malformed request): refused, and its connection ended at
+            once, so a page elsewhere sending such requests leaves nothing lingering at the app's address."""
+            http.server.BaseHTTPRequestHandler.send_error(self, code, message, explain)
+            with _OWN_LOCK:
+                _OWN["reset"].add(self.request)
+
+        def _head(self, code, ctype, length, extra=()):
+            self.send_response(code)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(length))
+            for k, v in tuple(extra) + safe:
+                self.send_header(k, v)
+            self.end_headers()
+
+        def _plain(self, code, text):
+            data = (text + "\n").encode("utf-8")
+            self._head(code, "text/plain; charset=utf-8", len(data))
+            if self.command != "HEAD":
+                self.wfile.write(data)
+            if self.close_connection:   # a refusal that ends its connection: ended at once
+                with _OWN_LOCK:
+                    _OWN["reset"].add(self.request)
+
+        def _answer(self):
+            if (self.headers.get("Host") or "").strip().lower() not in hosts:
+                return self._plain(421, "This address answers only for @@NAME@@ itself.")
+            if urlsplit(self.path).path not in ("/", APP_PATH):
+                return self._plain(404, "Not found.")
+            page = _OWN["page"]
+            start, end, code, extra = 0, len(page), 200, (("Accept-Ranges", "bytes"),)
+            m = re.match(r"^bytes=(\d+)-(\d*)$", (self.headers.get("Range") or "").strip())
+            if m and page:   # build 137's question (which build answers here) reads only the start of the page
+                a = int(m.group(1))
+                b = min(int(m.group(2)) if m.group(2) else len(page) - 1, len(page) - 1)
+                if a <= b:
+                    start, end, code = a, b + 1, 206
+                    extra += (("Content-Range", "bytes %d-%d/%d" % (a, b, len(page))),)
+            self._head(code, "text/html; charset=utf-8", end - start, extra)
+            if self.command != "HEAD":
+                self.wfile.write(memoryview(page)[start:end])
+
+        def do_GET(self):
+            self._answer()
+
+        def do_HEAD(self):
+            self._answer()
+
+    class Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
+        daemon_threads = not unfixed   # build 107: no page-server thread may keep the app open after its window closes
+        block_on_close = False
+        allow_reuse_address = mode == "own"   # macOS: SO_REUSEADDR alone, never SO_REUSEPORT, so no one can bind the same address
+        allow_reuse_port = False
+        request_queue_size = 64
+
+        def server_bind(self):
+            if mode == "exclusive":
+                self.socket.setsockopt(socket.SOL_SOCKET, getattr(socket, "SO_EXCLUSIVEADDRUSE", -5), 1)
+            socketserver.TCPServer.server_bind(self)
+            host, port = self.server_address[:2]
+            self.server_name, self.server_port = host, port   # no name lookup (Carpe Diem build 1042)
+
+        def process_request(self, request, client_address):
+            with _OWN_LOCK:
+                ending = _OWN["ending"]
+                if not ending:
+                    _OWN["open"].add(request)
+            if ending:
+                _reset(request)
+                return
+            socketserver.ThreadingMixIn.process_request(self, request, client_address)
+
+        def shutdown_request(self, request):
+            with _OWN_LOCK:
+                _OWN["open"].discard(request)
+                now = _OWN["ending"] or request in _OWN["reset"]
+                _OWN["reset"].discard(request)
+            if now:
+                _reset(request)
+            else:
+                socketserver.TCPServer.shutdown_request(self, request)
+
+        def handle_error(self, request, client_address):
+            kind = sys.exc_info()[0]
+            if _OWN["ending"] or (kind is not None and issubclass(kind, (OSError, ValueError))):
+                with _OWN_LOCK:   # the other end went away, or the app is ending: the connection is ended at once
+                    _OWN["reset"].add(request)
+                return
+            log_problem("address: a request for the page could not be answered", sys.exc_info())
+
+    return Server(("127.0.0.1", APP_PORT), Handler)
+
+
+def own_the_address(app_html):
+    """build 186: before its window exists, the app takes its own address and serves its own page there. True when it holds the
+    address. False when it cannot (another program holds it): said plainly, and no window opens over another program's page."""
+    try:
+        with open(app_html, "rb") as fh:
+            _OWN["page"] = fh.read()
+    except Exception:
+        log_problem("address: the page could not be read", sys.exc_info())
+        return False
+    unfixed = unfixed_for_test()
+    last = None
+    for mode in (("exclusive", "plain") if sys.platform.startswith("win") else ("own",)):
+        end = time.monotonic() + (2.0 if mode == "plain" else 10.0)
+        while True:
+            try:
+                server = _page_server(mode, unfixed)
+            except OSError as exc:
+                last = exc
+            else:
+                _OWN["server"], _OWN["mode"] = server, mode
+                _threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.5}, daemon=True,
+                                  name="@@FILE@@-page-server").start()
+                log_problem("address: 127.0.0.1:%d is this copy's own (%s); the app serves its page itself" % (APP_PORT, _MODE_WORDS[mode]))
+                return True
+            if time.monotonic() >= end:
+                break
+            time.sleep(0.4)
+        if not port_is_free(APP_PORT):
+            break   # a program answers there: the address is never shared with it
+    try:
+        holders = holders_of(APP_PORT)
+    except Exception:
+        holders = []
+    who = ", ".join("%s (process %d)" % (n or "a program", p) for p, n in holders) or "a program the system did not name"
+    log_problem("address: 127.0.0.1:%d could not be taken (%s); held by %s; no window was opened" % (APP_PORT, last, who))
+    if not (testing() or stale_test()):
+        tell_user("@@NAME@@ cannot open, because another program is using its address on this computer (127.0.0.1:%d): %s.\n\n"
+                  "Quit that program, or restart the computer, then open @@NAME@@ again. Your library is safe: it stays where it "
+                  "is." % (APP_PORT, who))
+    return False
+
+
+def release_the_address():
+    """build 186: at the end, every connection the web view left open on the app's address is ended at once, so nothing lingers
+    there and the next opening takes the address straight away."""
+    with _OWN_LOCK:
+        _OWN["ending"] = True
+        socks = list(_OWN["open"])
+        _OWN["open"].clear()
+    for s in socks:
+        _reset(s)
+
+
+_PYWEBVIEW_OWN = frozenset(("pywebviewMoveWindow", "pywebviewEventHandler", "pywebviewAsyncCallback", "pywebviewStateUpdate",
+                            "pywebviewStateDelete"))
+_BRIDGE = {"names": frozenset(), "refused": [], "said": 0, "guarded": None, "fallback": False, "checked": False}
+_PLATFORM_MODULES = ("webview.platforms.cocoa", "webview.platforms.edgechromium", "webview.platforms.winforms",
+                     "webview.platforms.gtk", "webview.platforms.qt", "webview.platforms.cef", "webview.platforms.mshtml",
+                     "webview.platforms.android")
+
+
+def is_app_address(url):
+    """Whether an address is the app's own page: http, 127.0.0.1, the app's own port and its own page (with any query)."""
+    try:
+        from urllib.parse import urlsplit
+        u = urlsplit(str(url or ""))
+        return (u.scheme == "http" and u.hostname == "127.0.0.1" and u.port == APP_PORT and u.username is None
+                and u.password is None and u.path in ("/", APP_PATH))
+    except Exception:
+        return False
+
+
+def _site(url):
+    """An address as the log keeps it: its scheme and host alone, never the rest (which can carry what was searched)."""
+    try:
+        from urllib.parse import urlsplit
+        u = urlsplit(str(url or ""))
+        if u.scheme in ("http", "https"):
+            return "%s://%s" % (u.scheme, u.netloc.rsplit("@", 1)[-1])
+        return (u.scheme + ":") if u.scheme else "an unnamed page"
+    except Exception:
+        return "an unnamed page"
+
+
+def _window_address(window):
+    """The address the window's web view shows, read at once, on the thread that draws the window (where the calls arrive)."""
+    try:
+        if sys.platform == "darwin":
+            from webview.platforms.cocoa import BrowserView
+            inst = BrowserView.instances.get(window.uid)
+            u = inst.webview.URL() if inst is not None and inst.webview is not None else None
+            return str(u.absoluteString()) if u is not None else ""
+        if sys.platform.startswith("win"):
+            from webview.platforms.winforms import BrowserView
+            inst = BrowserView.instances.get(window.uid)
+            page = getattr(getattr(inst, "browser", None), "webview", None)
+            core = page.CoreWebView2 if page is not None else None
+            return str(core.Source or "") if core is not None else ""
+    except Exception:
+        pass
+    return ""
+
+
+def _call_sender(window):
+    """Who sent a call to the app, as the web view itself says. (True, address) for a page's own document, (False, address) for
+    a frame inside a page, (None, address) when the web view did not say (the window's address is read instead)."""
+    f = sys._getframe(2)
+    for _ in range(6):
+        if f is None:
+            break
+        name = f.f_code.co_name
+        if name == "userContentController_didReceiveScriptMessage_":   # a Mac: WebKit names the frame that sent the call
+            try:
+                fi = f.f_locals["message"].frameInfo()
+                req = fi.request()
+                u = req.URL() if req is not None else None
+                return bool(fi.isMainFrame()), (str(u.absoluteString()) if u is not None else "")
+            except Exception:
+                break
+        if name == "on_script_notify":   # Windows: WebView2 names the document that sent it (a page's own document only)
+            try:
+                return True, str(f.f_locals["args"].Source or "")
+            except Exception:
+                break
+        f = f.f_back
+    return None, _window_address(window)
+
+
+def _refused(name, url, why):
+    with _OWN_LOCK:
+        _BRIDGE["refused"].append((name[:80], why))
+        del _BRIDGE["refused"][:-50]
+        _BRIDGE["said"] += 1
+        n = _BRIDGE["said"]
+    if n <= 40 or n % 100 == 0:
+        log_problem("bridge: refused %r from %s (%s)%s" % (name[:80], _site(url), why, (" [%d refused so far]" % n) if n > 40 else ""))
+
+
+def guard_the_bridge():
+    """build 186: the page's calls to the app are answered only when they are the app's own calls, by their exact names, sent by
+    the app's own page at the app's own address (never a frame inside it, never another page shown in a window). A call refused
+    is written in the log and gets no answer."""
+    try:
+        import webview.util as wu
+    except Exception:
+        log_problem("bridge: pywebview's dispatcher was not found; the bridge is not guarded", sys.exc_info())
+        return False
+    real = getattr(wu.js_bridge_call, "_real", None) or wu.js_bridge_call
+    names = frozenset(n for n, v in vars(Api).items() if not n.startswith("_") and callable(v))
+    _BRIDGE["names"] = names
+
+    def guarded(window, func_name, param, value_id):
+        name = func_name if isinstance(func_name, str) else ""
+        top, url = _call_sender(window)
+        if name not in names and name not in _PYWEBVIEW_OWN:
+            why = "not one of the app's calls"
+        elif top is False:
+            why = "a frame inside the page"
+        elif not is_app_address(url):
+            why = "a page at another address"
+        else:
+            if top is None and not _BRIDGE["fallback"]:
+                _BRIDGE["fallback"] = True
+                log_problem("bridge: the web view did not name the sender of a call; the window's address was checked instead")
+            return real(window, func_name, param, value_id)
+        _refused(name, url, why)
+        return None
+
+    guarded._real = real
+    wu.js_bridge_call = guarded
+    patched = []
+    for mod in _PLATFORM_MODULES:
+        m = sys.modules.get(mod)
+        if m is not None and getattr(m, "js_bridge_call", None) is not None:
+            m.js_bridge_call = guarded
+            patched.append(mod.rsplit(".", 1)[-1])
+    _BRIDGE["guarded"] = guarded
+    log_problem("bridge: guarded: %d calls of the app's own, by their names, from its own page at %s%s" % (
+        len(names), APP_URL, (" (set in %s too)" % ", ".join(patched)) if patched else ""))
+    return True
+
+
+def bridge_in_place():
+    """Once a page has loaded: the web view's own dispatcher is the guarded one (said in the log, and set again if not)."""
+    g = _BRIDGE.get("guarded")
+    if g is None:
+        log_problem("bridge: NOT guarded")
+        return False
+    found = []
+    for mod in _PLATFORM_MODULES:
+        m = sys.modules.get(mod)
+        if m is not None and getattr(m, "js_bridge_call", None) is not None:
+            if m.js_bridge_call is not g:
+                m.js_bridge_call = g
+                found.append(mod.rsplit(".", 1)[-1] + " (set again)")
+            else:
+                found.append(mod.rsplit(".", 1)[-1])
+    log_problem("bridge: in place in %s" % (", ".join(found) or "no web view the app knows"))
+    return bool(found)
+
+
+def watch_the_page(window, home):
+    """build 186: a window of the app's own that leaves the app's page (a link or a file dropped on it, a page that sent it
+    elsewhere) is brought back to the app's page at once. Whatever it showed meanwhile could never call the app."""
+    def loaded():
+        if not _BRIDGE["checked"]:
+            _BRIDGE["checked"] = True
+            bridge_in_place()
+        try:
+            url = window.get_current_url() or ""
+        except Exception:
+            return
+        if not url or url == "about:blank" or is_app_address(url):
+            return
+        log_problem("page: a window left the app's page (for %s); it is brought back" % _site(url))
+        try:
+            window.load_url(home)
+        except Exception:
+            log_problem("page: the window could not be brought back", sys.exc_info())
+    try:
+        window.events.loaded += loaded
+    except Exception:
+        log_problem("page: the window's pages cannot be watched", sys.exc_info())
+
+
+# ---------------------------------------------------------------------------------------------------------------
 # build 112: the Mac's icon, as Ingenium gives its own (R102). Her words (26 November 2026): "The Mac mini ... versions of the
 # Clavis app have this weird shrink effect to the app's logo and also add this grey-ish white square around the app's logo
 # design. I want that removed ... Ingenium has found and implemented a fix for this particular problem for the mac mini".
@@ -5133,6 +5646,8 @@ def main():
                                                                  getattr(webview, "__version__", "unknown")))
     except Exception:
         pass
+    if not own_the_address(app_html):   # build 186: no window opens over another program's page
+        return
     prior_bad = 0 if testing() else begin_session()
     if prior_bad:
         log_problem("start: %d earlier run(s) did not finish" % prior_bad)
@@ -5141,15 +5656,6 @@ def main():
             prepare_windows_graphics(prior_bad)
     except Exception:
         log_problem("graphics: could not be chosen; full graphics", sys.exc_info())
-    if not testing() and not port_is_free(APP_PORT):
-        # a copy that is closing lets go of the app's address in a moment: wait for it quietly, then open whatever happens
-        # (a dialog here would stand in the way of a start that would have worked; pywebview reports a real failure itself)
-        for _ in range(16):
-            time.sleep(0.5)
-            if port_is_free(APP_PORT):
-                break
-        else:
-            log_problem("start: the app's address 127.0.0.1:%d is still in use; opening anyway" % APP_PORT)
     api = Api()
     # build 164: Clavis is a browser the computer knows; the links it was started with, and those handed to it later, open as tabs
     _LINKS["api"] = api
@@ -5162,9 +5668,11 @@ def main():
     try:
         width, height = last_window_size()  # build 109: the size it was last closed at
         log_problem("start: window opened at %dx%d" % (width, height))
-        window = webview.create_window(WINDOW_TITLE, app_html, js_api=api, width=width, height=height,
+        # build 186: the window opens the app's own page at the address the app itself holds (own_the_address)
+        window = webview.create_window(WINDOW_TITLE, APP_URL, js_api=api, width=width, height=height,
                                        min_size=(MIN_WIDTH, MIN_HEIGHT), background_color=BACKGROUND, text_select=True)
         api._window = window
+        watch_the_page(window, APP_URL)   # build 186
         remember_window_size(window)
         check_own_page_later(own_build(app_html))   # build 137
     except BaseException:
@@ -5191,13 +5699,15 @@ def main():
     tabs_folder = os.environ.get("@@NAME_UPPER@@_TEST_TABS") or ""
     if tabs_folder and os.path.isdir(tabs_folder):  # build 147: GitHub's own check of the tabs
         _threading.Thread(target=tabs_test, args=(window, api, tabs_folder), daemon=True).start()
+    guard_the_bridge()   # build 186: before the web view's own part is loaded (webview.start), and in it if it already is
     store = storage_dir()
     try:
-        # private_mode=False and storage_path are what keep your library between openings
+        # private_mode=False and storage_path are what keep your library between openings. Build 186: no http_port, because
+        # the app serves its own page itself (own_the_address), and pywebview starts no page server of its own.
         if store:
-            webview.start(gui=None, debug=False, private_mode=False, storage_path=store, http_port=APP_PORT)
+            webview.start(gui=None, debug=False, private_mode=False, storage_path=store)
         else:
-            webview.start(gui=None, debug=False, private_mode=False, http_port=APP_PORT)
+            webview.start(gui=None, debug=False, private_mode=False)
     except TypeError:
         log_problem("webview.start refused private_mode or storage_path: this pywebview is too old and the library will not persist")
         webview.start(gui=None, debug=False)

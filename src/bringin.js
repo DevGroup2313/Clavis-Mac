@@ -184,10 +184,12 @@ B.open=function(src){
     var tl=h("div.bi-take");rows.forEach(function(r){if(!o[r[0]].length)return;var c=h("input",{type:"checkbox",checked:true,"data-k":r[0]});ticks[r[0]]=c;
       tl.appendChild(h("label.bi-row",null,[c,h("b",{text:r[1]}),h("span.small.muted",{text:" "+r[2]})]));});
     if(total)body.appendChild(tl);
-    var left=o.left.notweb+o.left.notime+o.left.dup;
+    var left=o.left.notweb+o.left.notime+o.left.dup+(o.left.over||0);
     if(left)body.appendChild(h("p.small.muted.bi-left",{text:T("Left aside: ","Laissés de côté : ","Kite sou kote: ")+[o.left.notweb?cnt(o.left.notweb,"link that is not a web address","links that are not web addresses","lien qui n’est pas une adresse web","liens qui ne sont pas des adresses web","lyen ki pa adrès entènèt"):"",
       o.left.notime?cnt(o.left.notime,"entry with no time that can be read","entries with no time that can be read","entrée sans heure lisible","entrées sans heure lisible","antre san lè yo ka li"):"",
-      o.left.dup?cnt(o.left.dup,"repeat","repeats","doublon","doublons","doub"):""].filter(Boolean).join(", ")+"."}));
+      o.left.dup?cnt(o.left.dup,"repeat","repeats","doublon","doublons","doub"):"",
+      /* build 186: what goes past the most Clavis takes in at once is named too, never dropped without a word */
+      o.left.over?cnt(o.left.over,"entry past the most Clavis takes in at once","entries past the most Clavis takes in at once","entrée au-delà de ce que Clavis prend en une fois","entrées au-delà de ce que Clavis prend en une fois","antre ki depase limit Clavis pran an yon sèl fwa"):""].filter(Boolean).join(", ")+"."}));
     if(!total){body.appendChild(h("p",{text:T("Nothing in these files is something Clavis brings in.","Rien dans ces fichiers n’est quelque chose que Clavis importe.","Anyen nan fichye sa yo pa yon bagay Clavis pote.")}));
       body.appendChild(UI.key(T("Choose other files","Choisir d’autres fichiers","Chwazi lòt fichye"),function(){got=null;draw();},"small",{id:"bi-again"}));return;}
     var go=UI.key(T("Bring them in","Les importer","Pote yo"),function(){var want={};Object.keys(ticks).forEach(function(k){want[k]=ticks[k].checked;});keep(want);},"gold",{id:"bi-go"});
