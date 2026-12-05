@@ -6271,6 +6271,15 @@
 "bare": true
 },
 {
+"en": "Every setting, room by room, in cards",
+"fr": "Chaque réglage, salle par salle, en cartes",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Chak reglaj, sal pa sal, nan kat"
+},
+{
 "en": "Every setting, room by room.",
 "fr": "Tous les réglages, salle par salle.",
 "where": [
@@ -12064,6 +12073,15 @@
 "ht": "Louvri motè rechèch la"
 },
 {
+"en": "Open the Settings page",
+"fr": "Ouvrir la page Réglages",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Louvri paj Reglaj la"
+},
+{
 "en": "Open the sky and the day",
 "fr": "Ouvrir le ciel et la journée",
 "where": [
@@ -15054,9 +15072,11 @@
 "en": "Settings",
 "fr": "Réglages",
 "where": [
+"ui.js",
 "side.js"
 ],
 "kind": "line",
+"ht": "Reglaj",
 "bare": true
 },
 {
@@ -15067,6 +15087,15 @@
 ],
 "kind": "line",
 "ht": "Reglaj ak rezèv"
+},
+{
+"en": "Settings has a page of its own, as Ingenium’s has. One console at the top finds any setting by its words, shows every setting at once, and holds the rooms. Search and Your data open in sections, and the room and the section you chose last are kept. Each card has its title and its icon, and each setting is a row: its name and what it does on the left, its control on the right. The chosen room and choice are raised in the day’s own colour, never in the dark key. Your data adds your sealed backups and your sign-in. The Menu holds the page among the rooms, and Display and settings stays for a quick change.",
+"fr": "Les réglages ont une page à eux, comme ceux d’Ingenium. Une console en haut trouve tout réglage par ses mots, montre tous les réglages à la fois et tient les salles. Recherche et Vos données s’ouvrent en sections, et la salle et la section choisies en dernier sont gardées. Chaque carte a son titre et son icône, et chaque réglage est une ligne : son nom et ce qu’il fait à gauche, sa commande à droite. La salle et le choix retenus sont mis en relief dans la couleur du jour, jamais dans la touche sombre. Vos données ajoute vos sauvegardes scellées et votre connexion. Le Menu tient la page parmi les salles, et Affichage et réglages reste là pour un changement rapide.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Reglaj yo gen yon paj pa yo, tankou pa Ingenium. Yon konsòl anlè jwenn nenpòt reglaj ak mo li yo, montre tout reglaj yo ansanm epi kenbe sal yo. Rechèch ak Done ou yo louvri an seksyon, epi sal ak seksyon ou te chwazi dènye a rete. Chak kat gen tit li ak ikòn li, epi chak reglaj se yon liy: non li ak sa li fè sou bò goch, kontwòl li sou bò dwat. Sal ak chwa ou pran an leve nan koulè jou a, janm nan touch nwa a. Done ou yo ajoute sovgad sele ou yo ak koneksyon ou. Meni an kenbe paj la pami sal yo, epi Afichaj ak reglaj rete pou yon ti chanjman rapid."
 },
 {
 "en": "Settings that match.",

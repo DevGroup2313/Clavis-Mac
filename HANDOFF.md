@@ -1194,10 +1194,11 @@ STATE
   sends back to LV.tabs.native) exist only on the Mac and Windows, so on the iPhone, iPad and tablet the browser falls back to plain links.
   To do: the same tab host in Swift (WKWebView tabs under the page, the tabs_* bridge, logos, night on the pages, history, clearing data)
   and in Java for the tablet, tested on GitHub (clavis-ios.yml, clavis-apk.yml).
-- MY REQUESTS OF 29 NOVEMBER FOR CLAVIS STILL TO DO: the live time as a third key on the top bar, opening the Sky panel; the Sky page;
-  a reworked Vesta page with no mention of Ingenium; the full "At the desk" status bar and panel inside the Online panel, with Custodia's
-  and Clepsydra's whole systems; the sign-in and sign-out settings wired into the Online panel; Clavis's own Custodia and Settings pages
-  at full parity; 
+- MY REQUESTS OF 29 NOVEMBER FOR CLAVIS. DONE: the live time as a third key on the top bar, opening the Sky panel, and the Sky page
+  (build 177); a reworked Vesta page with no mention of Ingenium (179); the full "At the desk" status bar and panel inside the Online
+  panel, with Custodia's and Clepsydra's whole systems and the sign-in and sign-out (181); Clavis's own Settings page (182).
+  STILL TO DO: Clavis's own Custodia page at full parity (183 is planned: every key Clavis keeps and its ways back); the live time
+  opening Sky in Ingenium and Phaistos too; 
   autocorrect in US and UK English, French and Kreyòl (later Spanish, Italian, Portuguese); imports from other engines and browsers,
   encrypted end to end; maximum security.
 - STOPPED BY ME (28 November), my words: "Stop this, looks absolutely horrible." This was a preview only (never built or pushed): Carpe
@@ -1279,13 +1280,15 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
     keyboard lifts the logo)
   node tests/t_presence181.js http://127.0.0.1:8151/clavis.html (At the desk in the Online panel: the statuses, the Time report, Sync with
     Clepsydra, Custodia the watch, Who is using Clavis, Lock and Sign out)
+  node tests/t_settings182.js http://127.0.0.1:8151/clavis.html (the Settings page: the console, the rooms and sections in cards, the
+    rows, Find a setting, Every setting at once, the day's tint on the chosen keys, the panel's key to the page, French, Kreyòl, a phone)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
   Every test that opens Clavis agrees to the terms first through tests/mock.js (install, or agreed(ctx) alone), as one who agreed
   before; t_terms178 alone meets the sheet, with install(ctx, { terms: false }).
 - python3 -I tools/make_notices.py -> THIRD_PARTY_NOTICES.txt; node tools/terms_txt.js -> TERMS.txt and PRIVACY.txt (the words
   of src/terms.js, in English). tools/make_apps.py runs both and puts LICENCE.txt, TERMS.txt, PRIVACY.txt and
   THIRD_PARTY_NOTICES.txt in every app; it stops if LICENCE.txt differs from Ingenium's source/licence/LICENCE_clavis.txt.
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 181.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 182.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
@@ -1796,7 +1799,7 @@ THE FAMILY'S CONVENTIONS (keep them)
   (In a session), a graphite ring (Out of session); lighter by Night.
   KEPT. clavis_presence (the status, Sync, and the seconds in each status for each day, 120 days at most) is sealed with everything else
   once she signs in.
-  ALSO. The guided tour's Online step says what the key opens, in three languages. What's new has build 180 in three languages.
+  ALSO. The guided tour's Online step says what the key opens, in three languages. What's new has build 181 in three languages.
   MENDED WHILE TESTING. The Online key's words (data-tip and aria-label) were given only when the lock or the connection changed, so a
   screen reader heard nothing of the status until then: src/status.js now has keyWords(n), which src/ui.js calls as soon as the bar is
   drawn, and redraw() calls it after every change. The status bar and Who is using Clavis now carry a space between their parts (not
@@ -1822,3 +1825,58 @@ THE FAMILY'S CONVENTIONS (keep them)
   THE SUITE on build 181, laid on the other session's 180 (39 files, t_lang among them, one test at a time, the served page checked by its SHA-256
   before and after, ad8beb38…): 38 files with 1,479 checks passed and t_lang passed, 0 failures. Its first run under the number 180 (37 files,
   41034db8…) had given 1,432 checks passed and t_lang passed, 0 failures.
+- Build 182 (5 December): Settings, a page of its own, at parity with Ingenium's.
+  HER WORDS (29 November): "Also, please give Clavis its own Custodia and Settings page I want full parity with Ingenium's pages and all
+  of their functions but repurposed and customised for the Clavis app (I will want the same edits and upgrades made to my other apps
+  Carpe Diem, The Forge and Inkwell)." And after build 179: "I approve of the Vesta page but I don't like the black selector for the page
+  please change that."
+  WHAT WAS FOUND. Ingenium's Settings (its r278, 6.84) is one console (Find a setting, Show every setting at once, the room keys, and
+  section keys with a line) over cards, each with a title and an icon, and each setting a row with its name at the left and its control
+  at the right; its r234 splits rooms into sections and keeps the section chosen last. Clavis had only the panel Display and settings,
+  whose rooms were built inside the panel itself.
+  ONE SET OF SETTINGS. UI.settingsRooms(draw) in src/ui2.js now builds the rooms (Look, Reading, Calm and focus, Search, Your data, and
+  the Author Studio in the master copy) for the panel and the page alike, so a setting is one setting wherever it is changed; draw is
+  what to redraw when a choice changes what its room shows. UI.settings(room) is the panel, kept for a quick change, with a key at its
+  top, "Open the Settings page ›" (#set-page), which opens the page on the room shown. On the Settings page itself, the panel's ways in
+  (the top bar's Display key, the Menu's first row) do not open a second copy over it: they bring the focus to the page's Find a setting
+  (UI.settingsHere).
+  THE PAGE (src/settings.js; UI.settingsPage, LV.settingsPage; the route #/settings, with ?room= and &sec=). Its way in is the Menu's
+  rooms, after Vesta (mn-settings, 🎛, its medallion the sliders upright, so it is not the Display key's own); the trail reads Home ›
+  Settings and the window Settings · Clavis. The head: the medallion, "Clavis · every setting", Settings, and its line. The console:
+  Find a setting (the matching rows, room by room, each in its card, with how many match, or that no setting has those words; no room is
+  chosen while finding); Every setting at once (every room and section in order, each named; pressed again, it gives back the room and
+  section chosen last); the room keys with drawn icons (the arrows, Home and End move between them); under them the room's line, or, for
+  Search and Your data, the section keys and the section's line. The cards: Look (Day and night; Home; Language), Reading (The text; In
+  the reader; The results), Calm and focus (Movement; Fewer things at once; Keeping hold), Search in three sections (The whole web:
+  Reaching the web, Your browser; Sources: What is asked, Tabs on the results, Every source; Scholarly: Your university library, Keys of
+  your own), Your data in four (What is kept: History and answers; Back up and move: Your library, Sealed backups; Storage; Sign-in and
+  reset: Your sign-in, Start again), and the Author Studio. A setting with no card of its own would fall into a More card (none does;
+  the test checks it). The room chosen last is kept (clavis_setRoom), and in each room the section chosen last (clavis_setSect_<room>).
+  THE ROW. The setting's name and what it does at the left; its control at the right, level with the name. When the control would leave
+  the name less than 12rem (Text size, a long switch, keys with words, or a longer language), the control moves under the name rather
+  than squeezing it. The long ones (The whole web, Your browser, Tabs on the results, Every source, Your university library, Keys of
+  your own) always lie under their names, their cards across the whole width. On a phone every control lies under its name.
+  YOUR DATA ADDS TWO ROWS of the page's own: Sealed backups (when one was last made on this device, from clavis_lastBackup, and Make or
+  open one, which opens the Status panel on its Backups) and Your sign-in (a guest is told no sign-in is set yet and offered Protect
+  Clavis; signed in, Open the sign-in; both open the Status panel on its Protection).
+  THE CHOSEN KEY. By Day, the chosen room, section and choice on the page are raised in the day's own tint inside a champagne ring, as
+  Vesta's tabs since 179, never in the dark key; by Night they keep the night's own key. The panel keeps Clavis's usual chosen key (the
+  question asked after 179, in Vesta only or everywhere, still stands).
+  MENDED WHILE TESTING. The first layout let a control take all the width it wanted: the Author Studio's name was left 3 px wide, Your
+  sign-in's 23 px and Sealed backups' 73 px, a word to a line. The rows now wrap as above (no name beside its control is narrower than
+  198 px in English, French or Kreyòl at 1280 px, and nothing overflows at 1280 or 900 px). The first anatomy check failed because each
+  control sat halfway down its description; controls now sit level with their names. One of the test's own expectations was wrong (it
+  asked for Sign-in and reset back after Every setting at once, where the section chosen last was Back up and move).
+  TESTS. New tests/t_settings182.js (47 checks): the Menu's way in, its medallion and tip; the route, the trail and the window's name;
+  the head; the room keys and icons in the panel's order; Look first with its line; Find a setting beside Every setting at once; the
+  card anatomy; Dress chosen on the page and on the panel alike; the day's tint on the chosen keys by Day (never the dark key), the
+  night's by Night; Reading's cards; the reading ruler switched on the page and on in the panel; the panel's key to the page; Search's
+  three sections in order, a wide row under its name; Your data's four; the room and section kept across a reload, each room its own;
+  the arrows; Your sign-in and Sealed backups, each opening its part of the Status panel; Find a setting (ruler, no match, brave);
+  Every setting at once (six rooms, every row of the panel, none in More, and back); the Display key on the page; no id twice; no
+  console error; French and Kreyòl; a phone (no overflow, controls under names). t_menu counts eleven tiles; t_smoke finds Settings
+  after Vesta among the Menu's rows. What's new has build 182 in three languages.
+  PUSHED AT HER WORD (5 December): "I approve of the previews, please commit and push it everywhere and continue working on my requests."
+  t_settings182 (47), t_menu (22), t_smoke (188), t_display162 (6) and t_scholar (22) had passed on the final page (c2dda3e1…); THE
+  SUITE on that page was running at the push, 19 of its 39 files passed (468 checks) and 0 failures so far; its whole result is
+  recorded under build 183.

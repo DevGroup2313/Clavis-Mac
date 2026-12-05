@@ -227,6 +227,9 @@ UI.history=function(m,p,g){var v=h("div.view");m.appendChild(v);document.title=T
    folded away until asked for. */
 /* build 167, her words (as for every app of hers): "What's new": the latest builds, newest first, folded in About */
 var NEWS=[
+  ["182",T("Settings has a page of its own, as Ingenium’s has. One console at the top finds any setting by its words, shows every setting at once, and holds the rooms. Search and Your data open in sections, and the room and the section you chose last are kept. Each card has its title and its icon, and each setting is a row: its name and what it does on the left, its control on the right. The chosen room and choice are raised in the day’s own colour, never in the dark key. Your data adds your sealed backups and your sign-in. The Menu holds the page among the rooms, and Display and settings stays for a quick change.",
+    "Les réglages ont une page à eux, comme ceux d’Ingenium. Une console en haut trouve tout réglage par ses mots, montre tous les réglages à la fois et tient les salles. Recherche et Vos données s’ouvrent en sections, et la salle et la section choisies en dernier sont gardées. Chaque carte a son titre et son icône, et chaque réglage est une ligne : son nom et ce qu’il fait à gauche, sa commande à droite. La salle et le choix retenus sont mis en relief dans la couleur du jour, jamais dans la touche sombre. Vos données ajoute vos sauvegardes scellées et votre connexion. Le Menu tient la page parmi les salles, et Affichage et réglages reste là pour un changement rapide.",
+    "Reglaj yo gen yon paj pa yo, tankou pa Ingenium. Yon konsòl anlè jwenn nenpòt reglaj ak mo li yo, montre tout reglaj yo ansanm epi kenbe sal yo. Rechèch ak Done ou yo louvri an seksyon, epi sal ak seksyon ou te chwazi dènye a rete. Chak kat gen tit li ak ikòn li, epi chak reglaj se yon liy: non li ak sa li fè sou bò goch, kontwòl li sou bò dwat. Sal ak chwa ou pran an leve nan koulè jou a, janm nan touch nwa a. Done ou yo ajoute sovgad sele ou yo ak koneksyon ou. Meni an kenbe paj la pami sal yo, epi Afichaj ak reglaj rete pou yon ti chanjman rapid.")],
   ["181",T("At the desk comes to the Online key. Its Status panel opens on your status: At the desk, Stepped away, Deep in study, In a session or Out of session, with its dot on the key and its time today. Below it: Sync with Clepsydra, a Time report for the day and the week, the Clepsydra and Custodia, and who is using Clavis, with Lock Clavis and Sign out. A guest is told plainly that nothing can be sealed, and is offered a sign-in. The time is counted on this device only, and sealed with everything else once you sign in.",
     "À mon bureau arrive sur la touche En ligne. Son panneau Statut s’ouvre sur votre statut : À mon bureau, Absent un moment, En pleine étude, En séance ou Hors séance, avec sa pastille sur la touche et son temps aujourd’hui. Dessous : Synchroniser avec la Clepsydre, un rapport du temps pour la journée et la semaine, la Clepsydre et Custodia, et qui utilise Clavis, avec Verrouiller Clavis et Se déconnecter. Un invité apprend clairement que rien ne peut être scellé, et une connexion lui est proposée. Le temps n’est compté que sur cet appareil, et il est scellé avec tout le reste dès que vous vous connectez.",
     "Sou biwo a vin sou bouton Konekte a. Panno Estati li louvri sou estati ou: Sou biwo a, Soti yon ti moman, Plonje nan etid, Nan yon seyans oswa Andeyò seyans, ak ti pwen li sou bouton an ak tan li jodi a. Anba li: Senkronize ak Klepsid la, yon rapò tan pou jounen an ak semèn nan, Klepsid la ak Custodia, ak kiyès k ap sèvi ak Clavis, ak Fèmen Clavis ak Dekonekte. Yo di yon envite klèman ke anyen pa ka sele, epi yo ofri l yon koneksyon. Tan an konte sou aparèy sa a sèlman, e li sele ak tout lòt bagay yo depi ou konekte.")],
@@ -331,8 +334,9 @@ UI.about=function(){var names=function(o){return Object.keys(o).map(function(k){
     h("div.copy",{text:"© "+LV.YEAR+" "+LV.AUTHOR+T(". All rights reserved. Build ",". Tous droits réservés. Version ")+LV.BUILD+(LV.ED?" · "+LV.edName():"")+"."})])]});};
 
 /* ---------- Display, in rooms ---------- */
-UI.settings=function(room){var S=LV.S,body=h("div"),rooms=h("div.seg",{role:"tablist",style:{margin:"0 0 .4rem"}}),line=h("p.roomline"),box=h("div"),find=h("input.findset",{type:"search",placeholder:T("Find a setting…","Trouver un réglage…"),"aria-label":T("Find a setting","Trouver un réglage")});
-  var all=false;body.appendChild(find);body.appendChild(rooms);body.appendChild(line);body.appendChild(box);
+/* build 182: the rooms are made by UI.settingsRooms, for this panel and for the Settings page (src/settings.js) alike, so a setting is one
+   setting wherever it is changed; draw is what to redraw when a choice changes what its room shows */
+UI.settingsRooms=function(draw){var S=LV.S;
   function opt(ico,label,ctl,tip,words){return {ico:ico,label:label,ctl:ctl,tip:tip,words:LV.fold(label+" "+(tip||"")+" "+(words||""))};}
   function seg(k,opts,after){return function(){return UI.seg(opts,S[k],function(v){var val=v==="true"?true:v==="false"?false:/^\d+$/.test(v)?+v:v;LV.set(k,val);if(after)after(val);},"");};}
   function sw(k,lab,after){return function(){var c=h("input",{type:"checkbox",checked:!!S[k],on:{change:function(){LV.set(k,c.checked);if(after)after(c.checked);}}});return h("label.switch",null,[c,h("span.track",{"aria-hidden":"true"}),lab]);};}
@@ -494,6 +498,17 @@ UI.settings=function(room){var S=LV.S,body=h("div"),rooms=h("div.seg",{role:"tab
     "author studio troubleshoot diagnostics errors words names look rewrite rename atelier auteur depannage erreurs mots noms")]};
   function srcList(map){var g=h("div.srcs");Object.keys(map).forEach(function(k){var s=map[k],c=h("input",{type:"checkbox",checked:S.src[k]!==false,on:{change:function(){S.src[k]=c.checked;LV.save();LV.search.forget();}}});
     g.appendChild(h("label",null,[c,h("span",null,[s.name,h("small",{text:T(s.about[0],s.about[1])})])]));});return g;}
+  return R;};
+UI.settings=function(room){
+  /* build 182: on the Settings page itself, the panel's way in opens the room asked for there, rather than a second copy of it over the page */
+  if(LV.route().path==="settings"&&UI.settingsHere&&UI.settingsHere(room))return;
+  var body=h("div"),rooms=h("div.seg",{role:"tablist",style:{margin:"0 0 .4rem"}}),line=h("p.roomline"),box=h("div"),find=h("input.findset",{type:"search",placeholder:T("Find a setting…","Trouver un réglage…"),"aria-label":T("Find a setting","Trouver un réglage")});
+  var all=false;
+  /* build 182: the panel is for a quick change; the Settings page holds the same settings, room by room, in cards */
+  body.appendChild(h("div.set-pagekey",null,[UI.key([h("span",{text:T("Open the Settings page","Ouvrir la page Réglages","Louvri paj Reglaj la")}),h("span",{"aria-hidden":"true",text:" ›"})],
+    function(){var r=all?null:room;UI.closeSheet();LV.go("settings",{room:r});},"tiny ghost",{id:"set-page"})]));
+  body.appendChild(find);body.appendChild(rooms);body.appendChild(line);body.appendChild(box);
+  var R=UI.settingsRooms(function(){draw();});
   var keys=Object.keys(R);room=room&&R[room]?room:"look";
   keys.forEach(function(k){rooms.appendChild(h("button.key.small",{type:"button",role:"tab","aria-selected":k===room?"true":"false","aria-pressed":k===room?"true":"false",on:{click:function(){room=k;all=false;find.value="";draw();}}},R[k].name));});
   var allKey=UI.key(T("Every setting at once","Tous les réglages"),function(){all=!all;draw();},"small ghost",{id:"set-all"});rooms.appendChild(allKey);

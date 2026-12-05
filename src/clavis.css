@@ -4901,3 +4901,85 @@ html[data-dress="night"] .pd-mk{color:#efe5fa;background:radial-gradient(circle 
 .pd-total{margin:0;text-align:right;font-size:.74rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
 @media (max-width:420px){.pd-rrow{grid-template-columns:.62rem minmax(0,6rem) minmax(0,1fr) 4.9rem;gap:.45rem}.pd-clock{display:none}}
 html[data-motion="still"] .pd-row,html[data-sc-calm] .pd-row{transition:none}
+
+/* ============ build 182: Settings, a page of its own (src/settings.js) ============
+   Ingenium's console and card anatomy in Clavis's surfaces: the paper card, the fine hair line, the champagne rim. The chosen room, section
+   and choice are raised in the day's tint inside a champagne ring, as Vesta's tabs (her words, build 179: "I don't like the black selector
+   for the page"); by Night they keep the night's own key. Nothing tilts; keys rise 2 px under the pointer and sink 1 px when pressed. */
+#settings-page{max-width:1180px}
+#settings-page .sp-head{display:flex;align-items:center;gap:1.1rem;margin:.4rem 0 1.1rem}
+#settings-page .sp-medal{flex:none;display:grid;place-items:center;width:3.6rem;height:3.6rem;border-radius:50%;color:var(--t-ink,var(--gold-ink));
+  background:radial-gradient(circle at 34% 28%,var(--paper),var(--paper-3));
+  box-shadow:inset 0 0 0 1px rgba(190,156,92,.55),inset 0 0 0 4px var(--paper),inset 0 0 0 5px rgba(190,156,92,.28),0 2px 0 rgba(190,156,92,.22),0 10px 22px -12px rgba(var(--fam),.45)}
+#settings-page .sp-words{min-width:0}
+#settings-page .sp-title{margin:.15rem 0 .3rem}
+#settings-page .sp-lede{margin:0;font-size:.95rem}
+/* the console */
+#settings-page .sp-console{position:relative;margin:0 0 1.1rem;padding:.9rem 1rem 0;border-radius:var(--r-lg);background:linear-gradient(180deg,var(--paper),var(--paper-2));box-shadow:var(--card)}
+#settings-page .sp-findrow{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+#settings-page .sp-findbox{position:relative;flex:1 1 18rem;min-width:0;margin:0}
+#settings-page .sp-fi{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);display:grid;color:var(--ink-3);pointer-events:none}
+#settings-page .sp-find{margin:0;padding-left:2.4rem}
+#settings-page .sp-all{display:inline-flex;align-items:center;gap:.45rem}
+#settings-page .sp-ki{display:inline-grid;place-items:center;flex:none}
+#settings-page .sp-rooms{display:flex;flex-wrap:wrap;gap:.5rem;margin:.85rem 0 0;padding:0 0 .85rem}
+#settings-page .sp-room,#settings-page .sp-sect{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;gap:.5rem;min-height:2.35rem;padding:.35rem .95rem .35rem .7rem;
+  border-radius:.85rem;border:1px solid var(--key-line);background:var(--key-face);color:var(--ink-2);font:600 .86rem/1.2 var(--sans);cursor:pointer;
+  box-shadow:0 2px 0 rgba(var(--fam),.10),0 6px 14px -10px rgba(var(--fam),.35),inset 0 1px 0 rgba(255,255,255,.75);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform calc(.16s * var(--dur)) var(--ease),box-shadow calc(.16s * var(--dur)) var(--ease),color .16s ease}
+#settings-page .sp-room .sp-ki,#settings-page .sp-sect .sp-ki{color:var(--gold-ink)}
+#settings-page .sp-room:hover,#settings-page .sp-sect:hover{transform:translateY(-2px);color:var(--ink);box-shadow:0 3px 0 rgba(var(--fam),.10),0 12px 20px -12px rgba(var(--fam),.42),inset 0 1px 0 rgba(255,255,255,.8)}
+#settings-page .sp-room:active,#settings-page .sp-sect:active{transform:translateY(1px);transition-duration:.06s}
+#settings-page .sp-room:focus-visible,#settings-page .sp-sect:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+#settings-page .sp-room[aria-selected="true"],#settings-page .sp-sect[aria-selected="true"],#settings-page .sp-all[aria-pressed="true"]{color:var(--on-prim);background:var(--prim-face);border-color:var(--prim-line);
+  box-shadow:0 2px 0 var(--prim-lip),0 10px 22px -12px rgba(var(--fam),.5),inset 0 0 0 1px var(--prim-gilt)}
+#settings-page .sp-room[aria-selected="true"] .sp-ki,#settings-page .sp-sect[aria-selected="true"] .sp-ki,#settings-page .sp-all[aria-pressed="true"] .sp-ki{color:inherit}
+/* the tier under the rooms: the room's line, or the section keys and the section's line */
+#settings-page .sp-tier{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .9rem;margin:0 -1rem;padding:.7rem 1rem .8rem;border-top:1px solid var(--hair);border-radius:0 0 var(--r-lg) var(--r-lg);background:rgba(var(--fam),.025)}
+#settings-page .sp-tier:empty{display:none}
+#settings-page .sp-sects{display:flex;flex-wrap:wrap;gap:.45rem}
+#settings-page .sp-sect{min-height:2.1rem;font-size:.82rem;padding:.3rem .85rem .3rem .6rem;border-radius:.75rem}
+#settings-page .sp-says{flex:1 1 18rem;min-width:0;margin:0;font-size:.85rem;line-height:1.5;color:var(--ink-2);max-width:72ch}
+/* the cards */
+#settings-page .sp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,31rem),1fr));gap:1rem;align-items:start;margin:0 0 1.2rem}
+#settings-page .sp-card{min-width:0;padding:.95rem 1.15rem .35rem;border-radius:var(--r-lg);background:linear-gradient(180deg,var(--paper),var(--paper-2));box-shadow:var(--card)}
+#settings-page .sp-card.wide{grid-column:1/-1}
+#settings-page .sp-ch{display:flex;align-items:center;gap:.6rem;margin:0 0 .35rem;font:600 1.12rem/1.2 var(--serif);color:var(--ink)}
+#settings-page .sp-ci{display:inline-grid;place-items:center;flex:none;width:1.85rem;height:1.85rem;border-radius:.6rem;color:var(--t-ink,var(--gold-ink));
+  background:color-mix(in srgb,var(--t3,#b48cbb) 16%,var(--paper));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t3,#b48cbb) 34%,transparent)}
+/* a row: the name at the left, the control at the right and level with the name; when the control would leave the name less than
+   12rem (a long switch, keys with words, a longer language), the control moves under the name instead of squeezing it */
+#settings-page .sp-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.55rem 1.2rem;padding:.75rem 0;border-top:1px solid var(--hair)}
+#settings-page .sp-row:first-of-type{border-top:0}
+#settings-page .sp-name{flex:1 1 12rem;min-width:0}
+#settings-page .sp-name b{display:block;font-weight:650;font-size:.93rem;color:var(--ink)}
+#settings-page .sp-name small{display:block;margin:.2rem 0 0;font-size:.8rem;line-height:1.45;color:var(--ink-3);max-width:62ch}
+#settings-page .sp-ctl{flex:0 1 auto;min-width:0;max-width:min(100%,27rem)}
+#settings-page .sp-ctl > .seg{max-width:100%}
+#settings-page .sp-ctl label.switch{max-width:16rem}
+#settings-page .sp-row.wide .sp-name,#settings-page .sp-row.wide .sp-ctl{flex-basis:100%}
+#settings-page .sp-row.wide .sp-ctl{max-width:none}
+#settings-page .sp-keys{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem}
+#settings-page .sp-keys .small{max-width:20rem}
+#settings-page .sp-roomname{margin:1.4rem 0 .55rem}
+#settings-page .sp-secname{margin:.2rem 0 .5rem;font:600 .95rem/1.2 var(--serif);color:var(--ink-2)}
+#settings-page.sp-every .sp-tier,#settings-page.sp-finding .sp-tier{padding-top:.6rem}
+/* the chosen choice by Day: the day's tint, raised, in a champagne ring (never the dark key) */
+html[data-dress="day"] #settings-page .sp-room[aria-selected="true"],html[data-dress="day"] #settings-page .sp-sect[aria-selected="true"],
+html[data-dress="day"] #settings-page .sp-all[aria-pressed="true"],html[data-dress="day"] #settings-page .seg .key[aria-pressed="true"]{
+  background:linear-gradient(180deg,#fffdfe 0%,color-mix(in srgb,var(--t3,#b48cbb) 14%,#fff) 52%,color-mix(in srgb,var(--t3,#b48cbb) 30%,#fff) 100%);
+  border-color:color-mix(in srgb,var(--t3,#b48cbb) 70%,transparent);color:var(--t-ink,#61386a);text-shadow:none;
+  box-shadow:0 2px 0 color-mix(in srgb,var(--t3,#b48cbb) 55%,#fff),0 10px 22px -12px color-mix(in srgb,var(--t-ink,#61386a) 55%,transparent),
+    inset 0 0 0 1px rgba(190,156,92,.5),inset 0 1px 0 rgba(255,255,255,.95)}
+html[data-dress="day"] #settings-page .seg .key[aria-pressed="true"]:hover{filter:none;color:var(--t-ink,#61386a)}
+html[data-dress="day"] #settings-page .sp-room[aria-selected="true"] .sp-ki,html[data-dress="day"] #settings-page .sp-sect[aria-selected="true"] .sp-ki,
+html[data-dress="day"] #settings-page .sp-all[aria-pressed="true"] .sp-ki{color:var(--t-ink,#61386a)}
+html[data-depth="flat"] #settings-page .sp-room,html[data-depth="flat"] #settings-page .sp-sect{box-shadow:none}
+html[data-motion="still"] #settings-page .sp-room,html[data-motion="still"] #settings-page .sp-sect{transition:none;transform:none !important}
+@media (max-width:720px){
+  #settings-page .sp-head{gap:.8rem}#settings-page .sp-medal{width:3rem;height:3rem}
+  #settings-page .sp-name{flex-basis:100%}#settings-page .sp-ctl{max-width:100%}
+  #settings-page .sp-rooms{gap:.4rem}#settings-page .sp-room{padding:.3rem .75rem .3rem .55rem;font-size:.82rem}}
+/* the panel's key to the page: a quiet row of its own, at the right, above the find box */
+.set-pagekey{display:flex;justify-content:flex-end;margin:-.2rem 0 .55rem}
+.set-pagekey .key{gap:.15rem}
