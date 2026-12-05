@@ -54,6 +54,7 @@ var I={
   lock:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.2 10.5V7.6a3.8 3.8 0 0 1 7.6 0v2.9"/><path d="M12 14.4v2.4"/>',
   reset:'<path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M4.2 4.2v3.9h3.9"/>',
   more:'<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>',
+  bring:'<path d="M12 3.6v10.2"/><path d="m7.9 9.9 4.1 4.1 4.1-4.1"/><path d="M4 14.6v3.5a1.7 1.7 0 0 0 1.7 1.7h12.6a1.7 1.7 0 0 0 1.7-1.7v-3.5"/>',
   find:'<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.2 5.2"/>',
   all:'<rect x="4" y="4" width="6.6" height="6.6" rx="1.4"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.4"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.4"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.4"/>'};
 function ico(k,size){return '<svg viewBox="0 0 24 24" width="'+(size||16)+'" height="'+(size||16)+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(I[k]||I.more)+'</svg>';}
@@ -97,9 +98,11 @@ function plan(){return {
       line:T("What this device writes down as you search, and the answers it keeps so a search can come back with no connection.","Ce que cet appareil note pendant vos recherches, et les réponses qu’il garde pour qu’une recherche revienne sans connexion.","Sa aparèy sa a ekri pandan w ap chèche, ak repons li kenbe pou yon rechèch ka tounen san koneksyon."),
       cards:[{id:"history",ic:"clock",name:T("History and answers","Historique et réponses","Istwa ak repons"),has:["🕘","🧹"]}]},
     {id:"move",ic:"books",name:T("Back up and move","Sauvegarder et déménager","Sove epi deplase"),
-      line:T("Your library as one file to carry to another device, and sealed backups of everything Clavis keeps.","Votre bibliothèque en un fichier à porter sur un autre appareil, et des sauvegardes scellées de tout ce que garde Clavis.","Bibliyotèk ou nan yon sèl fichye pou pote sou yon lòt aparèy, ak sovgad sele tout sa Clavis kenbe."),
+      line:T("Your library as one file to carry to another device, sealed backups of everything Clavis keeps, and what you bring in from other browsers.","Votre bibliothèque en un fichier à porter sur un autre appareil, des sauvegardes scellées de tout ce que garde Clavis, et ce que vous importez d’autres navigateurs.","Bibliyotèk ou nan yon sèl fichye pou pote sou yon lòt aparèy, sovgad sele tout sa Clavis kenbe, ak sa ou pote soti nan lòt navigatè."),
       cards:[{id:"library",ic:"books",name:T("Your library","Votre bibliothèque","Bibliyotèk ou"),has:["📦"]},
-        {id:"sealed",ic:"seal",name:T("Sealed backups","Sauvegardes scellées","Sovgad sele"),has:["✉"]}]},
+        {id:"sealed",ic:"seal",name:T("Sealed backups","Sauvegardes scellées","Sovgad sele"),has:["✉"]},
+        /* build 185 (src/bringin.js) */
+        {id:"bring",ic:"bring",name:T("Bring in from another browser","Importer depuis un autre navigateur","Pote soti nan yon lòt navigatè"),has:["📥"],full:true}]},
     {id:"room",ic:"disk",name:T("Storage","Stockage","Depo"),
       line:T("How much room Clavis takes here, and a way to start the app afresh if it glitches.","La place que prend Clavis ici, et un moyen de relancer l’app si elle se fige.","Konbyen plas Clavis pran isit la, ak yon fason pou rekòmanse app la si li bloke."),
       cards:[{id:"storage",ic:"disk",name:T("Storage","Stockage","Depo"),has:["💾","🔄"]}]},
@@ -172,7 +175,8 @@ UI.settingsPage=function(m,p){p=p||{};
   function row(o,wide){var c;try{c=o.ctl();}catch(e){c=h("span.small.muted",{text:String(e&&e.message||e)});}
     return h("div.sp-row"+(wide?".wide":""),{"data-ico":nz(o.ico)},[h("div.sp-name",null,[h("b",{text:o.label}),o.tip?h("small",{text:o.tip}):null]),h("div.sp-ctl",null,[c])]);}
   function card(x){var wide=(x.c.wide||[]).map(nz),el=h("section.sp-card",{id:"sp-card-"+x.c.id,"data-card":x.c.id},[h("h2.sp-ch",null,[h("span.sp-ci",{"aria-hidden":"true",html:ico(x.c.ic,15)}),h("span",{text:x.c.name})])]);
-    var any=false;x.rows.forEach(function(o){var w=wide.indexOf(nz(o.ico))>=0;if(w)any=true;el.appendChild(row(o,w));});if(any)el.classList.add("wide");return el;}
+    /* a card is the full width when a row needs it (its control under its name), or when it asks to be (full), its rows then laid out as any other */
+    var any=!!x.c.full;x.rows.forEach(function(o){var w=wide.indexOf(nz(o.ico))>=0;if(w)any=true;el.appendChild(row(o,w));});if(any)el.classList.add("wide");return el;}
   function grid(list){var g=h("div.sp-grid");list.forEach(function(x){g.appendChild(card(x));});return g;}
   function paint(scroll){if(!v.isConnected)return;LV.clear(box);LV.clear(tier);
     var f=LV.fold(find.value.trim());v.setAttribute("data-room",room);v.classList.toggle("sp-every",all&&!f);v.classList.toggle("sp-finding",!!f);

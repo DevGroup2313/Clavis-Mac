@@ -4973,14 +4973,15 @@ html[data-motion="still"] .pd-row,html[data-sc-calm] .pd-row{transition:none}
 #settings-page .sp-roomname{margin:1.4rem 0 .55rem}
 #settings-page .sp-secname{margin:.2rem 0 .5rem;font:600 .95rem/1.2 var(--serif);color:var(--ink-2)}
 #settings-page.sp-every .sp-tier,#settings-page.sp-finding .sp-tier{padding-top:.6rem}
-/* the chosen choice by Day: the day's tint, raised, in a champagne ring (never the dark key) */
+/* the chosen choice by Day: the day's tint, raised, in a champagne ring (never the dark key); the Settings page, and Bring in's Look through (build 185) */
 html[data-dress="day"] #settings-page .sp-room[aria-selected="true"],html[data-dress="day"] #settings-page .sp-sect[aria-selected="true"],
-html[data-dress="day"] #settings-page .sp-all[aria-pressed="true"],html[data-dress="day"] #settings-page .seg .key[aria-pressed="true"]{
+html[data-dress="day"] #settings-page .sp-all[aria-pressed="true"],html[data-dress="day"] #settings-page .seg .key[aria-pressed="true"],
+html[data-dress="day"] .bi-look .seg .key[aria-pressed="true"]{
   background:linear-gradient(180deg,#fffdfe 0%,color-mix(in srgb,var(--t3,#b48cbb) 14%,#fff) 52%,color-mix(in srgb,var(--t3,#b48cbb) 30%,#fff) 100%);
   border-color:color-mix(in srgb,var(--t3,#b48cbb) 70%,transparent);color:var(--t-ink,#61386a);text-shadow:none;
   box-shadow:0 2px 0 color-mix(in srgb,var(--t3,#b48cbb) 55%,#fff),0 10px 22px -12px color-mix(in srgb,var(--t-ink,#61386a) 55%,transparent),
     inset 0 0 0 1px rgba(190,156,92,.5),inset 0 1px 0 rgba(255,255,255,.95)}
-html[data-dress="day"] #settings-page .seg .key[aria-pressed="true"]:hover{filter:none;color:var(--t-ink,#61386a)}
+html[data-dress="day"] #settings-page .seg .key[aria-pressed="true"]:hover,html[data-dress="day"] .bi-look .seg .key[aria-pressed="true"]:hover{filter:none;color:var(--t-ink,#61386a)}
 html[data-dress="day"] #settings-page .sp-room[aria-selected="true"] .sp-ki,html[data-dress="day"] #settings-page .sp-sect[aria-selected="true"] .sp-ki,
 html[data-dress="day"] #settings-page .sp-all[aria-pressed="true"] .sp-ki{color:var(--t-ink,#61386a)}
 html[data-depth="flat"] #settings-page .sp-room,html[data-depth="flat"] #settings-page .sp-sect{box-shadow:none}
@@ -5192,3 +5193,31 @@ html[data-dress="night"] #cv-ac{background:var(--paper-2);box-shadow:0 0 0 1px r
 .ac-x:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
 .ac-add{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
 .ac-add .field{flex:1 1 12rem;min-width:0}
+
+/* build 185: Bring in from another browser (src/bringin.js): the sheet, History's Brought in, and looking through */
+.bi-sheet .bi-lede{margin:0 0 .4rem;color:var(--ink-2)}
+.bi .eyebrow{margin:1.05rem 0 .45rem}
+.bi-from{display:flex;flex-wrap:wrap;gap:.4rem}
+.bi-steps{margin:.75rem 0 .1rem;padding-left:1.35rem;display:grid;gap:.38rem;font-size:.92rem;line-height:1.45}
+.bi-drop{margin:.15rem 0 .8rem}
+.bi-goes{margin:.2rem 0 0;padding-left:1.15rem;display:grid;gap:.25rem;font-size:.86rem;color:var(--ink-2)}
+.bi-files{list-style:none;margin:0 0 .85rem;padding:0;display:grid;gap:.3rem;font-size:.9rem}
+.bi-files li{padding:.38rem .65rem;border-radius:var(--r-sm);background:var(--paper-2);overflow-wrap:anywhere}
+.bi-warn{color:#a3354d}
+.bi-files li.bi-warn{background:color-mix(in srgb,#a3354d 8%,var(--paper));box-shadow:inset 0 0 0 1px color-mix(in srgb,#a3354d 40%,transparent)}
+html[data-dress="night"] .bi-warn{color:#e08a9c}
+html[data-dress="night"] .bi-files li.bi-warn{background:color-mix(in srgb,#e08a9c 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#e08a9c 40%,transparent)}
+.bi-take{display:grid;gap:.45rem;margin:.1rem 0 .7rem}
+.bi-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem .5rem;cursor:pointer}
+.bi-row input{accent-color:var(--accent);transform:translateY(1px)}
+.bi-left{margin:.2rem 0 .6rem}
+.bi-keys{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem}
+.bi-reading{margin:.4rem 0 .7rem}
+.bi-bar{height:.5rem;border-radius:99px;background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--hair-2);overflow:hidden}
+.bi-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+html[data-motion="still"] .bi-bar i{transition:none}
+.bi-done{font-weight:600;margin:.2rem 0 .5rem}
+.bi-card{margin-bottom:.8rem}
+.bi-look .findset{margin:.65rem 0 .3rem}
+.bi-list{margin-top:.4rem}
+.bi-list a{overflow-wrap:anywhere}

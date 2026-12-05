@@ -1198,9 +1198,10 @@ STATE
   (build 177); a reworked Vesta page with no mention of Ingenium (179); the full "At the desk" status bar and panel inside the Online
   panel, with Custodia's and Clepsydra's whole systems and the sign-in and sign-out (181); Clavis's own Settings page (182); Clavis's
   own Custodia page, every key Clavis keeps and its ways back (183); autocorrect in US and UK English, French and Kreyòl, with a
-  Writing room in Settings (184).
+  Writing room in Settings (184); bookmarks, history, searches and reading lists brought in from Google, Chrome, Safari, Firefox,
+  Edge, DuckDuckGo and other browsers, sealed as they are kept, inside the sign-in only (185).
   STILL TO DO: the live time opening Sky in Ingenium and Phaistos too; autocorrect and Clavis itself in Spanish, then Italian and
-  Portuguese, then the other Latin languages; imports from other engines and browsers, encrypted end to end; maximum security.
+  Portuguese, then the other Latin languages; maximum security (the review and hardening, build 186 onward).
 - STOPPED BY ME (28 November), my words: "Stop this, looks absolutely horrible." This was a preview only (never built or pushed): Carpe
   Diem's Author Studio restyled toward Clavis's studio (a nib mark, a flat rail with line icons, capsule keys, an eyebrow over a serif
   title, white step cards). Do not take up the Author Studios' makeover for Carpe Diem or Ingenium again, in this design or another,
@@ -1292,13 +1293,17 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
   node tests/t_autocorrect184.js http://127.0.0.1:8151/clavis.html (autocorrect: the five lists in the page, 68 fixed examples in the
     three languages, typing with the note, Backspace and Undo, her words, what is left alone, the search box when asked, Interpres,
     Tabula on the Desk, Did you mean in French and Kreyòl, the Writing room on the page and in the panel, Night, a US English device)
+  node tests/t_bringin185.js http://127.0.0.1:8151/clavis.html (Bring in: a guest asked to sign in first, French and Kreyòl, a Takeout
+    .zip with a passwords file and a cards file, where each thing goes, every record sealed, nothing sent, History › Brought in, Look
+    through and Find, Night, a phone, Forget, a javascript: link never drawn as a link, Clavis locking in the middle)
+  node tests/u_bringin185.js (the reader alone, in Node, on invented files that tests/bringin185_files.py makes; not a page test)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
   Every test that opens Clavis agrees to the terms first through tests/mock.js (install, or agreed(ctx) alone), as one who agreed
   before; t_terms178 alone meets the sheet, with install(ctx, { terms: false }).
 - python3 -I tools/make_notices.py -> THIRD_PARTY_NOTICES.txt; node tools/terms_txt.js -> TERMS.txt and PRIVACY.txt (the words
   of src/terms.js, in English). tools/make_apps.py runs both and puts LICENCE.txt, TERMS.txt, PRIVACY.txt and
   THIRD_PARTY_NOTICES.txt in every app; it stops if LICENCE.txt differs from Ingenium's source/licence/LICENCE_clavis.txt.
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 184.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 185.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
@@ -2033,4 +2038,72 @@ THE FAMILY'S CONVENTIONS (keep them)
   as you typed it (Backspace); 4 Kreyòl in a sticky note (lekol to lekòl); 5 The note by Night.
   BUILD 183'S GITHUB BUILDS: Mac (7c5bb3f), Windows (396e91a), iPhone and iPad, and the Fire tablet (0e62bf3) all passed.
   TO MEND IN 185: the header comment of src/autocorrect.js lists where it writes and leaves out Tabula, which the Desk ties in with
-  Slides and Scriba (the test types in Tabula).
+  Slides and Scriba (the test types in Tabula). Mended in 185.
+  NEXT: imports from Google, DuckDuckGo and other browsers, sealed (build 185); then the security review and hardening.
+- Build 185 (5 December): Bring in from another browser. Bookmarks, history, Google searches and reading lists, from the files
+  Google, Chrome, Safari, Firefox, Edge, DuckDuckGo and other browsers export, read on the device and sealed as they are kept.
+  HER WORDS (29 November): "I want to be able to export my data from Google, DuckDuckGo and other search engines and web browsers and
+  add it to Clavis so that all of my data is in one place and I can continue working with no issues. I want my data to be safely
+  stored and not be at risk of being stolen or lost inside of Clavis and its library. I want everything kept on my devices and Clavis'
+  Cloud and have everything encrypted end-to-end and have the most amount of protection and security that I can possibly get."
+  THE READER (src/bringin_read.js, window.__cvBringRead; nothing sent, nothing in the files ever run or shown as a page). Bookmarks in
+  the shared Netscape .html form (Chrome, Edge, Brave, Opera, Vivaldi, Firefox, Safari, DuckDuckGo, and Takeout's Chrome bookmarks);
+  Chrome's own Bookmarks file and Firefox's .json backup; history from Takeout (Chrome's BrowserHistory.json, time_usec) and from
+  Safari's export (History.json); Google searches from Takeout's My Activity (.json, and the .html form for its searches); Chrome's
+  reading list from Takeout and Safari's Reading List, both to For later; a .zip of any of these (Takeout's, Safari's) read in place:
+  its index, then only the files Clavis can use, each unpacked as a stream (DecompressionStream "deflate-raw"; where a device lacks
+  it, Clavis says to unzip first), Zip64 included. Links: http and https only, at most 2,048 letters, a name and password written into
+  a link taken out of it; titles plain text, at most 300 letters, direction marks taken out. Times: seconds, milliseconds,
+  microseconds and Chrome's count from 1601 are each read; a time before 6 August 1991 or far ahead is no time. Repeats are kept once.
+  GUARDS: a file inside a .zip that swells past 400 MB is stopped as it unpacks, even when the .zip's index lies about its size (the
+  unit test makes one); a text over 300 MB is left; folders at most 64 deep; at most 200,000 bookmarks, 2,000,000 visits, 1,000,000
+  searches and 20,000 for later at once (newest first).
+  NEVER TAKEN IN: passwords (Passwords.csv, logins.csv: only the first kilobyte is ever read, to know the file for what it is),
+  payment cards (known from the first lines), addresses and autofill, extensions, settings and the rest. Each such file is named, the
+  passwords and the cards in garnet, with the reason to delete it: the files a browser exports are not sealed. A Takeout .zip can hold
+  thousands of other files (photographs): those are counted on one line ("1 other file · nothing Clavis takes in"), never listed.
+  ONLY INSIDE A SIGN-IN. A guest is told that bringing in needs a sign-in, so that all of it is sealed, with Protect Clavis (the Status
+  panel's Protection); no way to choose files is offered and nothing is written. Signed in, every record is written through the lock's
+  sealing database (src/lock.js: AES-256-GCM, each record's name hidden as well): bookmarks into the library, things for later into
+  Later, pages and searches into the meta store in sealed parts of a thousand ("bi:<imp>:v:<n>", "bi:<imp>:s:<n>") under a sealed
+  index ("bi:index"). If Clavis locks while it writes, it stops at once (each write checks the lock first; a key dropped mid-seal makes
+  the write fail, never write plain); each part is named in the index before it is written, so a part cut short is found and forgotten
+  with the rest; History says "Stopped before the end; what is here is sealed."
+  WHERE IT GOES (src/bringin.js, LV.bring). Bookmarks become links in the library, each on a shelf named after its top folder (the
+  browser's own bar and menus are not her folders), the whole folder path kept with the link; a link already in the library is left as
+  she had it. Reading lists go to For later. Pages visited and searches go to History › Brought in, apart from the history Clavis
+  writes (Clear all history leaves them): a card per bringing-in ("From Google and Chrome", its date, what it brought), Look through
+  (pages or searches, newest first, a hundred at a time, Find across every part; a search searches again in Clavis; a page opens as
+  a link that leaves Clavis (target _blank, rel noopener noreferrer); a part's link is checked again when drawn, so only a web address is ever a link) and Forget it (pressed twice; the
+  bookmarks still as they came go, the ones she changed stay; its parts and its line in the index go, and the index itself when empty).
+  THE SHEET. 1 · Where from: Google, Chrome, Safari, Firefox, Edge, DuckDuckGo, Another browser, each with its steps in three languages
+  (written from each browser's menus as they stood when this was written; the menus move between versions, so the steps say where to
+  look rather than promise a path; not checked against every version). DuckDuckGo's search keeps no history of searches, and the sheet says so. 2 · The files: drop or choose (.zip, .html,
+  .json, .csv). 3 · What was found: each file and what it holds; the four kinds ticked, each to be left out; what was left aside (links
+  that are not web addresses, entries with no time, repeats). Then Bring them in, with a bar; and at the end what was kept, the
+  reminder to delete the exported files, Make a sealed backup, See them in History, Open the library.
+  WAYS IN: History (Bring in from another browser…), Settings › Your data › Back up and move (a card of its own, the full width, its
+  key at the right: settings.js now takes full:true on a card), the Display and settings panel's Your data, and What's new.
+  BY DAY the chosen tab in Look through takes the day's tint in a champagne ring, as the Settings page's chosen keys do (her words:
+  "I don't like the black selector"). Elsewhere in Clavis the chosen key of a segmented choice is still the dark key by Day; making it
+  the day's tint everywhere waits on her word.
+  TESTS. New tests/t_bringin185.js (56 checks) and tests/u_bringin185.js (51 checks on the reader alone, with tests/bringin185_files.py
+  making its invented files). What's new has build 185 in three languages. The autocorrect lists were made again (one Kreyòl word,
+  raple, moved from Wikipedia's list to Clavis's own; both are words never changed).
+  THE SUITE ON 185, one file after another against the served page (2ca19e07…, the same page served at the start and at the end):
+  43 files, 1,724 checks passed and 2 failed; t_lang passed. Both failures were in the tests, not in Clavis. t_settings182 still
+  expected two cards in Back up and move; it now expects the library, the sealed backups and Bring in. t_bringin185 read History's
+  Brought in card while History drew itself again: after a load, History draws the card, takes it away and draws it again within a
+  few milliseconds (measured with a probe in the scratchpad), so the test now waits for the card to show whole. Then, on the same
+  page: t_settings182 47 of 47 alone, and t_bringin185 56 of 56 three times alone (one check added after the suite: the Display and
+  settings panel's way in). tests/u_bringin185.js passed 51 of 51 (the suite runs only t_ files, so it is run by hand). The app
+  copies (tools/make_apps.py, 81 files) all carry the same page.
+  PICTURES (sent to her one by one, from the real page): 1 Where from; 2 What was found; 3 Brought in and sealed; 4 History,
+  Brought in; 5 Looking through; 6 By Night; 7 In Settings.
+  BUILD 184'S GITHUB BUILDS: Mac (de9d0e3), Windows (69f6736), iPhone and iPad, and the Fire tablet (b4e0857) all passed.
+  TO MEND IN 186: the header of src/bringin_read.js says a passwords file is read no further than its first line; it reads the first
+  kilobyte and looks only at its first line (the test checks the kilobyte). When a file holds more than the caps above, the newest are
+  kept and the rest are dropped without a word in "Left aside"; count them there.
+  NEXT: the security review and hardening (a content security policy, every innerHTML, the desktop apps' local server, the sign-in's
+  encryption, backups, the service worker); notes so far are in the scratchpad only. The live time opening Sky in Ingenium and
+  Phaistos stays with the other session.

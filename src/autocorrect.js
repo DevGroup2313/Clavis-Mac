@@ -21,7 +21,7 @@
    - Nothing is changed until every list she writes in is read.
    - A small note says what changed. Backspace at once, or Undo on the note, puts back what she typed (the caret where she was writing),
      and Clavis keeps that word from then on (Settings, Writing, Your words).
-   Where: the notes, the reader's and the pages' writing boxes, Interpres, Vesta, the Sky's lines, and Scriba and Slides on the Desk; never
+   Where: the notes, the reader's and the pages' writing boxes, Interpres, Vesta, the Sky's lines, and Tabula, Slides and Scriba on the Desk; never
    a password, an address, a code box or a box marked not to be checked; the search box only when she asks. */
 (function(){
 "use strict";

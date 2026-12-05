@@ -3012,6 +3012,15 @@
 "bare": true
 },
 {
+"en": "Bookmarks, history and searches from Google, Chrome, Safari, Firefox, Edge, DuckDuckGo and others, read on this device and sealed as they are kept. Passwords and payment cards are never taken in.",
+"fr": "Favoris, historique et recherches de Google, Chrome, Safari, Firefox, Edge, DuckDuckGo et d’autres, lus sur cet appareil et scellés à mesure qu’ils sont gardés. Les mots de passe et les cartes de paiement ne sont jamais importés.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Favori, istwa ak rechèch soti nan Google, Chrome, Safari, Firefox, Edge, DuckDuckGo ak lòt ankò, li sou aparèy sa a epi sele pandan yo kenbe yo. Modpas ak kat peman pa janm antre."
+},
+{
 "en": "Books",
 "fr": "Livres",
 "where": [
@@ -3150,6 +3159,33 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "Bring in from another browser",
+"fr": "Importer depuis un autre navigateur",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Pote soti nan yon lòt navigatè"
+},
+{
+"en": "Bring in from another browser…",
+"fr": "Importer depuis un autre navigateur…",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Pote soti nan yon lòt navigatè…"
+},
+{
+"en": "Bring in…",
+"fr": "Importer…",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Pote…"
 },
 {
 "en": "Bring it back",
@@ -4085,6 +4121,15 @@
 ],
 "kind": "line",
 "ht": "Clavis se pou {NAME} sèlman. Se mèt li sèlman ki ka sèvi avè l, kopye l, pataje l, vann li, chanje l oswa retire nenpòt pati ladan l."
+},
+{
+"en": "Clavis brings in what you kept in other browsers and in Google: bookmarks, the pages you visited, your Google searches and reading lists, from Google Takeout, Chrome, Safari, Firefox, Edge, DuckDuckGo and others. Everything is read on this device and sealed as it is kept, so Clavis asks for a sign-in first. Bookmarks become links in your library, each on a shelf named after its top folder; a reading list goes to For later; pages and searches go to History, under Brought in, to look through, search and forget. Passwords and payment cards are never taken in, and Clavis reminds you to delete the files you exported, which are not sealed.",
+"fr": "Clavis importe ce que vous gardiez dans d’autres navigateurs et dans Google : favoris, pages visitées, recherches Google et listes de lecture, depuis Google Takeout, Chrome, Safari, Firefox, Edge, DuckDuckGo et d’autres. Tout est lu sur cet appareil et scellé à mesure qu’il est gardé : Clavis demande donc d’abord une connexion. Les favoris deviennent des liens dans votre bibliothèque, chacun sur une étagère au nom de son dossier principal ; une liste de lecture va dans Pour plus tard ; les pages et les recherches vont dans l’Historique, sous Importé, pour les parcourir, les chercher et les oublier. Les mots de passe et les cartes de paiement ne sont jamais importés, et Clavis vous rappelle de supprimer les fichiers exportés, qui ne sont pas scellés.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Clavis pote sa ou te kenbe nan lòt navigatè ak nan Google: favori, paj ou vizite, rechèch Google ak lis lekti, soti nan Google Takeout, Chrome, Safari, Firefox, Edge, DuckDuckGo ak lòt ankò. Tout bagay li sou aparèy sa a epi sele pandan li kenbe l, kidonk Clavis mande yon koneksyon anvan. Favori yo tounen lyen nan bibliyotèk ou, chak sou yon etajè ki pote non premye dosye li; yon lis lekti ale nan Pou pita; paj ak rechèch ale nan Istwa, anba Sa ki antre, pou gade, chèche epi bliye. Modpas ak kat peman pa janm antre, epi Clavis raple w efase fichye ou te ekspòte yo, paske yo pa sele."
 },
 {
 "en": "Clavis can be your device's own browser: the Mac, Windows and the Fire tablet ask, and links open in Clavis.",

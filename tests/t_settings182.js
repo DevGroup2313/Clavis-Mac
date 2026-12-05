@@ -109,7 +109,7 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
   ok(await p.evaluate(() => LV.status.part()) === 'protect', 'which opens the Status panel on its Protection part');
   await p.keyboard.press('Escape'); await p.waitForTimeout(250);
   await sect(p, 'move');
-  ok(await cards(p) === 'library,sealed' && /None has been made/.test(await txt(p, '#sp-backup-when')), 'Back up and move: your library, and the sealed backups (none made yet)');
+  ok(await cards(p) === 'library,sealed,bring' && /None has been made/.test(await txt(p, '#sp-backup-when')), 'Back up and move: your library, the sealed backups (none made yet), and Bring in from another browser (build 185)');
   await p.click('#sp-backup'); await p.waitForSelector('#st-panel');
   ok(await p.evaluate(() => LV.status.part()) === 'keep', 'Make or open one opens the Status panel on its Backups');
   await p.keyboard.press('Escape'); await p.waitForTimeout(250);
