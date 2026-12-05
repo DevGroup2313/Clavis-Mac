@@ -117,11 +117,13 @@ function extras(R){if(!R.data)return;
       var say=s.guest?T("No sign-in yet: Clavis opens as a guest and keeps what it keeps in plain.","Pas encore de connexion : Clavis s’ouvre en invité et garde ce qu’il garde en clair.","Poko gen koneksyon: Clavis louvri tankou yon envite epi li kenbe sa li kenbe san sele."):
         T("Signed in as ","Connecté en tant que ","Konekte kòm ")+(s.user||"")+T(". Everything Clavis keeps is sealed.",". Tout ce que garde Clavis est scellé.",". Tout sa Clavis kenbe sele.");
       return h("div.sp-keys",null,[h("span.small.muted",{id:"sp-signin-says",text:say}),
-        UI.key(s.guest?T("Protect Clavis","Protéger Clavis","Pwoteje Clavis"):T("Open the sign-in","Ouvrir la connexion","Louvri koneksyon an"),function(){if(LV.status)LV.status.open("protect");},"small",{id:"sp-signin"})]);},
+        UI.key(s.guest?T("Protect Clavis","Protéger Clavis","Pwoteje Clavis"):T("Open the sign-in","Ouvrir la connexion","Louvri koneksyon an"),function(){if(LV.status)LV.status.open("protect");},"small",{id:"sp-signin"}),
+        /* build 183: every key and its ways back (src/custodia.js) */
+        UI.key("Custodia",function(){LV.go("custodia",{key:"signin"});},"small ghost",{id:"sp-custodia"})]);},
     T("A password and ten recovery words seal everything Clavis keeps on this device (AES-256-GCM). Clavis locks itself when left idle. The sign-in lives in the Status panel, under the Online key.",
       "Un mot de passe et dix mots de secours scellent tout ce que Clavis garde sur cet appareil (AES-256-GCM). Clavis se verrouille quand on le laisse inactif. La connexion se trouve dans le panneau Statut, sous la touche En ligne.",
       "Yon modpas ak dis mo pou rekipere sele tout sa Clavis kenbe sou aparèy sa a (AES-256-GCM). Clavis fèmen tèt li lè yo kite l san itilize. Koneksyon an nan panno Estati a, anba bouton Konekte a."),
-    "sign in password lock seal encrypt recovery words protect guest connexion mot de passe verrouiller koneksyon modpas"));}
+    "sign in password lock seal encrypt recovery words protect guest connexion mot de passe verrouiller koneksyon modpas custodia keys ways back cles chemins kle"));}
 
 /* the cards of a room (of one section, or of them all), each with the rows that belong to it; a row no card names comes last, in More */
 function cardsOf(R,P,k,sec){var r=R[k],p=P[k]||{};if(!r)return [];

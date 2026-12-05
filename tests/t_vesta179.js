@@ -130,7 +130,8 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
   await p.click('#vs-tab-today'); await p.waitForTimeout(400);
   const now = await p.evaluate(() => ({ now: document.querySelector('#vesta [data-sc-card="now"]').textContent, today: document.querySelector('#vesta [data-sc-card="today"]').textContent }));
   ok(/You came for: “rivers of the north”/.test(now.now) && /Found it/.test(now.now) && /Put the rest aside/.test(now.now), 'Now names what you came to search for, with Found it and Put the rest aside');
-  ok(/You opened Clavis at \d\d:\d\d/.test(now.now), 'Now says when you opened Clavis');
+  /* build 183: before ten o'clock en-GB writes the hour with one digit (0:31, as the shared support module asks), so one digit or two */
+  ok(/You opened Clavis at \d{1,2}:\d\d/.test(now.now), 'Now says when you opened Clavis');
   ok(/A thought you asked to come back to: “ring the archive about the maps”/.test(now.today), 'Today lists the thought that asked to come back today');
   ok(/No focus session yet today|focus session/.test(now.today) && /Start one/.test(now.today), 'Today lists the Clepsydra\'s sessions, with Start one');
   await keyIn(p, 'now', 'Found it'); await p.waitForTimeout(300);

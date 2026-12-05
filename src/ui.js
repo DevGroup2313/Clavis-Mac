@@ -115,6 +115,8 @@ UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
   var MI={display:'<path d="M4 7.5h9.5M17.5 7.5H20M4 16.5h3.5M11.5 16.5H20"/><circle cx="15.5" cy="7.5" r="2"/><circle cx="9.5" cy="16.5" r="2"/>',
     /* build 182: the Settings page's medallion, the sliders turned upright, so it is not the Display key's own */
     settings:'<path d="M7.5 4v9.5M7.5 17.5V20M16.5 4v3.5M16.5 11.5V20"/><circle cx="7.5" cy="15.5" r="2"/><circle cx="16.5" cy="9.5" r="2"/>',
+    /* build 183: Custodia's medallion, a key whose bow is a dial */
+    custodia:'<circle cx="8" cy="12" r="4.3"/><circle cx="8" cy="12" r="1.4"/><path d="M12.3 12h8.2M17.4 12v3M20.2 12v2.3"/>',
     home:'<path d="M3.8 11.2 12 4.3l8.2 6.9"/><path d="M5.9 9.6V19.7h12.2V9.6"/><path d="M10.2 19.7v-5.2h3.6v5.2"/>',
     library:'<path d="M4.8 4.6h3.4v14.8H4.8z"/><path d="M9.7 4.6h3.4v14.8H9.7z"/><path d="m14.7 5.5 3.2-.8 3.4 14-3.2.8z"/><path d="M4.8 8.2h3.4M9.7 8.2h3.4"/>',
     fontes:null,
@@ -151,6 +153,8 @@ UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
       row("🕘",T("History","Historique","Istwa"),T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd"),function(){LV.go("history");},"mn-history"),
       /* build 179: Vesta, one step at a time (src/vesta.js) */
       row("🪨","Vesta",T("One step at a time, for long research days","Une étape à la fois, pour les longues journées de recherche","Yon etap alafwa, pou jounen rechèch ki long"),function(){LV.go("vesta");},"mn-vesta"),
+      /* build 183: Custodia, every key Clavis keeps and its ways back (src/custodia.js) */
+      row("🗝","Custodia",T("Every key Clavis keeps, and its ways back","Chaque clé que garde Clavis, et ses chemins de retour","Chak kle Clavis kenbe, ak chemen pou tounen li yo"),function(){LV.go("custodia");},"mn-custodia"),
       /* build 182: Settings, a page of its own (src/settings.js) */
       row("🎛",T("Settings","Réglages","Reglaj"),T("Every setting, room by room, in cards","Chaque réglage, salle par salle, en cartes","Chak reglaj, sal pa sal, nan kat"),function(){LV.go("settings");},"mn-settings")]),
     /* build 130: the Desk's apps, whole (src/desk.js), named with no emoji beside them (her word); build 137: each with its own coloured mark */
@@ -316,7 +320,7 @@ UI.doorPlate=function(){var c=500,o='<svg viewBox="0 0 1000 1000" xmlns="http://
 UI.render=function(){var r=LV.route(),m=$("main"),g=++UI.gen;UI.closeSheet(true);
   if(r.p.m&&r.p.m!==LV.S.mode&&(r.p.m==="everyday"||r.p.m==="scholarly"||r.p.m==="browse")){LV.S.mode=r.p.m;LV.save();UI.bar();}
   LV.clear(m);document.title="Clavis";
-  var view={home:UI.home,search:UI.results,read:UI.reader,paper:UI.paper,author:UI.author,library:UI.library,history:UI.history,travel:UI.travel,interpres:UI.interpres,mine:UI.mine,vesta:UI.vesta,settings:UI.settingsPage}[r.path]||UI.home;
+  var view={home:UI.home,search:UI.results,read:UI.reader,paper:UI.paper,author:UI.author,library:UI.library,history:UI.history,travel:UI.travel,interpres:UI.interpres,mine:UI.mine,vesta:UI.vesta,custodia:UI.custodia,settings:UI.settingsPage}[r.path]||UI.home;
   try{view(m,r.p,g);}catch(e){console.error(e);if(LV.err)LV.err(e,"page "+r.path);m.appendChild(h("div.view",null,UI.oops(e)));}
   if(r.path!=="home")UI.crumbs(m,r);
   LV.emit("rendered",r);};
@@ -331,7 +335,7 @@ UI.back=function(){if((LV.navDepth||0)>0)history.back();else LV.go("home");};
     if(e.key==="["){e.preventDefault();UI.back();}else if(e.key==="]"){e.preventDefault();history.forward();}});})();
 UI.crumbs=function(m,r){var v=m.querySelector(".view");if(!v)return;
   var here={search:T("Results","Résultats","Rezilta"),read:T("Reading","Lecture","Lekti"),paper:T("A paper","Un article","Yon atik"),author:T("An author","Un auteur","Yon otè"),
-    library:T("Your library","Votre bibliothèque","Bibliyotèk ou"),history:T("History","Historique","Istwa"),travel:T("Travel","Voyages","Vwayaj"),interpres:"Interpres",vesta:"Vesta",settings:T("Settings","Réglages","Reglaj"),
+    library:T("Your library","Votre bibliothèque","Bibliyotèk ou"),history:T("History","Historique","Istwa"),travel:T("Travel","Voyages","Vwayaj"),interpres:"Interpres",vesta:"Vesta",custodia:"Custodia",settings:T("Settings","Réglages","Reglaj"),
     mine:LV.studio&&LV.studio.pageName?LV.studio.pageName(r.p.p):""}[r.path]||"";
   var nav=h("nav.crumbs",{id:"crumbs","aria-label":T("Where you are","Où vous êtes","Kote ou ye")},[
     UI.key(T("‹ Back","‹ Retour","‹ Retounen"),UI.back,"tiny crumb-back",{id:"crumb-back","data-tip":T("Back to where you were","Retour où vous étiez","Retounen kote ou te ye")}),

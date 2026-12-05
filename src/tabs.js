@@ -279,7 +279,9 @@ function mode(){var f=frame(),n=isNew(),b=document.body,fl=!!FEAT.float,ct=!fl&&
   b.classList.toggle("cv-notes-away",f&&(fl||ct)&&LV.S.tabDock==="shut");
   if(n&&X.drawNew)X.drawNew();
   siteRow();favBar();if(f)watch();else{unwatch();if(lowered)setLowered(false);if(findbar)closeFind();}
-  layout();}
+  /* build 183: the bar is the browser's only once the classes above are set, so the chosen tab takes its cloth now; render() read it
+     while Home's masthead, with no ground of its own, still stood (the tab was left with none by Night or by Day) */
+  cloth();layout();}
 /* the page's row in the bar: made once, then brought up to date in place, so an address being typed is never swept away */
 var R={};
 function siteRow(){var bar=document.getElementById("bar");if(!bar)return;

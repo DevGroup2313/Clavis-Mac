@@ -5035,6 +5035,24 @@
 "kind": "panel"
 },
 {
+"en": "Custodia has a page of its own, as Ingenium’s has: every key Clavis keeps, and the ways back to each. A combination dial in champagne gold, with Clavis’s astrolabe at its heart, holds a bead for each key, Wisteria when the key has a way back and garnet when it has none yet; press a bead or turn the ring. Your sign-in shows its ten recovery words again, after your password. Each new sealed backup leaves a sealed copy of its phrase inside your sign-in (the last ten), and opening that backup offers the phrase, after your password, so a forgotten phrase no longer locks a backup for good. My recovery sheet holds the ten words, or boxes to write them in, and where each key’s ways back are, to print or save; no password is ever written on it. The Menu holds the page between Vesta and Settings. By Night, the browser’s bar keeps its own dark ground on every page and link it opens, from Home too, so the name Clavis and its keys show clearly.",
+"fr": "Custodia a une page à elle, comme celle d’Ingenium : chaque clé que garde Clavis, et les chemins de retour vers chacune. Un cadran à combinaison en or champagne, l’astrolabe de Clavis en son cœur, porte une perle par clé, couleur glycine quand la clé a un chemin de retour et grenat quand elle n’en a pas encore ; touchez une perle ou tournez l’anneau. Votre connexion montre de nouveau ses dix mots de secours, après votre mot de passe. Chaque nouvelle sauvegarde scellée laisse une copie scellée de sa phrase dans votre connexion (les dix dernières), et ouvrir cette sauvegarde propose la phrase, après votre mot de passe : une phrase oubliée n’enferme plus une sauvegarde pour toujours. Ma feuille de secours tient les dix mots, ou des cases pour les écrire, et où sont les chemins de retour de chaque clé, à imprimer ou enregistrer ; aucun mot de passe n’y est jamais écrit. Le Menu tient la page entre Vesta et Réglages. La nuit, la barre du navigateur garde son propre fond sombre sur chaque page et chaque lien qu’il ouvre, depuis l’Accueil aussi, et le nom Clavis et ses touches se voient clairement.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Custodia gen yon paj pa l, tankou pa Ingenium: chak kle Clavis kenbe, ak chemen pou tounen sou chak. Yon kadran konbinezon an lò chanpay, ak astwolab Clavis nan mitan l, kenbe yon grenn pou chak kle, ki di si kle a gen yon chemen pou tounen oswa si li poko genyen; peze yon grenn oswa vire bag la. Koneksyon ou montre dis mo pou rekipere li yo ankò, apre modpas ou. Chak nouvo sovgad sele kite yon kopi sele fraz li anndan koneksyon ou (dis dènye yo), epi lè ou louvri sovgad sa a, li ofri fraz la, apre modpas ou: yon fraz ou bliye pa fèmen yon sovgad pou toutan ankò. Fèy rekiperasyon mwen kenbe dis mo yo, oswa bwat pou ekri yo, ak kote chemen pou tounen chak kle ye, pou enprime oswa anrejistre; pa janm gen modpas ki ekri sou li. Meni an kenbe paj la ant Vesta ak Reglaj. Lannwit, ba navigatè a kenbe fon fonse pa l sou chak paj ak chak lyen li louvri, menm depi Akèy, pou non Clavis ak touch li yo parèt byen."
+},
+{
+"en": "Custodia keeps a sealed copy of this phrase inside your sign-in, so a forgotten phrase is not a lost backup. It is shown again only after your password, and can be turned off in Custodia.",
+"fr": "Custodia garde une copie scellée de cette phrase dans votre connexion, pour qu’une phrase oubliée ne soit pas une sauvegarde perdue. Elle n’est montrée à nouveau qu’après votre mot de passe, et peut être désactivée dans Custodia.",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Custodia kenbe yon kopi sele fraz sa a anndan koneksyon ou, pou yon fraz ou bliye pa vin yon sovgad ki pèdi. Yo montre l ankò sèlman apre modpas ou, epi ou ka retire sa nan Custodia."
+},
+{
 "en": "Custodia watches the clock so you can forget it.",
 "fr": "Custodia surveille l’heure pour que vous puissiez l’oublier.",
 "where": [
@@ -5053,6 +5071,15 @@
 ],
 "kind": "line",
 "ht": "Custodia · siveyans lan"
+},
+{
+"en": "Custodia: every key and its ways back",
+"fr": "Custodia : chaque clé et ses chemins de retour",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Custodia: chak kle ak chemen pou tounen li yo"
 },
 {
 "en": "Customise",
@@ -6159,6 +6186,15 @@
 ],
 "kind": "line",
 "ht": "Chak chanjman, jou apre jou, chak ak Anile li. Anyen pa pèdi isit la."
+},
+{
+"en": "Every key Clavis keeps, and its ways back",
+"fr": "Chaque clé que garde Clavis, et ses chemins de retour",
+"where": [
+"ui.js"
+],
+"kind": "line",
+"ht": "Chak kle Clavis kenbe, ak chemen pou tounen li yo"
 },
 {
 "en": "Every link you open, from any app, will open here, in a tab of its own.",
@@ -19698,6 +19734,15 @@
 ],
 "kind": "line",
 "ht": "Sèvi ak aplikasyon Mac, Windows, tablèt oswa iPhone, oswa louvri sitwèb la an https."
+},
+{
+"en": "Use the phrase Custodia keeps",
+"fr": "Utiliser la phrase que garde Custodia",
+"where": [
+"status.js"
+],
+"kind": "line",
+"ht": "Sèvi ak fraz Custodia kenbe a"
 },
 {
 "en": "Version 1, 4 December 2026",

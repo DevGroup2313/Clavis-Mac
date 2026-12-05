@@ -4131,21 +4131,30 @@ html[data-dress="night"] .view.home.h175 .qbox .key.primary:not(#sn-new):active{
 .h175[data-cards="clear"] .hero{min-height:calc(100svh - 4.375rem - 70px - 84px);align-content:center}
 
 /* the masthead on Home: on the page's own ground until the page runs under it, its ends lined up with the page's column and its gilt rule
-   with them, the name and the date on one line (the approved preview's masthead) */
-html.cv-home .bar{transition:background-color .3s var(--ease),box-shadow .3s var(--ease)}
+   with them, the name and the date on one line (the approved preview's masthead).
+   Build 183, her words (5 December 2026): "There is a bug on Clavis's browser on Night mode and its websites and links that it opens,
+   please fix it." A page or a link opened from Home left Home's masthead on the browser's bar: no ground of its own, so on the Mac, where
+   Clavis lies clear over the page, the window's ivory showed through it by Night and the name Clavis, light by Night, all but vanished.
+   The masthead is Home's alone now: while a page's tab or the New tab shows (body.cv-site-on), the bar is the browser's, as on every
+   other room. (:where() keeps each rule's weight as it was.) */
+html.cv-home :where(body:not(.cv-site-on)) .bar{transition:background-color .3s var(--ease),box-shadow .3s var(--ease)}
 /* lined up with the page's column only with the simple bar: with every key on it, the bar keeps its own ends, so no key runs past the window */
-html.cv-home[data-bar="simple"] .bar{padding-left:max(5vw,16px,calc((100% - 1060px) / 2));padding-right:max(5vw,16px,calc((100% - 1060px) / 2));
+html.cv-home[data-bar="simple"] :where(body:not(.cv-site-on)) .bar{padding-left:max(5vw,16px,calc((100% - 1060px) / 2));padding-right:max(5vw,16px,calc((100% - 1060px) / 2));
   background-size:calc(100% - 2 * max(5vw,16px,calc((100% - 1060px) / 2))) 1px;background-position:center bottom}
-html.cv-home:not(.cv-scrolled) .bar{background-color:transparent !important;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-html.cv-home .bar{min-height:4.375rem}
-@media (max-width:720px){html.cv-home .bar{min-height:3.9rem}}
+html.cv-home:not(.cv-scrolled) :where(body:not(.cv-site-on)) .bar{background-color:transparent !important;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.cv-home :where(body:not(.cv-site-on)) .bar{min-height:4.375rem}
+@media (max-width:720px){html.cv-home :where(body:not(.cv-site-on)) .bar{min-height:3.9rem}}
 /* the page's ground on Home by night is the welcome door's (as in the approved preview): the aubergine lit softly from above */
 html.cv-home[data-dress="night"]:not(.cv-clear) body{background:radial-gradient(130% 90% at 50% 0%,color-mix(in srgb,var(--paper) 88%,#ffffff 12%) 0%,var(--paper) 45%,var(--bg) 100%)}
-html.cv-home .brand > span{flex-direction:row;align-items:center;gap:15px}
-html.cv-home .brand b{font-size:1.75rem}
-html.cv-home .brand small{position:relative;padding-left:16px}
-html.cv-home .brand small::before{content:"";position:absolute;left:0;top:50%;width:1px;height:20px;translate:0 -50%;background:rgb(var(--gw));opacity:.75}
-@media (max-width:720px){html.cv-home .brand b{font-size:1.3rem}}
+html.cv-home :where(body:not(.cv-site-on)) .brand > span{flex-direction:row;align-items:center;gap:15px}
+html.cv-home :where(body:not(.cv-site-on)) .brand b{font-size:1.75rem}
+html.cv-home :where(body:not(.cv-site-on)) .brand small{position:relative;padding-left:16px}
+html.cv-home :where(body:not(.cv-site-on)) .brand small::before{content:"";position:absolute;left:0;top:50%;width:1px;height:20px;translate:0 -50%;background:rgb(var(--gw));opacity:.75}
+@media (max-width:720px){html.cv-home :where(body:not(.cv-site-on)) .brand b{font-size:1.3rem}}
+/* build 183: on the Mac, behind Clavis's bar lies the window's own ground (ivory, whatever the hour), never the page, so there the bar
+   asks no blur of what is behind it, and by Night its ground is whole: no ivory shows through it, whichever room is under the tab */
+html.cv-clear .bar{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html.cv-clear[data-dress="night"] .bar{background-color:var(--bg) !important}
 /* one scene moves at a time: while Home's moves, the seal in the bar rests where it stands (it moves again under the pointer) */
 html.cv-hero-live .bar .seal3d:not(.s3-live):not(.s3-hover):not(.s3-down),html.cv-hero-live .bar .seal3d:not(.s3-live):not(.s3-hover):not(.s3-down) *{animation-play-state:paused !important}
 
@@ -4983,3 +4992,171 @@ html[data-motion="still"] #settings-page .sp-room,html[data-motion="still"] #set
 /* the panel's key to the page: a quiet row of its own, at the right, above the find box */
 .set-pagekey{display:flex;justify-content:flex-end;margin:-.2rem 0 .55rem}
 .set-pagekey .key{gap:.15rem}
+
+/* ============ build 183: Custodia, every key Clavis keeps and its ways back (src/custodia.js) ============
+   Ingenium's Custodia (r408) in Clavis's metals: a combination dial in champagne gold with Clavis's astrolabe at its heart, a bead on its ring
+   for each key (Wisteria: a way back; garnet: none yet; graphite: nothing to keep yet); the board of keys as raised tags; each key opened as a
+   card of its ways back. The chosen key is raised in a champagne ring, never the dark key (her word, build 179). No green and no red. */
+#custodia{max-width:1180px}
+#custodia .cu-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1.2rem 2rem;margin:.4rem 0 1.1rem;padding:1.15rem 1.3rem;
+  border-radius:var(--r-lg);background:linear-gradient(180deg,var(--paper),var(--paper-2));box-shadow:var(--card)}
+#custodia .cu-words{min-width:0}
+#custodia .cu-title{margin:.15rem 0 .35rem}
+#custodia .cu-lede{margin:0 0 .75rem;font-size:.95rem;max-width:62ch}
+#custodia .cu-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .85rem}
+#custodia .cu-chip{display:inline-flex;align-items:center;min-height:1.7rem;padding:.15rem .7rem;border-radius:999px;font:600 .78rem/1.2 var(--sans);color:var(--ink-2);
+  background:var(--paper);box-shadow:inset 0 0 0 1px rgba(190,156,92,.45)}
+#custodia .cu-chip.good{color:#61386a;background:color-mix(in srgb,#7d4f86 10%,var(--paper));box-shadow:inset 0 0 0 1px color-mix(in srgb,#7d4f86 45%,transparent)}
+#custodia .cu-chip.warn{color:#a3354d;background:color-mix(in srgb,#a3354d 8%,var(--paper));box-shadow:inset 0 0 0 1px color-mix(in srgb,#a3354d 45%,transparent)}
+#custodia .cu-keys,#custodia .cu-acts{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
+#custodia .cu-ki{display:inline-grid;place-items:center;flex:none;color:var(--gold-ink)}
+#custodia .key .cu-ki+span{margin-left:.35rem}
+/* the main key of the page, in the day's tint inside a champagne ring (never the dark key) */
+#custodia .key.cu-main{color:var(--t-ink,#61386a);border-color:color-mix(in srgb,var(--t3,#b48cbb) 70%,transparent);
+  background:linear-gradient(180deg,#fffdfe 0%,color-mix(in srgb,var(--t3,#b48cbb) 14%,#fff) 52%,color-mix(in srgb,var(--t3,#b48cbb) 30%,#fff) 100%);
+  box-shadow:0 2px 0 color-mix(in srgb,var(--t3,#b48cbb) 55%,#fff),0 10px 22px -12px color-mix(in srgb,var(--t-ink,#61386a) 55%,transparent),inset 0 0 0 1px rgba(190,156,92,.5),inset 0 1px 0 rgba(255,255,255,.95)}
+#custodia .key.cu-main .cu-ki{color:inherit}
+/* the dial */
+#custodia .cu-dialwrap{display:flex;flex-direction:column;align-items:center;gap:.6rem}
+#custodia .cu-dialbox{position:relative;width:16rem;height:16rem;flex:none;border-radius:50%}
+#custodia .cu-dialbox:focus-within{outline:none}
+#custodia .cu-bezel{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 210deg,#f6ead0,#d9bf86,#be9c5c,#e8d5a8,#c7a96c,#f3e4c2,#be9c5c,#dcc48f,#f6ead0);
+  box-shadow:inset 0 0 0 1px rgba(124,90,23,.35),inset 0 2px 3px rgba(255,255,255,.7),inset 0 -3px 6px rgba(124,90,23,.25),0 3px 0 rgba(124,90,23,.18),0 18px 34px -18px rgba(var(--fam),.55)}
+#custodia .cu-turn{position:absolute;inset:5%;border-radius:50%;cursor:grab;touch-action:none;
+  background:radial-gradient(circle at 50% 38%,var(--paper),var(--paper-2) 70%,var(--paper-3));box-shadow:inset 0 0 0 1px rgba(124,90,23,.3),inset 0 4px 10px -4px rgba(var(--fam),.35);will-change:transform}
+#custodia .cu-turn.held{cursor:grabbing}
+#custodia .cu-ticks,#custodia .cu-ticks svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#custodia .cu-ticks .rim{fill:none;stroke:rgba(124,90,23,.35);stroke-width:.8}
+#custodia .cu-ticks .in{fill:none;stroke:rgba(124,90,23,.22);stroke-width:.7}
+#custodia .cu-ticks line{stroke:var(--gold-ink);stroke-linecap:round}
+#custodia .cu-ticks .tl{stroke-width:1.3;opacity:.85}
+#custodia .cu-ticks .tm{stroke-width:.9;opacity:.6}
+#custodia .cu-ticks .ts{stroke-width:.6;opacity:.42}
+#custodia .cu-ticks .tn{font:600 7px/1 var(--sans);fill:var(--gold-ink);text-anchor:middle;opacity:.8}
+#custodia .cu-bead{-webkit-appearance:none;appearance:none;position:absolute;left:50%;top:50%;width:1.15rem;height:1.15rem;margin:-.575rem 0 0 -.575rem;padding:0;border:0;border-radius:50%;cursor:pointer;
+  transform:rotate(var(--a)) translateY(-3.8rem);background:radial-gradient(circle at 35% 30%,#fff 0 12%,#857d8f 48%,#5e5868 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.6),0 3px 6px -2px rgba(var(--fam),.55),inset 0 -2px 3px rgba(0,0,0,.25);
+  transition:box-shadow calc(.16s * var(--dur, 1)) ease,filter .16s ease;-webkit-tap-highlight-color:transparent}
+#custodia .cu-bead[data-ok="1"]{background:radial-gradient(circle at 35% 30%,#fff 0 12%,#9b6fa5 46%,#5f3868 100%)}
+#custodia .cu-bead[data-ok="0"]{background:radial-gradient(circle at 35% 30%,#fff 0 12%,#c0536b 46%,#7a2438 100%)}
+#custodia .cu-bead:hover{filter:brightness(1.08)}
+#custodia .cu-bead.on{box-shadow:0 0 0 2px var(--paper),0 0 0 4px #be9c5c,0 4px 10px -3px rgba(var(--fam),.6),inset 0 -2px 3px rgba(0,0,0,.25)}
+#custodia .cu-bead:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+#custodia .cu-face{position:absolute;left:50%;top:50%;width:6rem;height:6rem;margin:-3rem 0 0 -3rem;border-radius:50%;display:grid;place-items:center;pointer-events:none;
+  background:radial-gradient(circle at 40% 32%,var(--paper),var(--paper-2));box-shadow:inset 0 0 0 1px rgba(190,156,92,.6),inset 0 0 0 5px var(--paper),inset 0 0 0 6px rgba(190,156,92,.3),0 6px 14px -8px rgba(var(--fam),.5)}
+#custodia .cu-face .seal3d{pointer-events:auto}
+#custodia .cu-face .seal-big{width:5rem;height:5rem}
+#custodia .cu-pointer{position:absolute;left:50%;top:-.15rem;width:0;height:0;margin-left:-.5rem;border-left:.5rem solid transparent;border-right:.5rem solid transparent;
+  border-top:.8rem solid #be9c5c;filter:drop-shadow(0 2px 1px rgba(124,90,23,.35));pointer-events:none}
+#custodia .cu-lab{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:2.6rem}
+#custodia .cu-lab b{font:600 .95rem/1.25 var(--serif);color:var(--ink)}
+#custodia .cu-lab small{font-size:.78rem;color:var(--ink-3)}
+#custodia .cu-lab small[data-ok="1"]{color:#7d4f86}
+#custodia .cu-lab small[data-ok="0"]{color:#a3354d}
+/* the board of keys */
+#custodia .cu-board{margin:0 0 1rem}
+#custodia .cu-bh{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1rem;margin:0 0 .6rem}
+#custodia .cu-bh h2{margin:0;font:600 1.2rem/1.2 var(--serif)}
+#custodia .cu-tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:.8rem}
+#custodia .cu-tag{-webkit-appearance:none;appearance:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem .8rem;width:100%;height:100%;text-align:left;padding:.85rem 1rem;
+  border-radius:var(--r-lg);border:1px solid var(--key-line);background:linear-gradient(180deg,var(--paper),var(--paper-2));color:var(--ink);cursor:pointer;font:inherit;
+  box-shadow:0 2px 0 rgba(var(--fam),.08),0 10px 20px -14px rgba(var(--fam),.4),inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform calc(.16s * var(--dur, 1)) var(--ease, ease),box-shadow calc(.16s * var(--dur, 1)) var(--ease, ease);-webkit-tap-highlight-color:transparent}
+#custodia .cu-tag:hover{transform:translateY(-2px);box-shadow:0 3px 0 rgba(var(--fam),.08),0 14px 24px -14px rgba(var(--fam),.45),inset 0 1px 0 rgba(255,255,255,.75)}
+#custodia .cu-tag:active{transform:translateY(1px);transition-duration:.06s}
+#custodia .cu-tag:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+#custodia .cu-tag[aria-pressed="true"]{box-shadow:0 2px 0 rgba(190,156,92,.35),0 12px 22px -14px rgba(var(--fam),.45),inset 0 0 0 2px #be9c5c,inset 0 1px 0 rgba(255,255,255,.8)}
+#custodia .cu-ti{grid-row:1/3;display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:.7rem;color:var(--t-ink,var(--gold-ink));
+  background:color-mix(in srgb,var(--t3,#b48cbb) 16%,var(--paper));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t3,#b48cbb) 34%,transparent)}
+#custodia .cu-tt b{display:block;font-weight:650;font-size:.95rem}
+#custodia .cu-tt small{display:block;margin:.15rem 0 0;font-size:.8rem;line-height:1.45;color:var(--ink-3)}
+#custodia .cu-ts{grid-column:2;display:flex;align-items:center;gap:.55rem;margin:.35rem 0 0}
+#custodia .cu-ts small{font-size:.78rem;color:var(--ink-2)}
+#custodia .cu-tag[data-ok="1"] .cu-ts small{color:#7d4f86}
+#custodia .cu-tag[data-ok="0"] .cu-ts small{color:#a3354d}
+#custodia .cu-lamps{display:inline-flex;gap:.3rem}
+#custodia .cu-lamp{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:#d6d1dc;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+#custodia .cu-lamp[data-on="1"]{background:radial-gradient(circle at 35% 30%,#e8d9ee,#7d4f86 70%);box-shadow:0 0 0 2px color-mix(in srgb,#7d4f86 18%,transparent)}
+/* the key opened: its ways back */
+#custodia .cu-open{margin:0 0 1.3rem;padding:1rem 1.2rem .6rem;border-radius:var(--r-lg);background:linear-gradient(180deg,var(--paper),var(--paper-2));box-shadow:var(--card)}
+#custodia .cu-hint{margin:.2rem 0 .5rem;color:var(--ink-3);font-size:.9rem}
+#custodia .cu-oh{display:flex;align-items:center;gap:.8rem;margin:0 0 .5rem}
+#custodia .cu-oi{display:grid;place-items:center;flex:none;width:2.6rem;height:2.6rem;border-radius:50%;color:var(--gold-ink);
+  background:radial-gradient(circle at 34% 28%,var(--paper),var(--paper-3));box-shadow:inset 0 0 0 1px rgba(190,156,92,.55),inset 0 0 0 3px var(--paper),inset 0 0 0 4px rgba(190,156,92,.28)}
+#custodia .cu-pno{display:block;font:600 .72rem/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink)}
+#custodia .cu-oh h3{margin:.1rem 0;font:600 1.15rem/1.2 var(--serif)}
+#custodia .cu-oh small{display:block;font-size:.82rem;color:var(--ink-3)}
+#custodia .cu-ways{list-style:none;margin:0;padding:0}
+#custodia .cu-way{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.3rem .85rem;align-items:start;padding:.8rem 0;border-top:1px solid var(--hair)}
+#custodia .cu-wi{display:grid;place-items:center;width:2rem;height:2rem;border-radius:.6rem;color:var(--gold-ink);background:var(--paper);box-shadow:inset 0 0 0 1px rgba(190,156,92,.45)}
+#custodia .cu-wt{min-width:0}
+#custodia .cu-wt b{display:block;font-weight:650;font-size:.93rem}
+#custodia .cu-wt p{margin:.2rem 0 .5rem;font-size:.84rem;line-height:1.5;color:var(--ink-2);max-width:72ch}
+#custodia .cu-wt label.switch{margin:.1rem 0 .4rem;max-width:30rem}
+#custodia .cu-ws{align-self:start;display:inline-flex;align-items:center;min-height:1.5rem;padding:.1rem .6rem;border-radius:999px;font:600 .74rem/1.2 var(--sans);white-space:nowrap;
+  color:#6a6274;background:var(--paper);box-shadow:inset 0 0 0 1px rgba(133,125,143,.45)}
+#custodia .cu-way[data-on="1"] .cu-ws{color:#61386a;background:color-mix(in srgb,#7d4f86 10%,var(--paper));box-shadow:inset 0 0 0 1px color-mix(in srgb,#7d4f86 45%,transparent)}
+#custodia .cu-way[data-on="0"] .cu-ws{color:#a3354d;background:color-mix(in srgb,#a3354d 7%,var(--paper));box-shadow:inset 0 0 0 1px color-mix(in srgb,#a3354d 40%,transparent)}
+#custodia .cu-copies,#custodia .cu-own{list-style:none;margin:.2rem 0 .6rem;padding:0;display:grid;gap:.45rem}
+#custodia .cu-copy{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.4rem .8rem;padding:.55rem .75rem;border-radius:.8rem;background:var(--paper);box-shadow:inset 0 0 0 1px var(--hair)}
+#custodia .cu-cw{min-width:0;flex:1 1 14rem}
+#custodia .cu-cw b{display:block;font-size:.86rem;font-weight:600}
+#custodia .cu-cw small{display:block;font-size:.76rem;color:var(--ink-3);overflow-wrap:anywhere}
+#custodia .cu-none{font-size:.84rem;color:var(--ink-3);padding:.2rem 0}
+#custodia .cu-reveal{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem;margin:.45rem 0 0}
+#custodia .cu-reveal code{padding:.3rem .55rem;border-radius:.5rem;font:600 .86rem/1.4 ui-monospace,Menlo,Consolas,monospace;background:color-mix(in srgb,#be9c5c 12%,var(--paper));box-shadow:inset 0 0 0 1px rgba(190,156,92,.5);overflow-wrap:anywhere;user-select:all}
+#custodia .cu-own li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;padding:.45rem .7rem;border-radius:.7rem;background:var(--paper);box-shadow:inset 0 0 0 1px var(--hair);font-size:.85rem}
+#custodia .cu-own li[data-set="1"] b::after{content:"";display:inline-block;width:.45rem;height:.45rem;margin-left:.45rem;border-radius:50%;background:#7d4f86;vertical-align:middle}
+#custodia .cu-foot{display:flex;align-items:flex-start;gap:.5rem;margin:.4rem 0 .3rem;padding:.7rem 0 0;border-top:1px solid var(--hair);font-size:.8rem;color:var(--ink-3)}
+#custodia .cu-foot span:first-child{color:var(--gold-ink);display:inline-grid;flex:none}
+/* my recovery sheet, in its panel: white paper in a scroll box */
+.cu-sheet-panel .cu-sheetprev{max-height:22rem;overflow:auto;margin:.7rem 0;padding:1rem 1.2rem;border-radius:.6rem;background:#fff;color:#111;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.cu-sheet-panel .cu-sheetprev h1{font:600 1.25rem/1.2 Georgia,serif;margin:0 0 .2rem;color:#111}
+.cu-sheet-panel .cu-sheetprev h2{font:600 .95rem/1.2 Georgia,serif;margin:1rem 0 .45rem;color:#111}
+.cu-sheet-panel .cu-sheetprev .d{margin:0 0 .6rem;color:#555;font-size:.85rem}
+.cu-sheet-panel .cu-sheetprev ol.w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem 1.2rem;list-style:none;margin:0;padding:0}
+.cu-sheet-panel .cu-sheetprev ol.w li{display:flex;gap:.5rem;align-items:baseline;min-height:1.7rem;border-bottom:1px solid #999}
+.cu-sheet-panel .cu-sheetprev ol.w span{color:#777;min-width:1.3rem;font-size:.85rem}
+.cu-sheet-panel .cu-sheetprev ol.w b{font:600 .95rem/1.3 ui-monospace,Menlo,Consolas,monospace;color:#111}
+.cu-sheet-panel .cu-sheetprev ul{margin:0;padding-left:1.1rem;font-size:.85rem;line-height:1.5}
+.cu-sheet-panel .cu-sheetprev .n{margin:1rem 0 0;font-style:italic;font-size:.85rem}
+.cu-sheet-panel .cu-acts{display:flex;flex-wrap:wrap;gap:.5rem}
+/* by Night */
+html[data-dress="night"] #custodia .cu-chip.good{color:#c3a6d6;background:color-mix(in srgb,#c3a6d6 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#c3a6d6 40%,transparent)}
+html[data-dress="night"] #custodia .cu-chip.warn{color:#e08a9c;background:color-mix(in srgb,#e08a9c 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#e08a9c 40%,transparent)}
+html[data-dress="night"] #custodia .key.cu-main{color:var(--on-prim);background:var(--prim-face);border-color:var(--prim-line);box-shadow:0 2px 0 var(--prim-lip),0 10px 22px -12px rgba(var(--fam),.5),inset 0 0 0 1px var(--prim-gilt)}
+html[data-dress="night"] #custodia .cu-bezel{background:conic-gradient(from 210deg,#8a7346,#5c4a26,#a88a52,#6e5a32,#c5a66a,#5c4a26,#9a7f4a,#8a7346);box-shadow:inset 0 0 0 1px rgba(236,201,119,.35),inset 0 2px 3px rgba(255,255,255,.18),0 18px 34px -18px rgba(0,0,0,.7)}
+html[data-dress="night"] #custodia .cu-turn{box-shadow:inset 0 0 0 1px rgba(236,201,119,.3),inset 0 4px 10px -4px rgba(0,0,0,.6)}
+html[data-dress="night"] #custodia .cu-ticks .rim,html[data-dress="night"] #custodia .cu-ticks .in{stroke:rgba(236,201,119,.3)}
+html[data-dress="night"] #custodia .cu-bead[data-ok="1"]{background:radial-gradient(circle at 35% 30%,#fff 0 12%,#c3a6d6 46%,#7d4f86 100%)}
+html[data-dress="night"] #custodia .cu-bead[data-ok="0"]{background:radial-gradient(circle at 35% 30%,#fff 0 12%,#e08a9c 46%,#a3354d 100%)}
+html[data-dress="night"] #custodia .cu-bead[data-ok="-"]{background:radial-gradient(circle at 35% 30%,#fff 0 12%,#aaa2b5 48%,#6c6577 100%)}
+html[data-dress="night"] #custodia .cu-bead.on{box-shadow:0 0 0 2px var(--paper),0 0 0 4px #e2cda0,0 4px 10px -3px rgba(0,0,0,.7)}
+html[data-dress="night"] #custodia .cu-pointer{border-top-color:#e2cda0}
+html[data-dress="night"] #custodia .cu-lab small[data-ok="1"],html[data-dress="night"] #custodia .cu-tag[data-ok="1"] .cu-ts small{color:#c3a6d6}
+html[data-dress="night"] #custodia .cu-lab small[data-ok="0"],html[data-dress="night"] #custodia .cu-tag[data-ok="0"] .cu-ts small{color:#e08a9c}
+html[data-dress="night"] #custodia .cu-tag{box-shadow:0 2px 0 rgba(0,0,0,.25),0 10px 20px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
+html[data-dress="night"] #custodia .cu-tag[aria-pressed="true"]{box-shadow:0 12px 22px -14px rgba(0,0,0,.6),inset 0 0 0 2px #e2cda0}
+html[data-dress="night"] #custodia .cu-lamp{background:#4a4552}
+html[data-dress="night"] #custodia .cu-lamp[data-on="1"]{background:radial-gradient(circle at 35% 30%,#efe4f4,#c3a6d6 70%)}
+html[data-dress="night"] #custodia .cu-way[data-on="1"] .cu-ws{color:#c3a6d6;background:color-mix(in srgb,#c3a6d6 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#c3a6d6 40%,transparent)}
+html[data-dress="night"] #custodia .cu-way[data-on="0"] .cu-ws{color:#e08a9c;background:color-mix(in srgb,#e08a9c 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#e08a9c 40%,transparent)}
+html[data-dress="night"] #custodia .cu-way .cu-ws{color:#aaa2b5}
+html[data-dress="night"] #custodia .cu-own li[data-set="1"] b::after{background:#c3a6d6}
+html[data-dress="night"] #custodia .cu-reveal code{background:color-mix(in srgb,#e2cda0 12%,transparent);box-shadow:inset 0 0 0 1px rgba(226,205,160,.45)}
+html[data-depth="flat"] #custodia .cu-tag{box-shadow:none}
+html[data-motion="still"] #custodia .cu-turn,html[data-motion="still"] #custodia .cu-tag,html[data-motion="still"] #custodia .cu-bead{transition:none !important}
+html[data-motion="still"] #custodia .cu-tag{transform:none !important}
+/* the device's reduced motion, unless Motion is set to Full (as everywhere in Clavis) */
+@media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) #custodia .cu-turn,html:not([data-motion="full"]) #custodia .cu-tag,html:not([data-motion="full"]) #custodia .cu-bead{transition:none !important}html:not([data-motion="full"]) #custodia .cu-tag{transform:none !important}}
+@media (max-width:720px){
+  #custodia .cu-head{grid-template-columns:minmax(0,1fr);padding:1rem}
+  #custodia .cu-dialwrap{order:-1}
+  #custodia .cu-dialbox{width:14rem;height:14rem}
+  #custodia .cu-face{width:5.2rem;height:5.2rem;margin:-2.6rem 0 0 -2.6rem}
+  #custodia .cu-face .seal-big{width:4.4rem;height:4.4rem}
+  #custodia .cu-bead{transform:rotate(var(--a)) translateY(-3.4rem)}
+  #custodia .cu-way{grid-template-columns:auto minmax(0,1fr)}
+  #custodia .cu-way .cu-ws{grid-column:2;justify-self:start}}
+@media print{#custodia{display:none}}

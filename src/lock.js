@@ -330,7 +330,7 @@ function askPassword(title,text,okText,danger,onOk){var c=view(h2(title)+(text?p
   c.querySelector("#cvlAsk").onsubmit=function(e){e.preventDefault();if(BUSY)return;var pw=c.querySelector("#cvlPw").value;if(!pw){err(c,T("Type your password.","Tapez votre mot de passe.","Tape modpas ou."));return;}
     BUSY=true;busyKeys(c,true);err(c,"");
     openWith(REC,pw,"dek").then(function(r){BUSY=false;onOk(pw,r,c);},function(){BUSY=false;busyKeys(c,false);err(c,T("That is not the password. Nothing was changed.","Ce n’est pas le mot de passe. Rien n’a été changé.","Se pa modpas la. Anyen pa chanje."));
-      var i=c.querySelector("#cvlPw");if(i){i.value="";try{i.focus();}catch(_){}}});};}
+      var i=c.querySelector("#cvlPw");if(i){i.value="";try{i.focus();}catch(_){}}});};return c;}
 function changePassword(){askPassword(T("Change the password","Changer le mot de passe","Chanje modpas la"),T("Your present password first.","D’abord votre mot de passe actuel.","Anvan, modpas ou genyen kounye a."),T("Next","Suivant","Swivan"),false,function(){
   var c=view(h2(T("Choose the new password","Choisissez le nouveau mot de passe","Chwazi nouvo modpas la"))+p(T("Only the lock changes: nothing is sealed again, and the recovery phrase stays as it is.","Seul le verrou change : rien n’est scellé de nouveau, et la phrase de récupération reste la même.","Se kadna a sèlman ki chanje: anyen pa sele ankò, e fraz rekiperasyon an rete menm jan."))
     +'<form id="cvlCp" autocomplete="off">'+pwFields(T("A new password (at least eight characters)","Un nouveau mot de passe (au moins huit caractères)","Yon nouvo modpas (omwen uit karaktè)"),T("The same password again","Le même mot de passe encore","Menm modpas la ankò"))
@@ -369,8 +369,21 @@ function lockNow(why){if(!REC)return;try{sessionStorage.setItem("clavis_lock_why
 
 var LISTEN=[];function emit(){LISTEN.forEach(function(f){try{f();}catch(e){}});}
 /* how it stands, for the Status panel */
-function state(){return {guest:!REC,on:on(),user:REC&&REC.user||"",idle:REC?REC.idle:0,iter:REC&&REC.kdf?REC.kdf.iter:0,since:SIGNED,made:REC?REC.made:0,can:!!S()};}
+function state(){return {guest:!REC,on:on(),user:REC&&REC.user||"",idle:REC?REC.idle:0,iter:REC&&REC.kdf?REC.kdf.iter:0,since:SIGNED,made:REC?REC.made:0,can:!!S(),words:!!(REC&&REC.phr)};}
+
+/* build 183 (Custodia, src/custodia.js): what Custodia keeps (a sealed copy of each sealed backup's phrase) is sealed with the sign-in's own
+   key under a label of its own, and is opened again only through the password form, never silently. sealText seals; revealText and
+   recoveryWords ask for the password, then give the open text, or null when the form is cancelled. The password form stands above
+   everything, as the door does; it guards against someone at an unlocked Clavis, as Ingenium's Custodia does. */
+function sealText(text,aad){if(!on())return Promise.reject(new Error("not signed in"));return sealAsync(AL+"text:"+String(aad||""),String(text));}
+function afterPw(title,text,okText,fn){return new Promise(function(res,rej){if(!REC||!on()){res(null);return;}
+  var c=askPassword(title,text,okText,false,function(pw,r){Promise.resolve(r).then(fn).then(function(v){closeDoor();res(v==null?null:v);},function(e){closeDoor();rej(e||new Error("not opened"));});});
+  var k=c&&c.querySelector("#cvlCancel");if(k)k.onclick=function(){closeDoor();res(null);};});}
+function revealText(s,aad,title,text){return afterPw(title||T("Show it","Le montrer","Montre l"),text||"",T("Show it","Le montrer","Montre l"),function(){return openStr(AL+"text:"+String(aad||""),s);});}
+function recoveryWords(title,text){return afterPw(title||T("Your ten words","Vos dix mots","Dis mo ou yo"),text||T("Your password first; the words are shown to no one without it.","D’abord votre mot de passe ; les mots ne sont montrés à personne sans lui.","Anvan, modpas ou; yo pa montre pèsonn mo yo san li."),
+  T("Show them","Les montrer","Montre yo"),function(r){if(!REC||!REC.phr)return null;return dec(r.dek,b64d(REC.phr.iv),AL+"phrase",b64d(REC.phr.ct)).then(function(u8){return TD.decode(u8);});});}
 
 W_.__cvLock={go:go,shim:shim,wrapDb:wrapDb,state:state,setup:setup,lockNow:lockNow,changePassword:changePassword,showRecovery:showRecovery,disable:disable,setIdle:setIdle,
-  on:function(f){LISTEN.push(f);},sealed:isSealed,normPhrase:normPhrase,words:function(){return WORDS.slice();}};
+  on:function(f){LISTEN.push(f);},sealed:isSealed,normPhrase:normPhrase,words:function(){return WORDS.slice();},
+  sealText:sealText,revealText:revealText,recoveryWords:recoveryWords};
 })();

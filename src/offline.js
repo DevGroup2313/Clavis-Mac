@@ -136,7 +136,10 @@ function snip(body,words){body=String(body||"").replace(/\s+/g," ").trim();if(bo
 
 /* ---------- history (only if you want it) and the searches for later ---------- */
 var HI=LV.hist={};
-HI.add=function(e){if(!LV.S.history)return Promise.resolve();e.id=e.id||LV.uid("h");e.at=e.at||Date.now();e.session=LV.session&&LV.session.id||"";return LV.db.put("history",e).then(function(){LV.emit("history");}).catch(function(){});};
+/* build 183: two steps added in the same millisecond took the same time, and History then showed them in either order (t_home175 caught
+   it once); a step with no time of its own now takes one just after the last, so the latest is always the latest */
+var LASTAT=0;
+HI.add=function(e){if(!LV.S.history)return Promise.resolve();e.id=e.id||LV.uid("h");if(!e.at){var now=Date.now();e.at=now>LASTAT?now:LASTAT+1;}LASTAT=Math.max(LASTAT,+e.at||0);e.session=LV.session&&LV.session.id||"";return LV.db.put("history",e).then(function(){LV.emit("history");}).catch(function(){});};
 HI.all=function(){return LV.db.all("history").then(function(a){return (a||[]).sort(function(x,y){return y.at-x.at;});}).catch(function(){return [];});};
 HI.clear=function(){return LV.db.clear("history").then(function(){LV.emit("history");});};
 HI.remove=function(id){return LV.db.del("history",id).then(function(){LV.emit("history");});};

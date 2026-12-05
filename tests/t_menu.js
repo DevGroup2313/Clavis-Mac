@@ -42,8 +42,8 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
     const r = k.getBoundingClientRect(), sm = k.querySelector('small'), med = k.querySelector('.mn-medal svg');
     return { id: k.id, w: Math.round(r.width), h: Math.round(r.height), tip: k.getAttribute('data-tip') || '', hidden: !sm || sm.getBoundingClientRect().width <= 1, svg: !!med, emoji: /\p{Extended_Pictographic}/u.test(k.textContent) }; }));
   /* build 173: Fontes is an app among the stones, so five rooms and Clavis's own four; build 179: Vesta joins the rooms after History, so six;
-     build 182: Settings joins them after Vesta, so seven */
-  ok(tiles.length === 11 && tiles.every(t => t.w <= 130 && t.h <= 96), 'the rooms (build 179: Vesta among them; build 182: Settings) and Clavis\'s own (build 169: What\'s new among them) as small tiles, none bulky: ' + tiles.map(t => t.w + '×' + t.h).join(' '));
+     build 182: Settings joins them after Vesta, so seven; build 183: Custodia between Vesta and Settings, so eight */
+  ok(tiles.length === 12 && tiles.every(t => t.w <= 130 && t.h <= 96), 'the rooms (build 179: Vesta among them; build 182: Settings; build 183: Custodia) and Clavis\'s own (build 169: What\'s new among them) as small tiles, none bulky: ' + tiles.map(t => t.w + '×' + t.h).join(' '));
   ok(tiles.every(t => t.svg && !t.emoji), 'each with its medallion, drawn, with no emoji');
   ok(tiles.every(t => t.hidden && t.tip.length > 8), 'its name alone; what it holds is its pointer tip');
   const cols = await p.evaluate(() => getComputedStyle(document.querySelector('.mn-group[data-group="rooms"] .mn-grid')).gridTemplateColumns.split(' ').length);

@@ -40,7 +40,8 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
   await p.click('#bar-menu'); await p.waitForSelector('.sheet .mn');
   const tile = await p.evaluate(() => { const k = document.getElementById('mn-settings'), prev = k && k.previousElementSibling;
     return k && { group: k.closest('.mn-group').getAttribute('data-group'), after: prev && prev.id, svg: !!k.querySelector('.mn-medal svg'), tip: k.getAttribute('data-tip') || '', name: k.querySelector('b').textContent }; });
-  ok(tile && tile.group === 'rooms' && tile.after === 'mn-vesta' && tile.svg && tile.name === 'Settings' && tile.tip.length > 8, 'the Menu holds Settings among the rooms, after Vesta, with its drawn medallion and its tip: ' + JSON.stringify(tile));
+  /* build 183: Custodia stands between Vesta and Settings, so Settings follows Custodia */
+  ok(tile && tile.group === 'rooms' && tile.after === 'mn-custodia' && tile.svg && tile.name === 'Settings' && tile.tip.length > 8, 'the Menu holds Settings among the rooms, after Custodia (build 183; after Vesta before it), with its drawn medallion and its tip: ' + JSON.stringify(tile));
   await p.click('#mn-settings'); await p.waitForSelector('#settings-page .sp-room');
   ok(await p.evaluate(() => LV.route().path) === 'settings' && /Settings/.test(await txt(p, '#crumbs')), 'it opens the Settings page, with its way back: ' + await txt(p, '#crumbs'));
   ok(await p.evaluate(() => document.title) === 'Settings · Clavis', 'the window is named Settings · Clavis');

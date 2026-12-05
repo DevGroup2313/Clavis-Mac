@@ -144,7 +144,9 @@ function checked(){var ok=0,all=0;SOURCES().forEach(function(s){var r=CHK.res[s[
    error log), and its keep's records (the library, the history, the waiting list, the keep's notes; not the result cache, which comes back
    by itself). The file says plainly what it is; what it holds is sealed. */
 var BK={iter:600000,kind:"clavis-sealed-backup",v:1};
-var SKIPK={clavis_lock:1,clavis_look:1,clavis_errors:1,clavis_lastBackup:1,clavis_sysdark:1};
+/* build 183: Custodia's store (clavis_custodia) is never put in a backup: its copies open only with this device's sign-in, and a backup
+   holding a copy of its own phrase would be a lock with its key inside */
+var SKIPK={clavis_lock:1,clavis_look:1,clavis_errors:1,clavis_lastBackup:1,clavis_sysdark:1,clavis_custodia:1};
 function ours(k){return /^(clavis_|fontes_|tabula_|abacus_|scriba_|carpe_|cd_)/.test(k)&&!SKIPK[k]&&!/\.(sealed|broken)-\d+$/.test(k);}
 var STORES=["items","history","later","meta"],TE=new TextEncoder(),TD=new TextDecoder();
 function sub(){try{return window.isSecureContext===false?null:(window.crypto&&window.crypto.subtle)||null;}catch(e){return null;}}
@@ -165,7 +167,7 @@ function sealBackup(phrase){var S=sub();if(!S)return Promise.reject(new Error("n
     var hd={kind:BK.kind,v:BK.v,app:"Clavis",build:LV.BUILD,made:new Date().toISOString(),kdf:{name:"PBKDF2",hash:"SHA-256",iterations:BK.iter,salt:b64e(salt)},
       cipher:{name:"AES-GCM",length:256,iv:b64e(iv)},zip:GZ?"gzip":"none",count:c};
     return (GZ?gz(plain):Promise.resolve(plain)).then(function(body){return keyFrom(phrase,salt,BK.iter).then(function(key){
-      return S.encrypt({name:"AES-GCM",iv:iv,additionalData:aadOf(hd),tagLength:128},key,body);}).then(function(ct){hd.data=b64e(new Uint8Array(ct));return {text:JSON.stringify(hd),count:c};});});});}
+      return S.encrypt({name:"AES-GCM",iv:iv,additionalData:aadOf(hd),tagLength:128},key,body);}).then(function(ct){hd.data=b64e(new Uint8Array(ct));return {text:JSON.stringify(hd),count:c,salt:hd.kdf.salt,made:hd.made};});});});}
 function readHeader(text){var hd;try{hd=JSON.parse(text);}catch(e){return null;}if(!hd||hd.kind!==BK.kind||hd.v!==1||!hd.kdf||!hd.cipher||typeof hd.data!=="string")return null;return hd;}
 function openBackup(hd,phrase){var S=sub();if(!S)return Promise.reject(new Error("no web cryptography"));
   var iter=Math.max(100000,Math.min(10000000,+hd.kdf.iterations||BK.iter));
@@ -257,7 +259,8 @@ function paneProtect(){var s=st(),l=L(),out=[];
   if(s.guest){
     out=out.concat(head(T("Guest: no sign-in","Invité : sans connexion","Envite: san koneksyon"),T("No profile on this device: Clavis opens without a sign-in, and what it keeps here is not sealed.","Aucun profil sur cet appareil : Clavis s’ouvre sans connexion, et ce qu’il garde ici n’est pas scellé.","Pa gen pwofil sou aparèy sa a: Clavis louvri san koneksyon, e sa li kenbe isit la pa sele.")));
     out.push(keys([UI.key(T("Protect this copy with a sign-in…","Protéger cette copie par une connexion…","Pwoteje kopi sa a ak yon koneksyon…"),function(){if(l)l.setup();},"small primary",{id:"st-protect",disabled:!s.can}),
-      UI.key(T("Save a sealed backup…","Enregistrer une sauvegarde scellée…","Anrejistre yon sovgad sele…"),function(){go("keep");openForm("save");},"small",{id:"cs-p-backup"})]));
+      UI.key(T("Save a sealed backup…","Enregistrer une sauvegarde scellée…","Anrejistre yon sovgad sele…"),function(){go("keep");openForm("save");},"small",{id:"cs-p-backup"}),
+      UI.key(T("Custodia: every key and its ways back","Custodia : chaque clé et ses chemins de retour","Custodia: chak kle ak chemen pou tounen li yo"),function(){UI.closeSheet();LV.go("custodia",{key:"signin"});},"small ghost",{id:"st-custodia"})]));
     out.push(h("div.cs-note",null,[h("b",{text:T("Protection: off.","Protection : désactivée.","Pwoteksyon: pa aktive.")}),h("span",{text:" "+T("With a sign-in, your library, history, notes, sources and settings are sealed on this device with AES-256-GCM, opened only by your password or your ten-word recovery phrase, as Ingenium seals its desk.","Avec une connexion, votre bibliothèque, votre historique, vos notes, vos sources et vos réglages sont scellés sur cet appareil avec AES-256-GCM, ouverts seulement par votre mot de passe ou votre phrase de récupération de dix mots, comme Ingenium scelle son bureau.","Avèk yon koneksyon, bibliyotèk, istwa, nòt, sous ak reglaj ou yo sele sou aparèy sa a ak AES-256-GCM, louvri sèlman ak modpas ou oswa fraz rekiperasyon dis mo ou, jan Ingenium sele biwo li.")})]));
   }else{
     out=out.concat(head(T("Signed in as ","Connecté en tant que ","Konekte kòm ")+s.user,(s.since?T("Since ","Depuis ","Depi ")+clock(s.since)+". ":"")+T("Clavis locks itself after the time chosen below with nothing done; it opens again with your password.","Clavis se verrouille après le temps choisi ci-dessous sans activité ; il s’ouvre de nouveau avec votre mot de passe.","Clavis fèmen tèt li apre tan ou chwazi anba a si anyen pa fèt; li louvri ankò ak modpas ou.")));
@@ -269,6 +272,8 @@ function paneProtect(){var s=st(),l=L(),out=[];
     out.push(h("label.st-idle",null,[h("span",{text:T("Lock on its own after","Se verrouiller seul après","Fèmen pou kont li apre")}),sel,h("span",{text:T("away","d’absence","lwen")})]));
     out.push(keys([UI.key(T("Change the password…","Changer le mot de passe…","Chanje modpas la…"),function(){if(l)l.changePassword();},"small",{id:"st-change"}),
       UI.key(T("Show the recovery phrase…","Montrer la phrase de récupération…","Montre fraz rekiperasyon an…"),function(){if(l)l.showRecovery();},"small",{id:"st-phrase"}),
+      /* build 183: every key and its ways back, on a page of its own */
+      UI.key(T("Custodia: every key and its ways back","Custodia : chaque clé et ses chemins de retour","Custodia: chak kle ak chemen pou tounen li yo"),function(){UI.closeSheet();LV.go("custodia",{key:"signin"});},"small ghost",{id:"st-custodia"}),
       UI.key(T("Turn protection off…","Désactiver la protection…","Retire pwoteksyon an…"),function(){if(l)l.disable();},"small ghost",{id:"st-off"})]));}
   /* Ingenium's "What is sealed, and what is not" */
   out.push(h("details.st-more",{id:"st-more"},[h("summary",{text:T("What is sealed, and what is not","Ce qui est scellé, et ce qui ne l’est pas","Sa ki sele, ak sa ki pa sele")}),
@@ -309,11 +314,13 @@ function openForm(kind,hd){var err=h("p.cs-err",{id:"cs-bk-err",role:"alert"});
     var give=UI.key(T("Give me ten words","Donnez-moi dix mots","Ban m dis mo"),function(){var w=tenWords();if(!w)return;f1[1].value=w;f2[1].value=w;f1[1].type="text";f2[1].type="text";words.textContent=T("Write these ten words down and keep them apart from the file: ","Écrivez ces dix mots et gardez-les loin du fichier : ","Ekri dis mo sa yo e kenbe yo lwen fichye a: ")+w;},"small ghost",{id:"cs-bk-ten"});
     var go1=UI.key(T("Seal and save","Sceller et enregistrer","Sele epi anrejistre"),function(){var a=f1[1].value,b=f2[1].value;if(a.length<12)return fail(T("The phrase needs 12 characters or more.","La phrase doit avoir 12 caractères ou plus.","Fraz la bezwen 12 karaktè oswa plis."));
       if(a!==b)return fail(T("The two phrases differ.","Les deux phrases diffèrent.","De fraz yo pa menm."));fail("");go1.disabled=true;go1.textContent=T("Sealing…","Scellement…","N ap sele…");
-      sealBackup(a).then(function(r){LV.download("clavis-sealed-"+new Date().toISOString().slice(0,10)+".clavis",r.text,"application/json");try{localStorage.setItem("clavis_lastBackup",String(Date.now()));}catch(e){}
+      sealBackup(a).then(function(r){var name="clavis-sealed-"+new Date().toISOString().slice(0,10)+".clavis";LV.download(name,r.text,"application/json");try{localStorage.setItem("clavis_lastBackup",String(Date.now()));}catch(e){}
+        /* build 183: Custodia keeps a sealed copy of the phrase, inside the sign-in (src/custodia.js); never in plain, never in the file */
+        if(LV.custodia)LV.custodia.kept(a,{file:name,lib:r.count&&r.count.lib,salt:r.salt,made:r.made});
         form=null;paint();tiles();LV.toast(T("Sealed backup saved: ","Sauvegarde scellée enregistrée : ","Sovgad sele anrejistre: ")+P(r.count.lib,"page or paper","pages and papers","page ou article","pages et articles","paj oswa atik")+", "+P(r.count.keys,"setting or store","settings and stores","réglage ou réserve","réglages et réserves","reglaj oswa rezèv")+".");},
         function(e){go1.disabled=false;go1.textContent=T("Seal and save","Sceller et enregistrer","Sele epi anrejistre");fail(T("It could not be sealed: ","Elle n’a pas pu être scellée : ","Li pa t ka sele: ")+String(e&&e.message||e).slice(0,90));});},"small primary",{id:"cs-bk-go"});
     form=h("div.cs-form",{id:"cs-bk-form","data-kind":"save"},[h("h4.cs-fh",{text:T("A sealed backup","Une sauvegarde scellée","Yon sovgad sele")}),h("p.cs-tip",{text:T("Everything Clavis keeps (your library, history, waiting list, notes, Fontes, the Desk's work and your settings) in one file. Choose a phrase, or take ten words: only they open it.","Tout ce que Clavis garde (votre bibliothèque, l’historique, la liste d’attente, les notes, Fontes, le travail du Bureau et vos réglages) en un seul fichier. Choisissez une phrase, ou prenez dix mots : eux seuls l’ouvrent.","Tout sa Clavis kenbe (bibliyotèk ou, istwa, lis datant, nòt, Fontes, travay Biwo a ak reglaj ou) nan yon sèl fichye. Chwazi yon fraz, oswa pran dis mo: se sèlman yo ki louvri l.")})]
-      .concat(f1,f2,[words,err,keys([give,go1,UI.key(T("Cancel","Annuler","Anile"),function(){form=null;paint();},"small ghost",{id:"cs-bk-cancel"})])]));}
+      .concat(f1,f2,[words,LV.custodia&&LV.custodia.keeps()?h("p.cs-tip",{id:"cs-bk-cu",text:T("Custodia keeps a sealed copy of this phrase inside your sign-in, so a forgotten phrase is not a lost backup. It is shown again only after your password, and can be turned off in Custodia.","Custodia garde une copie scellée de cette phrase dans votre connexion, pour qu’une phrase oubliée ne soit pas une sauvegarde perdue. Elle n’est montrée à nouveau qu’après votre mot de passe, et peut être désactivée dans Custodia.","Custodia kenbe yon kopi sele fraz sa a anndan koneksyon ou, pou yon fraz ou bliye pa vin yon sovgad ki pèdi. Yo montre l ankò sèlman apre modpas ou, epi ou ka retire sa nan Custodia.")}):null,err,keys([give,go1,UI.key(T("Cancel","Annuler","Anile"),function(){form=null;paint();},"small ghost",{id:"cs-bk-cancel"})])]));}
   else if(kind==="open"){var f=field("cs-bk-ph",T("Its phrase","Sa phrase","Fraz li"),"password");
     var go2=UI.key(T("Open it","L’ouvrir","Louvri l"),function(){fail("");go2.disabled=true;go2.textContent=T("Opening…","Ouverture…","N ap louvri…");
       openBackup(hd,f[1].value).then(function(d){var c=counts(d);form=h("div.cs-form",{id:"cs-bk-form","data-kind":"put"},[h("h4.cs-fh",{text:T("Opened: what it holds","Ouverte : ce qu’elle contient","Louvri: sa li genyen")}),
@@ -326,8 +333,11 @@ function openForm(kind,hd){var err=h("p.cs-err",{id:"cs-bk-err",role:"alert"});
             UI.key(T("Cancel","Annuler","Anile"),function(){form=null;paint();},"small ghost",{id:"cs-bk-cancel"})])]);paint();},
         function(){go2.disabled=false;go2.textContent=T("Open it","L’ouvrir","Louvri l");fail(T("That phrase does not open this file, or the file was changed.","Cette phrase n’ouvre pas ce fichier, ou le fichier a été modifié.","Fraz sa a pa louvri fichye sa a, oswa yo chanje fichye a."));});},"small primary",{id:"cs-bk-unseal"});
     f[1].addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();go2.click();}});
+    /* build 183: the phrase Custodia keeps for this very file (known by its salt), after the sign-in's password (src/custodia.js) */
+    var cu=LV.custodia&&LV.custodia.forFile(hd)?UI.key(T("Use the phrase Custodia keeps","Utiliser la phrase que garde Custodia","Sèvi ak fraz Custodia kenbe a"),function(){
+      LV.custodia.phraseFor(hd).then(function(t){if(t==null)return;f[1].value=t;go2.click();});},"small",{id:"cs-bk-custodia"}):null;
     form=h("div.cs-form",{id:"cs-bk-form","data-kind":"open"},[h("h4.cs-fh",{text:T("A sealed backup","Une sauvegarde scellée","Yon sovgad sele")}),
-      dl([[T("Made","Faite","Fèt"),UI.when(hd.made)+(hd.build?" · "+T("build ","version ","vèsyon ")+hd.build:"")],[T("Sealed with","Scellée avec","Sele ak"),"AES-256-GCM · PBKDF2-SHA-256 ("+(+hd.kdf.iterations||0).toLocaleString(LV.loc())+")"]])].concat(f,[err,keys([go2,UI.key(T("Cancel","Annuler","Anile"),function(){form=null;paint();},"small ghost",{id:"cs-bk-cancel"})])]));}
+      dl([[T("Made","Faite","Fèt"),UI.when(hd.made)+(hd.build?" · "+T("build ","version ","vèsyon ")+hd.build:"")],[T("Sealed with","Scellée avec","Sele ak"),"AES-256-GCM · PBKDF2-SHA-256 ("+(+hd.kdf.iterations||0).toLocaleString(LV.loc())+")"]])].concat(f,[err,keys([go2,cu,UI.key(T("Cancel","Annuler","Anile"),function(){form=null;paint();},"small ghost",{id:"cs-bk-cancel"})])]));}
   CUR="keep";tiles();paint();setTimeout(function(){var i=form&&form.querySelector("input");if(i)try{i.focus({preventScroll:true});}catch(e){}},40);}
 function pick(){var fi=h("input",{type:"file",accept:".clavis,.json,application/json",style:{display:"none"}});document.body.appendChild(fi);
   fi.addEventListener("change",function(){var f=fi.files&&fi.files[0];fi.remove();if(!f)return;f.text().then(function(t){var hd=readHeader(t);

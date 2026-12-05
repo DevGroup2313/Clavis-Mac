@@ -32,7 +32,7 @@ CARRIED = ["wordnet-lex.txt", "scowl-words.txt", "citeproc.js", "pdf.min.js", "p
            # build 178: Clavis's own licence (LICENCE.txt at the root), read whole in About Clavis
            "licence.txt"]
 
-SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "weather.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "status.js", "travel.js", "interpres.js", "facts.js", "seal3d.js", "astro3d.js", "seal_options.js", "support.js", "side.js", "presence.js", "sky.js", "vesta_stones.js", "vesta.js", "settings.js", "emoji_pics.js", "schedae.js", "edit.js", "tips.js", "dropdown.js", "fontes_core.js", "fontes.js", "desk.js", "studio.js", "panels_lang.js", "edition_app.js", "tabs.js", "browser.js", "shelf175.js", "home175.js", "terms.js", "app.js"]
+SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "weather.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "status.js", "travel.js", "interpres.js", "facts.js", "seal3d.js", "astro3d.js", "seal_options.js", "support.js", "side.js", "presence.js", "sky.js", "vesta_stones.js", "vesta.js", "settings.js", "custodia.js", "emoji_pics.js", "schedae.js", "edit.js", "tips.js", "dropdown.js", "fontes_core.js", "fontes.js", "desk.js", "studio.js", "panels_lang.js", "edition_app.js", "tabs.js", "browser.js", "shelf175.js", "home175.js", "terms.js", "app.js"]
 FACES = [  # family, file, weight, style
     ("Clavis Cormorant", "cormorant-500.woff2", 500, "normal"),
     ("Clavis Cormorant", "cormorant-500i.woff2", 500, "italic"),

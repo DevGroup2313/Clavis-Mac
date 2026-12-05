@@ -1196,11 +1196,10 @@ STATE
   and in Java for the tablet, tested on GitHub (clavis-ios.yml, clavis-apk.yml).
 - MY REQUESTS OF 29 NOVEMBER FOR CLAVIS. DONE: the live time as a third key on the top bar, opening the Sky panel, and the Sky page
   (build 177); a reworked Vesta page with no mention of Ingenium (179); the full "At the desk" status bar and panel inside the Online
-  panel, with Custodia's and Clepsydra's whole systems and the sign-in and sign-out (181); Clavis's own Settings page (182).
-  STILL TO DO: Clavis's own Custodia page at full parity (183 is planned: every key Clavis keeps and its ways back); the live time
-  opening Sky in Ingenium and Phaistos too; 
-  autocorrect in US and UK English, French and Kreyòl (later Spanish, Italian, Portuguese); imports from other engines and browsers,
-  encrypted end to end; maximum security.
+  panel, with Custodia's and Clepsydra's whole systems and the sign-in and sign-out (181); Clavis's own Settings page (182); Clavis's
+  own Custodia page, every key Clavis keeps and its ways back (183).
+  STILL TO DO: the live time opening Sky in Ingenium and Phaistos too; autocorrect in US and UK English, French and Kreyòl (later
+  Spanish, Italian, Portuguese); imports from other engines and browsers, encrypted end to end; maximum security.
 - STOPPED BY ME (28 November), my words: "Stop this, looks absolutely horrible." This was a preview only (never built or pushed): Carpe
   Diem's Author Studio restyled toward Clavis's studio (a nib mark, a flat rail with line icons, capsule keys, an eyebrow over a serif
   title, white step cards). Do not take up the Author Studios' makeover for Carpe Diem or Ingenium again, in this design or another,
@@ -1282,13 +1281,17 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
     Clepsydra, Custodia the watch, Who is using Clavis, Lock and Sign out)
   node tests/t_settings182.js http://127.0.0.1:8151/clavis.html (the Settings page: the console, the rooms and sections in cards, the
     rows, Find a setting, Every setting at once, the day's tint on the chosen keys, the panel's key to the page, French, Kreyòl, a phone)
+  node tests/t_custodia183.js http://127.0.0.1:8151/clavis.html (Custodia's page: the ways in, the dial and its beads, each key's ways
+    back, the sealed copies of backup phrases shown after the password, the recovery sheet, French, Kreyòl, Night and a phone)
+  node tests/t_browser183.js http://127.0.0.1:8151/clavis.html [OUT_DIR] (the browser's bar by Night on the Mac, opened from Home, from
+    History and as a New tab; the Mac by Day; Windows by Night; its two pictures go to OUT_DIR, or else to the folder it runs in)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
   Every test that opens Clavis agrees to the terms first through tests/mock.js (install, or agreed(ctx) alone), as one who agreed
   before; t_terms178 alone meets the sheet, with install(ctx, { terms: false }).
 - python3 -I tools/make_notices.py -> THIRD_PARTY_NOTICES.txt; node tools/terms_txt.js -> TERMS.txt and PRIVACY.txt (the words
   of src/terms.js, in English). tools/make_apps.py runs both and puts LICENCE.txt, TERMS.txt, PRIVACY.txt and
   THIRD_PARTY_NOTICES.txt in every app; it stops if LICENCE.txt differs from Ingenium's source/licence/LICENCE_clavis.txt.
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 182.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 183.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
@@ -1880,3 +1883,79 @@ THE FAMILY'S CONVENTIONS (keep them)
   t_settings182 (47), t_menu (22), t_smoke (188), t_display162 (6) and t_scholar (22) had passed on the final page (c2dda3e1…); THE
   SUITE on that page was running at the push, 19 of its 39 files passed (468 checks) and 0 failures so far; its whole result is
   recorded under build 183.
+- Build 183 (5 December): Custodia, a page of its own; and the browser's bar by Night.
+  HER WORDS (29 November): "Also, please give Clavis its own Custodia and Settings page I want full parity with Ingenium's pages and all
+  of their functions but repurposed and customised for the Clavis app (I will want the same edits and upgrades made to my other apps
+  Carpe Diem, The Forge and Inkwell)." And (5 December, with a picture of a page in a tab on her Mac by Night): "There is a bug on
+  Clavis's browser on Night mode and its websites and links that it opens, please fix it."
+  WHAT WAS FOUND. Ingenium's Custodia (its module r408) gathers every key and its ways back. Clavis keeps three kinds of key: the sign-in
+  (src/lock.js), with its ten recovery words; a sealed backup (src/status.js), which opens only with its phrase, so a forgotten phrase
+  locked that backup for good; and the keys of her own for the search (Brave Search, OpenAlex, Marginalia, her SearXNG), which their
+  makers can give again.
+  THE PAGE (src/custodia.js; UI.custodia; LV.custodia; the route #/custodia, with ?key=signin, backup or own). Its ways in: the Menu's
+  rooms, between Vesta and Settings (mn-custodia, 🗝, its medallion a key with a dial's bow); the Settings page's Your data, Your sign-in
+  (sp-custodia); the Status panel's Protection, signed in or not (st-custodia). The trail reads Home › Custodia; the window, Custodia ·
+  Clavis. The head: "Custodia · every key and its ways back", Custodia, its line, the chips (how many keys, how many with a way back, and
+  how many with none yet when one has none), My recovery sheet, and Protect Clavis for a guest or Open the sign-in once signed in.
+  THE DIAL. A combination dial in champagne gold, a hundred ticks, Clavis's astrolabe at its heart (UI.seal), a pointer at the top, and a
+  bead for each key: Wisteria when it has a way back, garnet when it has none yet, graphite when there is nothing to keep yet. A bead
+  pressed turns its key under the pointer and opens it; the ring turns under the hand (the pointer's angle, a glide, then the nearest
+  tick, 3.6°), and after a turn the key whose bead stands within 14° of the top opens; the arrow keys move from bead to bead. Nothing
+  moves by itself. Motion: Still, and the device's reduced motion unless Motion is Full, set the ring at once.
+  EACH KEY, OPENED. Your sign-in: Protect Clavis for a guest; signed in, the ten recovery words shown again after its password
+  (__cvLock.recoveryWords), My recovery sheet (made, or not yet), and where it is (who is signed in, the Status panel's Protection, Change
+  the password). Backup phrases: for a guest, a copy needs a sign-in (Protect Clavis); signed in, the switch "Keep a sealed copy of each
+  new backup's phrase" (on by default), the copies kept (the last ten, newest first: when, the file's name and build, how many items),
+  Show the phrase (after the password; hidden again after a minute or with Hide; Copy), Forget (pressed twice), and Make a sealed backup.
+  Keys of your own: each key's last four characters only, Change them in Settings (Search, Scholarly), and where to get each again.
+  THE COPIES. When a sealed backup is made, LV.custodia.kept seals its phrase under the sign-in's own data key (AES-256-GCM, its own label
+  "clavis-lock text:backup", __cvLock.sealText) and keeps {when, made, build, file, items, salt, sealed} in clavis_custodia, a key the
+  sign-in seals again as it seals every clavis_* key. A copy is never written in plain, never goes into a backup (SKIPK), is dropped when
+  protection is turned off, and is cleared for a guest. A backup being opened is known by its file's own salt: the open form offers "Use
+  the phrase Custodia keeps" (cs-bk-custodia), after the password, and goes on as if it had been typed. The backup form says a copy is
+  kept (cs-bk-cu) while the switch is on. sealBackup now returns the file's salt and when it was made.
+  WHAT THIS GUARDS, AND WHAT IT DOES NOT. The password form (afterPw, through the sign-in's own door) keeps the copies and the ten words
+  from anyone at an unlocked Clavis. The data key stays inside the sign-in: nothing the sign-in exposes opens a copy without the password.
+  It is not a defence against code that can change the page itself; such code could read everything open while signed in, as before.
+  THE BROWSER'S BAR BY NIGHT. What was found: the page in her picture had been opened from Home, and Home stays the room under a page's
+  tab. Home's masthead (html.cv-home: no ground of its own until the page scrolls, a 70 px bar, the name at 28 px) therefore stayed on the
+  browser's bar. On the Mac, Clavis lies clear over the page (html.cv-clear), so a bar with no ground shows the window's own ground behind
+  it: ivory (#fbfaf5, the app's BACKGROUND) at any hour. By Night the name Clavis, light, stood at 1.12 to 1 against it, and the back and
+  forward keys looked faded. Windows was spared (Clavis is cut out of the page's window there, not clear). Mended: Home's masthead rules
+  hold only while Home itself shows (:where(body:not(.cv-site-on)), so each rule keeps its weight); on the Mac the bar asks no blur of what
+  lies behind it, and by Night its ground is whole (var(--bg), whichever room is under the tab); the chosen tab takes the bar's cloth once
+  the browser shows (cloth() at the end of mode(); render() had read it while Home's masthead still stood, which left the tab with none).
+  Back on Clavis's own tab, Home has its masthead again, as she approved it. The name now stands at 16.4 to 1 by Night.
+  ALSO MENDED. History entries made in the same millisecond tied, so t_home175 could fail on a fast machine (2 of its checks in 182's
+  suite): HI.add now gives each entry its own moment (now, or one after the last). t_vesta179's "Now says when you opened Clavis" failed
+  before ten in the morning in London (en-GB writes 0:31): it accepts one or two digits for the hour. t_settings182 finds Settings after
+  Custodia in the Menu; t_menu counts twelve tiles; t_smoke finds Vesta, Custodia and Settings in that order.
+  What's new has build 183 in three languages (the bar by Night included).
+  TESTS. New tests/t_custodia183.js (64 checks): the ways in; a guest (graphite beads, the chips, the ring turned by a bead, every key's
+  ways, keys of her own by their last four, the colours by Day); the Settings page's links; Protect Clavis from Custodia (every bead in
+  Wisteria at once); the sealed copy (its salt, file and time; sealed twice in the store; the backup file opened in Node with PBKDF2 and
+  AES-256-GCM holds the library and not clavis_custodia); Show the phrase (a wrong password and Cancel show nothing); a backup opened with
+  the phrase Custodia keeps, and nothing offered for an unknown file; the recovery sheet (boxes, Cancel, the words after the password,
+  saved with no password or phrase in it); Forget, pressed twice; Keep off (a garnet bead, no copy made) and on again; a turn by hand
+  settling on a tick; the arrow keys; Still; history times strictly rising; protection off lets the copies go; French, Kreyòl, Night and a
+  phone. New tests/t_browser183.js (23 checks): Home's own masthead; a page opened from Home on the Mac by Night (the night's ground,
+  whole; no blur; the name at 16.4 to 1; the bar's height and the name's size as on every room; the tab's cloth; seen on the window's
+  ivory, the bar dark; the back key a night key); opened from History; back on Clavis's tab on Home (the masthead again) and the page's tab
+  again; the New tab; the Mac by Day; Windows by Night (its blur kept); What's new in French and Kreyòl.
+  THE NEAREST FILES on 183 before the Night fix (served 32cf6b38… at the start and the end): t_lock 42, t_status 55, t_menu 22, t_smoke 188,
+  t_settings182 46 of 47 (its Menu check, since corrected), t_home175 48, t_vesta179 98, t_presence181 72, t_display162 6.
+  BUILD 182'S WHOLE SUITE (recorded here, as promised): 1,523 passed, 3 failed, all explained above (t_home175 2, the tie; t_vesta179 1,
+  the hour's digit); t_lang passed; the page served was c2dda3e1… at the start and at the end.
+  THE SUITE ON 183: the final page (6a026331…, served at the start and at the end), one file after another: 41 files, 1,613 checks passed, 0
+  failed (t_custodia183 64, t_browser183 23, t_home175 48 with the tie mended, t_vesta179 98 with the hour mended, t_smoke 188,
+  t_settings182 47); t_lang passed.
+  PICTURES SENT (from the real page): 1 the bar by Night in 182, laid on the Mac's ivory window ground; 2 the same in 183; 3 Custodia by
+  Day, signed in (an invented person); 4 Backup phrases, the copy shown after the password; 5 My recovery sheet; 6 Custodia by Night;
+  7 a phone, before any sign-in; 8 French, the backups' key open.
+  PUSHED (5 December), the pictures sent first, at her words: "There is a bug on Clavis's browser on Night mode and its websites and
+  links that it opens, please fix it", and earlier "please commit and push it everywhere and continue working on my requests" (her
+  release rule set aside by her on 29 November).
+  NEXT: autocorrect in US and UK English, French and Kreyòl (build 184, under way); then imports from Google, DuckDuckGo and other
+  browsers, sealed end to end; then a security review and hardening. The live time opening Sky in Ingenium and Phaistos waits on her
+  word: the other session is shipping both (Ingenium 8.34 and Phaistos 3.26 on 5 December), and on 29 November she wrote "I will handle
+  the Ingenium requests with the other session for now" (fetch and merge first in any case).

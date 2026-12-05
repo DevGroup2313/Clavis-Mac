@@ -61,7 +61,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     const rows = await p.$$eval('.sheet .mn .mn-row b, .sheet .mn .mn-app b', l => l.map(e => e.textContent).join('|'));
     /* build 173 (her words, 3 December 2026): Fontes stands among the apps beside Scriba, not among the rooms; the Clavis group runs Guided
        tour, What's new, Author Studio, About Clavis */
-    ok(rows === 'Display and settings|Home|Your library|Travel|Interpres|History|Vesta|Settings|Tabula|Abacus|Imago|Scriba|Fontes|Guided tour|What\'s new|Author Studio|About Clavis', 'the Menu holds Home (build 134), every room, Vesta after History (build 179), Settings after Vesta (build 182), the Desk’s apps with Fontes beside Scriba, and the Clavis group in her order (build 173): ' + rows);
+    ok(rows === 'Display and settings|Home|Your library|Travel|Interpres|History|Vesta|Custodia|Settings|Tabula|Abacus|Imago|Scriba|Fontes|Guided tour|What\'s new|Author Studio|About Clavis', 'the Menu holds Home (build 134), every room, Vesta after History (build 179), Custodia and Settings after Vesta (builds 183 and 182), the Desk’s apps with Fontes beside Scriba, and the Clavis group in her order (build 173): ' + rows);
     await shot('26-menu');
     await p.click('#mn-travel'); await p.waitForSelector('#tv-out', { timeout: 6000 });
     ok(true, 'the Menu’s Travel opens Travel');
