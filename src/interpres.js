@@ -445,11 +445,15 @@ LV.ui.interpres=function(m,p){var UI=LV.ui,v=h("div.view.interpres");m.appendChi
   v.appendChild(form);v.appendChild(found);v.appendChild(out);v.appendChild(rec);
   text.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();go();}});
   fromS.addEventListener("change",function(){keep();if(text.value.trim())go();});toS.addEventListener("change",function(){keep();if(text.value.trim())go();});
-  function keep(){LV.S.ipFrom=fromS.value;LV.S.ipTo=toS.value;LV.save();}
+  function keep(){LV.S.ipFrom=fromS.value;LV.S.ipTo=toS.value;LV.save();acMark();}
+  /* build 184: autocorrect puts right what is typed here only when it is written in English, French or Kreyòl (from a language chosen as
+     one of them); from any other language, or while the language is still to be found, the words are left as typed */
+  function acMark(){text.setAttribute("data-ac",/^(en|fr|ht)$/.test(fromS.value)?"on":"off");}
+  acMark();
   function drawRecent(){LV.clear(rec);if(text.value.trim())return;var list=recent();if(!list.length)return;
     rec.appendChild(h("div.ip-glance",null,[h("span.ip-gl",{text:T("Recently","Récemment","Dènyèman")})].concat(list.slice(0,10).map(function(x){
       return UI.key(x.q+" · "+(x.from==="auto"?"…":x.from.toUpperCase())+"→"+x.to.toUpperCase(),function(){text.value=x.q;if(L[x.from])fromS.value=x.from;toS.value=x.to;go();},"small",{"data-tip":lname(x.from,true)+" → "+lname(x.to,true)});}))));}
-  function go(){var q=nfc(text.value).trim();if(!q){text.focus();return;}LV.clear(rec);var to=toS.value;
+  function go(){acMark();var q=nfc(text.value).trim();if(!q){text.focus();return;}LV.clear(rec);var to=toS.value;
     (fromS.value==="auto"?guessAll(q,to):Promise.resolve({code:fromS.value,alts:[]})).then(function(g){var from=g.code;if(!v.isConnected)return;fromS.__found=from;found.hidden=true;LV.clear(found);
       if(fromS.value==="auto"){var note=T("Found: "+lname(from,true)+".","Langue trouvée : "+lname(from)+".","Lang ki jwenn: "+lname(from)+".");
         if(from===to){to=other(from);toS.value=to;note+=" "+T("It is already in "+lname(from)+", so into "+lname(to)+".","C’est déjà en "+lname(from)+", donc vers "+frArt(to)+lname(to)+".","Li deja an "+lname(from)+", kidonk nan "+lname(to)+".");}

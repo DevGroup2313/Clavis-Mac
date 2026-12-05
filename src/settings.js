@@ -31,6 +31,7 @@ var I={
   calm:'<path d="M5 19c0-8.3 5.2-13.2 14.2-14.2C18.4 13.7 13.4 19 5 19z"/><path d="M5 19c3.1-3.6 6.2-6.4 9.6-8.6"/>',
   search:'<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.2 5.2"/>',
   data:'<rect x="3.6" y="4.2" width="16.8" height="4.6" rx="1.2"/><path d="M5.2 8.8v9.6a1.4 1.4 0 0 0 1.4 1.4h10.8a1.4 1.4 0 0 0 1.4-1.4V8.8"/><path d="M9.8 12.6h4.4"/>',
+  pen:'<path d="M14.6 5.2l4.2 4.2L9 19.2H4.8V15z"/><path d="M12.6 7.2l4.2 4.2"/><path d="M13.6 19.2h5.8"/>',
   studio:'<path d="M12 3.2c2.9 2.2 4.3 4.6 4.3 7.2L12 19.6l-4.3-9.2c0-2.6 1.4-5 4.3-7.2z"/><path d="M12 11.2v8.4"/><circle cx="12" cy="10" r="1"/><path d="M8.5 20.8h7"/>',
   sliders:'<path d="M4 7.5h9.5M17.5 7.5H20M4 16.5h3.5M11.5 16.5H20"/><circle cx="15.5" cy="7.5" r="2"/><circle cx="9.5" cy="16.5" r="2"/>',
   home:'<path d="M3.8 11.2 12 4.3l8.2 6.9"/><path d="M5.9 9.6V19.7h12.2V9.6"/><path d="M10.2 19.7v-5.2h3.6v5.2"/>',
@@ -67,6 +68,12 @@ function plan(){return {
     {id:"text",ic:"letters",name:T("The text","Le texte","Tèks la"),has:["🔠","↕","🔤"]},
     {id:"reader",ic:"ruler",name:T("In the reader","Dans le lecteur","Nan lektè a"),has:["📏"]},
     {id:"results",ic:"list",name:T("The results","Les résultats","Rezilta yo"),has:["✂","🖼"]}]},
+  /* build 184: autocorrect's room */
+  writing:{cards:[
+    {id:"autocorrect",ic:"pen",name:T("Autocorrect","Correction automatique","Koreksyon otomatik"),has:["✍","🔎"]},
+    {id:"spelling",ic:"letters",name:T("English spelling","Orthographe anglaise","Fason pou ekri angle"),has:["🔡"]},
+    {id:"tongues",ic:"globe",name:T("Your languages","Vos langues","Lang ou yo"),has:["🗣"],wide:["🗣"]},
+    {id:"words",ic:"book",name:T("Your words","Vos mots","Mo pa w yo"),has:["📒"],wide:["📒"]}]},
   calm:{cards:[
     {id:"motion",ic:"waves",name:T("Movement","Mouvement","Mouvman"),has:["🌊"]},
     {id:"fewer",ic:"calm",name:T("Fewer things at once","Moins de choses à la fois","Mwens bagay alafwa"),has:["🍃","🔢"]},
@@ -101,7 +108,7 @@ function plan(){return {
       cards:[{id:"lock",ic:"lock",name:T("Your sign-in","Votre connexion","Koneksyon ou"),has:["🔐"]},
         {id:"reset",ic:"reset",name:T("Start again","Tout recommencer","Rekòmanse tout"),has:["⚠"]}]}]},
   studio:{cards:[{id:"studio",ic:"studio",name:T("Author Studio","Atelier de l’auteur","Atelye otè a"),has:["🖋"]}]}};}
-var RI={look:"look",reading:"reading",calm:"calm",search:"search",data:"data",studio:"studio"};
+var RI={look:"look",reading:"reading",writing:"pen",calm:"calm",search:"search",data:"data",studio:"studio"};
 
 /* the two rows this page adds to Your data */
 function extras(R){if(!R.data)return;

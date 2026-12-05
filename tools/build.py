@@ -30,9 +30,12 @@ CARRIED = ["wordnet-lex.txt", "scowl-words.txt", "citeproc.js", "pdf.min.js", "p
            # build 132: Carpe Diem's pass 1047 for Fontes (a saved source can be corrected), laid into Fontes as it opens
            "fontes_edit_1047.js",
            # build 178: Clavis's own licence (LICENCE.txt at the root), read whole in About Clavis
-           "licence.txt"]
+           "licence.txt",
+           # build 184: autocorrect's lists (made by tools/make_ac.py from their open sources): the US and UK spellings and the short
+           # forms, everyday misspellings, how often English words are written, every French form, and the Kreyòl words
+           "ac-en.txt", "ac-en-fix.txt", "ac-en-freq.txt", "ac-fr.txt", "ac-ht.txt"]
 
-SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "weather.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "status.js", "travel.js", "interpres.js", "facts.js", "seal3d.js", "astro3d.js", "seal_options.js", "support.js", "side.js", "presence.js", "sky.js", "vesta_stones.js", "vesta.js", "settings.js", "custodia.js", "emoji_pics.js", "schedae.js", "edit.js", "tips.js", "dropdown.js", "fontes_core.js", "fontes.js", "desk.js", "studio.js", "panels_lang.js", "edition_app.js", "tabs.js", "browser.js", "shelf175.js", "home175.js", "terms.js", "app.js"]
+SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "autocorrect.js", "weather.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "status.js", "travel.js", "interpres.js", "facts.js", "seal3d.js", "astro3d.js", "seal_options.js", "support.js", "side.js", "presence.js", "sky.js", "vesta_stones.js", "vesta.js", "settings.js", "custodia.js", "emoji_pics.js", "schedae.js", "edit.js", "tips.js", "dropdown.js", "fontes_core.js", "fontes.js", "desk.js", "studio.js", "panels_lang.js", "edition_app.js", "tabs.js", "browser.js", "shelf175.js", "home175.js", "terms.js", "app.js"]
 FACES = [  # family, file, weight, style
     ("Clavis Cormorant", "cormorant-500.woff2", 500, "normal"),
     ("Clavis Cormorant", "cormorant-500i.woff2", 500, "italic"),
@@ -185,7 +188,8 @@ r.setAttribute("data-bar",s.bar==="full"?"full":"simple");r.setAttribute("data-p
 <!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED beyond Clavis's own licence
      (LICENCE.txt, also in About Clavis). No copying, adaptation, redistribution, reverse engineering or commercial use without
      the owner's written permission. The parts carried inside under their own licences (WordNet, SCOWL, citeproc-js, the CSL
-     styles and locales, PDF.js, the emoji pictures, the airports data and the fonts) keep them; see THIRD_PARTY_NOTICES.txt.
+     styles and locales, PDF.js, the emoji pictures, the airports data, the fonts, and autocorrect's lists from SCOWL's dictionaries,
+     Grammalecte's lexicon, Wiktionary and Wikipedia) keep them; see THIRD_PARTY_NOTICES.txt.
      Build {{BUILD}}. -->
 <html lang="en" data-dress="day">
 <head>

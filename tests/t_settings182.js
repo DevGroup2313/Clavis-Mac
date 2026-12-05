@@ -49,7 +49,7 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
 
   /* ---- 2. the console ---- */
   const rooms = await p.$$eval('#sp-rooms .sp-room', l => l.map(e => e.getAttribute('data-room') + ':' + e.textContent.trim() + ':' + !!e.querySelector('svg')));
-  ok(rooms.map(r => r.split(':')[0]).join(',') === 'look,reading,calm,search,data,studio' && rooms.every(r => r.endsWith(':true')), 'the room keys, each with its icon, the panel’s rooms in its order (the Author Studio in the master copy): ' + rooms.join(' '));
+  ok(rooms.map(r => r.split(':')[0]).join(',') === 'look,reading,writing,calm,search,data,studio' && rooms.every(r => r.endsWith(':true')), 'the room keys, each with its icon, the panel’s rooms in its order (the Author Studio in the master copy): ' + rooms.join(' '));
   ok(await chosen(p) === 'look/-' && /day or night/i.test(await txt(p, '#sp-says')), 'Look first, with its line: ' + await txt(p, '#sp-says'));
   ok(await p.evaluate(() => { const f = document.getElementById('sp-find'), a = document.getElementById('sp-all'), r = f.getBoundingClientRect(), s = a.getBoundingClientRect();
     return Math.abs((r.top + r.height / 2) - (s.top + s.height / 2)) < 6 && s.left > r.right - 2; }), 'Find a setting, with Every setting at once beside it');
@@ -127,7 +127,7 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
   const every = await p.evaluate(() => ({ rooms: [...document.querySelectorAll('#sp-cards .sp-roomname')].map(e => e.textContent), rows: document.querySelectorAll('#sp-cards .sp-row').length,
     more: document.querySelectorAll('#sp-cards [data-card^="more-"]').length, pressed: document.getElementById('sp-all').getAttribute('aria-pressed'),
     want: (() => { const R = LV.ui.settingsRooms(() => {}); return Object.keys(R).reduce((n, k) => n + R[k].opts.length, 0) + 2; })() }));
-  ok(every.pressed === 'true' && every.rooms.length === 6 && every.rows === every.want, 'Every setting at once: every room, every row (' + every.rows + ' of ' + every.want + ')');
+  ok(every.pressed === 'true' && every.rooms.length === 7 && every.rows === every.want, 'Every setting at once: every room, every row (' + every.rows + ' of ' + every.want + ')');
   ok(every.more === 0, 'every row of the panel has its card here: none is left over in More');
   await p.click('#sp-all'); await p.waitForTimeout(150);
   const back = await chosen(p);

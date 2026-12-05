@@ -136,9 +136,13 @@ function edits1(w){var out=[],i,c;for(i=0;i<=w.length;i++){
 function best(w,set){if(set.has(w))return w;var c=null,cl=99;edits1(w).forEach(function(x){var l=set.get(x);if(l!=null&&l<cl){cl=l;c=x;}});
   if(c&&cl<=50)return c;if(w.length>=5&&w.length<=12){var seen={};edits1(w).forEach(function(x){if(seen[x])return;seen[x]=1;edits1(x).forEach(function(y){var l=set.get(y);if(l!=null&&l<cl&&l<=35){cl=l;c=y;}});});}
   return c;}
-/* only plain lower-case English words are checked; names, numbers and words in capitals are left as typed */
-A.spell=function(q){if(LV.lang()!=="en"&&LV.wikiLang()!=="en")return Promise.resolve(null);
-  var raw=String(q||"").trim();if(!raw||raw.length>80||/["\d:/@#]/.test(raw))return Promise.resolve(null);
+/* only plain lower-case English words are checked; names, numbers and words in capitals are left as typed. Build 184: in French and in
+   Kreyòl, autocorrect's own lists answer (src/autocorrect.js: a slip or a missing accent put right in French, the accents put back in Kreyòl) */
+A.spell=function(q){var raw=String(q||"").trim();
+  if(LV.lang()!=="en"&&LV.wikiLang()!=="en"){var lg=LV.lang();
+    if((lg!=="fr"&&lg!=="ht")||!LV.ac||!LV.ac.line||!raw||raw.length>80||/["\d:/@#]/.test(raw))return Promise.resolve(null);
+    return LV.ac.line(raw,lg).catch(function(){return null;});}
+  if(!raw||raw.length>80||/["\d:/@#]/.test(raw))return Promise.resolve(null);
   return A.loadWords().then(function(set){var changed=false,out=raw.split(/(\s+)/).map(function(tok){
       if(/^\s+$/.test(tok)||!/^[a-z]+$/.test(tok)||tok.length<3||set.has(tok))return tok;var b=best(tok,set);if(b&&b!==tok){changed=true;return b;}return tok;}).join("");
     return changed?out:null;}).catch(function(){return null;});};

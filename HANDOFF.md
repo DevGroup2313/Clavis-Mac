@@ -1197,9 +1197,10 @@ STATE
 - MY REQUESTS OF 29 NOVEMBER FOR CLAVIS. DONE: the live time as a third key on the top bar, opening the Sky panel, and the Sky page
   (build 177); a reworked Vesta page with no mention of Ingenium (179); the full "At the desk" status bar and panel inside the Online
   panel, with Custodia's and Clepsydra's whole systems and the sign-in and sign-out (181); Clavis's own Settings page (182); Clavis's
-  own Custodia page, every key Clavis keeps and its ways back (183).
-  STILL TO DO: the live time opening Sky in Ingenium and Phaistos too; autocorrect in US and UK English, French and Kreyòl (later
-  Spanish, Italian, Portuguese); imports from other engines and browsers, encrypted end to end; maximum security.
+  own Custodia page, every key Clavis keeps and its ways back (183); autocorrect in US and UK English, French and Kreyòl, with a
+  Writing room in Settings (184).
+  STILL TO DO: the live time opening Sky in Ingenium and Phaistos too; autocorrect and Clavis itself in Spanish, then Italian and
+  Portuguese, then the other Latin languages; imports from other engines and browsers, encrypted end to end; maximum security.
 - STOPPED BY ME (28 November), my words: "Stop this, looks absolutely horrible." This was a preview only (never built or pushed): Carpe
   Diem's Author Studio restyled toward Clavis's studio (a nib mark, a flat rail with line icons, capsule keys, an eyebrow over a serif
   title, white step cards). Do not take up the Author Studios' makeover for Carpe Diem or Ingenium again, in this design or another,
@@ -1250,6 +1251,9 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
 - node tools/logo_art.js         -> art/logo (the astrolabe painted in polished gold by src/astro3d.js; build 153), then build.py again
 - python3 -I tools/make_apps.py  -> Mac project/ here, the other repos' projects, their workflows, the web copy
 - python3 -I tools/i18n.py       -> i18n/catalogue.json and i18n/review.html; lists any line without its Kreyòl
+- python3 -I tools/make_ac.py SOURCES -> vendor/ac-en.txt, ac-en-fix.txt, ac-en-freq.txt, ac-fr.txt and ac-ht.txt, autocorrect's lists
+  (build 184; the sources are named at the top of make_ac.py and are not kept in the repository). Its own words and its Kreyòl come
+  from i18n/catalogue.json, so after any change of words the order is: i18n.py, make_ac.py, build.py, make_apps.py.
 - python3 -I tools/seal_concepts.py OUT -> the seal options (A, B, C and today's), each with its small mark
 - python3 -m http.server 8151, then node tests/t_smoke.js http://127.0.0.1:8151/clavis.html OUT_DIR,
   node tests/t_lock.js http://127.0.0.1:8151/clavis.html OUT_DIR (the sign-in, the seal and the recovery, end to end),
@@ -1285,13 +1289,16 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
     back, the sealed copies of backup phrases shown after the password, the recovery sheet, French, Kreyòl, Night and a phone)
   node tests/t_browser183.js http://127.0.0.1:8151/clavis.html [OUT_DIR] (the browser's bar by Night on the Mac, opened from Home, from
     History and as a New tab; the Mac by Day; Windows by Night; its two pictures go to OUT_DIR, or else to the folder it runs in)
+  node tests/t_autocorrect184.js http://127.0.0.1:8151/clavis.html (autocorrect: the five lists in the page, 68 fixed examples in the
+    three languages, typing with the note, Backspace and Undo, her words, what is left alone, the search box when asked, Interpres,
+    Tabula on the Desk, Did you mean in French and Kreyòl, the Writing room on the page and in the panel, Night, a US English device)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
   Every test that opens Clavis agrees to the terms first through tests/mock.js (install, or agreed(ctx) alone), as one who agreed
   before; t_terms178 alone meets the sheet, with install(ctx, { terms: false }).
 - python3 -I tools/make_notices.py -> THIRD_PARTY_NOTICES.txt; node tools/terms_txt.js -> TERMS.txt and PRIVACY.txt (the words
   of src/terms.js, in English). tools/make_apps.py runs both and puts LICENCE.txt, TERMS.txt, PRIVACY.txt and
   THIRD_PARTY_NOTICES.txt in every app; it stops if LICENCE.txt differs from Ingenium's source/licence/LICENCE_clavis.txt.
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 183.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 184.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
@@ -1959,3 +1966,71 @@ THE FAMILY'S CONVENTIONS (keep them)
   browsers, sealed end to end; then a security review and hardening. The live time opening Sky in Ingenium and Phaistos waits on her
   word: the other session is shipping both (Ingenium 8.34 and Phaistos 3.26 on 5 December), and on 29 November she wrote "I will handle
   the Ingenium requests with the other session for now" (fetch and merge first in any case).
+- Build 184 (5 December): autocorrect in English (British, American, or as she types it), French and Kreyòl, and a Writing room in
+  Settings.
+  HER WORDS (29 November): "I want Clavis to have autocorrect and have both US and UK spelling as well as French and Haitian Creole to
+  start. I want Spanish to be added on later and for the app to also be translated to Spanish as well and then Italian and Portuguese. I
+  want to cover all of the Latin based languages later on. I want Clavis to be multilingual."
+  THE LISTS (tools/make_ac.py writes them into vendor/; build.py carries them in the page, gzipped, as it carries scowl-words.txt). English:
+  SCOWL's American and British Hunspell dictionaries (2020.12.07, npm dictionary-en 4.0.0 and dictionary-en-gb 3.0.0), expanded, give the
+  paired spellings (colour, color) and the words only one of them uses; 46 short forms written without their apostrophe (dont, isnt); 67
+  of Clavis's own words, never changed (ac-en.txt, 142,053 bytes); how often the 40,000 commonest words are written, from Wiktionary's
+  Project Gutenberg lists (ac-en-freq.txt); 3,958 everyday misspellings and the word meant, from Wikipedia's list "For machines", fetched
+  on 5 December (ac-en-fix.txt). French: Grammalecte's lexicon 7.7, 476,035 forms, each with how often it is written (ac-fr.txt, stored
+  front-coded, 2,568,701 bytes). Kreyòl: Wiktionary's 1,963 headwords (kaikki.org's dump of 1 October 2026), the 438 words of Clavis's
+  own Kreyòl, three everyday words by hand, and 63,058 words the Kreyòl Wikipedia writes (dump of 1 December 2026; only how often each is
+  written is taken), which are kept as words never to change (ac-ht.txt). The sources are not kept in the repository; make_ac.py names
+  each and where to fetch it. Licences: vendor/HUNSPELL-EN-LICENCE.txt, vendor/GRAMMALECTE-LICENCE.txt, vendor/MPL-2.0.txt, and section 8
+  of THIRD_PARTY_NOTICES.txt (the fonts are now section 9); Wiktionary and Wikipedia under CC BY-SA 4.0. About Clavis credits them in
+  the three languages.
+  THE ENGINE (src/autocorrect.js, LV.ac; plain rules over those lists, on the device; no model, nothing sent). A word is judged when it
+  ends: a space, a new line in a text area, or , ; ! ? ) ] } " ” » …; a full stop or a colon waits for the space after it, so 3.5 or an
+  address is never touched. The language is read from up to 600 letters before the word; when it is unclear, nothing changes. Never
+  changed: a word any of her languages knows, a capital inside a sentence (a name), a word in capitals or with a capital inside, a word
+  with a figure, a piece of an address, an e-mail or a path, an English word joined by a hyphen, Clavis's own words, a word she kept.
+  English: the table of everyday misspellings, the short forms (in clearly English writing only, since dont is French), then the words
+  one slip away (a letter missed, doubled, swapped, a key's neighbour), weighed by how near and how common, and changed only when one is
+  clearly meant. British or American as she chose; As I type it never turns one into the other and writes a word it puts right in the
+  spelling her sentence already uses (behavoir: behaviour after colour, behavior after color). French: accents put back and slips put
+  right among Grammalecte's forms; after l’ or d’ only the word after it; the apostrophe written as hers (l’école, l'école). Kreyòl:
+  accents only put back (lekòl, fè), never taken away; a word written both ways (koule and koulè, po and pò) stays. Nothing changes until
+  every list she writes in is read.
+  THE NOTE (#cv-ac). Beside the word: what she typed, struck through in gold, an arrow, the word written, and Undo. Backspace at once
+  (within 8 seconds, before anything else is typed) or Undo puts back what she typed, the caret where she was writing, and keeps the
+  word: "“teh” kept as you typed it", with Forget it. Escape or leaving the box hides it. By Day on Clavis's paper with the keys' fine
+  ring (Wisteria's when the day's tint is Wisteria); by Night on the night's paper with a gold ring.
+  WHERE. Every text area, and every text box that asks for spelling (spellcheck true), in Clavis's page: the sticky notes (Schedae),
+  Vesta, the lines of her day on the Sky page, and the rest; Interpres only while From is English, French or Kreyòl (data-ac off otherwise); Tabula, Slides and Scriba on the Desk (their
+  frames are tied in when they load, src/desk.js); the search box only when she asks. Never a password, an address bar, a box marked
+  spellcheck false or data-ac off, or one that is read-only.
+  THE WRITING ROOM (Settings, after Reading; the Display and settings panel too). Four cards: Autocorrect (the switch, and In the search
+  box) and English spelling (British, American or As I type it) side by side, as the other rooms pair their half cards; then Your
+  languages (English, French and Kreyòl; one at least stays on) and Your words (each kept word with its ×, and a box to add one), each
+  the full width. The first pictures showed Autocorrect alone on its row with the right half empty, so English spelling was given a card
+  of its own beside it (card id "spelling"; t_autocorrect184 measures that the two share a row). At first: on, the three languages, British spelling (As I type it on a device set to
+  American English), the search box left alone. LV.DEFAULTS: ac, acLangs, acEn, acSearch, acWords.
+  DID YOU MEAN in French and Kreyòl (src/answers.js, A.spell): LV.ac.line puts each word of the search right as autocorrect would; words
+  of her other languages stay.
+  MEASURED (the scratchpad's harness, in Node, with the same engine and lists; seeded slips of the kinds people make): English slips on
+  common words, 77.3% put right, 0.4% made wrong, the rest left alone; French accents left off, 77.1% right, 0.3% wrong; French keyboard
+  slips, 77.7% right, 0.4% wrong; Kreyòl accents left off, 94.1% right, none wrong. Clavis's own text in the three languages: no word
+  changed, apart from the American examples (color, organize, traveled) in the English spelling tip under British spelling, as meant.
+  Wiktionary's Kreyòl example sentences: 5 words changed. Wikipedia's list: 98.2% (the table is made from it, so this only shows that the
+  table is read; it is not a fair test).
+  MENDED ON THE WAY. Search words written inside T() were harvested into the catalogue and so became Clavis's own words, which would
+  have kept francais and kreyol from being put right: the Writing room's search words are plain strings now. Search boxes other than the
+  main one stay out even when she asks for the search box.
+  TESTS. New tests/t_autocorrect184.js (58 checks). Its check of the Display and settings panel failed now and then: it opened the panel
+  in the same instant it went Home, and drawing Home closes any panel (UI.render calls UI.closeSheet). The test now waits for Home to be
+  drawn and for the panel's rows; the app was not at fault. t_settings182 expects the Writing room (look, reading, writing, calm, search, data,
+  studio; seven rooms in Every setting at once). What's new has build 184 in three languages.
+  THE SUITE ON 184, twice, one file after another against the served page. On the first page (682c2f02…): 42 files, 1,670 checks
+  passed, 0 failed; t_lang passed. Then the Writing room's cards were paired and the test's race mended, and on the final page
+  (a7bd2d70…, the same page served at the start and at the end): 42 files, 1,671 checks passed, 0 failed (t_autocorrect184 58,
+  t_settings182 47, t_smoke 188, t_custodia183 64, t_presence181 72, t_vesta179 98); t_lang passed. t_autocorrect184 also
+  passed three times on its own after the race was mended.
+  PICTURES (sent to her one by one, from the real page): 1 The Writing room; 2 A slip put right in Tabula (teh to the); 3 Kept
+  as you typed it (Backspace); 4 Kreyòl in a sticky note (lekol to lekòl); 5 The note by Night.
+  BUILD 183'S GITHUB BUILDS: Mac (7c5bb3f), Windows (396e91a), iPhone and iPad, and the Fire tablet (0e62bf3) all passed.
+  TO MEND IN 185: the header comment of src/autocorrect.js lists where it writes and leaves out Tabula, which the Desk ties in with
+  Slides and Scriba (the test types in Tabula).

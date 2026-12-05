@@ -5160,3 +5160,35 @@ html[data-motion="still"] #custodia .cu-tag{transform:none !important}
   #custodia .cu-way{grid-template-columns:auto minmax(0,1fr)}
   #custodia .cu-way .cu-ws{grid-column:2;justify-self:start}}
 @media print{#custodia{display:none}}
+
+/* build 184: autocorrect (src/autocorrect.js). The small note beside the word put right: what was typed, struck through, the word written,
+   and Undo (after an undo: the word kept, and Forget it). Paper and ink in every dress, a champagne ring, the gold arrow; never green or red. */
+#cv-ac{position:fixed;left:0;top:0;z-index:320;display:flex;align-items:center;gap:.45rem;max-width:min(440px,calc(100vw - 16px));box-sizing:border-box;
+  padding:.34rem .38rem .34rem .78rem;border-radius:12px;background:var(--paper);color:var(--ink);font:500 .84rem/1.3 var(--sans);
+  box-shadow:0 0 0 1px var(--key-line),0 6px 16px -6px rgba(var(--fam),.26),0 16px 30px -18px rgba(var(--fam),.3);
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-3px);
+  transition:opacity .16s ease,transform calc(.22s * var(--dur)) var(--ease),visibility 0s linear .16s}
+#cv-ac.show{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .16s ease,transform calc(.22s * var(--dur)) var(--ease),visibility 0s}
+#cv-ac .cv-ac-was{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--gold);text-decoration-thickness:1.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cv-ac .cv-ac-to{color:var(--gold);font-weight:600}
+#cv-ac .cv-ac-now{font-weight:650;white-space:nowrap}
+#cv-ac .cv-ac-say{color:var(--ink-2)}
+#cv-ac .cv-ac-key{margin-left:.2rem;flex:none}
+#cv-ac .cv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);margin:-1px;white-space:nowrap}
+html[data-dress="day"][data-tint-day="wisteria"] #cv-ac{box-shadow:0 0 0 1px rgba(190,140,185,.5),0 6px 16px -6px rgba(97,56,106,.22),0 16px 30px -18px rgba(97,56,106,.28)}
+html[data-dress="day"][data-tint-day="wisteria"] #cv-ac .cv-ac-to{color:#7a416f}
+html[data-dress="night"] #cv-ac{background:var(--paper-2);box-shadow:0 0 0 1px rgba(227,189,105,.3),0 8px 22px -6px rgba(0,0,0,.6)}
+@media (prefers-reduced-motion:reduce){#cv-ac,#cv-ac.show{transition:opacity .12s ease,visibility 0s;transform:none}}
+/* Settings, Writing: the languages side by side, the words kept as chips, and the field to keep one more */
+.srcs.ac-langs{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:620px){.srcs.ac-langs{grid-template-columns:1fr}}
+.ac-words{display:grid;gap:.55rem}
+.ac-chips{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.ac-chip{display:inline-flex;align-items:center;gap:.1rem;padding:.1rem .16rem .1rem .66rem;border-radius:999px;background:var(--paper-2);color:var(--ink);
+  box-shadow:0 0 0 1px var(--key-line),0 1px 0 var(--key-lip);font-size:.82rem;line-height:1.3}
+.ac-x{-webkit-appearance:none;appearance:none;border:0;background:none;color:var(--ink-3);width:1.45rem;height:1.45rem;border-radius:50%;cursor:pointer;
+  font:600 1rem/1 var(--sans);display:inline-flex;align-items:center;justify-content:center}
+.ac-x:hover{color:var(--ink);background:var(--accent-soft)}
+.ac-x:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.ac-add{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.ac-add .field{flex:1 1 12rem;min-width:0}

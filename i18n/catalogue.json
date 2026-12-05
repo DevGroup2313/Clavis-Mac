@@ -1545,6 +1545,33 @@
 "bare": true
 },
 {
+"en": "A word any of them knows is never changed. The language of each sentence is read from the words around it; when it is unclear, nothing is changed.",
+"fr": "Un mot que l’une d’elles connaît n’est jamais changé. La langue de chaque phrase se lit dans les mots qui l’entourent ; quand elle n’est pas claire, rien n’est changé.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Yon mo youn nan yo konnen pa janm chanje. Lang chak fraz li nan mo ki bò kote l yo; lè li pa klè, anyen pa chanje."
+},
+{
+"en": "A word for Clavis never to change",
+"fr": "Un mot que Clavis ne changera jamais",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Yon mo Clavis p ap janm chanje"
+},
+{
+"en": "A word never to change",
+"fr": "Un mot à ne jamais changer",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Yon mo pou pa janm chanje"
+},
+{
 "en": "About",
 "fr": "À propos",
 "where": [
@@ -2048,6 +2075,15 @@
 "ht": "Tou nan lòt anyè"
 },
 {
+"en": "Also put right the words of a search",
+"fr": "Corriger aussi les mots d’une recherche",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Korije mo yon rechèch tou"
+},
+{
 "en": "Also Wikipedia",
 "fr": "Aussi Wikipédia",
 "where": [
@@ -2073,6 +2109,15 @@
 ],
 "kind": "line",
 "ht": "Toujou parèt"
+},
+{
+"en": "American: color",
+"fr": "Américaine : color",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Ameriken: color"
 },
 {
 "en": "Amounts",
@@ -2458,6 +2503,15 @@
 "ht": "Tankou lyen bibliyotèk Google Scholar yo: chak atik jwenn yon bouton ki louvri l nan rechèch bibliyotèk ou, kote ou konekte yon fwa pou li l pa abònman inivèsite w. Inivèsite Oxford: Find it @ Oxford, nan SOLO. Yon lòt bibliyotèk: adrès OpenURL li bay (Zotero gen yon pakèt). Anyen pa voye avan ou peze bouton an."
 },
 {
+"en": "As I type it",
+"fr": "Comme je l’écris",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Jan mwen tape l"
+},
+{
 "en": "As in Google Scholar: author:Shannon · intitle:“information theory” · allintitle: words · source:Nature · “exact words” · -leave-out",
 "fr": "Comme dans Google Scholar : author:Shannon · intitle:« théorie de l’information » · allintitle: mots · source:Nature · « mots exacts » · -exclure",
 "where": [
@@ -2669,6 +2723,24 @@
 ],
 "kind": "line",
 "ht": "Oto: swiv jou ak lannwit aparèy sa a"
+},
+{
+"en": "Autocorrect",
+"fr": "Correction automatique",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Koreksyon otomatik"
+},
+{
+"en": "Autocorrect as you write: the languages you write in, the English spelling you use, and the words Clavis keeps as you typed them.",
+"fr": "La correction automatique pendant que vous écrivez : les langues dans lesquelles vous écrivez, l’orthographe anglaise que vous utilisez, et les mots que Clavis garde tels que vous les avez tapés.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Koreksyon otomatik pandan w ap ekri: lang ou ekri yo, fason ou ekri angle, ak mo Clavis kenbe jan ou te tape yo."
 },
 {
 "en": "Autumn",
@@ -3104,6 +3176,33 @@
 ],
 "kind": "line",
 "ht": "Remete yon ekspòtasyon"
+},
+{
+"en": "British or American spelling, as chosen below",
+"fr": "Orthographe britannique ou américaine, au choix ci-dessous",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Fason Britanik oswa Ameriken, jan ou chwazi anba a"
+},
+{
+"en": "British writes colour, organise and travelled; American writes color, organize and traveled. As I type it never changes one into the other, and writes a word it puts right in the spelling your sentence already uses.",
+"fr": "L’orthographe britannique écrit colour, organise et travelled ; l’américaine écrit color, organize et traveled. Comme je l’écris ne change jamais l’une en l’autre, et écrit un mot corrigé dans l’orthographe que votre phrase utilise déjà.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Fason Britanik ekri colour, organise ak travelled; fason Ameriken ekri color, organize ak traveled. Jan mwen tape l pa janm chanje youn an lòt, epi li ekri yon mo li korije jan fraz ou a deja ekri."
+},
+{
+"en": "British: colour",
+"fr": "Britannique : colour",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Britanik: colour"
 },
 {
 "en": "Brought back Home’s folder “",
@@ -4211,6 +4310,15 @@
 ],
 "kind": "line",
 "ht": "Clavis louvri sèlman lè yon moun dakò ak kondisyon li yo. Anyen pa chanje sou aparèy sa a, e anyen pa voye okenn kote. Ou ka li kondisyon yo ankò nenpòt lè, epi dakò lè ou pare."
+},
+{
+"en": "Clavis puts right a word mistyped as you write, in English, French and Kreyòl. When a word ends, a slip (a letter missed, doubled or swapped, a key’s neighbour, an accent left off) is put right when one word is clearly meant. A word any of your languages knows is never changed, nor a name, an address, a password or code. English follows the spelling you choose: British, American, or as you type it. Kreyòl only has its accents put back, never taken away. A small note shows each change; Backspace at once, or Undo, puts back what you typed, and Clavis keeps that word. It works in your notes, Vesta, the shape of your day beside the sky, Interpres (from English, French or Kreyòl), and Tabula, Slides and Scriba on the Desk; in the search box only if you ask. Settings has a new room for it, Writing. It is all worked out on this device, from word lists made by people; nothing you write leaves it. Did you mean now answers in French and Kreyòl too.",
+"fr": "Clavis corrige un mot mal tapé pendant que vous écrivez, en anglais, en français et en créole haïtien. Quand un mot se termine, une faute de frappe (une lettre oubliée, doublée ou inversée, une touche voisine, un accent oublié) est corrigée quand un seul mot est clairement voulu. Un mot que l’une de vos langues connaît n’est jamais changé, ni un nom, une adresse, un mot de passe ou du code. L’anglais suit l’orthographe que vous choisissez : britannique, américaine, ou comme vous l’écrivez. En créole, seuls les accents sont remis, jamais retirés. Une petite note montre chaque changement ; Retour arrière aussitôt, ou Annuler, remet ce que vous avez tapé, et Clavis garde ce mot. Elle agit dans vos notes, Vesta, la forme de votre journée près du ciel, Interpres (depuis l’anglais, le français ou le créole), et Tabula, Slides et Scriba sur le Bureau ; dans la case de recherche seulement si vous le demandez. Les réglages ont une nouvelle salle pour elle, Écriture. Tout se fait sur cet appareil, à partir de listes de mots faites par des personnes ; rien de ce que vous écrivez n’en sort. Vouliez-vous dire répond maintenant aussi en français et en créole.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Clavis korije yon mo ou tape mal pandan w ap ekri, an angle, an fransè ak an kreyòl. Lè yon mo fini, yon ti erè (yon lèt ki manke, ki double oswa ki chanje plas, yon touch vwazen, yon aksan ou bliye) korije lè se klè ki mo ou te vle ekri. Yon mo youn nan lang ou yo konnen pa janm chanje, ni yon non, yon adrès, yon modpas oswa kòd. Angle swiv fason ou chwazi: Britanik, Ameriken, oswa jan ou tape l. An kreyòl, se aksan yo sèlman ki remete, yo pa janm retire. Yon ti nòt montre chak chanjman; bouton efase a touswit, oswa Anile, remete sa ou te tape, epi Clavis kenbe mo sa a. Li travay nan nòt ou yo, Vesta, fòm jounen ou bò kote syèl la, Interpres (soti nan angle, fransè oswa kreyòl), ak Tabula, Slides ak Scriba sou Biwo a; nan bwat rechèch la sèlman si ou mande l. Reglaj yo gen yon nouvo sal pou li, Ekriti. Tout bagay fèt sou aparèy sa a, ak lis mo moun fè; anyen ou ekri pa soti ladan l. Èske ou te vle di reponn an fransè ak an kreyòl tou kounye a."
 },
 {
 "en": "Clavis shows what each source says and names it; no AI writes your answers. A source can be wrong, incomplete or out of date: check what matters before you rely on it. Nothing Clavis shows is professional advice: not legal, medical, financial, travel or admissions advice. Fares, weather, rates and dates are the services' own, as they stood when they answered.",
@@ -6072,6 +6180,15 @@
 "kind": "panel"
 },
 {
+"en": "English",
+"fr": "Anglais",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Angle"
+},
+{
 "en": "English (UK)",
 "fr": "Anglais (Royaume-Uni)",
 "where": [
@@ -6088,6 +6205,15 @@
 ],
 "kind": "line",
 "ht": "Anglè (Etazini)"
+},
+{
+"en": "English spelling",
+"fr": "Orthographe anglaise",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Fason pou ekri angle"
 },
 {
 "en": "Erase everything on this device",
@@ -6186,6 +6312,15 @@
 ],
 "kind": "line",
 "ht": "Chak chanjman, jou apre jou, chak ak Anile li. Anyen pa pèdi isit la."
+},
+{
+"en": "Every form of every word, with its accents",
+"fr": "Chaque forme de chaque mot, avec ses accents",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Chak fòm chak mo, ak aksan li yo"
 },
 {
 "en": "Every key Clavis keeps, and its ways back",
@@ -7219,6 +7354,24 @@
 "ht": "Pou sa yon tès pa ka wè."
 },
 {
+"en": "Forget ",
+"fr": "Oublier ",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Bliye "
+},
+{
+"en": "Forget it",
+"fr": "L’oublier",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Bliye l"
+},
+{
 "en": "Forget this",
 "fr": "Oublier ceci",
 "where": [
@@ -7325,6 +7478,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "French",
+"fr": "Français",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Fransè"
 },
 {
 "en": "Frequent reminders",
@@ -8372,6 +8534,15 @@
 "bare": true
 },
 {
+"en": "In the search box",
+"fr": "Dans la case de recherche",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Nan bwat rechèch la"
+},
+{
 "en": "In the text: ",
 "fr": "Dans le texte : ",
 "where": [
@@ -8629,6 +8800,15 @@
 "ht": "Aksan li, lò li ak polis li yo"
 },
 {
+"en": "Its accents put back (lekòl, fè), never taken away",
+"fr": "Ses accents remis (lekòl, fè), jamais retirés",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Aksan li yo remete (lekòl, fè), yo pa janm retire"
+},
+{
 "en": "Its code (JavaScript, run in Clavis as it starts, once every room is drawn)",
 "fr": "Son code (JavaScript, lancé dans Clavis au démarrage, une fois chaque salle dessinée)",
 "where": [
@@ -8867,6 +9047,7 @@
 "en": "Keep it",
 "fr": "Le garder",
 "where": [
+"ui2.js",
 "studio.js"
 ],
 "kind": "line",
@@ -9216,6 +9397,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Kreyòl",
+"fr": "Créole haïtien",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Kreyòl"
 },
 {
 "en": "Labelled and moved down",
@@ -10752,6 +10942,15 @@
 "ht": "poko genyen"
 },
 {
+"en": "None yet.",
+"fr": "Aucun pour l’instant.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Poko genyen."
+},
+{
 "en": "Nonstop only: a flight with one stop has on average cost about 22% less than a nonstop one.",
 "fr": "Sans escale seulement : un vol avec une escale a en moyenne coûté environ 22 % de moins qu’un vol direct.",
 "where": [
@@ -11486,6 +11685,15 @@
 "ht": "Non"
 },
 {
+"en": "Off at first: a search often holds names and words of its own. Did you mean still offers a correction under the results.",
+"fr": "Désactivé au départ : une recherche contient souvent des noms et des mots bien à elle. Vouliez-vous dire propose toujours une correction sous les résultats.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Dezaktive okòmansman: yon rechèch souvan gen non ak mo pa l. Èske ou te vle di toujou ofri yon koreksyon anba rezilta yo."
+},
+{
 "en": "Off opens straight to the search.",
 "fr": "Désactivée, l’app s’ouvre directement sur la recherche.",
 "where": [
@@ -11734,6 +11942,15 @@
 "kind": "panel"
 },
 {
+"en": "One language at least stays on.",
+"fr": "Au moins une langue reste active.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Omwen yon lang rete aktive."
+},
+{
 "en": "One press, and the day keeps only what is essential. The next morning starts afresh.",
 "fr": "Une pression, et la journée ne garde que l’essentiel. Le lendemain matin repart à neuf.",
 "where": [
@@ -11783,6 +12000,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "One word at a time.",
+"fr": "Un mot à la fois.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Yon mo alafwa."
 },
 {
 "en": "Online",
@@ -13328,6 +13554,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "Put right a word mistyped as you write",
+"fr": "Corriger un mot mal tapé pendant que vous écrivez",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Korije yon mo ou tape mal pandan w ap ekri"
 },
 {
 "en": "Put the rest aside",
@@ -16562,6 +16797,15 @@
 "ht": "Fraz sa a pa louvri fichye sa a, oswa yo chanje fichye a."
 },
 {
+"en": "That word is kept already.",
+"fr": "Ce mot est déjà gardé.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Mo sa a deja kenbe."
+},
+{
 "en": "The accent colour",
 "fr": "La couleur d’accent",
 "where": [
@@ -17286,6 +17530,15 @@
 ],
 "kind": "line",
 "ht": "Rezèv la la men li poko gen anyen."
+},
+{
+"en": "The languages you write in",
+"fr": "Les langues dans lesquelles vous écrivez",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Lang ou ekri yo"
 },
 {
 "en": "The last 7 days",
@@ -20291,6 +20544,15 @@
 "ht": "Lè yon pèmisyon fini, sispann sèvi ak Clavis epi efase tout kopi, kopi sekou yo tou."
 },
 {
+"en": "When a word ends, a slip (a letter missed, doubled or swapped, a key's neighbour, an accent left off) is put right if one word is clearly meant. A small note says what changed; Backspace at once, or Undo, puts back what you typed, and Clavis keeps that word. It is all worked out on this device: nothing you write leaves it. Never in a password, an address or a code.",
+"fr": "Quand un mot se termine, une faute de frappe (une lettre oubliée, doublée ou inversée, une touche voisine, un accent oublié) est corrigée si un seul mot est clairement voulu. Une petite note dit ce qui a changé ; Retour arrière aussitôt, ou Annuler, remet ce que vous avez tapé, et Clavis garde ce mot. Tout se fait sur cet appareil : rien de ce que vous écrivez n’en sort. Jamais dans un mot de passe, une adresse ou du code.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Lè yon mo fini, yon ti erè (yon lèt ki manke, ki double oswa ki chanje plas, yon touch vwazen, yon aksan ou bliye) korije si se klè ki mo ou te vle ekri. Yon ti nòt di sa ki chanje; bouton efase a touswit, oswa Anile, remete sa ou te tape, epi Clavis kenbe mo sa a. Tout bagay fèt sou aparèy sa a: anyen ou ekri pa soti ladan l. Pa janm nan yon modpas, yon adrès oswa kòd."
+},
+{
 "en": "When it is all too much: one still screen, a slow breathing circle, and one way back.",
 "fr": "Quand tout est de trop : un écran immobile, un cercle qui respire lentement, et un seul chemin de retour.",
 "where": [
@@ -20606,13 +20868,13 @@
 "bare": true
 },
 {
-"en": "WordNet 3.0 (Princeton University) for the dictionary; SCOWL (Kevin Atkinson) for spelling; citeproc-js (Frank Bennett) and the Citation Style Language styles for citations; PDF.js (Mozilla) for reading PDF files; the fonts Cormorant, Cinzel, Inter and Atkinson Hyperlegible (SIL Open Font Licence). Their licences are in THIRD_PARTY_NOTICES.txt, beside the app.",
-"fr": "WordNet 3.0 (Université de Princeton) pour le dictionnaire ; SCOWL (Kevin Atkinson) pour l’orthographe ; citeproc-js (Frank Bennett) et les styles Citation Style Language pour les citations ; PDF.js (Mozilla) pour lire les PDF ; les polices Cormorant, Cinzel, Inter et Atkinson Hyperlegible (licence SIL Open Font). Leurs licences sont dans THIRD_PARTY_NOTICES.txt, à côté de l’application.",
+"en": "WordNet 3.0 (Princeton University) for the dictionary; SCOWL (Kevin Atkinson) for spelling; citeproc-js (Frank Bennett) and the Citation Style Language styles for citations; PDF.js (Mozilla) for reading PDF files; for autocorrect, SCOWL’s English dictionaries, Grammalecte’s French lexicon (Olivier R. and Dicollecte, Mozilla Public License 2.0), and lists from Wiktionary and Wikipedia (their editors, CC BY-SA 4.0); the fonts Cormorant, Cinzel, Inter and Atkinson Hyperlegible (SIL Open Font Licence). Their licences are in THIRD_PARTY_NOTICES.txt, beside the app.",
+"fr": "WordNet 3.0 (Université de Princeton) pour le dictionnaire ; SCOWL (Kevin Atkinson) pour l’orthographe ; citeproc-js (Frank Bennett) et les styles Citation Style Language pour les citations ; PDF.js (Mozilla) pour lire les PDF ; pour la correction automatique, les dictionnaires anglais de SCOWL, le lexique français de Grammalecte (Olivier R. et Dicollecte, Mozilla Public License 2.0), et des listes du Wiktionnaire et de Wikipédia (leurs contributeurs, CC BY-SA 4.0) ; les polices Cormorant, Cinzel, Inter et Atkinson Hyperlegible (licence SIL Open Font). Leurs licences sont dans THIRD_PARTY_NOTICES.txt, à côté de l’application.",
 "where": [
 "ui2.js"
 ],
 "kind": "line",
-"ht": "WordNet 3.0 (Inivèsite Princeton) pou diksyonè a; SCOWL (Kevin Atkinson) pou òtograf; citeproc-js (Frank Bennett) ak estil Citation Style Language yo pou sitasyon; PDF.js (Mozilla) pou li fichye PDF; polis Cormorant, Cinzel, Inter ak Atkinson Hyperlegible (lisans SIL Open Font). Lisans yo nan THIRD_PARTY_NOTICES.txt, bò kote aplikasyon an."
+"ht": "WordNet 3.0 (Inivèsite Princeton) pou diksyonè a; SCOWL (Kevin Atkinson) pou òtograf; citeproc-js (Frank Bennett) ak estil Citation Style Language yo pou sitasyon; PDF.js (Mozilla) pou li fichye PDF; pou koreksyon otomatik, diksyonè angle SCOWL yo, leksik fransè Grammalecte a (Olivier R. ak Dicollecte, Mozilla Public License 2.0), ak lis ki soti nan Wiktionary ak Wikipedya (moun ki ekri yo, CC BY-SA 4.0); polis Cormorant, Cinzel, Inter ak Atkinson Hyperlegible (lisans SIL Open Font). Lisans yo nan THIRD_PARTY_NOTICES.txt, bò kote aplikasyon an."
 },
 {
 "en": "Words",
@@ -20631,6 +20893,15 @@
 ],
 "kind": "word",
 "bare": true
+},
+{
+"en": "Words Clavis never changes: each one you put back with Backspace or Undo, and any you add here.",
+"fr": "Les mots que Clavis ne change jamais : chacun de ceux que vous remettez avec Retour arrière ou Annuler, et ceux que vous ajoutez ici.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Mo Clavis pa janm chanje: chak mo ou remete ak bouton efase a oswa Anile, ak sa ou ajoute isit la."
 },
 {
 "en": "Words of a field or a key",
@@ -20880,6 +21151,15 @@
 ],
 "kind": "line",
 "ht": "Ekri epi li ankò"
+},
+{
+"en": "Writing",
+"fr": "Écriture",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Ekriti"
 },
 {
 "en": "written text",
@@ -21634,6 +21914,15 @@
 ],
 "kind": "line",
 "ht": "Bibliyotèk inivèsite w"
+},
+{
+"en": "Your words",
+"fr": "Vos mots",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Mo pa w yo"
 },
 {
 "en": "Your words on any page",

@@ -169,6 +169,10 @@ LV.DEFAULTS={libLink:"",libLinkUrl:"",libLinkName:"",lang:(function(l){l=(l||"en
      the next start, as any setting not named here is */
   sky:"",skyPrev:null,skyLook:true,skySeason:"auto",skyCountry:"",skyHemi:"north",skyTz:"",skyOwn:[],skyHidden:[],dayShape:{d:"",v:""},dayLines:{},
   clepFocus:25,clepShort:5,clepLong:15,clepEvery:4,clepChime:true,clepAuto:true,clepLive:true,clepGuard:true,clepGuardMin:50,
+  /* build 184: autocorrect (src/autocorrect.js): on, in the three languages Clavis speaks; English in British spelling, as Clavis writes it,
+     except on a device set to American English, where a spelling is never changed into the other until one is chosen; the search box left
+     alone; and the words she has kept as she typed them */
+  ac:true,acLangs:["en","fr","ht"],acEn:(function(l){return /^en-us\b/i.test(String(l||""))?"any":"uk";})(navigator.language),acSearch:false,acWords:[],
   tabs:["all","web","images","videos","books","places"],
   src:{marginalia:true,wikipedia:true,ddg:true,wikidata:true,openlibrary:true,archive:true,stackexchange:true,hn:true,github:true,commons:true,openverse:true,osm:true,gdelt:true,wiktionary:true,
     openalex:true,crossref:true,europepmc:true,pubmed:true,doaj:true,s2:true,peertube:true,archivevideo:true,commonsvideo:true,brave:true,searxng:true,photon:true}};
