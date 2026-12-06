@@ -133,6 +133,25 @@ def build(edition=None):
     css = read(os.path.join(SRC, "clavis.css"))
     thoughts = read(os.path.join(SHARED, "thought_cloud.html"))
     quiet = read(os.path.join(SHARED, "quiet_screen.html"))
+    # build 188: the Quiet Screen of version 3 (Ingenium's own, from Carpe Diem's design branch): a paper lantern on the water, its light
+    # breathing, and across the water a city rendered in 3D in Blender, Velaris first under the starlit night; the others in a list
+    # (shared/quiet_v3/places.py, their pictures in shared/quiet_v3/lands, each read only when it is shown), each by night and, where
+    # rendered, by day; the screen's colours are Clavis's four grounds (shared/quiet_v3/palettes.js) and its words follow Clavis's
+    # language (English, French or Kreyol). Her words (5 December 2026): "Ingenium, Phaistos and Clavis are all missing their new 3D
+    # landscapes cities for their Quiet Screens inside of the app."
+    sys.path.insert(0, os.path.join(SHARED, "quiet_v3"))
+    import places as quiet_places
+    lands = os.path.join(SHARED, "quiet_v3", "lands")
+    if len(quiet_places.ready(lands)) < 7:
+        raise SystemExit("build: shared/quiet_v3/lands: fewer than seven cities are there")
+    if "v:3,rev:2" not in quiet:
+        raise SystemExit("build: shared/quiet_screen.html is not the Quiet Screen of version 3.2")
+    palettes = read(os.path.join(SHARED, "quiet_v3", "palettes.js"))
+    quiet += ('\n<script id="lv-quiet-places">(function(){\n' + palettes + "\n"
+              + quiet_places.js("lv-quiet", "false", lands, "(window.LV&&LV.lang&&LV.lang())")
+              + "  window.CV_QUIET = { places: places, looks: QSC_LOOKS, words: "
+              + json.dumps(quiet_places.screen_words("clavis"), ensure_ascii=False, separators=(",", ":")) + " };\n})();</script>\n"
+              + quiet_places.blocks("lv-quiet", lands))
     support = read(os.path.join(SHARED, "support_core.html"))  # build 179: the family's support module, carried whole, which Vesta draws
     scripts = "\n".join(f"/* ---- {n} ---- */\n" + read(os.path.join(SRC, n)) for n in SCRIPTS)
     lock = read(os.path.join(SRC, "lock.js"))  # build 124: runs before everything; the app waits for it

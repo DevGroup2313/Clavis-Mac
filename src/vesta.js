@@ -110,7 +110,7 @@ var H={
     toggle:function(){var c=clep();if(c)c.toggle();},stop:function(){var c=clep();if(c)c.stop();},open:function(){var c=clep();if(c)c.open();}},
   timerName:function(){return T("The Clepsydra","La Clepsydre","Klepsid la");},
   toast:function(m,ms){LV.toast(m,ms);},
-  quietOpen:function(){if(LV.qs_)LV.qs_.open();else throw new Error("no quiet screen");},
+  quietOpen:function(){if(LV.qs_){if(LV.support&&LV.support.quiet)LV.support.quiet();else LV.qs_.open();}else throw new Error("no quiet screen");},
   accent:"#b8862f",
   cls:{card:"card",btn:"key small",primary:"key small primary",ghost:"key small",seg:"seg",segBtn:"key small",segOn:"",chip:"key tiny",select:"field",title:"h1",lede:"lede"},
   dayWord:{en:"research day",fr:"journée de recherche"},

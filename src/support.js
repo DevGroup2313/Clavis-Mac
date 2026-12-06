@@ -41,7 +41,7 @@ function nudge(m){var s=LV.session,n=h("section.nudge#nudge",{role:"dialog","ari
   h("h3#nudge-t",{text:LV.plural(m,"minute","minutes","minute","minutes")+T(" of searching"," de recherche")}),
   h("p#nudge-d",null,[T("You came for: ","Vous cherchiez : "),h("b",{text:s.intent||"…"}),T(". Did you find it?",". L’avez-vous trouvé ?")]),
   h("div.acts",null,[UI.key(T("Yes, found it","Oui, trouvé"),function(){SP.found();},"small primary"),UI.key(T("Still looking","Je cherche encore"),function(){hideNudge();},"small"),
-    UI.key(T("Put the rest aside","Mettre le reste de côté"),function(){SP.aside();},"small gold"),UI.key(T("A quiet minute","Une minute au calme"),function(){hideNudge();QS&&QS.open();},"small ghost")])]);
+    UI.key(T("Put the rest aside","Mettre le reste de côté"),function(){SP.aside();},"small gold"),UI.key(T("A quiet minute","Une minute au calme"),function(){hideNudge();SP.quiet();},"small ghost")])]);
   n.addEventListener("keydown",function(e){if(e.key==="Escape")hideNudge();});document.body.appendChild(n);}
 /* the Clepsydra's card (the focus clock and Custodia, as Ingenium's) is drawn in side.js */
 
@@ -60,13 +60,29 @@ SP.init=function(){
     list:function(){return box;},save:function(){try{localStorage.setItem(TCK,JSON.stringify(box));}catch(e){}},toast:function(m){LV.toast(m);},night:LV.night,
     calm:function(){return LV.S.motion!=="full";},quiet:function(){return !!(QS&&QS.isOpen())||!!$("door");},places:PLACES,
     placeholder:T("A thought, a tangent, something to look up later: let it go","Une pensée, une digression, quelque chose à chercher plus tard : laissez-la aller"),hotkey:true});}catch(e){console.error(e);}
-  if(window.QuietScreen)try{QS=QuietScreen.create({id:"lvQuiet",night:LV.night,still:LV.still,tc:function(){return TC;},
+  if(window.QuietScreen)try{var CQ=window.CV_QUIET||null;
+    QS=QuietScreen.create({id:"lvQuiet",night:LV.night,still:LV.still,tc:function(){return TC;},
     /* build 126: on the Wisteria day the quiet screen stands on the day's white, not tan, and on the Aubergine night on aubergine; build 128:
-       its breathing circle is her Champagne gold (27 November 2026: "Day: Champagne gold · Night: Champagne") */
-    look:{get day(){return (LV.S.tintDay||"wisteria")==="wisteria"?QL.wday:QL.day;},get night(){return (LV.S.tintNight||"aubergine")==="aubergine"?QL.anight:QL.night;}},
+       its breathing circle is her Champagne gold (27 November 2026: "Day: Champagne gold · Night: Champagne").
+       build 188: version 3 of the screen (shared/quiet_screen.html, Ingenium's): a paper lantern on the water, its light breathing, and across
+       the water a city rendered in 3D, Velaris first under the starlit night (the list of the others on its key); its colours are each of
+       Clavis's four grounds (shared/quiet_v3/palettes.js), the lantern her Champagne gold */
+    look:{get day(){return qlook((LV.S.tintDay||"wisteria")==="wisteria"?"clavisWisteria":"clavisTan",QL.wday);},
+      get night(){return qlook((LV.S.tintNight||"aubergine")==="aubergine"?"clavisAubergine":"clavisBlack",QL.anight);}},
+    world:"starlit",places:CQ?CQ.places:null,place:"city",
     hold:{toast:function(){return $("lv-toast");},replay:function(t){LV.toast(t);},after:function(){check();}}});}catch(e){console.error(e);}
   LV.tc=TC;LV.qs_=QS;fabs();clock();};
-SP.quiet=function(){if(QS)QS.open();};
+/* build 188: the screen's colours from palettes.js, in Clavis's type */
+function qlook(name,fallback){var CQ=window.CV_QUIET,L=CQ&&CQ.looks&&CQ.looks[name];if(!L)return fallback;var o={};for(var k in L)if(L.hasOwnProperty(k))o[k]=L[k];
+  o.serif="'Clavis Cormorant',Georgia,serif";return o;}
+/* build 188: its words in Clavis's language, set each time it opens; once built, its keys are given the language chosen since */
+function qwords(){try{var CQ=window.CV_QUIET,c=LV.lang(),w=CQ&&CQ.words&&(CQ.words[c]||CQ.words.en);if(!w||!QS||!QS.words)return;
+  for(var k in w)if(w.hasOwnProperty(k))QS.words[k]=w[k];
+  var r=$("lvQuiet");if(!r||r.__qlang===c)return;r.__qlang=c;r.setAttribute("aria-label",w.name);
+  var big=r.querySelector(".qsc-big");if(big)big.textContent=w.big;var bk=$("lvQuiet-back");if(bk)bk.textContent=w.back;
+  var ct=$("lvQuiet-catch");if(ct)ct.textContent=w.thought;var sk=$("lvQuiet-sound");
+  if(sk){var tn=null;for(var i=sk.childNodes.length-1;i>=0;i--)if(sk.childNodes[i].nodeType===3){tn=sk.childNodes[i];break;}if(tn)tn.nodeValue=String(w.sound).replace(/^\S+\s+/,"");}}catch(e){}}
+SP.quiet=function(){if(QS){qwords();QS.open();}};
 
 /* ---------- the side buttons, as Carpe Diem has them ---------- */
 /* Bare glyphs down the right edge, with no ring, no circle and no blur: 🔔 notifications and reminders, 🕊️ the quiet
