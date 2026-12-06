@@ -144,8 +144,8 @@ def build(edition=None):
     lands = os.path.join(SHARED, "quiet_v3", "lands")
     if len(quiet_places.ready(lands)) < 7:
         raise SystemExit("build: shared/quiet_v3/lands: fewer than seven cities are there")
-    if "v:3,rev:2" not in quiet:
-        raise SystemExit("build: shared/quiet_screen.html is not the Quiet Screen of version 3.2")
+    if "v:3,rev:3" not in quiet:  # build 190: version 3.3 (each place's own sound; the whole scene answers a press)
+        raise SystemExit("build: shared/quiet_screen.html is not the Quiet Screen of version 3.3")
     palettes = read(os.path.join(SHARED, "quiet_v3", "palettes.js"))
     quiet += ('\n<script id="lv-quiet-places">(function(){\n' + palettes + "\n"
               + quiet_places.js("lv-quiet", "false", lands, "(window.LV&&LV.lang&&LV.lang())")

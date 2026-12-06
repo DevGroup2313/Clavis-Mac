@@ -3951,11 +3951,17 @@ def tabs_test(window, api, folder):
     try:
         say("TABS-TEST on %s" % sys.platform)
         ok(wait("!!(window.LV&&LV.tabs&&LV.tabs.able())", True, 60) is True, "the page has native tabs")
+        # build 190: the tabs can be ready before the welcome door is drawn (build 189's Windows check pressed the door's key before
+        # it was there), so the door is waited for, then passed as she would pass it, and passed again if the terms have not come
+        terms_up = "!!document.getElementById('cvt-veil')||!!(window.LV&&LV.terms&&LV.terms.agreed())"
+        wait("!!document.getElementById('door-open')||" + terms_up, True, 30)
         js("var d=document.getElementById('door-open');if(d)d.click();0")  # the welcome door, as she would pass it
         time.sleep(2.0)
         # build 178: Clavis's terms are asked once, after the door, and nothing behind them answers until they are; agreed as she
         # would agree them (the switch, then I agree), so that the pages below are seen as hers will be
-        wait("!!document.getElementById('cvt-veil')||!!(window.LV&&LV.terms&&LV.terms.agreed())", True, 15)
+        if wait(terms_up, True, 15) is not True:
+            js("var d=document.getElementById('door-open');if(d)d.click();0")
+            wait(terms_up, True, 15)
         js("var t=document.getElementById('cvt-tick');if(t&&!t.checked)t.click();0")
         time.sleep(0.4)
         js("var y=document.getElementById('cvt-yes');if(y&&!y.disabled)y.click();0")

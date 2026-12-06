@@ -41,6 +41,14 @@
    drifting slowly (thinned behind the words), and their soft shadows drifting over the city; the air clearer than at
    night; its lamps, the stars, the moon and the northern lights are not there; the water mirrors the day. The words and
    the keys keep the app's day colours, and a city's line may have its own words by day (places: dayLine).
+   Version 3.3 (6 December 2026), at her words "please make sure that the sounds on the Quiet Screen are actually
+   soothing and matches the landscapes that is on the screen": each place has a sound of its own, its own instrument and
+   mode over the breathing chord, its own water, low and dark, and by night or by day a few far creatures (the sound,
+   below). Changing the city, or the hour turning the picture from night to day, fades one sound into the next.
+   And the whole scene answers a press (her words the same day: "I want the entire page to be clickable and
+   interactive"): on the water, rings spread from where it was pressed; on the lantern, it rocks and a ring spreads from
+   under it; in the sky, a star falls across it. With the sound on, each has its own soft sound. Nothing moves while
+   motion is held still.
    Light on the device (it must never lag or slow any device): the scene is
    drawn small and spread to the screen (about 400,000 points on a computer, 240,000 on a phone or tablet, 160,000 on a slow
    one or a low battery), 20 times a second (15 on a phone or tablet, 12 on a slow device or a low battery, 10 while another
@@ -742,23 +750,64 @@ function sprites(W,pal){var out=[],R=rng(W.elven?101:202),E=W.elven;
   return {vb:vb,ib:ib,n:out.length};}
 
 /* ---------- the sound: made in the browser, soft, off until asked ---------- */
-/* Version 3.2: soothing and airy, and nothing noisy: no water, no wind, no hiss. A slow chord of soft pure tones, each
-   note sung by two tones a few cents apart, so that it shimmers; it changes every sixteen to twenty seconds, through four
-   chords, each fading into the next over several seconds; it opens a little as the light brightens and closes as it dims;
-   over its two highest notes a faint octave swells and fades on its own slow breath. Now and then one, two or three glass
-   notes from the chord ring out, far off, in a large and quiet hall (a reverberation about five seconds long, its tail
-   darkening as it dies, made once when the sound first starts). The elven night and the old cities are in D, with a
-   lydian brightness; the starlit sky in E, higher and more glassy. Quiet: a gentle limiter keeps it far below what a page
-   usually plays, and it fades in over three seconds. */
-function Sound(world,mk){var AC=window.AudioContext||window.webkitAudioContext;if(!mk&&!AC)return null;
-  var E=world==="elven",R=rng(E?271:113),ctx=null,master=null,dry=null,wet=null,bus=null,busF=null,live=false,timer=0,sus=0;
-  var nextNote=0,nextB=0,nextC=0,ci=-1,cur=null,bfn=null;
-  /* the chords (Hz, low to high), and the glass notes that may sound over each */
-  var CH=E?[[146.83,220.00,277.18,329.63,369.99],[123.47,185.00,220.00,293.66,329.63],[98.00,146.83,185.00,246.94,277.18],[110.00,164.81,246.94,277.18,329.63]]
+/* Version 3.3 (6 December 2026, her words: "please make sure that the sounds on the Quiet Screen are actually soothing
+   and matches the landscapes that is on the screen"): each place has a sound of its own, still soothing and airy and
+   far below what a page usually plays. Three layers:
+   - the music: as 3.2's, a slow chord of soft pure tones that breathes with the light (an open drone for the old
+     cities), and now and then one to four notes on the place's own instrument, in a mode chosen for it: a glass bowl
+     for Velaris, a harp for the elven valley, Númenor and Thebes, a lyre for Alexandria, Babylon and the Minoan town,
+     clay flutes for Tenochtitlan, a whistle for the Shire, a soft gong-chime for Angkor (each inspired by what is known
+     of the place's music; none is a reconstruction);
+   - the place itself, low and dark, with no hiss: the sea rising and falling with the light (Alexandria, the Minoan
+     town, Númenor), a slow river (Thebes, Babylon, Velaris), water lapping at the shore (Tenochtitlan, Angkor), a
+     brook (the Shire), far waterfalls (the elven valley);
+   - by night, now and then, far off: crickets, frogs, an owl; by day: a dove, or a few soft notes of birdsong.
+   A press on the scene has its own soft sound: a drop on the water, a low glass note for the lantern, falling glass
+   notes for the sky (no more than one every quarter of a second).
+   An app that names no place keeps 3.2's sound: the starlit sky in E, the elven night in D. A gentle limiter keeps it
+   all quiet, and it fades in over three seconds and out over one and a half. */
+function hz(m){return 440*Math.pow(2,(m-69)/12);}
+/* the places' sounds: pad (the chords, as MIDI notes, low to high), lead (the instrument and its notes), bed (the
+   water), night and day (the creatures), seed (the same sound each time) */
+var SOUNDS={
+  city:{seed:113,pad:"starlit",lead:"glass",bed:"river",bedV:0.8,night:["star"],day:[]},
+  vale:{seed:271,pad:"elven",lead:"harp",notes:[62,64,66,69,71,73,74,76,78,81],bed:"falls",bedV:0.8,night:["owl"],day:["birds"]},
+  isle:{seed:331,pad:[[50,57,62,64,69],[48,55,62,64,67],[43,50,59,62,67],[41,48,57,64,69]],lead:"harp",notes:[62,64,67,69,72,74,76,79,81],
+    bed:"sea",bedV:1,night:["silver"],day:[]},
+  shire:{seed:419,pad:[[43,50,59,62,69],[40,47,55,62,67],[48,55,62,64,67],[50,57,62,66,69]],lead:"whistle",notes:[74,76,79,81,83,86,88],
+    bed:"brook",bedV:0.8,night:["crickets","owl"],day:["birds"]},
+  alexandria:{seed:503,pad:[[40,47,52,59],[45,52,57,64],[38,45,50,57],[40,47,52,55]],lead:"lyre",notes:[52,53,55,57,59,60,62,64,65,67],
+    bed:"sea",bedV:0.9,night:["crickets"],day:["dove"],down:0.68},
+  thebes:{seed:601,pad:[[45,52,57,64],[43,50,55,62],[45,52,57,60],[38,45,50,57]],lead:"harp",notes:[57,60,62,64,67,69,72,74,76],
+    bed:"river",bedV:0.9,night:["crickets","frogs"],day:["dove"]},
+  babylon:{seed:709,pad:[[41,48,53,60,65],[43,50,55,62,67],[41,48,57,60,64],[36,43,52,55,60]],lead:"lyre",notes:[53,55,57,59,60,62,64,65,67,69],
+    bed:"river",bedV:0.8,night:["crickets"],day:["dove"]},
+  tenochtitlan:{seed:811,pad:[[43,50,55,62],[46,53,58,65],[41,48,53,60],[43,50,58,62]],lead:"flute",notes:[67,70,72,74,77,79,82,84],
+    bed:"lake",bedV:1,night:["frogs","crickets","drum"],day:["birds","drum"]},
+  minoan:{seed:907,pad:[[45,52,57,64],[43,50,57,62],[38,45,54,57],[45,52,60,64]],lead:"lyre",notes:[57,59,60,62,64,66,67,69,71,72],
+    bed:"sea",bedV:0.85,night:["crickets"],day:["birds"],down:0.6},
+  angkor:{seed:1009,pad:[[36,43,48,55],[33,40,45,52],[38,45,50,57],[36,43,52,55]],lead:"gong",notes:[60,62,64,67,69,72,74,76,79],
+    bed:"lake",bedV:0.85,night:["frogs","crickets"],day:["birds"],big:1}
+};
+function Sound(spec,mk){var AC=window.AudioContext||window.webkitAudioContext;if(!mk&&!AC)return null;
+  if(!spec||typeof spec==="string")spec={world:spec};
+  var world=spec.world==="elven"?"elven":"starlit",S=SOUNDS[spec.place]||null,night=spec.night!==false,parts=spec.parts||"mbl";
+  /* E: the elven chords in D (3.2's), else the starlit sky's in E; the place's own chords when it has them */
+  var padK=S?(typeof S.pad==="string"?S.pad:"own"):world,E=padK==="elven"||padK==="own";
+  var R=rng(S?S.seed+(night?0:7):(world==="elven"?271:113)),ctx=null,master=null,dry=null,wet=null,bus=null,busF=null,live=false,timer=0,sus=0;
+  var nextNote=0,nextB=0,nextC=0,ci=-1,cur=null,bfn=null,PB={},NZ=null,sea=null,ev=[],lastTouch=-1,key=(spec.place||world)+"|"+(night?"night":"day");
+  /* the chords (Hz, low to high), and the glass notes that may sound over each (3.2's) */
+  var CH=padK==="own"?S.pad.map(function(c){return c.map(hz);}):padK==="elven"
+    ?[[146.83,220.00,277.18,329.63,369.99],[123.47,185.00,220.00,293.66,329.63],[98.00,146.83,185.00,246.94,277.18],[110.00,164.81,246.94,277.18,329.63]]
     :[[164.81,246.94,311.13,369.99,415.30],[138.59,207.65,246.94,311.13,329.63],[110.00,164.81,207.65,277.18,311.13],[123.47,185.00,277.18,329.63,369.99]];
   var BELL=E?[[587.33,739.99,880.00,1108.73,1318.51],[493.88,587.33,739.99,880.00,987.77],[587.33,739.99,783.99,987.77,1174.66],[659.26,880.00,987.77,1108.73,1318.51]]
     :[[659.26,830.61,987.77,1244.51,1479.98],[554.37,659.26,830.61,987.77,1244.51],[659.26,830.61,1108.73,1244.51,1318.51],[739.99,987.77,1108.73,1318.51,1479.98]];
+  var LEAD=S?S.lead:"glass",NOTES=S&&S.notes?S.notes.map(hz):null,DRONE=padK==="own"&&S.pad[0].length<5;
+  var LIFE=S?(night?S.night:S.day)||[]:(world==="starlit"?["star"]:[]);
+  function has(k){return LIFE.indexOf(k)>=0;}
   function pan(p){if(ctx.createStereoPanner){var n=ctx.createStereoPanner();n.pan.value=p;return n;}return ctx.createGain();}
+  function out(node,p,dv,wv){var pn=pan(p),d=ctx.createGain(),w=ctx.createGain();d.gain.value=dv;w.gain.value=wv;node.connect(pn);pn.connect(d);pn.connect(w);d.connect(dry);w.connect(wet);return pn;}
+  function panAt(pn,p,at){if(pn.pan)pn.pan.setValueAtTime(p,at);}
   /* the hall: noise that darkens and dies away over about five seconds, the same each time (made once) */
   function hall(){var sr=ctx.sampleRate,sec=E?5.2:4.6,n=Math.floor(sr*sec),b=ctx.createBuffer(2,n,sr);
     for(var c=0;c<2;c++){var d=b.getChannelData(c),y=0,e=0,kk=0;
@@ -766,6 +815,31 @@ function Sound(world,mk){var AC=window.AudioContext||window.webkitAudioContext;i
         y=(1-kk)*(R()*2-1)+kk*y;d[i]=y*Math.exp(-6.9*t/sec)*Math.min(1,t/0.05);e+=d[i]*d[i];}
       var s=0.9/Math.sqrt(e+1e-9);for(i=0;i<n;i++)d[i]*=s;}
     var cv=ctx.createConvolver();cv.normalize=false;cv.buffer=b;return cv;}
+  /* the water's noise, made once: eight seconds, deep (a slow walk, "brown") in each ear, never bright */
+  function noiseBuf(){var sr=ctx.sampleRate,n=Math.floor(sr*8),b=ctx.createBuffer(2,n,sr);
+    for(var c=0;c<2;c++){var d=b.getChannelData(c),y=0,m=0;for(var i=0;i<n;i++){y=0.985*y+(R()*2-1)*0.17;d[i]=y;m=Math.max(m,Math.abs(y));}
+      var f=Math.floor(sr*0.5);for(i=0;i<f;i++){var a=i/f;d[n-f+i]=d[n-f+i]*(1-a)+d[i]*a;}  /* the loop's seam crossfaded */
+      for(i=0;i<n;i++)d[i]/=m;}
+    return b;}
+  function src(){var s=ctx.createBufferSource();s.buffer=NZ;s.loop=true;s.loopStart=0.5;s.loopEnd=NZ.duration;s.start(ctx.currentTime,0.5+R()*6);return s;}
+  function lp(f,q){var b=ctx.createBiquadFilter();b.type="lowpass";b.frequency.value=f;b.Q.value=q||0.5;return b;}
+  function bp(f,q){var b=ctx.createBiquadFilter();b.type="bandpass";b.frequency.value=f;b.Q.value=q||0.8;return b;}
+  /* a slow swaying of a gain (the river's and the falls' life): a very slow wave added to it */
+  function sway(param,depth,hz0){var l=ctx.createOscillator();l.frequency.value=hz0;var g=ctx.createGain();g.gain.value=depth;l.connect(g);g.connect(param);l.start();ev.push(l);}
+  /* the water: started once, and kept running under the music */
+  function bed(){if(!S||parts.indexOf("b")<0)return;var V=(S.bedV||1)*(night?1:0.9),k=S.bed,s,f1,f2,g;
+    NZ=NZ||noiseBuf();
+    if(k==="sea"){/* the sea: a near swell that rises as the light grows and falls back as it fades, and a far murmur */
+      s=src();f1=lp(420,0.4);f2=lp(700,0.5);g=ctx.createGain();g.gain.value=0.0001;s.connect(f1);f1.connect(f2);f2.connect(g);out(g,0,0.9,0.18);
+      sea={g:g,f:f1,f2:f2,v:0.070*V};
+      s=src();f1=lp(260,0.5);g=ctx.createGain();g.gain.value=0.020*V;s.connect(f1);f1.connect(g);out(g,0,0.9,0.1);sway(g.gain,0.006*V,0.031);ev.push(s);}
+    else if(k==="river"||k==="brook"||k==="falls"){/* moving water: a low murmur, and a lighter voice over it that sways */
+      var deep=k==="falls"?230:k==="river"?300:380,hi=k==="falls"?620:k==="river"?520:760;
+      s=src();f1=lp(deep,0.5);g=ctx.createGain();g.gain.value=(k==="falls"?0.080:0.060)*V;s.connect(f1);f1.connect(g);out(g,0,0.9,0.12);sway(g.gain,0.014*V,0.043);ev.push(s);
+      s=src();f1=bp(hi,0.7);f2=lp(hi*1.6,0.5);g=ctx.createGain();g.gain.value=(k==="falls"?0.035:0.028)*V;s.connect(f1);f1.connect(f2);f2.connect(g);out(g,0,0.9,0.15);
+      sway(g.gain,0.011*V,k==="brook"?0.11:0.067);ev.push(s);}
+    else if(k==="lake"){/* still water: a deep murmur, and the laps (below) */
+      s=src();f1=lp(220,0.5);g=ctx.createGain();g.gain.value=0.045*V;s.connect(f1);f1.connect(g);out(g,0,0.9,0.1);sway(g.gain,0.005*V,0.037);ev.push(s);}}
   function make(){ctx=mk?mk():new AC();
     master=ctx.createGain();master.gain.value=0.0001;var comp=ctx.createDynamicsCompressor();
     try{comp.threshold.value=-24;comp.knee.value=12;comp.ratio.value=2.5;comp.attack.value=0.03;comp.release.value=0.6;}catch(e){}
@@ -773,15 +847,18 @@ function Sound(world,mk){var AC=window.AudioContext||window.webkitAudioContext;i
     wet=ctx.createGain();var pd=ctx.createDelay(0.2);pd.delayTime.value=0.035;var cv=hall(),wo=ctx.createGain();wo.gain.value=0.62;
     wet.connect(pd);pd.connect(cv);cv.connect(wo);wo.connect(master);
     /* the chords meet here: a soft low-pass that breathes with the light, then to the room and the hall */
-    bus=ctx.createGain();bus.gain.value=0.85;busF=ctx.createBiquadFilter();busF.type="lowpass";busF.frequency.value=E?1200:1500;busF.Q.value=0.4;
+    bus=ctx.createGain();bus.gain.value=parts.indexOf("m")<0?0:0.85;busF=ctx.createBiquadFilter();busF.type="lowpass";busF.frequency.value=E?1200:1500;busF.Q.value=0.4;
     bus.connect(busF);busF.connect(dry);var sw=ctx.createGain();sw.gain.value=0.55;busF.connect(sw);sw.connect(wet);
-    var t=ctx.currentTime;nextC=t+0.05;nextNote=t+4+R()*3;nextB=t;}
-  /* one chord: it comes in over some seconds and goes when the next one comes */
+    bed();
+    var t=ctx.currentTime;nextC=t+0.05;nextNote=t+4+R()*3;nextB=t;LIFE.forEach(function(k){life[k]=t+2+R()*(k==="owl"||k==="silver"||k==="drum"?20:8);});
+    if(S&&S.bed==="lake")life.lap=t+0.5;if(S&&S.bed==="brook")life.bubble=t+1;}
+  /* one chord: it comes in over some seconds and goes when the next one comes (a drone: the same, without its
+     shimmering octave, lower and softer) */
   function chord(at,k){var notes=CH[k],g=ctx.createGain(),os=[];g.gain.setValueAtTime(0.0001,at);g.gain.setTargetAtTime(1,at,2.6);g.connect(bus);
-    notes.forEach(function(f,j){var v=(j===0?1.12:1.0-0.07*j)*0.034;
+    notes.forEach(function(f,j){var v=(j===0?1.12:1.0-0.07*j)*(DRONE?0.030:0.034)*(S&&S.lead!=="glass"?0.85:1);
       [[-3.5,"sine",1.0],[3.5,"triangle",0.62]].forEach(function(P){var o=ctx.createOscillator();o.type=P[1];o.frequency.value=f;o.detune.value=P[0]+(R()-0.5)*2;
         var vg=ctx.createGain();vg.gain.value=v*P[2];o.connect(vg);vg.connect(g);o.start(at);os.push(o);});
-      if(j>=notes.length-2){/* the faint octave over the two highest notes, swelling and fading slowly */
+      if(!DRONE&&j>=notes.length-2){/* the faint octave over the two highest notes, swelling and fading slowly */
         var o2=ctx.createOscillator();o2.frequency.value=f*2;o2.detune.value=(R()-0.5)*4;var a=ctx.createGain();a.gain.value=v*0.13;
         var l=ctx.createOscillator();l.frequency.value=0.045+R()*0.06;var ld=ctx.createGain();ld.gain.value=v*0.13;l.connect(ld);ld.connect(a.gain);
         o2.connect(a);a.connect(g);o2.start(at);l.start(at);os.push(o2,l);}});
@@ -790,20 +867,113 @@ function Sound(world,mk){var AC=window.AudioContext||window.webkitAudioContext;i
     c.os.forEach(function(o){try{o.stop(at+17);}catch(e){}});}
   /* a glass note: a pure tone and two faint higher partials (as a glass bowl's), the higher dying first; heard mostly in
      the hall */
-  function bell(at,f,v,p){var o2=ctx.createGain();o2.gain.value=v;var pn=pan(p),dg=ctx.createGain();dg.gain.value=0.32;
-    o2.connect(pn);pn.connect(dg);dg.connect(dry);pn.connect(wet);
+  function bell(at,f,v,p){var o2=ctx.createGain();o2.gain.value=v;out(o2,p,0.32,1);
     (E?[[1,1,5.2],[2.0,0.14,2.2],[3.0,0.045,1.1]]:[[1,1,4.4],[2.76,0.11,1.6],[5.40,0.03,0.7]]).forEach(function(P){var o=ctx.createOscillator();o.frequency.value=f*P[0];var g=ctx.createGain();
       g.gain.setValueAtTime(0.0001,at);g.gain.exponentialRampToValueAtTime(P[1],at+0.014);g.gain.exponentialRampToValueAtTime(0.0001,at+P[2]);o.connect(g);g.connect(o2);o.start(at);o.stop(at+P[2]+0.05);});}
-  function phrase(at){var B=BELL[Math.max(ci,0)],x=R(),n=x<0.55?1:x<0.85?2:3,i=Math.floor(R()*B.length),dn=R()<0.5;
-    for(var j=0;j<n;j++){var ix=Math.max(0,Math.min(B.length-1,i+(dn?-j:j)));bell(at+j*(0.62+R()*0.4),B[ix],(E?0.040:0.034)*(1-j*0.14),(R()-0.5)*1.1);}}
+  /* a plucked string (harp or lyre), made once for each note: its partials as a string plucked near one end gives
+     them, the higher fading sooner, the lyre's gut darker and shorter than the harp's */
+  function pluckBuf(f,harp){var id=(harp?"h":"l")+Math.round(f*10);if(PB[id])return PB[id];
+    var sr=ctx.sampleRate,T=harp?4.4:2.8,n=Math.floor(sr*T),b=ctx.createBuffer(1,n,sr),d=b.getChannelData(0),pos=harp?0.27:0.17,fc=harp?2600:1700,mx=0;
+    for(var h=1;h<=12;h++){var fh=f*h*Math.sqrt(1+(harp?0.00003:0.0001)*h*h);if(fh>7000)break;
+      var a=Math.abs(Math.sin(h*Math.PI*pos))/Math.pow(h,harp?1.3:1.1)/Math.sqrt(1+Math.pow(fh/fc,4));if(a<0.003)continue;
+      var dec=Math.exp(-6.9*(1+(harp?0.55:0.9)*(h-1))/(sr*T)),w=6.2832*fh/sr,ph=R()*6.2832,g=a;
+      for(var i=0;i<n&&g>2e-5;i++){d[i]+=g*Math.sin(w*i+ph);g*=dec;}}
+    var at=Math.floor(sr*0.004);for(i=0;i<n;i++){if(i<at)d[i]*=i/at;var x=Math.abs(d[i]);if(x>mx)mx=x;}
+    for(i=0;i<n;i++)d[i]/=(mx||1);return (PB[id]=b);}
+  function pluck(at,f,v,p,harp){var s=ctx.createBufferSource();s.buffer=pluckBuf(f,harp);var g=ctx.createGain();g.gain.value=v;s.connect(g);out(g,p,0.55,0.75);s.start(at);}
+  /* a flute (clay, or the Shire's whistle): a pure tone, a breath of its octave, a soft start a little under the note,
+     and a slow vibrato once it is held */
+  function flute(at,f,v,p,dur){var o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),g2=ctx.createGain(),vib=ctx.createOscillator(),vd=ctx.createGain();
+    o.frequency.setValueAtTime(f*0.988,at);o.frequency.exponentialRampToValueAtTime(f,at+0.10);o2.frequency.value=f*2;g2.gain.value=0.07;
+    vib.frequency.value=4.6+R()*0.8;vd.gain.setValueAtTime(0,at);vd.gain.linearRampToValueAtTime(f*0.0035,at+0.45);vib.connect(vd);vd.connect(o.frequency);vd.connect(o2.frequency);
+    g.gain.setValueAtTime(0.0001,at);g.gain.linearRampToValueAtTime(v,at+0.16);g.gain.setValueAtTime(v,at+dur);g.gain.linearRampToValueAtTime(0.0001,at+dur+0.5);
+    o.connect(g);o2.connect(g2);g2.connect(g);out(g,p,0.55,0.7);[o,o2,vib].forEach(function(x){x.start(at);x.stop(at+dur+0.6);});}
+  /* a gong-chime: two tones a few hertz apart, so that the note shimmers as it dies, and a faint higher ring; the big
+     gong under it, now and then, deep and slow */
+  function gong(at,f,v,p,T){T=T||3.6;var g=ctx.createGain();g.gain.value=v;out(g,p,0.5,0.8);
+    [[1,0,1,T],[1,f>200?3.2:1.4,0.8,T],[2.74,0,0.07,T*0.25],[5.2,0,0.015,T*0.1]].forEach(function(P){var o=ctx.createOscillator();o.frequency.value=f*P[0]+P[1];var e=ctx.createGain();
+      e.gain.setValueAtTime(0.0001,at);e.gain.exponentialRampToValueAtTime(P[2],at+(T>5?0.06:0.008));e.gain.exponentialRampToValueAtTime(0.0001,at+P[3]);o.connect(e);e.connect(g);o.start(at);o.stop(at+P[3]+0.05);});}
+  function phrase(at){
+    if(LEAD==="glass"){var B=BELL[Math.max(ci,0)],x=R(),n=x<0.55?1:x<0.85?2:3,i=Math.floor(R()*B.length),dn=R()<0.5;
+      for(var j=0;j<n;j++){var ix=Math.max(0,Math.min(B.length-1,i+(dn?-j:j)));bell(at+j*(0.62+R()*0.4),B[ix],(E?0.040:0.034)*(1-j*0.14),(R()-0.5)*1.1);}return;}
+    var N=NOTES,y=R(),m=y<0.35?1:y<0.7?2:y<0.9?3:4,k=Math.floor(R()*N.length),down=R()<(S.down||0.5),t=at,p=(R()-0.5)*0.9;
+    for(var q=0;q<m;q++){var f=N[k];
+      if(LEAD==="harp")pluck(t,f,0.050*(1-q*0.1),p,true),t+=0.42+R()*0.34;
+      else if(LEAD==="lyre")pluck(t,f,0.056*(1-q*0.1),p,false),t+=0.48+R()*0.4;
+      else if(LEAD==="gong")gong(t,f,0.036*(1-q*0.1),p),t+=0.55+R()*0.45;
+      else{var du=(LEAD==="whistle"?0.45:0.7)+R()*(LEAD==="whistle"?0.6:0.9);flute(t,f,(LEAD==="whistle"?0.024:0.030)*(1-q*0.08),p,du);t+=du+0.18+R()*0.3;}
+      k=Math.max(0,Math.min(N.length-1,k+(down?-1:1)*(R()<0.75?1:2)));}}
+  /* ---------- the creatures and the water's small sounds, each on its own time ---------- */
+  var life={};
+  /* a cricket: a few short pulses of one high, pure tone, far off (and so softened), in bouts that come and go */
+  var crk=[{f:3900,v:0.011,p:-0.55,on:0,bout:0},{f:4300,v:0.0075,p:0.6,on:0,bout:0},{f:3600,v:0.0055,p:0.1,on:0,bout:0}];
+  function chirp(at,c){if(!c.g){var o=ctx.createOscillator();o.frequency.value=c.f;c.g=ctx.createGain();c.g.gain.value=0;var f=lp(c.f*1.15,0.6);
+      o.connect(c.g);c.g.connect(f);out(f,c.p,0.8,0.25);o.start();ev.push(o);}
+    var g=c.g.gain;for(var i=0;i<3;i++){var s=at+i*0.034;g.setValueAtTime(0,s);g.linearRampToValueAtTime(c.v,s+0.006);g.setValueAtTime(c.v,s+0.014);g.linearRampToValueAtTime(0,s+0.02);}}
+  /* a frog: two soft round knocks, a little apart, low */
+  function frog(at,f,v,p){[0,0.11].forEach(function(d,i){var o=ctx.createOscillator();o.frequency.setValueAtTime(f*(i?1.12:1),at+d);o.frequency.exponentialRampToValueAtTime(f*(i?1.0:0.9),at+d+0.06);
+    var g=ctx.createGain();g.gain.setValueAtTime(0.0001,at+d);g.gain.exponentialRampToValueAtTime(v,at+d+0.008);g.gain.exponentialRampToValueAtTime(0.0001,at+d+0.09);
+    o.connect(g);out(g,p,0.7,0.4);o.start(at+d);o.stop(at+d+0.1);});}
+  /* a soft hooting (an owl, far off): one long note, a pause, then two */
+  function hoot(at,p){[[0,0.5,415,395,1],[1.35,0.16,430,425,0.6],[1.62,0.95,440,405,0.9]].forEach(function(n){var o=ctx.createOscillator(),s=at+n[0];
+    o.frequency.setValueAtTime(n[2],s);o.frequency.linearRampToValueAtTime(n[3],s+n[1]);var g=ctx.createGain(),v=0.010*n[4];
+    g.gain.setValueAtTime(0.0001,s);g.gain.linearRampToValueAtTime(v,s+0.07);g.gain.setValueAtTime(v,s+n[1]-0.1);g.gain.linearRampToValueAtTime(0.0001,s+n[1]+0.12);
+    o.connect(g);out(g,p,0.6,0.6);o.start(s);o.stop(s+n[1]+0.2);});}
+  /* a dove: five soft cooing notes, the third higher */
+  function dove(at,p){var f=470+R()*40;[[0,0.2,1,0.8],[0.3,0.2,1.02,0.9],[0.6,0.3,1.12,1],[1.0,0.2,1.0,0.8],[1.3,0.24,0.97,0.7]].forEach(function(n){
+    var o=ctx.createOscillator(),s=at+n[0],g=ctx.createGain(),v=0.011*n[3];o.frequency.setValueAtTime(f*n[2]*0.96,s);o.frequency.linearRampToValueAtTime(f*n[2],s+n[1]*0.4);
+    o.frequency.linearRampToValueAtTime(f*n[2]*0.94,s+n[1]);g.gain.setValueAtTime(0.0001,s);g.gain.linearRampToValueAtTime(v,s+0.05);g.gain.linearRampToValueAtTime(0.0001,s+n[1]+0.06);
+    o.connect(g);out(g,p,0.6,0.5);o.start(s);o.stop(s+n[1]+0.1);});}
+  /* a few notes of birdsong, mellow and far: each note a short glide */
+  function song(at,p){var n=3+Math.floor(R()*4),s=at,b=1500+R()*700;for(var i=0;i<n;i++){var f=b*(0.85+R()*0.45),d=0.09+R()*0.16,o=ctx.createOscillator(),g=ctx.createGain(),v=0.0055*(0.7+R()*0.3);
+    o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(f*(R()<0.5?0.82:1.2),s+d);g.gain.setValueAtTime(0.0001,s);g.gain.linearRampToValueAtTime(v,s+0.025);
+    g.gain.linearRampToValueAtTime(0.0001,s+d);var f2=lp(3000,0.5);o.connect(g);g.connect(f2);out(f2,p,0.7,0.45);o.start(s);o.stop(s+d+0.02);s+=d+0.05+R()*0.12;}}
+  /* the water at the shore: a short soft wash of the deep noise */
+  var LV=[],li=0,BV=[],bi=0;
+  function lap(at,v,p){if(!LV.length){NZ=NZ||noiseBuf();for(var j=0;j<2;j++){var s=src(),f=bp(400,0.9),f2=lp(800,0.5),g=ctx.createGain();g.gain.value=0;
+        s.connect(f);f.connect(f2);f2.connect(g);LV.push({f:f,g:g,pn:out(g,0,0.85,0.25)});}}
+    var L=LV[li=(li+1)%2],d=0.35+R()*0.4;L.f.frequency.setValueAtTime(300+R()*260,at);panAt(L.pn,p,at);
+    L.g.gain.setValueAtTime(0,at);L.g.gain.linearRampToValueAtTime(v,at+0.09+R()*0.06);L.g.gain.exponentialRampToValueAtTime(0.0001,at+d);L.g.gain.setValueAtTime(0,at+d+0.01);}
+  /* a bubble in the brook: a tiny rising tone */
+  function bubble(at,v,p){if(!BV.length)for(var j=0;j<3;j++){var o=ctx.createOscillator(),g=ctx.createGain();g.gain.value=0;o.connect(g);o.start();ev.push(o);BV.push({o:o,g:g,pn:out(g,0,0.8,0.2)});}
+    var B=BV[bi=(bi+1)%3],f=520+R()*700,d=0.03+R()*0.04;B.o.frequency.setValueAtTime(f,at);B.o.frequency.exponentialRampToValueAtTime(f*1.25,at+d);panAt(B.pn,p,at);
+    B.g.gain.setValueAtTime(0,at);B.g.gain.linearRampToValueAtTime(v,at+0.004);B.g.gain.exponentialRampToValueAtTime(0.0001,at+d);B.g.gain.setValueAtTime(0,at+d+0.005);}
+  /* a drop on the water: a small bubble's rising note, and a softer low one under it */
+  function drop(at,p){[[680+R()*160,2.0,0.020,0.09],[300+R()*60,1.25,0.010,0.07]].forEach(function(n){var o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.setValueAtTime(n[0],at);o.frequency.exponentialRampToValueAtTime(n[0]*n[1],at+0.03);g.gain.setValueAtTime(0.0001,at);
+    g.gain.exponentialRampToValueAtTime(n[2],at+0.003);g.gain.exponentialRampToValueAtTime(0.0001,at+n[3]);o.connect(g);out(g,p,0.7,0.45);o.start(at);o.stop(at+n[3]+0.02);});}
+  /* the clay drum (Tenochtitlan): two soft wooden notes */
+  function drum(at,p){[[0,190],[0.36,240],[0.72,190]].slice(0,2+(R()<0.4?1:0)).forEach(function(n){var o=ctx.createOscillator(),g=ctx.createGain(),s=at+n[0];o.frequency.value=n[1];
+    g.gain.setValueAtTime(0.0001,s);g.gain.exponentialRampToValueAtTime(0.030,s+0.004);g.gain.exponentialRampToValueAtTime(0.0001,s+0.32);o.connect(g);out(g,p,0.6,0.7);o.start(s);o.stop(s+0.34);});}
+  function lifePlan(until){var k,t;
+    for(k in life){if(!life.hasOwnProperty(k))continue;
+      while(life[k]<until){t=life[k];
+        if(k==="crickets"){crk.forEach(function(c,i){if(c.bout<t){c.on=!c.on;c.bout=t+(c.on?10+R()*22:6+R()*16)*(i?1.3:1);}if(c.on)chirp(t+R()*0.05,c);});life[k]=t+0.42+R()*0.12;}
+        else if(k==="frogs"){frog(t,300+R()*160,0.016*(0.6+R()*0.4),(R()-0.5)*1.4);life[k]=t+1.6+R()*4.5;}
+        else if(k==="owl"){hoot(t,(R()-0.5)*1.2);life[k]=t+55+R()*70;}
+        else if(k==="dove"){dove(t,(R()-0.5)*1.2);life[k]=t+35+R()*55;}
+        else if(k==="birds"){song(t,(R()-0.5)*1.4);life[k]=t+14+R()*26;}
+        else if(k==="drum"){drum(t,(R()-0.5)*0.8);life[k]=t+30+R()*40;}
+        else if(k==="silver"){bell(t,hz(86),0.014,(R()-0.5)*0.6);bell(t+0.7,hz(81),0.011,(R()-0.5)*0.6);life[k]=t+40+R()*50;}
+        else if(k==="lap"){lap(t,0.062*(S.bedV||1)*(0.5+R()*0.5),(R()-0.5)*1.2);life[k]=t+(R()<0.25?0.35:1.1+R()*2.2);}
+        else if(k==="bubble"){var c=1+Math.floor(R()*3);for(var i=0;i<c;i++)bubble(t+i*(0.05+R()*0.08),0.006*(0.5+R()*0.5),(R()-0.5)*1.0);life[k]=t+0.5+R()*1.6;}
+        else if(k==="big"){gong(t,hz(36),0.030,0,9);life[k]=t+28+R()*30;}
+        else life[k]=until+1e6;}}}
   function plan(until){
-    while(nextC<until){if(cur)release(cur,nextC);ci=(ci+1)%CH.length;cur=chord(nextC,ci);nextC+=16+R()*4;}
-    while(nextNote<until){phrase(nextNote);nextNote+=E?6+R()*6:4.5+R()*5;}
-    while(nextB<until){var k=bfn?bfn(nextB-ctx.currentTime):0.5;bus.gain.linearRampToValueAtTime(0.70+0.30*k,nextB);
-      busF.frequency.linearRampToValueAtTime((E?850:1050)+(E?750:850)*k,nextB);nextB+=0.25;}}
-  function replan(){if(!ctx)return;var t=ctx.currentTime;[bus.gain,busF.frequency].forEach(function(p){p.cancelScheduledValues(t);p.setValueAtTime(p.value,t);});nextB=t+0.05;}
+    if(parts.indexOf("m")>=0){
+      while(nextC<until){if(cur)release(cur,nextC);ci=(ci+1)%CH.length;cur=chord(nextC,ci);nextC+=(DRONE?22:16)+R()*4;}
+      while(nextNote<until){phrase(nextNote);nextNote+=(LEAD==="glass"?(E?6+R()*6:4.5+R()*5):LEAD==="flute"||LEAD==="whistle"?8+R()*8:6+R()*7)*(night?1.15:1);}}
+    if(parts.indexOf("l")>=0)lifePlan(until);
+    while(nextB<until){var k=bfn?bfn(nextB-ctx.currentTime):0.5;bus.gain.linearRampToValueAtTime(parts.indexOf("m")<0?0:0.70+0.30*k,nextB);
+      busF.frequency.linearRampToValueAtTime(((E?850:1050)+(E?750:850)*k)*(night?1:1.15),nextB);
+      /* the sea comes in as the light grows and draws back as it fades */
+      if(sea){sea.g.gain.linearRampToValueAtTime(sea.v*(0.25+0.75*k),nextB);sea.f.frequency.linearRampToValueAtTime(300+520*k,nextB);}
+      nextB+=0.25;}}
+  function replan(){if(!ctx)return;var t=ctx.currentTime,ps=[bus.gain,busF.frequency];if(sea)ps.push(sea.g.gain,sea.f.frequency);
+    ps.forEach(function(p){p.cancelScheduledValues(t);p.setValueAtTime(p.value,t);});nextB=t+0.05;}
   function tick(){timer=0;if(!live||!ctx)return;plan(ctx.currentTime+2.5);timer=setTimeout(tick,900);}
-  return {world:world,
+  if(S&&S.big)LIFE=LIFE.concat(["big"]);
+  return {world:world,key:key,place:spec.place||null,night:night,
     start:function(b){bfn=b;if(!ctx)make();live=true;clearTimeout(sus);var t=ctx.currentTime;
       master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(Math.max(0.0001,master.gain.value),t);master.gain.linearRampToValueAtTime(0.32,t+3);
       try{var pr=ctx.resume&&ctx.resume();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}
@@ -813,8 +983,13 @@ function Sound(world,mk){var AC=window.AudioContext||window.webkitAudioContext;i
       clearTimeout(sus);sus=setTimeout(function(){if(!live&&ctx&&ctx.suspend)try{var p=ctx.suspend();if(p&&p.catch)p.catch(function(){});}catch(e){}},1800);},
     resume:function(){if(ctx&&live&&ctx.state!=="running")try{var p=ctx.resume();if(p&&p.catch)p.catch(function(){});}catch(e){}},
     replan:replan,
-    /* a falling star: three soft glass notes, falling */
-    star:function(){if(!ctx||!live||E)return;var B=BELL[Math.max(ci,0)],t=ctx.currentTime+0.05;bell(t,B[4],0.022,0.4);bell(t+0.14,B[3],0.020,0.2);bell(t+0.28,B[2],0.018,0);},
+    /* a falling star: three soft glass notes, falling (the starlit sky) */
+    star:function(){if(!ctx||!live||!has("star"))return;var B=BELL[Math.max(ci,0)],t=ctx.currentTime+0.05;bell(t,B[4],0.022,0.4);bell(t+0.14,B[3],0.020,0.2);bell(t+0.28,B[2],0.018,0);},
+    /* a press on the scene (3.3): what was pressed, as the scene tells it */
+    touch:function(kind,x){if(!ctx||!live)return;var t=ctx.currentTime+0.02;if(t<lastTouch+0.25)return;lastTouch=t;var p=Math.max(-0.8,Math.min(0.8,x||0));
+      if(kind==="water")drop(t,p);
+      else if(kind==="lantern")bell(t,BELL[Math.max(ci,0)][0]/2,0.026,0);
+      else if(kind==="sky"&&!has("star")){var B=BELL[Math.max(ci,0)];bell(t,B[4],0.018,p);bell(t+0.14,B[3],0.016,p*0.6);bell(t+0.28,B[2],0.014,p*0.3);}},
     state:function(){return ctx?ctx.state:"none";},on:function(){return live;},
     close:function(){live=false;clearTimeout(timer);clearTimeout(sus);if(ctx&&ctx.close)try{var p=ctx.close();if(p&&p.catch)p.catch(function(){});}catch(e){}ctx=null;},
     /* for the tests: everything planned up to a time, on a context that renders at once */
@@ -1009,6 +1184,14 @@ function Scene(root,stage,H){
     var key=world+"|"+(WD.land?"land|":"")+palKey;if(key!==sprKey){var s=sprites(WD,pal);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferData(gl.ARRAY_BUFFER,s.vb,gl.STATIC_DRAW);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ibo);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,s.ib,gl.STATIC_DRAW);nIdx=s.n*6;sprKey=key;}}
   function ring(T){rings[ri]=[orbX,orbZ,T,0.020];ri=(ri+1)%3;}
+  /* 3.3: a press on the scene, at x and y on the screen: on the lantern it rocks and a ring spreads from under it; on the
+     water rings spread from where it was pressed; in the sky a star falls (the next draw sends it). It says which. */
+  var kickAt=-99;
+  function touch(x,y){if(!ok||still||!W0)return "";var T=(now()-t0)/1000;
+    if(Math.abs(x-W0/2)<lay.or*1.3&&Math.abs(y-lay.oy)<lay.or*1.7){kickAt=T;ring(T);return "lantern";}
+    var d=ray(x,y,basis(0,pitch));
+    if(d[1]<-0.004){var s=CAMH/(-d[1]);if(s<80){rings[ri]=[d[0]*s,d[2]*s,T,0.022];ri=(ri+1)%3;return "water";}}
+    if(!star.on)star.next=T;return "sky";}
   /* now and then a falling star (more often in the starlit sky) */
   function falling(T,B){if(still||rest){star.on=false;return null;}
     var E=WD.elven;if(!star.next)star.next=T+(H.firstStar>0?H.firstStar:(E?40:9)+Math.random()*(E?40:12));
@@ -1032,6 +1215,8 @@ function Scene(root,stage,H){
     var sw=st?0:1,B=basis(sw*0.010*Math.sin(T*TAU/53),pitch+sw*0.0035*Math.sin(T*TAU/37)),cp=[sw*0.03*Math.sin(T*TAU/61),CAMH+sw*0.006*Math.sin(T*TAU/29),0];
     var bob=st?0:(0.05*Math.sin(T*TAU/5.8)+0.025*Math.sin(T*TAU/3.7+1.1)),R0=orbR*(0.78+0.22*k),ly=0.86*R0+bob*orbR;
     var tx=st?0:0.07*Math.sin(T*TAU/5.8+1.3),tz=st?0:0.055*Math.sin(T*TAU/4.4+0.2),turn=st?0.4:(T*TAU/140)%TAU;
+    /* pressed, the lantern rocks a little more for a moment, and settles */
+    if(!st&&T>=kickAt&&T-kickAt<2.6){var kq=1-(T-kickAt)/2.6;tx+=0.12*kq*kq*Math.sin((T-kickAt)*TAU/1.3);tz+=0.08*kq*kq*Math.sin((T-kickAt)*TAU/1.1+0.6);}
     var cy=Math.cos(turn),sy=Math.sin(turn),cx=Math.cos(tx),sx=Math.sin(tx),cz=Math.cos(tz),sz=Math.sin(tz);
     /* its turn and lean (Ry Rx Rz), given as world to lantern */
     var M=[cy*cz+sy*sx*sz,-cy*sz+sy*sx*cz,sy*cx, cx*sz,cx*cz,-sx, -sy*cz+cy*sx*sz,sy*sz+cy*sx*cz,cy*cx];
@@ -1104,7 +1289,7 @@ function Scene(root,stage,H){
   var EV=["pointermove","pointerdown","keydown","wheel","touchstart"];
   function onResize(){if(rz)return;rz=setTimeout(function(){rz=0;measure();once();},80);}
   function start(isStill,isNight){clearTimeout(relT);relT=0;still=!!isStill;night=!!isNight;t0=now();bt0=t0;lastIn=t0;dirty=true;rest=false;setRest(false);
-    lastPhase=0;rings=[[0,0,-99,0],[0,0,-99,0],[0,0,-99,0]];ri=0;q=1;lateN=0;lastDraw=0;star={on:false,next:0};
+    lastPhase=0;rings=[[0,0,-99,0],[0,0,-99,0],[0,0,-99,0]];ri=0;kickAt=-99;q=1;lateN=0;lastDraw=0;star={on:false,next:0};
     /* a land already loaded is there from the first moment (the screen itself fades in) */
     if(LD&&LD.ready)LD.at=-1e9;
     setWorld();ok=init();root.setAttribute("data-qsc-gl",ok?"1":"0");measure();
@@ -1119,7 +1304,7 @@ function Scene(root,stage,H){
     if(still){run=false;halt();once();try{H.breathChanged&&H.breathChanged();}catch(e){}return;}
     if(wasStill&&!still){bt0=now();lastIn=bt0;lastPhase=0;rest=false;setRest(false);try{H.breathChanged&&H.breathChanged();}catch(e){}}
     if(!run&&!rest){run=true;kick();}else once();}
-  return {start:start,stop:stop,restyle:restyle,measure:measure,breathIn:breathIn,
+  return {start:start,stop:stop,restyle:restyle,measure:measure,breathIn:breathIn,touch:touch,
     state:function(){return {gl:ok,world:world,breathing:!!(run&&!still&&!rest),resting:rest,still:still,frames:frames,breath:+breathNow().toFixed(4),q:q,fps:fps(),
       budget:budget(),drawnAt:drawnAt,canvas:cv?[cv.width,cv.height]:null,rings:rings.map(function(r){return r[2];}),clock:clock,cpuMs:cpuMs,released:released,
       orb:{x:orbX,y:orbY,z:orbZ,r:orbR},moon:moon.slice(),layout:{hy:lay.hy,oy:lay.oy,r:lay.or,w:W0,h:H0},restAfter:REST_AFTER,releaseAfter:RELEASE_AFTER,
@@ -1132,7 +1317,7 @@ function Scene(root,stage,H){
     wake:function(){input();},release:release};}
 
 function create(H){H=H||{};
-  var id=H.id||"qsc-screen",root=null,big=null,small=null,back=null,cap=null,catchKey=null,soundKey=null,scene=null,snd=null,soundOn=false;
+  var id=H.id||"qsc-screen",root=null,big=null,small=null,back=null,cap=null,catchKey=null,soundKey=null,scene=null,snd=null,soundOn=false,sndSpec=null;
   var open=false,from=null,mo=null,mq=null,lastIn=0,sndRel=0;
   /* what waits while it is open: the app's timed note (hooks.hold) */
   var held=null,moBody=null,moToast=null;
@@ -1257,7 +1442,10 @@ function create(H){H=H||{};
     root.setAttribute("data-qsc-day",dy?"1":"0");
     VARS.forEach(function(v){var val=full[v[0]],key=val+(imp[v[0]]?"!":"");if(lastSet[v[1]]===key)return;lastSet[v[1]]=key;
       if(val!=null)root.style.setProperty(v[1],val,imp[v[0]]?"important":"");else root.style.removeProperty(v[1]);});
-    if(root.getAttribute("data-qsc-world")!==w){root.setAttribute("data-qsc-world",w);if(snd&&snd.world!==w){snd.close();snd=null;if(open&&soundOn)startSound();}}
+    if(root.getAttribute("data-qsc-world")!==w)root.setAttribute("data-qsc-world",w);
+    /* 3.3: the sound is the place's own, by day or by night as the picture is; a change fades the old one out as the new comes in */
+    sndSpec={world:w,place:pl&&pl.id?pl.id:null,night:!dy};var sk=(sndSpec.place||w)+"|"+(dy?"day":"night");
+    if(snd&&snd.key!==sk){retire(snd);snd=null;if(open&&soundOn)startSound();}
     root.setAttribute("data-qsc-night",n?"1":"0");var s=still();root.setAttribute("data-qsc-still",s?"1":"0");
     words2();
     if(cap){var t=tc();if(t)cap.removeAttribute("hidden");else cap.setAttribute("hidden","");}
@@ -1267,9 +1455,11 @@ function create(H){H=H||{};
 
   /* the soft sound: off until she turns it on; her choice is kept */
   function startSound(){if(!soundOn||!open||document.hidden)return;
-    if(!snd)snd=Sound(root.getAttribute("data-qsc-world")||"starlit");
+    if(!snd)snd=Sound(sndSpec||{world:root.getAttribute("data-qsc-world")||"starlit"});
     if(!snd){soundOn=false;if(soundKey)soundKey.setAttribute("hidden","");return;}
     clearTimeout(sndRel);snd.start(function(dt){return scene?scene.breathIn(Math.max(0,dt)):0.5;});}
+  /* a sound let go: it fades out, and its context is closed once it is silent */
+  function retire(x){try{x.stop();}catch(e){}setTimeout(function(){try{x.close();}catch(e){}},1700);}
   function setSound(on,save){soundOn=!!on;if(save)soundStore(soundOn);if(soundKey)soundKey.setAttribute("aria-pressed",soundOn?"true":"false");
     if(soundOn)startSound();else if(snd)snd.stop();}
 
@@ -1296,7 +1486,11 @@ function create(H){H=H||{};
   function onFocus(e){if(!open)return;if(!allowed(e.target))home();}
   function onPress(e){lastIn=Date.now();if(root)root.classList.remove("qsc-kbd");if(snd&&soundOn)snd.resume();
     /* a press anywhere but on the list or its key puts the list away */
-    if(listOpen&&placeBox&&e&&e.target&&!placeBox.contains(e.target))listShow(false);}
+    if(listOpen&&placeBox&&e&&e.target&&!placeBox.contains(e.target))listShow(false);
+    /* 3.3: a press on the scene itself answers (on a key, the list or the thoughts panel, nothing more happens) */
+    var tg=e&&e.target;if(open&&scene&&scene.touch&&tg&&tg.closest&&root.contains(tg)&&!tg.closest("button,a,input,textarea,select,.qsc-keys,.qsc-cap,.qsc-placebox")){
+      var rr=root.getBoundingClientRect(),kd=scene.touch(e.clientX-rr.left,e.clientY-rr.top);
+      if(kd&&snd&&soundOn&&snd.touch)snd.touch(kd,rr.width?(e.clientX-rr.left)/rr.width*2-1:0);}}
   function onVis(){if(!open)return;if(document.hidden){if(snd)snd.stop();}else if(soundOn)startSound();}
   function watch(on){
     if(on){window.addEventListener("keydown",onKey,true);document.addEventListener("focusin",onFocus,true);document.addEventListener("pointerdown",onPress,true);
@@ -1335,9 +1529,9 @@ function create(H){H=H||{};
     words:WORDS,lastInput:function(){return lastIn;},
     scene:function(){build();var s=scene.state();s.open=open;s.kbd=root.classList.contains("qsc-kbd");return s;},
     restNow:function(){if(scene)scene.restNow();},wake:function(){if(scene)scene.wake();},
-    sound:function(){return {on:soundOn,state:snd?snd.state():"none",world:snd?snd.world:null};},
+    sound:function(){return {on:soundOn,state:snd?snd.state():"none",world:snd?snd.world:null,key:snd?snd.key:null};},
     place:function(){var p=placeNow();return p?p.id:null;},choose:choose};}
 
-window.QuietScreen={create:create,words:WORDS,v:3,rev:2,Sound:Sound};
+window.QuietScreen={create:create,words:WORDS,v:3,rev:3,Sound:Sound,SOUNDS:SOUNDS};
 })();
 </script>

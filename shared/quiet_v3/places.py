@@ -121,7 +121,7 @@ def words(app):
 # languages, as Ingenium's language files say them
 _OWN = dict(en=dict(name="Quiet screen", big="Nothing needs doing right now.", back="I am ready to come back",
                     thought="💭 A thought came in", sound="♪ Soft sound"),
-            fr=dict(name="Écran calme", big="Rien n’est à faire pour l’instant.", back="Je suis prêt à revenir",
+            fr=dict(name="Écran calme", big="Rien n’est à faire pour l’instant.", back="Je reviens",
                     thought="💭 Une pensée m’est venue", sound="♪ Son doux"),
             ht=dict(name="Ekran kalm", big="Pa gen anyen pou fè kounye a.", back="Mwen pare pou m retounen",
                     thought="💭 Yon lide vin nan tèt mwen", sound="♪ Son dous"))
