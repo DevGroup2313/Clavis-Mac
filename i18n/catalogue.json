@@ -11762,6 +11762,15 @@
 "kind": "panel"
 },
 {
+"en": "Númenor joins the Quiet Screen's places: across the harbour, the island kingdom's white tower keeps its silver light under the stars.",
+"fr": "Númenor rejoint les lieux de l’écran calme : de l’autre côté du port, la tour blanche du royaume insulaire garde sa lumière d’argent sous les étoiles.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Númenor vin jwenn kote ekran kalm nan yo: lòt bò pò a, tou blan wayòm zile a kenbe limyè ajan li anba zetwal yo."
+},
+{
 "en": "Occupation",
 "fr": "Profession",
 "where": [
