@@ -1305,13 +1305,21 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
     and the sign-in's Protect form, a later box written in at once from inside the page, before their 40 ms caret is due)
   TMPDIR=<a folder of your own> python3 -I tests/u_address186.py (the desktop app's own address and the bridge's guard, in Python, on
     the app filled from app.json, with a stub webview package the test writes itself: pywebview is never imported; not a page test)
+  node tests/t_refs187.js http://127.0.0.1:8151/clavis.html (no address that runs a script is drawn: LV.okRef, h() and UI.link, a
+    crafted record brought back from a backup opened in the reader, a kept article cleaned twice the same to the letter)
+  node tests/t_keeper187.js (a keeper planted at a test address in Chromium, then cleared by the DevTools method Windows uses; the
+    page then comes from its own server, the marks standing for the library kept; serves its own pages, not a page test)
+  node tests/u_gcm187.js (the sign-in's AES-GCM, read from src/lock.js as written, against Node's own AES-256-GCM, OpenSSL's; from the
+    clavis folder; not a page test)
+  TMPDIR=<a folder of your own> python3 -I tests/u_keeper187.py (the desktop app's clearing of a keeper before the page opens, on a Mac
+    and on Windows, with stand-ins for the two web views; not a page test)
   and node tests/t_lang.js http://127.0.0.1:8151/clavis.html OUT_DIR (the language harvest)
   Every test that opens Clavis agrees to the terms first through tests/mock.js (install, or agreed(ctx) alone), as one who agreed
   before; t_terms178 alone meets the sheet, with install(ctx, { terms: false }).
 - python3 -I tools/make_notices.py -> THIRD_PARTY_NOTICES.txt; node tools/terms_txt.js -> TERMS.txt and PRIVACY.txt (the words
   of src/terms.js, in English). tools/make_apps.py runs both and puts LICENCE.txt, TERMS.txt, PRIVACY.txt and
   THIRD_PARTY_NOTICES.txt in every app; it stops if LICENCE.txt differs from Ingenium's source/licence/LICENCE_clavis.txt.
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 186.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 187.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
@@ -2205,3 +2213,72 @@ THE FAMILY'S CONVENTIONS (keep them)
   THE FAMILY: the same address and bridge pattern is likely in the family's other desktop apps made from the same templates (Ingenium,
   Phaistos, Carpe Diem, The Forge, Inkwell). Not yet checked in their code. Her words ask the same protection for all of them.
   The chosen key of a segmented choice by Day still waits on her word (the day's tint everywhere, as in Settings and Look through).
+- Build 187 (6 December): the security review, its second part. Before the desktop apps open their page, any keeper another program
+  left at their address is cleared; no address that runs a script is ever drawn; a kept article is cleaned again as it is drawn.
+  HER WORDS (29 November): "I want my data to be safely stored and not be at risk of being stolen or lost inside of Clavis and its
+  library ... Privacy, security and accuracy are core values of all my apps and projects."
+  WHAT THE REVIEW FOUND. It read every place the page writes HTML (127: the h() helper's html, innerHTML, insertAdjacentHTML) and every
+  address the page draws. Most write fixed drawings, or text escaped with esc(). The two cleaners are sound: web.js's W.clean (a
+  Wikipedia article, a saved web page) and edit.js's clean (a paste) keep a short list of plain tags, drop every handler, script, SVG,
+  MathML, frame and style, and keep only a link's address, a picture's source and a table's spans; the terms, the licence, the
+  recovery sheet and the Studio escape what they write; the Studio's own pages run in a sandboxed frame; notes are kept as a model,
+  not as HTML; Bring in keeps only web addresses; Clavis's own addresses (#/...) only choose a page or a section.
+  Three weaknesses; none is known to have been used.
+  1. The keeper (found in 186's review): a program that held 127.0.0.1:42071 before 186 could have left a service worker there, in the
+     web view's own store, and it would answer the app's page from that store.
+  2. Addresses: h() drew any address it was given, and UI.link trusted its caller. Web results pass LV.safeUrl (web.js's res), but a
+     record brought back from a backup, or a source that does not pass res(), could carry javascript:, and the click guard in core.js
+     looks only at web addresses.
+  3. Kept articles were drawn as they were kept (src/ui2.js), trusting they had been cleaned. A backup brought back holds whatever its
+     maker wrote; it needs its phrase, but its maker can give the phrase with it.
+  WHAT 187 DOES.
+  - THE KEEPER (platforms/desktop/app.py): the window opens on a blank page of the app's own (BLANK_PAGE); on its first loaded event,
+    open_after_clearing clears any keeper at the app's own address, then opens the app's page (window.load_url). Mac: WKWebsiteDataStore,
+    service-worker registrations and the fetch cache, the 127.0.0.1 and localhost records only (_clear_keepers_mac). Windows: the
+    DevTools method Storage.clearDataForOrigin, "service_workers,cache_storage", for those two origins only, on the window's own
+    thread (_clear_keepers_windows). The log says what was found and cleared ("keeper: ..."). Build 186's page watcher waits meanwhile
+    (_KEEPER["waiting"]): the blank page is the app's own.
+  - ADDRESSES (src/core.js): LV.okRef judges an address as the browser reads it (tabs and line breaks taken out, the spaces before it
+    ignored, any capitals): the web's (http, https), the page's own (#, ?, a path), mailto:, tel:, the page's own blob:, about:blank,
+    and data:image only as a picture's source. h() draws no other address as a link, a picture, a frame or a form's (href, src,
+    action, formaction); UI.link, made with h(), neither.
+  - KEPT ARTICLES (src/ui2.js, src/web.js): a kept article is cleaned again as it is drawn. The cleaner now leaves its own work as it
+    is, so cleaning twice changes nothing, letter for letter: an id or an anchor keeps a single "w-"; a link's target, rel and data-in
+    are set from its address alone (a second cleaning had taken target and rel off the links to other sites).
+  - What's new opens with build 187, in English, French and Kreyòl; 186's entry gains the caret's sentence.
+  PROOF ON GITHUB'S MACHINES (platforms/workflows). A new step on each, "A keeper left at the app's address is cleared before the
+  page opens": the app plants a keeper at its own address, with marks standing for the library (TEST_KEEPER_PLANT); the app with the
+  clearing left out must show the planted page (TEST_KEEPER_UNCLEARED, "HOLE SEEN"); the app as it is must show its own page, with no
+  keeper left and the marks kept ("KEEPER-TEST: PASS"). On the Mac, whether macOS's web view keeps a keeper for this app at all was not
+  known: the planting step says so ("NONE" is allowed there, with a note); on Windows the planting must succeed.
+  TESTS HERE. u_keeper187.py 26 of 26 (the clearing on a Mac and on Windows, with stand-ins for the two web views: only keepers and
+  their stored copies, only at 127.0.0.1 and localhost, the page opened once and after the clearing, a store or window that does not
+  answer waited for no longer than asked, a failed clearing never keeping the app from opening); t_keeper187.js 7 of 7 (in Chromium,
+  through the same DevTools method as Windows: a planted keeper answers for the page, then after the clearing the page comes from its
+  own server, no keeper is left, the marks standing for the library are kept, another address's keeper is left alone); u_gcm187.js 6 of
+  6 (the sign-in's AES-GCM as written in src/lock.js against OpenSSL: 594 of 594 seals the very bytes OpenSSL makes, all opened by
+  OpenSSL, 2,283 of 2,283 seals with one bit changed refused); t_refs187.js 13 of 13 on 187, and 6 of 13 on 186, whose 7 failures
+  are what 187 mends: LV.okRef missing; h() drew a javascript: link, a frame, a form, a button and a data: page as a picture; UI.link
+  drew javascript:; the crafted record ran four of its hidden scripts there (__p187a, __p187d, __p187f, __p187h); its body kept 2
+  scripts, 5 drawings, formulas or frames and 3 handlers; its Original link was javascript:; a second cleaning changed the first one's
+  work (logs: the session's scratch, c187/run and c187/neg).
+  THE SUITE ON 187: 48 files, 1,782 checks, all passed (t_smoke 188, t_studio 99, t_vesta179 98, t_sky177 77, t_interpres 77, t_presence181 72,
+  t_autocorrect184 58, t_terms178 53, t_settings182 47, t_lang 9, the new t_keeper187 7 and t_refs187 13 among them), one file at a
+  time against the served page; the page served was 229733fb82c4... at the start and at the end.
+  PICTURES (from the real page): What's new opening with 187; a crafted page brought back from a backup, open in the reader: its
+  words, none of its seven hidden scripts run, its javascript: links without their address. Found by that picture: a link whose
+  address was refused keeps a link's look (pressing it does nothing), and so does the Original key; 188 draws them as plain words.
+  STILL OPEN, NEXT: a baseline content security policy, measured first (the session's scratch holds a server that serves the page with
+  the policy report-only and logs what it would refuse; the 186 page has 12 inline scripts that run); then the backups (what a backup
+  brought back may write, field by field); then the family's other desktop apps, which likely share 186's address and bridge pattern
+  (Ingenium, Phaistos, Carpe Diem, The Forge, Inkwell; not yet checked in their code).
+  The chosen key of a segmented choice by Day still waits on her word (the day's tint everywhere, as in Settings and Look through).
+  HER REQUESTS OF 6 DECEMBER (in hand for 188, after 187): HER WORDS: "The "What's new" panel is just one long boring list. I want you
+  to redesign it to better fit the app and have a cleaner and more appealing design instead"; "underline "Why" and "Fold" dark purple
+  text and make them animated upon hover just like the ones from the "Terms and Conditions" ... adopt this as a rule just like it is
+  done in Ingenium for Clavis so that I don't have to keep making that request and I can have full and exact parity throughout the
+  app" (Ingenium's rule is its build 7.53 and 7.56, source/build/modules/r343.js: purple words that can be pressed are underlined,
+  by a list and by a sweep of every key as it is drawn); "I truly hate the Custodia page 3D design ... I want you to actually redesign
+  it and provide me with different options for me to choose from" (four original heads, none a dial or an orbit, drafted in the
+  session's scratch as a preview on the real page: Catena, the keeper's chain; Arca, the casket of locks; Charta, the sealed charter;
+  Pergula, the golden wisteria).

@@ -254,6 +254,47 @@ jobs:
           if (Select-String -Path @@FILE@@_crash.log -Pattern "Traceback" -Quiet -ErrorAction SilentlyContinue) { Get-Content @@FILE@@_crash.log; Write-Error "A fault was recorded."; exit 1 }
           Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
 
+      - name: A keeper left at the app's address is cleared before the page opens
+        # Build 187. A keeper (a service worker) answers for its address's pages before their server is asked, and the web view keeps
+        # it between openings. 1. A stand-in for a program that held the app's address before build 186 leaves one there, in the
+        # app's own web view store (@@NAME_UPPER@@_TEST_KEEPER_PLANT), with marks standing for the library. 2. The app opened without
+        # the clearing (as before build 187) shows the planted page at its own address. 3. The app opened as it is: the keeper is
+        # cleared before the page opens (Storage.clearDataForOrigin, for the app's address alone), the page is the app's own,
+        # nothing answers for it, and the marks are kept.
+        run: |
+          Set-Location "$env:PROJ\dist"
+          $K = Join-Path $env:RUNNER_TEMP "keeper"
+          Remove-Item $K -Recurse -Force -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Force -Path $K | Out-Null
+          Get-Process -Name "@@NAME@@" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          for ($i = 0; $i -lt 30 -and (Get-Process -Name "@@NAME@@" -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Milliseconds 500 }
+          function RunWith([hashtable]$vars, [string]$label) {
+            foreach ($k in $vars.Keys) { Set-Item -Path "Env:\$k" -Value $vars[$k] }
+            $p = Start-Process -FilePath ".\@@NAME@@.exe" -PassThru
+            foreach ($k in $vars.Keys) { Remove-Item -Path "Env:\$k" -ErrorAction SilentlyContinue }
+            $t = 0
+            while ($t -lt 120 -and -not $p.HasExited) { Start-Sleep -Seconds 1; $t++ }
+            if (-not $p.HasExited) { & taskkill /PID $p.Id /T /F | Out-Null; Write-Host "$label did not end; ended after $t seconds" }
+            Get-Process -Name "@@NAME@@" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+            for ($i = 0; $i -lt 30 -and (Get-Process -Name "@@NAME@@" -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Milliseconds 500 }
+          }
+          Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
+          RunWith @{ "@@NAME_UPPER@@_TEST_KEEPER_PLANT" = $K } "the planting"
+          if (Test-Path "$K\keeper-plant.txt") { Get-Content "$K\keeper-plant.txt" } else { Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "THE PLANTING WROTE NOTHING"; exit 1 }
+          if (-not (Select-String -Path "$K\keeper-plant.txt" -Pattern "KEEPER-PLANT: PASS" -Quiet)) { Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "NO KEEPER WAS PLANTED: THE TEST PROVES NOTHING"; exit 1 }
+          Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
+          RunWith @{ "@@NAME_UPPER@@_TEST_KEEPER" = $K; "@@NAME_UPPER@@_TEST_KEEPER_UNCLEARED" = "1" } "the copy without the clearing"
+          if (Test-Path "$K\keeper-uncleared.txt") { Get-Content "$K\keeper-uncleared.txt" } else { "(nothing written)" }
+          if (-not (Select-String -Path "$K\keeper-uncleared.txt" -Pattern "KEEPER-UNCLEARED: HOLE SEEN" -Quiet -ErrorAction SilentlyContinue)) { Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "WITHOUT THE CLEARING THE PLANTED KEEPER DID NOT SHOW: THE TEST PROVES NOTHING"; exit 1 }
+          Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
+          RunWith @{ "@@NAME_UPPER@@_TEST_KEEPER" = $K } "the copy as it is"
+          if (Test-Path "$K\keeper-check.txt") { Get-Content "$K\keeper-check.txt" } else { "(nothing written)" }
+          Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue | Select-String -Pattern "keeper:|bridge: in place"
+          if (-not (Select-String -Path "$K\keeper-check.txt" -Pattern "KEEPER-TEST: PASS" -Quiet -ErrorAction SilentlyContinue)) { Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "THE KEEPER WAS NOT CLEARED, OR THE LIBRARY WAS NOT KEPT"; exit 1 }
+          if (Select-String -Path @@FILE@@_crash.log -Pattern "Traceback" -Quiet -ErrorAction SilentlyContinue) { Get-Content @@FILE@@_crash.log; Write-Error "A fault was recorded."; exit 1 }
+          Write-Host "build 187: a keeper left at the app's address is cleared before the page opens, and the library is kept"
+          Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
+
       - name: Keep the screenshot with this run
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24

@@ -237,14 +237,18 @@ W.clean=function(html,base){var doc=new DOMParser().parseFromString("<body>"+Str
     if(!KEEP_TAGS[c.tagName]){if(/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|FORM|INPUT|BUTTON|SELECT|TEXTAREA|SVG|MATH|NOSCRIPT|AUDIO|VIDEO|SOURCE|LINK|META)$/.test(c.tagName)){c.remove();return;}
       walk(c);while(c.firstChild)c.parentNode.insertBefore(c.firstChild,c);c.remove();return;}
     [].slice.call(c.attributes).forEach(function(a){var nm=a.name.toLowerCase();
+      if(c.tagName==="A"&&(nm==="target"||nm==="rel"||nm==="data-in"))return;   /* build 187: set below, from the link's address alone */
       if(c.tagName==="A"&&nm==="href"){var hr=a.value;
         if(/^\/wiki\//.test(hr)&&base&&base.wiki){var t=decodeURIComponent(hr.slice(6).split("#")[0]);if(/^[^:]+$/.test(t)){c.setAttribute("href","#/read?wiki="+encodeURIComponent(t)+"&lang="+base.wiki);c.setAttribute("data-in","1");return;}}
         if(/^#/.test(hr))return;var u=LV.safeUrl(/^\/\//.test(hr)?"https:"+hr:/^\//.test(hr)&&base&&base.origin?base.origin+hr:hr);if(u){c.setAttribute("href",u);c.setAttribute("target","_blank");c.setAttribute("rel","noopener noreferrer");}else c.removeAttribute("href");return;}
       if(c.tagName==="IMG"&&(nm==="src"||nm==="alt"||nm==="width"||nm==="height")){if(nm==="src"){var s=LV.safeUrl(a.value);if(s)c.setAttribute("src",s);else c.removeAttribute("src");}return;}
       if((c.tagName==="TD"||c.tagName==="TH")&&(nm==="colspan"||nm==="rowspan"))return;
-      if(nm==="id"&&/^(cite_note|cite_ref|[\w-]+)$/.test(a.value)&&a.value.length<80){c.setAttribute("id","w-"+a.value);return;}
+      if(nm==="id"){var iv=a.value.replace(/^w-/,"");if(/^(cite_note|cite_ref|[\w-]+)$/.test(iv)&&iv.length<80){c.setAttribute("id","w-"+iv);return;}}
       c.removeAttribute(a.name);});
-    if(c.tagName==="A"&&!c.hasAttribute("data-in")&&/^#(?!\/)/.test(c.getAttribute("href")||""))c.setAttribute("href","#w-"+c.getAttribute("href").slice(1));
+    if(c.tagName==="A"){var hv=c.getAttribute("href")||"";   /* build 187: a link to another site opens apart, with no opener and no referrer */
+      if(/^https?:\/\//i.test(hv)){c.setAttribute("target","_blank");c.setAttribute("rel","noopener noreferrer");}else{c.removeAttribute("target");c.removeAttribute("rel");}
+      if(!/^#\/read\?wiki=/.test(hv))c.removeAttribute("data-in");}
+    if(c.tagName==="A"&&!c.hasAttribute("data-in")&&/^#(?!\/)/.test(c.getAttribute("href")||""))c.setAttribute("href","#w-"+c.getAttribute("href").slice(1).replace(/^w-/,""));
     if(c.tagName==="IMG"){c.setAttribute("loading","lazy");c.setAttribute("decoding","async");if(!c.getAttribute("src"))c.remove();}
     walk(c);});})(doc.body);
   return doc.body.innerHTML;};

@@ -744,7 +744,7 @@ def web_get(url, headers=None):
     url = str(url or "")
     if len(url) > 4096 or not web_allowed(url):
         return {"status": 0, "error": "not allowed"}
-    h = {"Accept": "application/json", "User-Agent": "Clavis/186 (The Offline Project)"}
+    h = {"Accept": "application/json", "User-Agent": "Clavis/187 (The Offline Project)"}
     for k, v in (headers or {}).items():
         if k in ("X-Subscription-Token", "Accept-Language", "Accept") and isinstance(v, str) and len(v) < 400 and "\n" not in v and "\r" not in v:
             h[k] = v
@@ -4536,7 +4536,7 @@ class Api:
         return write_clipboard(text)
 
     def app_info(self):
-        return {"app": "Clavis", "build": "186", "shell": "desktop", "platform": sys.platform}
+        return {"app": "Clavis", "build": "187", "shell": "desktop", "platform": sys.platform}
 
     def web_get(self, url, headers=None):
         """build 146: Brave Search and her SearXNG, asked for the page (web_get, above); nothing else."""
@@ -4861,7 +4861,8 @@ def port_is_free(port):
 def testing():
     """The build's own tests on GitHub's machines set these, and make copies that hang on purpose: the guards stand aside for them."""
     return any(os.environ.get(k) for k in ("CLAVIS_TEST_CLOSE", "CLAVIS_TEST_UNFIXED", "CLAVIS_TEST_RESIZE",
-                                           "CLAVIS_TEST_TABS"))
+                                           "CLAVIS_TEST_TABS", "CLAVIS_TEST_KEEPER",
+                                           "CLAVIS_TEST_KEEPER_PLANT"))
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -5482,6 +5483,8 @@ def watch_the_page(window, home):
         if not _BRIDGE["checked"]:
             _BRIDGE["checked"] = True
             bridge_in_place()
+        if _KEEPER["waiting"]:   # build 187: the window's own blank first page, while any keeper at the app's address is cleared
+            return
         try:
             url = window.get_current_url() or ""
         except Exception:
@@ -5497,6 +5500,344 @@ def watch_the_page(window, home):
         window.events.loaded += loaded
     except Exception:
         log_problem("page: the window's pages cannot be watched", sys.exc_info())
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# build 187: the security review, its second part. A keeper (a service worker) answers for the pages of its address before
+# their own server is asked, and the web view keeps it between openings. One left at the app's own address (by a program that
+# held that address before build 186, or by an older build's own offline keep) would answer for the app's page there, and the
+# bridge, which trusts that address, would answer it. So the window first shows a blank page of the app's own; any keeper at
+# the app's address, with the copies it stored, is cleared from the web view's store natively; only then is the app's page
+# opened. Nothing else is touched: the library (the page's stored data and its database) is kept.
+# ---------------------------------------------------------------------------------------------------------------
+BLANK_PAGE = ('<!doctype html><html><head><meta charset="utf-8"><title>Clavis</title></head>'
+              '<body style="margin:0;background:%s"></body></html>' % BACKGROUND)
+_KEEPER = {"started": False, "said": "", "waiting": False}
+
+
+def keeper_origins():
+    """The app's own address, as a web view names a site's data: 127.0.0.1 and localhost, at the app's port."""
+    return ["http://127.0.0.1:%d" % APP_PORT, "http://localhost:%d" % APP_PORT]
+
+
+def _clear_keepers_mac(wait_s):
+    """A Mac: the web view's store (WKWebsiteDataStore) holds data by site. The keepers and their stored copies (service-worker
+    registrations, the fetch cache) of 127.0.0.1 and localhost are removed; every other kind of data, and every other site, is
+    kept. Before macOS 14 the tabs share this store: a local site (127.0.0.1) opened in a tab loses its keeper too, and sets it
+    up again when it is next opened."""
+    import WebKit
+    import Foundation
+    from PyObjCTools import AppHelper
+    done, out = _threading.Event(), {"ok": False, "found": [], "why": ""}
+    kinds = [k for k in (getattr(WebKit, n, None) for n in ("WKWebsiteDataTypeServiceWorkerRegistrations",
+                                                             "WKWebsiteDataTypeFetchCache")) if k]
+    if not kinds:
+        return {"ok": True, "found": [], "why": "", "none": True}
+
+    def run():
+        try:
+            store = WebKit.WKWebsiteDataStore.defaultDataStore()
+            types = Foundation.NSSet.setWithArray_(kinds)
+
+            def removed():
+                out["ok"] = True
+                done.set()
+
+            def records(recs):
+                try:
+                    mine = [r for r in (recs or []) if str(r.displayName() or "").lower() in ("127.0.0.1", "localhost")]
+                    out["found"] = sorted(set(str(r.displayName()) for r in mine))
+                    if not mine:
+                        out["ok"] = True
+                        done.set()
+                        return
+                    store.removeDataOfTypes_forDataRecords_completionHandler_(types, mine, removed)
+                except Exception as e:
+                    out["why"] = type(e).__name__
+                    done.set()
+            store.fetchDataRecordsOfTypes_completionHandler_(types, records)
+        except Exception as e:
+            out["why"] = type(e).__name__
+            done.set()
+    AppHelper.callAfter(run)
+    if not done.wait(wait_s):
+        out["why"] = out["why"] or "no answer within %d s" % wait_s
+    return out
+
+
+def _clear_keepers_windows(window, wait_s):
+    """Windows: the web view (WebView2) clears, with the DevTools method Storage.clearDataForOrigin, the keepers and their stored
+    copies (service_workers, cache_storage) of the app's own address alone; every other kind of data, and every other site, is
+    kept."""
+    from System import Action
+    form = getattr(window, "native", None)
+    if form is None:
+        return {"ok": False, "found": [], "why": "the window was not found"}
+    asked, tasks, out = _threading.Event(), [], {"ok": False, "found": [], "why": ""}
+
+    def run():
+        try:
+            core = form.browser.webview.CoreWebView2
+            for o in keeper_origins():
+                tasks.append((o, core.CallDevToolsProtocolMethodAsync(
+                    "Storage.clearDataForOrigin", _json.dumps({"origin": o, "storageTypes": "service_workers,cache_storage"}))))
+        except Exception as e:
+            out["why"] = type(e).__name__
+        asked.set()
+    form.BeginInvoke(Action(run))
+    if not asked.wait(wait_s):
+        out["why"] = "no answer within %d s" % wait_s
+        return out
+    end, bad = time.monotonic() + wait_s, []
+    for o, t in tasks:
+        while not t.IsCompleted and time.monotonic() < end:
+            time.sleep(0.05)
+        if not t.IsCompleted:
+            bad.append(o + ": no answer")
+        elif t.IsFaulted or t.IsCanceled:
+            bad.append(o + ": refused")
+    if tasks and not bad:
+        out["ok"] = True
+    elif bad:
+        out["why"] = ", ".join(bad)
+    return out
+
+
+def open_after_clearing(window, home, wait_s=10):
+    """build 187: once the window's blank first page has loaded, any keeper at the app's own address is cleared, then the app's
+    page is opened. The log says which; when the keepers could not be cleared, the page opens all the same, and the log says so.
+    Meanwhile build 186's page watcher waits (watch_the_page): the blank page is the app's own."""
+    _KEEPER["waiting"] = True
+
+    def first():
+        if _KEEPER["started"]:
+            return
+        _KEEPER["started"] = True
+        _threading.Thread(target=go, daemon=True).start()
+
+    def go():
+        t0 = time.monotonic()
+        try:
+            if keeper_uncleared_for_test():
+                out = {"ok": False, "found": [], "why": "left, for the build's test"}
+            elif sys.platform == "darwin":
+                out = _clear_keepers_mac(wait_s)
+            elif sys.platform.startswith("win"):
+                out = _clear_keepers_windows(window, wait_s)
+            else:
+                out = {"ok": True, "found": [], "why": "", "none": True}
+        except Exception as e:
+            out = {"ok": False, "found": [], "why": type(e).__name__}
+        ms = int((time.monotonic() - t0) * 1000)
+        if out.get("none"):
+            said = "keeper: this web view keeps none; the app's page opens"
+        elif out["ok"] and sys.platform == "darwin":
+            said = "keeper: cleared at the app's address (%s) in %d ms; the library is kept" % (
+                ("found at " + ", ".join(out["found"])) if out["found"] else "none was there", ms)
+        elif out["ok"]:
+            said = "keeper: cleared at the app's address in %d ms (keepers and their stored copies); the library is kept" % ms
+        else:
+            said = "keeper: NOT cleared at the app's address (%s); the app's page opens all the same" % out["why"]
+        _KEEPER["said"] = said
+        _KEEPER["waiting"] = False
+        log_problem(said)
+        try:
+            window.load_url(home)
+        except Exception:
+            log_problem("keeper: the app's page could not be opened", sys.exc_info())
+    window.events.loaded += first
+
+
+def keeper_uncleared_for_test():
+    """The build's test on GitHub's machines opens the app once without the clearing, to show what it removes (never on your
+    computers)."""
+    return os.environ.get("CLAVIS_TEST_KEEPER_UNCLEARED") == "1" and bool(os.environ.get("CLAVIS_TEST_KEEPER"))
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# build 187's own test, on GitHub's machines only (the variables below are never set on your computers).
+# ---------------------------------------------------------------------------------------------------------------
+_PLANT_PAGE = (b"<!doctype html><html><head><meta charset=\"utf-8\"><title>planting</title></head><body><script>"
+               b"try{localStorage.setItem('cv_test_keeper','kept');}catch(e){}"
+               b"function mark(){return new Promise(function(ok){try{var r=indexedDB.open('cv_test_keeper',1);"
+               b"r.onupgradeneeded=function(){r.result.createObjectStore('m');};"
+               b"r.onsuccess=function(){var t=r.result.transaction('m','readwrite');t.objectStore('m').put('kept','k');"
+               b"t.oncomplete=function(){ok(true);};t.onerror=function(){ok(false);};};r.onerror=function(){ok(false);};}catch(e){ok(false);}});}"
+               b"mark().then(function(){if(!('serviceWorker' in navigator)){document.title='no keepers here';return;}"
+               b"return navigator.serviceWorker.register('/cv-planted-keeper.js',{scope:'/'})"
+               b".then(function(){return navigator.serviceWorker.ready;}).then(function(){document.title='planted';});})"
+               b".catch(function(e){document.title='refused: '+((e&&e.name)||e);});"
+               b"</script></body></html>")
+_PLANT_KEEPER = (b"self.addEventListener('install',function(){self.skipWaiting();});"
+                 b"self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim());});"
+                 b"self.addEventListener('fetch',function(e){if(e.request.mode==='navigate')e.respondWith(new Response("
+                 b"'<!doctype html><meta charset=\"utf-8\"><title>PLANTED</title><p>Not the app.</p>',"
+                 b"{headers:{'Content-Type':'text/html'}}));});")
+
+
+def plant_keeper_for_test(folder):
+    """build 187's test: it plays a program that held the app's address before build 186. At the app's own address it serves a
+    page that leaves a keeper there, and marks in the page's stored data and database standing for the library; it shows that page
+    in a window of this app (in the app's own web view store) and ends. The app's next opening must clear the keeper and keep the
+    marks. Writes keeper-plant.txt in the folder given."""
+    import http.server
+    import webview
+    path = os.path.join(folder, "keeper-plant.txt")
+    lines = []
+
+    def say(text):
+        lines.append(text)
+        try:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("\n".join(lines) + "\n")
+        except Exception:
+            pass
+
+    class Plant(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            p = self.path.split("?", 1)[0]
+            if p in ("/", APP_PATH, "/planting.html"):
+                body, kind = _PLANT_PAGE, "text/html; charset=utf-8"
+            elif p == "/cv-planted-keeper.js":
+                body, kind = _PLANT_KEEPER, "text/javascript; charset=utf-8"
+            else:
+                self.send_error(404)
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", kind)
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *a):
+            pass
+    try:
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", APP_PORT), Plant)
+    except OSError as e:
+        say("KEEPER-PLANT: FAIL the app's address could not be taken (%s)" % e)
+        return
+    _threading.Thread(target=srv.serve_forever, daemon=True).start()
+    w = webview.create_window(WINDOW_TITLE, "http://127.0.0.1:%d/planting.html" % APP_PORT, width=900, height=640)
+
+    def js(code):
+        try:
+            return w.evaluate_js(code)
+        except Exception as e:
+            return "error: %s" % e
+
+    def drive():
+        t0, title = time.time(), ""
+        while time.time() - t0 < 45:
+            title = str(js("document.title") or "")
+            if title in ("planted", "no keepers here") or title.startswith("refused"):
+                break
+            time.sleep(0.5)
+        say("the planting page: %s; its stored mark: %s" % (title or "(nothing)", js("localStorage.getItem('cv_test_keeper')")))
+        if title == "planted":
+            w.load_url(APP_URL)
+            t1, answer = time.time(), ""
+            while time.time() - t1 < 30:
+                answer = str(js("document.title") or "")
+                if answer == "PLANTED":
+                    break
+                time.sleep(0.5)
+            if answer == "PLANTED":
+                say("KEEPER-PLANT: PASS a keeper is left at the app's address, and it answers for the app's page")
+            else:
+                say("KEEPER-PLANT: FAIL the keeper was set up but did not answer for the app's page (%s)" % (answer or "nothing"))
+        elif title == "no keepers here":
+            say("KEEPER-PLANT: NONE this web view keeps no keepers (no service workers)")
+        else:
+            say("KEEPER-PLANT: FAIL %s" % (title or "the planting page did not finish"))
+        try:
+            w.destroy()
+        except Exception:
+            pass
+    store = storage_dir()
+    try:
+        if store:
+            webview.start(drive, private_mode=False, storage_path=store)
+        else:
+            webview.start(drive, private_mode=False)
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
+_KEEPER_PROBE = ("window.__kt=null;(function(){var o={},sw=navigator.serviceWorker;o.offered=!!sw;o.controlled=!!(sw&&sw.controller);"
+                 "var a=sw?sw.getRegistrations().then(function(l){o.regs=l.length;}):Promise.resolve(o.regs=0);"
+                 "var b=new Promise(function(ok){try{var r=indexedDB.open('cv_test_keeper');r.onsuccess=function(){try{"
+                 "var g=r.result.transaction('m','readonly').objectStore('m').get('k');g.onsuccess=function(){o.idb=g.result||null;ok();};"
+                 "g.onerror=function(){o.idb='error';ok();};}catch(e){o.idb='none';ok();}};r.onerror=function(){o.idb='error';ok();};}"
+                 "catch(e){o.idb='error';ok();}});try{o.ls=localStorage.getItem('cv_test_keeper');}catch(e){o.ls='error';}"
+                 "Promise.all([a,b]).then(function(){window.__kt=o;},function(e){o.err=String(e);window.__kt=o;});})();true")
+
+
+def keeper_test(window, folder, mine):
+    """build 187's test, after plant_keeper_for_test: the window must show the app's own page (build `mine`), no keeper may answer
+    for it or be kept at its address, and the marks standing for the library must be kept. Opened with
+    CLAVIS_TEST_KEEPER_UNCLEARED=1, it shows instead what the planted keeper did before build 187. Ends the app."""
+    uncleared = keeper_uncleared_for_test()
+    path = os.path.join(folder, "keeper-uncleared.txt" if uncleared else "keeper-check.txt")
+    lines, passed = [], [0, 0]
+
+    def say(text):
+        lines.append(text)
+        try:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("\n".join(lines) + "\n")
+        except Exception:
+            pass
+
+    def ok(cond, what):
+        passed[0 if cond else 1] += 1
+        say(("PASS " if cond else "FAIL ") + what)
+
+    def js(code):
+        try:
+            return window.evaluate_js(code)
+        except Exception as e:
+            return "error: %s" % e
+    try:
+        t0, seen = time.time(), ""
+        while time.time() - t0 < 60:
+            seen = str(js("document.title==='PLANTED'?'planted':((typeof LV==='object'&&window.__cvReady===true)?'app':'')") or "")
+            if seen in ("planted", "app"):
+                break
+            time.sleep(0.5)
+        say("NOTE " + (_KEEPER["said"] or "keeper: nothing was said"))
+        js(_KEEPER_PROBE)
+        t1, k = time.time(), None
+        while time.time() - t1 < 15:
+            k = js("window.__kt")
+            if isinstance(k, dict):
+                break
+            time.sleep(0.3)
+        k = k if isinstance(k, dict) else {}
+        say("NOTE the window shows: %s; keepers offered: %s; one answers for the page: %s; kept at its address: %s; marks: %s, %s" % (
+            seen or "nothing yet", k.get("offered"), k.get("controlled"), k.get("regs"), k.get("ls"), k.get("idb")))
+        if uncleared:
+            if seen == "planted":
+                say("KEEPER-UNCLEARED: HOLE SEEN without the clearing, the planted keeper answered for the app's page at its own address")
+            else:
+                say("KEEPER-UNCLEARED: NO HOLE the window showed %s" % (seen or "nothing"))
+        else:
+            ok(seen == "app", "the window shows the app's own page, not the planted one (%s)" % (seen or "nothing"))
+            ok(str(js("LV.BUILD")) == str(mine), "of this copy's own build (%s, the page says %s)" % (mine, js("LV.BUILD")))
+            ok(k.get("controlled") is False and k.get("regs") == 0, "no keeper answers for it, and none is kept at its address")
+            ok(k.get("ls") == "kept" and k.get("idb") == "kept", "the marks standing for the library are kept (stored data, database)")
+            ok(_KEEPER["said"].startswith("keeper: cleared") or _KEEPER["said"].startswith("keeper: this web view keeps none"),
+               "the log says what was done: " + (_KEEPER["said"] or "nothing"))
+            say("KEEPER-TEST: %s %d passed, %d failed" % ("PASS" if passed[1] == 0 else "FAIL", passed[0], passed[1]))
+    except Exception:
+        say("KEEPER-TEST: FAIL the test itself stopped")
+        log_problem("keeper test", sys.exc_info())
+    time.sleep(1)
+    try:
+        window.destroy()
+    except Exception:
+        pass
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -5607,6 +5948,10 @@ def unfixed_for_test():
 
 
 def main():
+    plant = os.environ.get("CLAVIS_TEST_KEEPER_PLANT") or ""
+    if plant and os.path.isdir(plant):   # build 187's own test, on GitHub's machines only: it plants a keeper, and ends
+        plant_keeper_for_test(plant)
+        return
     app_html = find_app_html()
     if app_html and (not testing() or stale_test()):
         try:
@@ -5668,11 +6013,13 @@ def main():
     try:
         width, height = last_window_size()  # build 109: the size it was last closed at
         log_problem("start: window opened at %dx%d" % (width, height))
-        # build 186: the window opens the app's own page at the address the app itself holds (own_the_address)
-        window = webview.create_window(WINDOW_TITLE, APP_URL, js_api=api, width=width, height=height,
+        # build 186: the window opens the app's own page at the address the app itself holds (own_the_address). Build 187: it
+        # first shows a blank page of its own, while any keeper left at that address is cleared (open_after_clearing)
+        window = webview.create_window(WINDOW_TITLE, html=BLANK_PAGE, js_api=api, width=width, height=height,
                                        min_size=(MIN_WIDTH, MIN_HEIGHT), background_color=BACKGROUND, text_select=True)
         api._window = window
         watch_the_page(window, APP_URL)   # build 186
+        open_after_clearing(window, APP_URL)   # build 187
         remember_window_size(window)
         check_own_page_later(own_build(app_html))   # build 137
     except BaseException:
@@ -5699,6 +6046,9 @@ def main():
     tabs_folder = os.environ.get("CLAVIS_TEST_TABS") or ""
     if tabs_folder and os.path.isdir(tabs_folder):  # build 147: GitHub's own check of the tabs
         _threading.Thread(target=tabs_test, args=(window, api, tabs_folder), daemon=True).start()
+    keeper_folder = os.environ.get("CLAVIS_TEST_KEEPER") or ""
+    if keeper_folder and os.path.isdir(keeper_folder):  # build 187: GitHub's own check of the keeper's clearing
+        _threading.Thread(target=keeper_test, args=(window, keeper_folder, own_build(app_html)), daemon=True).start()
     guard_the_bridge()   # build 186: before the web view's own part is loaded (webview.start), and in it if it already is
     store = storage_dir()
     try:

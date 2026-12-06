@@ -63,6 +63,16 @@ LV.time=function(d){d=d instanceof Date?d:new Date(d);if(isNaN(d))return "";try{
 var $=LV.$=function(id){return document.getElementById(id);};
 LV.qs=function(sel,root){return (root||document).querySelector(sel);};
 LV.qsa=function(sel,root){return [].slice.call((root||document).querySelectorAll(sel));};
+/* build 187: an address the page draws (a link, a picture, a frame, a form's) is the web's (http, https), the page's own (#, ?, a path),
+   a mail or telephone link, a picture held in the page (data:image, for a picture only) or the page's own blob; never one that runs a
+   script (javascript:, vbscript:, a data: page, file:). Whatever a source, a file brought in or a backup holds, h() draws no other.
+   The browser reads an address with its tabs and line breaks taken out and the spaces before it ignored: so is it read here */
+var REF={href:1,src:1,action:1,formaction:1};
+LV.okRef=function(v,k){var s=String(v==null?"":v).replace(/[\t\n\r]/g,"").replace(/^[\u0000-\u0020]+/,"").toLowerCase(),m=/^([a-z][a-z0-9+.\-]*):/.exec(s);
+  if(!m)return true;var sc=m[1];
+  if(sc==="http"||sc==="https"||sc==="mailto"||sc==="tel"||sc==="blob")return true;
+  if(sc==="data")return k==="src"&&/^data:image\/(png|jpeg|gif|webp|bmp|avif|x-icon|vnd\.microsoft\.icon|svg\+xml)[;,]/.test(s);
+  return s==="about:blank";};
 /* h("div.card#id",{attrs},[children]): text is always text; html only where asked for with {html:...} after sanitising */
 LV.h=function(tag,attrs,kids){var m=/^([a-z0-9]+)((?:[.#][\w-]+)*)$/i.exec(tag)||[0,tag,""],n=document.createElement(m[1]);
   (m[2].match(/[.#][\w-]+/g)||[]).forEach(function(p){if(p[0]===".")n.classList.add(p.slice(1));else n.id=p.slice(1);});
@@ -71,6 +81,7 @@ LV.h=function(tag,attrs,kids){var m=/^([a-z0-9]+)((?:[.#][\w-]+)*)$/i.exec(tag)|
     else if(k==="on"){for(var e in v)n.addEventListener(e,v[e]);}
     else if(k==="style"&&typeof v==="object"){for(var s in v)n.style.setProperty(s,v[s]);}
     else if(k==="data"){for(var d in v)n.setAttribute("data-"+d,v[d]);}
+    else if(REF[k]&&!LV.okRef(v,k))continue;   /* build 187: never an address that runs a script (LV.okRef) */
     else n.setAttribute(k,v===true?"":v);}
   (Array.isArray(kids)?kids:kids==null?[]:[kids]).forEach(function(c){if(c==null||c===false)return;n.appendChild(typeof c==="string"||typeof c==="number"?document.createTextNode(String(c)):c);});
   return n;};

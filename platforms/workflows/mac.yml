@@ -255,6 +255,40 @@ jobs:
           grep -q "TABS-TEST: PASS" "$T/tabs-result.txt" 2>/dev/null || { echo "THE TABS DID NOT PASS"; tail -n 60 "$T/run.txt"; exit 1; }
           rm -f "$LOG" "$HOME/@@FILE@@_crash.log"
 
+      - name: A keeper left at the app's address is cleared before the page opens
+        # Build 187. A keeper (a service worker) answers for its address's pages before their server is asked, and the web view keeps
+        # it between openings. 1. A stand-in for a program that held the app's address before build 186 leaves one there, in the
+        # app's own web view store (@@NAME_UPPER@@_TEST_KEEPER_PLANT), with marks standing for the library. 2. The app opened without
+        # the clearing (as before build 187) shows the planted page at its own address. 3. The app opened as it is: the keeper is
+        # cleared before the page opens, the page is the app's own, nothing answers for it, and the marks are kept.
+        run: |
+          cd "$PROJ"
+          APP="dist/@@NAME@@.app/Contents/MacOS/@@NAME@@"
+          LOG="dist/@@NAME@@.app/Contents/MacOS/@@FILE@@_crash.log"
+          K="$RUNNER_TEMP/keeper"; rm -rf "$K"; mkdir -p "$K"
+          runit() { local T=0; "$@" & local PID=$!; while [ $T -lt 120 ] && kill -0 $PID 2>/dev/null; do sleep 1; T=$((T+1)); done; if kill -0 $PID 2>/dev/null; then kill -9 $PID; echo "(it did not end; ended after $T seconds)"; fi; }
+          rm -f "$LOG" "$HOME/@@FILE@@_crash.log"
+          @@NAME_UPPER@@_TEST_KEEPER_PLANT="$K" runit "$APP" > "$K/plant-run.txt" 2>&1
+          cat "$K/keeper-plant.txt" 2>/dev/null || { echo "(the planting wrote nothing)"; cat "$K/plant-run.txt" "$LOG" 2>/dev/null; exit 1; }
+          if grep -q "KEEPER-PLANT: FAIL" "$K/keeper-plant.txt"; then cat "$LOG" 2>/dev/null; exit 1; fi
+          PLANTED=0; grep -q "KEEPER-PLANT: PASS" "$K/keeper-plant.txt" && PLANTED=1
+          if [ $PLANTED = 1 ]; then
+            rm -f "$LOG" "$HOME/@@FILE@@_crash.log"
+            @@NAME_UPPER@@_TEST_KEEPER="$K" @@NAME_UPPER@@_TEST_KEEPER_UNCLEARED=1 runit "$APP" > "$K/uncleared-run.txt" 2>&1
+            cat "$K/keeper-uncleared.txt" 2>/dev/null || echo "(nothing written)"
+            grep -q "KEEPER-UNCLEARED: HOLE SEEN" "$K/keeper-uncleared.txt" || { echo "WITHOUT THE CLEARING THE PLANTED KEEPER DID NOT SHOW: THE TEST PROVES NOTHING"; cat "$LOG" 2>/dev/null; exit 1; }
+          else
+            echo "this Mac's web view keeps no keepers: the clearing is checked all the same"
+          fi
+          rm -f "$LOG" "$HOME/@@FILE@@_crash.log"
+          @@NAME_UPPER@@_TEST_KEEPER="$K" runit "$APP" > "$K/cleared-run.txt" 2>&1
+          cat "$K/keeper-check.txt" 2>/dev/null || echo "(nothing written)"
+          cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null | grep -E "keeper:|bridge: in place" || true
+          grep -q "KEEPER-TEST: PASS" "$K/keeper-check.txt" || { echo "THE KEEPER WAS NOT CLEARED, OR THE LIBRARY WAS NOT KEPT"; cat "$LOG" 2>/dev/null; exit 1; }
+          if grep -q "Traceback" "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null; then cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null; echo "a fault was recorded"; exit 1; fi
+          echo "build 187: a keeper left at the app's address is cleared before the page opens, and the library is kept"
+          rm -f "$LOG"
+
       - name: Keep the screenshots with this run
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24
