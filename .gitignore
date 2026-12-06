@@ -2,3 +2,8 @@ out/
 __pycache__/
 node_modules/
 art/seal/_png/
+# the test runs' own pictures and outputs stay on the computer that made them, never in this public repository
+/*.png
+/out_*/
+/status-backup*.clavis
+tests/out-lang/
