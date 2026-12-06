@@ -31,7 +31,7 @@ WHAT I WANT
   (design, graphics, AuDHD accessibility), working offline with online access for searches, with its own Scholarly
   mode, at the same level of quality as my other apps: sleek, refined, elegant, never bulky.
 - Fully translated to French and Haitian Creole, done the way Carpe Diem's French was done and verified so nothing is
-  left untranslated or wrong (my parents are native French speakers).
+  left untranslated or wrong (native French speakers will use it).
 - The family's animated, popped-out, 3D layered depth look. No green. The seal must be one harmonious design.
 - A REAL app on every device (Mac, Windows, Fire tablet, iPhone/iPad): the Python wrap (pywebview) on computers, its
   icon on my devices, installed and uninstalled as an app.
@@ -72,8 +72,8 @@ STATE
   Kreyòl the encyclopaedia (Auto) opens in French, which holds far more; Kreyòl is a choice under Search. One glossary:
   Kenbe (Keep), Pita (Later), Li isit la (Read here), Akademik (Scholarly), Chak jou (Everyday), san koneksyon
   (offline), evalyasyon pa lòt espesyalis (peer review), Bwat la (the Inbox), Limyè (Dress), Labrin (Dusk).
-  tools/i18n.py lists every line (677) and writes i18n/review.html, every line in the three languages for my parents to
-  check, with a column for corrections. tests/t_lang.js walks every room in French and Kreyòl and fails on any English
+  tools/i18n.py lists every line (677) and writes i18n/review.html, every line in the three languages for native
+  speakers to check, with a column for corrections. tests/t_lang.js walks every room in French and Kreyòl and fails on any English
   left behind (all passed); the smoke test is 80/80 (its "with no connection" step timed out once in five runs: a wait
   in the test to harden, not a fault seen in the app).
 - Stage 4c shipped (build 104), at my request ("full and absolute parity" with Carpe Diem and the family):
@@ -370,8 +370,8 @@ STATE
     its id and its imported record, kept in step. The DOI look-up and the import card ask Clavis first: with no connection, or Display set
     to stay offline, nothing is looked up and Fontes says so.
   Tests: t_fontes 17/17 (new), t_smoke 183/183, t_studio 39/39, t_desk 23/23, t_lock 42/42, t_lang all passed, t_auto 13/13.
-- Build 133 (27 November), my words of 26 November: "I want full parity with Google and Google Scholar and beyond" (for my Oxford
-  DPhil). GOOGLE SCHOLAR'S PARITY, PART ONE (what Clavis already had: year ranges, five orders, kind of work, free to read, peer-reviewed,
+- Build 133 (27 November), my words of 26 November: "I want full parity with Google and Google Scholar and beyond".
+  GOOGLE SCHOLAR'S PARITY, PART ONE (what Clavis already had: year ranges, five orders, kind of work, free to read, peer-reviewed,
   retractions left out, records joined across six sources, authors, and on a paper's page every version, Cited by, What it cites, Related):
   - Scholar's operators: author:Shannon or author:"Claude Shannon", intitle:word or intitle:"a phrase", allintitle: (every word in the
     title) and source:Nature (the journal), beside "exact words", -leave-out and site:. Read once (src/scholar.js, S.ops; src/search.js);
@@ -833,7 +833,7 @@ STATE
   clavis) before I rely on the tablet app, when I say so (the tablet app must then be uninstalled once, its library exported first,
   because Android refuses an update signed with another key).
   The four old Lucerna releases on Offline-project-forest can be deleted if I say so.
-- Next: my parents' corrections (above); then Stage 5 (devices, polish, a link from the website's hall).
+- Next: the native speakers' corrections (above); then Stage 5 (devices, polish, a link from the website's hall).
 
 HOW IT IS BUILT AND TESTED (in the clavis folder)
 - python3 -I tools/seal_art.py   -> art/seal (the four layers, the 1024 icon seal, the 128 mark)
