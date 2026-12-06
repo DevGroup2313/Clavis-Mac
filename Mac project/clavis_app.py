@@ -744,7 +744,7 @@ def web_get(url, headers=None):
     url = str(url or "")
     if len(url) > 4096 or not web_allowed(url):
         return {"status": 0, "error": "not allowed"}
-    h = {"Accept": "application/json", "User-Agent": "Clavis/187 (The Offline Project)"}
+    h = {"Accept": "application/json", "User-Agent": "Clavis/188 (The Offline Project)"}
     for k, v in (headers or {}).items():
         if k in ("X-Subscription-Token", "Accept-Language", "Accept") and isinstance(v, str) and len(v) < 400 and "\n" not in v and "\r" not in v:
             h[k] = v
@@ -4536,7 +4536,7 @@ class Api:
         return write_clipboard(text)
 
     def app_info(self):
-        return {"app": "Clavis", "build": "187", "shell": "desktop", "platform": sys.platform}
+        return {"app": "Clavis", "build": "188", "shell": "desktop", "platform": sys.platform}
 
     def web_get(self, url, headers=None):
         """build 146: Brave Search and her SearXNG, asked for the page (web_get, above); nothing else."""

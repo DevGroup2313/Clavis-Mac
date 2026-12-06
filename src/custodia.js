@@ -7,10 +7,10 @@
    phrase locked that backup for good. The keys of her own for the search (Brave Search, OpenAlex, Marginalia, her SearXNG) can be had again
    from their makers.
    Custodia (Latin: safekeeping), a page of its own among the Menu's rooms, between Vesta and Settings:
-   - its head: a combination dial in champagne gold, Clavis's astrolabe at its heart; on its ring a bead for each key, Wisteria when the key
-     has a way back, garnet when it has none yet, graphite when there is nothing to keep yet. A bead pressed turns under the pointer and its
-     key opens; the ring turns under the hand and settles on the nearest tick. Nothing moves by itself; Motion: Still and the device's
-     reduced motion keep the dial still;
+   - its head (build 188, her choice of four drawn for her on 6 December): Pergula, the golden wisteria (src/pergula.js). A gilded arbour
+     hung with wisteria; each key hangs under its own raceme, in full flower when it has a way back, in bud when it has none yet, bare and in
+     pewter when there is nothing to keep yet. A key pressed there (or reached with the arrow keys) turns once on its thread and opens. It
+     took the place of build 183's dial, of which her words were: "you are just copying Ingenium's design and just adding Clavis' logo in it";
    - Your keys: a tag for each key, its ways back as lamps;
    - each key opened: its ways back, with keys to the places that keep them (the Status panel's Protection and Backups, the Settings page's
      Search), and what is new: a sealed copy of each sealed backup's phrase, kept inside the sign-in as the backup is made (on by default; the
@@ -87,12 +87,12 @@ function stateLine(x){return x.st==="idle"?x.line:x.st==="ok"?T("Has a way back"
 function okAttr(x){return x.st==="ok"?"1":x.st==="no"?"0":"-";}
 
 /* ---------- the page ---------- */
-var CUR=null,REVEAL=null,ARMED=null,DL={rot:0};
+var CUR=null,REVEAL=null,ARMED=null,PG=null;
 UI.custodia=function(m,p){p=p||{};var keys=model();
-  CUR=keys.some(function(x){return x.k===p.key;})?p.key:(CUR&&keys.some(function(x){return x.k===CUR;})?CUR:null);REVEAL=null;ARMED=null;DL.rot=0;
+  CUR=keys.some(function(x){return x.k===p.key;})?p.key:(CUR&&keys.some(function(x){return x.k===CUR;})?CUR:null);REVEAL=null;ARMED=null;PG=null;
   var v=h("div.view.cu-view",{id:"custodia"});m.appendChild(v);D.title="Custodia · Clavis";
   v.appendChild(head(keys));v.appendChild(h("section.cu-board",{id:"cu-board","aria-labelledby":"cu-board-h"}));v.appendChild(h("section.cu-open",{id:"cu-open","aria-live":"polite"}));
-  paint();if(CUR)turnTo(CUR,true);};
+  paint();};
 function chips(keys){var ok=keys.filter(function(x){return x.st==="ok";}).length,no=keys.filter(function(x){return x.st==="no";}).length;
   return [h("span.cu-chip",{text:P(keys.length,"key","keys","clé","clés","kle")}),h("span.cu-chip.good",{text:P(ok,"with a way back","with a way back","avec un chemin de retour","avec un chemin de retour","ak yon chemen pou tounen")}),
     no?h("span.cu-chip.warn",{text:P(no,"without one yet","without one yet","sans chemin encore","sans chemin encore","poko genyen")}):null];}
@@ -104,43 +104,17 @@ function head(keys){var words=h("div.cu-words",null,[h("div.eyebrow",{text:T("Cu
     h("div.cu-chips",{id:"cu-chips"},chips(keys)),
     h("div.cu-keys",null,[key(T("My recovery sheet","Ma feuille de secours","Fèy rekiperasyon mwen"),function(){sheet();},"cu-main","cu-sheet","print"),
       key(st().guest?T("Protect Clavis","Protéger Clavis","Pwoteje Clavis"):T("Open the sign-in","Ouvrir la connexion","Louvri koneksyon an"),protect,"","cu-signin","signin")])]);
-  return h("section.cu-head",{id:"cu-head","aria-labelledby":"cu-title"},[words,dial(keys)]);}
+  return h("section.cu-head",{id:"cu-head","aria-labelledby":"cu-title"},[words,arbour(keys)]);}
 
-/* the dial: a ring of ticks and numbers that turns, a bead for each key on it, the pointer above, Clavis's astrolabe at the heart */
-function dial(keys){var box=h("div.cu-dialbox",{id:"cu-dial",role:"group","aria-label":T("The dial: a bead for each key","Le cadran : une perle par clé","Kadran an: yon grenn pou chak kle")});
-  var ticks="";for(var i=0;i<100;i++){var long=i%10===0,mid=i%5===0&&!long,r1=long?80:mid?83:85;ticks+='<line x1="100" y1="'+(100-r1)+'" x2="100" y2="11" transform="rotate('+(i*3.6)+' 100 100)" class="'+(long?"tl":mid?"tm":"ts")+'"/>';}
-  for(var n=0;n<10;n++)ticks+='<text x="100" y="31" transform="rotate('+(n*36)+' 100 100)" class="tn">'+(n*10)+'</text>';
-  var turn=h("div.cu-turn",{id:"cu-turn"},[h("span.cu-ticks",{"aria-hidden":"true",html:'<svg viewBox="0 0 200 200" focusable="false"><circle cx="100" cy="100" r="92" class="rim"/><circle cx="100" cy="100" r="64" class="in"/>'+ticks+'</svg>'})]);
-  keys.forEach(function(x,i){var a=i*(360/keys.length);turn.appendChild(h("button.cu-bead",{type:"button",id:"cu-bead-"+x.k,"data-k":x.k,"data-ok":okAttr(x),style:{"--a":a+"deg"},
-    "aria-label":x.name+": "+stateLine(x),"data-tip":x.name,on:{click:function(e){e.stopPropagation();open(x.k);}}}));});
-  var sl=UI.seal?UI.seal("seal-big"):null;if(sl)sl.classList.add("cu-seal");
-  var face=h("div.cu-face",null,[sl]);
-  var lab=h("div.cu-lab",{id:"cu-lab","aria-live":"polite"});
-  box.appendChild(h("span.cu-bezel",{"aria-hidden":"true"}));box.appendChild(turn);box.appendChild(face);box.appendChild(h("span.cu-pointer",{"aria-hidden":"true"}));
-  wire(box,turn);var wrap=h("div.cu-dialwrap",null,[box,lab]);setLab(null,lab);return wrap;}
-function setLab(x,l){l=l||$("cu-lab");if(!l)return;LV.clear(l);
-  if(!x){l.appendChild(h("b",{text:T("Press a bead","Touchez une perle","Peze yon grenn")}));l.appendChild(h("small",{text:T("or turn the ring","ou tournez l’anneau","oswa vire bag la")}));return;}
-  l.appendChild(h("b",{text:x.name}));l.appendChild(h("small",{"data-ok":okAttr(x),text:stateLine(x)}));}
-function show(t){t.style.transform="rotate("+DL.rot.toFixed(2)+"deg)";}
-function turnTo(k,now){var keys=model(),x=keys.filter(function(y){return y.k===k;})[0],t=$("cu-turn");if(!x||!t)return;var target=-(keys.indexOf(x)*(360/keys.length));
-  DL.rot+=((target-DL.rot)%360+540)%360-180;t.style.transition=now||still()?"none":"transform calc(.7s * var(--dur, 1)) cubic-bezier(.3,1.25,.5,1)";show(t);setLab(x);}
-function wire(box,turn){var drag=null;
-  function ang(e){var r=box.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI;}
-  /* the key whose bead stands under the pointer (within 14 degrees), read from the keys as they were when the hand took the ring */
-  function near(ks){ks=ks||model();var best=null,bd=99;ks.forEach(function(x,i){var at=((i*(360/ks.length)+DL.rot)%360+360)%360,dd=Math.min(at,360-at);if(dd<bd){bd=dd;best=x;}});return bd<=14?best:null;}
-  turn.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest(".cu-bead"))return;drag={a:ang(e),v:0,t:performance.now(),moved:false,ks:model()};turn.style.transition="none";try{turn.setPointerCapture(e.pointerId);}catch(x){}turn.classList.add("held");});
-  turn.addEventListener("pointermove",function(e){if(!drag)return;var a=ang(e),d=((a-drag.a)%360+540)%360-180,now=performance.now();if(Math.abs(d)>.5)drag.moved=true;
-    DL.rot+=d;drag.v=d/Math.max(1,now-drag.t)*1000;drag.a=a;drag.t=now;show(turn);setLab(near(drag.ks));});
-  function end(e){if(!drag)return;var v=drag.v,moved=drag.moved,ks=drag.ks;drag=null;turn.classList.remove("held");try{turn.releasePointerCapture(e.pointerId);}catch(x){}
-    /* the ring settles on the nearest tick; the key whose bead then stands under the pointer opens, as a bead pressed would */
-    function snap(){DL.rot=Math.round(DL.rot/3.6)*3.6;turn.style.transition=still()?"none":"transform .2s cubic-bezier(.3,1.4,.5,1)";show(turn);var x=near(ks);setLab(x);
-      if(moved&&x&&x.k!==CUR){CUR=x.k;REVEAL=null;ARMED=null;paint();setLab(x);}}
-    if(!moved||still()||Math.abs(v)<40){snap();return;}
-    var last=performance.now();(function glide(now){var dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;v*=Math.pow(.05,dt);DL.rot+=v*dt;show(turn);if(Math.abs(v)>12)requestAnimationFrame(glide);else snap();})(last);}
-  turn.addEventListener("pointerup",end);turn.addEventListener("pointercancel",end);
-  box.addEventListener("keydown",function(e){var ks=model(),i=ks.map(function(x){return x.k;}).indexOf(CUR),n=-1;
-    if(e.key==="ArrowRight"||e.key==="ArrowDown")n=(i+1)%ks.length;else if(e.key==="ArrowLeft"||e.key==="ArrowUp")n=i<0?ks.length-1:(i+ks.length-1)%ks.length;
-    if(n<0)return;e.preventDefault();open(ks[n].k);var b=$("cu-bead-"+ks[n].k);if(b)b.focus();});}
+/* the head's arbour (src/pergula.js): a key hung for each key, in its state; a key pressed there opens it, as its tag does */
+function view(keys){return keys.map(function(x){return {k:x.k,name:x.name,line:stateLine(x),st:x.st};});}
+function arbour(keys){if(!LV.pergula)return h("div.cu-pg",{id:"cu-pgwrap"});PG=LV.pergula(view(keys),CUR,open);return PG.el;}
+/* drawn again when a key's state or the language has changed (the key that had the focus keeps it); otherwise only the chosen key is set */
+function arbourPaint(keys){var old=$("cu-pgwrap");if(!old||!LV.pergula)return;var ks=view(keys);
+  if(PG&&PG.el===old&&PG.sig===LV.pergula.sig(ks)){PG.set(CUR,true);return;}
+  var a=D.activeElement,fk=a&&old.contains(a)?a.getAttribute("data-k"):null;
+  PG=LV.pergula(ks,CUR,open);old.parentNode.replaceChild(PG.el,old);
+  if(fk){var nb=$("cu-pk-"+fk);if(nb)try{nb.focus({preventScroll:true});}catch(e){}}}
 
 /* Your keys: a tag for each, its ways back as lamps */
 function board(keys){var b=$("cu-board");if(!b)return;LV.clear(b);
@@ -149,16 +123,15 @@ function board(keys){var b=$("cu-board");if(!b)return;LV.clear(b);
     g.appendChild(h("div",{role:"listitem"},[h("button.cu-tag",{type:"button",id:"cu-tag-"+x.k,"data-k":x.k,"data-ok":okAttr(x),"aria-pressed":CUR===x.k?"true":"false",on:{click:function(){open(x.k);}}},[
       h("span.cu-ti",{"aria-hidden":"true",html:svg(x.k,18)}),h("span.cu-tt",null,[h("b",{text:x.name}),h("small",{text:x.opens})]),h("span.cu-ts",null,[lamps,h("small",{text:stateLine(x)})])])]));});
   b.appendChild(g);}
-function open(k){CUR=k;REVEAL=null;ARMED=null;paint();turnTo(k);var o=$("cu-open");
+function open(k){CUR=k;REVEAL=null;ARMED=null;paint();if(PG)PG.set(k);var o=$("cu-open");
   if(o&&o.getBoundingClientRect().top>innerHeight-120)try{o.scrollIntoView({block:"start",behavior:still()?"auto":"smooth"});}catch(e){}}
 function paint(){var keys=model();board(keys);
   /* the head's key follows the sign-in: Protect Clavis for a guest, Open the sign-in once it is made */
   var sk=$("cu-signin"),sl=sk&&sk.querySelector("span:last-child");if(sl)sl.textContent=st().guest?T("Protect Clavis","Protéger Clavis","Pwoteje Clavis"):T("Open the sign-in","Ouvrir la connexion","Louvri koneksyon an");
   var ch=$("cu-chips");if(ch){LV.clear(ch);chips(keys).forEach(function(c){if(c)ch.appendChild(c);});}
-  [].forEach.call(D.querySelectorAll(".cu-bead"),function(b){var x=keys.filter(function(y){return y.k===b.getAttribute("data-k");})[0];if(x){b.setAttribute("data-ok",okAttr(x));b.setAttribute("aria-label",x.name+": "+stateLine(x));}
-    b.classList.toggle("on",b.getAttribute("data-k")===CUR);b.setAttribute("aria-pressed",b.getAttribute("data-k")===CUR?"true":"false");});
+  arbourPaint(keys);
   var o=$("cu-open");if(!o)return;LV.clear(o);
-  var x=keys.filter(function(y){return y.k===CUR;})[0];if(!x){o.appendChild(h("p.cu-hint",{text:T("Choose a key, on the dial or among your keys, to see its ways back.","Choisissez une clé, sur le cadran ou parmi vos clés, pour voir ses chemins de retour.","Chwazi yon kle, sou kadran an oswa pami kle ou yo, pou wè chemen pou tounen li yo.")}));return;}
+  var x=keys.filter(function(y){return y.k===CUR;})[0];if(!x){o.appendChild(h("p.cu-hint",{text:T("Choose a key, under the wisteria or among your keys, to see its ways back.","Choisissez une clé, sous la glycine ou parmi vos clés, pour voir ses chemins de retour.","Chwazi yon kle, anba glisin nan oswa pami kle ou yo, pou wè chemen pou tounen li yo.")}));return;}
   o.appendChild(h("header.cu-oh",null,[h("span.cu-oi",{"aria-hidden":"true",html:svg(x.k,20)}),h("div",null,[h("span.cu-pno",{text:T("Its ways back","Ses chemins de retour","Chemen pou tounen li yo")}),h("h3",{id:"cu-open-h",text:x.name}),h("small",{text:x.opens})])]));
   var ul=h("ul.cu-ways",{id:"cu-ways"});(x.k==="signin"?waysSignin:x.k==="backup"?waysBackup:waysOwn)(ul,x);o.appendChild(ul);
   o.appendChild(h("p.cu-foot",null,[h("span",{"aria-hidden":"true",html:svg("shield",15)}),h("span",{text:T("Nothing here leaves this device. What Custodia keeps is sealed with your sign-in’s own key.","Rien ici ne quitte cet appareil. Ce que garde Custodia est scellé avec la clé de votre connexion.","Anyen isit la pa kite aparèy sa a. Sa Custodia kenbe sele ak kle koneksyon ou.")})]));}

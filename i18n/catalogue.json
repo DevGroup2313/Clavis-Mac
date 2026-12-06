@@ -3341,6 +3341,15 @@
 "bare": true
 },
 {
+"en": "Build",
+"fr": "Version",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Vèsyon"
+},
+{
 "en": "Build ",
 "fr": "Version ",
 "where": [
@@ -5206,6 +5215,15 @@
 "kind": "panel"
 },
 {
+"en": "Custodia has a head of its own: Pergula, the golden wisteria, the design you chose of the four. Each key Clavis keeps hangs under its own raceme, in full flower when it has a way back, in bud when it has none yet, and bare when there is nothing to keep. Press a key, or use the arrow keys, and it turns once on its thread and opens its ways back.",
+"fr": "Custodia a une tête bien à elle : Pergula, la glycine dorée, le dessin que vous avez choisi parmi les quatre. Chaque clé que garde Clavis pend sous sa propre grappe, en pleine fleur quand elle a un chemin de retour, en bouton quand elle n’en a pas encore, et nue quand il n’y a rien à garder. Touchez une clé, ou servez-vous des flèches, et elle tourne une fois sur son fil et ouvre ses chemins de retour.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Custodia gen pwòp tèt li kounye a: Pergula, glisin an lò a, desen ou te chwazi pami kat yo. Chak kle Clavis kenbe pann anba pwòp grap pa l, an flè nèt lè li gen yon chemen pou tounen, an boujon lè li poko genyen, epi toutouni lè pa gen anyen pou kenbe. Peze yon kle, oswa sèvi ak flèch yo, epi li vire yon fwa sou fil li e li louvri chemen pou tounen li yo."
+},
+{
 "en": "Custodia has a page of its own, as Ingenium’s has: every key Clavis keeps, and the ways back to each. A combination dial in champagne gold, with Clavis’s astrolabe at its heart, holds a bead for each key, Wisteria when the key has a way back and garnet when it has none yet; press a bead or turn the ring. Your sign-in shows its ten recovery words again, after your password. Each new sealed backup leaves a sealed copy of its phrase inside your sign-in (the last ten), and opening that backup offers the phrase, after your password, so a forgotten phrase no longer locks a backup for good. My recovery sheet holds the ten words, or boxes to write them in, and where each key’s ways back are, to print or save; no password is ever written on it. The Menu holds the page between Vesta and Settings. By Night, the browser’s bar keeps its own dark ground on every page and link it opens, from Home too, so the name Clavis and its keys show clearly.",
 "fr": "Custodia a une page à elle, comme celle d’Ingenium : chaque clé que garde Clavis, et les chemins de retour vers chacune. Un cadran à combinaison en or champagne, l’astrolabe de Clavis en son cœur, porte une perle par clé, couleur glycine quand la clé a un chemin de retour et grenat quand elle n’en a pas encore ; touchez une perle ou tournez l’anneau. Votre connexion montre de nouveau ses dix mots de secours, après votre mot de passe. Chaque nouvelle sauvegarde scellée laisse une copie scellée de sa phrase dans votre connexion (les dix dernières), et ouvrir cette sauvegarde propose la phrase, après votre mot de passe : une phrase oubliée n’enferme plus une sauvegarde pour toujours. Ma feuille de secours tient les dix mots, ou des cases pour les écrire, et où sont les chemins de retour de chaque clé, à imprimer ou enregistrer ; aucun mot de passe n’y est jamais écrit. Le Menu tient la page entre Vesta et Réglages. La nuit, la barre du navigateur garde son propre fond sombre sur chaque page et chaque lien qu’il ouvre, depuis l’Accueil aussi, et le nom Clavis et ses touches se voient clairement.",
 "where": [
@@ -6577,6 +6595,15 @@
 "ht": "Tout fizo orè yo"
 },
 {
+"en": "Every word you can press is underlined, as the links of the Terms of use are. The line keeps the word’s colour and steps down a little under the mouse or the keyboard, as the Author Studio’s Why and Fold now do. It is kept as a rule, so every new word you can press follows it.",
+"fr": "Chaque mot sur lequel on peut appuyer est souligné, comme les liens des Conditions d’utilisation. Le trait garde la couleur du mot et descend un peu sous la souris ou le clavier, comme le font désormais Pourquoi et Replier dans l’Atelier de l’auteur. C’est désormais une règle : chaque nouveau mot à toucher la suit.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Tout mo ou ka peze souliye kounye a, tankou lyen Kondisyon itilizasyon yo. Liy lan kenbe koulè mo a epi li desann yon ti kras anba sourit la oswa klavye a, menm jan Poukisa ak Pliye fè kounye a nan Atelye otè a. Se yon règ kounye a: chak nouvo mo ou ka peze ap swiv li."
+},
+{
 "en": "Everyday",
 "fr": "Au quotidien",
 "where": [
@@ -7231,6 +7258,7 @@
 "en": "Fold",
 "fr": "Replier",
 "where": [
+"ui2.js",
 "studio.js"
 ],
 "kind": "line",
@@ -8604,6 +8632,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "In the reader, a link whose address was refused shows as plain words, and the Original key appears only for a page from the web.",
+"fr": "Dans le lecteur, un lien dont l’adresse a été refusée s’affiche en simples mots, et la touche Original n’apparaît que pour une page du web.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Nan lektè a, yon lyen yo te refize adrès li parèt tankou mo senp, epi kle Orijinal la parèt sèlman pou yon paj ki soti sou entènèt."
 },
 {
 "en": "In the search box",
@@ -13891,6 +13928,15 @@
 "bare": true
 },
 {
+"en": "Read more",
+"fr": "Lire la suite",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Li plis"
+},
+{
 "en": "Read the terms again",
 "fr": "Relire les conditions",
 "where": [
@@ -17059,6 +17105,15 @@
 "ht": "Nimewo a se sa Apropo montre e piblikasyon yo pote; bay li ak nenpòt rapò."
 },
 {
+"en": "The builds of Clavis, the newest first",
+"fr": "Les versions de Clavis, les plus récentes d’abord",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Vèsyon Clavis yo, sa ki pi nouvo yo an premye"
+},
+{
 "en": "The chair and the page are waiting",
 "fr": "Le fauteuil et la page vous attendent",
 "where": [
@@ -17873,6 +17928,15 @@
 ],
 "kind": "line",
 "ht": "Nouvo mo yo"
+},
+{
+"en": "The newest",
+"fr": "La plus récente",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Pi nouvo a"
 },
 {
 "en": "The note could not be copied. Select its words and press Ctrl+C (⌘C on a Mac).",
@@ -20623,6 +20687,15 @@
 ],
 "kind": "line",
 "ht": "Sa ou chanje parèt isit la, chak ak Anile li."
+},
+{
+"en": "What’s new is now a set of cards. Each build has its own card on a fine champagne line, its number on a gold medallion and its points marked with small gilt diamonds. The newest stands open; Read more opens an older one, and Fold closes it again.",
+"fr": "Quoi de neuf se présente désormais en cartes. Chaque version a sa carte sur un fin trait champagne, son numéro sur un médaillon d’or et ses points marqués de petits losanges dorés. La plus récente est ouverte ; Lire la suite en ouvre une plus ancienne, et Replier la referme.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Sa ki nouvo prezante an kat kounye a. Chak vèsyon gen pwòp kat li sou yon ti liy koulè chanpay, nimewo li sou yon meday an lò, epi pwen li yo make ak ti lozanj dore. Pi nouvo a rete louvri; Li plis louvri yon pi ansyen, epi Pliye fèmen l ankò."
 },
 {
 "en": "When",

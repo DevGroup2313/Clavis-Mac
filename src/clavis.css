@@ -455,7 +455,7 @@ html[data-ruler="1"] .reader .ruler{display:block}
 html[data-dress="night"] select option{background:#18181c;color:#efe9dc}
 .paper .authors{font-size:.84rem;color:var(--ink-2);margin:.15rem 0 0}
 .paper .authors button{border:0;background:none;padding:0;color:inherit;cursor:pointer;font-size:inherit;text-decoration:underline;text-decoration-color:var(--hair-2);text-underline-offset:2px}
-.paper .authors button:hover{color:var(--link);text-decoration-color:currentColor}
+/* build 188: under her link rule (src/links188.js) an author's name keeps its colour and its line moves, as every word key's does */
 .paper .venue{font-style:italic}
 .paper .abs{margin:.45rem 0 0;font-family:var(--read);font-size:.92rem;color:var(--ink-2);letter-spacing:var(--ls)}
 .paper .abs.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -3697,9 +3697,7 @@ html[data-dress="night"] .sn-style-card{background:linear-gradient(180deg,#2b213
 html[data-dress="night"] .sn-style-card button{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border-color:rgba(255,255,255,.1)}
 @media (prefers-reduced-motion:reduce){.sn-style-card button{transition:none}}
 
-/* build 167: What's new in About */
-.cv-news-list p{margin:.45rem 0;font-size:.82rem;line-height:1.5;color:var(--ink-2)}
-.cv-news-list b{color:var(--gold-ink);font-weight:600}
+/* build 167: What's new in About (its list's rules went with build 188's cards, at the foot of this file) */
 
 /* build 168: the thoughts that come back, and the card asking how the search goes, moved wherever she likes */
 .cv-draggable{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
@@ -3758,8 +3756,7 @@ html[data-motion="still"] .nh-way:hover .nh-way-medal,html[data-motion="still"] 
 html[data-dress="night"] .cv-ask{box-shadow:0 0 0 1px var(--hair),0 4px 0 -1px rgba(0,0,0,.5),0 26px 52px -20px rgba(0,0,0,.8)}
 html[data-motion="still"] .cv-ask{transition:none;transform:none}
 
-/* build 169: What's new, a sheet of its own (opened from the Menu) */
-.cv-news-sheet .cv-news-list p{margin:0 0 .8rem;line-height:1.55}
+/* build 169: What's new, a sheet of its own (opened from the Menu); its cards since build 188 at the foot of this file */
 
 /* ---------- build 169: Schedae's panel, two of her fixes (1 December 2026) ----------
    Her words: "Please remove the purple outline from the search bar inside of the Schedae panel": the app's focus ring (wisteria, 2 px) no
@@ -4995,8 +4992,8 @@ html[data-motion="still"] #settings-page .sp-room,html[data-motion="still"] #set
 .set-pagekey .key{gap:.15rem}
 
 /* ============ build 183: Custodia, every key Clavis keeps and its ways back (src/custodia.js) ============
-   Ingenium's Custodia (r408) in Clavis's metals: a combination dial in champagne gold with Clavis's astrolabe at its heart, a bead on its ring
-   for each key (Wisteria: a way back; garnet: none yet; graphite: nothing to keep yet); the board of keys as raised tags; each key opened as a
+   Ingenium's Custodia (r408) in Clavis's metals. Its head since build 188 is Pergula, the golden wisteria (src/pergula.js, its rules at the
+   foot of this file under build 188), in place of the dial; the board of keys as raised tags; each key opened as a
    card of its ways back. The chosen key is raised in a champagne ring, never the dark key (her word, build 179). No green and no red. */
 #custodia{max-width:1180px}
 #custodia .cu-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1.2rem 2rem;margin:.4rem 0 1.1rem;padding:1.15rem 1.3rem;
@@ -5017,39 +5014,7 @@ html[data-motion="still"] #settings-page .sp-room,html[data-motion="still"] #set
   background:linear-gradient(180deg,#fffdfe 0%,color-mix(in srgb,var(--t3,#b48cbb) 14%,#fff) 52%,color-mix(in srgb,var(--t3,#b48cbb) 30%,#fff) 100%);
   box-shadow:0 2px 0 color-mix(in srgb,var(--t3,#b48cbb) 55%,#fff),0 10px 22px -12px color-mix(in srgb,var(--t-ink,#61386a) 55%,transparent),inset 0 0 0 1px rgba(190,156,92,.5),inset 0 1px 0 rgba(255,255,255,.95)}
 #custodia .key.cu-main .cu-ki{color:inherit}
-/* the dial */
-#custodia .cu-dialwrap{display:flex;flex-direction:column;align-items:center;gap:.6rem}
-#custodia .cu-dialbox{position:relative;width:16rem;height:16rem;flex:none;border-radius:50%}
-#custodia .cu-dialbox:focus-within{outline:none}
-#custodia .cu-bezel{position:absolute;inset:0;border-radius:50%;
-  background:conic-gradient(from 210deg,#f6ead0,#d9bf86,#be9c5c,#e8d5a8,#c7a96c,#f3e4c2,#be9c5c,#dcc48f,#f6ead0);
-  box-shadow:inset 0 0 0 1px rgba(124,90,23,.35),inset 0 2px 3px rgba(255,255,255,.7),inset 0 -3px 6px rgba(124,90,23,.25),0 3px 0 rgba(124,90,23,.18),0 18px 34px -18px rgba(var(--fam),.55)}
-#custodia .cu-turn{position:absolute;inset:5%;border-radius:50%;cursor:grab;touch-action:none;
-  background:radial-gradient(circle at 50% 38%,var(--paper),var(--paper-2) 70%,var(--paper-3));box-shadow:inset 0 0 0 1px rgba(124,90,23,.3),inset 0 4px 10px -4px rgba(var(--fam),.35);will-change:transform}
-#custodia .cu-turn.held{cursor:grabbing}
-#custodia .cu-ticks,#custodia .cu-ticks svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-#custodia .cu-ticks .rim{fill:none;stroke:rgba(124,90,23,.35);stroke-width:.8}
-#custodia .cu-ticks .in{fill:none;stroke:rgba(124,90,23,.22);stroke-width:.7}
-#custodia .cu-ticks line{stroke:var(--gold-ink);stroke-linecap:round}
-#custodia .cu-ticks .tl{stroke-width:1.3;opacity:.85}
-#custodia .cu-ticks .tm{stroke-width:.9;opacity:.6}
-#custodia .cu-ticks .ts{stroke-width:.6;opacity:.42}
-#custodia .cu-ticks .tn{font:600 7px/1 var(--sans);fill:var(--gold-ink);text-anchor:middle;opacity:.8}
-#custodia .cu-bead{-webkit-appearance:none;appearance:none;position:absolute;left:50%;top:50%;width:1.15rem;height:1.15rem;margin:-.575rem 0 0 -.575rem;padding:0;border:0;border-radius:50%;cursor:pointer;
-  transform:rotate(var(--a)) translateY(-3.8rem);background:radial-gradient(circle at 35% 30%,#fff 0 12%,#857d8f 48%,#5e5868 100%);
-  box-shadow:0 1px 0 rgba(255,255,255,.6),0 3px 6px -2px rgba(var(--fam),.55),inset 0 -2px 3px rgba(0,0,0,.25);
-  transition:box-shadow calc(.16s * var(--dur, 1)) ease,filter .16s ease;-webkit-tap-highlight-color:transparent}
-#custodia .cu-bead[data-ok="1"]{background:radial-gradient(circle at 35% 30%,#fff 0 12%,#9b6fa5 46%,#5f3868 100%)}
-#custodia .cu-bead[data-ok="0"]{background:radial-gradient(circle at 35% 30%,#fff 0 12%,#c0536b 46%,#7a2438 100%)}
-#custodia .cu-bead:hover{filter:brightness(1.08)}
-#custodia .cu-bead.on{box-shadow:0 0 0 2px var(--paper),0 0 0 4px #be9c5c,0 4px 10px -3px rgba(var(--fam),.6),inset 0 -2px 3px rgba(0,0,0,.25)}
-#custodia .cu-bead:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-#custodia .cu-face{position:absolute;left:50%;top:50%;width:6rem;height:6rem;margin:-3rem 0 0 -3rem;border-radius:50%;display:grid;place-items:center;pointer-events:none;
-  background:radial-gradient(circle at 40% 32%,var(--paper),var(--paper-2));box-shadow:inset 0 0 0 1px rgba(190,156,92,.6),inset 0 0 0 5px var(--paper),inset 0 0 0 6px rgba(190,156,92,.3),0 6px 14px -8px rgba(var(--fam),.5)}
-#custodia .cu-face .seal3d{pointer-events:auto}
-#custodia .cu-face .seal-big{width:5rem;height:5rem}
-#custodia .cu-pointer{position:absolute;left:50%;top:-.15rem;width:0;height:0;margin-left:-.5rem;border-left:.5rem solid transparent;border-right:.5rem solid transparent;
-  border-top:.8rem solid #be9c5c;filter:drop-shadow(0 2px 1px rgba(124,90,23,.35));pointer-events:none}
+/* the label under the arbour: the key chosen and its state (src/pergula.js) */
 #custodia .cu-lab{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:2.6rem}
 #custodia .cu-lab b{font:600 .95rem/1.25 var(--serif);color:var(--ink)}
 #custodia .cu-lab small{font-size:.78rem;color:var(--ink-3)}
@@ -5127,14 +5092,6 @@ html[data-motion="still"] #settings-page .sp-room,html[data-motion="still"] #set
 html[data-dress="night"] #custodia .cu-chip.good{color:#c3a6d6;background:color-mix(in srgb,#c3a6d6 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#c3a6d6 40%,transparent)}
 html[data-dress="night"] #custodia .cu-chip.warn{color:#e08a9c;background:color-mix(in srgb,#e08a9c 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#e08a9c 40%,transparent)}
 html[data-dress="night"] #custodia .key.cu-main{color:var(--on-prim);background:var(--prim-face);border-color:var(--prim-line);box-shadow:0 2px 0 var(--prim-lip),0 10px 22px -12px rgba(var(--fam),.5),inset 0 0 0 1px var(--prim-gilt)}
-html[data-dress="night"] #custodia .cu-bezel{background:conic-gradient(from 210deg,#8a7346,#5c4a26,#a88a52,#6e5a32,#c5a66a,#5c4a26,#9a7f4a,#8a7346);box-shadow:inset 0 0 0 1px rgba(236,201,119,.35),inset 0 2px 3px rgba(255,255,255,.18),0 18px 34px -18px rgba(0,0,0,.7)}
-html[data-dress="night"] #custodia .cu-turn{box-shadow:inset 0 0 0 1px rgba(236,201,119,.3),inset 0 4px 10px -4px rgba(0,0,0,.6)}
-html[data-dress="night"] #custodia .cu-ticks .rim,html[data-dress="night"] #custodia .cu-ticks .in{stroke:rgba(236,201,119,.3)}
-html[data-dress="night"] #custodia .cu-bead[data-ok="1"]{background:radial-gradient(circle at 35% 30%,#fff 0 12%,#c3a6d6 46%,#7d4f86 100%)}
-html[data-dress="night"] #custodia .cu-bead[data-ok="0"]{background:radial-gradient(circle at 35% 30%,#fff 0 12%,#e08a9c 46%,#a3354d 100%)}
-html[data-dress="night"] #custodia .cu-bead[data-ok="-"]{background:radial-gradient(circle at 35% 30%,#fff 0 12%,#aaa2b5 48%,#6c6577 100%)}
-html[data-dress="night"] #custodia .cu-bead.on{box-shadow:0 0 0 2px var(--paper),0 0 0 4px #e2cda0,0 4px 10px -3px rgba(0,0,0,.7)}
-html[data-dress="night"] #custodia .cu-pointer{border-top-color:#e2cda0}
 html[data-dress="night"] #custodia .cu-lab small[data-ok="1"],html[data-dress="night"] #custodia .cu-tag[data-ok="1"] .cu-ts small{color:#c3a6d6}
 html[data-dress="night"] #custodia .cu-lab small[data-ok="0"],html[data-dress="night"] #custodia .cu-tag[data-ok="0"] .cu-ts small{color:#e08a9c}
 html[data-dress="night"] #custodia .cu-tag{box-shadow:0 2px 0 rgba(0,0,0,.25),0 10px 20px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
@@ -5147,17 +5104,13 @@ html[data-dress="night"] #custodia .cu-way .cu-ws{color:#aaa2b5}
 html[data-dress="night"] #custodia .cu-own li[data-set="1"] b::after{background:#c3a6d6}
 html[data-dress="night"] #custodia .cu-reveal code{background:color-mix(in srgb,#e2cda0 12%,transparent);box-shadow:inset 0 0 0 1px rgba(226,205,160,.45)}
 html[data-depth="flat"] #custodia .cu-tag{box-shadow:none}
-html[data-motion="still"] #custodia .cu-turn,html[data-motion="still"] #custodia .cu-tag,html[data-motion="still"] #custodia .cu-bead{transition:none !important}
+html[data-motion="still"] #custodia .cu-tag{transition:none !important}
 html[data-motion="still"] #custodia .cu-tag{transform:none !important}
 /* the device's reduced motion, unless Motion is set to Full (as everywhere in Clavis) */
-@media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) #custodia .cu-turn,html:not([data-motion="full"]) #custodia .cu-tag,html:not([data-motion="full"]) #custodia .cu-bead{transition:none !important}html:not([data-motion="full"]) #custodia .cu-tag{transform:none !important}}
+@media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) #custodia .cu-tag{transition:none !important;transform:none !important}}
 @media (max-width:720px){
   #custodia .cu-head{grid-template-columns:minmax(0,1fr);padding:1rem}
-  #custodia .cu-dialwrap{order:-1}
-  #custodia .cu-dialbox{width:14rem;height:14rem}
-  #custodia .cu-face{width:5.2rem;height:5.2rem;margin:-2.6rem 0 0 -2.6rem}
-  #custodia .cu-face .seal-big{width:4.4rem;height:4.4rem}
-  #custodia .cu-bead{transform:rotate(var(--a)) translateY(-3.4rem)}
+  #custodia .cu-pg{order:-1}
   #custodia .cu-way{grid-template-columns:auto minmax(0,1fr)}
   #custodia .cu-way .cu-ws{grid-column:2;justify-self:start}}
 @media print{#custodia{display:none}}
@@ -5221,3 +5174,123 @@ html[data-motion="still"] .bi-bar i{transition:none}
 .bi-look .findset{margin:.65rem 0 .3rem}
 .bi-list{margin-top:.4rem}
 .bi-list a{overflow-wrap:anywhere}
+
+/* ============ build 188: Pergula, the golden wisteria, the head of Custodia (src/pergula.js) ============
+   Her choice of the four heads drawn for her (6 December 2026): "I choose the 4th option - Pergula please build it into the add". A gilded
+   arbour hung with wisteria; each key hangs under its own raceme. The stage is 18rem square (14rem on a phone), in 256 units (--u). Only
+   transforms and opacity move: the racemes sway, a petal falls now and then, the chosen key turns once. Nothing moves out of sight
+   (.pg-rest), at the page's rest (html.cv-rest), with Motion: Still, or with the device's reduced motion unless Motion is Full. */
+#custodia .cu-pg{display:flex;flex-direction:column;align-items:center;gap:.55rem}
+.pg-stage{--u:calc(18rem / 256);position:relative;width:18rem;height:18rem;flex:none;perspective:calc(var(--u) * 900);perspective-origin:50% 40%;
+  touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.pg-scene{position:absolute;inset:0;transform-style:preserve-3d;transition:transform calc(.6s * var(--dur, 1)) cubic-bezier(.2,.7,.2,1)}
+.pg-layer,.pg-hang{position:absolute;transform-style:preserve-3d;transform:translateZ(calc(var(--u) * var(--z, 0)));pointer-events:none}
+.pg-layer{inset:0}
+.pg-layer>svg,.pg-swing>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pg-swing{position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d;animation:pg-swing 4.6s ease-in-out infinite alternate}
+@keyframes pg-swing{from{transform:rotate(-2.1deg)}to{transform:rotate(2.1deg)}}
+.pg-deco .pg-swing{animation-name:pg-sway}
+@keyframes pg-sway{from{transform:rotate(-2.8deg)}to{transform:rotate(2.8deg)}}
+.pg-deco .pg-swing>svg{opacity:.9}
+.pg-key{-webkit-appearance:none;appearance:none;position:absolute;inset:0;margin:0;padding:0;border:0;border-radius:10px;background:none;color:inherit;font:inherit;
+  cursor:pointer;pointer-events:auto;transform-style:preserve-3d;-webkit-tap-highlight-color:transparent;
+  transition:transform calc(.35s * var(--dur, 1)) cubic-bezier(.3,1.35,.5,1)}
+.pg-key:hover{transform:translateY(calc(var(--u) * -3)) scale(1.035)}
+.pg-key:active{transform:translateY(var(--u)) scale(.99)}
+.pg-key:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.pg-turn{position:absolute;inset:0;display:block;transform-style:preserve-3d}
+.pg-turn>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
+.pg-key.spin .pg-turn{animation:pg-spin 1s cubic-bezier(.3,.75,.25,1)}
+@keyframes pg-spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+/* the chosen key glows in wisteria (painted once with its layer; nothing repaints as it sways) */
+.pg-key[aria-pressed="true"] .pg-turn>svg{filter:drop-shadow(0 0 calc(var(--u) * 4) rgba(190,140,206,.85))}
+.pg-h{fill:#3b1f35}
+.pg-hs{fill:none;stroke:#3b1f35;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pg-en{fill:none;stroke:#6e4e1c;stroke-opacity:.45;stroke-width:.8}
+/* a key with no way back yet: its piercing in garnet */
+.pg-no .pg-h{fill:#93344f}
+.pg-no .pg-hs{stroke:#93344f}
+.pg-petal{position:absolute;width:3.2%;height:2.4%;opacity:0;pointer-events:none;animation:pg-fall 12s linear infinite}
+.pg-petal svg{width:100%;height:100%;overflow:visible;display:block}
+@keyframes pg-fall{0%{transform:translate3d(0,0,calc(var(--u) * 26)) rotate(0);opacity:0}8%{opacity:.95}85%{opacity:.8}
+  100%{transform:translate3d(calc(var(--u) * var(--dx, 10)),calc(var(--u) * 150),calc(var(--u) * 26)) rotate(260deg);opacity:0}}
+html[data-dress="night"] .pg-key[aria-pressed="true"] .pg-turn>svg{filter:drop-shadow(0 0 calc(var(--u) * 4) rgba(205,176,220,.8))}
+.pg-rest *{animation-play-state:paused !important}
+html[data-motion="still"] .pg-stage *{animation:none !important;transition:none !important}
+@media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .pg-stage *{animation:none !important;transition:none !important}}
+@media (max-width:720px){.pg-stage{--u:calc(14rem / 256);width:14rem;height:14rem}}
+
+/* ============ build 188: her link rule (src/links188.js) ============
+   Her words (6 December 2026): "I also want you to underline "Why" and "Fold" dark purple text and make them animated upon hover just like
+   the ones from the "Terms and Conditions" ... adopt this as a rule just like it is done in Ingenium for Clavis so that I don't have to keep
+   making that request and I can have full and exact parity throughout the app". Every word that can be pressed, drawn as words alone,
+   carries the line of the Terms' "Read it in full": in its own colour at 55%, 1.5px thick, 3px below the letters; under the pointer or the
+   keyboard's focus it steps down to 5px and thickens to 2px, with the app's spring. The colour never changes. The list: words that are a
+   part of a key (the Studio's Why and Fold, its Read and Fold; What's new's Read more and Fold) and the links of an article in the reader;
+   the sweep gives every other word key .cv-ul as it is drawn. */
+.cv-ul,#st-ts .ts-row .o,#st-ts details.ts-fold summary::after,.cvn-more .cvn-mw,.reader article a[href]{
+  text-decoration-line:underline !important;text-decoration-style:solid !important;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent) !important;
+  text-decoration-thickness:1.5px !important;text-underline-offset:3px !important;
+  transition:text-underline-offset calc(.22s * var(--dur, 1)) var(--spring),text-decoration-thickness calc(.22s * var(--dur, 1))}
+.cv-ul:hover,.cv-ul:focus-visible,#st-ts .ts-row:hover .o,#st-ts .ts-row:focus-visible .o,#st-ts details.ts-fold summary:hover::after,
+#st-ts details.ts-fold summary:focus-visible::after,.cvn-more:hover .cvn-mw,.cvn-more:focus-visible .cvn-mw,.reader article a[href]:hover,.reader article a[href]:focus-visible{
+  text-underline-offset:5px !important;text-decoration-thickness:2px !important}
+@media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .cv-ul,html:not([data-motion="full"]) #st-ts .ts-row .o,html:not([data-motion="full"]) .cvn-more .cvn-mw,
+  html:not([data-motion="full"]) .reader article a[href]{transition:none}}
+/* a link whose address was refused (build 187: no address that runs a script is drawn) is plain words: no line, no hand, its text's colour */
+.reader article a:not([href]){color:inherit;text-decoration:none;cursor:text}
+
+/* ============ build 188: What's new (UI.whatsNew in src/ui2.js) ============
+   Her words (6 December 2026): "The "What's new" panel is just one long boring list. I want you to redesign it to better fit the app and
+   have a cleaner and more appealing design instead". Each build is a card on a fine champagne line: its number on a gold medallion, its
+   first sentence as the headline, every other sentence a short point marked with a small gilt diamond. The newest stands open on a raised
+   card; every older one shows its headline and opens with Read more (Fold closes it), in the Terms' plum, under her link rule. A folded
+   card keeps its points on the page (the fold is a row of no height, not a hidden part), so searching the page still finds them. */
+.cv-news-sheet .cvn{--cvn-plum:#61386a;--cvn-line:rgba(190,156,92,.55);position:relative;display:grid;gap:.7rem;padding:.15rem 0 .4rem;outline:none}
+html[data-dress="night"] .cv-news-sheet .cvn{--cvn-plum:#cdb0dc;--cvn-line:rgba(226,205,160,.38)}
+.cv-news-sheet .cvn::before{content:"";position:absolute;left:1.5rem;top:1.6rem;bottom:1.6rem;width:1px;margin-left:-.5px;pointer-events:none;
+  background:linear-gradient(180deg,var(--cvn-line),color-mix(in srgb,var(--cvn-line) 30%,transparent))}
+.cvn-b{position:relative;display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.85rem;align-items:start}
+.cvn-md{position:relative;z-index:1;display:grid;place-content:center;justify-items:center;gap:.1rem;width:3rem;height:3rem;border-radius:50%;
+  background:radial-gradient(circle at 36% 30%,#fffdf6,#f6ecd3 58%,#e8d5a5);color:var(--gold-ink);
+  box-shadow:inset 0 0 0 1px rgba(124,90,23,.38),inset 0 0 0 3px #fffaf0,inset 0 0 0 4px rgba(190,156,92,.6),0 2px 0 rgba(124,90,23,.16),0 8px 16px -10px rgba(var(--fam),.55)}
+.cvn-md small{font:600 .46rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:color-mix(in srgb,var(--gold-ink) 80%,transparent)}
+.cvn-md b{font:700 1rem/1 var(--serif);letter-spacing:.01em}
+.cvn-new .cvn-md{background:conic-gradient(from 210deg,#f6ead0,#d9bf86,#be9c5c,#e8d5a8,#c7a96c,#f3e4c2,#be9c5c,#dcc48f,#f6ead0);color:#4a3510;
+  box-shadow:inset 0 0 0 1px rgba(124,90,23,.45),inset 0 2px 3px rgba(255,255,255,.7),inset 0 -3px 5px rgba(124,90,23,.25),0 3px 0 rgba(124,90,23,.2),0 10px 18px -10px rgba(var(--fam),.6)}
+.cvn-new .cvn-md small{color:rgba(74,53,16,.75)}
+.cvn-tx{min-width:0;padding:.55rem .85rem .6rem;border-radius:var(--r);background:color-mix(in srgb,var(--paper-2) 55%,transparent);box-shadow:inset 0 0 0 1px var(--hair)}
+.cvn-new .cvn-tx{padding:.75rem .95rem .8rem;background:linear-gradient(180deg,var(--paper),var(--paper-2));box-shadow:var(--card)}
+.cvn-tag{display:flex;align-items:center;gap:.4rem;margin:0 0 .3rem;font:700 .62rem/1 var(--caps);letter-spacing:.22em;text-transform:uppercase;color:var(--cvn-plum)}
+.cvn-tag::before{content:"";width:.42rem;height:.42rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3e6f8,#b48cbb 60%,#7d4f86)}
+.cvn-h{margin:0;font:600 1.02rem/1.38 var(--serif);color:var(--ink);overflow-wrap:anywhere}
+.cvn-new .cvn-h{font-size:1.12rem}
+.cvn-fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows calc(.34s * var(--dur, 1)) cubic-bezier(.3,.9,.3,1)}
+.cvn-b[data-open="1"] .cvn-fold{grid-template-rows:1fr}
+.cvn-pts{min-height:0;overflow:hidden;list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.cvn-pts>li:first-child{margin-top:.55rem}
+.cvn-pts li{position:relative;padding-left:1.05rem;font-size:.86rem;line-height:1.5;color:var(--ink-2);overflow-wrap:anywhere}
+.cvn-pts li::before{content:"";position:absolute;left:.16rem;top:.56em;width:.36rem;height:.36rem;transform:rotate(45deg);border-radius:1px;
+  background:linear-gradient(135deg,#f7ead0,#c9a35c);box-shadow:0 0 0 1px rgba(124,90,23,.3)}
+.cvn-pts li.lead{margin-top:.3rem;font-weight:600;color:var(--ink)}
+.cvn-pts li.lead::before{background:linear-gradient(135deg,#efe0f5,#9b6fa5);box-shadow:0 0 0 1px rgba(95,56,104,.35)}
+.cvn-more{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;gap:.3rem;margin:.45rem 0 0;padding:.15rem 0;border:0;background:none;cursor:pointer;
+  font:600 .78rem/1.3 var(--sans);color:var(--cvn-plum);border-radius:4px}
+.cvn-more:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.cvn-ar{display:inline-block;transition:transform calc(.26s * var(--dur, 1)) var(--spring)}
+.cvn-more:hover .cvn-ar,.cvn-more:focus-visible .cvn-ar{transform:translateX(4px)}
+.cvn-b[data-open="1"] .cvn-ar{transform:rotate(90deg)}
+.cvn-b[data-open="1"] .cvn-more:hover .cvn-ar,.cvn-b[data-open="1"] .cvn-more:focus-visible .cvn-ar{transform:rotate(90deg) translateX(3px)}
+html[data-dress="night"] .cvn-md{background:radial-gradient(circle at 36% 30%,#4c4232,#2f281d 62%,#221d15);color:#e8cf9a;
+  box-shadow:inset 0 0 0 1px rgba(236,201,119,.4),inset 0 0 0 3px #29231a,inset 0 0 0 4px rgba(226,205,160,.35),0 8px 16px -10px rgba(0,0,0,.8)}
+html[data-dress="night"] .cvn-md small{color:rgba(232,207,154,.75)}
+html[data-dress="night"] .cvn-new .cvn-md{background:conic-gradient(from 210deg,#8a7346,#5c4a26,#a88a52,#6e5a32,#c5a66a,#5c4a26,#9a7f4a,#8a7346);color:#fff3d6;
+  box-shadow:inset 0 0 0 1px rgba(236,201,119,.45),inset 0 2px 3px rgba(255,255,255,.18),0 10px 18px -10px rgba(0,0,0,.85)}
+html[data-dress="night"] .cvn-new .cvn-md small{color:rgba(255,243,214,.78)}
+html[data-dress="night"] .cvn-pts li::before{background:linear-gradient(135deg,#f0dcb0,#b8975a);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+html[data-dress="night"] .cvn-pts li.lead::before{background:linear-gradient(135deg,#efe0f5,#b48cc9)}
+html[data-dress="night"] .cvn-tag::before{background:radial-gradient(circle at 35% 30%,#f6ecfa,#cdb0dc 60%,#9b74b8)}
+html[data-motion="still"] .cvn-fold,html[data-motion="still"] .cvn-ar{transition:none}
+@media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .cvn-fold,html:not([data-motion="full"]) .cvn-ar{transition:none}}
+@media (max-width:540px){.cvn-b{grid-template-columns:2.5rem minmax(0,1fr);gap:.6rem}.cvn-md{width:2.5rem;height:2.5rem}.cvn-md b{font-size:.88rem}
+  .cv-news-sheet .cvn::before{left:1.25rem}}

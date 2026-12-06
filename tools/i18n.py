@@ -5,6 +5,7 @@ in one dictionary keyed by the English line (src/i18n/ht.js), as the family keep
 line the app can show from its sources, so that none is left out:
 
   - every T("…", "…") with both lines written out,
+  - every NT("…", "…", "…"), What's new's entries (build 188 draws each as a card, so they are held whole and cut into sentences there),
   - every LV.plural(n, "one", "many", "un", "plusieurs"),
   - every pair ["English", "Français"] in the app's tables (the tour, the sources, the tabs, the facts),
   - every line of the shared panels' dictionary (src/i18n/panels.js), which have no French at their call sites.
@@ -26,6 +27,7 @@ FILES = ["core.js", "answers.js", "web.js", "scholar.js", "offline.js", "search.
 LIT = r'"(?:[^"\\]|\\.)*"'
 CAT = LIT + r'(?:\s*\+\s*' + LIT + r')*'          # a line written in pieces: "…"+"…"
 T_CALL = re.compile(r'(?<![\w.])T\(\s*(' + CAT + r')\s*,\s*(' + CAT + r')\s*(?:,\s*(' + CAT + r')\s*)?[,)]')
+NT_CALL = re.compile(r'(?<![\w.])NT\(\s*(' + CAT + r')\s*,\s*(' + CAT + r')\s*(?:,\s*(' + CAT + r')\s*)?[,)]')
 PLURAL = re.compile(r'LV\.plural\([^,]+,\s*(' + LIT + r')\s*,\s*(' + LIT + r')\s*,\s*(' + LIT + r')\s*,\s*(' + LIT + r')\s*\)')
 PAIR = re.compile(r'\[\s*(' + LIT + r')\s*,\s*(' + LIT + r')\s*\]')
 
@@ -75,6 +77,8 @@ def catalogue():
     for f in FILES:
         src = re.sub(r"/\*[\s\S]*?\*/", "", open(os.path.join(SRC, f), encoding="utf-8").read())   # not the comments
         for m in T_CALL.finditer(src):
+            add(js(m.group(1)), js(m.group(2)), f, "line", js(m.group(3)) if m.group(3) else None)
+        for m in NT_CALL.finditer(src):
             add(js(m.group(1)), js(m.group(2)), f, "line", js(m.group(3)) if m.group(3) else None)
         for m in PLURAL.finditer(src):
             a, b, c, d = (js(m.group(i)) for i in range(1, 5))

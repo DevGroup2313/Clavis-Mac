@@ -2,13 +2,13 @@
    src/lock.js; the sealed backup's copy of its phrase in src/status.js).
    Her words (29 November 2026): "Also, please give Clavis its own Custodia and Settings page I want full parity with Ingenium's pages and all
    of their functions but repurposed and customised for the Clavis app".
-   This test checks the way in (the Menu's rooms, the route, the trail, the window's name); the head (the chips, the dial with a bead for each
-   key); the board and each key's ways back, for a guest and once signed in; a key of one's own shown only by its last letters; a sealed
+   This test checks the way in (the Menu's rooms, the route, the trail, the window's name); the head (the chips; since build 188 Pergula, the
+   golden wisteria of src/pergula.js, her choice in place of the dial: a key hung for each key, in flower, in bud or bare); the board and each key's ways back, for a guest and once signed in; a key of one's own shown only by its last letters; a sealed
    backup leaving a sealed copy of its phrase inside the sign-in, never in plain and never in the file (the file is opened here with its phrase
    alone, as any tool could); the copy shown again only after the password (a wrong password and Cancel show nothing); the backup opened with
    the phrase Custodia keeps, and nothing offered for a file it does not know; Forget, and the copies turned off; the recovery sheet (boxes,
-   then the ten words after the password; saved as a page with no password on it); the ring that turns under the hand and settles on a tick;
-   the arrow keys; Motion: Still; the Settings page's and the Status panel's ways in; the copies let go when protection is turned off; History's
+   then the ten words after the password; saved as a page with no password on it); the arbour's keys pressed, the arrow keys, the mouse
+   leaning the arbour, its rest out of sight, and Motion: Still; the Settings page's and the Status panel's ways in; the copies let go when protection is turned off; History's
    steps that no longer tie; French, Kreyòl, Night and a phone. The person in it is invented (Mireille), and so are the password and the phrase.
    node tests/t_custodia183.js URL     (the repository served over http, as the other tests: http://127.0.0.1:8177/clavis.html) */
 const { chromium } = require('playwright');
@@ -38,9 +38,13 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
   const txt = (sel) => p.evaluate(s => { const e = document.querySelector(s); return e ? e.textContent.replace(/\s+/g, ' ').trim() : null; }, sel);
   const raw = (k) => p.evaluate(k => localStorage[k] === undefined ? null : localStorage[k], k);   // named access: the stored text itself, past the seal
   const doorUp = () => p.evaluate(() => { const d = document.getElementById('cvLockDoor'); return !!d && !d.hidden; });
-  const beads = () => p.$$eval('#cu-dial .cu-bead', l => l.map(e => e.getAttribute('data-k') + ':' + e.getAttribute('data-ok')).join(' '));
+  const beads = () => p.$$eval('#cu-arbor .pg-key', l => l.map(e => e.getAttribute('data-k') + ':' + e.getAttribute('data-ok')).join(' '));
+  /* a key's raceme: how many florets hang over it (none: bare; a few: in bud; many: in flower), and the metal it is drawn in */
+  const florets = (k) => p.evaluate(k => document.querySelectorAll('#cu-pk-' + k + ' svg ellipse[fill^="url(#pg-fl"]').length, k);
+  const metal = (k) => p.evaluate(k => { const e = document.querySelector('#cu-pk-' + k + ' svg [fill="url(#pg-kg)"],#cu-pk-' + k + ' svg [fill="url(#pg-kp)"]'); return e ? (e.getAttribute('fill') === 'url(#pg-kg)' ? 'gold' : 'pewter') : null; }, k);
+  const spins = (k) => p.evaluate(k => document.getElementById('cu-pk-' + k).classList.contains('spin'), k);
+  const press = async (k) => { await p.click('#cu-pk-' + k, { force: true }); };   /* the keys sway, so the click does not wait for them to stand still */
   const chips = () => p.$$eval('#cu-chips .cu-chip', l => l.map(e => e.textContent).join('|'));
-  const rot = () => p.evaluate(() => { const m = /rotate\((-?[\d.]+)deg\)/.exec(document.getElementById('cu-turn').style.transform || ''); return m ? +m[1] : 0; });
   const ways = () => p.$$eval('#cu-ways > li.cu-way', l => l.map(e => e.id + ':' + (e.getAttribute('data-on') || '')).join(' '));
   const pressed = (k) => p.getAttribute('#cu-tag-' + k, 'aria-pressed');
   const password = async (pw) => { await p.waitForSelector('#cvlAsk'); await p.fill('#cvlPw', pw); await p.click('#cvlAsk button[type=submit]'); };
@@ -60,16 +64,24 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
 
   /* ---- 2. a guest ---- */
   console.log('• a guest: three keys, nothing to keep yet');
-  ok(await beads() === 'signin:- backup:- own:-', 'the dial holds a bead for each key, graphite while there is nothing to keep: ' + await beads());
+  ok(await beads() === 'signin:- backup:- own:-' && await florets('signin') + await florets('backup') + await florets('own') === 0 && await metal('signin') === 'pewter' && await metal('own') === 'pewter',
+    'the arbour hangs a key for each key, bare and in pewter while there is nothing to keep: ' + await beads());
   ok(await chips() === '3 keys|0 with a way back', 'the chips count the keys, with no warning while nothing is missing: ' + await chips());
-  ok((await txt('#cu-signin')) === 'Protect Clavis' && /Press a bead/.test(await txt('#cu-lab')), 'a guest is offered Protect Clavis, and the dial says how it is used');
+  ok((await txt('#cu-signin')) === 'Protect Clavis' && /Press a key/.test(await txt('#cu-lab')) && /for its ways back/.test(await txt('#cu-lab')), 'a guest is offered Protect Clavis, and the arbour says how it is used');
   ok(/Choose a key/.test(await txt('#cu-open')) && (await p.$$eval('.cu-tag[aria-pressed="true"]', l => l.length)) === 0, 'no key is open until one is chosen');
   const tags = await p.$$eval('#cu-board .cu-tag', l => l.map(e => e.getAttribute('data-k') + ':' + e.querySelector('b').textContent));
   ok(tags.join('|') === 'signin:Your sign-in|backup:Backup phrases|own:Keys of your own', 'the board: a tag for each key: ' + tags.join(' | '));
-  ok(await p.evaluate(() => { const s = document.querySelector('#cu-dial .cu-seal'); return !!s && s.classList.contains('seal3d') && !!document.querySelector('#cu-dial .cu-pointer') && document.querySelectorAll('#cu-dial .cu-ticks line').length === 100; }),
-    'the dial: a hundred ticks, the pointer above, Clavis\'s astrolabe at its heart');
-  await p.click('#cu-bead-own'); await p.waitForTimeout(900);
-  ok(await rot() === 120 && await pressed('own') === 'true' && await p.evaluate(() => document.getElementById('cu-bead-own').classList.contains('on')), 'a bead pressed turns its key under the pointer (the ring at ' + await rot() + '°) and opens it');
+  const arb = await p.evaluate(() => ({ arch: !!document.querySelector('#cu-arbor .pg-layer svg path[stroke="url(#pg-goldv)"]'), behind: document.querySelectorAll('#cu-arbor .pg-deco').length,
+    petals: document.querySelectorAll('#cu-arbor .pg-petal').length, defs: document.querySelectorAll('#pg-defs').length, seal: !!document.querySelector('#cu-head .seal3d'),
+    dial: !!document.querySelector('#cu-dial,.cu-bead,.cu-turn'), label: document.getElementById('cu-arbor').getAttribute('aria-label') }));
+  ok(arb.arch && arb.behind === 6 && arb.petals === 3 && arb.defs === 1 && !arb.seal && !arb.dial && /golden wisteria/.test(arb.label),
+    'Pergula: the gilded arch, six racemes behind, three petals, its gold and wisteria defined once; no dial and no logo in the head: ' + JSON.stringify(arb));
+  await press('own'); await p.waitForTimeout(60);
+  const turned = await spins('own');
+  ok(turned && await pressed('own') === 'true' && await p.getAttribute('#cu-pk-own', 'aria-pressed') === 'true' && /Keys of your own/.test(await txt('#cu-lab')),
+    'a key pressed turns once on its thread and opens its key: ' + await txt('#cu-lab'));
+  await p.waitForTimeout(1100);
+  ok(!(await spins('own')), 'it turns once, then hangs still again');
   ok(await ways() === 'cu-w-own: cu-w-again:1 cu-w-sealed:0' && await p.getAttribute('#cu-w-again a.key', 'href') === 'https://brave.com/search/api/',
     'Keys of your own: where they are, a new one from its maker (with Brave\'s page), and sealed only with a sign-in: ' + await ways());
   await p.click('#cu-tag-backup'); await p.waitForTimeout(300);
@@ -78,10 +90,11 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
   await go('own'); await p.waitForSelector('#cu-own');
   const ownList = await p.$$eval('#cu-own li', l => l.map(e => e.getAttribute('data-set') + ':' + e.textContent));
   ok(/^1:Brave Search key•••• wxyz$/.test(ownList[0]) && !/BSAtestkey/.test(await txt('#custodia')), 'a key of your own is shown only by its last letters: ' + ownList[0]);
-  ok(await beads() === 'signin:- backup:- own:1' && await pressed('own') === 'true', 'with a key set, its bead turns Wisteria; the key the address names is open: ' + await beads());
-  const look = await p.evaluate(() => { const g = s => getComputedStyle(document.querySelector(s)); return { bead: g('#cu-bead-own').backgroundImage, ring: g('#cu-tag-own').boxShadow, main: g('#cu-sheet').backgroundImage, mainc: g('#cu-sheet').color }; });
-  ok(/rgb\(155, 111, 165\)/.test(look.bead) && /rgb\(190, 156, 92\)/.test(look.ring) && /gradient/.test(look.main) && look.mainc !== 'rgb(255, 255, 255)',
-    'by Day: the bead in Wisteria, the chosen key in a champagne ring, the main key in the day\'s tint, never the dark key (' + look.mainc + ')');
+  ok(await beads() === 'signin:- backup:- own:1' && await pressed('own') === 'true' && await florets('own') > 30 && await metal('own') === 'gold' && await florets('signin') === 0,
+    'with a key set, its key hangs in gold under wisteria in full flower (' + await florets('own') + ' florets); the key the address names is open: ' + await beads());
+  const look = await p.evaluate(() => { const g = s => getComputedStyle(document.querySelector(s)); return { glow: g('#cu-pk-own .pg-turn>svg').filter, ring: g('#cu-tag-own').boxShadow, main: g('#cu-sheet').backgroundImage, mainc: g('#cu-sheet').color }; });
+  ok(/drop-shadow/.test(look.glow) && /rgba\(190, 140, 206/.test(look.glow) && /rgb\(190, 156, 92\)/.test(look.ring) && /gradient/.test(look.main) && look.mainc !== 'rgb(255, 255, 255)',
+    'by Day: the chosen key glows in wisteria, its tag in a champagne ring, the main key in the day\'s tint, never the dark key (' + look.mainc + ')');
   await p.click('#cu-own-set'); await p.waitForSelector('#settings-page');
   ok(await p.evaluate(() => { const r = LV.route(); return r.path === 'settings' && r.p.room === 'search' && r.p.sec === 'scholarly'; }), 'Change them in Settings opens the Settings page at Search, Scholarly');
   await p.evaluate(() => LV.go('settings', { room: 'data', sec: 'signin' })); await p.waitForSelector('#sp-custodia');
@@ -190,9 +203,11 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
   await p.click('#cu-forget-0'); await p.waitForTimeout(200);
   ok(await p.evaluate(() => LV.custodia.count()) === 0 && /No copy kept yet/.test(await txt('#cu-copies')), 'a second press forgets the copy');
   await p.evaluate(() => document.getElementById('cu-keep').click()); await p.waitForTimeout(250);
+  const bud = await florets('backup');
   ok(await beads() === 'signin:1 backup:0 own:1' && /1 without one yet/.test(await chips()) && await p.evaluate(() => LV.custodia.keeps()) === false
-    && /rgb\(192, 83, 107\)/.test(await p.evaluate(() => getComputedStyle(document.getElementById('cu-bead-backup')).backgroundImage)),
-    'with the copies turned off, the backups\' bead turns garnet and the chips say one key has no way back yet: ' + await chips());
+    && bud > 0 && bud < 20 && await metal('backup') === 'gold' && await p.evaluate(() => getComputedStyle(document.querySelector('#cu-pk-backup .pg-no .pg-hs')).stroke) === 'rgb(147, 52, 79)',
+    'with the copies turned off, the backups\' key hangs under wisteria in bud (' + bud + ' florets), its piercing in garnet, and the chips say one key has no way back yet: ' + await chips());
+  ok(await p.evaluate(() => document.activeElement && document.activeElement.id) === 'cu-keep', 'the arbour drawn again keeps the focus where it was (the switch)');
   await p.evaluate(() => LV.status.open('keep')); await p.click('#cs-bk-save'); await p.waitForSelector('#cs-bk-form[data-kind="save"]');
   ok(!(await p.$('#cs-bk-cu')), 'the backup form no longer says a copy is kept');
   await p.fill('#cs-bk-p1', PHRASE + ' again'); await p.fill('#cs-bk-p2', PHRASE + ' again');
@@ -201,27 +216,41 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
   await go('backup'); await p.evaluate(() => document.getElementById('cu-keep').click()); await p.waitForTimeout(250);
   ok(await p.evaluate(() => LV.custodia.keeps()) === true, 'turned on again');
 
-  /* ---- 8. the dial under the hand, the arrow keys, reduced motion ---- */
-  console.log('• the dial');
-  /* the ring's own radius, from the dial's box (a turned ring's box is wider than the ring): the ring is set 5% inside the dial */
-  await p.evaluate(() => document.getElementById('cu-dial').scrollIntoView({ block: 'center' })); await p.waitForTimeout(200);   /* the page may stand lower after Forget */
-  const box = await p.evaluate(() => { const r = document.getElementById('cu-dial').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width * 0.45 }; });
-  const before = await rot();
-  await p.mouse.move(box.x + box.r * 0.86, box.y); await p.mouse.down();
-  for (let i = 1; i <= 12; i++) { const a = i * Math.PI / 24; await p.mouse.move(box.x + box.r * 0.86 * Math.cos(a), box.y + box.r * 0.86 * Math.sin(a)); await p.waitForTimeout(16); }
-  await p.mouse.up(); await p.waitForTimeout(1800);
-  const after = await rot();
-  ok(Math.abs(after - before) >= 60 && Math.abs(after / 3.6 - Math.round(after / 3.6)) < 0.01, 'the ring turns under the hand and settles on a tick (from ' + before + '° to ' + after + '°)');
-  const top = await p.evaluate(a => { const ks = ['signin', 'backup', 'own']; let best = null, bd = 99; ks.forEach((k, i) => { const at = ((i * 120 + a) % 360 + 360) % 360, d = Math.min(at, 360 - at); if (d < bd) { bd = d; best = k; } }); return bd <= 14 ? best : null; }, after);
-  ok(!top || await pressed(top) === 'true', 'the key whose bead settles under the pointer opens (' + (top || 'none under it') + ')');
-  await p.click('#cu-bead-signin'); await p.waitForTimeout(900);
-  await p.keyboard.press('ArrowRight'); await p.waitForTimeout(900);
-  const r2 = (((await rot()) % 360) + 360) % 360;
-  ok(await pressed('backup') === 'true' && await p.evaluate(() => document.activeElement.id) === 'cu-bead-backup' && Math.abs(r2 - 240) < 0.01, 'the arrow keys move from bead to bead, and the ring brings each under the pointer (' + r2 + '°)');
-  await p.evaluate(() => { LV.S.motion = 'still'; });
-  await p.click('#cu-bead-own'); await p.waitForTimeout(100);
-  ok(await p.evaluate(() => document.getElementById('cu-turn').style.transition) === 'none' && (((await rot()) % 360) + 360) % 360 === 120, 'with Motion: Still the ring turns at once, without motion');
-  await p.evaluate(() => { LV.S.motion = 'full'; });
+  /* ---- 8. the arbour: the arrow keys, the mouse leaning it, its rest out of sight, Motion: Still ---- */
+  console.log('• the arbour');
+  const centre = async () => { await p.evaluate(() => document.getElementById('cu-arbor').scrollIntoView({ block: 'center' })); await p.waitForTimeout(300); };
+  await centre(); await press('signin'); await p.waitForTimeout(150);
+  await p.keyboard.press('ArrowRight'); await p.waitForTimeout(150);
+  ok(await pressed('backup') === 'true' && await p.evaluate(() => document.activeElement.id) === 'cu-pk-backup' && /Backup phrases/.test(await txt('#cu-lab')),
+    'the arrow keys move from key to key, and the label under the arbour follows: ' + await txt('#cu-lab'));
+  await p.keyboard.press('ArrowLeft'); await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(150);
+  ok(await pressed('own') === 'true' && await p.evaluate(() => document.activeElement.id) === 'cu-pk-own', 'and go round, from the first key to the last');
+  await centre();
+  const ab = await p.evaluate(() => { const r = document.getElementById('cu-arbor').getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
+  const leanOf = () => p.evaluate(() => document.querySelector('#cu-arbor .pg-scene').style.transform);
+  await p.mouse.move(ab.x + ab.w * 0.9, ab.y + ab.h * 0.2); await p.waitForTimeout(120); const lean = await leanOf();
+  await p.mouse.move(ab.x + ab.w + 60, ab.y + ab.h + 60); await p.waitForTimeout(120); const lean2 = await leanOf();
+  ok(/^rotateX\(\d[\d.]*deg\) rotateY\(\d[\d.]*deg\)$/.test(lean) && lean2 === '', 'a mouse over the arbour leans it toward the mouse, and it stands straight again when the mouse leaves (' + lean + ')');
+  /* the keys swing (pg-swing), the wisteria behind sways (pg-sway), the petals fall (pg-fall) */
+  const sway = () => p.evaluate(() => { const g = s => getComputedStyle(document.querySelector(s));
+    return { rest: document.getElementById('cu-arbor').classList.contains('pg-rest'), sway: getComputedStyle(document.getElementById('cu-pk-own').parentNode).animationName + '/' + g('#cu-arbor .pg-deco .pg-swing').animationName,
+      play: getComputedStyle(document.getElementById('cu-pk-own').parentNode).animationPlayState, petal: g('#cu-arbor .pg-petal').animationName }; });
+  await p.evaluate(() => LV.wake && LV.wake()); const seen = await sway();
+  await p.evaluate(() => { document.body.style.paddingBottom = '4000px'; window.scrollTo(0, document.scrollingElement.scrollHeight); }); await p.waitForTimeout(500);
+  const away = await sway();
+  await p.evaluate(() => { document.body.style.paddingBottom = ''; }); await centre(); await p.waitForTimeout(300);
+  const again = await sway();
+  ok(!seen.rest && seen.sway === 'pg-swing/pg-sway' && seen.petal === 'pg-fall' && away.rest && away.play === 'paused' && !again.rest,
+    'in sight the racemes sway and a petal falls; out of sight all of it rests, and sways again when it comes back: ' + JSON.stringify([seen, away.play, again.rest]));
+  const m0 = await p.evaluate(() => LV.S.motion);
+  await p.evaluate(() => { LV.S.motion = 'still'; LV.dress(); }); await centre();
+  await press('signin'); await p.waitForTimeout(60);
+  const quiet = await p.evaluate(() => ({ spin: document.getElementById('cu-pk-signin').classList.contains('spin'), sway: [...document.querySelectorAll('#cu-arbor .pg-swing')].map(e => getComputedStyle(e).animationName).filter(n => n !== 'none').length ? 'moving' : 'none',
+    petal: getComputedStyle(document.querySelector('#cu-arbor .pg-petal')).animationName }));
+  await p.mouse.move(ab.x + ab.w * 0.9, ab.y + ab.h * 0.2); await p.waitForTimeout(120); const lean3 = await leanOf();
+  ok(!quiet.spin && quiet.sway === 'none' && quiet.petal === 'none' && lean3 === '' && await pressed('signin') === 'true',
+    'with Motion: Still nothing moves (no sway, no petal, no turn, no lean), and a key pressed still opens: ' + JSON.stringify(quiet));
+  await p.evaluate(m => { LV.S.motion = m; LV.dress(); }, m0); await p.mouse.move(5, 5);
 
   /* ---- 9. History's steps no longer tie ---- */
   const ats = await p.evaluate(async () => { const l = []; for (const q of ['one', 'two', 'three', 'four']) { const e = { kind: 'q', q: 'tie ' + q, mode: 'everyday', tab: 'all' }; await LV.hist.add(e); l.push(e.at); } return l; });
@@ -248,7 +277,7 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
   await p.waitForSelector('#custodia .cu-tag');
   ok((await txt('#cu-title')) === 'Custodia' && (await txt('#cu-sheet')) === 'Ma feuille de secours' && /Vos clés/.test(await txt('#cu-board-h')) && /Rien ici ne quitte cet appareil/.test(await txt('#custodia .cu-lede')),
     'in French: Ma feuille de secours, Vos clés, and the lede');
-  ok(/Une copie de chaque phrase demande votre connexion/.test(await txt('#cu-open')) && /Phrases des sauvegardes/.test(await txt('#cu-lab')) && /Demande votre connexion/.test(await txt('#cu-lab')), 'the opened key, and its name and state under the dial, in French: ' + await txt('#cu-lab'));
+  ok(/Une copie de chaque phrase demande votre connexion/.test(await txt('#cu-open')) && /Phrases des sauvegardes/.test(await txt('#cu-lab')) && /Demande votre connexion/.test(await txt('#cu-lab')), 'the opened key, and its name and state under the arbour, in French: ' + await txt('#cu-lab'));
   await ctx.close();
   ({ ctx, p, errs } = await fresh({ settings: { lang: 'ht' }, hash: '#/custodia?key=signin' }));
   await p.waitForSelector('#custodia .cu-tag');
@@ -256,15 +285,15 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
   await ctx.close();
   ({ ctx, p, errs } = await fresh({ settings: { dress: 'night', dressHold: 1 }, hash: '#/custodia?key=own' }));
   await p.waitForSelector('#custodia .cu-tag');
-  const night = await p.evaluate(() => { const g = s => getComputedStyle(document.querySelector(s)); return { dress: document.documentElement.getAttribute('data-dress'), ring: g('#cu-tag-own').boxShadow, ptr: g('#custodia .cu-pointer').borderTopColor }; });
-  ok(night.dress === 'night' && /rgb\(226, 205, 160\)/.test(night.ring) && night.ptr === 'rgb(226, 205, 160)', 'by Night: the chosen key and the pointer in night champagne');
+  const night = await p.evaluate(() => { const g = s => getComputedStyle(document.querySelector(s)); return { dress: document.documentElement.getAttribute('data-dress'), ring: g('#cu-tag-own').boxShadow, glow: g('#cu-pk-own .pg-turn>svg').filter }; });
+  ok(night.dress === 'night' && /rgb\(226, 205, 160\)/.test(night.ring) && /rgba\(205, 176, 220/.test(night.glow), 'by Night: the chosen tag in night champagne, the chosen key glowing in night wisteria');
   ok(errs.length === 0, 'no error by Night' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
   await ctx.close();
   ({ ctx, p, errs } = await fresh({ viewport: { width: 390, height: 844 }, hash: '#/custodia?key=own' }));
   await p.waitForSelector('#custodia .cu-tag');
-  const phone = await p.evaluate(() => { const d = document.getElementById('cu-dial').getBoundingClientRect(), w = document.querySelector('#custodia .cu-words').getBoundingClientRect();
-    return { fits: document.scrollingElement.scrollWidth <= innerWidth + 1, dialFirst: d.bottom <= w.top + 1, dial: Math.round(d.width) }; });
-  ok(phone.fits && phone.dialFirst, 'on a phone nothing runs off the side, and the dial stands above the words (' + phone.dial + ' px)');
+  const phone = await p.evaluate(() => { const d = document.getElementById('cu-arbor').getBoundingClientRect(), w = document.querySelector('#custodia .cu-words').getBoundingClientRect();
+    return { fits: document.scrollingElement.scrollWidth <= innerWidth + 1, first: d.bottom <= w.top + 1, size: Math.round(d.width) }; });
+  ok(phone.fits && phone.first && phone.size === 224, 'on a phone nothing runs off the side, and the arbour (14rem, ' + phone.size + ' px) stands above the words');
   ok(errs.length === 0, 'no error on a phone' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
   await ctx.close();
   await b.close();

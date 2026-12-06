@@ -1286,8 +1286,10 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
     Clepsydra, Custodia the watch, Who is using Clavis, Lock and Sign out)
   node tests/t_settings182.js http://127.0.0.1:8151/clavis.html (the Settings page: the console, the rooms and sections in cards, the
     rows, Find a setting, Every setting at once, the day's tint on the chosen keys, the panel's key to the page, French, Kreyòl, a phone)
-  node tests/t_custodia183.js http://127.0.0.1:8151/clavis.html (Custodia's page: the ways in, the dial and its beads, each key's ways
-    back, the sealed copies of backup phrases shown after the password, the recovery sheet, French, Kreyòl, Night and a phone)
+  node tests/t_custodia183.js http://127.0.0.1:8151/clavis.html (Custodia's page: the ways in, Pergula and its keys (build 188: the
+    arbour, a key for each key Clavis keeps, in flower, in bud or bare, the turn when chosen, the arrow keys, the lean, the sway and the
+    petals resting out of sight and with Still), each key's ways back, the sealed copies of backup phrases shown after the password, the
+    recovery sheet, French, Kreyòl, Night and a phone)
   node tests/t_browser183.js http://127.0.0.1:8151/clavis.html [OUT_DIR] (the browser's bar by Night on the Mac, opened from Home, from
     History and as a New tab; the Mac by Day; Windows by Night; its two pictures go to OUT_DIR, or else to the folder it runs in)
   node tests/t_autocorrect184.js http://127.0.0.1:8151/clavis.html (autocorrect: the five lists in the page, 68 fixed examples in the
@@ -1307,6 +1309,11 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
     the app filled from app.json, with a stub webview package the test writes itself: pywebview is never imported; not a page test)
   node tests/t_refs187.js http://127.0.0.1:8151/clavis.html (no address that runs a script is drawn: LV.okRef, h() and UI.link, a
     crafted record brought back from a backup opened in the reader, a kept article cleaned twice the same to the letter)
+  node tests/t_links188.js http://127.0.0.1:8151/clavis.html (her link rule: the Terms' Read it in full measured on the real sheet; the
+    Studio's Why and Fold and its Read and Fold, What's new's Read more and Fold, and every word key the sweep finds carry that line and
+    step down under the pointer and the keyboard, their colour unchanged; a key drawn later has its line before it is painted; keys
+    with a face, tabs, chosen keys, grey words and .cv-ulk keys left alone; Still; 19 pages, sheets and rooms by Day and by Night with
+    no word key in colour left bare and none with two lines; the reader's refused links as plain words and its Original key)
   node tests/t_keeper187.js (a keeper planted at a test address in Chromium, then cleared by the DevTools method Windows uses; the
     page then comes from its own server, the marks standing for the library kept; serves its own pages, not a page test)
   node tests/u_gcm187.js (the sign-in's AES-GCM, read from src/lock.js as written, against Node's own AES-256-GCM, OpenSSL's; from the
@@ -1319,7 +1326,7 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
 - python3 -I tools/make_notices.py -> THIRD_PARTY_NOTICES.txt; node tools/terms_txt.js -> TERMS.txt and PRIVACY.txt (the words
   of src/terms.js, in English). tools/make_apps.py runs both and puts LICENCE.txt, TERMS.txt, PRIVACY.txt and
   THIRD_PARTY_NOTICES.txt in every app; it stops if LICENCE.txt differs from Ingenium's source/licence/LICENCE_clavis.txt.
-- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 187.
+- app.json: name Clavis, ids com.yannieforest.clavis / com.yannie.clavis, data folder Clavis, port 42071, build 188.
   Raise "pass" for each shipped build. Releases: tags clavis-mac (Clavis-Mac), clavis-windows (Clavis-Window),
   clavis-apk and clavis-ios (Clavis-IOS-Android). Every push that changes a project folder, on any branch, builds
   that app and replaces its release.
@@ -1338,6 +1345,14 @@ THE FAMILY'S CONVENTIONS (keep them)
 - No system popup: every list opens as the app's own menu; the right press opens the family's edit menu.
 - The side column is Carpe Diem's, to the pixel (see Stage 4c); only glyphs move, never the button.
 - Sleek and refined, never bulky: Inkwell's capsule keys and Ingenium's restraint are the measure.
+- HER LINK RULE (build 188, her words of 6 December 2026: "adopt this as a rule just like it is done in Ingenium for Clavis so that I
+  don't have to keep making that request and I can have full and exact parity throughout the app"): every word that can be pressed and
+  is drawn as words alone (no fill, no border, no shadow of its own), in colour or already underlined, carries the line of the Terms'
+  "Read it in full": its own colour at 55%, 1.5px thick, 3px below the letters; under the pointer or the keyboard's focus it steps to
+  5px and 2px with the app's spring; its colour never changes. src/links188.js gives every such key .cv-ul as it is drawn, and again
+  when the dress changes; src/clavis.css lists the words that are parts of a key (the Studio's Why, Fold and Read, What's new's Read
+  more and Fold) and an article's links in the reader. A key whose word is a part with its own line takes .cv-ulk, so that it carries
+  no line of its own (none under an arrow). tests/t_links188.js checks it on every page, sheet and room it opens, by Day and by Night.
 ```
 
 ## Stages
@@ -2282,3 +2297,61 @@ THE FAMILY'S CONVENTIONS (keep them)
   it and provide me with different options for me to choose from" (four original heads, none a dial or an orbit, drafted in the
   session's scratch as a preview on the real page: Catena, the keeper's chain; Arca, the casket of locks; Charta, the sealed charter;
   Pergula, the golden wisteria).
+- Build 188 (6 December): Custodia's new head, Pergula, the golden wisteria, the design she chose of the four; What's new as cards;
+  her link rule, kept as a rule from now on; the reader's refused links as plain words.
+  HER WORDS (6 December): "The "What's new" panel is just one long boring list. I want you to redesign it to better fit the app and
+  have a cleaner and more appealing design instead. I also want you to underline "Why" and "Fold" dark purple text and make them
+  animated upon hover just like the ones from the "Terms and Conditions", that way they all have the same animated and clickable as the
+  rest of the app. Please make the fix and adopt this as a rule just like it is done in Ingenium for Clavis so that I don't have to keep
+  making that request and I can have full and exact parity throughout the app. I also truly hate the Custodia page 3D design, I want you
+  to redo it because you are just copying Ingenium's design and just adding Clavis' logo in it which is really lazy and below my
+  standards. I want you to actually redesign it and provide me with different options for me to choose from." Of the four heads drawn
+  for her on the real page (Catena, Arca, Charta, Pergula; the preview is a private artifact): "I choose the 4th option - Pergula please
+  build it into the add and continue working on my list of requests."
+  PERGULA (src/pergula.js, new; src/custodia.js; src/clavis.css). Custodia's head is a gilded arbour hung with wisteria, drawn in SVG
+  layers set in 3D (perspective, translateZ). Each key Clavis keeps hangs from the arch on its own thread, under its own raceme: in full
+  flower when it has a way back (a gold key), in bud when it has none yet (a gold key, its bow in garnet), bare when there is nothing
+  to keep (a pewter key). Pressing a key, or the arrow keys (which wrap), chooses it: it turns once on its thread (1 s), glows in
+  wisteria, and its ways back open below, as its tag's do; the label under the arbour names it and its state. The pointer leans the
+  scene a little; the keys and six racemes sway; three petals fall. All of it rests out of sight (IntersectionObserver, .pg-rest),
+  after 40 s idle (cv-rest), and with Still or the system's reduced motion; with Still a key still opens. LV.pergula(keys, cur, pick)
+  gives {el, sig, cur, set(k, quiet)}; Custodia draws it again only when a key's state or the language changes (the focused key keeps
+  the focus), else it only sets the chosen key. Build 183's dial, and the astrolabe in Custodia's head with it, are gone.
+  WHAT'S NEW (src/ui2.js UI.whatsNew; src/clavis.css). Each build is a card on a fine champagne line: its number on a medallion (the
+  newest in polished gold, the others in ivory ringed with gold; by Night in dark bronze with gold figures), THE NEWEST in small capitals
+  over the newest, its headline in the serif, its points under small gilt diamonds (each new subject's first sentence in bold, under a
+  wisteria diamond). The newest stands open; Read more opens an older card (the fold grows, the arrow turns down), Fold closes it; a
+  folded card's points are inert. Each entry is held whole as NT("en", "fr", "ht") and cut into sentences as it is drawn; tools/i18n.py
+  now reads NT( as it reads T(, so the catalogue and the Studio's Words keep every entry (without that, 188 had dropped them).
+  THE LINK RULE (src/links188.js, new; the list in src/clavis.css). As written in THE FAMILY'S CONVENTIONS above: the Terms' line on every
+  word that can be pressed and is drawn as words alone, stepping down under the pointer and the keyboard, its colour never changing.
+  The sweep looks at each key as it is drawn (a MutationObserver answers before the page is painted) and at every key again when the
+  dress or a tint changes; why a key has its line ("line": it had one of its own; "colour": in colour) is kept, so that looking again by
+  Night keeps it. Left alone: keys with a face, tablists, menus, listboxes, radio groups, segments, chips, the code editor, Clavis's
+  name, an article in the reader (its links take the line from the stylesheet), keys that are chosen (aria-pressed, aria-selected,
+  aria-current), grey words, and .cv-ulk keys (What's new's Read more, the Studio's rows and its Fixing safely fold: their words carry the
+  line, the key none, so no line runs under an arrow). A scan of every page, sheet, room, Menu row and top bar key, by Day and by Night
+  (on the page as it stood just before the Studio's rows took .cv-ulk; the session's scratch, c188/scan188), found 73 word keys, none
+  without its line, none whose colour changes under the pointer; 74 keys given the line, none with two lines. Its 38 readings of a line
+  that did not move were taken with a sheet still over the page: each of those keys, pressed alone, steps from 3px to 5px. The motions
+  it seemed to take away were the browser's empty default (all, 0 s). Of Ingenium's rule (its builds 7.53 and 7.56, r343.js), read
+  only: the list and the sweep.
+  THE READER. A link whose address was refused (187) is plain words: no line, no hand, the paragraph's colour. The Original key is drawn
+  only for an address on the web (LV.safeUrl).
+  187's PROOF ON GITHUB'S MACHINES, read after 187 shipped: on the Mac and on Windows, the planted keeper answered for the page when the
+  clearing was left out ("HOLE SEEN"), so the Mac's web view does keep a keeper for this app; the app as it is cleared it (in 39 ms on
+  the Mac, 62 ms on Windows) and showed its own page, the marks kept.
+  TESTS. t_custodia183.js rewritten for Pergula (67 of 67 on the built page before the suite); t_links188.js new (42 of 42).
+  THE SUITE ON 188: 49 files (t_lang among them), one file at a time against the served page (15b654d8878c… at the start and at the end): 1,818 numbered checks passed, 0 failed, and t_lang's checks all passed.
+  PICTURES (from the real page): seven, sent to her in this chat: Pergula by Day, by Night and on a phone; What's new by Day with the newest open; an older card opened by Night; the Studio's Why underlined; the reader's refused link as plain words.
+  KREYÒL I AM NOT FULLY CERTAIN OF (in 188's What's new and Pergula's labels): "glisin" (wisteria, from the French glycine), "grap"
+  (raceme), "boujon" (bud), "toutouni" (bare; it is the word for naked, and "san flè", without flowers, may read better), "lozanj"
+  (diamond shape). To be confirmed by her.
+  STILL OPEN, NEXT: a baseline content security policy, measured first (the session's scratch holds a server that serves the page with
+  the policy report-only and logs what it would refuse); then the backups (what a backup brought back may write, field by field); then
+  the family's other desktop apps, which likely share 186's address and bridge pattern (not yet checked in their code). The catalogue
+  (tools/i18n.py) does not read eleven modules that carry their Kreyòl at the call (lock.js, custodia.js, settings.js, interpres.js,
+  bringin.js, facts.js, weather.js, edition_app.js, autocorrect.js, tips.js, pergula.js): their sentences are in the app in three
+  languages, but not in the catalogue or the Studio's Words. The chosen key of a segmented choice by Day still waits on her word.
+  Spanish next among the languages, then Italian and Portuguese. The live time opening Sky in Ingenium and Phaistos is with the other
+  session.
