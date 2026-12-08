@@ -1252,6 +1252,8 @@ HOW IT IS BUILT AND TESTED (in the clavis folder)
 - node tools/logo_art.js         -> art/logo (the astrolabe painted in polished gold by src/astro3d.js; build 153), then build.py again
 - python3 -I tools/make_apps.py  -> Mac project/ here, the other repos' projects, their workflows, the web copy
 - python3 -I tools/i18n.py       -> i18n/catalogue.json and i18n/review.html; lists any line without its Kreyòl
+- python3 -I tools/tabula_from_ingenium.py [INGENIUM_APPS] -> vendor/apps/tabula.html, Tabula with every fix Ingenium's Tabula has
+  (build 192; by default it reads ../Ingenium-Mac-Mini/source/build/apps), then build.py
 - python3 -I tools/make_ac.py SOURCES -> vendor/ac-en.txt, ac-en-fix.txt, ac-en-freq.txt, ac-fr.txt and ac-ht.txt, autocorrect's lists
   (build 184; the sources are named at the top of make_ac.py and are not kept in the repository). Its own words and its Kreyòl come
   from i18n/catalogue.json, so after any change of words the order is: i18n.py, make_ac.py, build.py, make_apps.py.
@@ -2355,3 +2357,21 @@ THE FAMILY'S CONVENTIONS (keep them)
   languages, but not in the catalogue or the Studio's Words. The chosen key of a segmented choice by Day still waits on her word.
   Spanish next among the languages, then Italian and Portuguese. The live time opening Sky in Ingenium and Phaistos is with the other
   session.
+- Build 192 (8 December): the Desk's Tabula with every fix Ingenium's Tabula has.
+  HER WORDS (8 December): "I want the Tabula fixes to be applied to all of my apps and editions that carry Tabula across the board, not
+  just limited to Ingenium's Tabula."
+  FOUND. vendor/apps/tabula.html was Tabula's own file, byte for byte Ingenium's source/build/apps/tabula.html, while Ingenium lays nine
+  fixes on it as it builds its page (R124 every part of a document kept when it saves itself; R127 a thesis of 100,000 words; R128
+  paragraphs that run on across pages; R129 the raised pages when it stands alone; R130 footnotes at each page's foot; R132 the larger
+  store; 6.8.1 no "Header" and "Footer" words in its PDF and Word files, and a ribbon that works at the first press; 8.41 the Comments
+  and the Header and Footer by Night, raised comment cards, no empty Header or Footer on a file opened from the device, a key that folds
+  away the bar of Write, Documents, Daily and Conversations, and no grey strip at the top). Clavis's Desk had none of them.
+  NOW. Ingenium keeps the fixes in one list, source/build/apps/tabula_chain.py, which its page builds with too (8.41).
+  tools/tabula_from_ingenium.py (new) runs that list on Ingenium's tabula.html and writes vendor/apps/tabula.html; it stops if the list
+  did not run in full. The result is byte for byte the Tabula of Ingenium 8.41's page before Ingenium's own house steps (house_patch,
+  storage_shim, safe_import_patch), which stay Ingenium's. Run it, then build.py, whenever Ingenium's Tabula changes.
+  NOT CHANGED, NOTED. Scriba: Ingenium's apps/scriba.html is newer than vendor/apps/scriba.html (253,303 bytes against 232,573). Abacus
+  and Imago are Ingenium's files, but without the ribbon fixes Ingenium lays on them (abacus_ribbon_patch.py, imago_ribbon_patch.py).
+  Neither was asked for; both wait on her word.
+  KREYÒL I AM NOT FULLY CERTAIN OF (192's What's new): "sove tèt li" (saves itself), "riban" (ribbon), "pliye" (folds away), "bann gri"
+  (grey strip). Tabula has no Kreyòl of its own, so the bar's names stay in English there (Write, Documents, Daily, Conversations).
