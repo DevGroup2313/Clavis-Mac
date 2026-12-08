@@ -36,7 +36,7 @@ function lum(c) { const m = String(c || '').match(/[\d.]+/g); if (!m) return 1; 
     s841: !!document.getElementById('tab-841'), keep: typeof window.__tab841Keep === 'function', tabsScript: !!document.getElementById('tab-841-tabs'),
     big: /tabula-big/.test(document.documentElement.innerHTML), editor: !!document.getElementById('editor'),
     pn: (() => { const e = document.querySelector('.pn'); return e ? getComputedStyle(e).display : 'none (no strip)'; })() }));
-  ok(marks.s841 && marks.keep && marks.tabsScript, 'Tabula on the Desk carries 8.41\'s fixes (' + JSON.stringify(marks) + ')');
+  ok(marks.s841 && marks.keep && marks.tabsScript, 'Tabula on the Desk carries Ingenium 8.42\'s fixes (' + JSON.stringify(marks) + ')');
   ok(marks.big, 'and the earlier steps: the larger store (R127, R132) is named in its page');
   ok(/^none/.test(marks.pn), 'the grey strip at the top is gone (' + marks.pn + ')');
 

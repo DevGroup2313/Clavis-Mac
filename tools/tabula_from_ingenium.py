@@ -6,7 +6,7 @@ board, not just limited to Ingenium's Tabula."
 Found: the Desk carried Tabula's own file (vendor/apps/tabula.html, byte for byte Ingenium's source/build/apps/tabula.html) without
 the fixes Ingenium lays on it when it builds its page. So Clavis's Tabula lacked: every part of a document kept when it saves itself,
 a thesis of 100,000 words, paragraphs that run on across pages, the raised pages, footnotes at each page's foot, the larger store, no
-"Header" and "Footer" words in its PDF and Word files, a ribbon that works at the first press, and Ingenium 8.41's: the Comments and
+"Header" and "Footer" words in its PDF and Word files, a ribbon that works at the first press, and Ingenium 8.42's: the Comments and
 the Header and Footer by night, raised comment cards, no empty Header or Footer on a file opened from the device, the bar of Write,
 Documents, Daily and Conversations that folds away, and no grey strip at the top.
 
@@ -32,7 +32,7 @@ def main():
     apps = os.path.abspath(apps)
     chain = os.path.join(apps, "tabula_chain.py")
     if not os.path.isfile(chain):
-        raise SystemExit("no tabula_chain.py in %s: Ingenium 8.41 or later is needed" % apps)
+        raise SystemExit("no tabula_chain.py in %s: Ingenium 8.42 or later is needed" % apps)
     spec = importlib.util.spec_from_file_location("tabula_chain", chain)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)

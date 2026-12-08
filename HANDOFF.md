@@ -2363,12 +2363,14 @@ THE FAMILY'S CONVENTIONS (keep them)
   FOUND. vendor/apps/tabula.html was Tabula's own file, byte for byte Ingenium's source/build/apps/tabula.html, while Ingenium lays nine
   fixes on it as it builds its page (R124 every part of a document kept when it saves itself; R127 a thesis of 100,000 words; R128
   paragraphs that run on across pages; R129 the raised pages when it stands alone; R130 footnotes at each page's foot; R132 the larger
-  store; 6.8.1 no "Header" and "Footer" words in its PDF and Word files, and a ribbon that works at the first press; 8.41 the Comments
+  store; 6.8.1 no "Header" and "Footer" words in its PDF and Word files, and a ribbon that works at the first press; 8.42 the Comments
   and the Header and Footer by Night, raised comment cards, no empty Header or Footer on a file opened from the device, a key that folds
   away the bar of Write, Documents, Daily and Conversations, and no grey strip at the top). Clavis's Desk had none of them.
-  NOW. Ingenium keeps the fixes in one list, source/build/apps/tabula_chain.py, which its page builds with too (8.41).
+  NOW. Ingenium keeps the fixes in one list, source/build/apps/tabula_chain.py, which its page builds with too (Ingenium 8.42; the
+  step's name and mark say 841, the release it was made for, but another session released 8.41 first, so these fixes reach Ingenium
+  in 8.42).
   tools/tabula_from_ingenium.py (new) runs that list on Ingenium's tabula.html and writes vendor/apps/tabula.html; it stops if the list
-  did not run in full. The result is byte for byte the Tabula of Ingenium 8.41's page before Ingenium's own house steps (house_patch,
+  did not run in full. The result is byte for byte the Tabula of Ingenium 8.42's page before Ingenium's own house steps (house_patch,
   storage_shim, safe_import_patch), which stay Ingenium's. Run it, then build.py, whenever Ingenium's Tabula changes.
   NOT CHANGED, NOTED. Scriba: Ingenium's apps/scriba.html is newer than vendor/apps/scriba.html (253,303 bytes against 232,573). Abacus
   and Imago are Ingenium's files, but without the ribbon fixes Ingenium lays on them (abacus_ribbon_patch.py, imago_ribbon_patch.py).
