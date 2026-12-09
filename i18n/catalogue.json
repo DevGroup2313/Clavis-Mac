@@ -17519,6 +17519,15 @@
 "ht": "Kesyon premye lansman an, fè Clavis navigatè w, rete an silans pandan aplikasyon an ap verifye tèt li, e chak vèsyon pase tès li yo ankò."
 },
 {
+"en": "The five app keys in the Menu (Tabula, Abacus, Imago, Scriba and Fontes) are back to their standard stones, in the same design and colours as in Carpe Diem, by Day and by Night. On the Quiet Screen, the birds that cross the sky by day are now white, and the clouds drift fast enough to be seen, their shadows moving over the city the same way.",
+"fr": "Les cinq touches des applications dans le Menu (Tabula, Abacus, Imago, Scriba et Fontes) retrouvent leurs pierres habituelles, du même dessin et des mêmes couleurs que dans Carpe Diem, de Jour comme de Nuit. Sur l’écran calme, les oiseaux qui traversent le ciel de jour sont désormais blancs, et les nuages dérivent assez vite pour qu’on les voie bouger, leurs ombres glissant sur la cité dans le même sens.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Senk bouton aplikasyon yo nan Meni an (Tabula, Abacus, Imago, Scriba ak Fontes) retounen ak wòch nòmal yo, menm desen ak menm koulè ak nan Carpe Diem, lajounen kou lannwit. Sou ekran kalm nan, zwazo ki travèse syèl la lajounen yo blan kounye a, epi nwaj yo deplase ase vit pou ou wè yo ap mache, lonbraj yo glise sou vil la nan menm direksyon an."
+},
+{
 "en": "The free dictionary, with every sense, in many languages.",
 "fr": "Le dictionnaire libre, avec tous les sens, en de nombreuses langues.",
 "where": [

@@ -95,20 +95,26 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
      this same browser: Tabula 67, Abacus 69.5, Imago 63.9, Scriba 81.8 by 26 px); and build 143, her words (28 November): "even the apps
      buttons are wider than needed": the same stones, 26 px high, closer about their names (9 px either side of the name, not 14) */
   const dock = await p.$$eval('.sheet .mn-group[data-group="apps"] .mn-app', l => l.map(e => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
-    return { id: e.id, gem: e.getAttribute('data-gem'), w: r.width, h: r.height, svg: /data:image\/svg\+xml/.test(getComputedStyle(e, '::after').borderImageSource), font: cs.fontFamily, color: cs.color }; }));
+    return { id: e.id, gem: e.getAttribute('data-gem'), w: r.width, h: r.height, svg: /data:image\/svg\+xml/.test(cs.backgroundImage), font: cs.fontFamily, color: cs.color }; }));
   const WANT = { 'mn-tabula': 57, 'mn-abacus': 59.5, 'mn-imago': 53.9, 'mn-scriba': 71.8, 'mn-fontes': 72.4 };
   ok(dock.length === 5 && dock.every(d => Math.abs(d.w - WANT[d.id]) < 0.6 && d.h === 26), 'each app a stone 26 px high, closer about its name than the dock\'s (' + dock.map(d => d.id.slice(3) + ' ' + Math.round(d.w * 10) / 10 + '×' + d.h).join(', ') + ')');
-  /* build 173 (her words, 3 December 2026: "not like cut gemstones"): each a step cut drawn over the key (tools/gem_cut.py); Fontes, a pale
-     champagne stone, lettered in dark ink */
-  ok(dock.map(d => d.gem).join('|') === 'tabula|abacus|imago|scriba|fontes' && dock.every(d => d.svg && /Georgia/.test(d.font) && (d.gem === 'fontes' ? d.color !== 'rgb(255, 255, 255)' : d.color === 'rgb(255, 255, 255)')), 'each in its own cut stone and colour, lettered in white Georgia (Fontes in dark ink)');
-  const cut = await p.$eval('#mn-imago', e => { const cs = getComputedStyle(e), a = getComputedStyle(e, '::after'); return { radius: cs.borderTopLeftRadius, inset: cs.boxShadow, slice: a.borderImageSlice, filter: cs.filter }; });
-  ok(cut.radius === '0px' && cut.inset === 'none' && /^9 fill$/.test(cut.slice) && /drop-shadow/.test(cut.filter), 'cut, not smooth: no rounded corners and no soft shading inside; its corners drawn true (9-pixel slices); its shadow cast by the cut outline (' + JSON.stringify(cut) + ')');
+  /* build 194 (her words, 9 December 2026: "give them their standard design and colour ... I want full parity"): each app in Carpe Diem's own
+     stone and colour, lettered in white Georgia; Fontes the pale parchment stone in Carpe Diem's deep teal (the step cut of build 173 is gone) */
+  ok(dock.map(d => d.gem).join('|') === 'tabula|abacus|imago|scriba|fontes' && dock.every(d => d.svg && /Georgia/.test(d.font) && (d.gem === 'fontes' ? d.color === 'rgb(15, 75, 102)' : d.color === 'rgb(255, 255, 255)')), 'each in its own stone and colour, lettered in white Georgia (Fontes in Carpe Diem\'s deep teal): ' + dock.map(d => d.gem + ' ' + d.color).join(', '));
+  const cut = await p.$eval('#mn-imago', e => { const cs = getComputedStyle(e), a = getComputedStyle(e, '::after'); return { radius: cs.borderTopLeftRadius, inset: cs.boxShadow, top: cs.borderTopColor, bottom: cs.borderBottomColor, after: a.content, filter: cs.filter }; });
+  ok(cut.radius === '8px' && /rgba\(198, 166, 104, 0\.55\) 0px 0px 0px 1px inset/.test(cut.inset) && /rgba\(16, 42, 58, 0\.24\) 0px 3px 6px/.test(cut.inset) && cut.top === 'rgba(255, 255, 255, 0.42)' && cut.bottom === 'rgba(0, 0, 0, 0.55)' && (cut.after === 'none' || cut.after === 'normal') && cut.filter === 'none', 'Carpe Diem\'s stone: 8-pixel corners, its gilt line and cast shadow, lit above and shaded below, no cut drawing laid over it (' + JSON.stringify(cut) + ')');
   ok(await p.$$eval('.sheet .mn-group[data-group="apps"] .mn-dock', l => l.length === 1 && getComputedStyle(l[0]).display === 'flex' && getComputedStyle(l[0]).columnGap === '7px' && getComputedStyle(l[0]).justifyContent === 'center'), 'a row of stones 7 px apart, centred in the Menu');
   ok(!!(await p.$('#mn-scriba .cv-nib svg')), 'Scriba with its nib and sound waves, as in the dock');
   const ab = await (await p.$('#mn-abacus')).boundingBox(); await p.mouse.move(ab.x + ab.width / 2, ab.y + ab.height / 2); await p.waitForTimeout(400);
-  const abh = await p.$eval('#mn-abacus', e => ({ svg: /data:image\/svg\+xml/.test(getComputedStyle(e, '::after').borderImageSource), t: getComputedStyle(e).transform }));
-  ok(abh.svg && /matrix\(1, 0, 0, 1, 0, -2\)/.test(abh.t), 'under the pointer the stone keeps its face and rises (' + abh.t + ')');
+  const abh = await p.$eval('#mn-abacus', e => ({ svg: /data:image\/svg\+xml/.test(getComputedStyle(e).backgroundImage), t: getComputedStyle(e).transform }));
+  ok(abh.svg && /matrix\(1, 0, 0, 1, 0, -3\)/.test(abh.t), 'under the pointer the stone keeps its face and rises 3 px, as in Carpe Diem (' + abh.t + ')');
   await p.screenshot({ path: out + '/desk-menu-dock.png' });
+  /* build 194: by Night, Carpe Diem's night stone: a soft white name (Fontes in its night teal), a breath of light under the drawing */
+  await p.mouse.move(4, 600); await p.evaluate(() => LV.set('dress', 'night')); await p.waitForTimeout(400);
+  const nst = await p.$$eval('.sheet .mn-group[data-group="apps"] .mn-app', l => l.map(e => { const cs = getComputedStyle(e); return [e.getAttribute('data-gem'), cs.color, cs.backgroundColor, /rgba\(255, 255, 255, 0\.4\) 0px 1px 0px 0px inset/.test(cs.boxShadow)]; }));
+  ok(nst.length === 5 && nst.every(n => (n[0] === 'fontes' ? n[1] === 'rgb(13, 63, 87)' : n[1] === 'rgb(232, 232, 236)') && n[2] === 'rgba(255, 255, 255, 0.06)' && n[3]), 'by Night, Carpe Diem\'s night stones: ' + nst.map(n => n[0] + ' ' + n[1]).join(', '));
+  await p.screenshot({ path: out + '/desk-menu-dock-night.png' });
+  await p.evaluate(() => LV.set('dress', 'day')); await p.waitForTimeout(300);
   await p.click('#mn-scriba'); await p.waitForTimeout(500);
   ok(await p.evaluate(() => LV.desk.state().active === 'scriba' && LV.desk.state().shown), 'and opens Scriba');
   ok(errs.length === 0, 'no script errors' + (errs.length ? ': ' + errs.slice(0, 4).join(' | ') : ''));

@@ -57,6 +57,14 @@
    Reduce motion), a press is still answered: the scene moves for about four seconds (or while the birds fly) and then
    holds still again. The pointer moving over the water leaves a faint wake. A frame that never comes (some WebKit
    screens lose one) is asked for again after 0.7 seconds, so the scene can never stand still for good.
+   Version 3.5 (9 December 2026): while motion is held still, a press's few seconds of motion go on even when the app writes
+   its own page's attributes meanwhile (Carpe Diem writes its body's class at each press, and each write dressed the screen
+   again, which stopped the motion after two or three frames, so the press seemed unanswered).
+   Version 3.6 (9 December 2026), at her words "I want the black birds that appear on the Velaris’ Day mode look needs to be
+   made white instead of black" and "The clouds are not moving on the Quiet Screen 3D cities": the birds are white, in every
+   city, with a soft grey-blue edge so that they read on the pale sky and on the white clouds, and their mirror image in the
+   water is pale too; the clouds drift about seven times faster than before, so that their motion is seen, and their
+   shadows drift over the land the same way as the clouds (before, they drifted the other way).
    Light on the device (it must never lag or slow any device): the scene is
    drawn small and spread to the screen (about 400,000 points on a computer, 240,000 on a phone or tablet, 160,000 on a slow
    one or a low battery), 20 times a second (15 on a phone or tablet, 12 on a slow device or a low battery, 10 while another
@@ -85,7 +93,8 @@
 .qsc-screen[data-qsc-gl="1"] .qsc-cv{opacity:1}
 /* the rendered land (when the app has one), drawn sharp over the band of the screen it is in */
 .qsc-ov{position:absolute;left:0;top:0;width:100%;display:block;opacity:0;transition:opacity .9s ease}
-.qsc-birds{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible;fill:#12141c}
+.qsc-birds{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible;fill:#fbfcfe;
+  stroke:rgba(58,72,98,.55);stroke-width:1.2px;stroke-linejoin:round;paint-order:stroke}
 .qsc-screen[data-qsc-gl="1"] .qsc-ov{opacity:1}
 .qsc-paint{position:absolute;top:0;right:0;bottom:0;left:0;
   background:linear-gradient(var(--qsc-dim,rgba(0,0,0,0)),var(--qsc-dim,rgba(0,0,0,0))),
@@ -518,8 +527,9 @@ var FS=[
    lifted, warmed a little, and eased at the top so that nothing glares (a quiet screen stays calm by day too) */
 "vec3 dlift(vec3 c,float k){if(k<=0.0)return c;c=pow(max(c*k,vec3(0.0)),vec3(0.90))*vec3(1.05,1.0,0.92);return c/(1.0+0.10*c);}",
 /* the sky by day (3.2; uC.y): brighter and a little warmer on the sun's side (the sun is behind the eye, uC.w its
-   bearing); white clouds on a layer far overhead, so that they grow smaller towards the far shore, drifting slowly
-   (uC.z), lit on top and grey-blue beneath, thinned behind the words */
+   bearing); white clouds on a layer far overhead, so that they grow smaller towards the far shore, drifting
+   (uC.z; since 3.6 fast enough to be seen: overhead they cross the screen in about two minutes, low over the far shore
+   more slowly, as far clouds do), lit on top and grey-blue beneath, thinned behind the words */
 "vec3 daysky(vec3 c,float az,float up,float refl){float sd=cos(az-uC.w);",
 "  c+=vec3(0.06,0.06,0.05)*smoothstep(-0.4,1.0,sd)*exp(-up*2.5);",
 "  if(up>0.008){float t=1.0/(sin(up)+0.04);vec2 P=vec2(sin(az),cos(az))*t*0.60+vec2(uC.z,uC.z*0.31);",
@@ -544,7 +554,7 @@ var FS=[
 "      float y=0.42*sin(min(u,1.0)*2.6)*(0.55+0.45*fl)+(0.10+0.38*fl)*u-0.06;",
 "      float d=abs(p.y-y)-(0.14*(1.0-0.60*min(u,1.0))+0.03);",
 "      a=max(a,smoothstep(aa,0.0,d)*smoothstep(1.12,0.95,u));}}",
-"  return mix(c,vec3(0.07,0.08,0.11),a*uBd.w*0.50);}",
+"  return mix(c,vec3(0.93,0.95,0.98),a*uBd.w*0.42);}",
 /* the sky in a direction w (refl: seen in the water) */
 "vec3 sky(vec3 w,float refl){float az=atan(w.x,-w.z),el=asin(clamp(w.y,-1.0,1.0)),up=max(el,0.0),N=uA.z,E=uB.y;",
 "  vec3 c=mix(cLo,cHi,pow(clamp(up/0.36,0.000001,1.0),0.62));",
@@ -577,7 +587,7 @@ var FS=[
 "  float A=0.0;",
 "  if(wB>0.0&&el<uLe.x){float k=wB*uLe.w;vec3 g=texture2D(tG,vec2(lu,(uLe.x-el)/(uLe.x-uLd.w))).rgb;float vl=(uLd.z-el)/(uLd.z-uLd.w);",
 "    if(vl>0.0&&(refl>0.5||uLe.y<0.5)){vec3 ld=dlift(texture2D(tL,vec2(lu,vl)).rgb,uDy.x);vec2 mk=texture2D(tM,vec2(lu,vl)).rg;A=mk.r*k;",
-"      if(uC.y>0.5)ld*=1.0-smoothstep(0.55,0.76,texture2D(tN,vec2(az*0.9-uC.z/0.54,el*6.0+0.23)).g)*vec3(0.26,0.25,0.22);",
+"      if(uC.y>0.5)ld*=1.0-smoothstep(0.55,0.76,texture2D(tN,vec2(az*0.9+uDy.y,el*6.0+0.23)).g)*vec3(0.26,0.25,0.22);",
 "      c=c*(1.0-A)+mix(ld,hzc()*0.95*mk.r,mk.g*(1.0-0.45*uC.y))*k;}",
 "    c+=g*k*(1.0-uC.y);}",
 /* the mist low over the water (thinner over the land: uLe.z) */
@@ -700,7 +710,8 @@ var SFS=[
 
 /* ---------- the drawing: the rendered land, sharp, on its own clear canvas over the band of the screen it is in ----------
    Each point: its bearing and height through the same camera; the land there (faded into the haze as the mask says; by
-   day, the soft shadows of passing clouds drifting slowly across it, about a tenth of a degree a second), its lights
+   day, the soft shadows of passing clouds drifting across it the same way as the clouds, about a fifth of a degree a
+   second), its lights
    (each flickering a little), the mist, the lantern's glow in front of it, and the scene's own darkening at the edges;
    clear where there is no land (the sky and the water show through from the scene below) */
 var OFS=[
@@ -733,7 +744,7 @@ var OFS=[
 "  if(A<0.002){gl_FragColor=vec4(0.0);return;}",
 "  vec3 ld=dlift(texture2D(tL,t).rgb,uLs.w);",
 "  if(uFc.x>0.0)ld=falls(ld,az,el,uF.y);",
-"  if(uLs.z>0.5)ld*=1.0-smoothstep(0.55,0.76,texture2D(tN,vec2(az*0.9-uF.y/600.0,el*6.0+0.23)).g)*vec3(0.26,0.25,0.22);",
+"  if(uLs.z>0.5)ld*=1.0-smoothstep(0.55,0.76,texture2D(tN,vec2(az*0.9+uFc.z,el*6.0+0.23)).g)*vec3(0.26,0.25,0.22);",
 "  vec3 col=mix(ld,mix(cLo,cHz,0.42)*0.95*mk.r,mk.g*(1.0-0.45*uLs.z))*wB;",
 "  float n=texture2D(tN,t*uLs.xy/300.0).b,m=texture2D(tN,t*uLs.xy/211.0+0.37).r,T=uF.y;",
 "  float fl=1.0+0.07*sin(T*(2.1+1.8*n)+n*61.0)+0.05*sin(T*(5.3+2.9*m)+m*47.0);",
@@ -1156,7 +1167,7 @@ function Scene(root,stage,H){
     g.activeTexture(g.TEXTURE2);g.bindTexture(g.TEXTURE_2D,o.T.m);g.activeTexture(g.TEXTURE3);g.bindTexture(g.TEXTURE_2D,o.T.n);
     g.uniform4f(U.uO,o.top/H0,o.h/H0,0,0);g.uniform4f(U.uA,ASP,TANY,N,k);g.uniformMatrix3fv(U.uCM,false,F32.cm);
     g.uniform4f(U.uLd,M.az[0]*DEG,M.az[1]*DEG,M.el[0]*DEG,M.el[1]*DEG);g.uniform4f(U.uLs,M.size[0],M.size[1],o.dy?1:0,dayK());
-    var FA=fallsOf(M);g.uniform4f(U.uFc,FA.n,FA.n?1:0,0,0);if(FA.n){g.uniform4fv(U.uFa,FA.a);g.uniform4fv(U.uFb,FA.b);}
+    var FA=fallsOf(M);g.uniform4f(U.uFc,FA.n,FA.n?1:0,fr(T/300),0);if(FA.n){g.uniform4fv(U.uFa,FA.a);g.uniform4fv(U.uFb,FA.b);}
     g.uniform4f(U.uF,lf,T%600,MIST_LAND,E?1:0);g.uniform4f(U.uOg,fr(0.0011*T),0,fr(0.0052*T),fr(0.0031*T));
     g.uniform3f(U.uCam,cp[0],cp[1],cp[2]);g.uniform4f(U.uOrb,orbX,ly,orbZ,R0);
     var cl=[["cLo","skyLo"],["cHz","haze"],["cMs","mist"],["cRm","lightRim"],["cLt","light"]];
@@ -1327,7 +1338,7 @@ function Scene(root,stage,H){
     var lf=landFade(t),LM=TX.l&&lf>0?LD.meta:null;
     if(LM){gl.uniform4f(UM.uLd,LM.az[0]*DEG,LM.az[1]*DEG,LM.el[0]*DEG,LM.el[1]*DEG);gl.uniform4f(UM.uLe,LM.glow.el[0]*DEG,ovOn()?1:0,MIST_LAND,lf);}
     else{gl.uniform4f(UM.uLd,10,11,0,0);gl.uniform4f(UM.uLe,0,0,1,0);}
-    gl.uniform2f(UM.uRes,cv.width,cv.height);gl.uniform4f(UM.uA,ASP,TANY,N,k);gl.uniform4f(UM.uB,st?1:0,E?1:0,2*TANY/cv.height,fl);gl.uniform4f(UM.uC,D,dy?1:0,(T*0.0009)%64,LD?LD.sun:2.2);
+    gl.uniform2f(UM.uRes,cv.width,cv.height);gl.uniform4f(UM.uA,ASP,TANY,N,k);gl.uniform4f(UM.uB,st?1:0,E?1:0,2*TANY/cv.height,fl);gl.uniform4f(UM.uC,D,dy?1:0,(T*0.006)%60,LD?LD.sun:2.2);
     gl.uniform3f(UM.uCam,cp[0],cp[1],cp[2]);
     var cm=F32.cm;cm[0]=B.R[0];cm[1]=B.R[1];cm[2]=B.R[2];cm[3]=B.U[0];cm[4]=B.U[1];cm[5]=B.U[2];cm[6]=-B.F[0];cm[7]=-B.F[1];cm[8]=-B.F[2];gl.uniformMatrix3fv(UM.uCM,false,cm);
     F32.lr.set(M);gl.uniformMatrix3fv(UM.uLR,false,F32.lr);
@@ -1337,7 +1348,7 @@ function Scene(root,stage,H){
     gl.uniform4f(UM.uOg,fr(0.0011*T),0,fr(0.0052*T),fr(0.0031*T));
     /* the northern lights (starlit): their folds drift (once in 140 and 90 seconds), their rays slide; fainter at the blue hour */
     gl.uniform4f(UM.uAu,fr(T/140),fr(T/90),(T*0.0035)%64,E||dy?0:(night?0.62:0.16));
-    gl.uniform4f(UM.uW,wordsN[0],wordsN[1],wordsN[2],wordsN[3]);gl.uniform4f(UM.uDy,dayK(),0,0,0);var fb=flight(T2,dy);gl.uniform4f(UM.uBd,fb[0],fb[1],fb[2],fb[3]);gl.uniform4f(UM.uBe,fb[4],fb[5],0,0);
+    gl.uniform4f(UM.uW,wordsN[0],wordsN[1],wordsN[2],wordsN[3]);gl.uniform4f(UM.uDy,dayK(),fr(T/300),0,0);var fb=flight(T2,dy);gl.uniform4f(UM.uBd,fb[0],fb[1],fb[2],fb[3]);gl.uniform4f(UM.uBe,fb[4],fb[5],0,0);
     gl.uniform4f(UM.uRp,(2.4*T)%TAU,0.040*(st?0.4:1),TAU/1.05,0.36);
     var rg=F32.rg;for(var i=0;i<6;i++){rg[i*4]=rings[i][0];rg[i*4+1]=rings[i][1];rg[i*4+2]=st&&!bu?-1:T2-rings[i][2];rg[i*4+3]=rings[i][3]*fo;}gl.uniform4fv(UM.uRg,rg);
     gl.uniform4f(UM.uMn,moon[0],moon[1],moon[2],mw);gl.uniform4f(UM.uSk,AZR,WD.HF,WD.HN,1);gl.uniform4f(UM.uRv,WD.river[0],WD.river[1],WD.river[2],WD.river[3]);
@@ -1403,6 +1414,10 @@ function Scene(root,stage,H){
     clearTimeout(relT);relT=setTimeout(release,RELEASE_AFTER);}
   /* the app's colours, day or night, or motion turned down or up while it is open */
   function restyle(isStill,isNight){var wasStill=still;still=!!isStill;night=!!isNight;dirty=true;
+    /* 3.5: a page may write its own attributes at any moment (Carpe Diem writes its body's class at each press), and each write
+       dresses the screen again: while it is held still, a press's few seconds of motion now go on through it (they stopped after
+       two or three frames, so a press seemed unanswered) */
+    if(still&&wasStill&&burstTo>0){if(!run){run=true;kick();}return;}
     if(still){run=false;halt();once();try{H.breathChanged&&H.breathChanged();}catch(e){}return;}
     if(wasStill&&!still){bt0=now();lastIn=bt0;lastPhase=0;rest=false;setRest(false);try{H.breathChanged&&H.breathChanged();}catch(e){}}
     if(!run&&!rest){run=true;kick();}else once();}

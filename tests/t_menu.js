@@ -50,7 +50,7 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
   ok(cols === 3, 'three to a row');
   /* build 173 (her words, 3 December 2026): Fontes among the apps, beside Scriba, with its own mark on its own stone */
   const fontes = await p.evaluate(() => { const f = document.getElementById('mn-fontes'), w = f && f.querySelector('.cv-well svg'), prev = f && f.previousElementSibling;
-    return { gem: f && f.classList.contains('cv-gem') && f.getAttribute('data-gem'), mark: !!w, after: prev && prev.id, stone: f && /^url\("data:image\/svg/.test(getComputedStyle(f, '::after').borderImageSource) }; });
+    return { gem: f && f.classList.contains('cv-gem') && f.getAttribute('data-gem'), mark: !!w, after: prev && prev.id, stone: f && /^url\("data:image\/svg/.test(getComputedStyle(f).backgroundImage) }; });
   ok(fontes.gem === 'fontes' && fontes.mark && fontes.stone && fontes.after === 'mn-scriba', 'Fontes is a stone among the apps, its mark on it, beside Scriba: ' + JSON.stringify(fontes));
   const disp = await p.evaluate(() => { const r = document.getElementById('mn-display').getBoundingClientRect(); return Math.round(r.width) + '×' + Math.round(r.height); });
   ok(+disp.split('×')[0] < 260 && +disp.split('×')[1] < 46, 'Display and settings, one compact key: ' + disp);
