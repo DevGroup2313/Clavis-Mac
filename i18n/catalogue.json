@@ -11961,6 +11961,15 @@
 "ht": "nan paj la"
 },
 {
+"en": "On the Quiet Screen, the lantern on the water is now drawn as sharp as your screen. The pointer turns into a hand over it; under the pointer it brightens a little and its glow widens, and when you press it, it flares, dips into the water and rocks while two rings spread from it. The key at the top right that opens Explore is now a small landscape sign, hills under the sun by day and under the moon by night, on clear glass that lets the scene show through, so it no longer stands out. When motion is held still, the screen now truly rests.",
+"fr": "Sur l’écran calme, la lanterne sur l’eau est désormais dessinée aussi nette que votre écran. Le pointeur devient une main au-dessus d’elle ; sous le pointeur, elle s’éclaire un peu et son halo s’élargit, et quand vous la touchez, elle s’illumine, plonge dans l’eau et se balance tandis que deux cercles s’étendent autour d’elle. La touche en haut à droite qui ouvre Explorer est maintenant un petit paysage, des collines sous le soleil le jour et sous la lune la nuit, sur un verre clair qui laisse voir la scène, si bien qu’elle ne ressort plus. Quand le mouvement est tenu immobile, l’écran se repose désormais vraiment.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Sou ekran kalm nan, lantèn ki sou dlo a parèt kounye a osi klè ke ekran ou. Pwentè a tounen yon men lè li sou li; lè pwentè a sou li, li vin yon ti jan pi klere epi limyè ki antoure l la vin pi laj, epi lè ou peze l, li klere fò, li plonje nan dlo a epi li balanse pandan de sèk ap louvri soti nan li. Bouton anwo adwat ki ouvri Eksplore a se kounye a yon ti desen peyizaj, ti mòn anba solèy la lajounen ak anba lalin nan lannwit, sou yon vè klè ki kite sèn nan parèt, konsa li pa kanpe deyò ankò. Lè mouvman an rete kanpe, ekran an vrèman repoze kounye a."
+},
+{
 "en": "on this device",
 "fr": "sur cet appareil",
 "where": [

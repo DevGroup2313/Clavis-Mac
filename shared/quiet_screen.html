@@ -86,6 +86,19 @@
    the whole view back while she is away from it. The land is drawn sharp over the whole screen now (only over the rows it
    is in), so that it stays sharp wherever she looks; while she moves the view the scene is drawn up to 60 times a second
    (40 on a phone or tablet, 30 on a slow device), and as before once she stops.
+   Version 4.1 (9 December 2026), at her words "I want the lantern in the middle of the water on the Quiet Screen city
+   landscapes looks really blurry and does not properly react to my clicks and mouse hovers. The little hand clicker does not
+   even show up when I try to click on it. Why is the button to open the "Explore" panel on the Quiet Screen page light grey? I
+   want it to be blended into the landscape and not stick out. I also don't understand why the button is in the shape of a
+   diamond like on Adamas page when this is for 3D city landscapes rather than for customising a diamond": the lantern is
+   drawn on its own, as sharp as the screen, in a small canvas that follows it over the scene (the scene itself stays drawn
+   small, to keep the device cool). Over it the hand shows; under the pointer it brightens and lifts a little and its glow
+   widens; pressed, it flares, dips into the water and rocks, and two rings spread from under it (two quick presses on it are
+   two presses, not a step closer). The corner key is no longer a diamond: a little sign of hills over the water, under the
+   sun by day and under the moon by night, on a clear glass that lets the scene show through it (by day white and bright, by
+   night dark and faint), so that it belongs to the landscape. And while motion is held still the scene truly rests: it is
+   drawn again only when something it shows has changed (a page that writes its own attributes once a second drew it again
+   each time).
    Light on the device (it must never lag or slow any device): the scene is
    drawn small and spread to the screen (about 400,000 points on a computer, 240,000 on a phone or tablet, 160,000 on a slow
    one or a low battery), 20 times a second (15 on a phone or tablet, 12 on a slow device or a low battery, 10 while another
@@ -117,6 +130,10 @@
 .qsc-birds{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible;fill:#fbfcfe;
   stroke:rgba(58,72,98,.55);stroke-width:1.2px;stroke-linejoin:round;paint-order:stroke}
 .qsc-screen[data-qsc-gl="1"] .qsc-ov{opacity:1}
+/* 4.1: the lantern, sharp, in its own small canvas over the scene, moved each frame to where the lantern is (in front of the
+   land and of the birds, which are further away) */
+.qsc-lamp{position:absolute;left:0;top:0;display:none;pointer-events:none;z-index:3;will-change:transform;transform-origin:0 0}
+.qsc-screen[data-qsc-gl="1"] .qsc-lamp{display:block}
 .qsc-paint{position:absolute;top:0;right:0;bottom:0;left:0;
   background:linear-gradient(var(--qsc-dim,rgba(0,0,0,0)),var(--qsc-dim,rgba(0,0,0,0))),
     linear-gradient(180deg,var(--qsc-sky-hi,#05041a) 0%,var(--qsc-sky-lo,#1c1542) var(--qsc-hy,39%),var(--qsc-hill,#090616) var(--qsc-hy,39%),
@@ -252,26 +269,42 @@
 /* ---------- 4.0: the view she moves, the corner key and its panel ---------- */
 .qsc-inner{-webkit-user-select:none;user-select:none;cursor:grab}
 .qsc-screen[data-qsc-drag="1"] .qsc-inner{cursor:grabbing}
+/* 4.1: over the lantern, the hand (her words: "The little hand clicker does not even show up when I try to click on it") */
+.qsc-screen[data-qsc-hot="lamp"]:not([data-qsc-drag="1"]) .qsc-inner{cursor:pointer}
 .qsc-screen[data-qsc-fit="1"]{touch-action:none}
 .qsc-screen[data-qsc-fit="0"]{touch-action:pan-y}
 .qsc-ctl-in,.qsc-places{touch-action:pan-y}
 /* while she explores (or when she has put the words away), the words step aside */
 .qsc-screen[data-qsc-nav="1"] .qsc-words,.qsc-screen[data-qsc-words="0"] .qsc-words{opacity:0;transform:translateY(-8px);pointer-events:none}
-/* the corner key: Adamas' diamond key (modules/r314.js .dmc-corner, .dmc-pill, .dmc-ck), on the scene: a well, its keys the screen's
-   words' colour, a shade quieter; under the pointer and while the panel is open they deepen, with no tint */
+/* the corner key. 4.1, her words (9 December 2026): "Why is the button to open the "Explore" panel on the Quiet Screen page
+   light grey? I want it to be blended into the landscape and not stick out. I also don't understand why the button is in the
+   shape of a diamond like on Adamas page when this is for 3D city landscapes rather than for customising a diamond": a clear
+   glass over the scene, which shows through it softly blurred, with a fine rim of light; its sign a little landscape, hills
+   over the water under the sun by day and under the moon by night. By night the glass is dark and faint and the sign is in the
+   screen's words' colour with a soft warm glow; by day the glass is white and bright and the sign white with a soft shadow, so
+   that it reads on the pale sky. Under the pointer, and while the panel is open, the glass deepens a little and the sign
+   brightens */
 .qsc-corner{position:fixed;top:max(14px,calc(env(safe-area-inset-top,0px) + 10px));right:max(14px,calc(env(safe-area-inset-right,0px) + 10px));z-index:4;cursor:auto}
-.qsc-pill{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--qsc-key-rim,rgba(240,234,249,.14));
-  background:rgba(8,6,18,.42);box-shadow:inset 0 1px 3px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.04);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.qsc-ck{position:relative;display:flex;align-items:center;justify-content:center;width:34px;height:28px;margin:0;padding:0;border:0;border-radius:999px;background:transparent;
-  color:var(--qsc-ink,#ede7f7);opacity:.72;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;transition:opacity .15s ease,transform .15s ease}
-.qsc-ck svg{width:16px;height:16px;display:block;pointer-events:none}
+.qsc-pill{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(255,240,222,.15);
+  background:rgba(14,11,30,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 12px rgba(0,0,0,.16);
+  -webkit-backdrop-filter:blur(10px) saturate(1.25);backdrop-filter:blur(10px) saturate(1.25);transition:background-color .2s ease,border-color .2s ease}
+.qsc-pill:hover,.qsc-screen[data-qsc-ctl="1"] .qsc-pill{background:rgba(14,11,30,.30);border-color:rgba(255,240,222,.24)}
+.qsc-ck{position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:30px;margin:0;padding:0;border:0;border-radius:999px;background:transparent;
+  color:var(--qsc-ink,#f6efe2);opacity:.84;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;
+  filter:drop-shadow(0 0 3px rgba(255,206,150,.40)) drop-shadow(0 1px 1px rgba(0,0,0,.45));transition:opacity .15s ease,transform .15s ease}
+.qsc-ck svg{width:18px;height:18px;display:block;pointer-events:none}
 .qsc-ck:hover,.qsc-ck[aria-expanded="true"]{opacity:1}
 .qsc-ck:active{transform:scale(.9)}
 .qsc-ck[hidden]{display:none !important}
 .qsc-ck:focus{outline:none}
 .qsc-screen.qsc-kbd .qsc-ck:focus{outline:2px solid var(--qsc-key-halo,rgba(240,234,249,.62));outline-offset:2px}
-.qsc-screen[data-qsc-day="1"] .qsc-pill{background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.92);box-shadow:inset 0 1px 2.5px rgba(12,30,56,.16),0 2px 10px rgba(12,30,56,.16)}
-.qsc-screen[data-qsc-day="1"] .qsc-ck{color:var(--qsc-key-ink,#1d2b44);opacity:.78}
+/* the sign: the sun by day; the moon and two stars by night */
+.qsc-screen[data-qsc-day="1"] .qsc-i-night,.qsc-screen:not([data-qsc-day="1"]) .qsc-i-day{display:none}
+.qsc-screen[data-qsc-day="1"] .qsc-pill{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.40);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 2px 14px rgba(12,34,66,.12);
+  -webkit-backdrop-filter:blur(12px) saturate(1.4) brightness(1.04);backdrop-filter:blur(12px) saturate(1.4) brightness(1.04)}
+.qsc-screen[data-qsc-day="1"] .qsc-pill:hover,.qsc-screen[data-qsc-day="1"][data-qsc-ctl="1"] .qsc-pill{background:rgba(255,255,255,.20);border-color:rgba(255,255,255,.58)}
+.qsc-screen[data-qsc-day="1"] .qsc-ck{color:#fff;opacity:.94;filter:drop-shadow(0 1px 1.5px rgba(10,30,60,.50)) drop-shadow(0 0 4px rgba(10,30,60,.18))}
 .qsc-screen[data-qsc-day="1"] .qsc-ck:hover,.qsc-screen[data-qsc-day="1"] .qsc-ck[aria-expanded="true"]{opacity:1}
 /* the panel: a raised slab in the screen's own colours (its keys' face, its rim, its edge), its parts engraved, its keys raised,
    the chosen one lit with the lantern's light (by day: pale and lit, its words dark, the chosen one's light the sun's amber) */
@@ -669,6 +702,22 @@ function makeWorld(name){if(WORLDS[name])return WORLDS[name];
 
 /* ---------- the drawing: the sky and the water, a point at a time ---------- */
 var VS="attribute vec2 p;varying vec2 v;void main(){v=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}";
+/* the lantern (the scene's, and from 4.1 its own sharp drawing's): where a ray meets it; and the paper lantern, lit from
+   within, brightest where it faces the eye and low down where the flame is; its ribs (4.1: fading where the paper turns away,
+   so that they do not shimmer at its edge now that it is drawn sharp), its caps, the paper's fibres; it rocks and turns (uLR).
+   uB.w: its light (the flame's flicker; 4.1: brighter under the pointer and when pressed) */
+var LAMPF=[
+"float hitLamp(vec3 ro,vec3 rd,float R,out vec3 n){vec3 oc=ro-uOrb.xyz;float b=dot(oc,rd);float c=dot(oc,oc)-R*R;float h=b*b-c;",
+"  if(h<0.0)return -1.0;float t=-b-sqrt(h);if(t<0.0)return -1.0;n=normalize(oc+rd*t);return t;}",
+"vec3 lamp(vec3 n,vec3 rd,float rs){vec3 q=uLR*n;float mu=max(dot(n,-rd),0.0);float lon=atan(q.x,q.z),y=q.y;float cl=abs(cos(lon*8.0));",
+"  float rib=smoothstep(rs,1.0,cl)*(1.0-smoothstep(0.70,0.92,abs(y)))*smoothstep(0.0,0.28,mu);",
+"  float cap=smoothstep(0.83,0.91,abs(y));float fib=texture2D(tN,vec2(lon*0.45,y*0.85)).b;",
+"  float core=exp(-(1.0-mu*mu)*1.9-(n.y+0.16)*(n.y+0.16)*1.4);",
+"  float lit=0.22+0.44*pow(mu,0.8)+0.48*core;",
+"  vec3 c=mix(cRm*0.72,cLt,pow(clamp(lit,0.0,1.0),1.35))+cLt*max(lit-1.0,0.0)*0.45;",
+"  float fine=step(0.9,rs),edge=fine*exp(-(abs(y)-0.872)*(abs(y)-0.872)*5200.0)*smoothstep(0.0,0.3,mu);",
+"  c*=(0.90+0.10*fib)*(1.0-mix(0.20,0.30,fine)*rib)*(1.0-0.06*fine*cl*cl)*(1.0-0.30*edge);c=mix(c,cRm*0.34+cHl*0.2,cap*0.85);",
+"  return c*uB.w*(0.80+0.20*uA.w);}"].join("\n");
 var FS=[
 "varying vec2 v;",
 "uniform vec2 uRes;uniform vec4 uA,uB,uC,uOrb,uPh,uOf,uOg,uRp,uMn,uSk,uRv,uLd,uLe,uAu,uW,uDy,uBd,uBe,uGr,uGs,uPk;uniform vec3 uCam,uGc;uniform mat3 uCM,uLR;uniform vec4 uRg[6];",
@@ -727,7 +776,8 @@ var FS=[
 /* by day, a flight of birds, set off by a press on the sky: the day's answer to the falling star (3.4). The birds
    themselves fly nearer than the far shore, so they are drawn over the land, in the page (birdsDraw); here, only their
    mirror image in the water. uBd: the leader's bearing and height, its half span, how much the flight shows; uBe: which
-   way it flies (+1 or -1), the time of the wing beats. Five birds in a loose V, each beating its wings, now and then
+   way it flies (+1 or -1), the time of the wing beats (4.1: and whether the lantern is drawn sharp on its own, so the scene
+   leaves it out, and how much brighter its glow is under the pointer or pressed). Five birds in a loose V, each beating its wings, now and then
    gliding */
 "vec3 birds(vec3 c,float az,float el,float refl){vec2 r=vec2(az-uBd.x,el-uBd.y);",
 "  if(abs(r.x)>uBd.z*9.0||abs(r.y)>uBd.z*4.5)return c;float a=0.0,aa=uB.z*1.2/uBd.z;",
@@ -779,18 +829,7 @@ var FS=[
 "  if(el<max(uSk.y,uLe.x)+0.02){float mz=texture2D(tN,vec2(az*1.4,0.31)+uOg.zw).g;",
 "    c=mix(c,cMs,exp(-up*mix(55.0,38.0,E))*(0.07+0.40*E)*(0.40+0.60*mz)*mix(1.0,uLe.z,A)*(1.0-0.5*uC.y));}",
 "  return c;}",
-"float hitLamp(vec3 ro,vec3 rd,float R,out vec3 n){vec3 oc=ro-uOrb.xyz;float b=dot(oc,rd);float c=dot(oc,oc)-R*R;float h=b*b-c;",
-"  if(h<0.0)return -1.0;float t=-b-sqrt(h);if(t<0.0)return -1.0;n=normalize(oc+rd*t);return t;}",
-/* the paper lantern: lit from within, brightest where it faces the eye and low down where the flame is; its ribs, its caps,
-   the paper's fibres; it rocks and turns (uLR) */
-"vec3 lamp(vec3 n,vec3 rd){vec3 q=uLR*n;float mu=max(dot(n,-rd),0.0);float lon=atan(q.x,q.z),y=q.y;",
-"  float rib=smoothstep(0.86,1.0,abs(cos(lon*8.0)))*(1.0-smoothstep(0.70,0.92,abs(y)));",
-"  float cap=smoothstep(0.83,0.91,abs(y));float fib=texture2D(tN,vec2(lon*0.45,y*0.85)).b;",
-"  float core=exp(-(1.0-mu*mu)*1.9-(n.y+0.16)*(n.y+0.16)*1.4);",
-"  float lit=0.22+0.44*pow(mu,0.8)+0.48*core;",
-"  vec3 c=mix(cRm*0.72,cLt,pow(clamp(lit,0.0,1.0),1.35))+cLt*max(lit-1.0,0.0)*0.45;",
-"  c*=(0.90+0.10*fib)*(1.0-0.20*rib);c=mix(c,cRm*0.34+cHl*0.2,cap*0.85);",
-"  return c*uB.w*(0.80+0.20*uA.w);}",
+LAMPF,
 "void main(){float N=uA.z,E=uB.y,bk=uA.w;",
 "  vec2 sp=(v*2.0-1.0)*vec2(uA.x,1.0)*uA.y;vec3 rd=normalize(uCM*vec3(sp,-1.0));vec3 ro=uCam;vec3 col;float tmax=1e9;",
 "  if(rd.y<-0.00002){float tw=-ro.y/rd.y;vec3 p=ro+rd*tw;float dist=tw;float lod=exp(-dist*0.09);float Rw=uOrb.w;",
@@ -812,7 +851,7 @@ var FS=[
 "    float F=0.02+0.98*pow(1.0-max(dot(-rd,n),0.0),5.0);",
 "    vec3 rc=sky(r,1.0);vec3 lo=uOrb.xyz-p;float lt=dot(lo,r);",
 "    if(lt>0.0){float lw=uB.z*lt*1.2+Rw*0.06;float lc=smoothstep(Rw+lw,Rw-lw,length(lo-r*lt));vec3 ln;",
-"      if(lc>0.0&&hitLamp(p,r,Rw+lw,ln)>0.0)rc=mix(rc,lamp(ln,r)*0.80,0.94*lc);}",
+"      if(lc>0.0&&hitLamp(p,r,Rw+lw,ln)>0.0)rc=mix(rc,lamp(ln,r,0.86)*0.80,0.94*lc);}",
 /* the deep water, warmed under the lantern */
 "    float rel=length(dl)/Rw;",
 "    vec3 deep=cWa*(0.90+0.10*lod)+(cRm*exp(-rel*0.30)*0.15+cLt*exp(-rel*1.15)*0.10)*(0.6+0.4*bk);",
@@ -836,11 +875,11 @@ var FS=[
 /* the lantern's glow in the air: it widens as she breathes in */
 "  vec3 oc=uOrb.xyz-ro;float od=length(oc);float aR=asin(min(1.0,uOrb.w/od));",
 "  float ang=acos(clamp(dot(rd,oc/od),-1.0,1.0));float dg=max(ang-aR,0.0)/aR*(1.18-0.30*bk);",
-"  col=scr(col,mix(cRm,cLt,0.4)*(exp(-dg*1.9)*0.26+exp(-dg*0.42)*0.06)*(0.55+0.45*bk)*(1.0-0.45*uC.y));",
+"  col=scr(col,mix(cRm,cLt,0.4)*(exp(-dg*1.9)*0.26+exp(-dg*0.42)*0.06)*(0.55+0.45*bk)*(1.0-0.45*uC.y)*(1.0+uBe.w));",
 /* the lantern itself, its edge smoothed over a pixel, the water closing round its foot */
 "  float tc=dot(oc,rd);float dp=length(oc-rd*tc);float pw=uB.z*od;",
 "  float cov=tc>0.0?smoothstep(uOrb.w+pw*0.8,uOrb.w-pw*0.8,dp):0.0;",
-"  if(cov>0.0){vec3 n;float t=hitLamp(ro,rd,uOrb.w+pw,n);if(t>0.0){col=mix(col,lamp(n,rd),cov*smoothstep(-pw,pw,tmax-t));}}",
+"  if(cov>0.0&&uBe.z<0.5){vec3 n;float t=hitLamp(ro,rd,uOrb.w+pw,n);if(t>0.0){col=mix(col,lamp(n,rd,0.86),cov*smoothstep(-pw,pw,tmax-t));}}",
 /* the edges a little darker; the brightest kept soft (a quiet screen has no glare) */
 "  vec2 q=v-0.5;col*=1.0-mix(0.20,0.28,N)*pow(dot(q,q)*2.0,1.3);",
 "  vec3 ex=max(col-0.80,0.0);col=col-ex+ex/(1.0+ex*2.0);",
@@ -899,6 +938,25 @@ var SFS=[
    second), its lights
    (each flickering a little), the mist, the lantern's glow in front of it, and the scene's own darkening at the edges;
    clear where there is no land (the sky and the water show through from the scene below) */
+/* 4.1: the lantern alone, as sharp as the screen, in a small canvas over the scene (uBox: where that canvas is on the screen,
+   as parts of it). The same lantern as the scene's, its edge smoothed over one of the screen's own points, the water closing
+   round its foot, the scene's darker edges and its soft brightest parts; clear all round it */
+var LFS=[
+"varying vec2 v;",
+"uniform vec4 uA,uB,uOrb,uBox;uniform vec3 uCam,cHl,cLt,cRm;uniform mat3 uCM,uLR;uniform sampler2D tN;",
+"float h21(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}",
+LAMPF,
+"void main(){vec2 sv=uBox.xy+v*uBox.zw;",
+"  vec2 sp=(sv*2.0-1.0)*vec2(uA.x,1.0)*uA.y;vec3 rd=normalize(uCM*vec3(sp,-1.0));vec3 ro=uCam;",
+"  float tmax=rd.y<-0.00002?-ro.y/rd.y:1e9;",
+"  vec3 oc=uOrb.xyz-ro;float od=length(oc);float tc=dot(oc,rd);float dp=length(oc-rd*tc);float pw=uB.z*od;",
+"  float cov=tc>0.0?smoothstep(uOrb.w+pw*0.8,uOrb.w-pw*0.8,dp):0.0;float a=0.0;vec3 col=vec3(0.0);",
+"  if(cov>0.0){vec3 n;float t=hitLamp(ro,rd,uOrb.w+pw,n);if(t>0.0){col=lamp(n,rd,0.945);a=cov*smoothstep(-pw,pw,tmax-t);}}",
+"  if(a<=0.0){gl_FragColor=vec4(0.0);return;}",
+"  vec2 q=sv-0.5;col*=1.0-mix(0.20,0.28,uA.z)*pow(dot(q,q)*2.0,1.3);",
+"  vec3 ex=max(col-0.80,0.0);col=col-ex+ex/(1.0+ex*2.0);",
+"  col+=(h21(gl_FragCoord.xy)-0.5)/255.0;",
+"  gl_FragColor=vec4(clamp(col,0.0,1.0)*a,a);}"].join("\n");
 var OFS=[
 "varying vec2 v;",
 "uniform vec4 uO,uA,uLd,uLs,uF,uOg,uOrb,uFa[6],uFb[6],uFc,uGr,uGs,uPk;uniform vec3 uCam;uniform mat3 uCM;",
@@ -1277,6 +1335,9 @@ function Scene(root,stage,H){
   var TANY=TANYB,NV={yaw:0,pt:0,z:1,ty:0,tp:0,tz:1,vy:0,vp:0,drag:false,until:0,at:0,away:null,sync:0,tail:false},navKey="",PK=[0,0,-99,0],PKV=[0,0,-1,0],
     CFG={birds:true,stars:true,words:true},CS=1,CTH=0,cloudT=0,lastT=0,birdNext=0,FARW=[9,9,9.5,9.5],
     GRD={t:[1,1,1],x:1,s:1,l:-1,sun:0,sa:0,sc:[1,0.9,0.75]},GRID="";
+  /* 4.1: the lantern's own sharp drawing (LV), where it was last drawn on the screen (LA: its middle and size, in the page's
+     points), the pointer over it (HV: eased from 0 to 1) and the last press on it */
+  var LV=null,LA=null,HV={v:0,to:0,at:0},flareAt=-99;
   function navOn(){return now()<NV.until;}
   function navWake(ms){NV.until=Math.max(NV.until,now()+(ms||600));if(!root||root.hidden||document.hidden)return;if(!run)run=true;kick();}
   /* how far she may look: along the land and no further (past its ends the drawn shore would show), a little up into the sky and
@@ -1433,6 +1494,47 @@ function Scene(root,stage,H){
     for(var i=0;i<cl.length;i++){var c=pal[cl[i][1]];g.uniform3f(U[cl[i][0]],c[0],c[1],c[2]);}
     g.bindBuffer(g.ARRAY_BUFFER,o.qb);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
     g.drawArrays(g.TRIANGLE_STRIP,0,4);}
+  /* 4.1: the lantern, sharp (her words: "the lantern in the middle of the water ... looks really blurry"): its own small canvas
+     over the scene, as sharp as the screen (twice a page point at most; a point and a half on a slow device), a square about
+     the lantern at the largest it can be at this distance, made again only when the lantern grows past it or shrinks well
+     inside it (coming closer or going back), and moved each frame to where the lantern is. If it cannot be had, the scene
+     draws the lantern itself, as before */
+  function lvMake(){if(LV||!ok||!cv)return;LV={ok:false};
+    var c=el("canvas","qsc-lamp",{"aria-hidden":"true"}),g=null,P=null,U={},qb=null,T=null;
+    var o={alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:false,powerPreference:"low-power",failIfMajorPerformanceCaveat:!H.software};
+    try{g=c.getContext("webgl",o)||c.getContext("experimental-webgl",o);}catch(e){g=null;}
+    if(!g)return;
+    try{var hp=g.getShaderPrecisionFormat&&g.getShaderPrecisionFormat(g.FRAGMENT_SHADER,g.HIGH_FLOAT),pre="precision "+(hp&&hp.precision>0?"highp":"mediump")+" float;\n";
+      P=prog(g,VS,pre+LFS,["p"]);
+      ["uA","uB","uOrb","uBox","uCam","uCM","uLR","cHl","cLt","cRm","tN"].forEach(function(k){U[k]=g.getUniformLocation(P,k);});
+      qb=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,qb);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);
+      T=texture(g,makeNoise(),256,256,g.REPEAT,true);g.useProgram(P);g.uniform1i(U.tN,0);}
+    catch(e){try{window.__qscErr=String(e&&e.message||e);}catch(x){}try{var lc=g.getExtension("WEBGL_lose_context");if(lc)lc.loseContext();}catch(x){}return;}
+    c.style.visibility="hidden";stage.appendChild(c);
+    LV={ok:true,cv:c,gl:g,P:P,U:U,qb:qb,T:T,side:0,px:0,x0:0,y0:0,shown:false,n:0};
+    c.addEventListener("webglcontextlost",function(e){try{e.preventDefault();}catch(x){}if(LV&&LV.cv===c){LV.ok=false;c.style.display="none";}},false);}
+  function lvDrop(){if(!LV)return;var o=LV;LV=null;if(o.gl)try{var x=o.gl.getExtension("WEBGL_lose_context");if(x)x.loseContext();}catch(e){}
+    if(o.cv&&o.cv.parentNode)o.cv.parentNode.removeChild(o.cv);}
+  function lvHide(){if(LV&&LV.shown){LV.shown=false;LV.cv.style.visibility="hidden";}}
+  /* where the lantern is drawn this frame (kept in LA, for the pointer), and its canvas moved there: true when it will draw it */
+  function lvPlace(B,cp,ly,R0){var p=project([orbX,ly,orbZ],B,cp);if(!(p[2]>0.02)){LA=null;lvHide();return false;}
+    var x=(p[0]+1)*0.5*W0,y=(1-p[1])*0.5*H0,u=H0*0.5/(p[2]*TANY);LA={x:x,y:y,r:R0*u};
+    if(!LV||!LV.ok)return false;
+    var px=Math.min(slowDev()?1.5:2,Math.max(1,window.devicePixelRatio||1)),need=2*Math.ceil(orbR*u*1.32+6);
+    if(LV.px!==px||need>LV.side||need<LV.side*0.7){LV.side=Math.min(need+8,2*Math.ceil(Math.max(W0,H0)));LV.px=px;
+      var w=Math.max(1,Math.round(LV.side*px));if(LV.cv.width!==w||LV.cv.height!==w){LV.cv.width=w;LV.cv.height=w;}
+      LV.cv.style.width=LV.cv.style.height=LV.side+"px";}
+    var sd=LV.side,x0=Math.round((x-sd/2)*px)/px,y0=Math.round((y-sd/2)*px)/px;
+    if(x0>W0||y0>H0||x0+sd<0||y0+sd<0){lvHide();return false;}
+    LV.x0=x0;LV.y0=y0;LV.cv.style.transform="translate("+x0+"px,"+y0+"px)";return true;}
+  function lvDraw(N,k,fl,ly,R0,cp){var o=LV;if(!o||!o.ok)return;var g=o.gl,U=o.U,c=o.cv,sd=o.side;
+    g.viewport(0,0,c.width,c.height);g.disable(g.BLEND);g.useProgram(o.P);g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,o.T);
+    g.uniform4f(U.uA,ASP,TANY,N,k);g.uniform4f(U.uB,0,0,2*TANY/(H0*o.px),fl);g.uniform4f(U.uOrb,orbX,ly,orbZ,R0);
+    g.uniform4f(U.uBox,o.x0/W0,1-(o.y0+sd)/H0,sd/W0,sd/H0);g.uniform3f(U.uCam,cp[0],cp[1],cp[2]);
+    g.uniformMatrix3fv(U.uCM,false,F32.cm);g.uniformMatrix3fv(U.uLR,false,F32.lr);
+    var cl=[["cHl","hill"],["cLt","light"],["cRm","lightRim"]];for(var i=0;i<3;i++){var c3=pal[cl[i][1]];g.uniform3f(U[cl[i][0]],c3[0],c3[1],c3[2]);}
+    g.bindBuffer(g.ARRAY_BUFFER,o.qb);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+    g.drawArrays(g.TRIANGLE_STRIP,0,4);o.n++;if(!o.shown){o.shown=true;c.style.visibility="";}}
   function init(){if(gl&&PM)return true;if(broken)return false;
     try{cv=el("canvas","qsc-cv",{"aria-hidden":"true"});stage.insertBefore(cv,stage.firstChild);
       /* never the device's slow software drawing: the painted scene costs nothing */
@@ -1458,7 +1560,7 @@ function Scene(root,stage,H){
   /* a minute after it closes, the graphics chip's memory is given back */
   function release(){relT=0;if(run||!gl)return;var c=cv,g=gl;cv=null;gl=null;PM=PS=null;ok=false;released=true;TX={};
     try{var x=g.getExtension("WEBGL_lose_context");if(x)x.loseContext();}catch(e){}
-    if(c&&c.parentNode)c.parentNode.removeChild(c);ovDrop();root.setAttribute("data-qsc-gl","0");}
+    if(c&&c.parentNode)c.parentNode.removeChild(c);ovDrop();lvDrop();root.setAttribute("data-qsc-gl","0");}
   /* the night (starlit or elven), with the rendered land when the app has one */
   function setWorld(){var w=root.getAttribute("data-qsc-world")==="elven"?"elven":"starlit";
     if(w!==world||!WD){world=w;var ld=landGet(w);WD=ld?landWorld(makeWorld(w),ld.meta):makeWorld(w);sprKey="";if(W0)measure();}}
@@ -1511,9 +1613,20 @@ function Scene(root,stage,H){
       catch(e){try{window.__qscErr=String(e&&e.message||e);}catch(x){}LD.failed=true;WD=null;setWorld();}}
     if(OV&&OV.dy!==dy)ovDrop();
     if(LD&&LD.ready&&!LD.failed&&!OV)ovMake();
+    if(!LV)lvMake();
     var key=world+"|"+(WD.land?"land|":"")+palKey;if(key!==sprKey){var s=sprites(WD,pal);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferData(gl.ARRAY_BUFFER,s.vb,gl.STATIC_DRAW);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ibo);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,s.ib,gl.STATIC_DRAW);nIdx=s.n*6;sprKey=key;}}
   function ring(T){rings[ri]=[orbX,orbZ,T,0.020];ri=(ri+1)%3;}
+  /* 4.1: whether a point of the screen (in the page's points) is on the lantern, where it was last drawn, or within a little of
+     it (a little more for a finger) */
+  function lampAt(x,y){var L=LA;
+    if(!L){if(!W0)return false;var lp=project([orbX,0.86*orbR,orbZ],basis(NV.yaw,pitch+NV.pt),[0,CAMH,0]);if(!(lp[2]>0))return false;
+      L={x:(lp[0]+1)*0.5*W0,y:(1-lp[1])*0.5*H0,r:orbR/(lp[2]*TANY)*H0*0.5};}
+    var dx=x-L.x,dy=y-L.y,m=L.r*1.12+(TOUCH?12:6);return dx*dx+dy*dy<m*m;}
+  /* the pointer over the scene (far away when it has left it): over the lantern, the lantern brightens and lifts a little, its
+     glow widening (eased; at once while motion is held still). It says whether the pointer is on the lantern */
+  function hover(x,y){var on=!!(ok&&W0&&x>-1e8&&lampAt(x,y)),to=on?1:0;
+    if(to!==HV.to){HV.to=to;if(still){HV.v=to;if(root&&!root.hidden)once();}else navWake(600);}return on;}
   /* 3.3: a press on the scene, at x and y on the screen: on the lantern it rocks and a ring spreads from under it; on the
      water rings spread from where it was pressed; in the sky a star falls (the next draw sends it). It says which. */
   var kickAt=-99;
@@ -1527,10 +1640,9 @@ function Scene(root,stage,H){
     if(still){if(!(burstTo>0)){burstBase=stillT;burstFrom=tn;}burstTo=tn+4200;T=clk(tn);if(!run){run=true;kick();}}else T=(tn-t0)/1000;
     var Bn=basis(NV.yaw,pitch+NV.pt);
     if(soft){var d0=ray(x,y,Bn);if(d0[1]<-0.004){var s0=CAMH/(-d0[1]);if(s0<80){rings[3+hi]=[d0[0]*s0,d0[2]*s0,T,0.010];hi=(hi+1)%3;return "wake";}}return "";}
-    /* the lantern, where the view shows it (4.0: the view moves) */
-    var lp=project([orbX,0.82*orbR,orbZ],Bn,[0,CAMH,0]);
-    if(lp[2]>0){var lx=(lp[0]+1)*0.5*W0,lyy=(1-lp[1])*0.5*H0,lr=orbR/(lp[2]*TANY)*H0*0.5;
-      if(Math.abs(x-lx)<lr*1.3&&Math.abs(y-lyy)<lr*1.6){kickAt=T;ring(T);return "lantern";}}
+    /* the lantern, where it was last drawn (4.0: the view moves). 4.1: pressed, it flares, dips into the water and rocks, and two
+       rings spread from under it, drawn at the full rate while it does */
+    if(lampAt(x,y)){kickAt=T;flareAt=T;ring(T);rings[ri]=[orbX,orbZ,T+0.45,0.015];ri=(ri+1)%3;navWake(2800);return "lantern";}
     var d=ray(x,y,Bn);
     if(d[1]<-0.004){var s=CAMH/(-d[1]);if(s<80){rings[ri]=[d[0]*s,d[2]*s,T,0.022];ri=(ri+1)%3;return "water";}}
     /* 4.0: on the land (the city, its hills and its shore, up to its skyline): by night its windows brighten in a ring spreading from
@@ -1592,14 +1704,18 @@ function Scene(root,stage,H){
     /* the view sways very slowly; the lantern rocks, turns, and breathes */
     var sw=st?0:1,B=basis(NV.yaw+sw*0.010*Math.sin(T*TAU/53),pitch+NV.pt+sw*0.0035*Math.sin(T*TAU/37)),cp=[sw*0.03*Math.sin(T*TAU/61),CAMH+sw*0.006*Math.sin(T*TAU/29),0];
     if(OV&&OV.ok){var bd=ovBand(B);OV.top=bd[0];OV.h=Math.max(0,bd[1]-bd[0]);}
-    var bob=st?0:(0.05*Math.sin(T*TAU/5.8)+0.025*Math.sin(T*TAU/3.7+1.1)),R0=orbR*(0.78+0.22*k),ly=0.86*R0+bob*orbR;
+    /* 4.1: the pointer over the lantern (eased; at once while held still), and a press on it: a flare of its light that fades
+       over three seconds, and a dip into the water and back */
+    var dh=Math.min(0.1,Math.max(0,(t-(HV.at||t))/1000));HV.at=t;HV.v=st?HV.to:HV.v+(HV.to-HV.v)*(1-Math.exp(-dh/0.14));if(Math.abs(HV.to-HV.v)<0.004)HV.v=HV.to;
+    var fa=T2-flareAt,pr=(!st||bu)&&fa>=0,flare=pr&&fa<3.2?(1-Math.exp(-fa*14))*Math.exp(-fa*1.5):0,dip=pr&&fa<2.6?Math.sin(fa*TAU/1.5)*Math.exp(-fa*1.7):0;
+    var bob=st?0:(0.05*Math.sin(T*TAU/5.8)+0.025*Math.sin(T*TAU/3.7+1.1)),R0=orbR*(0.78+0.22*k),ly=0.86*R0+bob*orbR+(0.05*HV.v-0.12*dip)*R0;
     var tx=st?0:0.07*Math.sin(T*TAU/5.8+1.3),tz=st?0:0.055*Math.sin(T*TAU/4.4+0.2),turn=st?0.4:(T*TAU/140)%TAU;
-    /* pressed, the lantern rocks a little more for a moment, and settles */
-    if((!st||bu)&&T2>=kickAt&&T2-kickAt<2.6){var kq=1-(T2-kickAt)/2.6;tx+=0.12*kq*kq*Math.sin((T2-kickAt)*TAU/1.3);tz+=0.08*kq*kq*Math.sin((T2-kickAt)*TAU/1.1+0.6);}
+    /* pressed, the lantern rocks for a moment, and settles (4.1: more than before, so that the press is plainly answered) */
+    if((!st||bu)&&T2>=kickAt&&T2-kickAt<2.6){var kq=1-(T2-kickAt)/2.6;tx+=0.18*kq*kq*Math.sin((T2-kickAt)*TAU/1.3);tz+=0.12*kq*kq*Math.sin((T2-kickAt)*TAU/1.1+0.6);}
     var cy=Math.cos(turn),sy=Math.sin(turn),cx=Math.cos(tx),sx=Math.sin(tx),cz=Math.cos(tz),sz=Math.sin(tz);
     /* its turn and lean (Ry Rx Rz), given as world to lantern */
     var M=[cy*cz+sy*sx*sz,-cy*sz+sy*sx*cz,sy*cx, cx*sz,cx*cz,-sx, -sy*cz+cy*sx*sz,sy*sz+cy*sx*cz,cy*cx];
-    var fl=st?1:0.965+0.035*(0.5+0.5*(0.6*Math.sin(T*1.3)+0.4*Math.sin(T*2.9+1.0)));
+    var fl=(st?1:0.965+0.035*(0.5+0.5*(0.6*Math.sin(T*1.3)+0.4*Math.sin(T*2.9+1.0))))*(1+0.38*flare+0.14*HV.v);
     var E=WD.elven,N=night?1:0,dy=dayOn(),mw=dy?0:E?(night?1:0.72):0;
     gl.viewport(0,0,cv.width,cv.height);
     gl.useProgram(PM);gl.disable(gl.BLEND);
@@ -1614,13 +1730,15 @@ function Scene(root,stage,H){
     var cm=F32.cm;cm[0]=B.R[0];cm[1]=B.R[1];cm[2]=B.R[2];cm[3]=B.U[0];cm[4]=B.U[1];cm[5]=B.U[2];cm[6]=-B.F[0];cm[7]=-B.F[1];cm[8]=-B.F[2];gl.uniformMatrix3fv(UM.uCM,false,cm);
     F32.lr.set(M);gl.uniformMatrix3fv(UM.uLR,false,F32.lr);
     gl.uniform4f(UM.uOrb,orbX,ly,orbZ,R0);
+    /* 4.1: the lantern drawn sharp on its own, when it can be (the scene then leaves it out) */
+    var lv=lvPlace(B,cp,ly,R0);
     gl.uniform4f(UM.uPh,(-OM[0]*T)%TAU,(-OM[1]*T)%TAU,(-OM[2]*T)%TAU,(-OM[3]*T)%TAU);
     gl.uniform4f(UM.uOf,fr(0.0110*T),fr(0.0230*T),fr(-0.0170*T),fr(0.0090*T));
     gl.uniform4f(UM.uOg,fr(0.0011*T),0,fr(0.0052*T),fr(0.0031*T));
     /* the northern lights (starlit): their folds drift (once in 140 and 90 seconds), their rays slide; fainter at the blue hour */
     gl.uniform4f(UM.uAu,fr(T/140),fr(T/90),(T*0.0035)%64,E||dy?0:(night?0.62:0.16));
     var WN=NV.away||!CFG.words?FARW:wordsN;gl.uniform4f(UM.uW,WN[0],WN[1],WN[2],WN[3]);gl.uniform4f(UM.uDy,dayK(),fr(cloudT/300),CTH,0);
-    var pa=T2-PK[2];PKV[0]=PK[0];PKV[1]=PK[1];PKV[2]=PK[3]>0?pa:-1;PKV[3]=PK[3]>0&&pa>=0&&pa<4.4?1:0;gradeU(gl,UM,dy,false);ambient(T2,dy);var fb=flight(T2,dy);gl.uniform4f(UM.uBd,fb[0],fb[1],fb[2],fb[3]);gl.uniform4f(UM.uBe,fb[4],fb[5],0,0);
+    var pa=T2-PK[2];PKV[0]=PK[0];PKV[1]=PK[1];PKV[2]=PK[3]>0?pa:-1;PKV[3]=PK[3]>0&&pa>=0&&pa<4.4?1:0;gradeU(gl,UM,dy,false);ambient(T2,dy);var fb=flight(T2,dy);gl.uniform4f(UM.uBd,fb[0],fb[1],fb[2],fb[3]);gl.uniform4f(UM.uBe,fb[4],fb[5],lv?1:0,1.1*flare+0.6*HV.v);
     gl.uniform4f(UM.uRp,(2.4*T)%TAU,0.040*(st?0.4:1),TAU/1.05,0.36);
     var rg=F32.rg;for(var i=0;i<6;i++){rg[i*4]=rings[i][0];rg[i*4+1]=rings[i][1];rg[i*4+2]=st&&!bu?-1:T2-rings[i][2];rg[i*4+3]=rings[i][3]*fo;}gl.uniform4fv(UM.uRg,rg);
     gl.uniform4f(UM.uMn,moon[0],moon[1],moon[2],mw);gl.uniform4f(UM.uSk,AZR,WD.HF,WD.HN,1);gl.uniform4f(UM.uRv,WD.river[0],WD.river[1],WD.river[2],WD.river[3]);
@@ -1640,6 +1758,7 @@ function Scene(root,stage,H){
       gl.drawElements(gl.TRIANGLES,nIdx,gl.UNSIGNED_SHORT,0);gl.disable(gl.BLEND);}
     /* the land, sharp, over the band of the screen it is in */
     if(LM)ovDraw(N,k,lf,T,E,cp,ly,R0,t);
+    if(lv)lvDraw(N,k,fl,ly,R0,cp);
     birdsDraw(fb,B);
     frames++;drawnAt=t;cpuMs=now()-c0;}
   /* without the graphics chip: the painted scene, and the lantern breathing by the same clock */
@@ -1674,7 +1793,7 @@ function Scene(root,stage,H){
   var EV=["pointermove","pointerdown","keydown","wheel","touchstart"];
   function onResize(){if(rz)return;rz=setTimeout(function(){rz=0;measure();once();},80);}
   function start(isStill,isNight){clearTimeout(relT);relT=0;still=!!isStill;night=!!isNight;t0=now();bt0=t0;lastIn=t0;dirty=true;rest=false;setRest(false);
-    lastPhase=0;rings=[[0,0,-99,0],[0,0,-99,0],[0,0,-99,0],[0,0,-99,0],[0,0,-99,0],[0,0,-99,0]];ri=0;hi=0;burstTo=0;stillT=7.0;kickAt=-99;q=1;lateN=0;lastDraw=0;star={on:false,next:0};flock={on:false};
+    lastPhase=0;rings=[[0,0,-99,0],[0,0,-99,0],[0,0,-99,0],[0,0,-99,0],[0,0,-99,0],[0,0,-99,0]];ri=0;hi=0;burstTo=0;stillT=7.0;kickAt=-99;flareAt=-99;HV={v:0,to:0,at:0};LA=null;q=1;lateN=0;lastDraw=0;star={on:false,next:0};flock={on:false};
     /* 4.0: each time it opens, the whole view, as the screen has it */
     NV.yaw=NV.pt=NV.ty=NV.tp=NV.vy=NV.vp=0;NV.z=NV.tz=1;NV.drag=false;NV.until=0;NV.at=0;NV.away=null;NV.tail=false;TANY=TANYB;lastT=0;PK=[0,0,-99,0];birdNext=0;navKey="";
     /* a land already loaded is there from the first moment (the screen itself fades in) */
@@ -1695,7 +1814,7 @@ function Scene(root,stage,H){
     if(still){run=false;halt();once();try{H.breathChanged&&H.breathChanged();}catch(e){}return;}
     if(wasStill&&!still){bt0=now();lastIn=bt0;lastPhase=0;rest=false;setRest(false);try{H.breathChanged&&H.breathChanged();}catch(e){}}
     if(!run&&!rest){run=true;kick();}else once();}
-  return {start:start,stop:stop,restyle:restyle,measure:measure,breathIn:breathIn,touch:touch,nav:NAVAPI,grade:setGrade,cfg:setCfg,
+  return {start:start,stop:stop,restyle:restyle,measure:measure,breathIn:breathIn,touch:touch,hover:hover,lampAt:lampAt,nav:NAVAPI,grade:setGrade,cfg:setCfg,
     state:function(){return {gl:ok,world:world,breathing:!!(run&&!still&&!rest),resting:rest,still:still,frames:frames,breath:+breathNow().toFixed(4),q:q,fps:fps(),
       budget:budget(),drawnAt:drawnAt,canvas:cv?[cv.width,cv.height]:null,rings:rings.map(function(r){return r[2];}),clock:clock,cpuMs:cpuMs,released:released,
       orb:{x:orbX,y:orbY,z:orbZ,r:orbR},moon:moon.slice(),layout:{hy:lay.hy,oy:lay.oy,r:lay.or,w:W0,h:H0},restAfter:REST_AFTER,releaseAfter:RELEASE_AFTER,
@@ -1703,7 +1822,9 @@ function Scene(root,stage,H){
       land:LD?{ready:LD.ready,failed:LD.failed,fade:landFade(now()),small:!!TX.l,day:dayOn()}:null,
       overlay:OV?{ok:!!OV.ok,top:OV.top,h:OV.h,size:OV.cv?[OV.cv.width,OV.cv.height]:null,frames:OV.n||0}:null,
       nav:{yaw:NV.yaw,pt:NV.pt,z:NV.z,away:!!NV.away,on:navOn(),limit:navHalf(NV.tz)},light:GRID||null,grade:{t:GRD.t.slice(),x:GRD.x,s:GRD.s,l:GRD.l,sun:GRD.sun},
-      press:PK[3]?{az:PK[0],el:PK[1],at:PK[2]}:null,clouds:CS,cloudT:cloudT};},
+      press:PK[3]?{az:PK[0],el:PK[1],at:PK[2]}:null,
+      lamp:LV?{ok:!!LV.ok,size:LV.cv?[LV.cv.width,LV.cv.height]:null,side:LV.side,px:LV.px,frames:LV.n||0,shown:!!LV.shown}:null,
+      lampAt:LA?{x:LA.x,y:LA.y,r:LA.r}:null,hover:HV.v,clouds:CS,cloudT:cloudT};},
     restNow:function(){if(still)return;rest=true;settleFrom=now()-2700;settleB=breathNow();setRest(true);try{H.breathChanged&&H.breathChanged();}catch(e){}},
     /* another city on the far shore (3.1): the night is made again with it, and its pictures are read */
     reland:function(){WD=null;sprKey="";dirty=true;if(!root||root.hidden)return;setWorld();measure();once();},
@@ -1789,8 +1910,11 @@ function create(H){H=H||{};
   var LW={hour:"lHour",dawn:"lDawn",morning:"lMorning",noon:"lNoon",afternoon:"lAfternoon",golden:"lGolden",dusk:"lDusk",moonrise:"lMoonrise",moonlight:"lMoonlight",deep:"lDeep"};
   var SVG0='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">';
   var ICON={
-    /* Adamas' own diamond (modules/r314.js KEYGEM), line for line */
-    gem:'<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.7 3.2h6.6l3.1 3.3L8 13.6 1.6 6.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M1.6 6.5h12.8M6.2 6.5 8 13.6l1.8-7.1" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" opacity=".8"/></svg>',
+    /* 4.1: a little landscape (her words: "this is for 3D city landscapes rather than for customising a diamond"): hills over the
+       water, under the sun by day, under the moon and two stars by night (the screen shows the one for its hour) */
+    scape:SVG0+'<path d="M2.6 18.2 8.3 11.4l3.7 4.2 2.8-3.1 6.6 5.7"/><path d="M3.6 21h16.8" opacity=".72"/>'+
+      '<g class="qsc-i-day"><circle cx="16.9" cy="6.4" r="2.2"/><path d="M16.9 2.3v.7M21 6.4h-.7M19.8 3.5l-.5.5M14 3.5l.5.5" stroke-width="1.35"/></g>'+
+      '<g class="qsc-i-night"><path d="M18.6 3.1a3.5 3.5 0 1 0 2.8 5.9 4.2 4.2 0 0 1-2.8-5.9z"/><circle cx="10.2" cy="4.6" r=".7" fill="currentColor" stroke="none"/><circle cx="7" cy="7.4" r=".55" fill="currentColor" stroke="none"/></g></svg>',
     home:SVG0+'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="2.2"/></svg>',
     left:SVG0+'<path d="M14.5 6 8.5 12l6 6"/></svg>',right:SVG0+'<path d="M9.5 6l6 6-6 6"/></svg>',
     up:SVG0+'<path d="M6 14.5l6-6 6 6"/></svg>',down:SVG0+'<path d="M6 9.5l6 6 6-6"/></svg>',
@@ -1829,7 +1953,7 @@ function create(H){H=H||{};
     corner=el("div","qsc-corner");var pill=el("div","qsc-pill");
     homeKey=el("button","qsc-ck qsc-home",{type:"button",id:id+"-home",hidden:""});homeKey.innerHTML=ICON.home;
     homeKey.addEventListener("click",function(){if(scene&&scene.nav)scene.nav.home();});
-    ctlKey=el("button","qsc-ck qsc-open",{type:"button",id:id+"-ctlkey","aria-haspopup":"dialog","aria-expanded":"false","aria-controls":id+"-ctl"});ctlKey.innerHTML=ICON.gem;
+    ctlKey=el("button","qsc-ck qsc-open",{type:"button",id:id+"-ctlkey","aria-haspopup":"dialog","aria-expanded":"false","aria-controls":id+"-ctl"});ctlKey.innerHTML=ICON.scape;
     ctlKey.addEventListener("click",function(){ctlShow(!ctlOpen);});
     pill.appendChild(homeKey);pill.appendChild(ctlKey);corner.appendChild(pill);root.appendChild(corner);
     ctl=el("div","qsc-ctl",{id:id+"-ctl",role:"dialog","aria-modal":"false",hidden:""});root.appendChild(ctl);
@@ -1839,7 +1963,7 @@ function create(H){H=H||{};
     if(ctlKey.getAttribute("aria-label")!==w){ctlKey.setAttribute("aria-label",w);ctlKey.title=w;}
     if(homeKey.getAttribute("aria-label")!==h){homeKey.setAttribute("aria-label",h);homeKey.title=h;}
     var st=scene&&scene.nav?scene.nav.state():null,aw=!!(st&&st.away);if(homeKey.hasAttribute("hidden")===aw){if(aw)homeKey.removeAttribute("hidden");else homeKey.setAttribute("hidden","");}}
-  function ctlShow(on){if(!ctl)return;on=!!on&&open;ctlOpen=on;if(ctlKey)ctlKey.setAttribute("aria-expanded",on?"true":"false");
+  function ctlShow(on){if(!ctl)return;on=!!on&&open;ctlOpen=on;if(root)root.setAttribute("data-qsc-ctl",on?"1":"0");if(ctlKey)ctlKey.setAttribute("aria-expanded",on?"true":"false");
     if(!on){var had=ctl.contains(document.activeElement);ctl.setAttribute("hidden","");while(ctl.firstChild)ctl.removeChild(ctl.firstChild);zoomR=null;
       if(had)try{ctlKey.focus({preventScroll:true});}catch(e){}return;}
     ctlFill();ctl.removeAttribute("hidden");
@@ -1940,7 +2064,7 @@ function create(H){H=H||{};
     var ln=p?(!night()&&p.dayLine&&placeDay(p)?p.dayLine:p.line):"";
     var w=(ln?ln+" ":"")+(s?WORDS.stay:WORDS.breathe);if(small.textContent!==w)small.textContent=w;}
   /* the app's colours, by day or by night, its night (starlit or elven), and its motion */
-  var lastSet={};
+  var lastSet={},dressKey="";
   function dress(){if(!root)return;var lk=H.look||{},n=night(),own=(n?lk.night:lk.day)||lk.night||lk.day||null;
     var w="",cw="";try{cw=getComputedStyle(root).getPropertyValue("--qsc-world").trim();}catch(e){}
     var pl=placeNow();
@@ -1967,9 +2091,12 @@ function create(H){H=H||{};
     if(cap){var t=tc();if(t)cap.removeAttribute("hidden");else cap.setAttribute("hidden","");}
     if(soundKey&&WORDS.sound&&soundKey.textContent!==WORDS.sound.replace(/^(\S+)\s+/,"$1"))noted(soundKey,WORDS.sound);
     paintPlace();
-    if(scene&&scene.grade){scene.grade(LT,ln);scene.cfg(cfgScene());}
+    /* 4.1: the scene is told only when something it shows has changed: a page may write its own attributes about once a second,
+       each write comes here, and while motion was held still each one drew the scene again, so that it never truly rested */
+    var dk=[open?1:0,n?1:0,s?1:0,w,dy?1:0,ln,pl&&pl.id||"",JSON.stringify(full),JSON.stringify(cfgScene())].join("|"),nw=dk!==dressKey;dressKey=dk;
+    if(nw&&scene&&scene.grade){scene.grade(LT,ln);scene.cfg(cfgScene());}
     navPaint();if(ctlOpen){if(ctlDy!==dy)ctlFill();else ctlSync();}
-    if(open&&scene)scene.restyle(s,n);}
+    if(nw&&open&&scene)scene.restyle(s,n);}
 
   /* the soft sound: off until she turns it on; her choice is kept */
   function startSound(){if(!soundOn||!open||document.hidden)return;
@@ -2040,8 +2167,10 @@ function create(H){H=H||{};
     if(P.moved){scene.nav.drag(false);if(e.type!=="pointercancel"&&Date.now()-P.lt<90)scene.nav.fling(P.vx,P.vy);return;}
     if(e.type==="pointercancel"||!open)return;
     var p=pxy(e),tn=Date.now();
-    if(tn-tapAt<330&&Math.abs(p[0]-tapX)<34&&Math.abs(p[1]-tapY)<34){tapAt=0;if(scene.nav.state().tz>2.4)scene.nav.home();else scene.nav.zoomAt(2,p[0],p[1]);return;}
-    tapAt=tn;tapX=p[0];tapY=p[1];
+    /* 4.1: a press on the lantern is always answered (two quick presses there are two presses, not a step closer) */
+    var onLamp=!!(scene.lampAt&&scene.lampAt(p[0],p[1]));
+    if(!onLamp&&tn-tapAt<330&&Math.abs(p[0]-tapX)<34&&Math.abs(p[1]-tapY)<34){tapAt=0;if(scene.nav.state().tz>2.4)scene.nav.home();else scene.nav.zoomAt(2,p[0],p[1]);return;}
+    tapAt=onLamp?0:tn;tapX=p[0];tapY=p[1];
     var kd=scene.touch(p[0],p[1]);
     if(kd&&snd&&soundOn&&snd.touch)snd.touch(kd,root.clientWidth?p[0]/root.clientWidth*2-1:0);}
   /* the wheel comes closer about the pointer (sideways it turns the view); a trackpad's pinch the same; where the screen scrolls, only
@@ -2056,11 +2185,15 @@ function create(H){H=H||{};
   function onGChange(e){if(!gz)return;try{e.preventDefault();}catch(x){}var s1=e.scale||1,rr=root.getBoundingClientRect();
     scene.nav.zoomAt(s1/gz.s,(e.clientX||rr.width/2)-rr.left,(e.clientY||rr.height/2)-rr.top);gz.s=s1;}
   function onGEnd(e){if(!gz)return;try{e.preventDefault();}catch(x){}gz=null;}
-  var hovAt=0,hvx=-1e9,hvy=-1e9;
+  var hovAt=0,hvx=-1e9,hvy=-1e9,hotLamp=false;
+  /* 4.1: over the lantern the hand shows and the lantern brightens (at each move, at once); elsewhere on the water the pointer
+     leaves a soft wake */
+  function hot(on){on=!!on;if(on===hotLamp)return;hotLamp=on;if(root){if(on)root.setAttribute("data-qsc-hot","lamp");else root.removeAttribute("data-qsc-hot");}}
   function onMove(e){if(PT[e.pointerId]){if(scene&&scene.nav)onDrag(e);return;}
-    if(!open||!scene||!scene.touch||!root||(e.pointerType&&e.pointerType!=="mouse"&&e.pointerType!=="pen"))return;var t=Date.now();if(t-hovAt<240)return;
-    var tg=e.target;if(!scenePart(tg))return;
-    var rr=root.getBoundingClientRect(),x=e.clientX-rr.left,y=e.clientY-rr.top;if(Math.abs(x-hvx)+Math.abs(y-hvy)<26)return;
+    if(!open||!scene||!scene.touch||!root||(e.pointerType&&e.pointerType!=="mouse"&&e.pointerType!=="pen"))return;
+    var tg=e.target;if(!scenePart(tg)){if(hotLamp){hot(false);if(scene.hover)scene.hover(-1e9,-1e9);}return;}
+    var rr=root.getBoundingClientRect(),x=e.clientX-rr.left,y=e.clientY-rr.top,on=!!(scene.hover&&scene.hover(x,y));hot(on);if(on)return;
+    var t=Date.now();if(t-hovAt<240)return;if(Math.abs(x-hvx)+Math.abs(y-hvy)<26)return;
     hovAt=t;hvx=x;hvy=y;scene.touch(x,y,true);}
   function onVis(){if(!open)return;if(document.hidden){if(snd)snd.stop();}else if(soundOn)startSound();}
   function watch(on){
@@ -2095,7 +2228,7 @@ function create(H){H=H||{};
     soundOn=soundStore();if(soundKey)soundKey.setAttribute("aria-pressed",soundOn?"true":"false");if(soundOn)startSound();
     try{H.onOpen&&H.onOpen();}catch(e){}}
   function close(){if(!open||!root)return;listShow(false);ctlShow(false);clearTimeout(swapT);swapT=0;root.classList.remove("qsc-swap");
-    open=false;watch(false);try{scene.stop();}catch(e){}root.setAttribute("hidden","");holdOff();
+    open=false;watch(false);hot(false);dressKey="";try{if(scene.hover)scene.hover(-1e9,-1e9);scene.stop();}catch(e){}root.setAttribute("hidden","");holdOff();
     if(snd){snd.stop();clearTimeout(sndRel);var s=snd;sndRel=setTimeout(function(){if(!open&&snd===s){s.close();snd=null;}},H.releaseAfter>0?+H.releaseAfter:60000);}
     try{document.documentElement.removeAttribute("data-qsc-open");}catch(e){}
     /* focus goes back to where it was, or to the place the app names */
