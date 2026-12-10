@@ -11961,6 +11961,15 @@
 "ht": "nan paj la"
 },
 {
+"en": "On the Quiet Screen, the key at the top right that opens Explore now blends into the landscape: at rest only its small sign shows over the scene, with no disc and no rim round it, and its clear glass gathers only under the pointer or while its panel is open. The lantern on the water answers more readily: its glow and its reflection in the water now count as the lantern, both for the hand that shows over it and for a press.",
+"fr": "Sur l’écran calme, la touche en haut à droite qui ouvre Explorer se fond désormais dans le paysage : au repos, seul son petit dessin paraît sur la scène, sans disque ni contour, et son verre clair ne se forme que sous le pointeur ou quand son panneau est ouvert. La lanterne sur l’eau répond plus volontiers : son halo et son reflet dans l’eau comptent désormais comme la lanterne, aussi bien pour la main qui paraît au-dessus d’elle que pour une pression.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Sou ekran kalm nan, bouton anwo adwat ki ouvri Eksplore a fonn kounye a nan peyizaj la: lè li an repo, se sèlman ti desen li a ki parèt sou sèn nan, san sèk ni bòdi alantou l, epi vè klè li a parèt sèlman lè pwentè a sou li oswa lè panno li a ouvri. Lantèn ki sou dlo a reponn pi fasil kounye a: limyè ki antoure l la ak refleksyon l nan dlo a konte tankou lantèn nan tou, ni pou pwentè a tounen yon men, ni lè ou peze."
+},
+{
 "en": "On the Quiet Screen, the lantern on the water is now drawn as sharp as your screen. The pointer turns into a hand over it; under the pointer it brightens a little and its glow widens, and when you press it, it flares, dips into the water and rocks while two rings spread from it. The key at the top right that opens Explore is now a small landscape sign, hills under the sun by day and under the moon by night, on clear glass that lets the scene show through, so it no longer stands out. When motion is held still, the screen now truly rests.",
 "fr": "Sur l’écran calme, la lanterne sur l’eau est désormais dessinée aussi nette que votre écran. Le pointeur devient une main au-dessus d’elle ; sous le pointeur, elle s’éclaire un peu et son halo s’élargit, et quand vous la touchez, elle s’illumine, plonge dans l’eau et se balance tandis que deux cercles s’étendent autour d’elle. La touche en haut à droite qui ouvre Explorer est maintenant un petit paysage, des collines sous le soleil le jour et sous la lune la nuit, sur un verre clair qui laisse voir la scène, si bien qu’elle ne ressort plus. Quand le mouvement est tenu immobile, l’écran se repose désormais vraiment.",
 "where": [
