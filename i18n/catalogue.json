@@ -11961,6 +11961,15 @@
 "ht": "nan paj la"
 },
 {
+"en": "On the Quiet Screen, the birds of the day are drawn anew, as real birds: gulls, pale grey above and white beneath with dark wing tips, and white egrets that fly with their necks folded and their legs trailing behind. Their wings bend at the wrist and beat as these birds beat them, the gulls gliding now and then, and each bird keeps its own pace. A press on the sky sends a flight up from where you pressed. By night the falling stars stay.",
+"fr": "Sur l’écran calme, les oiseaux du jour sont dessinés à nouveau, comme de vrais oiseaux : des goélands, gris pâle dessus et blancs dessous, aux pointes d’ailes sombres, et des aigrettes blanches qui volent le cou replié et les pattes tendues derrière elles. Leurs ailes se plient au poignet et battent comme battent celles de ces oiseaux, les goélands planant de temps en temps, et chaque oiseau garde son propre rythme. Touchez le ciel : une volée s’envole de l’endroit touché. La nuit, les étoiles filantes sont toujours là.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Sou ekran kalm nan, zwazo lajounen yo desinen tou nèf, tankou vrè zwazo: goelan, gri pal anlè e blan anba, ak pwent zèl yo nwa, ak krabye blan ki vole ak kou yo pliye e pye yo lonje dèyè yo. Zèl yo pliye nan ponyèt la e yo bat jan zèl zwazo sa yo bat, goelan yo plane detanzantan, e chak zwazo gen pwòp ritm pa l. Lè ou peze syèl la, yon bann zwazo pran vòl kote ou peze a. Lannwit, zetwal filant yo toujou la."
+},
+{
 "en": "On the Quiet Screen, the key at the top right that opens Explore now blends into the landscape: at rest only its small sign shows over the scene, with no disc and no rim round it, and its clear glass gathers only under the pointer or while its panel is open. The lantern on the water answers more readily: its glow and its reflection in the water now count as the lantern, both for the hand that shows over it and for a press.",
 "fr": "Sur l’écran calme, la touche en haut à droite qui ouvre Explorer se fond désormais dans le paysage : au repos, seul son petit dessin paraît sur la scène, sans disque ni contour, et son verre clair ne se forme que sous le pointeur ou quand son panneau est ouvert. La lanterne sur l’eau répond plus volontiers : son halo et son reflet dans l’eau comptent désormais comme la lanterne, aussi bien pour la main qui paraît au-dessus d’elle que pour une pression.",
 "where": [

@@ -99,6 +99,15 @@
    night dark and faint), so that it belongs to the landscape. And while motion is held still the scene truly rests: it is
    drawn again only when something it shows has changed (a page that writes its own attributes once a second drew it again
    each time).
+   Version 4.3 (13 December 2026), at her words "The birds look really fake on the Quiet Screen pages": the birds are drawn as
+   birds (BIRDS, below). Before, they were five flat white strokes of one shape, in a fixed V, sliding sideways, all beating as
+   one. Now a flight is of gulls or of egrets, one to seven, each built with a body, a head and bill, a tail (and, for egrets,
+   the trailing legs) and two jointed wings that beat as birds' wings do: the hand later and further than the arm, the wing
+   folding at the wrist on the way up, and gulls gliding now and then. Each bird has its own size, pace and moment in the beat,
+   and faces the way it flies; the group is loose and drifts. They are lit by the light she chose (the sun's side brighter, the
+   underside lit by the sky and the water, the sun shining through the thin feathers when it is behind them, the haze between)
+   and stay white, as she asked on 9 December. They are drawn sharp, at the screen's own pace while they fly, in a small canvas
+   that follows them; their mirror image in the water is soft. Still by day only: by night the sky answers with falling stars.
    Light on the device (it must never lag or slow any device): the scene is
    drawn small and spread to the screen (about 400,000 points on a computer, 240,000 on a phone or tablet, 160,000 on a slow
    one or a low battery), 20 times a second (15 on a phone or tablet, 12 on a slow device or a low battery, 10 while another
@@ -127,8 +136,8 @@
 .qsc-screen[data-qsc-gl="1"] .qsc-cv{opacity:1}
 /* the rendered land (when the app has one), drawn sharp over the band of the screen it is in */
 .qsc-ov{position:absolute;left:0;top:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .9s ease}
-.qsc-birds{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible;fill:#fbfcfe;
-  stroke:rgba(58,72,98,.55);stroke-width:1.2px;stroke-linejoin:round;paint-order:stroke}
+/* 4.3: the birds, in a small canvas of their own that follows the flight over the scene (over the land, under the lantern) */
+.qsc-birds{position:absolute;left:0;top:0;display:none;z-index:2;pointer-events:none;transform-origin:0 0;will-change:transform}
 .qsc-screen[data-qsc-gl="1"] .qsc-ov{opacity:1}
 /* 4.1: the lantern, sharp, in its own small canvas over the scene, moved each frame to where the lantern is (in front of the
    land and of the birds, which are further away) */
@@ -630,6 +639,38 @@ function makeRipple(){if(RIPPLE)return RIPPLE;var S=128,R=rng(4421),out=new Uint
     for(var i2=s*2;i2<f.length;i2+=4){out[i2]=Math.round((f[i2]/mx*0.5+0.5)*255);out[i2+1]=Math.round((f[i2+1]/mx*0.5+0.5)*255);}}
   RIPPLE=out;return out;}
 
+/* ---------- 4.3: the birds of the day ----------
+   Her words, 13 December 2026: "The birds look really fake on the Quiet Screen pages". They were five flat white strokes of the
+   same shape, in a fixed V, sliding sideways with the same beat. Now each bird is built as a bird and flies as one. Two kinds,
+   both white, as she asked on 9 December (3.6): gulls (long pointed wings, pale grey above with dark tips, a few quick beats and
+   then a glide on slightly bent wings) and egrets (broad rounded wings, slow deep beats, the neck folded back, a yellow bill, the
+   dark legs trailing behind). Their measures are in half spans (from the middle of the body to a wing tip), x forward and z out
+   along the right wing: the arm (from the shoulder to the wrist, its fore edge and then its hind edge), the hand from the wrist
+   out (it folds back at the wrist), the body (along its length: x, its half width, its height), the bill, the tail and the legs.
+   The flight of each wing, as birds of this kind fly: the down beat takes a little more than half of each beat
+   (dn); the arm swings about its middle (mid) by A each way; the hand swings further (hA) and a little later (lag); on the up beat
+   the wrist bends and the hand folds back (flex, sw), so the wing is shorter going up; gulls then glide now and then (gd, gh, gs:
+   the arm raised a little, the hand lowered, the wrist bent: a gull's soft M). f: beats a second. n: how many fly together */
+var BIRDS={
+  gull:{n:[2,6],f:[2.7,3.2],A:0.52,mid:0.10,hm:-0.04,hA:1.35,lag:0.07,dn:0.56,flex:0.85,sw:0.95,flap:[1.2,3.2],glide:[1.0,2.8],gd:0.13,gh:-0.17,gs:0.32,
+    S:[0.11,0.05],W:[0.20,0.42],tip:0.66,tipI:5,
+    arm:[[0.11,0.05],[0.16,0.20],[0.19,0.33],[0.20,0.42],[-0.118,0.42],[-0.14,0.28],[-0.15,0.16],[-0.13,0.05]],
+    hand:[[0,0],[-0.05,0.14],[-0.13,0.28],[-0.23,0.41],[-0.33,0.52],[-0.41,0.58],[-0.45,0.56],[-0.44,0.48],[-0.40,0.36],[-0.35,0.20],[-0.31,0.08],[-0.318,0]],
+    body:[[0.405,0.030,0.020],[0.37,0.054,0.022],[0.32,0.058,0.020],[0.26,0.050,0.012],[0.18,0.064,0.002],[0.06,0.080,0],[-0.06,0.077,0],[-0.16,0.062,0],[-0.25,0.040,0.004]],
+    bill:[0.40,0.014,0.48,0.003,0.017],tail:[[-0.20,0.05],[-0.39,0.085],[-0.41,0],[-0.39,-0.085],[-0.20,-0.05]],legs:null,
+    col:{top:"#b9c3cc",under:"#f2f4f5",body:"#f6f7f8",back:"#c3ccd4",tip:"#2b2d31",tipU:"#5a5e64",bill:"#e0b83c",legs:null}},
+  egret:{n:[2,5],f:[2.2,2.6],A:0.60,mid:0.0,hm:-0.08,hA:1.22,lag:0.09,dn:0.55,flex:0.55,sw:0.60,flap:null,glide:null,gd:0.02,gh:-0.12,gs:0.18,
+    S:[0.10,0.05],W:[0.14,0.46],tip:0,tipI:6,
+    arm:[[0.10,0.05],[0.13,0.22],[0.14,0.38],[0.14,0.46],[-0.20,0.46],[-0.20,0.34],[-0.20,0.22],[-0.18,0.12],[-0.15,0.05]],
+    hand:[[0,0],[-0.03,0.14],[-0.08,0.28],[-0.15,0.40],[-0.22,0.49],[-0.29,0.535],[-0.35,0.54],[-0.40,0.52],[-0.43,0.46],[-0.43,0.36],[-0.40,0.22],[-0.36,0.10],[-0.34,0]],
+    body:[[0.375,0.027,0.044],[0.34,0.036,0.042],[0.30,0.040,0.026],[0.25,0.062,-0.026],[0.17,0.068,-0.008],[0.05,0.076,0],[-0.07,0.072,0],[-0.19,0.056,0],[-0.28,0.034,0]],
+    bill:[0.385,0.040,0.58,0.022,0.020],tail:[[-0.20,0.045],[-0.31,0.058],[-0.33,0],[-0.31,-0.058],[-0.20,-0.045]],legs:[-0.20,-0.03,-0.78,-0.045,0.013],
+    col:{top:"#f3f4f1",under:"#f5f6f3",body:"#f6f7f4",back:"#f3f4f1",tip:null,tipU:null,bill:"#e6b52e",legs:"#1d1d1b"}}};
+function linC(v){return Math.pow(Math.max(0,v),2.2);}
+function linHex(h){var c=rgba(h)||[255,255,255];return [linC(c[0]/255),linC(c[1]/255),linC(c[2]/255)];}
+/* a colour in light's own measure, to the page's; the brightest light is eased in, so that a white bird in the sun keeps its shape */
+function cssLin(c){function g(v){if(v>0.6)v=0.6+0.4*(1-Math.exp((0.6-v)/0.4));return Math.round(255*Math.pow(Math.max(0,Math.min(1,v)),1/2.2));}return "rgb("+g(c[0])+","+g(c[1])+","+g(c[2])+")";}
+
 /* ---------- the two nights: the shore and its lights, the stars ---------- */
 var WORLDS={};
 function dirOf(a,e){var c=Math.cos(e);return [Math.sin(a)*c,Math.sin(e),-Math.cos(a)*c];}
@@ -729,7 +770,7 @@ var LAMPF=[
 "  return c*uB.w*(0.80+0.20*uA.w);}"].join("\n");
 var FS=[
 "varying vec2 v;",
-"uniform vec2 uRes;uniform vec4 uA,uB,uC,uOrb,uPh,uOf,uOg,uRp,uMn,uSk,uRv,uLd,uLe,uAu,uW,uDy,uBd,uBe,uGr,uGs,uPk;uniform vec3 uCam,uGc;uniform mat3 uCM,uLR;uniform vec4 uRg[6];",
+"uniform vec2 uRes;uniform vec4 uA,uB,uC,uOrb,uPh,uOf,uOg,uRp,uMn,uSk,uRv,uLd,uLe,uAu,uW,uDy,uBd,uBe,uGr,uGs,uPk;uniform vec3 uCam,uGc;uniform mat3 uCM,uLR;uniform vec4 uRg[6],uBp[7];",
 "uniform vec3 cHi,cLo,cHz,cHl,cWa,cLt,cRm,cMs,cSt,cAa,cAb,cCt,cWs;uniform sampler2D tN,tR,tS,tL,tM,tG;",
 "vec3 scr(vec3 a,vec3 b){return 1.0-(1.0-a)*(1.0-clamp(b,0.0,1.0));}",
 "float h21(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}",
@@ -783,20 +824,15 @@ var FS=[
 "    c=mix(c,cc,cl*0.88);}",
 "  return c;}",
 /* by day, a flight of birds, set off by a press on the sky: the day's answer to the falling star (3.4). The birds
-   themselves fly nearer than the far shore, so they are drawn over the land, in the page (birdsDraw); here, only their
-   mirror image in the water. uBd: the leader's bearing and height, its half span, how much the flight shows; uBe: which
-   way it flies (+1 or -1), the time of the wing beats (4.1: and whether the lantern is drawn sharp on its own, so the scene
-   leaves it out, and how much brighter its glow is under the pointer or pressed). Five birds in a loose V, each beating its wings, now and then
-   gliding */
-"vec3 birds(vec3 c,float az,float el,float refl){vec2 r=vec2(az-uBd.x,el-uBd.y);",
-"  if(abs(r.x)>uBd.z*9.0||abs(r.y)>uBd.z*4.5)return c;float a=0.0,aa=uB.z*1.2/uBd.z;",
-"  for(int i=0;i<5;i++){float fi=float(i),sd=fi<0.5?0.0:(mod(fi,2.0)<0.5?1.0:-1.0),rk=ceil(fi*0.5);",
-"    vec2 p=r/uBd.z-vec2(-uBe.x*rk*2.5,sd*rk*0.95+0.22*sin(uBe.y*1.3+fi*1.9));float u=abs(p.x);",
-"    if(u<1.15&&abs(p.y)<1.3){float fl=mix(0.50,sin(uBe.y*7.5+fi*1.3),smoothstep(-0.2,0.4,sin(uBe.y*0.8+fi*0.7)));",
-"      float y=0.42*sin(min(u,1.0)*2.6)*(0.55+0.45*fl)+(0.10+0.38*fl)*u-0.06;",
-"      float d=abs(p.y-y)-(0.14*(1.0-0.60*min(u,1.0))+0.03);",
-"      a=max(a,smoothstep(aa,0.0,d)*smoothstep(1.12,0.95,u));}}",
-"  return mix(c,vec3(0.93,0.95,0.98),a*uBd.w*0.42);}",
+   themselves fly nearer than the far shore, so they are drawn over the land, in the page (4.3: birdsPaint, each bird
+   with its body and its two jointed wings); here, only their mirror image in the water, soft, as the moving water
+   blurs it. uBd: the middle of the flight, how far it reaches, how much it shows; uBp: each bird (its bearing and
+   height, its half span, how high its wing tips are, from -1 down to 1 up). uBe (4.1): whether the lantern is drawn
+   sharp on its own, so the scene leaves it out, and how much brighter its glow is under the pointer or pressed */
+"vec3 birds(vec3 c,float az,float el){vec2 r=vec2(az-uBd.x,el-uBd.y);if(abs(r.x)>uBd.z||abs(r.y)>uBd.z)return c;float a=0.0;",
+"  for(int i=0;i<7;i++){vec4 q=uBp[i];if(q.z>0.0){vec2 p=vec2(az-q.x,el-q.y)/q.z;float u=abs(p.x);",
+"    if(u<1.6&&abs(p.y)<1.6){float m=min(u,1.0),d=(p.y-q.w*0.62*m)/(0.10+0.16*(1.0-m));a=max(a,exp(-d*d)*exp(-u*u*u*0.9));}}}",
+"  return mix(c,vec3(0.90,0.92,0.94),a*uBd.w*0.40);}",
 /* the sky in a direction w (refl: seen in the water) */
 "vec3 sky(vec3 w,float refl){float az=atan(w.x,-w.z),el=asin(clamp(w.y,-1.0,1.0)),up=max(el,0.0),N=uA.z,E=uB.y;",
 "  vec3 c=mix(cLo,cHi,pow(clamp(up/0.36,0.000001,1.0),0.62));",
@@ -806,7 +842,7 @@ var FS=[
 "  float lu=(az-uLd.x)/(uLd.y-uLd.x),wB=smoothstep(0.0,0.025,lu)*smoothstep(1.0,0.975,lu);",
 "  c=mix(c,cHz,exp(-up*13.0)*mix(0.40,0.34,N));",
 "  c=scr(c,cCt*s.w*exp(-up*24.0)*0.14*(1.0-wB)*(1.0-uC.y));",
-"  if(uC.y>0.5){c=daysky(c,az,up,refl);if(uBd.w>0.0&&refl>0.5)c=birds(c,az,el,refl);}else if(E<0.5){float d=(el-(uRv.x+uRv.y*az))/uRv.z;float band=exp(-d*d);",
+"  if(uC.y>0.5){c=daysky(c,az,up,refl);if(uBd.w>0.0&&refl>0.5)c=birds(c,az,el);}else if(E<0.5){float d=(el-(uRv.x+uRv.y*az))/uRv.z;float band=exp(-d*d);",
 "    if(band>0.003){vec4 nz=texture2D(tN,vec2(az*0.42,el*1.6)+uOg.xy);",
 "      float cl=band*(0.32+0.88*nz.r)*(1.0-0.62*smoothstep(0.50,0.80,nz.g)*exp(-d*d*2.5));",
 "      vec3 rc=mix(cAa,cAb,clamp(0.5+0.35*d+0.7*(nz.b-0.5),0.0,1.0));",
@@ -1336,7 +1372,7 @@ function Scene(root,stage,H){
   var t0=0,bt0=0,clock=0,lastIn=0,rest=false,settleFrom=0,settleB=0.86,b=0.86,lastPhase=0,rings=[[0,0,-99,0],[0,0,-99,0],[0,0,-99,0],[0,0,-99,0],[0,0,-99,0],[0,0,-99,0]],ri=0,hi=0;
   var pal=null,palKey="",dirty=true,still=false,night=false,world="starlit",WD=null,sprKey="",star={on:false,next:0},flock={on:false},onStar=H.star||null;
   var OM=[[0.28,1.05],[-0.74,1.52],[1.62,2.34],[-2.45,3.05]].map(function(k){return 0.5*Math.sqrt(9.8*Math.sqrt(k[0]*k[0]+k[1]*k[1]));});
-  var orb=stage.querySelector(".qsc-orb"),F32={cm:new Float32Array(9),lr:new Float32Array(9),v:new Float32Array(9),rg:new Float32Array(24)};
+  var orb=stage.querySelector(".qsc-orb"),F32={cm:new Float32Array(9),lr:new Float32Array(9),v:new Float32Array(9),rg:new Float32Array(24),bp:new Float32Array(28)};
   /* 4.0, her words (9 December 2026): "they are STILL NOT INTERACTIVE, CLICKABLE AND NAGIVABLE. I want that sorted finally please": the
      view is hers to move. NV: where she looks (yaw: the turn, pt: the tilt, each from the screen's own view; z: how close, 1 to 3.2),
      what it eases toward (ty, tp, tz), the drift a drag leaves (vy, vp: radians a second), and until when it is drawn at the full
@@ -1391,11 +1427,14 @@ function Scene(root,stage,H){
   /* the sky and the screen as she set them: birds passing by day, falling stars by night, the words, the clouds' pace (and how many) */
   function setCfg(o){o=o||{};CFG.birds=o.birds!==false;CFG.stars=o.stars!==false;CFG.words=o.words!==false;
     CS=o.clouds==="calm"?0.45:o.clouds==="windy"?2.4:1;CTH=o.clouds==="calm"?0.035:o.clouds==="windy"?-0.035:0;if(OV)OV.force=true;}
-  /* by day, now and then (every half a minute to a minute), a few birds cross the view, low over the city */
+  /* by day, now and then (every half a minute to a minute), a few birds cross the view, over the city. 4.3: they come in from
+     beyond one side and go out beyond the other, at the pace of birds (about a tenth of a radian a second), some going
+     away, some coming a little nearer, most of them high enough to be seen against the sky */
   function ambient(T,dy){if(!dy||!CFG.birds||still||rest){birdNext=0;return;}if(flock.on)return;
     if(!birdNext){birdNext=T+8+Math.random()*12;return;}if(T<birdNext)return;birdNext=T+26+Math.random()*38;
-    var hx=Math.atan(ASP*TANY),sd=Math.random()<0.5?-1:1,e=0.06+Math.random()*0.09;
-    flock={on:true,at:T,dur:15+Math.random()*7,az0:NV.yaw-sd*hx*1.15,az1:NV.yaw+sd*hx*1.15,el0:e,el1:e+0.015+Math.random()*0.03,h:sd,s:0.026*TANYB};}
+    var hx=Math.atan(ASP*TANY),sd=Math.random()<0.5?-1:1,s=0.030*TANYB,w=hx+0.06+s*9,top=pitch+NV.pt+Math.atan(TANY)*0.78;
+    var e=Math.max(0.055,Math.min(0.08+Math.random()*0.16,top)),sp=0.095+Math.random()*0.03;
+    mkFlock({at:T,dur:2*w/sp,az0:NV.yaw-sd*w,az1:NV.yaw+sd*w,el0:e,el1:e+Math.random()*0.035-0.008,h:sd,s:s,k:Math.random()*0.42-0.14,rise:false});}
   function slowDev(){return SLOW||BATT_LOW;}
   /* 4.2: the screen's own sharpness for the lantern's small canvas. Inside Ingenium and Phaistos every scene reads a pixel ratio of
      at most 1.25 (their cool running), which drew the lantern at five eighths of a Retina screen's sharpness and stretched it (her
@@ -1561,7 +1600,7 @@ function Scene(root,stage,H){
       PM=prog(gl,VS,pre+FS,["p"]);PS=prog(gl,SVS,pre+SFS,["aP","aQ","aC","aE"]);}
     catch(e){try{window.__qscErr=String(e&&e.message||e);}catch(x){}PM=PS=null;gl=null;if(cv&&cv.parentNode)cv.parentNode.removeChild(cv);cv=null;broken=true;return false;}
     UM={};["uRes","uA","uB","uC","uOrb","uPh","uOf","uOg","uRp","uMn","uSk","uRv","uLd","uLe","uAu","uW","uDy","uBd","uBe","uGr","uGs","uGc","uPk","uCam","uCM","uLR","tN","tR","tS","tL","tM","tG"].concat(UNI).forEach(function(k){UM[k]=gl.getUniformLocation(PM,k);});
-    UM.uRg=gl.getUniformLocation(PM,"uRg[0]");
+    UM.uRg=gl.getUniformLocation(PM,"uRg[0]");UM.uBp=gl.getUniformLocation(PM,"uBp[0]");
     US={};["uV","uCam","uRes","uA","uT","uW","uS0","uS1","uMn","tN","uL"].forEach(function(k){US[k]=gl.getUniformLocation(PS,k);});
     quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
     vbo=gl.createBuffer();ibo=gl.createBuffer();
@@ -1576,7 +1615,7 @@ function Scene(root,stage,H){
   /* a minute after it closes, the graphics chip's memory is given back */
   function release(){relT=0;if(run||!gl)return;var c=cv,g=gl;cv=null;gl=null;PM=PS=null;ok=false;released=true;TX={};
     try{var x=g.getExtension("WEBGL_lose_context");if(x)x.loseContext();}catch(e){}
-    if(c&&c.parentNode)c.parentNode.removeChild(c);ovDrop();lvDrop();root.setAttribute("data-qsc-gl","0");}
+    if(c&&c.parentNode)c.parentNode.removeChild(c);ovDrop();lvDrop();bkDrop();root.setAttribute("data-qsc-gl","0");}
   /* the night (starlit or elven), with the rendered land when the app has one */
   function setWorld(){var w=root.getAttribute("data-qsc-world")==="elven"?"elven":"starlit";
     if(w!==world||!WD){world=w;var ld=landGet(w);WD=ld?landWorld(makeWorld(w),ld.meta):makeWorld(w);sprKey="";if(W0)measure();}}
@@ -1677,29 +1716,167 @@ function Scene(root,stage,H){
   function birdsUp(d,T){var az=Math.atan2(d[0],-d[2]),el=Math.asin(Math.max(-1,Math.min(1,d[1])));
     var hx=Math.atan(ASP*TANY),lo=0.05,hi=pitch+NV.pt+Math.atan(TANY)-0.05;el=Math.max(lo,Math.min(Math.max(lo,hi),el));
     var h=az<NV.yaw?-1:1,dur=still?5.6:9.0;
-    flock={on:true,at:T,dur:dur,az0:az,az1:az+h*hx*1.3,el0:el,el1:Math.min(Math.max(lo,hi),el+0.035),h:h,s:0.034*TANY};}
-  /* the birds themselves (3.4): five shapes in a layer over the land and under the words, placed each frame where the
-     scene's camera sees them, the same shapes and the same wing beats as their mirror image in the water */
-  var bsvg=null,bpath=[];
-  function birdPath(cx,cy,s,fl){var up=[],dn=[],n=8;
-    for(var j=-n;j<=n;j++){var u=j/n,a=Math.abs(u),y=0.42*Math.sin(Math.min(a,1)*2.6)*(0.55+0.45*fl)+(0.10+0.38*fl)*a-0.06,
-      w=(0.14*(1-0.6*a)+0.03)*(1-0.8*Math.max(0,Math.min(1,(a-0.85)/0.15))),x=(cx+u*s).toFixed(1);
-      up.push(x+","+(cy-(y+w)*s).toFixed(1));dn.unshift(x+","+(cy-(y-w)*s).toFixed(1));}
-    return "M"+up.join("L")+"L"+dn.join("L")+"Z";}
-  function birdsDraw(fb,B){if(!(fb[3]>0)||!W0){if(bsvg&&bsvg.style.display!=="none")bsvg.style.display="none";return;}
-    if(!bsvg){var NS="http://www.w3.org/2000/svg";bsvg=document.createElementNS(NS,"svg");bsvg.setAttribute("class","qsc-birds");bsvg.setAttribute("aria-hidden","true");
-      bsvg.setAttribute("focusable","false");for(var i=0;i<5;i++){var p=document.createElementNS(NS,"path");bsvg.appendChild(p);bpath.push(p);}stage.appendChild(bsvg);}
-    bsvg.style.display="";bsvg.style.opacity=(fb[3]*0.92).toFixed(3);
-    var s=fb[2],h=fb[4],tt=fb[5],sp=s/TANY*H0*0.5;
-    for(i=0;i<5;i++){var sd=i===0?0:(i%2===0?1:-1),rk=Math.ceil(i/2),ox=-h*rk*2.5,oy=sd*rk*0.95+0.22*Math.sin(tt*1.3+i*1.9);
-      var d=dirOf(fb[0]+ox*s,fb[1]+oy*s),z=d[0]*B.F[0]+d[1]*B.F[1]+d[2]*B.F[2];
-      if(z<=0.01){bpath[i].setAttribute("d","");continue;}
-      var px=((d[0]*B.R[0]+d[1]*B.R[1]+d[2]*B.R[2])/(z*ASP*TANY)+1)*0.5*W0,py=(1-(d[0]*B.U[0]+d[1]*B.U[1]+d[2]*B.U[2])/(z*TANY))*0.5*H0;
-      var g=Math.max(0,Math.min(1,(Math.sin(tt*0.8+i*0.7)+0.2)/0.6)),fl=0.50+(Math.sin(tt*7.5+i*1.3)-0.50)*g*g*(3-2*g);
-      bpath[i].setAttribute("d",birdPath(px,py,sp,fl));}}
-  function flight(T,dy){if(!flock.on||!dy)return [0,0,1,0,1,0];var f=(T-flock.at)/flock.dur;if(f>=1||f<0){if(f>=1)flock.on=false;return [0,0,1,0,1,0];}
-    var e=f+0.10*f*(1-f);
-    return [flock.az0+(flock.az1-flock.az0)*e,flock.el0+(flock.el1-flock.el0)*e,flock.s*(1-0.28*f),Math.min(1,f/0.07)*Math.min(1,(1-f)/0.16),flock.h,(T-flock.at)];}
+    mkFlock({at:T,dur:dur,az0:az,az1:az+h*hx*1.3,el0:el,el1:Math.min(Math.max(lo,hi),el+0.035),h:h,s:0.034*TANY,k:0.28,rise:true});}
+  /* 4.3: a flight is of one kind of bird (gulls more often, egrets now and then), one to seven of them, each with its own place in a
+     loose group (gulls) or a loose slanting line (egrets), its own size (some a little nearer, some a little further), its own pace
+     of wing beats and its own moment in the beat, its own slow drift within the group, and, for gulls, its own turns of beating
+     and gliding. Birds sent up by a press rise close together and spread as they go, beating harder for the first seconds */
+  function mkFlock(o){var r=Math.random,kind=BIRDS[o.kind]?o.kind:r()<0.62?"gull":"egret",K=BIRDS[kind],B=[],i,j,mx=0,my=0;
+    var n=o.n>0?o.n:o.rise?K.n[0]+1+Math.floor(r()*(K.n[1]-K.n[0])):(r()<0.2?1+Math.floor(r()*2):K.n[0]+Math.floor(r()*(K.n[1]-K.n[0]+1)));n=Math.max(1,Math.min(7,n));
+    for(i=0;i<n;i++){var x=0,y=0;
+      if(kind==="egret"){if(i){x=B[i-1].ox-(3.0+r()*1.3);y=B[i-1].oy+(r()<0.75?1:-1)*(0.7+r()*0.7);}}
+      else for(j=0;j<40;j++){x=(r()*2-1)*(2.2+n*0.9);y=(r()*2-1)*(1.0+n*0.35);var fit=true;
+        for(var q=0;q<i;q++){var dx=(x-B[q].ox)/3.0,dz=(y-B[q].oy)/1.7;if(dx*dx+dz*dz<1){fit=false;break;}}if(fit)break;}
+      var b={ox:x,oy:y,m:0.84+r()*0.32,f:K.f[0]+r()*(K.f[1]-K.f[0]),c0:r(),a:0.92+r()*0.16,
+        wa:0.25+r()*0.5,wf:TAU/(6+r()*6),wp:r()*TAU,wb:0.15+r()*0.35,vf:TAU/(5+r()*6),vp:r()*TAU,rf:TAU/(4+r()*5),rp:r()*TAU,g:[]};
+      /* a gull beats its wings for a second or three, then glides for one to three (one sent up beats for its first seconds) */
+      if(K.glide){var t=o.rise?2.4+r()*1.2:r()*K.flap[1];
+        if(!o.rise&&r()<0.4){b.g.push([-1,r()*K.glide[1]]);t=b.g[0][1]+K.flap[0]+r()*(K.flap[1]-K.flap[0]);}
+        while(t<o.dur+1){var g1=t+K.glide[0]+r()*(K.glide[1]-K.glide[0]);b.g.push([t,g1]);t=g1+K.flap[0]+r()*(K.flap[1]-K.flap[0]);}}
+      B.push(b);mx+=x;my+=y;}
+    mx/=n;my/=n;for(i=0;i<n;i++){B[i].ox=(B[i].ox-mx)*o.h;B[i].oy-=my;}
+    /* the further ones are drawn first */
+    B.sort(function(a,c){return a.m-c.m;});
+    flock={on:true,at:o.at,dur:o.dur,az0:o.az0,az1:o.az1,el0:o.el0,el1:o.el1,h:o.h,s:o.s,k:o.k,rise:!!o.rise,kind:kind,K:K,b:B};}
+  /* the flight as a whole: where its middle is (bearing, height) and the half span of a bird there (birds sent up start slowly and
+     gather speed); at its start and its end it fades (a flight passing by starts and ends out of sight) */
+  var FB0=[0,0,1,0,1,0];
+  function fpath(f){var e=flock.rise?f*(0.35+0.65*f):f+0.10*f*(1-f);return [flock.az0+(flock.az1-flock.az0)*e,flock.el0+(flock.el1-flock.el0)*e,flock.s*(1-flock.k*f)];}
+  function flight(T,dy){if(!flock.on)return FB0;if(!dy){flock.on=false;return FB0;}var f=(T-flock.at)/flock.dur;if(f>=1||f<0){flock.on=false;return FB0;}
+    var c=fpath(f),a=flock.rise?Math.min(1,f/0.07)*Math.min(1,(1-f)/0.16):Math.min(1,f/0.02)*Math.min(1,(1-f)/0.02);
+    return [c[0],c[1],c[2],a,flock.h,T-flock.at];}
+  /* a gull's glide: how far into one it is (0 beating, 1 gliding), each glide coming in and going out over 0.4 seconds */
+  function glideW(b,tau){var g=0;for(var i=0;i<b.g.length;i++){var q=b.g[i];if(tau<q[0]-0.4)break;g=Math.max(g,smooth(q[0],q[0]+0.4,tau)*(1-smooth(q[1],q[1]+0.4,tau)));}return g;}
+  /* the wings at a moment: the arm's lift (pa) and the hand's (ph, radians, up from level), the arm's and the hand's sweep back
+     (sa, sh), how far the arm reaches (fa), the hand's twist (tw), the body's rise and fall with each beat (bob) */
+  function wingPose(b,K,tau,rise,P){var r=rise?Math.min(tau,2.6):0,c=b.c0+b.f*(tau+0.28*r-0.054*r*r);c-=Math.floor(c);
+    var D=K.dn,PI=Math.PI,th=c<D?PI*c/D:PI+PI*(c-D)/(1-D),ch=c-K.lag;ch-=Math.floor(ch);var thh=ch<D?PI*ch/D:PI+PI*(ch-D)/(1-D);
+    var A=K.A*b.a*(rise?1+0.32*(1-smooth(0.8,3.0,tau)):1),e=c<D?0:Math.sin(PI*(c-D)/(1-D))*K.flex,g=K.glide?glideW(b,tau):0,f=1-g;
+    P.pa=f*(K.mid+A*Math.cos(th))+g*K.gd;P.ph=f*(K.mid+K.hm+A*K.hA*Math.cos(thh))+g*(K.gd+K.gh);
+    P.sa=f*(0.04+0.22*e)+g*0.10;P.sh=f*(0.06+K.sw*e)+g*K.gs;P.fa=1-f*0.20*e-g*0.03;P.tw=-f*0.20*Math.sin(th)+g*0.03;P.bob=f*0.035*Math.sin(th);P.g=g;return P;}
+  /* each bird now: its bearing and height, its half span, which way it flies (from where it will be a moment later: it faces where
+     it goes), how it leans, its wings; and, for its mirror image in the water, the same in brief (uBp) */
+  var BS=[],BD=[0,0,0],BK={cv:null,cx:null,px:1,w:0,h:0,on:false,raf:0,last:0,B:null,a:0,n:0};
+  function bpos(b,tau){var c=fpath(tau/flock.dur),a0=flock.az0,sp=flock.rise?0.30+0.70*smooth(0,2.4,tau):1;
+    var ox=(b.ox+b.wa*Math.sin(b.wf*tau+b.wp))*sp,oy=(b.oy+b.wb*Math.sin(b.vf*tau+b.vp))*sp;
+    return [c[0]+(c[0]-a0)*(b.m-1)*0.3+ox*c[2],c[1]+oy*c[2],c[2]*b.m];}
+  function birdsAt(T,fb){var bp=F32.bp,i;for(i=0;i<28;i++)bp[i]=0;BS.length=0;BK.a=fb[3];if(!(fb[3]>0)||!flock.on||!flock.b)return 0;
+    var tau=T-flock.at,K=flock.K,a0=1e9,a1=-1e9,e0=1e9,e1=-1e9;
+    for(i=0;i<flock.b.length;i++){var b=flock.b[i],p=bpos(b,tau),q=bpos(b,tau+0.05),d0=dirOf(p[0],p[1]),d1=dirOf(q[0],q[1]),k0=1/p[2],k1=1/q[2];
+      var H=[d1[0]*k1-d0[0]*k0,d1[1]*k1-d0[1]*k0,d1[2]*k1-d0[2]*k0],hl=Math.sqrt(H[0]*H[0]+H[1]*H[1]+H[2]*H[2])||1;
+      var s={az:p[0],el:p[1],s:p[2],m:b.m,d:d0,H:[H[0]/hl,H[1]/hl,H[2]/hl],vis:false};wingPose(b,K,tau,flock.rise,s);
+      s.bank=(0.05+0.05*s.g)*Math.sin(b.rf*tau+b.rp);BS.push(s);
+      if(i<7){bp[i*4]=p[0];bp[i*4+1]=p[1];bp[i*4+2]=p[2];bp[i*4+3]=Math.max(-1,Math.min(1,1.3*Math.sin(0.5*(s.pa+s.ph))));}
+      a0=Math.min(a0,p[0]-p[2]*2);a1=Math.max(a1,p[0]+p[2]*2);e0=Math.min(e0,p[1]-p[2]*2);e1=Math.max(e1,p[1]+p[2]*2);}
+    BD[0]=(a0+a1)/2;BD[1]=(e0+e1)/2;BD[2]=Math.max(a1-a0,e1-e0)/2;return BS.length;}
+  /* the light on them: the sun's way and colour (a low sun where the light she chose has one, else high, from where the city's
+     picture has it), the sky's light from above and the light thrown up from the water and the land below, the haze they fly in */
+  var LT={key:"",L:[0,1,0],S:[1,1,1],U:[0.5,0.5,0.5],D:[0.6,0.6,0.6],Z:[0.6,0.6,0.6]};
+  function birdLight(){var key=palKey+"|"+GRD.sun+"|"+GRD.sa+"|"+GRD.x+"|"+(LD?LD.sun:0);if(key===LT.key||!pal)return LT;LT.key=key;
+    var sun=GRD.sun>0,bx=GRD.x>0?GRD.x:1,Is=bx*(1-0.3*Math.max(0,GRD.sun-0.2)),sc=sun?GRD.sc:[1,0.975,0.93];
+    LT.L=dirOf(sun?GRD.sa:(LD?LD.sun:2.2),sun?0.07+(1-Math.min(1,GRD.sun/0.66))*0.62:0.95);LT.S=[linC(sc[0])*Is,linC(sc[1])*Is,linC(sc[2])*Is];
+    function L3(c){return [linC(c[0]),linC(c[1]),linC(c[2])];}
+    function tint(c,k,v){var l=0.2126*c[0]+0.7152*c[1]+0.0722*c[2]||1;return [((1-k)+k*c[0]/l)*v,((1-k)+k*c[1]/l)*v,((1-k)+k*c[2]/l)*v];}
+    var hi=L3(pal.skyHi),lo=L3(pal.skyLo),hz=L3(pal.haze),wa=L3(pal.water);
+    LT.U=tint([hi[0]*0.35+lo[0]*0.65,hi[1]*0.35+lo[1]*0.65,hi[2]*0.35+lo[2]*0.65],0.45,0.50*bx);
+    LT.D=tint([hz[0]*0.7+wa[0]*0.3,hz[1]*0.7+wa[1]*0.3,hz[2]*0.7+wa[2]*0.3],0.40,0.58*bx);LT.Z=hz;return LT;}
+  /* a surface's colour: its own colour (al, in light's own measure), lit by the sky above and the light below as it faces, by the
+     sun where it faces it, and, where the sun is behind it, by the sun shining through it (kt: thin feathers let more through);
+     then a little of the haze between it and her */
+  function shade(n,al,kt,air){var L=LT.L,nl=n[0]*L[0]+n[1]*L[1]+n[2]*L[2],w=0.5+0.5*n[1],o=[0,0,0];
+    for(var i=0;i<3;i++){var v=al[i]*(LT.D[i]+(LT.U[i]-LT.D[i])*w+(nl>0?nl:-nl*kt)*LT.S[i]);o[i]=v+(LT.Z[i]-v)*air;}return o;}
+  function birdAlb(K){var c=K.col,o={};for(var k in c)if(c.hasOwnProperty(k))o[k]=c[k]?linHex(c[k]):null;return o;}
+  /* the arm (from the shoulder): drawn in at the elbow, swept back, lifted; the hand (from the wrist): twisted, folded back,
+     lifted from the arm, then carried by the arm */
+  function rotArm(s,x,y,z){var c=Math.cos(s.sa),n=Math.sin(s.sa),x1=x*c-z*n,z1=x*n+z*c;c=Math.cos(s.pa);n=Math.sin(s.pa);return [x1,y*c+z1*n,-y*n+z1*c];}
+  function handRot(s,x,y,z){var c=Math.cos(s.tw),n=Math.sin(s.tw),x1=x*c-y*n,y1=x*n+y*c;c=Math.cos(s.sh);n=Math.sin(s.sh);var x2=x1*c-z*n,z2=x1*n+z*c;
+    var dl=s.ph-s.pa;c=Math.cos(dl);n=Math.sin(dl);return rotArm(s,x2,y1*c+z2*n,-y1*n+z2*c);}
+  /* one bird, in the canvas (whose points are the page's), seen by the scene's camera (B) */
+  function bird1(cx,s,B){var K=flock.K,AL=K.AL||(K.AL=birdAlb(K)),d=s.d,H=s.H,i,k;
+    var rl=Math.sqrt(H[0]*H[0]+H[2]*H[2])||1,R0=[-H[2]/rl,0,H[0]/rl],U0=[R0[1]*H[2]-R0[2]*H[1],R0[2]*H[0]-R0[0]*H[2],R0[0]*H[1]-R0[1]*H[0]];
+    var cb=Math.cos(s.bank),sb=Math.sin(s.bank),Up=[U0[0]*cb+R0[0]*sb,U0[1]*cb+R0[1]*sb,U0[2]*cb+R0[2]*sb],Rt=[R0[0]*cb-U0[0]*sb,R0[1]*cb-U0[1]*sb,R0[2]*cb-U0[2]*sb];
+    var sc=s.s,F=B.F,R=B.R,U=B.U,kx=0.5*W0/(ASP*TANY),ky=0.5*H0/TANY;
+    function ax(v){return [sc*(v[0]*F[0]+v[1]*F[1]+v[2]*F[2]),sc*(v[0]*R[0]+v[1]*R[1]+v[2]*R[2]),sc*(v[0]*U[0]+v[1]*U[1]+v[2]*U[2])];}
+    var M=[d[0]*F[0]+d[1]*F[1]+d[2]*F[2],d[0]*R[0]+d[1]*R[1]+d[2]*R[2],d[0]*U[0]+d[1]*U[1]+d[2]*U[2]],AH=ax(H),AU=ax(Up),AR=ax(Rt),bob=s.bob;
+    /* a point of the bird (forward, up, out to its right) on the page */
+    function pj(x,y,z){var zf=M[0]+x*AH[0]+y*AU[0]+z*AR[0];return [0.5*W0+(M[1]+x*AH[1]+y*AU[1]+z*AR[1])/zf*kx,0.5*H0-(M[2]+x*AH[2]+y*AU[2]+z*AR[2])/zf*ky,zf];}
+    /* a direction of the bird in the world; and the way to her (from the bird) */
+    function wv(n){return [n[0]*H[0]+n[1]*Up[0]+n[2]*Rt[0],n[0]*H[1]+n[1]*Up[1]+n[2]*Rt[1],n[0]*H[2]+n[1]*Up[2]+n[2]*Rt[2]];}
+    var v=[-d[0],-d[1],-d[2]],air=Math.max(0.05,Math.min(0.24,0.08+0.35*(1.16-s.m)*0.5+(flock.rise?0:0.05))),px1=sc*ky/M[0];
+    function seen(n){var w=wv(n);return w[0]*v[0]+w[1]*v[1]+w[2]*v[2]>=0?w:[-w[0],-w[1],-w[2]];}
+    function top(n){var w=wv(n);return w[0]*v[0]+w[1]*v[1]+w[2]*v[2]>=0;}
+    function path(P){cx.beginPath();cx.moveTo(P[0][0],P[0][1]);for(var j=1;j<P.length;j++)cx.lineTo(P[j][0],P[j][1]);cx.closePath();}
+    function fill(P,st){path(P);cx.fillStyle=st;cx.strokeStyle=st;cx.lineWidth=0.5;cx.fill();cx.stroke();}
+    /* the two wings: each as an arm and a hand, with which side of each is turned to her */
+    var S=K.S,Wl=rotArm(s,K.W[0]-S[0],0,(K.W[1]-S[1])*s.fa),nA=rotArm(s,0,1,0),nH=handRot(s,0,1,0),wings=[];
+    for(var sd=1;sd>=-1;sd-=2){var arm=[],hand=[];
+      for(i=0;i<K.arm.length;i++){var a=rotArm(s,K.arm[i][0]-S[0],0,(K.arm[i][1]-S[1])*s.fa);arm.push(pj(S[0]+a[0],bob+a[1],sd*(S[1]+a[2])));}
+      for(i=0;i<K.hand.length;i++){var h=handRot(s,K.hand[i][0],0,K.hand[i][1]);hand.push(pj(S[0]+Wl[0]+h[0],bob+Wl[1]+h[1],sd*(S[1]+Wl[2]+h[2])));}
+      wings.push({arm:arm,hand:hand,nA:[nA[0],nA[1],sd*nA[2]],nH:[nH[0],nH[1],sd*nH[2]],z:hand[K.tipI][2]});}
+    if(wings[0].z<wings[1].z)wings.reverse();
+    function wing(w){var ta=top(w.nA),th=top(w.nH),ca=cssLin(shade(seen(w.nA),ta?AL.top:AL.under,0.18,air));fill(w.arm,ca);
+      var bh=shade(seen(w.nH),th?AL.top:AL.under,0.32,air),st=cssLin(bh);
+      if(K.tip>0){var t0=w.hand[0],t1=w.hand[K.tipI],g=cx.createLinearGradient(t0[0],t0[1],t1[0],t1[1]),tc=cssLin(shade(seen(w.nH),th?AL.tip:AL.tipU,0.10,air));
+        g.addColorStop(0,st);g.addColorStop(K.tip,st);g.addColorStop(Math.min(1,K.tip+0.05),tc);g.addColorStop(1,tc);st=g;}
+      fill(w.hand,st);}
+    /* the body: round, lit from above and paler below; its outline drawn along it (each point of its length as wide as the body
+       is there), rounded at the head and at the tail; seen end on, a round */
+    var vh=v[0]*H[0]+v[1]*H[1]+v[2]*H[2],nv=[v[0]-vh*H[0],v[1]-vh*H[1],v[2]-vh*H[2]],nl=Math.sqrt(nv[0]*nv[0]+nv[1]*nv[1]+nv[2]*nv[2])||1;nv=[nv[0]/nl,nv[1]/nl,nv[2]/nl];
+    function nrm(a){var l=Math.sqrt(a[0]*a[0]+a[1]*a[1]+a[2]*a[2])||1;return [a[0]/l,a[1]/l,a[2]/l];}
+    function body(){var bd=K.body,P=[],Rr=[],rm=0,N,L=[],Q=[];
+      for(k=0;k<bd.length;k++){var e=bd[k],f=k<bd.length-1?bd[k+1]:null;P.push(pj(e[0],bob+e[2],0));Rr.push(Math.max(0.4,e[1]*px1));
+        if(f){P.push(pj((e[0]+f[0])/2,bob+(e[2]+f[2])/2,0));Rr.push(Math.max(0.4,(e[1]+f[1])/2*px1));}}
+      N=P.length;for(k=0;k<N;k++)rm=Math.max(rm,Rr[k]);
+      var c0=pj(0,bob,0),c1=pj(0,bob+0.1,0),ux=c1[0]-c0[0],uy=c1[1]-c0[1],ul=Math.sqrt(ux*ux+uy*uy)||1,rr=0.08*px1;
+      var g=cx.createLinearGradient(c0[0]+ux/ul*rr,c0[1]+uy/ul*rr,c0[0]-ux/ul*rr,c0[1]-uy/ul*rr);
+      g.addColorStop(0,cssLin(shade(nrm([nv[0]+0.9*Up[0],nv[1]+0.9*Up[1],nv[2]+0.9*Up[2]]),AL.back,0,air)));
+      g.addColorStop(1,cssLin(shade(nrm([nv[0]-0.9*Up[0],nv[1]-0.9*Up[1],nv[2]-0.9*Up[2]]),AL.body,0,air)));
+      cx.fillStyle=g;cx.beginPath();
+      if(Math.sqrt((P[N-1][0]-P[0][0])*(P[N-1][0]-P[0][0])+(P[N-1][1]-P[0][1])*(P[N-1][1]-P[0][1]))<rm*0.8){var m=P[N>>1];cx.arc(m[0],m[1],rm,0,TAU);}
+      else{for(k=0;k<N;k++){var a=P[Math.max(0,k-1)],b=P[Math.min(N-1,k+1)],tx=b[0]-a[0],ty=b[1]-a[1],tl=Math.sqrt(tx*tx+ty*ty)||1;tx/=tl;ty/=tl;
+          L.push([P[k][0]-ty*Rr[k],P[k][1]+tx*Rr[k],Math.atan2(ty,tx)]);Q.push([P[k][0]+ty*Rr[k],P[k][1]-tx*Rr[k]]);}
+        cx.moveTo(Q[0][0],Q[0][1]);cx.arc(P[0][0],P[0][1],Rr[0],L[0][2]+1.5*Math.PI,L[0][2]+0.5*Math.PI,true);
+        for(k=1;k<N;k++)cx.lineTo(L[k][0],L[k][1]);
+        cx.arc(P[N-1][0],P[N-1][1],Rr[N-1],L[N-1][2]+0.5*Math.PI,L[N-1][2]-0.5*Math.PI,true);
+        for(k=N-2;k>=0;k--)cx.lineTo(Q[k][0],Q[k][1]);}
+      cx.closePath();cx.fill();}
+    function line(a,b2,w,col){cx.strokeStyle=col;cx.lineWidth=Math.max(0.5,w*px1);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b2[0],b2[1]);cx.stroke();}
+    function bill(){var b=K.bill;cx.lineCap="round";line(pj(b[0],bob+b[1],0),pj(b[2],bob+b[3],0),b[4],cssLin(shade(nv,AL.bill,0,air)));cx.lineCap="butt";}
+    function tail(){var P=[];for(k=0;k<K.tail.length;k++)P.push(pj(K.tail[k][0],bob+0.008,K.tail[k][1]));fill(P,cssLin(shade(seen([0,1,0]),AL.body,0.25,air)));
+      if(K.legs){var l=K.legs,lc=cssLin(shade(nv,AL.legs,0,air));for(var z=-1;z<=1;z+=2)line(pj(l[0],bob+l[1],z*0.022),pj(l[2],bob+l[3],z*0.022),l[4],lc);}}
+    /* the far wing first, then (as it faces) the bill, the body, the tail and the legs, then the near wing */
+    cx.lineJoin="round";wing(wings[0]);
+    if(AH[0]>0){bill();body();tail();}else{tail();body();bill();}
+    wing(wings[1]);}
+  /* the canvas: placed over the flight each time (with room to spare, so it is seldom made again), as sharp as the screen */
+  function bkMake(){if(BK.cv)return true;var c=document.createElement("canvas"),x=null;try{x=c.getContext("2d");}catch(e){}if(!x)return false;
+    c.className="qsc-birds";c.setAttribute("aria-hidden","true");stage.appendChild(c);BK.cv=c;BK.cx=x;BK.w=BK.h=0;return true;}
+  function bkHide(){if(BK.cv&&BK.on){BK.cv.style.display="none";BK.on=false;}}
+  function birdsPaint(B){if(!B||!BS.length||!W0||!(BK.a>0)){bkHide();return;}var u=0.5*H0/TANY,x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,i,nv=0;
+    for(i=0;i<BS.length;i++){var s=BS[i],d=s.d,z=d[0]*B.F[0]+d[1]*B.F[1]+d[2]*B.F[2];s.vis=false;if(z<=0.02)continue;
+      var sx=((d[0]*B.R[0]+d[1]*B.R[1]+d[2]*B.R[2])/(z*ASP*TANY)+1)*0.5*W0,sy=(1-(d[0]*B.U[0]+d[1]*B.U[1]+d[2]*B.U[2])/(z*TANY))*0.5*H0,r=s.s*u/z*1.25+3;
+      if(sx+r<0||sx-r>W0||sy+r<0||sy-r>H0)continue;s.vis=true;nv++;x0=Math.min(x0,sx-r);x1=Math.max(x1,sx+r);y0=Math.min(y0,sy-r);y1=Math.max(y1,sy+r);}
+    if(!nv||!bkMake()){bkHide();return;}
+    x0=Math.max(-4,Math.floor(x0));y0=Math.max(-4,Math.floor(y0));x1=Math.min(W0+4,Math.ceil(x1));y1=Math.min(H0+4,Math.ceil(y1));
+    var px=Math.min(slowDev()?1.5:2,Math.max(1,trueRatio())),w=x1-x0,h=y1-y0,c=BK.cv,cx=BK.cx;
+    if(px!==BK.px||w>BK.w||h>BK.h||w<BK.w*0.4||h<BK.h*0.4){BK.px=px;BK.w=Math.ceil((w+48)/32)*32;BK.h=Math.ceil((h+48)/32)*32;
+      c.width=Math.round(BK.w*px);c.height=Math.round(BK.h*px);c.style.width=BK.w+"px";c.style.height=BK.h+"px";}
+    var ox=Math.round(x0*px)/px,oy=Math.round(y0*px)/px;c.style.transform="translate("+ox+"px,"+oy+"px)";
+    cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,c.width,c.height);cx.setTransform(px,0,0,px,-ox*px,-oy*px);cx.globalAlpha=Math.min(1,BK.a);
+    birdLight();for(i=0;i<BS.length;i++)if(BS[i].vis)bird1(cx,BS[i],B);BK.n++;
+    if(!BK.on){c.style.display="block";BK.on=true;}}
+  /* while a flight is in the air the birds are drawn at the screen's own pace (the scene itself is drawn less often), so that
+     their wing beats are smooth: up to 60 times a second (30 on a slow device or while another window is in use); a little
+     drawing, in a small canvas. When the flight has gone, its mirror image goes from the water with it */
+  function birdT(t){return still?(burstTo>0?burstBase+(Math.min(t,burstTo)-burstFrom)/1000:stillT):(t-t0)/1000;}
+  function bkStop(){if(BK.raf){cancelAnimationFrame(BK.raf);BK.raf=0;}}
+  function bkEnd(){bkStop();bkHide();if(!run&&ok&&root&&!root.hidden&&!document.hidden)once();}
+  function bkTick(){BK.raf=0;if(!flock.on||!ok||document.hidden||!root||root.hidden){bkEnd();return;}var t=now();
+    if(t-BK.last>=(slowDev()||away()?30:13)){BK.last=t;var T=birdT(t),fb=flight(T,dayOn());if(!flock.on){bkEnd();return;}
+      if(birdsAt(T,fb))birdsPaint(BK.B);else bkHide();}
+    BK.raf=requestAnimationFrame(bkTick);}
+  function bkStart(){if(!BK.raf&&flock.on&&!document.hidden)BK.raf=requestAnimationFrame(bkTick);}
+  function bkDrop(){bkStop();if(BK.cv&&BK.cv.parentNode)BK.cv.parentNode.removeChild(BK.cv);BK.cv=BK.cx=null;BK.on=false;BK.B=null;BK.w=BK.h=0;}
   /* now and then a falling star (more often in the starlit sky) */
   function falling(T,B){if((still&&!(burstTo>0))||rest){star.on=false;return null;}
     var E=WD.elven;if(!star.next)star.next=T+(H.firstStar>0?H.firstStar:(E?40:9)+Math.random()*(E?40:12));
@@ -1756,7 +1933,8 @@ function Scene(root,stage,H){
     /* the northern lights (starlit): their folds drift (once in 140 and 90 seconds), their rays slide; fainter at the blue hour */
     gl.uniform4f(UM.uAu,fr(T/140),fr(T/90),(T*0.0035)%64,E||dy?0:(night?0.62:0.16));
     var WN=NV.away||!CFG.words?FARW:wordsN;gl.uniform4f(UM.uW,WN[0],WN[1],WN[2],WN[3]);gl.uniform4f(UM.uDy,dayK(),fr(cloudT/300),CTH,0);
-    var pa=T2-PK[2];PKV[0]=PK[0];PKV[1]=PK[1];PKV[2]=PK[3]>0?pa:-1;PKV[3]=PK[3]>0&&pa>=0&&pa<4.4?1:0;gradeU(gl,UM,dy,false);ambient(T2,dy);var fb=flight(T2,dy);gl.uniform4f(UM.uBd,fb[0],fb[1],fb[2],fb[3]);gl.uniform4f(UM.uBe,fb[4],fb[5],lv?1:0,1.1*flare+0.6*HV.v);
+    var pa=T2-PK[2];PKV[0]=PK[0];PKV[1]=PK[1];PKV[2]=PK[3]>0?pa:-1;PKV[3]=PK[3]>0&&pa>=0&&pa<4.4?1:0;gradeU(gl,UM,dy,false);ambient(T2,dy);var fb=flight(T2,dy),nb=birdsAt(T2,fb);
+    gl.uniform4f(UM.uBd,BD[0],BD[1],BD[2],nb?fb[3]:0);gl.uniform4fv(UM.uBp,F32.bp);gl.uniform4f(UM.uBe,fb[4],fb[5],lv?1:0,1.1*flare+0.6*HV.v);
     gl.uniform4f(UM.uRp,(2.4*T)%TAU,0.040*(st?0.4:1),TAU/1.05,0.36);
     var rg=F32.rg;for(var i=0;i<6;i++){rg[i*4]=rings[i][0];rg[i*4+1]=rings[i][1];rg[i*4+2]=st&&!bu?-1:T2-rings[i][2];rg[i*4+3]=rings[i][3]*fo;}gl.uniform4fv(UM.uRg,rg);
     gl.uniform4f(UM.uMn,moon[0],moon[1],moon[2],mw);gl.uniform4f(UM.uSk,AZR,WD.HF,WD.HN,1);gl.uniform4f(UM.uRv,WD.river[0],WD.river[1],WD.river[2],WD.river[3]);
@@ -1777,7 +1955,8 @@ function Scene(root,stage,H){
     /* the land, sharp, over the band of the screen it is in */
     if(LM)ovDraw(N,k,lf,T,E,cp,ly,R0,t);
     if(lv)lvDraw(N,k,fl,ly,R0,cp);
-    birdsDraw(fb,B);
+    /* 4.3: the birds, with this frame's camera; between the scene's frames they are drawn on their own (bkTick) */
+    BK.B=B;if(nb){birdsPaint(B);bkStart();}else{bkStop();bkHide();}
     frames++;drawnAt=t;cpuMs=now()-c0;}
   /* without the graphics chip: the painted scene, and the lantern breathing by the same clock */
   function paintOrb(){if(orb)orb.style.setProperty("--qsc-b",(0.78+0.22*(breathNow()-0.72)/0.28).toFixed(4));}
@@ -1798,7 +1977,7 @@ function Scene(root,stage,H){
      web engine, which runs the apps on a Mac, can hold a frame; the screen then stood still, a press answered by nothing) */
   function ask(){raf=requestAnimationFrame(frame);if(fg)clearTimeout(fg);
     fg=setTimeout(function(){fg=0;if(raf&&run&&!document.hidden){try{cancelAnimationFrame(raf);}catch(e){}raf=0;frame();}},700);}
-  function halt(){if(tmo){clearTimeout(tmo);tmo=0;}if(fg){clearTimeout(fg);fg=0;}if(raf){cancelAnimationFrame(raf);raf=0;}}
+  function halt(){if(tmo){clearTimeout(tmo);tmo=0;}if(fg){clearTimeout(fg);fg=0;}if(raf){cancelAnimationFrame(raf);raf=0;}bkStop();}
   function setRest(on){root.setAttribute("data-qsc-rest",on?"1":"0");try{H.restChanged&&H.restChanged(on);}catch(e){}}
   /* a touch, a key or the pointer: she is there */
   function input(){lastIn=now();
@@ -1811,7 +1990,7 @@ function Scene(root,stage,H){
   var EV=["pointermove","pointerdown","keydown","wheel","touchstart"];
   function onResize(){if(rz)return;rz=setTimeout(function(){rz=0;measure();once();},80);}
   function start(isStill,isNight){clearTimeout(relT);relT=0;still=!!isStill;night=!!isNight;t0=now();bt0=t0;lastIn=t0;dirty=true;rest=false;setRest(false);
-    lastPhase=0;rings=[[0,0,-99,0],[0,0,-99,0],[0,0,-99,0],[0,0,-99,0],[0,0,-99,0],[0,0,-99,0]];ri=0;hi=0;burstTo=0;stillT=7.0;kickAt=-99;flareAt=-99;HV={v:0,to:0,at:0};LA=null;q=1;lateN=0;lastDraw=0;star={on:false,next:0};flock={on:false};
+    lastPhase=0;rings=[[0,0,-99,0],[0,0,-99,0],[0,0,-99,0],[0,0,-99,0],[0,0,-99,0],[0,0,-99,0]];ri=0;hi=0;burstTo=0;stillT=7.0;kickAt=-99;flareAt=-99;HV={v:0,to:0,at:0};LA=null;q=1;lateN=0;lastDraw=0;star={on:false,next:0};flock={on:false};bkStop();bkHide();
     /* 4.0: each time it opens, the whole view, as the screen has it */
     NV.yaw=NV.pt=NV.ty=NV.tp=NV.vy=NV.vp=0;NV.z=NV.tz=1;NV.drag=false;NV.until=0;NV.at=0;NV.away=null;NV.tail=false;TANY=TANYB;lastT=0;PK=[0,0,-99,0];birdNext=0;navKey="";
     /* a land already loaded is there from the first moment (the screen itself fades in) */
@@ -1820,7 +1999,7 @@ function Scene(root,stage,H){
     EV.forEach(function(k){window.addEventListener(k,input,{capture:true,passive:true});});
     document.addEventListener("visibilitychange",vis);window.addEventListener("resize",onResize);window.addEventListener("focus",kick);
     run=!still;once();if(run)later();clearTimeout(remeasure);remeasure=setTimeout(function(){if(root&&!root.hidden){measure();once();}},900);}
-  function stop(){run=false;halt();EV.forEach(function(k){window.removeEventListener(k,input,{capture:true,passive:true});});
+  function stop(){run=false;halt();bkHide();EV.forEach(function(k){window.removeEventListener(k,input,{capture:true,passive:true});});
     document.removeEventListener("visibilitychange",vis);window.removeEventListener("resize",onResize);window.removeEventListener("focus",kick);
     clearTimeout(relT);relT=setTimeout(release,RELEASE_AFTER);}
   /* the app's colours, day or night, or motion turned down or up while it is open */
@@ -1836,7 +2015,8 @@ function Scene(root,stage,H){
     state:function(){return {gl:ok,world:world,breathing:!!(run&&!still&&!rest),resting:rest,still:still,frames:frames,breath:+breathNow().toFixed(4),q:q,fps:fps(),
       budget:budget(),drawnAt:drawnAt,canvas:cv?[cv.width,cv.height]:null,rings:rings.map(function(r){return r[2];}),clock:clock,cpuMs:cpuMs,released:released,
       orb:{x:orbX,y:orbY,z:orbZ,r:orbR},moon:moon.slice(),layout:{hy:lay.hy,oy:lay.oy,r:lay.or,w:W0,h:H0},restAfter:REST_AFTER,releaseAfter:RELEASE_AFTER,
-      sprites:nIdx/6,falling:!!star.on,birds:!!flock.on,starPath:star.on?[star.e0,star.e1,star.lo]:null,err:window.__qscErr||null,
+      sprites:nIdx/6,falling:!!star.on,birds:!!flock.on,birdKind:flock.on?flock.kind:null,birdN:flock.on&&flock.b?flock.b.length:0,birdShown:!!BK.on,birdLoop:!!BK.raf,birdPaints:BK.n,
+      birdCanvas:BK.cv?[BK.cv.width,BK.cv.height]:null,starPath:star.on?[star.e0,star.e1,star.lo]:null,err:window.__qscErr||null,
       land:LD?{ready:LD.ready,failed:LD.failed,fade:landFade(now()),small:!!TX.l,day:dayOn()}:null,
       overlay:OV?{ok:!!OV.ok,top:OV.top,h:OV.h,size:OV.cv?[OV.cv.width,OV.cv.height]:null,frames:OV.n||0}:null,
       nav:{yaw:NV.yaw,pt:NV.pt,z:NV.z,away:!!NV.away,on:navOn(),limit:navHalf(NV.tz)},light:GRID||null,grade:{t:GRD.t.slice(),x:GRD.x,s:GRD.s,l:GRD.l,sun:GRD.sun},
