@@ -1616,6 +1616,11 @@ html[data-depth="flat"][data-tint-night="aubergine"] .key.primary,html[data-dept
 .cvl-why{text-align:center;margin:-.3rem 0 .8rem;font-size:.86rem;color:var(--ink-2)}
 .cvl-err{margin:0 0 .75rem;padding:.6rem .75rem;border-radius:10px;font-size:.86rem;line-height:1.45;color:var(--fair);background:var(--fair-soft,rgba(180,140,187,.14));box-shadow:inset 0 0 0 1px var(--hair)}
 .cvl-err[hidden]{display:none}
+/* build 199: Caps Lock, told under the password field (Ingenium 8.50's), in the gold of the dress: by Day a deep gold ink on a pale gold wash,
+   by Night a light gold on a dim one, each with its own fine rim (ranked above .cvl-card p, which would give it the grey ink by Day) */
+.cvl-card .cvl-caps{margin:-.3rem 0 .8rem;padding:.45rem .7rem;border-radius:10px;font-size:.84rem;line-height:1.45;color:var(--gold-ink);background:var(--gold-soft);box-shadow:inset 0 0 0 1px var(--hair)}
+html[data-dress="night"] .cvl-card .cvl-caps{color:var(--gold-ink);background:var(--gold-soft);box-shadow:inset 0 0 0 1px var(--hair-2,var(--hair))}
+.cvl-card .cvl-caps[hidden]{display:none}
 .cvl-pw{position:relative;display:block}
 .cvl-pw input{padding-right:2.9rem}
 .cvl-eye{position:absolute;top:50%;right:.35rem;transform:translateY(-50%);display:grid;place-items:center;width:2.2rem;height:2.2rem;padding:0;border:0;border-radius:9px;

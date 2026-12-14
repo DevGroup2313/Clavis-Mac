@@ -88,7 +88,7 @@ function ok(c, msg) { if (c) { passed++; console.log('  ✓ ' + msg); } else { f
   ok(await p.$eval('.cvl-why', e => /^Locked\. Sign in to open Clavis again\./.test(e.textContent)), 'the door says why: Locked. Sign in to open Clavis again.');
   await p.click('#cvlForgot'); await p.waitForSelector('#cvlPhrase');
   await p.fill('#cvlPhrase', 'actor actor actor'); await p.click('#cvlFg button[type=submit]');
-  ok(await p.$eval('.cvl-err', e => /not the whole phrase/.test(e.textContent)), 'a short phrase is refused: it has ten words');
+  ok(await p.$eval('.cvl-err', e => /That is 3 words: the phrase has ten\./.test(e.textContent)), 'a short phrase is refused: it has ten words (build 199: told by its count)');
   await p.fill('#cvlPhrase', 'actor actor actor actor actor actor actor actor actor actor'); await p.click('#cvlFg button[type=submit]');
   await p.waitForFunction(() => /do not open this copy/.test((document.querySelector('.cvl-err') || {}).textContent || ''), null, { timeout: 60000 });
   ok(true, 'a wrong phrase does not open it');

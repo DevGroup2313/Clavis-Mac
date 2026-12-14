@@ -2377,3 +2377,25 @@ THE FAMILY'S CONVENTIONS (keep them)
   Neither was asked for; both wait on her word.
   KREYÒL I AM NOT FULLY CERTAIN OF (192's What's new): "sove tèt li" (saves itself), "riban" (ribbon), "pliye" (folds away), "bann gri"
   (grey strip). Tabula has no Kreyòl of its own, so the bar's names stay in English there (Write, Documents, Daily, Conversations).
+- Builds 193 to 198 (9 to 13 December): the Quiet Screen 3.4 to 4.3 and the Menu's app stones. They are described in their commits
+  (git log), not here.
+- Build 199 (14 December): the sign-in checks each of the ten words, and a note tells when Caps Lock is on.
+  HER REQUEST (14 December): Ingenium's sign-in refused her right password, her right ten words and her key file, and she had to
+  start a new copy. She wants the sign-in fixed in Ingenium and in the rest of her apps (Ingenium 8.50 and Phaistos 3.44 carry the
+  fix there).
+  AUDIT. Clavis 198 keeps one lock record (clavis_lock) in the page's store. It has no copy on disk, no sealed desk headers and no key
+  file, so the fault that locked her out of Ingenium (an older record taking the place of a newer one) cannot happen in Clavis. What
+  Clavis lacked: the ten words were refused with one line that never said which word was wrong, and nothing told her when Caps Lock
+  was on.
+  NOW. src/lock.js, before signIn: checkWords (each word is checked against the 512 words; capitals, commas and numbers between the
+  words are ignored as before; armour, harbour, arbour and yoghurt are read as the list's own spellings), countSay (a phrase of more
+  or fewer than ten words is told by its count), badSay (a word that is not in the list is named by its number, with the nearest word
+  when it is at most two letters away), capsWatch (a note under the last password field while Caps Lock is on; view() starts it).
+  forgot() uses them; when the words open nothing, the line names any wrong word and says nothing was changed. src/clavis.css:
+  .cvl-card .cvl-caps, its own Day look (the gold ink on the soft gold, 6.53 to 1) and its own Night look (9.37 to 1). What's new 199
+  in English, French and Kreyòl. app.json pass 199.
+  TESTS. t_lock199 28/28 (new; an invented person; Day, Night, French and Kreyòl), t_lock 42/42 (one check now reads the count),
+  t_smoke 188/188. t_lang: four steps of the French walk time out (display every setting, a setting found, about, the tour). The same
+  four fail on build 198, so they are older than this build; the language checks themselves pass.
+  KREYÒL I AM NOT FULLY CERTAIN OF: "Mo nimewo" (word number), "petèt se" (did you mean), "Caps Lock limen" (Caps Lock is on), "vigil"
+  (commas), "chif" (numbers).

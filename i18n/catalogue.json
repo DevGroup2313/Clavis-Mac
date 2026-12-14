@@ -18432,6 +18432,15 @@
 "ht": "bouton sou kote yo"
 },
 {
+"en": "The sign-in now helps more when your recovery phrase does not open Clavis. Each of the ten words is checked: a word that is not one of the words Clavis gives is named by its number, with the nearest word when one is near, and a phrase of more or fewer than ten words is told by its count. Capital letters, commas and numbers between the words do not matter. Under the password, a note tells you when Caps Lock is on. Your password and your phrase open Clavis as before.",
+"fr": "La connexion vous aide davantage quand votre phrase de récupération n’ouvre pas Clavis. Chacun des dix mots est vérifié : un mot qui n’est pas l’un des mots que donne Clavis est désigné par son numéro, avec le mot le plus proche quand il y en a un, et une phrase de plus ou de moins de dix mots est signalée par son nombre de mots. Les majuscules, les virgules et les chiffres entre les mots ne comptent pas. Sous le mot de passe, une note vous dit quand la touche Verr. Maj est activée. Votre mot de passe et votre phrase ouvrent Clavis comme avant.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Koneksyon an ede w plis kounye a lè fraz rekiperasyon ou pa louvri Clavis. Yo tcheke chak nan dis mo yo: si yon mo pa youn nan mo Clavis bay yo, li di w nimewo mo a, ak mo ki pi pre a lè gen youn ki pre, e si fraz la gen plis oswa mwens pase dis mo, li di w konbyen mo li genyen. Lèt majiskil, vigil ak chif ant mo yo pa konte. Anba modpas la, yon nòt di w lè Caps Lock limen. Modpas ou ak fraz ou louvri Clavis menm jan ak anvan."
+},
+{
 "en": "The sign-in seal",
 "fr": "Le sceau de connexion",
 "where": [

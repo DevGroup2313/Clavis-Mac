@@ -207,7 +207,7 @@ function door(){if(!DOOR){DOOR=D.createElement("div");DOOR.id="cvLockDoor";DOOR.
   DOOR.hidden=false;return CARD;}
 /* build 186: the caret goes to the first empty box only when no box of the view is being written in already (a password manager can
    fill a later box first, in less than the 40 ms, and its text would have gone into the first one) */
-function view(html){var c=door();c.innerHTML=html;c.scrollTop=0;setTimeout(function(){var a=document.activeElement;
+function view(html){var c=door();c.innerHTML=html;c.scrollTop=0;try{capsWatch(c);}catch(e){}setTimeout(function(){var a=document.activeElement;
   if(a&&c.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
   var ins=[].slice.call(c.querySelectorAll("input:not([type=hidden])")),f=null;
   for(var i=0;i<ins.length;i++)if(!ins[i].value){f=ins[i];break;}f=f||ins[0]||c.querySelector("button");try{if(f)f.focus();}catch(e){}},40);return c;}
@@ -239,6 +239,31 @@ var WHY={lock:["Locked. Sign in to open Clavis again.","Verrouillé. Connectez-v
   out:["Signed out. Sign in to open Clavis again.","Déconnecté. Connectez-vous pour rouvrir Clavis.","Dekonekte. Konekte pou louvri Clavis ankò."]};
 function why(){var w=null;try{w=sessionStorage.getItem("clavis_lock_why");sessionStorage.removeItem("clavis_lock_why");}catch(e){}var t=WHY[w];return t?T(t[0],t[1],t[2]):"";}
 
+/* build 199 (Ingenium 8.50's, 14 December 2026): each of the ten words is checked against the 512 words Clavis gives, and Caps Lock is told
+   beside every password field. A word that is not among them is named by its number, with the nearest word when one is near; a phrase
+   of more or fewer than ten words is told by its count. Capital letters, commas and numbers between the words do not matter (normPhrase).
+   Before, a misspelt word or an eleventh word was refused with "Those words do not open this copy", which did not say which word. */
+var WSET=null,UKUS={armour:"armor",harbour:"harbor",arbour:"arbor",yoghurt:"yogurt"};
+function wordSet(){if(!WSET){WSET={};WORDS.forEach(function(w){WSET[w]=1;});}return WSET;}
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;
+  for(i=1;i<=a.length;i++){var q=[i];for(j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1));p=q;}return p[b.length];}
+function checkWords(raw){var ws=normPhrase(raw).split(" ").filter(Boolean),out=[],bad=[],S_=wordSet();
+  ws.forEach(function(w,i){if(S_[w]){out.push(w);return;}var v=UKUS[w];if(v&&S_[v]){out.push(v);return;}
+    var best=null,bd=9;WORDS.forEach(function(x){var d=lev(w,x);if(d<bd){bd=d;best=x;}});bad.push({n:i+1,w:w,near:bd<=2?best:null});out.push(w);});
+  return {words:out,bad:bad};}
+function countSay(n){return n===0?T("Type the words: the phrase has ten.","Tapez les mots : la phrase en a dix.","Tape mo yo: fraz la gen dis mo.")
+  :n===1?T("That is one word: the phrase has ten.","Cela fait un mot : la phrase en a dix.","Sa se yon sèl mo: fraz la gen dis mo.")
+  :T("That is "+n+" words: the phrase has ten.","Cela fait "+n+" mots : la phrase en a dix.","Sa se "+n+" mo: fraz la gen dis mo.");}
+function badSay(bad){return bad.map(function(b){return T("Word "+b.n+", “"+b.w+"”, is not one of the words Clavis gives"+(b.near?" (did you mean “"+b.near+"”?)":"")+".",
+    "Le mot "+b.n+", « "+b.w+" », n’est pas l’un des mots que donne Clavis"+(b.near?" (vouliez-vous dire « "+b.near+" » ?)":"")+".",
+    "Mo nimewo "+b.n+": “"+b.w+"” pa youn nan mo Clavis bay yo"+(b.near?" (petèt se “"+b.near+"”?)":"")+".");}).join(" ");}
+function capsWatch(c){var ins=c.querySelectorAll('input[type="password"]');if(!ins.length)return;var note=c.querySelector(".cvl-caps");
+  if(!note){note=D.createElement("p");note.className="cvl-caps";note.hidden=true;note.setAttribute("role","status");
+    note.textContent=T("Caps Lock is on. A password is told apart by its capital letters.","La touche Verr. Maj est activée. Un mot de passe distingue les majuscules des minuscules.","Caps Lock limen. Yon modpas fè diferans ant lèt majiskil ak lèt miniskil.");
+    var last=ins[ins.length-1],lab=(last.closest&&last.closest("label"))||last;lab.parentNode.insertBefore(note,lab.nextSibling);}
+  function f(e){try{if(e&&typeof e.getModifierState==="function")note.hidden=!e.getModifierState("CapsLock");}catch(_){}}
+  [].forEach.call(ins,function(i){i.addEventListener("keydown",f);i.addEventListener("keyup",f);i.addEventListener("pointerdown",f);});}
+
 function signIn(msg){var name=REC&&REC.user?REC.user:"",note=why();
   var c=view(first(name?T("Welcome back, "+name+".","Bon retour, "+name+".","Byenveni ankò, "+name+"."):T("Welcome back.","Bon retour.","Byenveni ankò."))
     +(note?'<p class="cvl-why" role="status">'+esc(note)+'</p>':'')
@@ -262,11 +287,11 @@ function forgot(){var c=view(h2(T("Forgot your password?","Mot de passe oublié 
     +keys(key("cvlBack",T("Back to the sign-in","Retour à la connexion","Retounen nan koneksyon an"),"cvl-link")+submit(T("Open with the phrase","Ouvrir avec la phrase","Louvri ak fraz la")))+'</form>'
     +'<p class="cvl-note">'+key("cvlNeither",T("I have neither the password nor the phrase","Je n’ai ni le mot de passe ni la phrase","Mwen pa gen ni modpas la ni fraz la"),"cvl-link")+'</p>');
   c.querySelector("#cvlBack").onclick=function(){signIn();};c.querySelector("#cvlNeither").onclick=function(){neither();};
-  c.querySelector("#cvlFg").onsubmit=function(e){e.preventDefault();if(BUSY)return;var ph=normPhrase(c.querySelector("#cvlPhrase").value);
-    if(ph.split(" ").length<N_WORDS){err(c,T("That is not the whole phrase: it has ten words.","Ce n’est pas toute la phrase : elle a dix mots.","Se pa tout fraz la: li gen dis mo."));return;}
+  c.querySelector("#cvlFg").onsubmit=function(e){e.preventDefault();if(BUSY)return;var cw=checkWords(c.querySelector("#cvlPhrase").value),n=cw.words.length,ph=cw.words.join(" ");
+    if(n!==N_WORDS){err(c,countSay(n)+(cw.bad.length?" "+badSay(cw.bad):""));return;}
     BUSY=true;busyKeys(c,true);err(c,"");
     openWith(REC,ph,"rec").then(function(r){return holdKeys(r).then(function(){BUSY=false;newPassword(function(){takeStore().then(function(){afterUnlock();toast(T("Opened with your recovery phrase. The new password is kept.","Ouvert avec votre phrase de récupération. Le nouveau mot de passe est gardé.","Louvri ak fraz rekiperasyon ou. Nouvo modpas la kenbe."));});});});},
-      function(){BUSY=false;busyKeys(c,false);dropKeys();err(c,T("Those words do not open this copy. Check each word and their order; nothing was changed.","Ces mots n’ouvrent pas cette copie. Vérifiez chaque mot et leur ordre ; rien n’a été changé.","Mo sa yo pa louvri kopi sa a. Tcheke chak mo ak lòd yo; anyen pa chanje."));});};}
+      function(){BUSY=false;busyKeys(c,false);dropKeys();err(c,cw.bad.length?badSay(cw.bad)+" "+T("Nothing was changed.","Rien n’a été changé.","Anyen pa chanje."):T("Those words do not open this copy. Check each word and their order; nothing was changed.","Ces mots n’ouvrent pas cette copie. Vérifiez chaque mot et leur ordre ; rien n’a été changé.","Mo sa yo pa louvri kopi sa a. Tcheke chak mo ak lòd yo; anyen pa chanje."));});};}
 function newPassword(done){var c=view(h2(T("Choose a new password","Choisissez un nouveau mot de passe","Chwazi yon nouvo modpas"))
     +p(T("Your phrase opened this copy. Choose the password you will sign in with from now on; the phrase stays as it is.","Votre phrase a ouvert cette copie. Choisissez le mot de passe avec lequel vous vous connecterez désormais ; la phrase reste la même.","Fraz ou louvri kopi sa a. Chwazi modpas w ap konekte avè l kounye a; fraz la rete menm jan."))
     +'<form id="cvlNp">'+pwFields(T("A new password (at least eight characters)","Un nouveau mot de passe (au moins huit caractères)","Yon nouvo modpas (omwen uit karaktè)"),T("The same password again","Le même mot de passe encore","Menm modpas la ankò"))
