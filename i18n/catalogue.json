@@ -3380,6 +3380,15 @@
 "ht": "Lis ak pwen"
 },
 {
+"en": "By Night, the four new papers now turn to their own dark shades, as Clavis’s other papers do: White becomes a moonstone grey, Light grey a pewter grey, Dark grey a graphite, and Black stays black. By Day and by Dusk each keeps its own shade. White is now a true white and Black a true black, with no tint in the paper or in the writing.",
+"fr": "La nuit, les quatre nouveaux papiers prennent désormais leur propre teinte sombre, comme les autres papiers de Clavis : Blanc devient un gris pierre de lune, Gris clair un gris étain, Gris foncé un graphite, et Noir reste noir. Le jour et au crépuscule, chacun garde sa propre teinte. Blanc est désormais un vrai blanc et Noir un vrai noir, sans aucune teinte dans le papier ni dans l’écriture.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Lannwit, kat nouvo papye yo pran pwòp koulè fonse pa yo kounye a, menm jan ak lòt papye Clavis yo: Blan vin yon gri wòch lalin, Gri klè yon gri plon, Gri fonse yon grafit, e Nwa rete nwa. Lajounen ak nan labrin, chak kenbe pwòp koulè li. Blan se yon vrè blan kounye a, e Nwa yon vrè nwa, san okenn lòt koulè nan papye a ni nan ekriti a."
+},
+{
 "en": "bytes",
 "fr": "octets",
 "where": [
