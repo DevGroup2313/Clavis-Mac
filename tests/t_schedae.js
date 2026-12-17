@@ -54,7 +54,8 @@ const NIGHT = { ivory: 'rgb(43, 39, 48)', gold: 'rgb(66, 56, 51)', sky: 'rgb(29,
   ok(await p.$eval('.sn-menu .sn-mbtn >> nth=2', e => getComputedStyle(e).transform + '|' + (getComputedStyle(e).boxShadow !== 'none')) === 'matrix(1, 0, 0, 1, 0, -1)|true', 'under the pointer a row rises, with its shadow');
   const dots = await p.$$eval('.sn-menu .sn-dot', l => l.map(e => getComputedStyle(e).backgroundColor));
   /* build 200: her four plain papers follow her seven (White, Light grey, Dark grey and Black; tests/t_papers200.js measures them) */
-  ok(dots.join('|') === Object.values(DAY).concat(['rgb(255, 255, 255)', 'rgb(227, 229, 232)', 'rgb(75, 79, 86)', 'rgb(32, 33, 36)']).join('|'), 'its eleven swatches are her papers: Pearl, Champagne, Bluebell, Hydrangea, Orchid, Lilac grey, Wisteria, then White, Light grey, Dark grey and Black');
+  // build 201: Black is a true black (#0d0d0d), her words (17 December 2026): "Neither does the black sticky notes."
+  ok(dots.join('|') === Object.values(DAY).concat(['rgb(255, 255, 255)', 'rgb(227, 229, 232)', 'rgb(75, 79, 86)', 'rgb(13, 13, 13)']).join('|'), 'its eleven swatches are her papers: Pearl, Champagne, Bluebell, Hydrangea, Orchid, Lilac grey, Wisteria, then White, Light grey, Dark grey and Black');
   ok(!/58, 49, 34/.test(NIGHT.gold) && NIGHT.gold === 'rgb(66, 56, 51)', 'Champagne by night is a champagne taupe, not the mustard of the preview');
   const ring = await p.$eval('.sn-menu .sn-dot[aria-pressed="true"]', e => e.getAttribute('data-sn-col') + '|' + getComputedStyle(e).boxShadow);
   ok(/^rose\|/.test(ring) && /rgb\(97, 56, 106\)/.test(ring) && !/190, 156, 92/.test(ring), 'the note’s own paper is ringed in Wisteria, not the faded gold');

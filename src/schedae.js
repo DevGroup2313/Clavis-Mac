@@ -30,11 +30,12 @@ var PAPERS=[
   {id:"violet",name:["Wisteria","Glycine","Glisin"],day:["wisteria","glycine","glisin"],night:["deep wisteria","glycine profonde","glisin fon"]},
   /* build 200: four plain papers, her words (14 December 2026): "I want you to add a white, light grey, dark grey, and black colour shades
      to the sticky notes colour shades on all of my apps's Schedae panel ... I want those colour shades shown on both Day and Night mode
-     inside of my apps". Her choice B on the preview (17 December 2026): each keeps its day shade by night, so it is named the same by day
-     and by night. White and Light grey keep dark writing; Dark grey and Black carry light writing (clavis.css, build 200). */
-  {id:"white",name:["White","Blanc","Blan"],day:["paper white","blanc papier","blan papye"],night:["paper white","blanc papier","blan papye"]},
-  {id:"lightgrey",name:["Light grey","Gris clair","Gri klè"],day:["silver grey","gris argent","gri ajan"],night:["silver grey","gris argent","gri ajan"]},
-  {id:"darkgrey",name:["Dark grey","Gris foncé","Gri fonse"],day:["charcoal grey","gris anthracite","gri chabon"],night:["charcoal grey","gris anthracite","gri chabon"]},
+     inside of my apps". Build 201, her words (17 December 2026): "please only show the dark colour shades of the sticky notes on Night
+     mode and keep the light ones on Day mode". So by night each turns to its own dark twin, as the papers above do, and its night shade
+     is named for it: White a moonstone grey, Light grey a pewter grey, Dark grey a graphite; Black stays black (clavis.css, build 201). */
+  {id:"white",name:["White","Blanc","Blan"],day:["paper white","blanc papier","blan papye"],night:["moonstone grey","gris pierre de lune","gri wòch lalin"]},
+  {id:"lightgrey",name:["Light grey","Gris clair","Gri klè"],day:["silver grey","gris argent","gri ajan"],night:["pewter grey","gris étain","gri plon"]},
+  {id:"darkgrey",name:["Dark grey","Gris foncé","Gri fonse"],day:["charcoal grey","gris anthracite","gri chabon"],night:["graphite","graphite","grafit"]},
   {id:"black",name:["Black","Noir","Nwa"],day:["ink black","noir d’encre","nwa lank"],night:["ink black","noir d’encre","nwa lank"]}];
 function paper(id){for(var i=0;i<PAPERS.length;i++)if(PAPERS[i].id===id)return PAPERS[i];return PAPERS[0];}
 function tr(a){return T(a[0],a[1],a[2]);}

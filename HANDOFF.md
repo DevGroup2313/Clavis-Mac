@@ -2420,3 +2420,30 @@ THE FAMILY'S CONVENTIONS (keep them)
   judges the new papers' hints by night against the app's own hint by day. Black by night uses Clavis's own night writing.
   KREYÒL I AM NOT FULLY CERTAIN OF: the names "Blan", "Gri klè", "Gri fonse" and "Nwa", the swatch words "blan papye", "gri ajan",
   "gri chabon" and "nwa lank", and the What's new line. The French names are the standard ones.
+- Build 201 (17 December): dark shades only by Night, and no tint on White and Black.
+  HER WORDS (17 December): "These colours do not look right, the white and black colours look tinted and off. I want them fixed on all
+  of the apps please." "The white sticky notes do not look white at all." "Neither does the black sticky notes." Then: "Also, please
+  only show the dark colour shades of the sticky notes on Night mode and keep the light ones on Day mode." So the night moves from her
+  choice B to the preview's choice A. Ingenium 8.54 and Phaistos 3.47 carry the same change.
+  NOW. src/clavis.css: the build 200 block keeps the day faces, the day swatches and Dark grey's day writing; its night rules are gone,
+  and Black's lit edge by day is a neutral light (.12/.06) in place of lilac. The new build 201 block (after it): by Night White is a
+  moonstone grey #464646 (edge #2d2d2d), Light grey a pewter grey #34373d (#212327), Dark grey a graphite #27292e (#18191c), and
+  Black stays #0d0d0d (#000000); the swatches in the menu and the notes list follow. White by Day and by Dusk: writing #141414, keys
+  #3d3d3d (#000 on rgba(0,0,0,.06) under the pointer), head rgba(0,0,0,.025), rule .08, corner .14, edge #e0e0e0, hint
+  rgba(20,20,20,.42). The moonstone night: writing #f0f0f0, keys #dedede (#fff on rgba(255,255,255,.14)), head .04, rule .10, corner
+  .24, hint .45. Black in every look: writing #f0f0f0, keys #d4d4d4 (#fff on .13), head .035, rule .09, corner .22, hint .42. By Night
+  the moonstone and Black carry a neutral light on their top and left edges (.10/.05), at rest, under the pointer and carried. Pewter
+  and Graphite take Clavis's own night writing. Swatches: White's by Day with a fine neutral ring; the moonstone's by Night with the
+  night swatch's own light and a neutral ring; Black's with only a faint gleam, and by Night a neutral ring. The lines under the word
+  keys (Save, Aa, U, ab) take the keys' own colour, so on White and Black they are neutral too. src/schedae.js: the night shades are
+  named: "moonstone grey" / "gris pierre de lune" / "gri wòch lalin", "pewter grey" / "gris étain" / "gri plon", "graphite" /
+  "graphite" / "grafit"; Black keeps "ink black". What's new 201 in English, French and Kreyòl. app.json pass 201.
+  TESTS. t_papers200 204/204 (rewritten for the night twins: each paper's night face and edge, White's black writing by Day and by
+  Dusk, the moonstone's and Black's neutral writing and keys, untinted lines under the word keys, Pewter and Graphite in Clavis's night
+  writing, the swatch titles by Night, every swatch in the menu and the notes list dark by Night, the rings, the night names in French
+  and Kreyòl), t_schedae 25/25 (Black's swatch is now rgb(13, 13, 13)), t_smoke 188/188, t_menu 22/22, t_nav 13/13, t_lock 42/42,
+  t_lock199 28/28, t_home175 48/48, t_display162 6/6, t_desk 31/31, t_tabula192 14/14, t_door176 37/37, t_settings182 47/47.
+  NOT CHANGED, OFFERED TO HER. Light grey and Dark grey by Day keep their plum and lilac writing (she named only White and Black).
+  By night the app's own hint in an empty note still takes the full ink on Clavis's papers (noted at build 200).
+  KREYÒL I AM NOT FULLY CERTAIN OF: "gri wòch lalin" (moonstone grey), "gri plon" (lead grey, for pewter), "grafit" (graphite),
+  "labrin" in the What's new line (the app's own word for Dusk), and the rest of that line.
