@@ -2399,3 +2399,24 @@ THE FAMILY'S CONVENTIONS (keep them)
   four fail on build 198, so they are older than this build; the language checks themselves pass.
   KREYÒL I AM NOT FULLY CERTAIN OF: "Mo nimewo" (word number), "petèt se" (did you mean), "Caps Lock limen" (Caps Lock is on), "vigil"
   (commas), "chif" (numbers).
+- Build 200 (17 December): four new papers for the notes, White, Light grey, Dark grey and Black.
+  HER REQUEST (14 December): "I want you to add a white, light grey, dark grey, and black colour shades to the sticky notes colour
+  shades on all of my apps's Schedae panel. I have made this request many times and I really want to see it done. I want those colour
+  shades shown on both Day and Night mode inside of my apps." Her choice on the live preview (17 December): "Night choice B", so each
+  paper keeps its day shade by night. Ingenium 8.54 and Phaistos 3.47 carry the same four papers.
+  NOW. src/schedae.js: PAPERS gains white, lightgrey, darkgrey and black after violet, each named in English, French and Kreyòl, with
+  the same name by day and by night. src/clavis.css, the build 200 block (before the Clepsydra's): the faces and their edges (--sn-e),
+  the swatches (--sn-dot); the menu's eleven swatches wrap onto a second row and the menu keeps its width. White and Light grey keep
+  the plum writing by day and by night. Dark grey and Black carry the lilac-ivory writing by day and by night, with brighter keys on
+  Dark grey by night. A dark paper by day keeps a faint lilac light on its top and left edges, and the plum casts. Light grey's hint
+  in an empty note is a touch deeper (.5), and its keys take a deeper amber (#6b4d12) by Dusk and in the Lapis and Lavender tints;
+  under the pointer they keep the app's own deeper ink. What's new 200 in English, French and Kreyòl. app.json pass 200.
+  TESTS. t_papers200 160/160 (new; every word and key on each paper by Day in the Wisteria, Lapis and Lavender tints, by Dusk and by
+  Night, at rest and under the pointer; the hint; the edges; the swatches in the menu and the notes list; the names in French and
+  Kreyòl; Night back to Day). t_schedae 25/25 (the swatch check now expects eleven papers), t_smoke 188/188 (one run under heavy load
+  missed the recent searches check; the next run passed it, and build 199 passes it), t_menu 22/22, t_nav 13/13, t_lock 42/42,
+  t_lock199 28/28, t_home175 48/48, t_display162 6/6, t_desk 31/31, t_tabula192 14/14, t_door176 37/37, t_settings182 47/47.
+  NOTED, NOT CHANGED. By night the app's own hint in an empty note takes the full ink, as it inherits the writing's fill; the test
+  judges the new papers' hints by night against the app's own hint by day. Black by night uses Clavis's own night writing.
+  KREYÒL I AM NOT FULLY CERTAIN OF: the names "Blan", "Gri klè", "Gri fonse" and "Nwa", the swatch words "blan papye", "gri ajan",
+  "gri chabon" and "nwa lank", and the What's new line. The French names are the standard ones.

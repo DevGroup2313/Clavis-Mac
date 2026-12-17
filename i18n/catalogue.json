@@ -7544,6 +7544,15 @@
 "bare": true
 },
 {
+"en": "Four new papers for your notes: White, Light grey, Dark grey and Black. Choose them from a note’s menu (⋯). Each keeps its own shade by night. White and Light grey keep dark writing, and Dark grey and Black carry light writing, by day and by night.",
+"fr": "Quatre nouveaux papiers pour vos notes : Blanc, Gris clair, Gris foncé et Noir. Choisissez-les dans le menu d’une note (⋯). Chacun garde sa propre teinte la nuit. Blanc et Gris clair gardent une écriture foncée, et Gris foncé et Noir portent une écriture claire, de jour comme de nuit.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Kat nouvo papye pou nòt ou yo : Blan, Gri klè, Gri fonse ak Nwa. Chwazi yo nan meni yon nòt (⋯). Chak kenbe pwòp koulè li lannwit. Blan ak Gri klè kenbe yon ekriti fonse, epi Gri fonse ak Nwa pote yon ekriti klè, lajounen kou lannwit."
+},
+{
 "en": "Free to read",
 "fr": "Libre accès",
 "where": [
