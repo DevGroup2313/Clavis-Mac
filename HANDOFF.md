@@ -2491,3 +2491,26 @@ THE FAMILY'S CONVENTIONS (keep them)
   202: the bar 5 px over at 1440 px, and the language list on its first press).
   KREYÒL I AM NOT FULLY CERTAIN OF: "Oniks leve" (Lifted onyx), "rebò" (the lip), "limyè saten" (a satin light), "lèt koulè lò pal" (pale
   gold letters), "li poze" (it settles), and the rest of the What's new line.
+- Build 204 (18 December): the Quiet Screen 4.5, as Ingenium and Phaistos carry it.
+  HER WORDS (17 and 18 December): "finally committing and pushing the Haitian 3D landscapes for the Quiet Screen pages of all of my
+  apps"; "I would like to see another object instead of the lantern in the middle of the water, I even want to see it without
+  anything in the middle as well on the Quiet Screen page"; of the previews: "I approve of the previews, please commit and push it
+  everywhere".
+  NOW. shared/quiet_screen.html is Ingenium's thoughts/quiet_screen.html of 18 December, whole (Clavis carried 4.3, the same file as
+  Ingenium 8.47's): 4.4 (the sky moves: the northern lights rise and fall and the clouds drift and change; the elven valley's six
+  falls are filmed water; the day's birds are gulls drawn from a real gull model) and 4.5 (the Citadelle; the panel's Water part:
+  the lantern, a water lily, a glass float, a paper boat or nothing; without the lantern a ring spreads over the water at each breath
+  out, and the breathing words follow it). The screen's interface (QuietScreen.create and what it reads from Clavis) is unchanged.
+  shared/quiet_v3/places.py is Ingenium's: the Citadelle before the elven valley; the Water part's words and the ring's breathing
+  words in English, French and Kreyòl (_MID, _NONE_EN, _NONE_FR, _NONE_HT); a land's sway picture read where it has one.
+  shared/quiet_v3/lands: the Citadelle's eight files (by night, its lamps, its glow, its mask, by day, how much each point bends in the
+  wind, and their measures). The dove key still opens on Velaris. tools/make_notices.py: number 10, the gull model (CC BY 4.0), the
+  waterfall film (CC0) and the ground of the Citadelle's mountain (SRTM, public domain). What's new 204 in English, French and
+  Kreyòl. app.json pass 204.
+  TESTS. tests/t_quiet204.js (new): ten places with the Citadelle before the elven valley; the dove key opens on Velaris; the Water
+  part's words in the three languages; each of the five choices on the Citadelle by Day and by Night, the choice kept and shown and
+  the breathing words that go with it (the lantern and nothing in French and in Kreyòl); no page error. 60/60. t_smoke 181/183
+  (the quiet screen opens from its key; no script errors); the two that fail are the two that failed on builds 202 and 203 (the
+  language list on its first press, and the build 104 block's 30 second timeout).
+  KREYÒL I AM NOT FULLY CERTAIN OF: "Flè sou dlo" (water lily; I found no Kreyòl word I could check, so it says what it is, a flower
+  on the water), "Boul vè" (glass float), "wonn" (the ring), and the rest of the What's new line.
