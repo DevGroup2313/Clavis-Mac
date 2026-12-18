@@ -601,7 +601,9 @@ html[data-dress="night"] .tour-ring{box-shadow:0 0 0 3px var(--gold),0 0 0 9999p
 .tc-el[data-tc-app="clavis"][data-tc-night="1"]{--tc-wall:#050506;--tc-face-a:#1d1d22;--tc-face-b:#18181c;--tc-lip:rgba(255,255,255,.06);--tc-rim:rgba(240,220,170,.12);
   --tc-ink:#efe9dc;--tc-soft:rgba(203,196,180,.62);--tc-acc:#e3c27a;--tc-acc-hi:#f0d391;--tc-acc-lo:#c9a55a;--tc-acc-edge:#5a4517;--tc-on-acc:#16130b;
   --tc-gold:#e3bd69;--tc-badge:#e3c27a;--tc-badge-hi:#f0d391;--tc-badge-ink:#16130b;--tc-sheet:#18181c;--tc-card:#1d1d22;--tc-card-b:#18181c;
-  --tc-line:rgba(240,220,170,.10);--tc-veil:rgba(0,0,0,.55);--tc-menu-hover:#26262c}
+  --tc-line:rgba(240,220,170,.10);--tc-veil:rgba(0,0,0,.55);--tc-menu-hover:#26262c;
+  /* build 201: the lip beneath the gold first key (Open the Inbox) by night, a near black of its own gold, so it stands up from the card */
+  --tc-acc-lip:#241a07}
 
 
 /* ============ THE FAMILY'S MOTION ============
@@ -1540,7 +1542,7 @@ html[data-dress="night"][data-tint-night="aubergine"] .dfront .plate{background:
 html[data-dress="night"][data-tint-night="aubergine"] .seal3d .s3-glow{background:radial-gradient(circle,rgba(220,195,235,.38),rgba(205,176,220,.13) 46%,rgba(205,176,220,0) 70%)}
 html[data-dress="night"][data-tint-night="aubergine"] .tc-el[data-tc-app="clavis"]{--tc-ink:#f1ebf2;--tc-soft:rgba(216,202,220,.62);--tc-acc:#d4bde2;--tc-acc-hi:#e4d2ee;--tc-acc-lo:#b99acb;--tc-acc-edge:#4a3558;--tc-on-acc:#1a1320;
   --tc-gold:#cdb0dc;--tc-badge:#d4bde2;--tc-badge-hi:#e4d2ee;--tc-badge-ink:#1a1320;--tc-sheet:#1d1622;--tc-card:#221a28;--tc-card-b:#1d1622;--tc-face-a:#221a28;--tc-face-b:#1d1622;
-  --tc-line:rgba(220,200,232,.10);--tc-rim:rgba(220,200,232,.12);--tc-menu-hover:#2b2232}
+  --tc-line:rgba(220,200,232,.10);--tc-rim:rgba(220,200,232,.12);--tc-menu-hover:#2b2232;--tc-acc-lip:#1c1222}
 
 /* ============ build 124: the sign-in door (src/lock.js) and Status (src/status.js) ============
    The door stands over everything before the app runs, in the dress and the colour of this device's Clavis (the plain look the lock keeps);

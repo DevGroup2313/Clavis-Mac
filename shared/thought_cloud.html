@@ -11,7 +11,7 @@
    layer (a transform, never left and top), so dragging it repaints nothing.
    One file, one look, each app in its own colours: data-tc-app="ingenium" | "forge" | "cd", by day and by night. */
 .tc-el{--tc-fam:40,22,68;--tc-face-a:#ffffff;--tc-face-b:#fbfafd;--tc-lip:rgba(255,255,255,0);--tc-rim:rgba(40,22,68,.09);
-  --tc-ink:#221a2e;--tc-soft:rgba(96,84,112,.58);--tc-acc:#6a3fb5;--tc-acc-hi:#7d55cc;--tc-acc-lo:#5a339b;--tc-acc-edge:#3f2275;--tc-on-acc:#ffffff;
+  --tc-ink:#221a2e;--tc-soft:rgba(96,84,112,.58);--tc-acc:#6a3fb5;--tc-acc-hi:#7d55cc;--tc-acc-lo:#5a339b;--tc-acc-edge:#3f2275;--tc-on-acc:#ffffff;--tc-acc-lip:rgba(0,0,0,.72);
   --tc-gold:#b88a3a;--tc-badge:#6a3fb5;--tc-badge-hi:#8059cf;--tc-badge-ink:#ffffff;
   --tc-sheet:#ffffff;--tc-card:#ffffff;--tc-card-b:#fbfafd;--tc-line:rgba(40,22,68,.09);--tc-veil:rgba(28,18,44,.20);--tc-menu-hover:#f4f0fa;
   --tc-serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
@@ -53,7 +53,10 @@
 .tc-el[data-tc-app="forge"]{--tc-acc:#17577a;--tc-acc-hi:#22698f;--tc-acc-lo:#124866;--tc-acc-edge:#0a3049;--tc-rim:rgba(138,106,34,.20);--tc-badge:#17577a;--tc-badge-hi:#2a7099;--tc-gold:#a8812f}
 .tc-el[data-tc-app="forge"][data-tc-night="1"],.tc-el[data-tc-app="cd"][data-tc-night="1"]{--tc-wall:#11161b;--tc-face-a:#262e37;--tc-face-b:#222930;--tc-lip:rgba(255,255,255,.07);--tc-rim:rgba(214,178,98,.20);
   --tc-ink:#e8e8ea;--tc-soft:rgba(200,212,222,.55);--tc-acc:#5baedb;--tc-acc-hi:#74bde5;--tc-acc-lo:#3d8fbe;--tc-acc-edge:#123247;--tc-on-acc:#0d1820;
-  --tc-gold:#d9b45a;--tc-badge:#5baedb;--tc-badge-hi:#7cc3ea;--tc-badge-ink:#0d1820;--tc-sheet:#1c2229;--tc-card:#262e37;--tc-card-b:#222930;--tc-line:rgba(255,255,255,.08);--tc-menu-hover:#2e3842}
+  --tc-gold:#d9b45a;--tc-badge:#5baedb;--tc-badge-hi:#7cc3ea;--tc-badge-ink:#0d1820;--tc-sheet:#1c2229;--tc-card:#262e37;--tc-card-b:#222930;--tc-line:rgba(255,255,255,.08);--tc-menu-hover:#2e3842;
+  --tc-acc-lip:#06131c}
+/* the first key's lip by night: Ingenium's, the lip of its own purple key by night; any other app's, the night's near black */
+.tc-el[data-tc-app="ingenium"][data-tc-night="1"]{--tc-acc-lip:#170b30}
 
 /* whatever the host app's own rules, what is hidden here stays hidden */
 .tc-el [hidden],.tc-el[hidden]{display:none !important}
@@ -107,10 +110,20 @@ html body .tc-cloud textarea.tc-in,html body .tc-cloud textarea.tc-in:focus,html
 .tc-key:active{transform:translateY(2px);box-shadow:var(--tc-seat);transition-duration:.05s}
 .tc-key:focus-visible{outline:2px solid var(--tc-acc);outline-offset:2px}
 .tc-key:disabled{opacity:.6;cursor:default}
+/* the first key (Keep, Open the Inbox, Bring it back, Open it): the app's own coloured key, raised with the signature lift, by day
+   and by night. Her words (17 December 2026): the "Open the Inbox" button "is way too flat on all of my apps". Measured, by night:
+   its lip beneath was a shade of the card itself (Ingenium's #2f2547 on its #32274a card) and its casts the dark purple of the day,
+   which a dark card swallows, so only the plain key beside it (Not now), with the night's black lip and casts, stood up. Now, as
+   every raised key: a lit top, a fine rim, a lip beneath for its thickness and two casts, the lip and casts by night the night's
+   near black (Ingenium's own purple key by night: a lip of #170b30, casts of black); under the pointer it springs up with a deeper
+   shadow, no tint laid over it; pressed, it seats. */
 .tc-key.tc-keep{color:var(--tc-on-acc);background:linear-gradient(180deg,var(--tc-acc-hi),var(--tc-acc) 55%,var(--tc-acc-lo));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1.5px 0 rgba(0,0,0,.18),0 2px 0 var(--tc-acc-edge),0 4px 5px rgba(var(--tc-fam),.20),0 9px 14px rgba(var(--tc-fam),.12)}
-.tc-key.tc-keep:hover{filter:brightness(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1.5px 0 rgba(0,0,0,.18),0 3px 0 var(--tc-acc-edge),0 6px 8px rgba(var(--tc-fam),.22),0 13px 20px rgba(var(--tc-fam),.14)}
-.tc-key.tc-keep:active{box-shadow:inset 0 2px 5px rgba(0,0,0,.30),0 1px 0 var(--tc-acc-edge)}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -2px 0 rgba(0,0,0,.18),0 0 0 1px var(--tc-acc-lo),0 3px 0 var(--tc-acc-edge),0 6px 8px rgba(var(--tc-fam),.28),0 12px 20px rgba(var(--tc-fam),.18)}
+.tc-key.tc-keep:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.18),0 0 0 1px var(--tc-acc-lo),0 5px 0 var(--tc-acc-edge),0 10px 12px rgba(var(--tc-fam),.30),0 18px 28px rgba(var(--tc-fam),.20)}
+.tc-key.tc-keep:active{transform:translateY(2px);box-shadow:inset 0 2px 5px rgba(0,0,0,.30),0 0 0 1px var(--tc-acc-lo),0 1px 0 var(--tc-acc-edge)}
+.tc-el[data-tc-night="1"] .tc-key.tc-keep{box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -2px 0 rgba(0,0,0,.30),0 0 0 1px var(--tc-acc-lip),0 3px 0 var(--tc-acc-lip),0 6px 8px rgba(0,0,0,.58),0 12px 20px rgba(0,0,0,.42)}
+.tc-el[data-tc-night="1"] .tc-key.tc-keep:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.30),0 0 0 1px var(--tc-acc-lip),0 5px 0 var(--tc-acc-lip),0 10px 12px rgba(0,0,0,.60),0 18px 28px rgba(0,0,0,.46)}
+.tc-el[data-tc-night="1"] .tc-key.tc-keep:active{box-shadow:inset 0 2px 5px rgba(0,0,0,.55),0 0 0 1px var(--tc-acc-lip),0 1px 1px rgba(0,0,0,.45)}
 .tc-key.tc-round{width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:15px;line-height:1}
 .tc-key.tc-min{font-size:20px;font-weight:500}
 .tc-key.tc-small{padding:7px 12px;font-size:12px}
@@ -194,10 +207,33 @@ html body .tc-cloud textarea.tc-in,html body .tc-cloud textarea.tc-in:focus,html
 .tc-el.tc-nudge[data-tc-remind="1"] .tc-nudge-t{color:var(--tc-r-ink)}
 .tc-el.tc-nudge[data-tc-remind="1"] .tc-nudge-x{color:var(--tc-r-soft)}
 .tc-el.tc-nudge[data-tc-remind="1"] .tc-nudge-x:hover{color:var(--tc-r-ink);background:rgba(255,255,255,.10)}
-.tc-el.tc-nudge[data-tc-remind="1"] .tc-key{color:var(--tc-r-ink);background:transparent;box-shadow:inset 0 0 0 1px var(--tc-r-line)}
-.tc-el.tc-nudge[data-tc-remind="1"] .tc-key:hover{background:rgba(255,255,255,.10);box-shadow:inset 0 0 0 1px var(--tc-r-ink)}
-.tc-el.tc-nudge[data-tc-remind="1"] .tc-key.tc-keep{color:var(--tc-r-key-ink);background:var(--tc-r-key);box-shadow:0 2px 0 rgba(0,0,0,.28)}
-.tc-el.tc-nudge[data-tc-remind="1"] .tc-key.tc-keep:hover{filter:brightness(1.04);box-shadow:0 3px 0 rgba(0,0,0,.28)}
+/* 17 December 2026: its keys stand up too (her words: "way too flat"). They lay flat on the card: the first a plain fill with a faint
+   line beneath, the others a fine outline that took a pale tint under the pointer. Now each is a raised key on the card's own face,
+   the first in the card's key colour with its own lip, and under the pointer each springs up with a deeper shadow, never a tint;
+   pressed, it seats. By night the lips and casts are the night's near black. */
+.tc-el.tc-nudge[data-tc-remind="1"] .tc-key{color:var(--tc-r-ink);background:var(--tc-r-face);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 0 0 1px var(--tc-r-line),0 2px 0 rgba(0,0,0,.22),0 4px 6px rgba(0,0,0,.14),0 9px 16px rgba(0,0,0,.10)}
+.tc-el.tc-nudge[data-tc-remind="1"] .tc-key:hover{transform:translateY(-2px);background:var(--tc-r-face);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 0 0 1px var(--tc-r-line),0 3px 0 rgba(0,0,0,.24),0 7px 10px rgba(0,0,0,.16),0 14px 22px rgba(0,0,0,.12)}
+.tc-el.tc-nudge[data-tc-remind="1"] .tc-key:active{transform:translateY(2px);box-shadow:inset 0 2px 5px rgba(0,0,0,.22),inset 0 0 0 1px var(--tc-r-line)}
+.tc-el.tc-nudge[data-tc-remind="1"] .tc-key.tc-keep{color:var(--tc-r-key-ink);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--tc-r-key) 84%,#fff),var(--tc-r-key) 55%,color-mix(in srgb,var(--tc-r-key) 88%,#000));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1.5px 0 rgba(0,0,0,.16),0 0 0 1px color-mix(in srgb,var(--tc-r-key) 72%,#000),
+    0 3px 0 color-mix(in srgb,var(--tc-r-key) 45%,#000),0 5px 7px rgba(0,0,0,.24),0 10px 18px rgba(0,0,0,.16)}
+.tc-el.tc-nudge[data-tc-remind="1"] .tc-key.tc-keep:hover{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1.5px 0 rgba(0,0,0,.16),0 0 0 1px color-mix(in srgb,var(--tc-r-key) 72%,#000),
+    0 4px 0 color-mix(in srgb,var(--tc-r-key) 45%,#000),0 8px 10px rgba(0,0,0,.26),0 15px 24px rgba(0,0,0,.18)}
+.tc-el.tc-nudge[data-tc-remind="1"] .tc-key.tc-keep:active{box-shadow:inset 0 2px 5px rgba(0,0,0,.30),0 0 0 1px color-mix(in srgb,var(--tc-r-key) 72%,#000),0 1px 0 color-mix(in srgb,var(--tc-r-key) 45%,#000)}
+.tc-el.tc-nudge[data-tc-remind="1"][data-tc-night="1"] .tc-key{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px var(--tc-r-line),0 2px 0 rgba(0,0,0,.70),0 4px 6px rgba(0,0,0,.48),0 9px 16px rgba(0,0,0,.34)}
+.tc-el.tc-nudge[data-tc-remind="1"][data-tc-night="1"] .tc-key:hover{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 1px var(--tc-r-line),0 3px 0 rgba(0,0,0,.72),0 7px 10px rgba(0,0,0,.52),0 14px 22px rgba(0,0,0,.40)}
+.tc-el.tc-nudge[data-tc-remind="1"][data-tc-night="1"] .tc-key.tc-keep{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -1.5px 0 rgba(0,0,0,.22),0 0 0 1px color-mix(in srgb,var(--tc-r-key) 35%,#000),
+    0 3px 0 color-mix(in srgb,var(--tc-r-key) 25%,#000),0 5px 7px rgba(0,0,0,.55),0 10px 18px rgba(0,0,0,.40)}
+.tc-el.tc-nudge[data-tc-remind="1"][data-tc-night="1"] .tc-key.tc-keep:hover{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1.5px 0 rgba(0,0,0,.22),0 0 0 1px color-mix(in srgb,var(--tc-r-key) 35%,#000),
+    0 4px 0 color-mix(in srgb,var(--tc-r-key) 25%,#000),0 8px 10px rgba(0,0,0,.58),0 15px 24px rgba(0,0,0,.44)}
 .tc-el.tc-nudge[data-tc-remind="1"] .tc-key:focus-visible,.tc-el.tc-nudge[data-tc-remind="1"] .tc-nudge-x:focus-visible{outline:2px solid var(--tc-r-ink);outline-offset:2px}
 
 /* ---------- the Inbox ---------- */
@@ -299,8 +335,10 @@ function create(host){
   function badgeStyle(){return "app";}
   /* two looks to choose between: "note" (the sticky notes' seating and pop) and "layered" (the seal's layered depth) */
   function look(){var v=ls("look")||H.look||"note";return v==="layered"?"layered":"note";}
-  function dress(n){n.classList.add("tc-el");n.setAttribute("data-tc-app",app);n.setAttribute("data-tc-night",night()?"1":"0");
-    n.setAttribute("data-tc-still",still()?"1":"0");n.setAttribute("data-tc-badge",badgeStyle());n.setAttribute("data-tc-look",look());
+  /* written only when they change (Ingenium 6.52: the number is dressed at every save, and each write woke the page's watchers) */
+  function sa(n,k,v){if(n.getAttribute(k)!==v)n.setAttribute(k,v);}
+  function dress(n){n.classList.toggle("tc-el",true);sa(n,"data-tc-app",app);sa(n,"data-tc-night",night()?"1":"0");
+    sa(n,"data-tc-still",still()?"1":"0");sa(n,"data-tc-badge",badgeStyle());sa(n,"data-tc-look",look());
     if(n.classList.contains("tc-nudge"))dressRemind(n);return n;}
   /* the app's reminder card, given after the panel is made: TC.reminders({face,ink,soft,rim,line,key,keyInk,night:{...}}).
      With one, each reminder beside the 💭 comes in it; with none, nothing changes. */
@@ -334,7 +372,7 @@ function create(host){
     if(!dd){dd=dress(el("span","tc-draft",{"aria-hidden":"true"}));f.appendChild(dd);}
     dress(b);dress(dd);
     var n=list().length,dr=draft(),total=n+(dr?1:0),t=today().n;
-    b.textContent=total>99?"99+":String(total);b.hidden=!total;dd.hidden=!dr;
+    var bt=total>99?"99+":String(total);if(b.textContent!==bt)b.textContent=bt;if(b.hidden!==!total)b.hidden=!total;if(dd.hidden!==!dr)dd.hidden=!dr;
     /* a host app may dress every span inside its side buttons (size, font, display, a drop shadow): the number and
        the dot are pinned in place on the element itself, which no rule of the page can outrank */
     pin(b,{position:"absolute",top:"-3px",right:"-5px",left:"auto",bottom:"auto",width:"auto","min-width":"18px",height:"18px","line-height":"18px","font-size":"10px","font-weight":"800",

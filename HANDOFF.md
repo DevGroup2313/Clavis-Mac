@@ -2447,3 +2447,21 @@ THE FAMILY'S CONVENTIONS (keep them)
   By night the app's own hint in an empty note still takes the full ink on Clavis's papers (noted at build 200).
   KREYÒL I AM NOT FULLY CERTAIN OF: "gri wòch lalin" (moonstone grey), "gri plon" (lead grey, for pewter), "grafit" (graphite),
   "labrin" in the What's new line (the app's own word for Dusk), and the rest of that line.
+- Build 202 (18 December): Open the Inbox stands up from its card, by Day and by Night.
+  HER WORDS (17 December, of Ingenium's Home by Night): "The "Open the inbox" button from the Thoughts popup panel is way too flat on
+  all of my apps (Ingenium, Carpe Diem, and so forth). I want you to fix that".
+  CAUSE, MEASURED. By Night the first key's lip (--tc-acc-edge) was close to the card's own colour, and its cast was tinted, so the key
+  lay flat on the card.
+  NOW. shared/thought_cloud.html is Ingenium 8.57's, taken whole. It adds a token --tc-acc-lip, the edge beneath the first key (.tc-keep)
+  by Night; it adds a fine rim, a 3px edge, a family-tinted cast by Day and a black cast by Night, a 5px rise under the pointer and a
+  press on the click; on a returning thought's card the plain keys are raised too. It also brings Ingenium 6.52's quieter dressing of
+  the panel (attributes written only when they change). src/clavis.css: --tc-acc-lip:#241a07 in the gold night (a near black of its
+  own gold) and #1c1222 in the aubergine night. By Day the key keeps Clavis's own dark edge (--tc-acc-edge). What's new 202 in English,
+  French and Kreyòl. app.json pass 202.
+  TESTS. The reminder shot by Day, by Night (gold) and by Night (aubergine), 201 against 202 and under the pointer: the lip is #241a07
+  and #1c1222 by Night, the key rises 2px under the pointer. t_papers200 204/204, t_schedae 25/25, t_menu 22/22, t_nav 13/13,
+  t_lock 42/42. t_smoke 181/182 and t_home175 46/48 here, with the same checks failing on build 201 as published (run side by side on
+  this machine): the build 104 block times out at 30 s; at 1440 px the bar is 1445 px wide (5 px over); the language list on its
+  first press. Not from this build; left for a follow-up.
+  The Inbox is named as Clavis names it elsewhere: "Ouvrir la Boîte" and "Ouvri Bwat la"; the pointer is "pwentè a", as in build 197.
+  KREYÒL I AM NOT FULLY CERTAIN OF: "bòdi" (rim), "pwòp lò li" (its own gold), and the rest of the What's new line.
