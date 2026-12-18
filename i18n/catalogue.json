@@ -17213,6 +17213,15 @@
 "ht": "Tès yo"
 },
 {
+"en": "The chosen key in a row has a new design, Lifted onyx, by Day and by Night. It no longer stands on a heavy lip: it rests just above its row on a soft shadow, with a satin light along its top, onyx with pale gold letters by Day and lilac by Night. You see it on All among the results’ tabs, on the welcome door’s languages and its Day, Auto and Night keys, on Everyday, Scholarly and Browse on Home, and on every chosen choice in a row. It rises a little under the pointer and settles when pressed.",
+"fr": "La touche choisie dans une rangée a un nouveau dessin, l’onyx soulevé, le jour comme la nuit. Elle ne repose plus sur un épais rebord : elle se tient juste au-dessus de sa rangée sur une ombre douce, avec une lumière satinée le long de son bord supérieur, d’onyx aux lettres d’or pâle le jour et lilas la nuit. Vous la voyez sur Tout parmi les onglets des résultats, sur les langues de la porte d’accueil et ses touches Jour, Auto et Nuit, sur Au quotidien, Savant et Naviguer à l’Accueil, et sur chaque choix retenu dans une rangée. Elle se soulève un peu sous le pointeur et se pose quand on appuie.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Bouton ou chwazi nan yon ranje gen yon nouvo desen kounye a, Oniks leve, lajounen kou lannwit. Li pa kanpe sou yon gwo rebò ankò: li rete jis anlè ranje li a sou yon lonbraj dous, ak yon limyè saten sou tèt li, oniks ak lèt koulè lò pal lajounen, e lila lannwit. Ou wè l sou Tout nan onglè rezilta yo, sou lang pòt akèy la ak bouton Jou, Oto ak Lannwit li yo, sou Chak jou, Akademik ak Navige nan Akèy, e sou chak chwa ou fè nan yon ranje. Li leve yon ti kras lè pwentè a sou li, e li poze lè ou peze l."
+},
+{
 "en": "The citation engine could not be opened.",
 "fr": "Le moteur de citation n’a pas pu s’ouvrir.",
 "where": [

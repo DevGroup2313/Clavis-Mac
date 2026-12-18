@@ -2465,3 +2465,29 @@ THE FAMILY'S CONVENTIONS (keep them)
   first press. Not from this build; left for a follow-up.
   The Inbox is named as Clavis names it elsewhere: "Ouvrir la Boîte" and "Ouvri Bwat la"; the pointer is "pwentè a", as in build 197.
   KREYÒL I AM NOT FULLY CERTAIN OF: "bòdi" (rim), "pwòp lò li" (its own gold), and the rest of the What's new line.
+- Build 203 (18 December): Lifted onyx, the chosen key in a row.
+  HER WORDS (18 December): "I don't mind the black colour of the buttons inside of Clavis but I don't really like their shapes and
+  designs, please provide me with alternate looks as recommendations for me to choose from." Then, of which keys: "I mean the "All"
+  button from the search engine page when it is selected is black so is the language toggle on the home page as well as the Day mode,
+  auto mode and Night mode buttons. Those are the black buttons that I am referring to." Three looks were drawn on the real keys (the
+  door's languages and its Day, Auto and Night, the results' tabs), by Day and by Night: Set in gold, Lifted onyx and Onyx key. She
+  chose: "I prefer the lifted onyx look."
+  NOW. src/clavis.css, the build 203 block at the end. Tokens --lx-face, --lx-line, --lx-ink, --lx-rest, --lx-up, --lx-down: an onyx face
+  (#4a4a56, #2b2b34, #1a1a20) with #f6e7bd letters by Day, a lilac face (#f7effb, #ddc8e9, #be9cd2) with #1a1320 letters by Night. The
+  chosen key (.seg .key pressed or selected, .rooms .key selected, .tab selected, and Home's .modes key, which are the door's own keys) no
+  longer stands on its lip: it rests 1 px above its row on a soft shadow with a satin light along its top, rises to 2 px under the
+  pointer on a wider shadow, and settles to 0 when pressed. Flat: no shadows and no lift at rest, and the 2 px rise under the pointer as
+  before. Still: as before (Home's kinds of search do not rise; the other chosen keys rise as they did). Left as they were: .key.primary
+  (Search and the other dark action keys), and by Day the Settings page's and Bring in's tinted chosen keys (build 185), kept out of the
+  block by :not(:where(...)). By Night those two take the new lilac key, as they took the night key before. What's new 203 in English,
+  French and Kreyòl. app.json pass 203.
+  TESTS. Drawn as the pictures she chose from were drawn (the same pages, cuts and scale): the door's languages, its Day, Auto and Night
+  and the results' tabs match her chosen picture pixel for pixel, by Day and by Night. Every context and state on rows made with the
+  page's own classes, 202 against 203 (Day and Night, Raised and Flat, Full and Still, at rest, under the pointer and pressed): every
+  chosen key changed; the search key, the unchosen keys, and by Day the Settings and Bring in keys did not. t_door176 37/37,
+  t_settings182 47/47, t_links188 42/42, t_display162 6/6, t_menu 22/22, t_nav 13/13, t_schedae 25/25, t_papers200 204/204,
+  t_bringin185 56/56, t_vesta179 98/98, t_smoke 188/188 on one run (on the others it missed the language list on its first press and
+  timed out in the build 104 block, as build 202 did beside it on this machine), t_home175 46/48 (the same two checks fail on build
+  202: the bar 5 px over at 1440 px, and the language list on its first press).
+  KREYÒL I AM NOT FULLY CERTAIN OF: "Oniks leve" (Lifted onyx), "rebò" (the lip), "limyè saten" (a satin light), "lèt koulè lò pal" (pale
+  gold letters), "li poze" (it settles), and the rest of the What's new line.

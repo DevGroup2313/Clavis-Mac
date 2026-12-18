@@ -5392,3 +5392,83 @@ html[data-motion="still"] .cvn-fold,html[data-motion="still"] .cvn-ar{transition
 @media (prefers-reduced-motion:reduce){html:not([data-motion="full"]) .cvn-fold,html:not([data-motion="full"]) .cvn-ar{transition:none}}
 @media (max-width:540px){.cvn-b{grid-template-columns:2.5rem minmax(0,1fr);gap:.6rem}.cvn-md{width:2.5rem;height:2.5rem}.cvn-md b{font-size:.88rem}
   .cv-news-sheet .cvn::before{left:1.25rem}}
+
+/* ============ build 203: Lifted onyx, the chosen key in a row ============
+   She asked for another design for the black button alone (18 December 2026): "I don't mind the black colour of the buttons inside of
+   Clavis but I don't really like their shapes and designs", then "I mean the "All" button from the search engine page when it is selected
+   is black so is the language toggle on the home page as well as the Day mode, auto mode and Night mode buttons." Three looks were drawn
+   on the real keys, by Day and by Night, and she chose the second: "I prefer the lifted onyx look."
+   So the chosen key of a row (a .seg or .rooms key, a result tab, and Home's kinds of search, which are the door's own keys) no longer
+   stands on its heavy lip: it rests a pixel above its row on a soft shadow, with a satin light along its top. Onyx with pale gold letters
+   by Day, lilac with plum letters by Night. Under the pointer it rises a pixel more on a wider shadow; pressed, it settles onto its row.
+   Flat keeps it without shadows, rising under the pointer as before. Unchanged: the dark action keys (.key.primary, Search among them),
+   and by Day the Settings page's and Bring in's tinted chosen keys, which were never black (build 185). */
+:root{--lx-face:linear-gradient(180deg,#4a4a56 0%,#2b2b34 48%,#1a1a20 100%);--lx-line:rgba(8,8,10,.92);--lx-ink:#f6e7bd;
+  --lx-rest:inset 0 1px 0 rgba(255,255,255,.17),inset 0 -1px 1px rgba(0,0,0,.45),0 1px 1px rgba(30,16,28,.28),0 4px 8px -2px rgba(60,30,55,.3),0 10px 18px -10px rgba(60,30,55,.28);
+  --lx-up:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 1px rgba(0,0,0,.45),0 2px 2px rgba(30,16,28,.24),0 7px 12px -3px rgba(60,30,55,.32),0 14px 22px -12px rgba(60,30,55,.3);
+  --lx-down:inset 0 1px 2px rgba(0,0,0,.4),inset 0 -1px 0 rgba(255,255,255,.05),0 1px 1px rgba(30,16,28,.3),0 2px 4px -2px rgba(60,30,55,.28)}
+html[data-dress="night"]{--lx-face:linear-gradient(180deg,#f7effb 0%,#ddc8e9 48%,#be9cd2 100%);--lx-line:rgba(112,84,136,.92);--lx-ink:#1a1320;
+  --lx-rest:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 1px rgba(110,70,140,.25),0 1px 1px rgba(0,0,0,.45),0 4px 8px -2px rgba(0,0,0,.5),0 10px 18px -10px rgba(150,110,190,.22);
+  --lx-up:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 1px rgba(110,70,140,.25),0 2px 2px rgba(0,0,0,.42),0 7px 12px -3px rgba(0,0,0,.52),0 14px 22px -12px rgba(150,110,190,.26);
+  --lx-down:inset 0 1px 2px rgba(80,50,110,.35),inset 0 -1px 0 rgba(255,255,255,.35),0 1px 1px rgba(0,0,0,.5),0 2px 4px -2px rgba(0,0,0,.5)}
+/* at rest; by Night its shadow is written again, to stand above the night rules of builds 102 and 122 */
+.seg .key[aria-pressed="true"]:not(:where(html[data-dress="day"] #settings-page *,html[data-dress="day"] .bi-look *)),
+.seg .key[aria-selected="true"]:not(:where(html[data-dress="day"] #settings-page *,html[data-dress="day"] .bi-look *)),
+.rooms .key[aria-selected="true"]:not(:where(html[data-dress="day"] #settings-page *,html[data-dress="day"] .bi-look *)),
+.tab[aria-selected="true"],
+.view.home.h175 .modes .key[aria-pressed="true"]{
+  background:var(--lx-face);border-color:var(--lx-line);color:var(--lx-ink);box-shadow:var(--lx-rest);transform:translateY(-1px);filter:none}
+html[data-dress="night"] .seg .key[aria-pressed="true"],
+html[data-dress="night"] .seg .key[aria-selected="true"],
+html[data-dress="night"] .rooms .key[aria-selected="true"],
+html[data-dress="night"] .tab[aria-selected="true"],
+html[data-dress="night"][data-tint-night] .seg .key[aria-pressed="true"],
+html[data-dress="night"][data-tint-night] .seg .key[aria-selected="true"],
+html[data-dress="night"][data-tint-night] .rooms .key[aria-selected="true"],
+html[data-dress="night"][data-tint-night] .tab[aria-selected="true"]{box-shadow:var(--lx-rest)}
+/* under the pointer: a pixel higher, on a wider shadow */
+.seg .key[aria-pressed="true"]:not(:where(html[data-dress="day"] #settings-page *,html[data-dress="day"] .bi-look *)):hover,
+.seg .key[aria-selected="true"]:not(:where(html[data-dress="day"] #settings-page *,html[data-dress="day"] .bi-look *)):hover,
+.rooms .key[aria-selected="true"]:not(:where(html[data-dress="day"] #settings-page *,html[data-dress="day"] .bi-look *)):hover,
+.tab[aria-selected="true"]:hover,
+.view.home.h175 .modes .key[aria-pressed="true"]:hover{
+  background:var(--lx-face);color:var(--lx-ink);box-shadow:var(--lx-up);transform:translateY(-2px);filter:none}
+html[data-dress="night"][data-tint-night] .seg .key[aria-pressed="true"]:hover,
+html[data-dress="night"][data-tint-night] .seg .key[aria-selected="true"]:hover,
+html[data-dress="night"][data-tint-night] .rooms .key[aria-selected="true"]:hover,
+html[data-dress="night"][data-tint-night] .tab[aria-selected="true"]:hover{box-shadow:var(--lx-up);transform:translateY(-2px)}
+/* pressed: it settles onto its row */
+.seg .key[aria-pressed="true"]:not(:where(html[data-dress="day"] #settings-page *,html[data-dress="day"] .bi-look *)):active,
+.seg .key[aria-selected="true"]:not(:where(html[data-dress="day"] #settings-page *,html[data-dress="day"] .bi-look *)):active,
+.rooms .key[aria-selected="true"]:not(:where(html[data-dress="day"] #settings-page *,html[data-dress="day"] .bi-look *)):active,
+.tab[aria-selected="true"]:active,
+.view.home.h175 .modes .key[aria-pressed="true"]:active{box-shadow:var(--lx-down);transform:translateY(0);transition-duration:.05s}
+html[data-dress="night"][data-tint-night] .seg .key[aria-pressed="true"]:active,
+html[data-dress="night"][data-tint-night] .seg .key[aria-selected="true"]:active,
+html[data-dress="night"][data-tint-night] .rooms .key[aria-selected="true"]:active,
+html[data-dress="night"][data-tint-night] .tab[aria-selected="true"]:active{box-shadow:var(--lx-down);transform:translateY(0)}
+/* Flat: no shadows and no lift at rest; under the pointer it rises as before; pressed, it settles */
+html[data-depth="flat"] .seg .key[aria-pressed="true"]:not(:where(html[data-dress="day"] #settings-page *,html[data-dress="day"] .bi-look *)),
+html[data-depth="flat"] .seg .key[aria-selected="true"]:not(:where(html[data-dress="day"] #settings-page *,html[data-dress="day"] .bi-look *)),
+html[data-depth="flat"] .rooms .key[aria-selected="true"]:not(:where(html[data-dress="day"] #settings-page *,html[data-dress="day"] .bi-look *)),
+html[data-depth="flat"] .tab[aria-selected="true"],
+html[data-depth="flat"][data-dress="night"][data-tint-night] .seg .key[aria-pressed="true"],
+html[data-depth="flat"][data-dress="night"][data-tint-night] .seg .key[aria-selected="true"],
+html[data-depth="flat"][data-dress="night"][data-tint-night] .rooms .key[aria-selected="true"],
+html[data-depth="flat"][data-dress="night"][data-tint-night] .tab[aria-selected="true"]{box-shadow:none;transform:none}
+html[data-depth="flat"] .seg .key[aria-pressed="true"]:not(:where(html[data-dress="day"] #settings-page *,html[data-dress="day"] .bi-look *)):hover,
+html[data-depth="flat"] .seg .key[aria-selected="true"]:not(:where(html[data-dress="day"] #settings-page *,html[data-dress="day"] .bi-look *)):hover,
+html[data-depth="flat"] .rooms .key[aria-selected="true"]:not(:where(html[data-dress="day"] #settings-page *,html[data-dress="day"] .bi-look *)):hover,
+html[data-depth="flat"] .tab[aria-selected="true"]:hover,
+html[data-depth="flat"][data-dress="night"][data-tint-night] .seg .key[aria-pressed="true"]:hover,
+html[data-depth="flat"][data-dress="night"][data-tint-night] .seg .key[aria-selected="true"]:hover,
+html[data-depth="flat"][data-dress="night"][data-tint-night] .rooms .key[aria-selected="true"]:hover,
+html[data-depth="flat"][data-dress="night"][data-tint-night] .tab[aria-selected="true"]:hover{box-shadow:none;transform:translateY(-2px)}
+html[data-depth="flat"] .seg .key[aria-pressed="true"]:not(:where(html[data-dress="day"] #settings-page *,html[data-dress="day"] .bi-look *)):active,
+html[data-depth="flat"] .seg .key[aria-selected="true"]:not(:where(html[data-dress="day"] #settings-page *,html[data-dress="day"] .bi-look *)):active,
+html[data-depth="flat"] .rooms .key[aria-selected="true"]:not(:where(html[data-dress="day"] #settings-page *,html[data-dress="day"] .bi-look *)):active,
+html[data-depth="flat"] .tab[aria-selected="true"]:active,
+html[data-depth="flat"][data-dress="night"][data-tint-night] .seg .key[aria-pressed="true"]:active,
+html[data-depth="flat"][data-dress="night"][data-tint-night] .seg .key[aria-selected="true"]:active,
+html[data-depth="flat"][data-dress="night"][data-tint-night] .rooms .key[aria-selected="true"]:active,
+html[data-depth="flat"][data-dress="night"][data-tint-night] .tab[aria-selected="true"]:active{box-shadow:none;transform:none}
