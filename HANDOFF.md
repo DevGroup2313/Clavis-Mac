@@ -2491,6 +2491,27 @@ THE FAMILY'S CONVENTIONS (keep them)
   202: the bar 5 px over at 1440 px, and the language list on its first press).
   KREYÒL I AM NOT FULLY CERTAIN OF: "Oniks leve" (Lifted onyx), "rebò" (the lip), "limyè saten" (a satin light), "lèt koulè lò pal" (pale
   gold letters), "li poze" (it settles), and the rest of the What's new line.
+- Build 205 (20 December): the Quiet Screen 4.9, as Ingenium 8.63 and Phaistos 3.57 carry it.
+  HER WORDS (20 and 21 December): "The flowers still look fake and cartoonish"; "I want the same sound the rocks on the water from
+  the Vesta page makes for the flower in the water"; "I want the flower to sink a little under my finger when I press it and spring
+  back when I let go and I also want rings rippling on the water when I press it as well as a secondary effect"; "I hate the white
+  noise in the background"; of the previews: "I approve of the previews, please build them into the app and commit and push them".
+  NOW. shared/quiet_screen.html is Ingenium's thoughts/quiet_screen.html of 20 December, whole: 4.6 (a place may be visited; the
+  code only, no place carries its pictures yet), 4.7 (real clouds cut from a photographed sky; the Weather choice; seven more
+  places' trees in the wind; the Citadelle from about 1.5 km), 4.8 (a press answered as the stones on Vesta's water answer, with
+  their own sounds; no murmur under the music), 4.9 (each place's own flower drawn from pictures made by following the light,
+  glowing by Night: nine flowers in the block ing-scene-qsc-flowers; the panel's Water part names each place's own things, two at
+  Velaris and two at Babylon). The screen's interface is unchanged; its choice of what floats is now the key obp (ob is kept).
+  shared/quiet_v3/places.py is Ingenium's (the Weather words, the flowers' names in English, French and Kreyol); lands/: the
+  Citadelle's new eight files and seven more wind maps. tools/make_notices.py: number 10 gains the clouds (Poly Haven, CC0).
+  What's new 205 in English, French and Kreyol; app.json pass 205; the four projects written by tools/make_apps.py.
+  TESTS. tests/t_quiet205.js (new) 84/84: ten places, the dove key on Velaris; the nine flowers carried; their names and the
+  Weather words in the three languages; on the Citadelle by Day and by Night, its hibiscus drawn on the water and named first,
+  then each of the six choices kept and shown with its breathing words; Velaris's cereus chosen and kept; no page error.
+  t_smoke 188/188.
+  KREYOL I AM NOT FULLY CERTAIN OF: "Choublak wouj" (red hibiscus), "Dalya wouj", "Lis blan" (for the Madonna lily), "Flè lalin"
+  (moonflower), "Rèn lannwit" (night-blooming cereus), "Flè grenad", "Kannòt wozo", "Batò blan ak vwal", "Pa kote a" (the place's
+  own), and the rest of the What's new line.
 - Build 204 (18 December): the Quiet Screen 4.5, as Ingenium and Phaistos carry it.
   HER WORDS (17 and 18 December): "finally committing and pushing the Haitian 3D landscapes for the Quiet Screen pages of all of my
   apps"; "I would like to see another object instead of the lantern in the middle of the water, I even want to see it without
