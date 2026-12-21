@@ -12024,6 +12024,15 @@
 "ht": "Sou ekran kalm nan, lantèn ki sou dlo a parèt kounye a osi klè ke ekran ou. Pwentè a tounen yon men lè li sou li; lè pwentè a sou li, li vin yon ti jan pi klere epi limyè ki antoure l la vin pi laj, epi lè ou peze l, li klere fò, li plonje nan dlo a epi li balanse pandan de sèk ap louvri soti nan li. Bouton anwo adwat ki ouvri Eksplore a se kounye a yon ti desen peyizaj, ti mòn anba solèy la lajounen ak anba lalin nan lannwit, sou yon vè klè ki kite sèn nan parèt, konsa li pa kanpe deyò ankò. Lè mouvman an rete kanpe, ekran an vrèman repoze kounye a."
 },
 {
+"en": "On the Quiet Screen, three places now have a boat among their own things on the water, made as the flowers were, by following the light: the Minoan town a Minoan ship, its hull painted with running spirals, its sail of linen and a cabin of hide at its stern; Babylon a reed boat of the marshes, its bundles of reeds bound with cord and drawn up into curled horns; and Númenor a white sailing ship with a gilded prow. By Night each is lit by the moon and its own lanterns. In Explore, the Water part offers them: the Minoan town the Madonna lily or the ship, Babylon the pomegranate blossom, the white water lily or the reed boat.",
+"fr": "Sur l’écran calme, trois lieux ont désormais un bateau parmi leurs choses sur l’eau, fait comme les fleurs, en suivant la lumière : la ville minoenne, un navire minoen à la coque peinte de spirales courantes, à la voile de lin et à la cabine de peau à la poupe ; Babylone, une barque de roseaux des marais, ses bottes de roseaux liées de corde et relevées en cornes recourbées ; et Númenor, un voilier blanc à la proue dorée. La nuit, chacun est éclairé par la lune et ses propres lanternes. Dans Explorer, la partie Eau les propose : la ville minoenne, le lis de la Madone ou le navire ; Babylone, la fleur de grenadier, le nénuphar blanc ou la barque de roseaux.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Sou ekran kalm nan, twa kote gen yon batò kounye a pami bagay pa yo sou dlo a, ki fèt menm jan ak flè yo, lè yo swiv limyè a: vil minoyen an, yon batò minoyen ak kòk li penti ak espiral, vwal li an twal len ak yon kabin an po bèt dèyè l; Babilòn, yon kannòt wozo nan marekaj yo, pake wozo l yo mare ak kòd epi leve tankou kòn ki koube; epi Nimenò, yon batò blan ak vwal ki gen devan l dore. Lannwit, lalin nan ak pwòp lantèn yo klere chak batò. Nan Eksplore a, pati Dlo a ofri yo: vil minoyen an, lis blan an oswa batò a; Babilòn, flè grenad la, flè sou dlo blan an oswa kannòt wozo a."
+},
+{
 "en": "on this device",
 "fr": "sur cet appareil",
 "where": [

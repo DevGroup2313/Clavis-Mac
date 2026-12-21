@@ -2491,8 +2491,25 @@ THE FAMILY'S CONVENTIONS (keep them)
   202: the bar 5 px over at 1440 px, and the language list on its first press).
   KREYÒL I AM NOT FULLY CERTAIN OF: "Oniks leve" (Lifted onyx), "rebò" (the lip), "limyè saten" (a satin light), "lèt koulè lò pal" (pale
   gold letters), "li poze" (it settles), and the rest of the What's new line.
+- Build 206 (21 December): the Quiet Screen 4.10, the boats.
+  HER WORDS (21 December), of the boats' previews: "I approve of the previews, please build them into the app, commit and push them
+  everywhere and continue working on my list of requests." Her choices of 20 December: the Minoan ship as the Minoan town's second
+  choice, the reed boat among Babylon's three, the white sailing ship for Numenor.
+  NOW. shared/quiet_screen.html is Ingenium's thoughts/quiet_screen.html of 21 December (4.10): 4.9's code, with two changes made
+  for the pages that keep the pictures beside them (no lantern while they come; held still, drawn once they are in: none here, as
+  Clavis carries them inside its page), and the three boats in the block ing-scene-qsc-flowers (twelve things in all), each drawn
+  from pictures made by following the light (Cycles), by Night lit by the moon and its own lanterns. The panel's Water part offers
+  them where their place does: the Minoan town the Madonna lily or the Minoan ship; Babylon the pomegranate blossom, the white
+  water lily or the reed boat; Numenor the white sailing ship. Their names were already in places.py (205). What's new 206 in
+  English, French and Kreyol; app.json pass 206; the four projects written by tools/make_apps.py. A correction: 205's note above
+  gave her words as of "20 and 21 December"; they are of 20 December.
+  TESTS. tests/t_quiet206.js (new) 111/111: 205's checks; the twelve things carried; the boats' names in the three languages; in
+  each of the three places by Day and by Night, the Water part offers them in order, the boat is chosen, kept and drawn on the
+  water, no page error. t_smoke 188/188.
+  KREYOL I AM NOT FULLY CERTAIN OF: the What's new line 206 ("kòk li penti ak espiral", "kabin an po bèt", "kannòt wozo nan
+  marekaj yo", "pake wozo", "devan l dore").
 - Build 205 (20 December): the Quiet Screen 4.9, as Ingenium 8.63 and Phaistos 3.57 carry it.
-  HER WORDS (20 and 21 December): "The flowers still look fake and cartoonish"; "I want the same sound the rocks on the water from
+  HER WORDS (20 December): "The flowers still look fake and cartoonish"; "I want the same sound the rocks on the water from
   the Vesta page makes for the flower in the water"; "I want the flower to sink a little under my finger when I press it and spring
   back when I let go and I also want rings rippling on the water when I press it as well as a secondary effect"; "I hate the white
   noise in the background"; of the previews: "I approve of the previews, please build them into the app and commit and push them".
