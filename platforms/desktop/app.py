@@ -478,6 +478,125 @@ def browse(url, lang="en"):
     return True
 
 
+# ---------------------------------------------------------------- research windows for another app (Othello)
+# Othello asks, through Clavis's local service (@@FILE@@_service.py), for a page to open so that a person can look at it
+# themselves: for instance their own X or TikTok, signed in with their own account. The window carries one small panel,
+# "Save to <app>". Nothing is taken from the page unless the person presses it, and then only the address, the title,
+# the words the person selected and their note. The window keeps its sign-ins in Clavis's own storage, like every window.
+RESEARCH = {"window": None, "bridge": None}
+
+CAPTURE_JS = r"""
+(function () {
+  if (window.__clavisCapture) return;
+  var NONCE = "__NONCE__", LABEL = "__LABEL__", APP = "__APP__";
+  var host = document.createElement("div");
+  host.style.setProperty("position", "fixed"); host.style.setProperty("right", "14px"); host.style.setProperty("bottom", "14px");
+  host.style.setProperty("z-index", "2147483647");
+  var root = host.attachShadow({mode: "closed"});
+  function el(tag, css, text) { var e = document.createElement(tag); for (var k in css) e.style.setProperty(k, css[k]); if (text) e.textContent = text; return e; }
+  var box = el("div", {"background": "#1f2a38", "color": "#f7f4ed", "font": "13px -apple-system, Segoe UI, sans-serif", "padding": "10px 12px",
+    "border-radius": "10px", "box-shadow": "0 6px 24px rgba(0,0,0,.35)", "width": "260px"});
+  var title = el("div", {"font-weight": "600", "margin-bottom": "4px"}, "Save to " + APP);
+  var label = el("div", {"opacity": ".75", "font-size": "12px", "margin-bottom": "6px"}, LABEL);
+  var hint = el("div", {"opacity": ".75", "font-size": "11.5px", "margin-bottom": "6px"}, "Select the words you want to keep (a caption, a comment), then press Save. Only what you choose is sent.");
+  var note = el("textarea", {"width": "100%", "box-sizing": "border-box", "height": "48px", "border-radius": "6px", "border": "0", "padding": "4px", "font": "12px sans-serif"});
+  note.placeholder = "Your note (optional)";
+  var save = el("button", {"margin-top": "6px", "background": "#f7f4ed", "color": "#1f2a38", "border": "0", "border-radius": "6px",
+    "padding": "5px 10px", "font-weight": "600", "cursor": "pointer"}, "Save this post");
+  var state = el("div", {"font-size": "12px", "margin-top": "5px", "min-height": "1em"});
+  var keep = "";
+  document.addEventListener("selectionchange", function () { var t = String(window.getSelection() || ""); if (t.trim()) keep = t; });
+  save.addEventListener("click", function () {
+    var api = window.pywebview && window.pywebview.api;
+    if (!api || !api.capture) { state.textContent = "Not ready yet: try again in a moment."; return; }
+    state.textContent = "Saving…";
+    api.capture({url: location.href, title: document.title, selected: keep.slice(0, 8000), note: note.value.slice(0, 2000)}, NONCE)
+      .then(function (r) { state.textContent = r && r.ok ? "Saved to " + APP + "." : "Not saved: " + ((r && r.error) || "no answer"); if (r && r.ok) { note.value = ""; keep = ""; } })
+      .catch(function (e) { state.textContent = "Not saved: " + e; });
+  });
+  box.appendChild(title); box.appendChild(label); box.appendChild(hint); box.appendChild(note); box.appendChild(save); box.appendChild(state);
+  root.appendChild(box);
+  (document.documentElement || document.body).appendChild(host);
+  window.__clavisCapture = true;
+})();
+"""
+
+
+class CaptureBridge:
+    """The research window's only link to the app: one call, used by the panel above, checked against a secret
+    word that the page's own scripts never see."""
+
+    def __init__(self, cfg, nonce):
+        self._cfg = cfg
+        self._nonce = nonce
+
+    def capture(self, item, nonce):
+        import json
+        import secrets
+        import urllib.request
+        if not isinstance(item, dict) or not secrets.compare_digest(str(nonce or ""), self._nonce):
+            return {"ok": False, "error": "not allowed"}
+        data = {"url": str(item.get("url") or "")[:4000], "title": str(item.get("title") or "")[:500],
+                "selected": str(item.get("selected") or "")[:8000], "note": str(item.get("note") or "")[:2000],
+                "label": str(self._cfg.get("label") or "")[:200], "by": "a person, in Clavis",
+                "saved_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        req = urllib.request.Request(self._cfg["to"], data=json.dumps(data).encode("utf-8"), method="POST",
+                                     headers={"Content-Type": "application/json", "X-App-Key": str(self._cfg.get("key") or "")})
+        try:
+            opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))  # this computer only, never a proxy
+            with opener.open(req, timeout=15) as r:
+                return {"ok": 200 <= r.status < 300}
+        except Exception as e:
+            log_problem("capture: the app did not take the post: %s" % e)
+            return {"ok": False, "error": "the app did not answer"}
+
+
+def research_browse(url, capture=None):
+    """Open a page for a person to browse; with `capture`, the window carries the Save panel (see above)."""
+    import secrets
+    url = str(url or "")
+    if not (url.startswith("https://") or url.startswith("http://")) or len(url) > 8192:
+        return False
+    if not capture:
+        return browse(url)
+    try:
+        import webview
+    except Exception:
+        return open_url(url)
+    nonce = secrets.token_urlsafe(24)
+    app = "".join(c for c in str(capture.get("app") or "Othello") if c.isalnum() or c in " -")[:40] or "Othello"
+    label = " ".join(str(capture.get("label") or "").split())[:120]
+    js = (CAPTURE_JS.replace("__NONCE__", nonce).replace("__APP__", app)
+          .replace("__LABEL__", label.replace("\\", " ").replace('"', "'")))
+    old = RESEARCH.get("window")
+    if old is not None:
+        try:
+            old.destroy()
+        except Exception:
+            pass
+    bridge = CaptureBridge(capture, nonce)
+    try:
+        w = webview.create_window("%s · research for %s" % (WINDOW_TITLE, app), url, js_api=bridge, width=1100, height=820,
+                                  min_size=(MIN_WIDTH, MIN_HEIGHT), background_color=BACKGROUND, text_select=True)
+    except Exception:
+        log_problem("research_browse: the window could not be made", sys.exc_info())
+        return False
+    RESEARCH.update(window=w, bridge=bridge)
+
+    def loaded():
+        for code in (BAR_JS.replace("__CLAVIS_LANG__", BROWSER.get("lang", "en")), js):
+            try:
+                w.evaluate_js(code)
+            except Exception:
+                log_problem("research_browse: a panel was not drawn on this page")
+
+    try:
+        w.events.loaded += loaded
+    except Exception:
+        log_problem("research_browse: the window's events")
+    return True
+
+
 # ---------------------------------------------------------------- the clipboard, for the page's right-press menu
 # The family's own helpers (Carpe Diem build 1048, Ingenium R78, Lakay): a web view will not hand the clipboard to the
 # page unless the keyboard is used, so the edit menu asks the app instead. Read only when Paste is pressed, written
@@ -1270,6 +1389,12 @@ def main():
     if after > 0:
         close_for_test(window, after)
     store = storage_dir()
+    try:  # the local service that lets Othello search, read and open pages through @@NAME@@ (@@FILE@@_service.py)
+        import @@FILE@@_service as service
+        info = service.start(os.path.dirname(store) if store else None, agent="@@NAME@@/@@PASS@@", browse=research_browse)
+        log_problem("service: listening at %s" % (info or {}).get("url"))
+    except Exception:
+        log_problem("service: did not start; other apps cannot use @@NAME@@ as their browser", sys.exc_info())
     try:
         # private_mode=False and storage_path are what keep your library between openings
         if store:

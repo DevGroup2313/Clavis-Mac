@@ -188,6 +188,7 @@ def build():
 
     mac = os.path.join(tg["mac"], "Mac project")
     write(os.path.join(mac, f + "_app.py"), tpl("desktop/app.py", tok), written)
+    write(os.path.join(mac, f + "_service.py"), tpl("desktop/service.py", tok), written)
     write(os.path.join(mac, f + ".spec"), tpl("desktop/mac.spec", tok), written)
     copy(page, os.path.join(mac, f + ".html"), written)
     copy(ic["512"], os.path.join(mac, f + ".png"), written)
@@ -201,6 +202,7 @@ def build():
 
     win = os.path.join(tg["windows"], "Windows project")
     write(os.path.join(win, f + "_app.py"), tpl("desktop/app.py", tok), written)
+    write(os.path.join(win, f + "_service.py"), tpl("desktop/service.py", tok), written)
     write(os.path.join(win, f + ".spec"), tpl("desktop/win.spec", tok), written)
     write(os.path.join(win, f + "_onedir.spec"), tpl("desktop/win_onedir.spec", tok), written)
     write(os.path.join(win, "build", f + ".iss"), tpl("desktop/setup.iss", tok), written)

@@ -887,3 +887,15 @@ THE FAMILY'S CONVENTIONS (keep them)
 | 3 | French and Haitian Creole, every line, tested; awaiting native review | shipped (build 103) |
 | 4c | Carpe Diem's side column, Schedae, the right-press menu, Clavis's own lists, Fontes, depth | shipped (build 104); seal choice awaited |
 | 5 | Devices, polish, the website's hall | to do |
+
+## Othello's research service (added 22 December 2026, branch claude/othello-research-service)
+
+Othello (DevGroup2313/othello) uses Clavis as its browser. platforms/desktop/service.py (written beside the app as
+clavis_service.py by tools/make_apps.py) starts with the window and listens on 127.0.0.1:42072 (any free port if taken).
+Its address and a key made new at every start are written to service.json in Clavis's data folder (beside storage/,
+readable by this user only). No AI is used in Clavis: search asks GDELT, Wikipedia, Hacker News and Marginalia, as the
+page does; read fetches one page (robots.txt honoured, two seconds between requests to one site, local addresses
+refused) and hands over its main text, details and cited links, keeping nothing; browse opens a research window with a
+"Save to Othello" panel that sends only what the person selects, when they press Save. Tests: python3 -I tests/t_service.py
+(26 checks, no network). Not yet built on GitHub: the commit carries [skip ci] so the clavis-mac release is not replaced
+until you choose to build it (Actions, Build Clavis for Mac, Run workflow on that branch).
