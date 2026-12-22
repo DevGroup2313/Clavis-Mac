@@ -85,11 +85,19 @@ def _wait_turn(host: str) -> None:
         time.sleep(wait)
 
 
+class _CheckedRedirects(urllib.request.HTTPRedirectHandler):
+    """Each redirect is checked before it is followed, so a page cannot send Clavis to this computer or the local network."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        check_address(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def _open(url: str, accept: str, limit: int):
     req = urllib.request.Request(url, headers={"User-Agent": user_agent(), "Accept": accept,
                                                "Accept-Language": "en;q=0.9, *;q=0.5"})
-    ctx = _ssl_context() if url.startswith("https://") else None
-    with urllib.request.urlopen(req, timeout=TIMEOUT, context=ctx) as r:
+    opener = urllib.request.build_opener(_CheckedRedirects(), urllib.request.HTTPSHandler(context=_ssl_context()))
+    with opener.open(req, timeout=TIMEOUT) as r:
         data = r.read(limit + 1)
         return r, data
 

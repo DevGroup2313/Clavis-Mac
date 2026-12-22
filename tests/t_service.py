@@ -67,6 +67,7 @@ def fake_open(url, accept, limit):
         r = Resp("User-agent: *\nDisallow: /private/\n", "text/plain"); return r, r.body
     r = Resp(PAGE, url=url); return r, r.body
 service._open = fake_open
+real_check = service.check_address
 service.check_address = lambda url: urllib.parse.urlsplit(url)
 service.SAME_SITE_GAP = 0
 import urllib.parse  # noqa: E402
@@ -86,6 +87,14 @@ try:
     service.read_page("https://files.example/report.pdf"); ok(False, "a file that is not a web page is refused")
 except service.Refused as e:
     ok("not a web page" in str(e), "a file that is not a web page is refused")
+
+# a redirect to this computer is refused before it is followed
+service.check_address = real_check
+try:
+    service._CheckedRedirects().redirect_request(None, None, 302, "Found", {}, "http://127.0.0.1:8080/admin")
+    ok(False, "a redirect to this computer is refused before it is followed")
+except service.Refused:
+    ok(True, "a redirect to this computer is refused before it is followed")
 
 # the server: the key, the address and the Origin
 opened = []
