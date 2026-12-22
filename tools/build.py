@@ -152,6 +152,14 @@ def build(edition=None):
               + "  window.CV_QUIET = { places: places, looks: QSC_LOOKS, words: "
               + json.dumps(quiet_places.screen_words("clavis"), ensure_ascii=False, separators=(",", ":")) + " };\n})();</script>\n"
               + quiet_places.blocks("lv-quiet", lands))
+    # build 207: La Citadelle up close, the Quiet Screen 4.6's visit, with its pictures at last (shared/quiet_v3/visit: the two pictures
+    # the owner approved on 19 December 2026, by Day and by Night, and their motion map, the same files as Ingenium's 8.67): a block
+    # lv-quiet-visit-ID, read only when the visit is opened. Her words (22 December 2026): "please finally build the new Citadelle
+    # design into the app and commit and push"
+    visits = os.path.join(SHARED, "quiet_v3", "visit")
+    if quiet_places.visit_ready(visits) != list(quiet_places.VISITS):
+        raise SystemExit("build: shared/quiet_v3/visit: the pictures of a visit are missing (%s ready)" % quiet_places.visit_ready(visits))
+    quiet += "\n" + quiet_places.visit_blocks("lv-quiet-visit", visits)
     support = read(os.path.join(SHARED, "support_core.html"))  # build 179: the family's support module, carried whole, which Vesta draws
     scripts = "\n".join(f"/* ---- {n} ---- */\n" + read(os.path.join(SRC, n)) for n in SCRIPTS)
     lock = read(os.path.join(SRC, "lock.js"))  # build 124: runs before everything; the app waits for it

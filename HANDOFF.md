@@ -2491,6 +2491,22 @@ THE FAMILY'S CONVENTIONS (keep them)
   202: the bar 5 px over at 1440 px, and the language list on its first press).
   KREYÒL I AM NOT FULLY CERTAIN OF: "Oniks leve" (Lifted onyx), "rebò" (the lip), "limyè saten" (a satin light), "lèt koulè lò pal" (pale
   gold letters), "li poze" (it settles), and the rest of the What's new line.
+- Build 207 (22 December): La Citadelle up close, the Quiet Screen 4.6's visit, with its pictures at last.
+  HER WORDS (19 December), of the two pictures: "I approve of the Citadelle previews, it finally looks right on Day mode. Please
+  build it into the app and commit and push it everywhere on all of my apps"; "I approve of the Citadelle previews on Night mode,
+  everything looks great." (22 December): "please finally build the new Citadelle design into the app and commit and push".
+  NOW. The visit's code came with 4.6 (build 205), but no build carried its pictures, so its key never showed. shared/quiet_v3/visit
+  holds them, the same files as Ingenium 8.67's thoughts/quiet_v3/visit: citadelle_day.jpg and citadelle_night.jpg (1650 by 1050,
+  the two pictures she approved, made with Blender's path tracer on the mountain's real ground), citadelle_motion.png (where the
+  wind moves the grass and leaves, and where the stars twinkle by Night) and citadelle.json, made by Ingenium's
+  thoughts/quiet_v3/v49/visit/make_visit.py. tools/build.py writes them as the block lv-quiet-visit-citadelle (places.visit_blocks),
+  read only when the visit is opened; the build stops if a visit's pictures are missing. The notices name what made them (10 e).
+  What's new 207 in English, French and Kreyol; app.json pass 207; the four projects written by tools/make_apps.py.
+  TESTS. tests/t_visit207.js (new): the block carried; no key on Velaris; the key on the Citadelle in the three languages; the
+  visit opened, its pictures 1650 by 1050; by Day the Day picture, the card opened and closed, the plus, minus and fit keys; the
+  switch to Night followed while it is open; Esc and the back key close it, focus back on the key; no page error.
+  KREYOL I AM NOT FULLY CERTAIN OF: the What's new line 207 ("de pre", "fò a" for the fortress, "vrè tè mòn nan", "zetwal yo
+  ap klere" for the stars that twinkle).
 - Build 206 (21 December): the Quiet Screen 4.10, the boats.
   HER WORDS (21 December), of the boats' previews: "I approve of the previews, please build them into the app, commit and push them
   everywhere and continue working on my list of requests." Her choices of 20 December: the Minoan ship as the Minoan town's second
