@@ -2491,6 +2491,53 @@ THE FAMILY'S CONVENTIONS (keep them)
   202: the bar 5 px over at 1440 px, and the language list on its first press).
   KREYÒL I AM NOT FULLY CERTAIN OF: "Oniks leve" (Lifted onyx), "rebò" (the lip), "limyè saten" (a satin light), "lèt koulè lò pal" (pale
   gold letters), "li poze" (it settles), and the rest of the What's new line.
+- Build 208 (23 December): Travel's private tabs, and the country the fare sites see.
+  HER WORDS (23 December), asked how Travel's tunnel should work: "Separate VPN app". A VPN app covers the whole device, Clavis with
+  it, so Clavis builds no tunnel of its own.
+  NOW. src/travel.js: a panel under the fare sites (#tv-guard), two cells side by side. Private tabs: a switch (LV.S.tvPrivate, on at
+  first, named among the defaults in src/core.js so it is read back at the start); every fare site, airline and train Travel draws
+  is marked (data-travel, data-private) and opens in a private tab while it is on; the articles When to book cites are left as any
+  link is. Where a device cannot, the cell says so and the switch stands off: a plain web browser (open Clavis in a private window
+  instead), Pages in the device's browser (use its private window), a Fire tablet whose web view cannot keep one apart, a computer
+  whose web view cannot open one. The country the fare sites see: the key Check asks Cloudflare's public trace
+  (https://www.cloudflare.com/cdn-cgi/trace) once, with no cookies and nothing cached, only when pressed; only its loc= line is read
+  (the address on the line above is never read), and the country is shown, not saved (French names from the device's own list,
+  English names otherwise, as Travel's airports have them); Stay offline asks nothing. The cell's title stays "Where the fare sites
+  see you" and its key stays Check, so the panel never grows; once known, the line names the country on its own, in bold (no
+  grammar to get wrong: in France, au Canada, the United States), and when it was checked; how to compare another country's fares
+  (change it in the VPN app, check again, reopen the fare sites) is said once, in a toast, when a country is first known, and kept
+  in the tips of the key and the line.
+  src/core.js: LV.openUrl and LV.browse take {private}; LV.privateOk says whether this device can keep a page private; the link
+  handler reads data-private. src/tabs.js: X.open passes private to tabs_open where the host offers private tabs (FEAT.private) and
+  keeps the tab as private; the offer of a window of its own opens a private window for a private tab. The Mac and Windows host was
+  not changed: TabHost.open has taken a private flag since build 165 (the Mac's store in memory, Windows's InPrivate).
+  platforms/ios/DeskView.swift: CarpeNative.browsePrivate and canPrivate; a private browser with WebKit's non-persistent store, new
+  for each, and a Private capsule before the title (by day pale wisteria, by night deep aubergine); a page asked the other way takes
+  a browser of its own. platforms/android/MainActivity.java: browsePrivate and canPrivate; the private view in a web-view profile of
+  its own (androidx.webkit 1.9.0, the first with profiles; app.build.gradle raised from 1.8.0), made new each time and set before
+  anything else is asked of the view, only where the tablet's web view has MULTI_PROFILE; on closing, its cookies and storage are
+  cleared and the profile deleted (any left over is deleted at the next start); the same Private capsule. src/terms.js: Version 2,
+  23 December 2026 (section 4 names the country check, section 5 the private tabs), so a copy agreed to Version 1 asks again;
+  TERMS.txt and PRIVACY.txt written by tools/terms_txt.js. What's new 208 in English, French and Kreyol; app.json pass 208; the
+  three repositories' projects written by tools/make_apps.py (the website's copy was not written: its repository was not here).
+  The panel keeps Travel on one screen at 1440 by 900 and at 1280 by 800, as her words of build 118 ask, in the three languages,
+  before and after Check and in every state of the switch: each cell is one title and one line, 47 px in all. (The first design
+  overflowed by up to 58 px in French at 1280 by 800, before release; its lines were shortened and the panel slimmed.)
+  TESTS. tests/t_travel208.js (new) 73/73: the panel and the switch; the marks; a fare site in a private tab (tabs_open with
+  private), drawn and kept as one; the offer and Pages in a new window open private windows; the switch off and kept after a
+  restart; a host with no private tabs; the phones' browsePrivate, a tablet that cannot, Pages outside; a plain web browser; the
+  country check in the three languages, one request without cookies, the advice said once and kept in the tips, the address never
+  shown or kept, long and unknown countries on one line (United States, Canada in French, Bosnia and Herzegovina, not known, Tor),
+  Stay offline, a failed answer; the notice's Version 2; Day and Night each with its own look and every word readable; one screen
+  at 1440 by 900 and, in the three languages before and after Check, at 1280 by 800; no page error. t_tabs 48/48. t_terms178 53/53 (its two checks of Version 1 now read the version from src/terms.js, as tests/mock.js
+  does). t_tabs_host.py 46/46. t_smoke 181/182: the one that fails is the build 104 block's wait for the language list (.dd-menu)
+  after the notes; build 207's page fails it the same way on this machine, so it does not come from this build. The Fire tablet's Java was compiled here against Android 34 and
+  androidx.webkit 1.9.0; the iPhone and iPad's Swift is compiled only on GitHub.
+  NOT KNOWN UNTIL IT RUNS: whether a given Fire tablet's web view has MULTI_PROFILE; where it does not, Travel says so and the sites
+  open as usual.
+  KREYOL I AM NOT FULLY CERTAIN OF: "Onglè prive", "Kote sit pri yo wè w" (where the fare sites see you), "Paj yo louvri deyò
+  Clavis" (pages open outside Clavis), "Verifye ankò", and in the What's new "kenbe youn apa" (keep one apart) and "vi entènèt" (web
+  view).
 - Build 207 (22 December): La Citadelle up close, the Quiet Screen 4.6's visit, with its pictures at last.
   HER WORDS (19 December), of the two pictures: "I approve of the Citadelle previews, it finally looks right on Day mode. Please
   build it into the app and commit and push it everywhere on all of my apps"; "I approve of the Citadelle previews on Night mode,

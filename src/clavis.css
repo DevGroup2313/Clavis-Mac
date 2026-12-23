@@ -1432,6 +1432,23 @@ html[data-dress="night"] .tv-g{color:var(--ink-2);background:rgba(214,190,140,.0
 .tv-fine{margin:0}
 .tv-more{justify-self:start}
 .tv-pane .answer.wx{box-shadow:none;padding:0}
+/* build 208: Travel's private tabs and the country the fare sites see (src/travel.js). Her answer (23 December 2026), asked how the tunnel
+   should work: "Separate VPN app". A slim panel under the fare sites: by day a breath of the Day colour on the paper, the icons and the
+   words that matter in its ink; by night a lilac wash on the Aubergine paper, the icons in lilac and the words in the night's own ink. */
+.tv-guard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem 1.3rem;margin-top:0;padding:.38rem .85rem;border-radius:12px;
+  background:var(--paper-2);box-shadow:0 0 0 1px var(--hair),inset 0 1px 0 rgba(255,255,255,.7)}
+@supports (color:color-mix(in srgb,red,blue)){.tv-guard{background:color-mix(in srgb,var(--paper) 70%,var(--t1,var(--paper-2)) 30%)}}
+@media (max-width:900px){.tv-guard{grid-template-columns:minmax(0,1fr)}}
+.tv-gc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:.6rem}
+.tv-gt{display:grid;gap:.05rem;min-width:0}.tv-gt>b{font-size:.84rem;font-weight:650;line-height:1.3;color:var(--t-ink,var(--ink))}
+.tv-gw{font-size:.74rem;line-height:1.38;color:var(--ink-3)}.tv-gw b{font-weight:650;color:var(--t-ink,var(--ink))}
+.tv-ic{display:inline-flex;width:1.15rem;height:1.15rem;color:var(--t-ink,var(--accent))}
+.tv-ic svg{width:100%;height:100%}.tv-gp .tv-ic svg{fill:currentColor}
+.tv-sw .track{width:2.3rem;height:1.34rem}.tv-sw .track::after{width:1rem;height:1rem}.tv-sw input:checked + .track::after{transform:translateX(.94rem)}
+.tv-sw input:disabled + .track{opacity:.45;cursor:not-allowed}
+html[data-dress="night"] .tv-guard{background:linear-gradient(180deg,rgba(205,176,220,.075),rgba(205,176,220,.035));box-shadow:0 0 0 1px var(--hair),inset 0 1px 0 rgba(255,255,255,.04)}
+html[data-dress="night"] .tv-ic{color:var(--accent)}
+html[data-dress="night"] .tv-gt>b,html[data-dress="night"] .tv-gw b{color:var(--ink)}
 /* the index card's top rule was a faded red (an index card's own), which reads as the peach she asked to be rid of ("remove that awful
    red-ish peach-like colour"): by day it is a line of the Day colour; the search's ring, when it is being typed in, is the Day colour too */
 html[data-dress="day"] .icard .rl{background:linear-gradient(90deg,rgba(184,134,47,.32),rgba(184,134,47,.08))}

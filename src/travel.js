@@ -17,7 +17,12 @@
      have been cheapest for her, more surely as it grows;
    - the weather at the destination.
    A search for a trip ("flights from London to New York", "cheap flights to Paris", "vols Paris Montréal", "train London Paris") offers
-   the room with the trip already filled in. */
+   the room with the trip already filled in.
+   Build 208. Asked how Travel's tunnel should work, her answer (23 December 2026): "Separate VPN app". A VPN app covers the whole
+   device, Clavis with it, so Clavis builds no tunnel of its own; it shows which country the fare sites see, and every fare site, airline
+   and train opens in a private tab (on the Mac and Windows a tab whose store is in memory or InPrivate, on the iPhone and iPad a private
+   view, on a Fire tablet a profile of its own where its web view allows one), which keeps no cookies or history, so a site cannot
+   recognise a search she repeats. The country is asked of Cloudflare only when she presses Check, as the privacy notice says. */
 (function(){
 "use strict";
 var LV=window.LV,T=LV.T,h=LV.h;
@@ -140,6 +145,49 @@ function patterns(list){var cur={};list.forEach(function(e){cur[e.cur]=(cur[e.cu
     ahead:best(function(e){var d=Math.round((new Date(e.dep+"T12:00:00")-new Date(e.at))/864e5);return d<0?null:d<14?"0–13":d<30?"14–29":d<60?"30–59":d<120?"60–119":"120+";},function(k){return k+T(" days ahead"," jours avant"," jou anvan");}),
     month:best(function(e){return e.dep.slice(5,7);},function(k){return new Date(2026,+k-1,15).toLocaleDateString(LV.loc(),{month:"long"});})};}
 
+/* build 208: the private tabs and the country the fare sites see */
+var MASK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5c0-1.2 1-2 2.2-1.8L12 9l6.8-1.3c1.2-.2 2.2.6 2.2 1.8v1.2c0 2.6-2 4.6-4.5 4.6-1.7 0-3-.9-3.8-2.3L12 11.8l-.7 1.2c-.8 1.4-2.1 2.3-3.8 2.3C5 15.3 3 13.3 3 10.7z"/><circle cx="7.6" cy="11" r="1.2"/><circle cx="16.4" cy="11" r="1.2"/></svg>';
+var GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><ellipse cx="12" cy="12" rx="3.7" ry="8.6"/><path d="M3.9 9.1h16.2M3.9 14.9h16.2"/></svg>';
+function privOn(){return LV.S.tvPrivate!==false;}
+/* every link Travel draws: marked as Travel's, and as private while the switch is on (the link handler in src/core.js reads the mark) */
+function tlink(sel,attrs,kids){var a=h(sel,Object.assign({target:"_blank",rel:"noopener noreferrer","data-travel":"1","data-private":privOn()?"1":"0"},attrs),kids);return a;}
+/* what the switch can do on this device, said plainly where it cannot */
+function privState(){if(LV.privateOk())return {ok:true};
+  if(!LV.browser())return {ok:false,why:T("In a web browser, open Clavis in a private window instead.","Dans un navigateur, ouvrez Clavis dans une fenêtre privée.","Nan yon navigatè, louvri Clavis nan yon fenèt prive.")};
+  if(LV.S.pages==="outside")return {ok:false,why:T("Pages open in your browser (Display): use its private window.","Pages hors de Clavis (Affichage) : ouvrez une fenêtre privée.","Paj yo louvri deyò Clavis (Afichaj): sèvi ak yon fenèt prive.")};
+  if(LV.browser()==="mobile")return {ok:false,why:T("This tablet cannot open one; sites open as usual.","Pas sur cette tablette : les sites s’ouvrent normalement.","Tablèt sa a pa ka louvri youn; sit yo louvri kòm dabitid.")};
+  return {ok:false,why:T("This computer cannot open one; sites open as usual.","Pas sur cet ordinateur : les sites s’ouvrent normalement.","Òdinatè sa a pa ka louvri youn; sit yo louvri kòm dabitid.")};}
+/* the country the fare sites see: Cloudflare's public trace, its loc= line only (the address on the line above it is never read), asked
+   only when she presses, with no cookies and nothing cached; the answer is shown, not saved */
+var SEEN=null;
+function seenAsk(){return LV.fetch("https://www.cloudflare.com/cdn-cgi/trace",{as:"text",cache:"no-store",timeout:9000,name:"Cloudflare"}).then(function(txt){
+  var m=/^loc=([A-Z0-9]{2})$/m.exec(String(txt||""));if(!m)throw new Error("Cloudflare gave no country");SEEN={cc:m[1],at:Date.now()};return SEEN;});}
+function countryName(cc){if(cc==="T1")return "Tor";if(cc==="XX")return "";
+  try{if(LV.lang()==="fr"&&window.Intl&&Intl.DisplayNames){var n=new Intl.DisplayNames(["fr"],{type:"region"}).of(cc);if(n&&n!==cc)return n;}}catch(e){}
+  return country(cc);}
+function guard(root){var UI=LV.ui,box=h("div.tv-guard",{id:"tv-guard"});
+  function cell(icon,cls,title,line,ctl){return h("div.tv-gc."+cls,null,[h("span.tv-ic",{html:icon}),h("span.tv-gt",null,[h("b",{text:title}),typeof line==="string"?h("span.tv-gw",{text:line}):line]),ctl]);}
+  function draw(){LV.clear(box);var ps=privState(),on=privOn()&&ps.ok;
+    var c=h("input",{type:"checkbox",id:"tv-private",checked:on,disabled:!ps.ok,on:{change:function(){LV.set("tvPrivate",c.checked);
+      LV.qsa("a[data-travel]",root).forEach(function(a){a.setAttribute("data-private",c.checked?"1":"0");});draw();}}});
+    var sw=h("label.switch.tv-sw",{"data-tip":T("Private tabs for Travel","Onglets privés pour Voyages","Onglè prive pou Vwayaj")},[c,h("span.track",{"aria-hidden":"true"}),h("span.vh",{text:T("Private tabs","Onglets privés","Onglè prive")})]);
+    box.appendChild(cell(MASK,"tv-gp",T("Private tabs","Onglets privés","Onglè prive"),
+      !ps.ok?ps.why:on?T("Nothing is kept, so no site can recognise a search you repeat.","Rien n’est gardé : aucun site ne reconnaît vos recherches.","Anyen pa kenbe: okenn sit pa ka rekonèt yon rechèch ou refè.")
+        :T("Off: sites open in ordinary tabs, which keep their cookies.","Désactivés : onglets ordinaires, qui gardent les cookies.","Etenn: sit yo louvri nan onglè òdinè, ki kenbe cookie yo."),sw));
+    var busy=false,nm=SEEN?countryName(SEEN.cc):"",K=T("Check","Vérifier","Verifye");
+    var how=T("To compare another country’s fares, change it in your VPN app, check again and reopen the fare sites.","Pour comparer les tarifs d’un autre pays, changez-le dans votre application VPN, vérifiez à nouveau et rouvrez les sites de tarifs.","Pou konpare pri yon lòt peyi, chanje l nan aplikasyon VPN ou, verifye ankò epi louvri sit pri yo ankò.");
+    var key=UI.key(K,function(){if(busy)return;
+      if(!LV.online()){LV.toast(LV.S.offlineOnly?T("Not asked: Clavis stays offline.","Pas demandé : Clavis reste hors ligne.","Pa mande: Clavis rete san entènèt."):T("Not asked: you are offline.","Pas demandé : vous êtes hors ligne.","Pa mande: ou san entènèt."));return;}
+      busy=true;key.disabled=true;key.textContent=T("Checking…","Vérification…","Ap verifye…");var first=!SEEN;
+      seenAsk().then(function(){busy=false;draw();if(first)LV.toast(how,9000);},function(){busy=false;key.disabled=false;key.textContent=K;
+        LV.toast(T("Cloudflare did not answer. Try again in a moment.","Cloudflare n’a pas répondu. Réessayez dans un instant.","Cloudflare pa reponn. Eseye ankò nan yon ti moman."));});},"small",{id:"tv-seen-go"});
+    key.setAttribute("data-tip",how);
+    var line=SEEN?h("span.tv-gw",{"data-tip":how},[h("b",{text:nm||T("Not known","Inconnu","Pa konnen")}),
+        document.createTextNode(" · "+T("checked at ","vérifié à ","verifye a ")+new Date(SEEN.at).toLocaleTimeString(LV.loc(),{hour:"2-digit",minute:"2-digit"}))])
+      :T("Clavis asks Cloudflare only when you press Check.","Cloudflare n’est interrogé que si vous appuyez.","Clavis mande Cloudflare sèlman lè w peze.");
+    box.appendChild(cell(GLOBE,"tv-gs",T("Where the fare sites see you","Où les sites de tarifs vous voient","Kote sit pri yo wè w"),line,key));}
+  draw();return box;}
+
 /* the room */
 function field(id,lab,input){return h("label.tv-f",{"for":id},[h("span.tv-l",{text:lab}),input]);}
 function picker(id,ph,val,onPick){var inp=h("input.field",{id:id,type:"text",autocomplete:"off",spellcheck:"false",placeholder:ph,value:val?label(val):""});
@@ -216,12 +264,13 @@ function draw(out,t){var UI=LV.ui;
     var j=e.key==="ArrowRight"?(i+1)%list.length:e.key==="ArrowLeft"?(i-1+list.length)%list.length:e.key==="Home"?0:e.key==="End"?list.length-1:-1;
     if(j<0)return;e.preventDefault();list[j].focus();list[j].click();});
   /* Fares: the trusted engines, each opened at the very trip */
-  P.fares.appendChild(h("div.tv-links",null,engines(t).map(function(e){return h("a.tv-link",{href:e[1],target:"_blank",rel:"noopener noreferrer","data-tip":e[2]},[h("b",{text:e[0]+" ↗"}),h("span",{text:e[3]})]);})));
+  P.fares.appendChild(h("div.tv-links",null,engines(t).map(function(e){return tlink("a.tv-link",{href:e[1],"data-tip":e[2]},[h("b",{text:e[0]+" ↗"}),h("span",{text:e[3]})]);})));
   P.fares.appendChild(h("p.small.muted.tv-fine",{text:T("Each opens your trip with every airline's fares on it. Live prices inside Clavis need a fare data source, so Clavis shows none it has not seen.","Chacun ouvre votre voyage avec les tarifs de toutes les compagnies. Les prix en direct dans Clavis demandent une source de données ; Clavis n’en montre aucun qu’il n’a pas vu.","Chak louvri vwayaj ou ak pri tout konpayi yo. Pri an dirèk nan Clavis bezwen yon sous done; Clavis pa montre okenn li pa wè.")}));
+  P.fares.appendChild(guard(out));
   if(P.airlines){P.airlines.appendChild(h("p.small.muted.tv-fine",{text:T("The airlines that call either end of your trip home. Booking with the airline itself keeps changes, refunds and help in one place.","Les compagnies basées à l’un ou l’autre bout de votre voyage. Réserver auprès de la compagnie garde modifications, remboursements et aide au même endroit.","Konpayi ki baze nan youn oswa lòt bout vwayaj ou. Rezève ak konpayi a menm kenbe chanjman, ranbousman ak èd nan yon sèl kote.")}));
-    P.airlines.appendChild(h("div.tv-chips",null,al.map(function(a){return h("a.key.small",{href:a[2],target:"_blank",rel:"noopener noreferrer","data-tip":T("Open ","Ouvrir ","Louvri ")+a[1]+" ("+country(a[0])+")"},a[1]+" ↗");})));}
+    P.airlines.appendChild(h("div.tv-chips",null,al.map(function(a){return tlink("a.key.small",{href:a[2],"data-tip":T("Open ","Ouvrir ","Louvri ")+a[1]+" ("+country(a[0])+")"},a[1]+" ↗");})));}
   if(P.trains){P.trains.appendChild(h("p.small.muted.tv-fine",{text:T("Trains and coaches, booked with the operators themselves.","Trains et cars, réservés auprès des transporteurs eux-mêmes.","Tren ak bis, rezève ak konpayi yo menm.")}));
-    P.trains.appendChild(h("div.tv-chips",null,tr.map(function(x){return h("a.key.small",{href:x[1],target:"_blank",rel:"noopener noreferrer"},x[0]+" ↗");})));}
+    P.trains.appendChild(h("div.tv-chips",null,tr.map(function(x){return tlink("a.key.small",{href:x[1]},x[0]+" ↗");})));}
   P.when.appendChild(h("ul.tv-adv",null,advice(t).map(function(s){return h("li",{text:s});})));
   P.when.appendChild(h("p.small.muted.tv-fine",null,[T("Averages from Google Flights' own data, published by Google; any one route can differ: ","Moyennes tirées des données de Google Flights, publiées par Google ; un trajet donné peut différer : ","Mwayèn ki soti nan done Google Flights, Google pibliye; yon wout ka diferan: ")].concat(SRC.map(function(s,i){return [i?" · ":"",h("a",{href:s[1],target:"_blank",rel:"noopener noreferrer",text:s[0]})];}).flat())));
   /* the diary */

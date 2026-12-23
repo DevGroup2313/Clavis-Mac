@@ -3727,6 +3727,15 @@
 "ht": "Pi bon mache lè w wè l "
 },
 {
+"en": "Check",
+"fr": "Vérifier",
+"where": [
+"travel.js"
+],
+"kind": "line",
+"ht": "Verifye"
+},
+{
 "en": "Check again",
 "fr": "Contrôler de nouveau",
 "where": [
@@ -3790,6 +3799,15 @@
 "ht": "Tcheke tout mande chak sous yon fwa, teste depo yo epi li rès la."
 },
 {
+"en": "Check, in Travel (the country the fare sites see): one request to Cloudflare, only when you press it. Clavis reads only the country in its answer and keeps nothing of it.",
+"fr": "Vérifier, dans Voyages (le pays que voient les sites de tarifs) : une requête à Cloudflare, seulement quand vous appuyez dessus. Clavis ne lit que le pays dans sa réponse et n’en garde rien.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Verifye, nan Vwayaj (peyi sit pri yo wè): yon sèl demann bay Cloudflare, sèlman lè ou peze l. Clavis li sèlman peyi a nan repons li epi li pa kenbe anyen ladan l."
+},
+{
 "en": "Checked at ",
 "fr": "Contrôlé à ",
 "where": [
@@ -3797,6 +3815,15 @@
 ],
 "kind": "line",
 "ht": "Tcheke a "
+},
+{
+"en": "checked at ",
+"fr": "vérifié à ",
+"where": [
+"travel.js"
+],
+"kind": "line",
+"ht": "verifye a "
 },
 {
 "en": "Checking",
@@ -3821,6 +3848,7 @@
 "fr": "Contrôle…",
 "where": [
 "studio.js",
+"travel.js",
 "status.js"
 ],
 "kind": "line",
@@ -4130,6 +4158,15 @@
 ],
 "kind": "line",
 "ht": "Clavis mande yon sous sèlman lè gen koneksyon, e sèlman lè w ap chèche; tès sa a mande chak sous yon fwa, ak yon mo pa l (astwolab), e li pa voye anyen sou ou."
+},
+{
+"en": "Clavis asks Cloudflare only when you press Check.",
+"fr": "Cloudflare n’est interrogé que si vous appuyez.",
+"where": [
+"travel.js"
+],
+"kind": "line",
+"ht": "Clavis mande Cloudflare sèlman lè w peze."
 },
 {
 "en": "Clavis belongs to {NAME} alone. Only the owner may use, copy, share, sell, change or remove any part of it.",
@@ -4902,6 +4939,15 @@
 ],
 "kind": "line",
 "ht": "Onglè ki fèmen"
+},
+{
+"en": "Cloudflare did not answer. Try again in a moment.",
+"fr": "Cloudflare n’a pas répondu. Réessayez dans un instant.",
+"where": [
+"travel.js"
+],
+"kind": "line",
+"ht": "Cloudflare pa reponn. Eseye ankò nan yon ti moman."
 },
 {
 "en": "Code",
@@ -8483,6 +8529,15 @@
 "ht": "Nan yon onglè, paj yon rezilta louvri bò kote Clavis nan fenèt sa a, epi Clavis ofri l yon fenèt pa l. Nan yon nouvo fenèt, chak paj louvri nan yon fenèt Clavis pa l. Kèlkeswa jan an, li kenbe ba Clavis la ak bouton akote yo. Nan navigatè w, li louvri nan Safari, Edge, Chrome oswa pa aparèy la."
 },
 {
+"en": "In a web browser, open Clavis in a private window instead.",
+"fr": "Dans un navigateur, ouvrez Clavis dans une fenêtre privée.",
+"where": [
+"travel.js"
+],
+"kind": "line",
+"ht": "Nan yon navigatè, louvri Clavis nan yon fenèt prive."
+},
+{
 "en": "In an hour",
 "fr": "Dans une heure",
 "where": [
@@ -8685,6 +8740,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "In Travel, fare sites, airlines and trains now open in private tabs, which keep no history and no cookies, so a site cannot recognise a search you repeat (on the iPhone and iPad a private view, and on a Fire tablet where its web view can keep one apart). The switch is under the fare sites, with the country the fare sites see: press Check and Clavis asks Cloudflare which country your connection appears to be in. With a VPN app, choose another country there, press Check again, then open the fare sites again to see the fares shown in that country. The privacy notice, now Version 2, names both, so Clavis asks you to agree to it again.",
+"fr": "Dans Voyages, les sites de tarifs, les compagnies et les trains s’ouvrent désormais dans des onglets privés, qui ne gardent ni historique ni cookies : un site ne peut donc pas reconnaître une recherche que vous refaites (sur l’iPhone et l’iPad, une vue privée, et sur une tablette Fire là où sa vue web peut en tenir une à part). L’interrupteur se trouve sous les sites de tarifs, avec le pays que voient les sites de tarifs : appuyez sur Vérifier et Clavis demande à Cloudflare dans quel pays votre connexion semble se trouver. Avec une application VPN, choisissez-y un autre pays, appuyez sur Vérifier à nouveau, puis rouvrez les sites de tarifs pour voir les tarifs affichés dans ce pays. La notice de confidentialité, désormais en Version 2, nomme l’un et l’autre ; Clavis vous demande donc de l’accepter à nouveau.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Nan Vwayaj, sit pri, konpayi ak tren louvri nan onglè prive kounye a, ki pa kenbe ni istorik ni cookie, kidonk yon sit pa ka rekonèt yon rechèch ou refè (sou iPhone ak iPad yon vi prive, epi sou yon tablèt Fire kote vi entènèt li ka kenbe youn apa). Bouton an anba sit pri yo, ak peyi sit pri yo wè a: peze Verifye epi Clavis mande Cloudflare nan ki peyi koneksyon ou sanble ye. Ak yon aplikasyon VPN, chwazi yon lòt peyi ladan l, peze Verifye ankò, epi louvri sit pri yo ankò pou wè pri yo montre nan peyi sa a. Avi sou vi prive a, ki nan Vèsyon 2 kounye a, nonmen tou de, kidonk Clavis mande w dakò ak li ankò."
 },
 {
 "en": "In use",
@@ -11141,6 +11205,15 @@
 "ht": "Pa mande: Clavis rete san entènèt"
 },
 {
+"en": "Not asked: Clavis stays offline.",
+"fr": "Pas demandé : Clavis reste hors ligne.",
+"where": [
+"travel.js"
+],
+"kind": "line",
+"ht": "Pa mande: Clavis rete san entènèt."
+},
+{
 "en": "Not asked: no connection",
 "fr": "Pas interrogé : pas de connexion",
 "where": [
@@ -11149,6 +11222,15 @@
 ],
 "kind": "line",
 "ht": "Pa mande: pa gen koneksyon"
+},
+{
+"en": "Not asked: you are offline.",
+"fr": "Pas demandé : vous êtes hors ligne.",
+"where": [
+"travel.js"
+],
+"kind": "line",
+"ht": "Pa mande: ou san entènèt."
 },
 {
 "en": "not available here",
@@ -11257,6 +11339,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Not known",
+"fr": "Inconnu",
+"where": [
+"travel.js"
+],
+"kind": "line",
+"ht": "Pa konnen"
 },
 {
 "en": "Not loaded: ",
@@ -11580,6 +11671,15 @@
 "kind": "panel"
 },
 {
+"en": "Nothing is kept, so no site can recognise a search you repeat.",
+"fr": "Rien n’est gardé : aucun site ne reconnaît vos recherches.",
+"where": [
+"travel.js"
+],
+"kind": "line",
+"ht": "Anyen pa kenbe: okenn sit pa ka rekonèt yon rechèch ou refè."
+},
+{
 "en": "Nothing is waiting.",
 "fr": "Rien n’attend.",
 "where": [
@@ -11863,6 +11963,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "Off: sites open in ordinary tabs, which keep their cookies.",
+"fr": "Désactivés : onglets ordinaires, qui gardent les cookies.",
+"where": [
+"travel.js"
+],
+"kind": "line",
+"ht": "Etenn: sit yo louvri nan onglè òdinè, ki kenbe cookie yo."
 },
 {
 "en": "Offline",
@@ -12973,6 +13082,15 @@
 "bare": true
 },
 {
+"en": "Pages open in your browser (Display): use its private window.",
+"fr": "Pages hors de Clavis (Affichage) : ouvrez une fenêtre privée.",
+"where": [
+"travel.js"
+],
+"kind": "line",
+"ht": "Paj yo louvri deyò Clavis (Afichaj): sèvi ak yon fenèt prive."
+},
+{
 "en": "Pages you open",
 "fr": "Pages que vous ouvrez",
 "where": [
@@ -13621,6 +13739,24 @@
 ],
 "kind": "line",
 "ht": "Onglè prive: anyen pa kenbe"
+},
+{
+"en": "Private tabs",
+"fr": "Onglets privés",
+"where": [
+"travel.js"
+],
+"kind": "line",
+"ht": "Onglè prive"
+},
+{
+"en": "Private tabs for Travel",
+"fr": "Onglets privés pour Voyages",
+"where": [
+"travel.js"
+],
+"kind": "line",
+"ht": "Onglè prive pou Vwayaj"
 },
 {
 "en": "Private window",
@@ -19172,6 +19308,15 @@
 "bare": true
 },
 {
+"en": "This computer cannot open one; sites open as usual.",
+"fr": "Pas sur cet ordinateur : les sites s’ouvrent normalement.",
+"where": [
+"travel.js"
+],
+"kind": "line",
+"ht": "Òdinatè sa a pa ka louvri youn; sit yo louvri kòm dabitid."
+},
+{
 "en": "This copy",
 "fr": "Cette copie",
 "where": [
@@ -19480,6 +19625,15 @@
 "ht": "Onglè sa a"
 },
 {
+"en": "This tablet cannot open one; sites open as usual.",
+"fr": "Pas sur cette tablette : les sites s’ouvrent normalement.",
+"where": [
+"travel.js"
+],
+"kind": "line",
+"ht": "Tablèt sa a pa ka louvri youn; sit yo louvri kòm dabitid."
+},
+{
 "en": "This task has no steps yet.",
 "fr": "Cette tâche n’a pas encore d’étapes.",
 "where": [
@@ -19620,6 +19774,15 @@
 ],
 "kind": "line",
 "ht": "Pou mande yon pèmisyon, ekri mèt la. Di ki moun ou ye, ki aplikasyon ou vle di, ak sa ou ta renmen fè avè l."
+},
+{
+"en": "To compare another country’s fares, change it in your VPN app, check again and reopen the fare sites.",
+"fr": "Pour comparer les tarifs d’un autre pays, changez-le dans votre application VPN, vérifiez à nouveau et rouvrez les sites de tarifs.",
+"where": [
+"travel.js"
+],
+"kind": "line",
+"ht": "Pou konpare pri yon lòt peyi, chanje l nan aplikasyon VPN ou, verifye ankò epi louvri sit pri yo ankò."
 },
 {
 "en": "To year",
@@ -19806,6 +19969,15 @@
 ],
 "kind": "line",
 "ht": "Vwayaj"
+},
+{
+"en": "Travel opens fare sites, airlines and trains in private tabs (a private view on a phone or tablet) unless you turn them off: they keep no history and no cookies, so a site cannot recognise a search you repeat. Where a device cannot keep one apart, Travel says so and the site opens as usual.",
+"fr": "Voyages ouvre les sites de tarifs, les compagnies et les trains dans des onglets privés (une vue privée sur un téléphone ou une tablette), sauf si vous les désactivez : ils ne gardent ni historique ni cookies, si bien qu’un site ne peut pas reconnaître une recherche que vous refaites. Là où un appareil ne peut pas en tenir un à part, Voyages le dit et le site s’ouvre comme d’habitude.",
+"where": [
+"terms.js"
+],
+"kind": "line",
+"ht": "Vwayaj louvri sit pri, konpayi ak tren nan onglè prive (yon vi prive sou yon telefòn oswa yon tablèt) sòf si ou etenn yo: yo pa kenbe ni istorik ni cookie, kidonk yon sit pa ka rekonèt yon rechèch ou refè. Kote yon aparèy pa ka kenbe youn apa, Vwayaj di sa epi sit la louvri kòm dabitid."
 },
 {
 "en": "Troubleshoot",
@@ -20332,13 +20504,13 @@
 "ht": "Sèvi ak fraz Custodia kenbe a"
 },
 {
-"en": "Version 1, 4 December 2026",
-"fr": "Version 1, 4 décembre 2026",
+"en": "Version 2, 23 December 2026",
+"fr": "Version 2, 23 décembre 2026",
 "where": [
 "terms.js"
 ],
 "kind": "line",
-"ht": "Vèsyon 1, 4 desanm 2026"
+"ht": "Vèsyon 2, 23 desanm 2026"
 },
 {
 "en": "Vesta comes to Clavis, one step at a time, for long research days: what you came for, today’s reminders, the steps of the task in hand as stepping stones you can press, the Clepsydra, the Inbox, routines to start and end the day, a calm mode and reading aids (read aloud, read a message plainly, start a reply). All of it stays on this device, with no AI. Open it from the Menu.",
@@ -20938,6 +21110,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Where the fare sites see you",
+"fr": "Où les sites de tarifs vous voient",
+"where": [
+"travel.js"
+],
+"kind": "line",
+"ht": "Kote sit pri yo wè w"
 },
 {
 "en": "Where you are",

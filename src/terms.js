@@ -11,11 +11,13 @@
    agreed. The answer (the version, the date, the build) is kept on this device only (clavis_terms, sealed with the rest when Clavis is
    signed in); About Clavis shows it, with the terms, the notice and the licence to read again. A new version of the terms asks again.
    Every fact in the privacy notice was checked against Clavis's code on 4 December 2026. tools/terms_txt.js writes the English as
-   TERMS.txt and PRIVACY.txt beside LICENCE.txt. */
+   TERMS.txt and PRIVACY.txt beside LICENCE.txt.
+   Version 2 (build 208, 23 December 2026): Travel's country check (one request to Cloudflare, only when she presses Check) is named in
+   section 4, and Travel's private tabs in section 5; a copy agreed to Version 1 is asked again, as a new version always is. */
 (function(){
 "use strict";
 var LV=window.LV,T=LV.T;
-var KEY="clavis_terms",TERMS_V=1;
+var KEY="clavis_terms",TERMS_V=2;
 /* the contact every copy carries: none yet, so the notice shows a dotted blank where it will stand (as Ingenium's does until she gives one) */
 var CONTACT0="";
 
@@ -23,7 +25,7 @@ var CONTACT0="";
    Each section is [title, blocks]; a block is a paragraph, or {ul:[items]}. {NAME} is her name (LV.AUTHOR), {CONTACT} the contact, {AGE}
    the age, each drawn in at the moment it is shown. */
 LV.termsText=function(){return {
-  version:T("Version 1, 4 December 2026","Version 1, 4 décembre 2026","Vèsyon 1, 4 desanm 2026"),
+  version:T("Version 2, 23 December 2026","Version 2, 23 décembre 2026","Vèsyon 2, 23 desanm 2026"),
   short:[
     ["🏠",T("What you do stays on your device","Ce que vous faites reste sur votre appareil","Sa ou fè rete sou aparèy ou"),
       T("Your searches, what you keep, your notes and your desk are kept where you use Clavis.","Vos recherches, ce que vous gardez, vos notes et votre bureau sont gardés là où vous utilisez Clavis.","Rechèch ou, sa ou kenbe, nòt ou ak biwo ou rete kote w ap sèvi ak Clavis la."),"privacy",1],
@@ -105,14 +107,20 @@ LV.termsText=function(){return {
         T("Scriba, on the Desk, the first time you dictate or add slides from a PDF: its speech engine and its PDF reader from jsDelivr, and its speech model from Hugging Face, fetched once and then kept on this device.",
           "Scriba, sur le Bureau, la première fois que vous dictez ou ajoutez les diapositives d’un PDF : son moteur vocal et son lecteur de PDF depuis jsDelivr, et son modèle vocal depuis Hugging Face, téléchargés une fois puis gardés sur cet appareil.",
           "Scriba, sou Biwo a, premye fwa ou dikte oswa ou ajoute diapositiv ki soti nan yon PDF: motè vwa li ak lektè PDF li soti nan jsDelivr, ak modèl vwa li soti nan Hugging Face, yo telechaje yon sèl fwa epi yo rete sou aparèy sa a."),
-        T("Check every source (in Status): one test question to each source, only when you press it.","Contrôler chaque source (dans Statut) : une question d’essai à chaque source, seulement quand vous appuyez dessus.","Tcheke chak sous (nan Estati): yon kesyon tès pou chak sous, sèlman lè ou peze l.")]},
+        T("Check every source (in Status): one test question to each source, only when you press it.","Contrôler chaque source (dans Statut) : une question d’essai à chaque source, seulement quand vous appuyez dessus.","Tcheke chak sous (nan Estati): yon kesyon tès pou chak sous, sèlman lè ou peze l."),
+        T("Check, in Travel (the country the fare sites see): one request to Cloudflare, only when you press it. Clavis reads only the country in its answer and keeps nothing of it.",
+          "Vérifier, dans Voyages (le pays que voient les sites de tarifs) : une requête à Cloudflare, seulement quand vous appuyez dessus. Clavis ne lit que le pays dans sa réponse et n’en garde rien.",
+          "Verifye, nan Vwayaj (peyi sit pri yo wè): yon sèl demann bay Cloudflare, sèlman lè ou peze l. Clavis li sèlman peyi a nan repons li epi li pa kenbe anyen ladan l.")]},
       T("Clavis's own requests carry no cookies, and tell a site where they come from, never the page. Each service handles what it receives under its own privacy policy. With Stay offline on (in Status), Clavis asks no source: it searches only what this device keeps.",
         "Les requêtes de Clavis ne portent aucun cookie, et disent à un site d’où elles viennent, jamais la page. Chaque service traite ce qu’il reçoit selon sa propre politique de confidentialité. Avec Rester hors ligne activé (dans Statut), Clavis n’interroge aucune source : il cherche seulement dans ce que garde cet appareil.",
         "Pwòp demann Clavis yo pa pote okenn cookie, epi yo di yon sit ki kote yo soti, janm paj la. Chak sèvis jere sa li resevwa dapre pwòp politik vi prive pa l. Lè Rete san entènèt limen (nan Estati), Clavis pa mande okenn sous: li chèche sèlman nan sa aparèy sa a kenbe.")]],
     [T("5. Trackers","5. Traqueurs","5. Swivè"),[
       T("Clavis takes the tracking and affiliate marks off links before a page is opened or kept. A private window keeps nothing: no history, no cookies, no cache.",
         "Clavis retire des liens les marques de pistage et d’affiliation avant qu’une page soit ouverte ou gardée. Une fenêtre privée ne garde rien : ni historique, ni cookies, ni cache.",
-        "Clavis retire mak swivi ak mak afilyasyon nan lyen yo anvan yo louvri oswa kenbe yon paj. Yon fenèt prive pa kenbe anyen: pa gen istorik, pa gen cookie, pa gen kach.")]],
+        "Clavis retire mak swivi ak mak afilyasyon nan lyen yo anvan yo louvri oswa kenbe yon paj. Yon fenèt prive pa kenbe anyen: pa gen istorik, pa gen cookie, pa gen kach."),
+      T("Travel opens fare sites, airlines and trains in private tabs (a private view on a phone or tablet) unless you turn them off: they keep no history and no cookies, so a site cannot recognise a search you repeat. Where a device cannot keep one apart, Travel says so and the site opens as usual.",
+        "Voyages ouvre les sites de tarifs, les compagnies et les trains dans des onglets privés (une vue privée sur un téléphone ou une tablette), sauf si vous les désactivez : ils ne gardent ni historique ni cookies, si bien qu’un site ne peut pas reconnaître une recherche que vous refaites. Là où un appareil ne peut pas en tenir un à part, Voyages le dit et le site s’ouvre comme d’habitude.",
+        "Vwayaj louvri sit pri, konpayi ak tren nan onglè prive (yon vi prive sou yon telefòn oswa yon tablèt) sòf si ou etenn yo: yo pa kenbe ni istorik ni cookie, kidonk yon sit pa ka rekonèt yon rechèch ou refè. Kote yon aparèy pa ka kenbe youn apa, Vwayaj di sa epi sit la louvri kòm dabitid.")]],
     [T("6. Your choices","6. Vos choix","6. Chwa ou"),[
       T("Its maker holds no data about you from Clavis, so it is all in your hands on your device: see it, export your library, save a sealed backup, forget a search or anything you kept. For data an outside service holds, ask that service.",
         "Son auteur ne détient aucune donnée sur vous venant de Clavis : tout est donc entre vos mains, sur votre appareil. Vous pouvez la voir, exporter votre bibliothèque, faire une sauvegarde scellée, oublier une recherche ou tout ce que vous avez gardé. Pour les données qu’un service extérieur détient, adressez-vous à ce service.",

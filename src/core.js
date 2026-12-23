@@ -132,19 +132,24 @@ function b64utf8(text){var bytes=new TextEncoder().encode(String(text)),bin="";f
    and tablet a view of its own with its toolbar. Display's "Pages you open" can send them to the device's browser instead. In a web
    browser a page opens in a new tab, as before: the browser is already there. */
 LV.browser=function(){try{if(window.pywebview&&window.pywebview.api&&window.pywebview.api.browse)return "desktop";if(window.CarpeNative&&window.CarpeNative.browse)return "mobile";}catch(e){}return "";};
-LV.browse=function(u){u=LV.safeUrl(u);if(!u)return false;try{
+LV.browse=function(u,o){u=LV.safeUrl(u);if(!u)return false;var priv=!!(o&&o.private)&&LV.privateOk();try{
     /* build 147: on the Mac and Windows a page opens in a tab of this window, with the offer of a window of its own (src/tabs.js) */
-    if(LV.tabs&&LV.tabs.able()){if(LV.S.pages==="window")LV.tabs.window(u);else LV.tabs.open(u,{offer:true});return true;}
+    if(LV.tabs&&LV.tabs.able()){if(LV.S.pages==="window"){if(priv)LV.tabs.privateWindow(u);else LV.tabs.window(u);}else LV.tabs.open(u,{offer:true,private:priv});return true;}
     if(window.pywebview&&window.pywebview.api&&window.pywebview.api.browse){window.pywebview.api.browse(u,LV.lang());return true;}
-    if(window.CarpeNative&&window.CarpeNative.browse)return window.CarpeNative.browse(u,LV.lang())!==false;}catch(e){}return false;};
-LV.openUrl=function(u){u=LV.safeUrl(u);if(!u)return;if(LV.S.pages!=="outside"&&LV.browse(u))return;
+    if(window.CarpeNative&&window.CarpeNative.browse){if(priv&&window.CarpeNative.browsePrivate(u,LV.lang())!==false)return true;return window.CarpeNative.browse(u,LV.lang())!==false;}}catch(e){}return false;};
+/* build 208: whether a page can be opened here so that nothing of it is kept: a private tab on the Mac and Windows (the Mac's store in
+   memory, Windows's InPrivate), the private view of the iPhone and iPad (a store in memory), and on a Fire tablet a profile of its own,
+   where the tablet's web view keeps profiles apart. Not when pages go to the device's own browser, which Clavis cannot tell to be private. */
+LV.privateOk=function(){try{if(LV.S.pages==="outside")return false;if(LV.tabs&&LV.tabs.able())return !!(LV.tabs.features()||{}).private;
+  var n=window.CarpeNative;if(n&&n.browse&&n.browsePrivate)return n.canPrivate?n.canPrivate()!==false:true;}catch(e){}return false;};
+LV.openUrl=function(u,o){u=LV.safeUrl(u);if(!u)return;if(LV.S.pages!=="outside"&&LV.browse(u,o))return;
   try{if(window.pywebview&&window.pywebview.api&&window.pywebview.api.open_url){window.pywebview.api.open_url(u);return;}
   if(window.CarpeNative&&window.CarpeNative.openUrl){window.CarpeNative.openUrl(u);return;}}catch(e){}window.open(u,"_blank","noopener");};
 /* every link to another site, wherever Clavis draws it (a result, a source, a map, a fare), goes the same way inside the apps; a link
    opened on purpose elsewhere (with a modifier key, or a middle press) is left to the device */
 document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a||!LV.browser())return;var href=a.getAttribute("href")||"";
-  if(!/^https?:\/\//i.test(href)||a.hasAttribute("download"))return;e.preventDefault();LV.openUrl(href);},true);
+  if(!/^https?:\/\//i.test(href)||a.hasAttribute("download"))return;e.preventDefault();LV.openUrl(href,a.getAttribute("data-private")==="1"?{private:true}:null);},true);
 /* the apps' own fallback for a page that leaves without a link (a script's window.open) follows the same choice */
 LV.tellPages=function(){try{if(window.CarpeNative&&window.CarpeNative.pages)window.CarpeNative.pages(LV.S.pages==="outside"?"outside":"clavis");}catch(e){}};
 /* build 130: a file made of bytes (a Word, Excel, PowerPoint or PDF file from Tabula, Abacus, Imago or Scriba) goes out the same way */
@@ -187,7 +192,9 @@ LV.hl=function(text,words,max){text=String(text||"");if(max)text=LV.trunc(text,m
 var SKEY="clavis_settings";
 LV.DEFAULTS={libLink:"",libLinkUrl:"",libLinkName:"",lang:(function(l){l=(l||"en").slice(0,2);return l==="fr"||l==="ht"?l:"en";})(navigator.language),dress:"auto",depth:"raised",text:"m",gap:"normal",font:"family",motion:"full",
   links:"underline",snippets:"full",thumbs:true,calmResults:false,perPage:10,ruler:false,
-  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",tabOffer:true,tabDock:"open",pageDark:"auto",ntHide:[],favBar:true,ntShow:{},seal:"instrument",gold:"polished",homeLook:"astro",homeClear:false,tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,dressHoldDark:null,ground:"tint",bar:"simple",bellDesk:false,defBrowserAsk:0,
+  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",tabOffer:true,tabDock:"open",pageDark:"auto",ntHide:[],favBar:true,ntShow:{},seal:"instrument",gold:"polished",homeLook:"astro",homeClear:false,tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",
+  /* build 208: Travel's fare sites, airlines and trains open in private tabs (src/travel.js) */
+  tvPrivate:true,dressHold:0,dressHoldDark:null,ground:"tint",bar:"simple",bellDesk:false,defBrowserAsk:0,
   wikiLang:"auto",safe:true,seSite:"stackoverflow",marginaliaKey:"",openalexKey:"",mailto:"",
   ipFrom:"auto",ipTo:"",ipRecent:[],suggestWeb:"off",offlineOnly:false,braveKey:"",searxUrl:"",adLinks:"down",
   /* build 177: the sky and the day (src/sky.js), and the Clepsydra's own settings (src/side.js), which were kept when chosen and dropped at

@@ -103,13 +103,14 @@ let pass = 0, fail = 0; function ok(c, m) { if (c) { pass++; console.log('  ok  
   ok(!(await sheet(p)), 'I agree closes the sheet');
   ok(await p.evaluate(() => [...document.body.children].every(e => !e.inert)), 'and Clavis wakes behind it');
   const rec = await p.evaluate(() => JSON.parse(localStorage.getItem('clavis_terms') || 'null'));
-  ok(!!rec && rec.v === 1 && !isNaN(Date.parse(rec.at)) && rec.build === await p.evaluate(() => String(LV.BUILD)), 'the answer is kept: the version, the moment, the build');
+  /* build 208: the version as src/terms.js gives it (Version 2 from build 208), as tests/mock.js reads it */
+  ok(!!rec && rec.v === mock.TERMS_V && !isNaN(Date.parse(rec.at)) && rec.build === await p.evaluate(() => String(LV.BUILD)), 'the answer is kept: the version (' + (rec && rec.v) + '), the moment, the build');
   await p.reload(); await p.waitForFunction(() => window.__cvReady === true, null, { timeout: 30000 }); await p.waitForTimeout(1400);
   ok(!(await sheet(p)), 'a new start asks no more');
 
   console.log('6. About Clavis: the answer, and the three to read again');
   await p.evaluate(() => LV.ui.about()); await p.waitForTimeout(300);
-  ok(await p.evaluate(() => { const a = document.querySelector('.sheet .cvt-about'); return !!a && /You agreed to these terms \(Version 1, 4 December 2026\) on /.test(a.textContent) && document.querySelectorAll('.sheet .cvt-row').length === 3; }),
+  ok(await p.evaluate(() => { const a = document.querySelector('.sheet .cvt-about'); return !!a && a.textContent.includes('You agreed to these terms (' + LV.termsText().version + ') on ') && document.querySelectorAll('.sheet .cvt-row').length === 3; }),
     'About shows when the terms were agreed, and three raised cards: the terms, the notice, the licence');
   const ab = await p.evaluate(() => { const s = document.querySelector('.sheet .cvt-about'); s.scrollIntoView(); const r = s.getBoundingClientRect(); return r.height; });
   await p.screenshot({ path: out + '/6_about.png' });

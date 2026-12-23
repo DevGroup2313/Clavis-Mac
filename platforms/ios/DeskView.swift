@@ -119,16 +119,18 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
           return true;
         } catch (e) { return false; }
       };
-      var browse = function (u, lang) {
+      var browse = function (u, lang, priv) {
         try {
-          window.webkit.messageHandlers.shellBrowse.postMessage({ url: String(u || ''), lang: String(lang || 'en') });
+          window.webkit.messageHandlers.shellBrowse.postMessage({ url: String(u || ''), lang: String(lang || 'en'), private: priv === true });
           return true;
         } catch (e) { return false; }
       };
+      var browsePrivate = function (u, lang) { return browse(u, lang, true); };
+      var canPrivate = function () { return true; };
       var pages = function (mode) {
         try { window.webkit.messageHandlers.shellBrowse.postMessage({ pages: String(mode || 'clavis') }); } catch (e) {}
       };
-      window.CarpeNative = { saveFile: send, browse: browse, pages: pages };
+      window.CarpeNative = { saveFile: send, browse: browse, browsePrivate: browsePrivate, canPrivate: canPrivate, pages: pages };
       window.InkwellNative = window.InkwellNative || { saveFile: send };
       window.pywebview = window.pywebview || {};
       window.pywebview.api = window.pywebview.api || {};
@@ -230,7 +232,7 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
             if let lang = body["lang"] as? String, ["en", "fr", "ht"].contains(lang) { pageLang = lang }
             if let text = body["url"] as? String, let url = URL(string: text),
                let scheme = url.scheme?.lowercased(), ["http", "https"].contains(scheme) {
-                openPage(url)
+                openPage(url, isPrivate: (body["private"] as? Bool) ?? false)
             }
         default:
             break
@@ -337,17 +339,29 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
         return nil
     }
 
-    /// build 139: a page opens in Clavis's own browser; one browser at a time takes each new page
-    private func openPage(_ url: URL) {
+    /// build 139: a page opens in Clavis's own browser; one browser at a time takes each new page.
+    /// Build 208: Travel's fare sites open in a private browser, its store in memory only; a page asked for the other way
+    /// (private, or not) takes a browser of its own, and the one open gives way.
+    private func openPage(_ url: URL, isPrivate: Bool = false) {
         guard pagesInside else {
             UIApplication.shared.open(url)
             return
         }
         if let open = topController() as? BrowserViewController {
-            open.load(url)
+            if open.isPrivate == isPrivate {
+                open.load(url)
+                return
+            }
+            open.dismiss(animated: false) { [weak self] in
+                self?.presentBrowser(url, isPrivate: isPrivate)
+            }
             return
         }
-        let browser = BrowserViewController(url: url, lang: pageLang)
+        presentBrowser(url, isPrivate: isPrivate)
+    }
+
+    private func presentBrowser(_ url: URL, isPrivate: Bool) {
+        let browser = BrowserViewController(url: url, lang: pageLang, isPrivate: isPrivate)
         browser.modalPresentationStyle = .fullScreen
         topController().present(browser, animated: true)
     }
@@ -413,11 +427,15 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
    A page from Clavis opens here, over the app: Clavis's own toolbar (Done, back, forward, reload, the
    page's title, Share, Safari), a fine Wisteria line that fills as the page loads, and the web view with
    the swipe back and forward. The page is given nothing of the app: its own web view, no bridge, no
-   files, no clipboard. Links stay here; mail and telephone go to their apps. */
+   files, no clipboard. Links stay here; mail and telephone go to their apps.
+   Build 208: a private browser for Travel's fare sites keeps its cookies, storage and cache in memory
+   only (WebKit's non-persistent store, new for each private browser) and drops them when it closes, so a
+   site cannot recognise a search she repeats; a small Private capsule stands before the title. */
 final class BrowserViewController: UIViewController, WKNavigationDelegate, WKUIDelegate {
 
     private let start: URL
     private let lang: String
+    let isPrivate: Bool
     private var webView: WKWebView!
     private let titleLabel = UILabel()
     private let progress = UIProgressView(progressViewStyle: .bar)
@@ -435,10 +453,15 @@ final class BrowserViewController: UIViewController, WKNavigationDelegate, WKUID
     private static let rule = UIColor { $0.userInterfaceStyle == .dark
         ? UIColor(red: 0x3a / 255.0, green: 0x2f / 255.0, blue: 0x42 / 255.0, alpha: 1)
         : UIColor(red: 0xe6 / 255.0, green: 0xdd / 255.0, blue: 0xe7 / 255.0, alpha: 1) }
+    /* build 208: the Private capsule, by day a pale wisteria, by night a deep aubergine */
+    private static let capsule = UIColor { $0.userInterfaceStyle == .dark
+        ? UIColor(red: 0x3a / 255.0, green: 0x2c / 255.0, blue: 0x45 / 255.0, alpha: 1)
+        : UIColor(red: 0xf0 / 255.0, green: 0xe4 / 255.0, blue: 0xf2 / 255.0, alpha: 1) }
 
-    init(url: URL, lang: String) {
+    init(url: URL, lang: String, isPrivate: Bool = false) {
         self.start = url
         self.lang = lang
+        self.isPrivate = isPrivate
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -451,6 +474,32 @@ final class BrowserViewController: UIViewController, WKNavigationDelegate, WKUID
     func load(_ url: URL) {
         if webView == nil { loadViewIfNeeded() }
         webView.load(URLRequest(url: url))
+    }
+
+    /* build 208: the Private capsule before the title */
+    private func privateMark() -> UIView {
+        let label = UILabel()
+        label.text = words("Private", "Privé", "Prive")
+        label.font = UIFont.systemFont(ofSize: 12, weight: .semibold)
+        label.textColor = BrowserViewController.ink
+        label.translatesAutoresizingMaskIntoConstraints = false
+        let box = UIView()
+        box.backgroundColor = BrowserViewController.capsule
+        box.layer.cornerRadius = 11
+        box.translatesAutoresizingMaskIntoConstraints = false
+        box.addSubview(label)
+        NSLayoutConstraint.activate([
+            label.leadingAnchor.constraint(equalTo: box.leadingAnchor, constant: 10),
+            label.trailingAnchor.constraint(equalTo: box.trailingAnchor, constant: -10),
+            label.centerYAnchor.constraint(equalTo: box.centerYAnchor),
+            box.heightAnchor.constraint(equalToConstant: 22)
+        ])
+        box.setContentCompressionResistancePriority(.required, for: .horizontal)
+        box.setContentHuggingPriority(.required, for: .horizontal)
+        box.isAccessibilityElement = true
+        box.accessibilityLabel = words("Private: nothing of this page is kept", "Privé : rien de cette page n’est gardé",
+                                       "Prive: anyen nan paj sa a pa kenbe")
+        return box
     }
 
     private func key(_ symbol: String, _ label: String, _ action: Selector) -> UIButton {
@@ -471,7 +520,7 @@ final class BrowserViewController: UIViewController, WKNavigationDelegate, WKUID
         view.backgroundColor = BrowserViewController.face
 
         let config = WKWebViewConfiguration()
-        config.websiteDataStore = .default()
+        config.websiteDataStore = isPrivate ? .nonPersistent() : .default()
         config.allowsInlineMediaPlayback = true
         webView = WKWebView(frame: .zero, configuration: config)
         webView.navigationDelegate = self
@@ -492,7 +541,9 @@ final class BrowserViewController: UIViewController, WKNavigationDelegate, WKUID
         titleLabel.lineBreakMode = .byTruncatingTail
         titleLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
 
-        let bar = UIStackView(arrangedSubviews: [done, backButton, forwardButton, reload, titleLabel, shareButton, safari])
+        var keys: [UIView] = [done, backButton, forwardButton, reload]
+        if isPrivate { keys.append(privateMark()) }
+        let bar = UIStackView(arrangedSubviews: keys + [titleLabel, shareButton, safari])
         bar.axis = .horizontal
         bar.alignment = .center
         bar.spacing = 2

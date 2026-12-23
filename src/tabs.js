@@ -434,7 +434,9 @@ X.lowered=function(){return lowered;};
 
 /* ---------- what the page asks ---------- */
 X.open=function(url,o){o=o||{};url=LV.safeUrl(url)||(o.file&&/^file:\/\/\//i.test(String(url||""))?String(url):"");if(!url||!ready)return Promise.resolve(null);
-  return call("tabs_open",url,o.active!==false).then(function(id){if(!id)return null;var t=upsert({id:id,url:url,loading:true});if(o.pinned)t.pinned=true;
+  /* build 208: a private tab when asked for (Travel's fare sites), where this app can keep nothing of one */
+  var priv=!!o.private&&!!FEAT.private;
+  return call("tabs_open",url,o.active!==false,priv).then(function(id){if(!id)return null;var t=upsert({id:id,url:url,loading:true,private:priv||undefined});if(o.pinned)t.pinned=true;
     if(o.replace&&byId(o.replace)){var old=byId(o.replace);list.splice(list.indexOf(t),1);list.splice(list.indexOf(old),1,t);t.pinned=old.pinned;}
     else if(o.after!=null&&byId(o.after)){list.splice(list.indexOf(t),1);list.splice(list.indexOf(byId(o.after))+1,0,t);}
     if(o.active!==false)active=id;render();if(o.offer&&LV.S.tabOffer!==false)showOffer(id,url);return id;});};
@@ -581,7 +583,8 @@ X.find=function(){if(!frame())return;if(findbar&&findbar.isConnected){findIn.foc
 var offerWait=0;
 function showOffer(id,url){hideOffer(true);
   offer=h("div#tab-offer",{role:"alertdialog","aria-label":W("offer"),"data-id":String(id)},[h("span.to-t",{text:W("offer")})]);
-  var go=UI.key(W("offerWin"),function(){hideOffer(true);X.close(id);X.window(url);},"small gold",{id:"tab-offer-win"});
+  /* build 208: a private tab goes to a private window */
+  var go=UI.key(W("offerWin"),function(){var p=!!(byId(id)||{}).private;hideOffer(true);X.close(id);if(p)X.privateWindow(url);else X.window(url);},"small gold",{id:"tab-offer-win"});
   var keep=UI.key(W("offerKeep"),function(){hideOffer(true);},"small",{id:"tab-offer-keep"});
   var never=h("button.to-never",{type:"button",id:"tab-offer-never",text:W("offerNever")});never.addEventListener("click",function(){LV.S.tabOffer=false;LV.save();hideOffer(true);});
   offer.appendChild(go);offer.appendChild(keep);offer.appendChild(never);

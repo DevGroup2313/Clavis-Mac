@@ -1,6 +1,6 @@
 CLAVIS
 PRIVACY NOTICE
-Version 1, 4 December 2026. Made by Yannie D. Forest.
+Version 2, 23 December 2026. Made by Yannie D. Forest.
 
 ============================================================================
 
@@ -60,6 +60,9 @@ Only when you ask, and only for that request:
     from Hugging Face, fetched once and then kept on this device.
 - Check every source (in Status): one test question to each source, only
     when you press it.
+- Check, in Travel (the country the fare sites see): one request to
+    Cloudflare, only when you press it. Clavis reads only the country in its
+    answer and keeps nothing of it.
 
 Clavis's own requests carry no cookies, and tell a site where they come
 from, never the page. Each service handles what it receives under its own
@@ -71,6 +74,11 @@ searches only what this device keeps.
 Clavis takes the tracking and affiliate marks off links before a page is
 opened or kept. A private window keeps nothing: no history, no cookies, no
 cache.
+
+Travel opens fare sites, airlines and trains in private tabs (a private view
+on a phone or tablet) unless you turn them off: they keep no history and no
+cookies, so a site cannot recognise a search you repeat. Where a device
+cannot keep one apart, Travel says so and the site opens as usual.
 
 6. YOUR CHOICES
 
