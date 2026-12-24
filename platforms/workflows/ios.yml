@@ -40,7 +40,10 @@ env:
 
 jobs:
   ipa:
-    runs-on: macos-latest
+    # macos-15, not macos-latest: on 24 December 2026 GitHub gave this job no macOS 26 computer twice ("The job was not
+    # acquired by Runner of type hosted even after multiple attempts"); its macOS 15 computers are given at once. The next
+    # step picks the newest finished Xcode 26 on the computer (the four builds before this one used Xcode 26.6).
+    runs-on: macos-15
     timeout-minutes: 75
     defaults:
       run:
@@ -48,6 +51,12 @@ jobs:
     steps:
       - name: Get the project
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1, runs on Node.js 24
+
+      - name: Use the newest finished Xcode 26 on this computer
+        run: |
+          X=$(python3 -c "import glob, re; c = [p for p in glob.glob('/Applications/Xcode_26*.app') if not re.search('beta|rc|release', p, re.I)]; print(max(c, key=lambda p: [int(n) for n in re.findall(r'[0-9]+', p.split('Xcode_')[1])]) if c else '')")
+          if [ -n "$X" ]; then sudo xcode-select -s "$X/Contents/Developer"; echo "Using $X"; else echo "::warning::No Xcode 26 on this computer; its own Xcode is used."; fi
+          xcodebuild -version
 
       - name: Stamp the version from BUILD_INFO.txt
         run: |
