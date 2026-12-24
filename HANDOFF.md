@@ -2491,6 +2491,20 @@ THE FAMILY'S CONVENTIONS (keep them)
   202: the bar 5 px over at 1440 px, and the language list on its first press).
   KREYÒL I AM NOT FULLY CERTAIN OF: "Oniks leve" (Lifted onyx), "rebò" (the lip), "limyè saten" (a satin light), "lèt koulè lò pal" (pale
   gold letters), "li poze" (it settles), and the rest of the What's new line.
+- Build 209 (24 December): the Quiet Screen's view held still.
+  HER WORDS (24 December), asked whether the slow sway of the Quiet Screen's whole view could go, so that it stays still as in the
+  preview clips: "Remove the sway".
+  NOW. shared/quiet_screen.html is Ingenium's thoughts/quiet_screen.html of 24 December (Ingenium 8.79 and Phaistos 3.72 carry the
+  same file): draw() no longer sways the view. It turned about half a degree from side to side over 53 seconds, tilted about a fifth
+  of a degree up and down over 37 seconds, and moved the eye a little over 61 and 29 seconds. The view is now set only by where it is
+  turned and zoomed, so the land, the walls and the houses stand still; the water, the sky, the trees, the lights and the lantern move
+  as before. The new trees and night clouds of her 24 December preview are not in it: they wait for her word. What's new 209 in
+  English, French and Kreyol; app.json pass 209; the four projects written by tools/make_apps.py.
+  TESTS. tests/t_still209.js (new) 16/16: no sway left in the code; on Babylon by Day and by Night, three pictures nine seconds apart,
+  the band of the land in the same place in each (the best match at no shift), the screen still alive, no page error. On build 208
+  the same test fails by Day (the land moved by up to 8 points across and 6 up or down within 18 seconds); by Night that run happened
+  not to show a shift, so the Day check is the one that tells. t_quiet206 111/111; t_visit207 22/22; t_smoke 188/188.
+  KREYÒL I AM NOT FULLY CERTAIN OF: the What's new line 209 ("rete fiks", "balanse tou dousman", "yon ti kras anwo anba", "peyizaj la").
 - Build 208 (23 December): Travel's private tabs, and the country the fare sites see.
   HER WORDS (23 December), asked how Travel's tunnel should work: "Separate VPN app". A VPN app covers the whole device, Clavis with
   it, so Clavis builds no tunnel of its own.
