@@ -2491,6 +2491,24 @@ THE FAMILY'S CONVENTIONS (keep them)
   202: the bar 5 px over at 1440 px, and the language list on its first press).
   KREYÒL I AM NOT FULLY CERTAIN OF: "Oniks leve" (Lifted onyx), "rebò" (the lip), "limyè saten" (a satin light), "lèt koulè lò pal" (pale
   gold letters), "li poze" (it settles), and the rest of the What's new line.
+- Build 210 (25 December): on the Mac, the astrolabe as the icon at its full size, with no grey square.
+  THE OWNER'S WORDS (25 December): "The Forge and Clavis's apps logos are still shrunken and have the white greyish sqaure around them on my
+  mac's desktop and dock, please remove it".
+  WHY. Since build 112 the Mac app gives its own bundle the round astrolabe as a custom icon at its first start on macOS 26, but it
+  took the file "Icon\r" at the top of the bundle as proof that this was done. GitHub's Mac build opens the app to test it, and
+  GitHub's Mac is macOS 26 now (macos-latest), so the test openings gave the build's own copy its icon; the download kept the file
+  "Icon\r" but not the Finder flag that makes it the icon (ditto --sequesterRsrc). On the owner's Mac the app found the file and never gave
+  itself its logo, so macOS showed the shrunk icon in its grey square. The Forge had the same fault (mended in its build 668; its 668
+  Mac build log shows the test opening giving the seal on macOS 26.7 and the new step taking the file away).
+  NOW. platforms/desktop/app.py: _has_custom_icon(path) reads the bundle's Finder information (the custom-icon flag, 0x0400) and the
+  resource fork of "Icon\r" with getxattr through ctypes; give_bundle_its_logo gives the logo whenever that is false, and tells
+  Finder and the Dock (noteFileSystemChanged_). platforms/workflows/mac.yml: before packing, the file and the Finder flag the test
+  openings left are taken away and the app's seal is checked whole (sealed again if not); the zip is checked to carry no icon file.
+  What's new 210 in English, French and Kreyol; app.json pass 210; the four projects written by tools/make_apps.py.
+  TESTS. t_smoke 188/188; What's new opens with 210 in English, French and Kreyol, by Day and by Night, no page error (18/18, a
+  check of this session's, not kept); u_address186 84/84; u_keeper187 26/26; both desktop programs compile. The icon itself can only
+  be seen on a Mac: GitHub's Mac build runs the new step.
+  KREYÒL I AM NOT FULLY CERTAIN OF: the What's new line 210 ("anbale aplikasyon an", "yon fichye ikòn ki pa t fini").
 - Build 209 (24 December): the Quiet Screen's view held still.
   HER WORDS (24 December), asked whether the slow sway of the Quiet Screen's whole view could go, so that it stays still as in the
   preview clips: "Remove the sway".

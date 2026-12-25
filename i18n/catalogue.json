@@ -12070,6 +12070,15 @@
 "ht": "Sou yon iPhone oswa yon iPad, Apple kite yon aplikasyon vin navigatè a sèlman lè Apple li menm pèmèt sa, e yon kopi ou siyen tèt ou pa kapab: lyen yo toujou louvri nan Safari, e paj ou jwenn nan Clavis louvri nan navigatè Clavis la."
 },
 {
+"en": "On the Mac, Clavis’s icon is now the round astrolabe at its full size, with no grey square round it, on the Desktop and in the Dock, open or closed. The test opening on GitHub’s Mac had left an unfinished icon file in the download, which made Clavis believe its astrolabe was already in place; that file is now taken away before the app is packed, and Clavis gives itself its astrolabe whenever it is not really there.",
+"fr": "Sur le Mac, l’icône de Clavis est désormais l’astrolabe rond en pleine taille, sans carré gris autour, sur le bureau et dans le Dock, ouvert ou fermé. L’essai fait sur le Mac de GitHub laissait dans le téléchargement un fichier d’icône inachevé, qui faisait croire à Clavis que son astrolabe était déjà en place ; ce fichier est désormais retiré avant que l’app soit empaquetée, et Clavis se donne son astrolabe chaque fois qu’il n’y est pas vraiment.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Sou Mac la, ikòn Clavis se kounye a astwolab won an nan tout gwosè li, san okenn kare gri bò kote l, sou biwo a ak nan Dock la, kit li louvri kit li fèmen. Tès yo fè sou Mac GitHub la te kite yon fichye ikòn ki pa t fini nan telechajman an, sa ki te fè Clavis kwè astwolab li te deja an plas; kounye a yo retire fichye sa a anvan yo anbale aplikasyon an, epi Clavis bay tèt li astwolab li chak fwa li pa vrèman la."
+},
+{
 "en": "On the page",
 "fr": "Sur la page",
 "where": [

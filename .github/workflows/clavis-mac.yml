@@ -297,11 +297,29 @@ jobs:
           path: ${{ runner.temp }}/shots
           if-no-files-found: warn
 
+      - name: Take away the icon the test openings left
+        # Build 210. The owner's words (25 December 2026): "The Forge and Clavis's apps logos are still shrunken and have the
+        # white greyish sqaure around them on my mac's desktop and dock, please remove it". GitHub's Mac is macOS 26, so the test
+        # openings above gave this copy of the app its round logo as a custom icon: the file "Icon\r" at the top of the bundle and
+        # a Finder flag on it. The zip kept the file but not the flag, and the app, finding the file on the owner's Mac, never
+        # gave itself its logo there. Both are taken away, and the seal the build gave the app is checked whole; the app gives
+        # itself its logo at its first start on the owner's Mac, and whenever the logo is not really in place.
+        run: |
+          cd "$PROJ/dist"
+          A="Clavis.app"
+          if [ -e "$A/Icon"$'\r' ]; then rm -f "$A/Icon"$'\r'; echo "The icon file the test openings left was taken away."; else echo "No icon file was left."; fi
+          xattr -d com.apple.FinderInfo "$A" 2>/dev/null && echo "The Finder flag was taken away." || true
+          if codesign --verify --deep --strict "$A"; then echo "The app's seal is whole."; else
+            codesign --force --sign - --timestamp=none "$A" && codesign --verify --deep --strict "$A" && echo "The app was sealed again, and its seal is whole."; fi
+
       - name: Pack the app
         run: |
           cd "$PROJ/dist"
           ditto -c -k --sequesterRsrc --keepParent "Clavis.app" "$GITHUB_WORKSPACE/Clavis-Mac.zip"
           ls -la "$GITHUB_WORKSPACE/Clavis-Mac.zip"
+          # build 210: the download carries no icon file of a test opening
+          if unzip -l "$GITHUB_WORKSPACE/Clavis-Mac.zip" | grep -q "Clavis.app/Icon"; then echo "THE ZIP CARRIES AN ICON FILE"; exit 1; fi
+          echo "The zip carries no icon file of a test opening."
 
       - name: Keep the app with this run
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24

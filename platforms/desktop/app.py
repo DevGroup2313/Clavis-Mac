@@ -5853,7 +5853,33 @@ def keeper_test(window, folder, mine):
 # macOS 26 sets an app's shipped icon in a grey rounded square and shrinks it unless it is Apple's rounded square; a custom
 # icon it leaves as it is. So on macOS 26 and later the app gives its own copy the round astrolabe as its custom icon, once
 # for each copy (a new build arrives without one), after macOS has let it open; the shortcuts to it on the Desktop too.
+# Build 210: "once" is judged by the logo really being in place (_has_custom_icon), never by a file a test opening left.
 # ---------------------------------------------------------------------------------------------------------------
+def _has_custom_icon(path):
+    """build 210: True only when Finder really shows a custom icon for the folder at path (the app): its Finder information
+    carries the custom-icon flag (kHasCustomIcon, 0x0400) and its file "Icon\\r" holds the picture in its resource fork, both read
+    with getxattr through ctypes, as Python's os has no getxattr on a Mac. Before 210 the file "Icon\\r" alone was taken for the
+    icon; GitHub's Mac build, which opens the app on macOS 26 to test it, left that file in the download without the flag, so
+    the app never gave itself its logo and macOS showed the shrunk icon in its grey square (the Forge's fault too, found and
+    mended in its build 668). The owner's words (25 December 2026): "The Forge and Clavis's apps logos are still shrunken and
+    have the white greyish sqaure around them on my mac's desktop and dock, please remove it"."""
+    try:
+        import ctypes, ctypes.util
+        libc = ctypes.CDLL(ctypes.util.find_library("c"), use_errno=True)
+        libc.getxattr.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_uint32, ctypes.c_int]
+        libc.getxattr.restype = ctypes.c_ssize_t
+        buf = ctypes.create_string_buffer(32)
+        n = libc.getxattr(os.fsencode(path), b"com.apple.FinderInfo", buf, 32, 0, 0)
+        if n < 10 or not (((buf.raw[8] << 8) | buf.raw[9]) & 0x0400):
+            return False
+        icon = os.path.join(path, "Icon\r")
+        if not os.path.isfile(icon):
+            return False
+        return libc.getxattr(os.fsencode(icon), b"com.apple.ResourceFork", None, 0, 0, 0) > 0
+    except Exception:
+        return False
+
+
 def give_bundle_its_logo(picture="@@FILE@@.png"):
     if sys.platform != "darwin":
         return
@@ -5872,9 +5898,15 @@ def give_bundle_its_logo(picture="@@FILE@@.png"):
         img = NSImage.alloc().initWithContentsOfFile_(pic)
         if img is None:
             return
-        if os.access(bundle, os.W_OK) and not os.path.exists(os.path.join(bundle, "Icon\r")):
-            ok = NSWorkspace.sharedWorkspace().setIcon_forFile_options_(img, bundle, 0)
+        if os.access(bundle, os.W_OK) and not _has_custom_icon(bundle):   # build 210: the logo really in place, not a file left by a test
+            ws = NSWorkspace.sharedWorkspace()
+            ok = ws.setIcon_forFile_options_(img, bundle, 0)
             log_problem("mac: the logo was %s as this copy's own icon (%s)" % ("given" if ok else "refused", bundle))
+            if ok:
+                try:
+                    ws.noteFileSystemChanged_(bundle)   # Finder and the Dock draw the logo at once
+                except Exception:
+                    pass
         _logo_on_shortcuts(bundle, img)
     except Exception:
         log_problem("mac: custom icon", sys.exc_info())
