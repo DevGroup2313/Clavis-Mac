@@ -2491,6 +2491,22 @@ THE FAMILY'S CONVENTIONS (keep them)
   202: the bar 5 px over at 1440 px, and the language list on its first press).
   KREYÒL I AM NOT FULLY CERTAIN OF: "Oniks leve" (Lifted onyx), "rebò" (the lip), "limyè saten" (a satin light), "lèt koulè lò pal" (pale
   gold letters), "li poze" (it settles), and the rest of the What's new line.
+- Build 211 (25 December): on the Quiet Screen, Babylon's trees and gardens no longer sway, and the walls and houses beside them
+  stand still with them.
+  THE OWNER'S WORDS (25 December): "the trees and buildings are still waving in Ingenium's Babylon".
+  WHY. Since the Quiet Screen's 4.4 the land's picture was bent wherever its sway picture marked a plant, with a shimmer on the
+  leaves. A flat picture cannot move a tree without dragging what stands next to it, so the walls and houses by the trees waved
+  too. Build 209 had stilled the whole view, not this.
+  NOW. shared/quiet_screen.html is Ingenium's thoughts/quiet_screen.html for 8.89: the land is read where it stands (no sway term,
+  no leaf shimmer), and the sway picture is no longer fetched. The water, the sky with its clouds and birds, the lights and the
+  lantern move as before. What's new 211 in English, French and Kreyol; app.json pass 211; the four projects written by
+  tools/make_apps.py (run as /home/user/clavis-mac/tools/make_apps.py, so platforms/generated.json keeps its paths).
+  MEASURED (a map of the largest change over seven pictures half a second apart, once the scene keeps one size: a slow software
+  renderer lowers it at first, which moves every edge): the Hanging Gardens by Day 53% of points moving in 210, about 4% in 211
+  (the cloud shadows); by Night 7.6% and 0.7% (the lamps).
+  TESTS: tests/t_trees211.js 30/30 (new; build 210 fails 13 of its checks); t_still209 16/16; t_visit207 22/22; t_quiet206 111/111;
+  t_smoke 188/188.
+  KREYÒL I AM NOT FULLY CERTAIN OF: "ondile" (to wave, of the buildings) and "defòme" (bent, of the picture).
 - Build 210 (25 December): on the Mac, the astrolabe as the icon at its full size, with no grey square.
   THE OWNER'S WORDS (25 December): "The Forge and Clavis's apps logos are still shrunken and have the white greyish sqaure around them on my
   mac's desktop and dock, please remove it".

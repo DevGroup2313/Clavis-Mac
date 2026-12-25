@@ -1578,24 +1578,15 @@ CLF,
 "  vec2 t=vec2((az-uLd.x)/(uLd.y-uLd.x),(uLd.z-el)/(uLd.z-uLd.w));",
 "  vec4 K=vec4(0.0);if(uCx.y>0.5&&rd.y>0.004){K=clouds(rd,clW(sv*2.0-1.0));vec2 kq=sv-0.5;",
 "    K.rgb*=mix(0.66,1.0,max(uA.z,0.76*uLs.z))*(1.0-mix(0.20,0.28,uA.z)*pow(dot(kq,kq)*2.0,1.3));}",
-/* 4.4 (her words, 13 December 2026: "the same goes for the trees. I want to see actual movement and wind and breezes"): a
-   land rendered with its sway picture (how much each point bends in the wind: how far up its plant it is, less the farther
-   it is) has its trees and palms move: each leans with the wind as gusts sweep across the land, and sways back and forth,
-   each tree as one (its whole crown in the same time, neighbours in their own), its leaves fluttering faster within it, the
-   crowns' tops dipping a little as they bend; where a gust passes, the leaves catch the light (a shimmer that travels with
-   the gusts over the forest, near and far). uSw: how far the nearest tops move, in the land picture's points (more at
-   Breezy, most at Windy; none in Still mode), where the gusts are, the sway's place in its swing (about one swing in three
-   seconds; the leaves four times in that), whether the land has a sway picture */
-"  float swl=0.0;if(uSw.w>0.0){float sw=texture2D(tW,t).r;if(sw>0.004){",
-"    float gu=0.35+0.65*smoothstep(0.20,0.80,texture2D(tN,vec2(az*0.8-uSw.y,0.5+el*2.0)).g),ph=6.2832*texture2D(tN,t*vec2(6.0,2.0)).g;",
-"    float pf=6.2832*texture2D(tN,t*vec2(31.0,9.0)+0.41).g,fl=sin(uSw.z*25.1327+pf);",
-"    float os=sin(uSw.z*6.2832+ph)+0.25*sin(uSw.z*18.8496+ph*2.3),dx=uSw.x*sw*gu*(0.45+0.55*os+0.22*fl);",
-"    swl=0.075*min(1.0,4.0*sw)*gu*gu*fl*clamp(uSw.x/6.0,0.0,1.6);",
-"    t-=vec2(dx/uLs.x,0.18*abs(dx)/uLs.y);}}",
+/* 8.89 (the owner's words, 25 December 2026: "the trees and buildings are still waving in Ingenium's Babylon"): the land's
+   picture is no longer bent. Since 4.4 its trees were moved by shifting the picture's points wherever its sway picture marked a
+   plant, with a shimmer on the leaves; a flat picture cannot move a tree without dragging what stands beside it, so the walls
+   and houses by the trees waved too. The land now stands still, and its sway picture is no longer fetched; the water, the
+   sky, its clouds and birds, the lights and the lantern move as before. */
 "  float wB=smoothstep(0.0,0.025,t.x)*smoothstep(1.0,0.975,t.x)*step(0.0,t.y)*step(t.y,1.0)*uF.x;",
 "  vec2 mk=texture2D(tM,t).rg;float A=mk.r*wB;",
 "  if(A<0.002){gl_FragColor=K;return;}",
-"  vec3 ld=grade(dlift(texture2D(tL,t).rgb,uLs.w))*(1.0+swl);",
+"  vec3 ld=grade(dlift(texture2D(tL,t).rgb,uLs.w));",
 "  float fcv=0.0;if(uFc.x>0.0)ld=falls(ld,az,el,uF.y,fcv);",
 "  if(uLs.z>0.5)ld*=1.0-smoothstep(0.55,0.76,texture2D(tN,vec2(az*0.9+uFc.z,el*6.0+0.23)).g)*vec3(0.26,0.25,0.22)*(1.0-uWx.x);",
 "  vec3 col=mix(ld,mix(cLo,cHz,0.42)*0.95*mk.r,mk.g*(1.0-0.45*uLs.z))*wB;",
@@ -2199,7 +2190,7 @@ function Scene(root,stage,H){
     if(!M||!M.az||!M.el||!M.glow||!M.skyline||!M.size){landDrop();return null;}
     if(LD&&LD.src===L.land)return LD.failed?null:LD;
     landDrop();
-    var parts=["land","lights","mask","glow"].concat(L.day?["day"]:[]).concat(L.sway?["sway"]:[]),dm=L.dayMeta;if(typeof dm==="string")try{dm=JSON.parse(dm);}catch(e){dm=null;}
+    var parts=["land","lights","mask","glow"].concat(L.day?["day"]:[]),dm=L.dayMeta;if(typeof dm==="string")try{dm=JSON.parse(dm);}catch(e){dm=null;}
     var ld={src:L.land,meta:M,img:{},n:0,ready:false,failed:false,at:0,sun:dm&&dm.sun?dm.sun[0]*DEG:2.2};LD=ld;
     parts.forEach(function(k){var im=new Image();
       im.onload=function(){if(ld.failed||ld!==LD)return;ld.img[k]=im;if(++ld.n===parts.length){ld.ready=true;ld.at=now();landIn();}};
