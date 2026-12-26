@@ -2491,6 +2491,26 @@ THE FAMILY'S CONVENTIONS (keep them)
   202: the bar 5 px over at 1440 px, and the language list on its first press).
   KREYÒL I AM NOT FULLY CERTAIN OF: "Oniks leve" (Lifted onyx), "rebò" (the lip), "limyè saten" (a satin light), "lèt koulè lò pal" (pale
   gold letters), "li poze" (it settles), and the rest of the What's new line.
+- Build 212 (26 December): the Quiet Screen 5.0: the falls of the elven valley and of Velaris are real, filmed water; four quiet
+  scenes join the cities; Velaris's starlit sky and moon; a truer mirror in the water.
+  THE OWNER'S WORDS (26 December): "The waterfalls are all still weirdly placed and also look really fake." Of the previews (the
+  falls, the four scenes, Carpe Diem's side bar, Phaistos's page heads): "Release all four"; the heads are held back at the owner's
+  later word, and are not Clavis's.
+  NOW. shared/quiet_screen.html is Ingenium's thoughts/quiet_screen.html for 8.92 (made from 8.90's by the six parts in
+  Carpe-Diem-Gift's source/quiet_screen_v5/page, and one more that reads again a land kept beside the page, which Clavis does not
+  do). shared/quiet_v3/places.py and words_more.py are Ingenium's: the four scenes (moonlake, mistlake, dusklake, lanternlake) stand on
+  one land, lake, carried once; a land with filmed falls carries cut (every frame of its water in one grey picture), still and dstill.
+  lands/: the elven valley and Velaris made anew, by Night and by Day, with their falls; and the lake. The film of the falls carried
+  since 4.4 is gone; notices 10 b name the three films (two by G. Edward Johnson, CC BY 4.0; one of the U.S. National Park Service),
+  the scans, the ground of Velaris's mountains and the moon. What's new 212 in English, French and Kreyol; app.json pass 212; the four
+  projects written by tools/make_apps.py.
+  A FAULT FOUND BEFORE RELEASE: the first making of the screen cut the flowers' block too (it stood between the old film's two
+  comments); t_quiet206 found it (the nine flowers and three boats not carried); the part was mended and the flowers are carried
+  exactly as in 211.
+  TESTS: tests/t_quiet212.js 56/56 (new: fourteen places, the scenes' names and the list's words in the three languages, the falls,
+  the Day pictures and the lake carried, the old film gone; the six places by Day and by Night, drawn, no page error); t_quiet206
+  110/111 (its one check that fails counts ten places: there are fourteen now, by design); t_smoke 188/188.
+  KREYÒL I AM NOT FULLY CERTAIN OF: "rakbwa" (a wood), "tras dous ki kanpe drèt" (soft upright streaks), "kraze an ti kare".
 - Build 211 (25 December): on the Quiet Screen, Babylon's trees and gardens no longer sway, and the walls and houses beside them
   stand still with them.
   THE OWNER'S WORDS (25 December): "the trees and buildings are still waving in Ingenium's Babylon".
