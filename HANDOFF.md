@@ -2491,6 +2491,30 @@ THE FAMILY'S CONVENTIONS (keep them)
   202: the bar 5 px over at 1440 px, and the language list on its first press).
   KREYÒL I AM NOT FULLY CERTAIN OF: "Oniks leve" (Lifted onyx), "rebò" (the lip), "limyè saten" (a satin light), "lèt koulè lò pal" (pale
   gold letters), "li poze" (it settles), and the rest of the What's new line.
+- Build 213 (27 December): The page, a new room in the Author Studio, working as the Offline Project's studio does.
+  THE OWNER'S WORDS (27 December): "I want to be able to edit and update all of my apps in the same way as its done on the Offline
+  Project's Author Studio", and "I want each app to have their own independant Author Studio that just works and behaves in the same
+  manner". Of the previews: "Build it into Clavis".
+  NOW. src/studio.js: the room The page, after The Editor. Its page mode lifts any part of the room in view (headings, paragraphs,
+  lines, sections, keys, cards, tiles; never a field or a note of hers); a press chooses it, and a raised bar (#cv-ptools) rewrites
+  (its words only: Enter keeps them, Escape gives them back), copies, cuts, pastes, deletes, moves it up or down, adds after it (after
+  the nearest part in the room's own order: a grid or a row of keys would put a new block in a cell of its own) or changes its look
+  (#cv-plook: its size against its own size, its weight, its alignment, and a colour of its own, gold, slate or soft ink, each with a
+  Day and a Night value). A part is known by its place in the room (tag, id and index from the view) and the words it held; a change
+  whose place no longer holds those words waits. Kept in clavis_author (page); written in the change log (k "page": its Undo gives the
+  list back); laid once on each newly drawn view (a MutationObserver on #main; an addition carries its id and is never laid twice).
+  The room lists the room's parts (flat at rest, lifting under the pointer) with up, down and Set aside; the room's changes with Take
+  back; and Versions (clavis_author_versions: the words, the look, the Menu and the page, under a name; coming back is a snapshot in
+  the change log, with its Undo). Export, Import and Reset carry the page too. src/clavis.css: its Day and Night looks. What's new 213
+  in English, French and Kreyol; app.json pass 213; the page and the versions in the four projects as in 212.
+  FAULTS FOUND IN THE PREVIEW AND MENDED BEFORE RELEASE: a redraw after an Undo laid the changes twice; Larger set a size against the
+  text around a heading, which made it smaller; the bar ran over the docked studio; Night's Gold was the tint's lilac (now colours of
+  its own).
+  TESTS: tests/t_page213.js (new): lift and choose, rewrite, move, delete, add, look, copy and paste, kept over a reload, Take back and
+  the change log's Undo, nothing laid twice, the bar clear of the studio, by Day and by Night, no page error: all pass. t_smoke: 166
+  passed and 6 failed, the same six on build 212's page in the same run (clicks that time out, probably behind the terms a fresh
+  profile shows); not this build's.
+  KREYOL I AM NOT FULLY CERTAIN OF: "Paj la" (The page), "adwaz" (slate), "lank dous" (soft ink), "epesè" (weight).
 - Build 212 (26 December): the Quiet Screen 5.0: the falls of the elven valley and of Velaris are real, filmed water; four quiet
   scenes join the cities; Velaris's starlit sky and moon; a truer mirror in the water.
   THE OWNER'S WORDS (26 December): "The waterfalls are all still weirdly placed and also look really fake." Of the previews (the

@@ -5489,3 +5489,55 @@ html[data-depth="flat"][data-dress="night"][data-tint-night] .seg .key[aria-pres
 html[data-depth="flat"][data-dress="night"][data-tint-night] .seg .key[aria-selected="true"]:active,
 html[data-depth="flat"][data-dress="night"][data-tint-night] .rooms .key[aria-selected="true"]:active,
 html[data-depth="flat"][data-dress="night"][data-tint-night] .tab[aria-selected="true"]:active{box-shadow:none;transform:none}
+
+/* build 213 (approved on her previews, 27 December 2026): THE PAGE, in the Author Studio. A part of the room lifts under the pointer and is flat at rest; the chosen part wears
+   a ring (Clavis's slate by Day, its gold by Night); the bar beside it and the look's panel are raised, their keys lift and sink. Its own look
+   by Day and by Night; no purple. */
+:root{--cv-pg-gold:#94691c;--cv-pg-slate:#3f5068;--cv-pg-soft:#4a4852}
+[data-dress="night"]{--cv-pg-gold:#e0bb63;--cv-pg-slate:#b9c6d8;--cv-pg-soft:#cfc8b8}
+html.cv-pg-on #main .view{cursor:default}
+.cv-pg-up{position:relative;z-index:3;transform:translateY(-2px);background-color:var(--paper,#fffdf8);border-radius:12px;
+  box-shadow:0 12px 26px rgba(28,27,31,.14),0 3px 8px rgba(28,27,31,.10);transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease;cursor:pointer}
+.cv-pg-ch{position:relative;z-index:3;outline:2px solid #4a5a70;outline-offset:3px;border-radius:12px}
+.cv-pg-ch.cv-pg-up{transform:translateY(-1px)}
+.cv-pg-editing{outline:2px dashed var(--gold,#b8862f) !important;outline-offset:4px;cursor:text;background-color:var(--paper,#fffdf8)}
+[data-clv-hidden]{display:none !important}
+.cv-pg-add{margin:10px 0}
+#cv-ptools,#cv-plook{position:fixed;z-index:2147482000;display:flex;flex-wrap:wrap;align-items:center;max-width:min(92vw,760px);padding:6px 8px;border-radius:16px;
+  background:linear-gradient(#fbf9f4,#f1eee6);color:var(--ink,#1c1b1f);box-shadow:0 16px 36px rgba(28,27,31,.20),0 3px 8px rgba(28,27,31,.12),inset 0 1px 0 rgba(255,255,255,.9)}
+#cv-ptools[hidden]{display:none}
+#cv-plook{flex-direction:column;align-items:stretch;padding:10px 12px}
+.cv-pg-what{margin:0 8px 0 4px;font:600 12px/1.2 inherit;color:var(--ink-2,#45434b);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cv-pk{margin:3px;padding:6px 11px;border:0;border-radius:11px;font:600 13px/1.2 inherit;color:var(--ink,#1c1b1f);cursor:pointer;
+  background:linear-gradient(#ffffff,#f3f0e9);box-shadow:0 2px 0 rgba(28,27,31,.10),0 3px 8px rgba(28,27,31,.08),inset 0 1px 0 #fff;transition:transform .12s ease,box-shadow .12s ease}
+.cv-pk:hover{transform:translateY(-2px);box-shadow:0 4px 0 rgba(28,27,31,.08),0 9px 18px rgba(28,27,31,.14),inset 0 1px 0 #fff}
+.cv-pk:active{transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(28,27,31,.18)}
+.cv-pk[aria-pressed="true"]{background:linear-gradient(#ece8de,#f6f3ec);box-shadow:inset 0 2px 5px rgba(28,27,31,.16)}
+.cv-pk:focus-visible{outline:2px solid #4a5a70;outline-offset:2px}
+.cv-pl-row{display:flex;align-items:center;flex-wrap:wrap;margin:3px 0}
+.cv-pl-name{min-width:76px;margin-right:6px;font:600 12px/1.2 inherit;color:var(--ink-2,#45434b)}
+.cv-pg-outline{margin-top:6px}
+.cv-pg-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:4px 0;padding:6px 8px;border-radius:12px;background:transparent;
+  transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease}
+.cv-pg-row:hover{transform:translateY(-2px);background-color:var(--paper,#fffdf8);box-shadow:0 10px 22px rgba(28,27,31,.12),0 2px 6px rgba(28,27,31,.08)}
+.cv-pg-sub{margin-left:18px}
+.cv-pg-off .cv-pg-name{opacity:.55}
+.cv-pg-name{flex:1 1 220px;min-width:0;margin-right:8px;padding:0;border:0;background:none;text-align:left;font:500 13px/1.35 inherit;color:var(--ink,#1c1b1f);cursor:pointer}
+button.cv-pg-name:hover{text-decoration:underline}
+.cv-pg-keys{display:flex;align-items:center;flex-wrap:wrap}
+.cv-pg-gone{margin:0 6px;font:italic 12px/1.2 inherit;color:var(--ink-3,#5c5962)}
+[data-dress="night"] .cv-pg-up{background-color:#2a2733;box-shadow:0 14px 30px rgba(0,0,0,.46),0 3px 9px rgba(0,0,0,.34)}
+[data-dress="night"] .cv-pg-ch{outline-color:#d9b45e}
+[data-dress="night"] .cv-pg-editing{background-color:#2a2733}
+[data-dress="night"] #cv-ptools,[data-dress="night"] #cv-plook{background:linear-gradient(#2d2a36,#24212c);color:var(--ink,#efe9dc);
+  box-shadow:0 18px 40px rgba(0,0,0,.52),0 3px 9px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.07)}
+[data-dress="night"] .cv-pg-what,[data-dress="night"] .cv-pl-name{color:var(--ink-2,#cbc4b4)}
+[data-dress="night"] .cv-pk{color:var(--ink,#efe9dc);background:linear-gradient(#3a3644,#2f2c38);box-shadow:0 2px 0 rgba(0,0,0,.4),0 3px 8px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08)}
+[data-dress="night"] .cv-pk:hover{box-shadow:0 4px 0 rgba(0,0,0,.36),0 10px 20px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08)}
+[data-dress="night"] .cv-pk:active,[data-dress="night"] .cv-pk[aria-pressed="true"]{background:linear-gradient(#25222d,#2c2935);box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
+[data-dress="night"] .cv-pk:focus-visible{outline-color:#d9b45e}
+[data-dress="night"] .cv-pg-row:hover{background-color:#2a2733;box-shadow:0 12px 26px rgba(0,0,0,.42),0 2px 7px rgba(0,0,0,.3)}
+[data-dress="night"] .cv-pg-name{color:var(--ink,#efe9dc)}
+[data-dress="night"] .cv-pg-gone{color:var(--ink-3,#a7a093)}
+@media (prefers-reduced-motion:reduce){.cv-pg-up,.cv-pg-row,.cv-pk{transition:none}}
+html[data-motion="still"] .cv-pg-up,html[data-motion="still"] .cv-pg-row,html[data-motion="still"] .cv-pk{transition:none}
