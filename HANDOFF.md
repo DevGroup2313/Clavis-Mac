@@ -2491,6 +2491,16 @@ THE FAMILY'S CONVENTIONS (keep them)
   202: the bar 5 px over at 1440 px, and the language list on its first press).
   KREYÒL I AM NOT FULLY CERTAIN OF: "Oniks leve" (Lifted onyx), "rebò" (the lip), "limyè saten" (a satin light), "lèt koulè lò pal" (pale
   gold letters), "li poze" (it settles), and the rest of the What's new line.
+- Build 214 (27 December): The page's Around it, and its Look panel clear of the bar.
+  THE OWNER'S WORD (27 December), on Clavis 214 with Carpe Diem 1117 and The Forge 673: "Build all three".
+  NOW. src/studio.js: the page bar's first key is Around it (in English, French and Kreyol): it chooses the nearest part around the one
+  chosen, so a whole card or tile can be changed at once; at the largest part it says so. The Look panel (#cv-plook) opens below the
+  bar where there is room and above it where there is not, so it never covers the bar's keys (found in Ingenium 8.93's release check:
+  a part low in the window had its panel over the bar). What's new 214 in English, French and Kreyol; app.json pass 214; the page in
+  the four projects as in 213. The Mac build runs on GitHub's macos-15 (since e9f131a, 27 December: macos-latest was given no runner
+  three times).
+  TESTS: tests/t_page214.js (213's checks, and Around it, and a low part's Look panel): all pass, no page error. tools/i18n.py: 0 lines
+  without French, 0 without Kreyol.
 - Build 213 (27 December): The page, a new room in the Author Studio, working as the Offline Project's studio does.
   THE OWNER'S WORDS (27 December): "I want to be able to edit and update all of my apps in the same way as its done on the Offline
   Project's Author Studio", and "I want each app to have their own independant Author Studio that just works and behaves in the same

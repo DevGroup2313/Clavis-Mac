@@ -1157,7 +1157,8 @@ function pgRedraw(){pgUndress();try{LV.emit("route");}catch(e){}setTimeout(pgApp
 function pgLift(e){if(PG.up===e)return;if(PG.up)PG.up.classList.remove("cv-pg-up");PG.up=e||null;if(e)e.classList.add("cv-pg-up");}
 function pgChoose(e){if(PG.ch)PG.ch.classList.remove("cv-pg-ch");PG.ch=e||null;if(e){e.classList.add("cv-pg-ch");pgBar();pgPlace();}else if(PG.bar)PG.bar.hidden=true;pgLookClose();}
 function pgUndress(){pgLift(null);if(PG.ch)PG.ch.classList.remove("cv-pg-ch");PG.ch=null;if(PG.bar)PG.bar.hidden=true;pgLookClose();}
-function pgKeys(){return [["rewrite",T("Rewrite","Réécrire","Reekri")],["copy",T("Copy","Copier","Kopye")],["cut",T("Cut","Couper","Koupe")],["paste",T("Paste","Coller","Kole")],
+/* build 214: Around it chooses the part that holds the one chosen (a whole card or tile at once), as Ingenium 8.93 has it */
+function pgKeys(){return [["around",T("Around it","Autour","Sa ki antoure l"),T("Choose the part around this one","Choisir la partie qui entoure celle-ci","Chwazi pati ki antoure sa a")],["rewrite",T("Rewrite","Réécrire","Reekri")],["copy",T("Copy","Copier","Kopye")],["cut",T("Cut","Couper","Koupe")],["paste",T("Paste","Coller","Kole")],
   ["delete",T("Delete","Supprimer","Efase")],["up","↑",T("Move up","Monter","Monte")],["down","↓",T("Move down","Descendre","Desann")],["add",T("Add after","Ajouter après","Ajoute apre")],
   ["look",T("Look","Apparence","Aparans")],["done",T("Done","Terminé","Fini")]];}
 function pgBar(){if(!PG.bar){var b=h("div#cv-ptools",{role:"toolbar","aria-label":T("Change this part","Changer cette partie","Chanje pati sa a")});
@@ -1173,7 +1174,8 @@ function pgFlow(el){var v=pgView(),a=el;while(a&&a.parentElement&&a.parentElemen
   if(/grid/.test(d)||(/flex/.test(d)&&!/column/.test(cs.flexDirection))){a=a.parentElement;continue;}break;}return a||el;}
 function pgAct(a){var el=PG.ch;if(a==="done"){pgOff();return;}if(!el||!el.isConnected){toast(T("Choose a part first.","Choisissez d’abord une partie.","Chwazi yon pati anvan."));return;}
   var path=pgPath(el),sig=pgSig(el),nm=pgName(el);if(!path)return;
-  if(a==="rewrite")pgEdit(el);
+  if(a==="around"){var v=pgView(),up=el.parentElement?el.parentElement.closest(PG_PART):null;if(!up||up===v||!v||!v.contains(up)||pgHers(up)){toast(T("This is the largest part here.","C’est la plus grande partie ici.","Sa a se pi gwo pati isit la."));return;}pgChoose(up);}
+  else if(a==="rewrite")pgEdit(el);
   else if(a==="copy"||a==="cut"){PG.clip=pgClean(el.outerHTML);if(a==="cut")pgDo({t:"hide",path:path,sig:sig},T("Cut ","Coupé : ","Koupe: ")+nm);else toast(T("Copied: ","Copié : ","Kopye: ")+nm,2200);}
   else if(a==="paste"){if(!PG.clip){toast(T("Copy or cut a part first.","Copiez ou coupez d’abord une partie.","Kopye oswa koupe yon pati anvan."));return;}
     var fa=pgFlow(el);pgDo({t:"add",path:pgPath(fa),sig:pgSig(fa),id:LV.uid("pa"),html:PG.clip},T("Pasted after ","Collé après : ","Kole apre: ")+pgName(fa));}
@@ -1209,7 +1211,7 @@ function pgLookOpen(el){pgLookClose();var cur0={size:el.getAttribute("data-clv-s
         pgDo({t:"look",path:path,sig:sig,style:next},T("Look of ","Apparence de : ","Aparans: ")+pgName(el));pgLookOpen(el);});seg.appendChild(b);});
     row.appendChild(seg);box.appendChild(row);});
   document.body.appendChild(box);PG.look=box;var lim=pgRight();box.style.maxWidth=Math.max(240,lim-24)+"px";var r=PG.bar?PG.bar.getBoundingClientRect():el.getBoundingClientRect();
-  box.style.top=Math.round(Math.min(window.innerHeight-box.offsetHeight-8,r.bottom+8))+"px";box.style.left=Math.round(Math.max(8,Math.min(lim-box.offsetWidth-12,r.left)))+"px";}
+  /* build 214: below the bar where there is room, else above it, so the panel never covers the bar's keys */var hgt=box.offsetHeight,below=r.bottom+8,above=r.top-hgt-8;box.style.top=Math.round(below+hgt<=window.innerHeight-8?below:(above>=8?above:Math.max(8,window.innerHeight-hgt-8)))+"px";box.style.left=Math.round(Math.max(8,Math.min(lim-box.offsetWidth-12,r.left)))+"px";}
 /* on and off: the studio docks at the right, so Clavis stays in view beside it */
 function pgMove(e){if(!PG.on||PG.edit)return;pgLift(pgPart(e.target));}
 function pgClick(e){if(!PG.on)return;if(e.target.closest&&e.target.closest("#cv-ptools,#cv-plook"))return;if(PG.edit&&PG.edit.el.contains(e.target))return;
