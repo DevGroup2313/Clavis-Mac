@@ -25,7 +25,8 @@ concurrency:
 
 jobs:
   mac:
-    runs-on: macos-latest
+    # macos-15, as Ingenium's Mac build: on 27 December 2026 GitHub gave macos-latest no runner three times (the owner's word: "Switch to macos-15")
+    runs-on: macos-15
     timeout-minutes: 45
     env:
       PROJ: 'Mac project'
