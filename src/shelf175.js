@@ -4,7 +4,8 @@
    palette and visuals"; "I want the books on the shelf too look more real and be more defined and have more depth"; "the bookshelf is too
    loong, I liked the original size I just wanted the books and the shelf to be refined, not have a the full replica of Carpe Diem's library".
    Home's three cards are the three bays of one case: Pick up where you left off, On your desk, Kept on this device. The case is the first
-   preview's (its frieze, carved sides, rosettes, boards and plinth, and by night a candle's light that goes where the pointer goes), and the
+   preview's (its frieze, carved sides, rosettes, boards and plinth; build 215 takes away the candle's light that went where the pointer
+   went by night: "I want that gone", and of the shelf, "Clavis's books as they were", 28 December 2026), and the
    volumes in it are Carpe Diem's own (Carpe-Diem-Gift, carpe_diem.html: buildSpine, buildCover, fitSpineTitles, giltVariant, spineHeight,
    spineWidth, the volume's card), set at four-fifths of their size. The leathers are Clavis's colours, with no red and no green; the gilt
    marks are Clavis's own; pale bindings carry their titles in bronze by day, as gold reads on vellum. Two faults of Carpe Diem's own
@@ -260,28 +261,24 @@ LV.shelf=(()=>{
       /* a shelf longer than its bay scrolls with the wheel too, its bar hidden */
       row.addEventListener("wheel",e=>{if(row.scrollWidth<=row.clientWidth+2||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;row.scrollLeft+=e.deltaY;e.preventDefault();},{passive:false});});
     root.appendChild(el("div","bc-plinth",{"aria-hidden":"true"}));
-    const lamp=el("div","bc-lamp",{"aria-hidden":"true"});root.appendChild(lamp);
-    S.el=root;S.lamp=lamp;S.rows=[...root.querySelectorAll(".bc-books")].map(r=>({el:r,x:50,tx:50}));
+    S.el=root;S.rows=[...root.querySelectorAll(".bc-books")].map(r=>({el:r,x:50,tx:50}));
     fit(root);
     return root;}
 
-  /* ---------- live: the case leans a little toward the pointer, the eye moves with it over each shelf, and by night a candle's light
-     goes where it goes. Drawn only by the page's one scene loop (at most 30 frames a second, still when untouched). ---------- */
-  const S={el:null,lamp:null,rows:[],over:false,cur:{rx:0,ry:0,lx:0,ly:0,lo:0},tgt:{rx:0,ry:0,lx:0,ly:0,lo:0}};
+  /* ---------- live: the eye moves with the pointer over each shelf (no light follows it: build 215). Drawn only by the page's one scene
+     loop (at most 30 frames a second, still when untouched). ---------- */
+  const S={el:null,rows:[],over:false,cur:{rx:0,ry:0},tgt:{rx:0,ry:0}};
   function move(e,still){if(!S.el||e.pointerType==="touch")return;const r=S.el.getBoundingClientRect();if(!r.width)return;
     const inside=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;S.over=inside;
     if(!inside){leave();return;}
     const nx=(e.clientX-(r.left+r.width/2))/(r.width/2),ny=(e.clientY-(r.top+r.height/2))/(r.height/2);
     /* the case itself stays square: a lean would blur the volumes' small gilt titles while it moved; the volumes rise instead */
-    S.tgt.lx=e.clientX-r.left;S.tgt.ly=e.clientY-r.top;S.tgt.lo=1;
     S.rows.forEach(w=>{const b=w.el.getBoundingClientRect();if(!b.width)return;const px=(e.clientX-b.left)/b.width;w.tx=still?50:Math.max(18,Math.min(82,50+(px-.5)*40));});}
-  function leave(){S.over=false;S.tgt.rx=S.tgt.ry=0;S.tgt.lo=0;S.rows.forEach(w=>w.tx=50);}
+  function leave(){S.over=false;S.tgt.rx=S.tgt.ry=0;S.rows.forEach(w=>w.tx=50);}
   function frame(t,dt){if(!S.el)return;const k=dt?1-Math.exp(-dt*8):1,c=S.cur,g=S.tgt;for(const p in c)c[p]+=(g[p]-c[p])*k;
-    if(!S.over&&Math.abs(g.lx-c.lx)>200){c.lx=g.lx;c.ly=g.ly;}
     S.el.style.transform=(Math.abs(c.rx)<.002&&Math.abs(c.ry)<.002)?"":"perspective(2400px) rotateX("+c.rx.toFixed(3)+"deg) rotateY("+c.ry.toFixed(3)+"deg)";
-    if(S.lamp){S.lamp.style.transform="translate("+c.lx.toFixed(1)+"px,"+c.ly.toFixed(1)+"px)";S.lamp.style.opacity=c.lo.toFixed(3);}
     S.rows.forEach(w=>{w.x+=(w.tx-w.x)*k;w.el.style.setProperty("--ex",w.x.toFixed(2)+"%");});}
-  function idle(){const c=S.cur,g=S.tgt;return !S.over&&Math.abs(c.rx-g.rx)<.003&&Math.abs(c.ry-g.ry)<.003&&c.lo<.01&&S.rows.every(w=>Math.abs(w.x-w.tx)<.05);}
+  function idle(){const c=S.cur,g=S.tgt;return !S.over&&Math.abs(c.rx-g.rx)<.003&&Math.abs(c.ry-g.ry)<.003&&S.rows.every(w=>Math.abs(w.x-w.tx)<.05);}
   return {build,book,picked,fit,dress,tip,MOT,TONES,hash,el,scene:{name:"shelf",get el(){return S.el;},frame,move,leave,idle,over:()=>S.over}};
 })();
 })();

@@ -2491,6 +2491,20 @@ THE FAMILY'S CONVENTIONS (keep them)
   202: the bar 5 px over at 1440 px, and the language list on its first press).
   KREYÒL I AM NOT FULLY CERTAIN OF: "Oniks leve" (Lifted onyx), "rebò" (the lip), "limyè saten" (a satin light), "lèt koulè lò pal" (pale
   gold letters), "li poze" (it settles), and the rest of the What's new line.
+- Build 215 (28 December): the bookcase on Home keeps its volumes as they were, with no light under the pointer.
+  THE OWNER'S WORDS (28 December): "I also want you to remove the little lighting effect that follows my clicker when I hover over
+  the books on the shelf of the Clavis app. I want that gone". Of three pictured shelves (A: Carpe Diem's Library books at full size,
+  B: the books as they were without the light, C: restrained 3D books), the owner's choice: "I choose option B for Clavis".
+  NOW. src/shelf175.js: the bookcase no longer makes the candle's light (.bc-lamp) that went where the pointer went by Night, and its
+  scene loop no longer moves one; the eye still moves over each shelf, a volume still lifts under the pointer, and the case rests when
+  untouched. src/clavis.css: the light's style is gone. The volumes, their spines, colours and sizes are as in 214, by Day and by
+  Night. What's new 215 in English, French and Kreyol; app.json pass 215; the page in the four projects. platforms/workflows: the four
+  pipeline templates now carry what was put straight into the pipelines (the Mac build on macos-15, and the release's name with its
+  build and day, a4bdd2f), so tools/make_apps.py no longer undoes them; it was found doing so at this build.
+  TESTS: tests/t_shelf215.js (Day and Night: Carpe Diem's own spines and The Library's cover; no light in the case; the pointer moves
+  no light or layer across it; a volume still lifts; the scene rests once the pointer leaves): 13 pass, no page error. tools/i18n.py:
+  0 lines without French, 0 without Kreyol. tests/t_home175.js stops at its language dropdown check (#bar-lang-dd), in 214 as in 215:
+  an older fault in that test, not in this build; every check before it passes.
 - Build 214 (27 December): The page's Around it, and its Look panel clear of the bar.
   THE OWNER'S WORD (27 December), on Clavis 214 with Carpe Diem 1117 and The Forge 673: "Build all three".
   NOW. src/studio.js: the page bar's first key is Around it (in English, French and Kreyol): it chooses the nearest part around the one

@@ -236,6 +236,9 @@ UI.history=function(m,p,g){var v=h("div.view");m.appendChild(v);document.title=T
    they were chosen once, when Clavis started, so What's new kept its first language after the language was changed */
 function NT(en,fr,ht){return [en,fr,ht];}
 var NEWS=[
+  ["215",NT("On Home, the bookcase's volumes stay as they were, and by Night no candle's light follows the pointer over them any more.",
+    "Sur l’Accueil, les volumes de la bibliothèque restent tels qu’ils étaient, et la nuit aucune lueur de bougie ne suit plus le pointeur sur eux.",
+    "Sou Akèy la, liv etajè a rete jan yo te ye a, epi lannwit pa gen limyè chandèl ki swiv kousè a sou yo ankò.")],
   ["214",NT("The page's bar has a new key, Around it: it chooses the part that holds the one chosen, so a whole card or tile can be changed at once. The Look panel now opens above the bar when the part sits low in the window, so it never covers the bar's keys.",
     "La barre de la page a une nouvelle touche, Autour : elle choisit la partie qui contient celle qui est choisie, pour changer d’un coup une carte ou une tuile entière. Le panneau Apparence s’ouvre maintenant au-dessus de la barre quand la partie est basse dans la fenêtre, et il ne couvre jamais les touches de la barre.",
     "Ba paj la gen yon nouvo bouton, Sa ki antoure l: li chwazi pati ki kenbe sa ou chwazi a, pou chanje yon kat oswa yon mozayik antye an menm tan. Kounye a, panno Aparans lan louvri anwo ba a lè pati a ba nan fenèt la, konsa li pa janm kouvri bouton ba a.")],
