@@ -71,6 +71,12 @@ AC.ready=function(lang){return !!L[lang]&&(lang!=="en"||(!!VAR&&!!FIX&&!!EF));};
 var LANGS=["en","fr","ht"];
 function langsOn(){var a=LV.S.acLangs;a=Array.isArray(a)?a.filter(function(l){return LANGS.indexOf(l)>=0;}):LANGS.slice();return a.length?a:["en"];}
 function spelling(){var s=LV.S.acEn;return s==="us"||s==="uk"||s==="any"?s:"uk";}
+/* build 216: English (UK) and English (US) in the language list. Choosing English (US) moves autocorrect's English from British to American,
+   so what she types the American way (color) is never changed into the British way (colour); going back from English (US) to English (UK)
+   moves it back. "As I type it" is never changed, and Display still lets her choose any of the three. */
+var lastCode=LV.code();
+LV.on("settings",function(k){if(k!=="lang")return;var c=LV.code(),was=lastCode;lastCode=c;var s=LV.S.acEn;
+  if(c==="en-US"&&s==="uk")LV.set("acEn","us");else if(c==="en"&&was==="en-US"&&s==="us")LV.set("acEn","uk");});
 function kept(){var a=LV.S.acWords;return Array.isArray(a)?a:[];}
 function isKept(w){var k=w.toLowerCase();return kept().some(function(x){return String(x).toLowerCase()===k;});}
 AC.langs=langsOn;

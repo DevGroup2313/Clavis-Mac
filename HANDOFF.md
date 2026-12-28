@@ -2505,6 +2505,28 @@ THE FAMILY'S CONVENTIONS (keep them)
   no light or layer across it; a volume still lifts; the scene rests once the pointer leaves): 13 pass, no page error. tools/i18n.py:
   0 lines without French, 0 without Kreyol. tests/t_home175.js stops at its language dropdown check (#bar-lang-dd), in 214 as in 215:
   an older fault in that test, not in this build; every check before it passes.
+- Build 216 (28 December): English (UK) and English (US) in the language list.
+  THE OWNER'S WORDS (28 December): "British English and American English in every app's language chooser".
+  NOW. src/core.js: LV.LANGS holds English (UK), English (US), Français and Kreyol. LV.lang() stays "en" for both Englishes, so all
+  that asks which language Clavis speaks is unchanged; LV.code() says which: "en" (British, as before) or "en-US". In English (US),
+  T() and LV.plural write each English line again in American spelling as it is shown (LV.us), from src/i18n/en_us.js (Clavis's own
+  copy of the lists: 2,241 British words with their American spelling, and 13 phrases such as full stop, period). Whole words only; a
+  quotation, an address, a {placeholder}, a file's name and code (colour.css, #grey) and a word in capitals keep their spelling, and so
+  does whatever a person types, a page Clavis opens, or a search's results. LV.loc() is en-US there, so dates and times read as the
+  United States writes them (December 28, 2026; 7:05 PM); the page's lang is en-US. src/panels_lang.js shows the shared panels'
+  English lines in American spelling too. src/ui.js: the Menu, the door and the language select mark the English in use (LV.code());
+  UI.seg gives the language row the class seg-lang, and src/clavis.css sets its four keys as two even pairs on a screen 440px wide or
+  less (Day and Night alike: only their places change). src/sky.js: the clock shows 7:49 PM in English (US), 19:49 as before in
+  English (UK). src/autocorrect.js: choosing English (US) moves autocorrect's English from British to American, and back from English
+  (US) to English (UK); "as I type it" is never changed. tools/i18n.py: a language's code beside its name (en-US) is a sign, not a line.
+  An English device still opens in English (UK). What's new 216 in English, French and Kreyol; app.json pass 216.
+  TESTS: tests/t_us216.js (the four languages in the Menu and at the door, each English marked; American spelling, a quotation and
+  code kept; US dates and times; English (UK) as before; autocorrect follows; by Day and by Night; on a phone): 20 of 20, no page error.
+  tests/t_menu.js 22 passed, 0 failed. tests/t_lang.js now counts "English (UK)" and "English (US)" as names, never as English left
+  in French or Kreyol. tools/i18n.py: 0 lines without French, 0 without Kreyol. Run side by side with build 215 on this machine,
+  t_lang.js fails in the same 4 places in both (display, a setting found, About and the tour: a click that waits 30 seconds) and
+  t_smoke.js passes 166 and fails the same 6 in both (the seal's edge under the pointer; then 5 clicks or a hover that wait 30
+  seconds): older faults, not made by 216, to be looked into.
 - Build 214 (27 December): The page's Around it, and its Look panel clear of the bar.
   THE OWNER'S WORD (27 December), on Clavis 214 with Carpe Diem 1117 and The Forge 673: "Build all three".
   NOW. src/studio.js: the page bar's first key is Around it (in English, French and Kreyol): it chooses the nearest part around the one

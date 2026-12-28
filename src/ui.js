@@ -11,7 +11,7 @@ var LV=window.LV,T=LV.T,h=LV.h,$=LV.$,UI=LV.ui={gen:0,papers:new Map()};
 UI.key=function(label,on,cls,attrs){var a=Object.assign({type:"button",on:on?{click:on}:null},attrs||{});return h("button.key"+(cls?"."+cls.split(" ").join("."):""),a,label);};
 UI.link=function(label,url,cls){return h("a.key"+(cls?"."+cls.split(" ").join("."):""),{href:url,target:"_blank",rel:"noopener noreferrer"},label);};
 UI.badge=function(trust,label){return h("span.badge."+(trust||"plain"),{title:label},[h("span.dot",{"aria-hidden":"true"}),label]);};
-UI.seg=function(opts,val,on,label){var g=h("div.seg",{role:"group","aria-label":label||""});opts.forEach(function(o){
+UI.seg=function(opts,val,on,label){var g=h("div.seg",{role:"group","aria-label":label||""});if(opts===LV.LANGS)g.classList.add("seg-lang");opts.forEach(function(o){
   g.appendChild(UI.key(o[1],function(){on(o[0]);LV.qsa(".key",g).forEach(function(k){k.setAttribute("aria-pressed",k.dataset.v===String(o[0])?"true":"false");});},"small",{"aria-pressed":String(val)===String(o[0])?"true":"false","data-v":String(o[0])}));});return g;};
 UI.when=function(t){if(!t)return "";var d=new Date(t);if(isNaN(d))return "";var days=(Date.now()-d)/864e5;
   if(days<1&&days>=0)return LV.time(d);
@@ -141,7 +141,7 @@ UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
     {id:id,"data-gem":k==="slides"?"imago":k,"data-tip":line,"aria-label":name+": "+line});}
   function group(id,title,kids,cls){return h("div.mn-group",{"data-group":id},[h("div.eyebrow.mn-h",{text:title}),h("div."+(cls||"mn-grid"),null,kids.filter(Boolean))]);}
   var lang=h("div.mn-lang",{id:"mn-lang"},[h("span.mn-lang-l",null,[h("span.mn-globe",{"aria-hidden":"true",html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/></svg>'}),
-    h("span",{text:T("Language","Langue","Lang")})]),UI.seg(LV.LANGS,LV.lang(),function(v){UI.closeSheet();UI.setLang(v);},T("Language","Langue","Lang"))]);
+    h("span",{text:T("Language","Langue","Lang")})]),UI.seg(LV.LANGS,LV.code(),function(v){UI.closeSheet();UI.setLang(v);},T("Language","Langue","Lang"))]);
   var list=h("div.mn",null,[lang,
     row("🎛",T("Display and settings","Affichage et réglages","Afichaj ak reglaj"),T("Day and night, the bar, the text, every setting","Jour et nuit, la barre, le texte, chaque réglage","Jou ak lannwit, ba a, tèks la, chak reglaj"),function(){UI.settings();},"mn-display","mn-wide"),
     group("rooms",T("Rooms","Salles","Sal yo"),[
@@ -180,7 +180,7 @@ UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
 /* the language: English, Français or Kreyòl, the same choice in the bar, the menu and Display */
 UI.setLang=function(l){LV.set("lang",l);UI.bar();UI.render();};
 UI.langPick=function(cls){var s=h("select.langsel"+(cls?"."+cls:""),{id:"bar-lang","aria-label":T("Language","Langue"),title:T("Language","Langue"),
-  on:{change:function(){UI.setLang(s.value);}}},LV.LANGS.map(function(o){return h("option",{value:o[0],selected:LV.lang()===o[0],text:o[1]});}));return s;};
+  on:{change:function(){UI.setLang(s.value);}}},LV.LANGS.map(function(o){return h("option",{value:o[0],selected:LV.code()===o[0],text:o[1]});}));return s;};
 UI.setMode=function(m){LV.set("mode",m);LV.qsa(".mode .key").forEach(function(k){k.setAttribute("aria-pressed",k.id==="mode-"+m?"true":"false");});
   var r=LV.route();if(r.path==="search"&&r.p.q)LV.go("search",{q:r.p.q,m:m,t:Q().TABS[m][0].id});else LV.go("home");};
 UI.net=function(){var n=$("net");if(!n)return;var on=LV.online();n.setAttribute("data-on",on?"1":"0");n.firstChild.textContent=on?T("Online","En ligne"):T("Offline","Hors ligne");};
@@ -269,7 +269,7 @@ UI.door=function(force){if(!force&&(LV.straightIn||!LV.S.door||sessionStorage.ge
   d.appendChild(dress);
   /* build 173, her words (3 December 2026): "The language option should be added to Clavis' introduction door to make it more accessible to
      bilingual users". English, Français or Kreyòl, at the door's top left: the door is drawn again in the language chosen, and so is Clavis */
-  var langs=UI.seg(LV.LANGS,LV.lang(),function(v){LV.set("lang",v);try{UI.bar();UI.render();}catch(e){}var keep=d.__leaving;d.__leaving=true;document.removeEventListener("keydown",esc,true);d.remove();if(!keep)UI.door(true);},T("Language","Langue","Lang"));
+  var langs=UI.seg(LV.LANGS,LV.code(),function(v){LV.set("lang",v);try{UI.bar();UI.render();}catch(e){}var keep=d.__leaving;d.__leaving=true;document.removeEventListener("keydown",esc,true);d.remove();if(!keep)UI.door(true);},T("Language","Langue","Lang"));
   langs.classList.add("door-langs");d.appendChild(langs);
   /* build 176, her words (4 December 2026): "I choose this design for the introduction door, please commit and push it everywhere" (I, Beside,
      of three live designs), then "remove the superfluous ... logo that is on top of the Clavis title on the introduction door, it makes no

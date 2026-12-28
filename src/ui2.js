@@ -236,6 +236,9 @@ UI.history=function(m,p,g){var v=h("div.view");m.appendChild(v);document.title=T
    they were chosen once, when Clavis started, so What's new kept its first language after the language was changed */
 function NT(en,fr,ht){return [en,fr,ht];}
 var NEWS=[
+  ["216",NT("The language list offers English (UK) and English (US). In English (US), Clavis writes its own words in American spelling (color, favorite, center), and its dates and times as the United States writes them (December 28, 2026; 7:05 PM); autocorrect then keeps American spelling as you type it. English (UK) is as before.",
+    "La liste des langues propose English (UK) et English (US). En English (US), Clavis écrit ses propres mots à l’américaine (color, favorite, center), et ses dates et ses heures comme les États-Unis les écrivent (December 28, 2026 ; 7:05 PM) ; la correction automatique garde alors l’orthographe américaine de ce que vous tapez. English (UK) reste comme avant.",
+    "Lis lang yo ofri English (UK) ak English (US). An English (US), Clavis ekri pwòp mo li yo jan Ameriken ekri yo (color, favorite, center), ak dat li yo ak lè li yo jan Etazini ekri yo (December 28, 2026; 7:05 PM); lè sa a, koreksyon otomatik la kenbe fason Ameriken ekri mo ou tape yo. English (UK) rete jan li te ye a.")],
   ["215",NT("On Home, the bookcase's volumes stay as they were, and by Night no candle's light follows the pointer over them any more.",
     "Sur l’Accueil, les volumes de la bibliothèque restent tels qu’ils étaient, et la nuit aucune lueur de bougie ne suit plus le pointeur sur eux.",
     "Sou Akèy la, liv etajè a rete jan yo te ye a, epi lannwit pa gen limyè chandèl ki swiv kousè a sou yo ankò.")],

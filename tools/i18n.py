@@ -47,6 +47,8 @@ def worth(en, fr):
         return bool(re.fullmatch(r"[A-Z][\w&’' -]{0,30}", en))
     if re.fullmatch(r"[a-z0-9-]+", en):      # an id beside its label (a citation style, a tab), not a line to translate
         return False
+    if re.fullmatch(r"[a-z]{2}(-[A-Z]{2})?", en):   # build 216: a language's code beside its name (en-US, English (US)), not a line
+        return False
     return bool(re.search(r"\s|^[A-Z]", en)) or len(en) > 3
 
 

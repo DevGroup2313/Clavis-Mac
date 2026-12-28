@@ -17,13 +17,33 @@ LV.PICS=LV.ED&&LV.ED.cache?LV.ED.cache+"-pictures":"clavis-pictures";
    one dictionary keyed by the English line (src/i18n/ht.js), as the family keeps its French, so a native speaker can
    read it all in one place. A line built from numbers carries its Kreyòl as a third word. A line with no Kreyòl yet
    shows its English and is noted in LV.missing, which the language test reads; tools/i18n.py lists any before a build. */
-LV.LANGS=[["en","English"],["fr","Français"],["ht","Kreyòl"]];
+/* build 216 (28 December 2026), at the owner's word: "British English and American English in every app's language chooser". English
+   is now two in the list, English (UK) and English (US). LV.lang() stays "en" for both, so everything that asks which language Clavis
+   speaks is unchanged; LV.code() says which English: "en" (British, as before) or "en-US". In English (US) each English line is
+   written in American spelling as it is shown (LV.us, from src/i18n/en_us.js), and dates and times are written as the United
+   States writes them (December 28, 2026; 7:05 PM). */
+LV.LANGS=[["en","English (UK)"],["en-US","English (US)"],["fr","Français"],["ht","Kreyòl"]];
 LV.lang=function(){var l=LV.S&&LV.S.lang;return l==="fr"||l==="ht"?l:"en";};
+LV.code=function(){var l=LV.S&&LV.S.lang;return l==="fr"||l==="ht"||l==="en-US"?l:"en";};
 LV.HT=window.LV_HT||{};LV.missing={};
-var T=LV.T=function(en,fr,ht){var l=LV.lang();if(l==="en")return en;if(l==="fr")return fr!=null?fr:en;
+(function(){var U=window.LV_US||{},SP=U.spell||{},PH=(U.phrases||[]).map(function(p){return [new RegExp("(^|[^A-Za-z])"+p[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![A-Za-z])","g"),p[1]];}),
+    KEEP=/\u201c[^\u201d]*\u201d|"[^"\n]*"|https?:\/\/\S+|\{[^{}]*\}/g,C={},n=0;
+  function part(s){PH.forEach(function(p){s=s.replace(p[0],function(m,a){return a+p[1];});});
+    return s.replace(/[A-Za-z]+/g,function(w,a,all){var b=a+w.length,bf=a?all.charAt(a-1):"",af=b<all.length?all.charAt(b):"";
+      /* a word of a file's name, an address or code keeps its spelling (colour.css, LICENCE, user_colour, #grey) */
+      if(bf&&"/\\_@#.=".indexOf(bf)>=0||af&&"/\\_@=".indexOf(af)>=0)return w;
+      if(af==="."&&b+1<all.length&&/[A-Za-z]/.test(all.charAt(b+1)))return w;
+      if(w.length>1&&w===w.toUpperCase())return w;
+      var v=SP[w.toLowerCase()];if(v==null)return w;if(w===w.toLowerCase())return v;
+      if(w===w.charAt(0)+w.slice(1).toLowerCase())return v.charAt(0).toUpperCase()+v.slice(1);return w;});}
+  /* a line in American spelling; a quotation, an address and a {placeholder} keep their words as written */
+  LV.us=function(t){if(typeof t!=="string"||!t)return t;var c=C[t];if(c!=null)return c;var out="",last=0,m;KEEP.lastIndex=0;
+    while((m=KEEP.exec(t))){out+=part(t.slice(last,m.index))+m[0];last=m.index+m[0].length;}out+=part(t.slice(last));
+    if(++n>6000){C={};n=0;}C[t]=out;return out;};})();
+var T=LV.T=function(en,fr,ht){var l=LV.lang();if(l==="en")return LV.code()==="en-US"?LV.us(en):en;if(l==="fr")return fr!=null?fr:en;
   if(ht!=null)return ht;var k=LV.HT[en];if(k!=null)return k;LV.missing[en]=1;return en;};
 /* numbers as each language writes them: Haiti writes them as France does (1 234,5) */
-LV.loc=function(){var l=LV.lang();return l==="fr"?"fr-FR":l==="ht"?"fr-HT":"en-GB";};
+LV.loc=function(){var l=LV.code();return l==="fr"?"fr-FR":l==="ht"?"fr-HT":l==="en-US"?"en-US":"en-GB";};
 /* build 109: a date in Latin capitals, as Inkwell and Carpe Diem write theirs (XXII · NOVEMBRIS · MMXXVI); build 171: V for U, the family's
    one spelling (IANVARII, FEBRVARII, IVNII, IVLII, AVGVSTI), as Ingenium, Phaistos, Inkwell, The Forge and Carpe Diem write them (her words,
    2 December 2026: "yes please change it to my apps' signature V spelling") */
@@ -46,7 +66,7 @@ LV.latinDate=function(d){d=d||new Date();var M=["IANVARII","FEBRVARII","MARTII",
 LV.num=function(n){try{return Number(n).toLocaleString(LV.loc());}catch(e){return String(n);}};
 /* a counted word: English and French take a plural; Kreyòl does not (1 rezilta, 5 rezilta) */
 LV.plural=function(n,en1,enN,fr1,frN){var l=LV.lang();
-  return LV.num(n)+" "+(l==="fr"?(n<2?fr1:frN):l==="ht"?T(en1,fr1):(n===1?en1:enN));};
+  return LV.num(n)+" "+(l==="fr"?(n<2?fr1:frN):l==="ht"?T(en1,fr1):LV.code()==="en-US"?LV.us(n===1?en1:enN):(n===1?en1:enN));};
 /* dates: a browser may not know Kreyòl's names for the days and months, so Clavis writes them itself, day first, as
    Haiti does (samdi 21 novanm 2026); English and French are written by the browser. Times are the same in French and
    in Kreyòl (18:05). */
@@ -345,7 +365,7 @@ LV.dress=function(){var r=document.documentElement,S=LV.S;if(S.dress==="dusk")S.
   r.setAttribute("data-thumbs",S.thumbs&&!cr?"1":"0");r.setAttribute("data-calm-results",cr?"1":"0");r.setAttribute("data-ruler",S.ruler?"1":"0");r.setAttribute("data-paper",S.paper==="pearl"?"pearl":"ivory");  /* build 118: Parchment, the tan paper, is retired; a stored Parchment opens as Ivory */
   r.setAttribute("data-tint-day",S.tintDay||"wisteria");r.setAttribute("data-ground",LV.groundOf(S));   /* build 173: Wisteria's ground is white, with Wisteria's trim; "Wisteria, white cards" is Wisteria now; Lapis and Lavender keep their three */   /* build 161: "White, Wisteria cards" gone, at her word: its choice becomes the plain white ground */   /* build 160: the ground and the cards, four ways (build 159: the white ground) */r.setAttribute("data-tint-night",S.tintNight||"aubergine");
   r.setAttribute("data-bar",S.bar==="full"?"full":"simple");
-  r.lang=LV.lang();
+  r.lang=LV.code();
   var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",d==="night"?({onyx:"#0e0e11",midnight:"#0c111b"}[S.tintNight]||"#110d14"):d==="dusk"?"#e4dfd3":(S.tintDay||"wisteria")==="wisteria"?"#fdf9fa":S.paper==="pearl"?"#f9f9fa":"#fcfcfa");
   /* the tab's icon follows the dress, as the family's do */
   var ic=document.getElementById("lv-icon"),SL=window.LV_SEALS||{};if(ic){var want=/^https?:$/.test(location.protocol)&&!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?(d==="night"?"icons/seal-night-32.png":"icons/seal-32.png"):(d==="night"?SL.iconNight:SL.iconDay);  /* build 111: on the website, the icon file itself, which every browser (Safari too) reads for its tab */if(want&&ic.getAttribute("href")!==want)ic.setAttribute("href",want);}

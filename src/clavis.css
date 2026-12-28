@@ -4041,6 +4041,10 @@ html[data-dress="night"] .door157 .door148 .acts #door-open.key.primary:not(#sn-
 html[data-dress="night"] .door157 .door148 .acts #door-open.key.primary:not(#sn-new):hover{color:#e6d6ef !important;background:linear-gradient(180deg,#42324d,#302439) !important}
 html[data-motion="still"] .door157 .door148 .acts #door-open.key.primary:not(#sn-new):hover{transform:none}
 /* the language, at the door's top left, facing Day, Auto and Night at its right */
+/* build 216: four languages (English (UK), English (US), Français, Kreyòl). On a narrow screen they sit as two even pairs, so no key is
+   ever left alone on a second line; by Day and by Night alike, since only their places change */
+@media (max-width:440px){.seg.seg-lang{display:grid;grid-template-columns:1fr 1fr;box-sizing:border-box}.seg.seg-lang .key{justify-content:center;text-align:center}
+  .mn .mn-lang .seg.seg-lang{width:100%}}
 .door157 > .door-langs{position:fixed;top:clamp(.9rem,2.2vh,1.4rem);left:clamp(.9rem,2.2vw,1.6rem);z-index:2}
 .door157 > .door-langs .key{min-height:1.7rem;padding:0 .7rem;font-size:.84rem}
 @media (max-width:600px){.door157 > .door-langs{position:absolute}}

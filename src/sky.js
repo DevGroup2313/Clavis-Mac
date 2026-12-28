@@ -77,7 +77,7 @@ function partsIn(z,d){d=d||new Date();var f=z?fmtFor(z):null;
 function parts(d){return partsIn(zone(),d);}
 function clockDate(p){return new Date(p.y,p.mo,p.d,p.hr,p.mi);}   /* a date whose own hands read the zone's hour */
 function two(n){return (n<10?"0":"")+n;}
-function hmOf(p){try{return clockDate(p).toLocaleTimeString(LV.loc(),{hour:"2-digit",minute:"2-digit"});}catch(e){return two(p.hr)+":"+two(p.mi);}}
+function hmOf(p){try{return clockDate(p).toLocaleTimeString(LV.loc(),{hour:LV.code()==="en-US"?"numeric":"2-digit",minute:"2-digit"});}catch(e){return two(p.hr)+":"+two(p.mi);}}
 function hm(){return hmOf(parts());}
 function dayKey(p){p=p||parts();return p.y+"-"+two(p.mo+1)+"-"+two(p.d);}
 function zoneCity(z){return String(z||"").split("/").pop().replace(/_/g," ");}
