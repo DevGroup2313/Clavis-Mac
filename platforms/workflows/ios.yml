@@ -43,7 +43,10 @@ jobs:
     # macos-15, not macos-latest: on 24 December 2026 GitHub gave this job no macOS 26 computer twice ("The job was not
     # acquired by Runner of type hosted even after multiple attempts"); its macOS 15 computers are given at once. The next
     # step picks the newest finished Xcode 26 on the computer (the four builds before this one used Xcode 26.6).
-    runs-on: macos-15
+    # macos-15-intel since 28 December 2026: GitHub gave its Apple silicon Macs to no job of build 215 for 15 minutes ("Due to
+    # capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times"), while its Intel Macs built
+    # Carpe Diem's and The Offline Project's iPhone apps the same day. An iPhone app is built the same on either.
+    runs-on: macos-15-intel
     timeout-minutes: 75
     defaults:
       run:
