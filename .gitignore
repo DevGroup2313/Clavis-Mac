@@ -7,3 +7,6 @@ art/seal/_png/
 /out_*/
 /status-backup*.clavis
 tests/out-lang/
+
+# Working notes stay private (her rule: no plan or private note of hers in a public repository)
+HANDOFF*.md
