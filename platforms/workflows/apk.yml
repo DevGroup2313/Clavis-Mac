@@ -96,7 +96,7 @@ jobs:
       - name: Keep the APK with this run
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24
         with:
-          name: @@FILE@@-apk
+          name: @@FILE@@-fire-tablet
           path: '@@FILE@@.apk'
           if-no-files-found: error
 
@@ -127,3 +127,10 @@ jobs:
             for i in 1 2 3 4 5 6; do gh api -X PATCH "repos/$R/releases/$RID" -F draft=false -f make_latest=true > /dev/null && break; sleep $((i * 5)); done
           fi
           gh api "repos/$R/releases/tags/$TAG" --jq '"\(.name), published \(.published_at)"' || { echo "::error::the release $TAG was left as a draft: open it on the Releases page and press Publish release"; exit 1; }
+          # 29 December 2026 (her rule, "Every app downloads the same way"): the summary of this build gives the direct download
+          # link and the link to the Releases page.
+          {
+            echo "### Published @@FILE@@.apk (build ${PASS})"
+            echo ""
+            echo "**Download:** [@@FILE@@.apk](https://github.com/${R}/releases/download/${TAG}/@@FILE@@.apk) · [its page on Releases](https://github.com/${R}/releases/tag/${TAG}) · [the Releases page](https://github.com/${R}/releases) · or **@@FILE@@-fire-tablet** under Artifacts on this page"
+          } >> "$GITHUB_STEP_SUMMARY"

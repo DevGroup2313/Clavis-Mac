@@ -109,7 +109,7 @@ jobs:
       - name: Keep the IPA with this run
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24
         with:
-          name: @@FILE@@-ipa
+          name: @@FILE@@-iphone-ipad
           path: ${{ runner.temp }}/out/@@IOS_TARGET@@.ipa
           if-no-files-found: error
 
@@ -145,6 +145,13 @@ jobs:
             for i in 1 2 3 4 5 6; do gh api -X PATCH "repos/$R/releases/$RID" -F draft=false -f make_latest=true > /dev/null && break; sleep $((i * 5)); done
           fi
           gh api "repos/$R/releases/tags/$TAG" --jq '"\(.name), published \(.published_at)"' || { echo "::error::the release $TAG was left as a draft: open it on the Releases page and press Publish release"; exit 1; }
+          # 29 December 2026 (her rule, "Every app downloads the same way"): the summary of this build gives the direct download
+          # link and the link to the Releases page.
+          {
+            echo "### Published @@IOS_TARGET@@.ipa (build ${PASS})"
+            echo ""
+            echo "**Download:** [@@IOS_TARGET@@.ipa](https://github.com/${R}/releases/download/${TAG}/@@IOS_TARGET@@.ipa) · [its page on Releases](https://github.com/${R}/releases/tag/${TAG}) · [the Releases page](https://github.com/${R}/releases) · or **@@FILE@@-iphone-ipad** under Artifacts on this page"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Open the app in the iPhone simulator and check its page
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.simulator_check }}

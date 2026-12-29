@@ -445,3 +445,9 @@ jobs:
           }
           gh api "repos/$env:GITHUB_REPOSITORY/releases/tags/$tag" --jq '"\(.name), published \(.published_at)"'
           if ($LASTEXITCODE -ne 0) { Write-Output "::error::the release $tag was left as a draft: open it on the Releases page and press Publish release"; exit 1 }
+          # 29 December 2026 (her rule, "Every app downloads the same way"): the summary of this build gives the direct download
+          # link and the link to the Releases page.
+          $r = $env:GITHUB_REPOSITORY
+          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Value "### Published $env:SETUP_NAME and @@NAME_DASH@@-Windows.zip (build $pass)"
+          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Value ""
+          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Value "**Download:** [$env:SETUP_NAME](https://github.com/$r/releases/download/$tag/$env:SETUP_NAME) &middot; [@@NAME_DASH@@-Windows.zip](https://github.com/$r/releases/download/$tag/@@NAME_DASH@@-Windows.zip) &middot; [the Releases page](https://github.com/$r/releases) &middot; or **@@FILE@@-windows** under Artifacts on this page"

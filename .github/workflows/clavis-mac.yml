@@ -356,4 +356,10 @@ jobs:
             for i in 1 2 3 4 5 6; do gh api -X PATCH "repos/$R/releases/$RID" -F draft=false -f make_latest=true > /dev/null && break; sleep $((i * 5)); done
           fi
           gh api "repos/$R/releases/tags/$TAG" --jq '"\(.name), published \(.published_at)"' || { echo "::error::the release $TAG was left as a draft: open it on the Releases page and press Publish release"; exit 1; }
-          echo "### Published Clavis-Mac.zip (build ${PASS})" >> "$GITHUB_STEP_SUMMARY"
+          # 29 December 2026 (her rule, "Every app downloads the same way"): the summary of this build gives the direct download
+          # link and the link to the Releases page.
+          {
+            echo "### Published Clavis-Mac.zip (build ${PASS})"
+            echo ""
+            echo "**Download:** [Clavis-Mac.zip](https://github.com/${R}/releases/download/${TAG}/Clavis-Mac.zip) · [the Releases page](https://github.com/${R}/releases) · or **clavis-mac** under Artifacts on this page"
+          } >> "$GITHUB_STEP_SUMMARY"
