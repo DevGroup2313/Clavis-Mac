@@ -75,11 +75,14 @@ function wire(w){var busy=false,again=false,last="",count=0;
     /* build 118: her words (27 November 2026), "I want the logo to have the same signature sway and animation of all of the apps from the
        Offline Project": the astrolabe plays the family's flourishes too, then its rule settles quietly on the hour */
     if(O&&O.settle)setTimeout(function(){try{O.settle(w);}catch(e){}},1250);
-    var name=count%7===0?"grand":(function(){var c=ORDER.filter(function(n){return n!==last;});return c[Math.floor(Math.random()*c.length)];})();
-    last=name;w.setAttribute("data-flourish",name);try{FL[name](P,Math.random()<.5?-1:1);}catch(e){}
+    /* build 153: the painted astrolabe plays its own flourishes in the family's rhythm (src/seal_options.js), so its light stays true */
+    var own=!!(O&&O.order&&O.flourish&&w.__ax),order=own?O.order:ORDER,dir=Math.random()<.5?-1:1;
+    var name=count%7===0?"grand":(function(){var c=order.filter(function(n){return n!==last;});return c[Math.floor(Math.random()*c.length)];})();
+    last=name;w.setAttribute("data-flourish",name);try{if(!(own&&O.flourish(name,w,P,dir)))FL[name](P,dir);}catch(e){}
     glow(P,name==="beat"||name==="grand");if(name!=="pulse"&&name!=="grand")ripple(P,0);
     setTimeout(function(){busy=false;if(w.getAttribute("data-flourish")===name)w.removeAttribute("data-flourish");if(again){again=false;play();}},name==="wobble"||name==="grand"?1300:1150);}
-  w.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"&&!still())w.classList.add("s3-hover");});
+  w.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"&&!still()){w.classList.add("s3-hover");
+    var O=w.__opt&&LV.sealOpts&&LV.sealOpts[w.__opt];if(O&&O.glint&&w.__ax)O.glint(w);}});   /* build 153: the light passes across the gold */
   w.addEventListener("pointerleave",function(){w.classList.remove("s3-hover","s3-down");});
   w.addEventListener("pointerdown",function(e){if(e.button>0)return;if(!still()){w.classList.remove("s3-knock");w.classList.add("s3-down");}});
   ["pointerup","pointercancel"].forEach(function(t){w.addEventListener(t,function(e){var was=w.classList.contains("s3-down");w.classList.remove("s3-down");
@@ -100,14 +103,17 @@ UI.seal=function(cls){cls=cls||"seal-mini";
   w.appendChild(h("span.s3-glow",{"aria-hidden":"true"}));w.appendChild(h("span.s3-fx",null,tilt));w.appendChild(h("span.s3-stamp",{"aria-hidden":"true"}));
   /* build 110 preview: the seal can wear one of the options in src/seal_options.js, chosen in Display (build 126: drawn before it is
      shown, so the pictures it replaces are never waited for) */
-  if(LV.S.seal&&LV.S.seal!=="coin"&&LV.dressSeal)LV.dressSeal(w,LV.S.seal);
+  /* build 154, her words (29 November 2026): "I am fully committed to the astrolabe design for the logo": the astrolabe alone, whatever an
+     earlier build kept as the choice */
+  if(LV.dressSeal)LV.dressSeal(w,"instrument");
   whole(w);
   /* the tilt follows the pointer anywhere over the card or page the seal stands on, never more than 12 degrees */
   var raf=0,tx=0,ty=0;
   function move(e){if(still()||e.pointerType==="touch")return;var r=w.getBoundingClientRect();if(!r.width)return;
     tx=LV.clamp((e.clientX-(r.left+r.width/2))/(r.width/2),-1.5,1.5);ty=LV.clamp((e.clientY-(r.top+r.height/2))/(r.height/2),-1.5,1.5);if(!raf)raf=requestAnimationFrame(apply);}
-  function apply(){raf=0;w.style.setProperty("--ry",(tx*8).toFixed(2)+"deg");w.style.setProperty("--rx",(-ty*8).toFixed(2)+"deg");w.classList.add("s3-live");}
-  function leave(){w.classList.remove("s3-live");w.style.removeProperty("--rx");w.style.removeProperty("--ry");}
+  function apply(){raf=0;w.style.setProperty("--ry",(tx*8).toFixed(2)+"deg");w.style.setProperty("--rx",(-ty*8).toFixed(2)+"deg");
+    w.style.setProperty("--px",tx.toFixed(3));w.style.setProperty("--py",ty.toFixed(3));w.classList.add("s3-live");}   /* build 153: the painted parts glide by depth */
+  function leave(){w.classList.remove("s3-live");["--rx","--ry","--px","--py"].forEach(function(k){w.style.removeProperty(k);});}
   setTimeout(function(){var zone=w.closest(".door-card,.home,.sheet")||w;zone.addEventListener("pointermove",move);zone.addEventListener("pointerleave",leave);},0);
   wire(w);
   return w;};

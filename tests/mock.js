@@ -238,7 +238,20 @@ const ROUTES = [
   [/api\.semanticscholar\.org\/graph\/v1\//, u => s2(u)],
 ];
 const seen = [];
+/* build 178: Clavis asks for its terms once (src/terms.js). A test of something else opens Clavis as one who has agreed to them already
+   (the answer written before the page runs, only where none is kept yet, for the full Clavis and both editions' own stores);
+   install(ctx, { terms: false }) leaves the question to be asked, as tests/t_terms178.js does. */
+const TERMS_V = +((require('fs').readFileSync(require('path').join(__dirname, '..', 'src', 'terms.js'), 'utf8').match(/TERMS_V=(\d+)/) || [])[1] || 1);
+async function agreed(ctx) {
+  await ctx.addInitScript(v => {
+    try {
+      const r = JSON.stringify({ v, at: '2026-12-04T12:00:00.000Z', build: 'test', ed: 'full' });
+      for (const p of ['', 'clavis-sample:', 'clavis-committee:']) if (localStorage.getItem(p + 'clavis_terms') == null) localStorage.setItem(p + 'clavis_terms', r);
+    } catch (e) {}
+  }, TERMS_V);
+}
 async function install(ctx, opts = {}) {
+  if (opts.terms !== false) await agreed(ctx);
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, async route => {
     const url = route.request().url(); seen.push(url);
     if (opts.fail && opts.fail.test(url)) return route.fulfill({ status: 503, headers: { 'access-control-allow-origin': '*' }, body: 'busy' });
@@ -249,4 +262,4 @@ async function install(ctx, opts = {}) {
     return route.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' }, body: 'not mocked' });
   });
 }
-module.exports = { install, seen };
+module.exports = { install, seen, agreed, TERMS_V };

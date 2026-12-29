@@ -11,7 +11,7 @@ var LV=window.LV,T=LV.T,h=LV.h,$=LV.$,UI=LV.ui={gen:0,papers:new Map()};
 UI.key=function(label,on,cls,attrs){var a=Object.assign({type:"button",on:on?{click:on}:null},attrs||{});return h("button.key"+(cls?"."+cls.split(" ").join("."):""),a,label);};
 UI.link=function(label,url,cls){return h("a.key"+(cls?"."+cls.split(" ").join("."):""),{href:url,target:"_blank",rel:"noopener noreferrer"},label);};
 UI.badge=function(trust,label){return h("span.badge."+(trust||"plain"),{title:label},[h("span.dot",{"aria-hidden":"true"}),label]);};
-UI.seg=function(opts,val,on,label){var g=h("div.seg",{role:"group","aria-label":label||""});opts.forEach(function(o){
+UI.seg=function(opts,val,on,label){var g=h("div.seg",{role:"group","aria-label":label||""});if(opts===LV.LANGS)g.classList.add("seg-lang");opts.forEach(function(o){
   g.appendChild(UI.key(o[1],function(){on(o[0]);LV.qsa(".key",g).forEach(function(k){k.setAttribute("aria-pressed",k.dataset.v===String(o[0])?"true":"false");});},"small",{"aria-pressed":String(val)===String(o[0])?"true":"false","data-v":String(o[0])}));});return g;};
 UI.when=function(t){if(!t)return "";var d=new Date(t);if(isNaN(d))return "";var days=(Date.now()-d)/864e5;
   if(days<1&&days>=0)return LV.time(d);
@@ -32,7 +32,11 @@ UI.sheet=function(o){if(openSheet)openSheet.close(true,true);var from=document.a
   sh.addEventListener("keydown",keys);
   function esc(e){if(e.key==="Escape"&&openSheet===api&&!e.defaultPrevented){e.preventDefault();close();}}document.addEventListener("keydown",esc);
   function close(silent,nav){if(!sh.parentNode)return;document.removeEventListener("keydown",esc);sh.remove();veil.remove();openSheet=null;if(o.onClose&&!nav)o.onClose();if(!silent&&from&&from.focus)try{from.focus({preventScroll:true});}catch(e){}}
-  var api={el:sh,body:body,close:close};openSheet=api;setTimeout(function(){var f=sh.querySelector(o.focus||"input,select,.sb button,.sb a");(f||head.querySelector("button")).focus({preventScroll:true});},30);return api;};
+  var api={el:sh,body:body,close:close};openSheet=api;setTimeout(function(){var f=sh.querySelector(o.focus||"input,select,.sb button,.sb a");
+    /* build 180: a sheet's focus never starts on a seal (About's first key, where it drew a ring and its name; her words, 4 December 2026:
+       "Remove the circle around Clavis' logo"). The sheet itself takes it, as a dialog may, and Tab goes on from there. */
+    if(f&&f.classList&&f.classList.contains("seal3d")){sh.setAttribute("tabindex","-1");f=sh;}
+    (f||head.querySelector("button")).focus({preventScroll:true});},30);return api;};
 UI.closeSheet=function(nav){if(openSheet)openSheet.close(!!nav,!!nav);};
 
 /* ---------- the bar ----------
@@ -47,18 +51,22 @@ UI.fold=function(shut,quiet){document.documentElement.setAttribute("data-topbar"
   var tip=shut?T("Bring the top bar back","Rouvrir la barre","Montre bouton anlè yo"):T("Fold the top bar away","Replier la barre","Sere bouton anlè yo");
   f.textContent=shut?"\u2039":"\u203a";f.title=tip;f.setAttribute("aria-label",tip);f.setAttribute("aria-expanded",shut?"false":"true");};
 UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip");if(sk)sk.textContent=T("Skip to the page","Aller au contenu","Ale nan paj la");
-  var brand=h("a.brand",{href:"#/home","aria-label":T("Clavis, home","Clavis, accueil")},h("span",null,[h("b",{text:"Clavis"}),h("small",{text:LV.latinDate(new Date())+" \u00b7 v"+LV.VERSION})]));
+  var brand=h("a.brand",{href:"#/home","aria-label":T("Clavis, home","Clavis, accueil")},h("span",null,[h("b",{text:"Clavis"}),LV.liveDate(h("small"),function(){return LV.latinDate()+" \u00b7 v"+LV.VERSION;})]));
   /* build 124: the Online key opens Status (src/status.js), as Ingenium's Status key does: the connection, the sign-in, the seal */
   var net=h("button.net",{id:"net",type:"button","data-on":LV.online()?"1":"0","aria-haspopup":"dialog","data-tip":T("Status: the connection, the sign-in and the seal","Statut : la connexion, la connexion au compte et le sceau","Estati: koneksyon an, koneksyon kont lan ak sele a"),
     on:{click:function(){if(LV.status)LV.status.open();}}},h("span",{text:LV.online()?T("Online","En ligne"):T("Offline","Hors ligne")}));
   try{var lk=window.__cvLock&&__cvLock.state();if(lk&&lk.on)net.setAttribute("data-lock","1");}catch(e){}
+  if(LV.presence)net.appendChild(LV.presence.badge());   /* build 181: the status's dot at the key's corner (src/presence.js) */
+  if(LV.status&&LV.status.keyWords)LV.status.keyWords(net);   /* build 181: and its words, from the first moment (src/status.js) */
   var fold=UI.key("\u203a",function(){UI.fold(!UI.folded());},"small bar-fold",{id:"bar-fold"});  /* a Clavis key, in Clavis's colours */
   /* build 126. Her words (27 November 2026): "The Travel section and other latests additions have still not been added to the app ... please
      make it look more elegant and organised". The bar's keys stand in three groups, each with a little room and a fine line between them:
      the status; the rooms (the library, Fontes, Travel, now on the bar itself, and the history); and the app's own (Display, the Guide,
      About, the language). The rooms are named alike, with no stray glyph before one and not the others; Fontes keeps the family's mark. */
   var sep=function(){return h("i.cl-sep",{"aria-hidden":"true"});};
-  var pills=h("div.cluster",null,[fold,h("div.cl-row",null,[net,sep(),
+  /* build 177, her words (29 November 2026): "I want the live time added as a third button to Clavis' top bar": the live time, beside
+     Online (the third key of the simple bar, before the Menu); pressed, it opens the sky and the day (src/sky.js) */
+  var pills=h("div.cluster",null,[fold,h("div.cl-row",null,[net,LV.sky&&LV.sky.barKey?LV.sky.barKey():null,sep(),
     UI.key(T("Library","Bibliothèque","Bibliyotèk"),function(){LV.go("library");},"small wide",{id:"bar-library"}),
     LV.fontes&&LV.fontes.key?LV.fontes.key("wide",{id:"bar-fontes"}):UI.key("Fontes",function(){LV.fontes&&LV.fontes.open();},"small wide",{id:"bar-fontes"}),
     UI.key(T("Travel","Voyages","Vwayaj"),function(){LV.go("travel");},"small wide",{id:"bar-travel","data-tip":T("Flights, trains and fares: compare, book with the airline, and see when fares are lowest","Vols, trains et tarifs : comparer, réserver auprès de la compagnie, et voir quand les tarifs sont les plus bas","Vòl, tren ak pri: konpare, rezève ak konpayi a, epi wè kilè pri yo pi ba")}),
@@ -74,11 +82,21 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
   sm.title=T("Open the welcome door","Ouvrir la porte d’accueil","Louvri pòt akèy la");
   /* build 109: her words, "I also want a way to bring back Clavis' Introduction door from the main page ... I want the 3D animated logo
      button on the app's top left corner to be clickable and fufill that function". The seal plays its flourish, then the door opens. */
-  sm.addEventListener("click",function(){if(document.getElementById("door"))return;setTimeout(function(){UI.door(true);},LV.still()?0:620);});
+  /* build 155: the door opens once the seal's flourish has played (it opened at 0.62 s, in the middle of it, and covered the logo at once) */
+  sm.addEventListener("click",function(){if(document.getElementById("door"))return;if(LV.still()){UI.door(true);return;}var t0=Date.now();
+    (function wait(){if(document.getElementById("door"))return;if(!sm.getAttribute("data-flourish")||Date.now()-t0>1700){UI.door(true);return;}setTimeout(wait,50);})();});
   /* build 112: her words (26 November 2026), "The search bar already has the Everyday/Scholarly toggle on top of its text box but the same
      toggle buttons are duplicated on Clavis' header ... please remove the Everyday/Scholarly button toggle from Clavis' header and only leave
      the one that is on top of the search bar". The two index tabs stand on the search, on Home and on the results page (UI.modeTabs). */
-  b.appendChild(h("div.brandrow",null,[sm,brand]));b.appendChild(h("div.spacer"));b.appendChild(pills);UI.fold(UI.folded(),true);if(LV.studio&&LV.studio.side)LV.studio.side(b);};
+  b.appendChild(h("div.brandrow",null,[sm,brand]));b.appendChild(h("div.spacer"));b.appendChild(pills);UI.fold(UI.folded(),true);if(LV.studio&&LV.studio.side)LV.studio.side(b);UI.fitBar();};
+/* build 175: the bar measures itself. With every key on it, wherever a key would run past the window (a window a little over 1100 px,
+   a longer language, Home's masthead on one line), it folds as it does under 1100 px: the wide keys go into the Menu (html.cv-bar-tight). */
+UI.fitBar=function(){var de=document.documentElement,b=$("bar");if(!b)return;de.classList.remove("cv-bar-tight");if(de.getAttribute("data-bar")!=="full")return;
+  var W=window.innerWidth||de.clientWidth,ks=b.querySelectorAll(".cluster .key,.cluster .dd-btn");
+  for(var i=0;i<ks.length;i++){var k=ks[i];if(!k.offsetParent)continue;var r=k.getBoundingClientRect();if(r.right>W+1||r.left<-1){de.classList.add("cv-bar-tight");return;}}};
+(function(){var t=0;function soon(){if(t)return;t=requestAnimationFrame(function(){t=0;UI.fitBar();});}
+  window.addEventListener("resize",soon);LV.on("rendered",soon);LV.on("settings",function(k){if(k==="bar"||k==="lang"||k==="size"||k==="font"||k==="spacing")soon();});
+  try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(soon);}catch(e){}})();
 UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
   /* build 137, her words (28 November 2026): "The language toggle is far too low on the menu panel, it looks hidden when it should be easily
      found"; "The menu panel looks really plain and ugly, it needs a redesign as well". The language is the first thing in the Menu now; then
@@ -95,15 +113,21 @@ UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
      says what it holds its pointer tip; the apps' stones closer about their names. The tiles rise into place one after another as the Menu
      opens; under the pointer a tile lifts, a sheen crosses its medallion and its drawing sways (Motion: Calm and Still keep it still). */
   var MI={display:'<path d="M4 7.5h9.5M17.5 7.5H20M4 16.5h3.5M11.5 16.5H20"/><circle cx="15.5" cy="7.5" r="2"/><circle cx="9.5" cy="16.5" r="2"/>',
+    /* build 182: the Settings page's medallion, the sliders turned upright, so it is not the Display key's own */
+    settings:'<path d="M7.5 4v9.5M7.5 17.5V20M16.5 4v3.5M16.5 11.5V20"/><circle cx="7.5" cy="15.5" r="2"/><circle cx="16.5" cy="9.5" r="2"/>',
+    /* build 183: Custodia's medallion, a key whose bow is a dial */
+    custodia:'<circle cx="8" cy="12" r="4.3"/><circle cx="8" cy="12" r="1.4"/><path d="M12.3 12h8.2M17.4 12v3M20.2 12v2.3"/>',
     home:'<path d="M3.8 11.2 12 4.3l8.2 6.9"/><path d="M5.9 9.6V19.7h12.2V9.6"/><path d="M10.2 19.7v-5.2h3.6v5.2"/>',
     library:'<path d="M4.8 4.6h3.4v14.8H4.8z"/><path d="M9.7 4.6h3.4v14.8H9.7z"/><path d="m14.7 5.5 3.2-.8 3.4 14-3.2.8z"/><path d="M4.8 8.2h3.4M9.7 8.2h3.4"/>',
     fontes:null,
     travel:'<path d="M20.6 3.6 3.4 10.3l6.9 2.6 2.6 6.9z"/><path d="m10.3 12.9 10.3-9.3"/>',
     interpres:'<path d="M4.5 4.8h8.6a2 2 0 0 1 2 2v4.8a2 2 0 0 1-2 2H9.3l-3.1 2.8v-2.8H4.5a2 2 0 0 1-2-2V6.8a2 2 0 0 1 2-2z"/><path d="M17.6 9.2h1.9a2 2 0 0 1 2 2v4.6a2 2 0 0 1-2 2h-.9v2.8l-3-2.8h-2.6a2 2 0 0 1-2-1.9"/><path d="M6.6 8.4h4.6M6.6 10.6h3"/>',
+    vesta:'<ellipse cx="6.6" cy="16.4" rx="3.1" ry="1.6"/><ellipse cx="12.6" cy="12.5" rx="2.7" ry="1.4"/><ellipse cx="17.7" cy="8.9" rx="2.3" ry="1.2"/><path d="M2.8 20.3c3-.9 6-.9 9.1 0s6.1.9 9.3 0"/>',
     history:'<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M3.6 3.9v3.8h3.8"/><path d="M12 7.8V12l2.9 1.9"/>',
     guide:'<circle cx="12" cy="12" r="8.6"/><path d="m15.4 8.6-1.9 4.9-4.9 1.9 1.9-4.9z"/>',
     studio:'<path d="M12 3.2c2.9 2.2 4.3 4.6 4.3 7.2L12 19.6l-4.3-9.2c0-2.6 1.4-5 4.3-7.2z"/><path d="M12 11.2v8.4"/><circle cx="12" cy="10" r="1"/><path d="M8.5 20.8h7"/>',
-    about:'<circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4"/><path d="M12 7.6v.2"/>'};
+    about:'<circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4"/><path d="M12 7.6v.2"/>',
+    news:'<path d="M12 3.5l1.9 5.2 5.2 1.9-5.2 1.9L12 17.7l-1.9-5.2-5.2-1.9 5.2-1.9z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>'};
   function medal(k){var inner=k==="fontes"&&LV.fontes&&LV.fontes.SYMBOL?LV.fontes.SYMBOL.replace(/ width="14" height="14"/,""):MI[k]?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+MI[k]+'</svg>':null;
     return inner?h("span.mn-ico.mn-medal"+(k==="fontes"?".mn-fontes":""),{"aria-hidden":"true",html:'<i class="mn-glyph">'+inner+'</i>'}):null;}
   function row(ico,name,line,f,id,cls){var k=String(id||"").replace(/^mn-/,"");var m=medal(k);
@@ -113,41 +137,50 @@ UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
      own colour and the exact size of its key there; Scriba with its nib and sound waves, as there (src/clavis.css). The line that told
      what each app does is its tip now. */
   var NIB='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f0dca6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3.5c2.9 2.2 4.3 4.6 4.3 7.2L13.5 20l-4.3-9.3c0-2.6 1.4-5 4.3-7.2z"/><path d="M13.5 11.6V20"/><circle cx="13.5" cy="10.4" r="1"/><path d="M6 9c-.8.9-1.2 1.9-1.2 3s.4 2.1 1.2 3"/><path d="M3.6 7.2C2.6 8.6 2 10.4 2 12s.6 3.4 1.6 4.8"/></svg>';
-  function app(k,name,line,f,id){return UI.key([k==="scriba"?h("span.cv-nib",{"aria-hidden":"true",html:NIB}):null,h("b",{text:name})],go(f),"mn-app cv-gem cv-dock",
+  function app(k,name,line,f,id){return UI.key([k==="scriba"?h("span.cv-nib",{"aria-hidden":"true",html:NIB}):k==="fontes"&&LV.fontes&&LV.fontes.SYMBOL?h("span.cv-well",{"aria-hidden":"true",html:LV.fontes.SYMBOL}):null,h("b",{text:name})],go(f),"mn-app cv-gem cv-dock",
     {id:id,"data-gem":k==="slides"?"imago":k,"data-tip":line,"aria-label":name+": "+line});}
   function group(id,title,kids,cls){return h("div.mn-group",{"data-group":id},[h("div.eyebrow.mn-h",{text:title}),h("div."+(cls||"mn-grid"),null,kids.filter(Boolean))]);}
   var lang=h("div.mn-lang",{id:"mn-lang"},[h("span.mn-lang-l",null,[h("span.mn-globe",{"aria-hidden":"true",html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/></svg>'}),
-    h("span",{text:T("Language","Langue","Lang")})]),UI.seg(LV.LANGS,LV.lang(),function(v){UI.closeSheet();UI.setLang(v);},T("Language","Langue","Lang"))]);
+    h("span",{text:T("Language","Langue","Lang")})]),UI.seg(LV.LANGS,LV.code(),function(v){UI.closeSheet();UI.setLang(v);},T("Language","Langue","Lang"))]);
   var list=h("div.mn",null,[lang,
     row("🎛",T("Display and settings","Affichage et réglages","Afichaj ak reglaj"),T("Day and night, the bar, the text, every setting","Jour et nuit, la barre, le texte, chaque réglage","Jou ak lannwit, ba a, tèks la, chak reglaj"),function(){UI.settings();},"mn-display","mn-wide"),
     group("rooms",T("Rooms","Salles","Sal yo"),[
       row("🏠",T("Home","Accueil","Akèy"),T("The search and your folders","La recherche et vos dossiers","Rechèch la ak dosye ou yo"),function(){LV.go("home");},"mn-home"),
       row("📚",T("Your library","Votre bibliothèque","Bibliyotèk ou"),T("Everything kept on this device","Tout ce qui est gardé sur cet appareil","Tout sa ki kenbe sou aparèy sa a"),function(){LV.go("library");},"mn-library"),
-      row("⛲",T("Fontes","Fontes","Fontes"),T("The well of sources: cite, sort and export","Le puits des sources : citer, trier, exporter","Pi sous yo: site, klase, ekspòte"),function(){LV.fontes&&LV.fontes.open();},"mn-fontes"),
       row("✈️",T("Travel","Voyages","Vwayaj"),T("Flights, trains and fares","Vols, trains et tarifs","Vòl, tren ak pri"),function(){LV.go("travel");},"mn-travel"),
       /* build 142: Interpres, the translator (src/interpres.js) */
       row("🗣️","Interpres",T("Translate words and sentences, from dictionaries and people","Traduire mots et phrases, d’après les dictionnaires et les gens","Tradui mo ak fraz, dapre diksyonè ak moun"),function(){LV.go("interpres");},"mn-interpres"),
-      row("🕘",T("History","Historique","Istwa"),T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd"),function(){LV.go("history");},"mn-history")]),
+      row("🕘",T("History","Historique","Istwa"),T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd"),function(){LV.go("history");},"mn-history"),
+      /* build 179: Vesta, one step at a time (src/vesta.js) */
+      row("🪨","Vesta",T("One step at a time, for long research days","Une étape à la fois, pour les longues journées de recherche","Yon etap alafwa, pou jounen rechèch ki long"),function(){LV.go("vesta");},"mn-vesta"),
+      /* build 183: Custodia, every key Clavis keeps and its ways back (src/custodia.js) */
+      row("🗝","Custodia",T("Every key Clavis keeps, and its ways back","Chaque clé que garde Clavis, et ses chemins de retour","Chak kle Clavis kenbe, ak chemen pou tounen li yo"),function(){LV.go("custodia");},"mn-custodia"),
+      /* build 182: Settings, a page of its own (src/settings.js) */
+      row("🎛",T("Settings","Réglages","Reglaj"),T("Every setting, room by room, in cards","Chaque réglage, salle par salle, en cartes","Chak reglaj, sal pa sal, nan kat"),function(){LV.go("settings");},"mn-settings")]),
     /* build 130: the Desk's apps, whole (src/desk.js), named with no emoji beside them (her word); build 137: each with its own coloured mark */
     group("apps",T("Apps","Apps","Aplikasyon"),[
       app("tabula","Tabula",LV.desk.line("tabula"),function(){LV.desk.open("tabula");},"mn-tabula"),
       app("abacus","Abacus",LV.desk.line("abacus"),function(){LV.desk.open("abacus");},"mn-abacus"),
       app("slides","Imago",LV.desk.line("slides"),function(){LV.desk.open("slides");},"mn-imago"),
-      app("scriba","Scriba",LV.desk.line("scriba"),function(){LV.desk.open("scriba");},"mn-scriba")],"mn-dock"),
+      app("scriba","Scriba",LV.desk.line("scriba"),function(){LV.desk.open("scriba");},"mn-scriba"),
+      /* build 173: Fontes with the apps, in its own jewelled stone beside Scriba, as in Ingenium's row (it was among the Rooms) */
+      app("fontes","Fontes",T("The well of sources: cite, sort and export","Le puits des sources : citer, trier, exporter","Pi sous yo: site, klase, ekspòte"),function(){LV.fontes&&LV.fontes.open();},"mn-fontes")],"mn-dock"),
     group("clavis","Clavis",[
       row("🧭",T("Guided tour","Visite guidée","Vizit gide"),T("A short walk through Clavis","Une courte promenade dans Clavis","Yon ti pwomnad nan Clavis"),function(){LV.tour&&LV.tour.start();},"mn-guide"),
+      /* build 173, her words (3 December 2026): What's new second, after the Guided tour, the Author Studio third, About Clavis last */
+      row("✨",T("What's new","Quoi de neuf","Sa ki nouvo"),T("The latest builds, newest first","Les dernières versions, les plus récentes d’abord","Dènye vèsyon yo, sa ki pi nouvo yo an premye"),function(){UI.whatsNew();},"mn-news"),
       /* build 131: the Author Studio, before About as in Ingenium's bar (src/studio.js); an edition carries none */
       LV.studio&&LV.studio.allowed()?row("🖋️",T("Author Studio","Atelier de l’auteur","Atelye otè a"),T("Troubleshoot, words, names, the Menu, the look and your own additions","Dépannage, mots, noms, le Menu, l’apparence et vos propres ajouts","Depanaj, mo, non, Meni an, aparans lan ak pwòp ajou pa w"),function(){LV.studio.open();},"mn-studio"):null,
       row("ℹ️",T("About Clavis","À propos de Clavis","Apropo Clavis"),T("Who made it, and its build","Qui l’a fait, et sa version","Ki moun ki fè l, ak vèsyon li"),function(){UI.about();},"mn-about")])]);
   if(LV.studio&&LV.studio.side)LV.studio.side(list,go);
   /* the day, in the Latin capitals the bar and the family's cards carry (XXVIII · NOVEMBRIS · MMXXVI), under the Menu's title */
-  list.insertBefore(h("div.mn-motto",{"aria-hidden":"true",text:"Clavis · "+LV.latinDate()}),list.firstChild);
+  list.insertBefore(LV.liveDate(h("div.mn-motto",{"aria-hidden":"true"}),function(){return "Clavis · "+LV.latinDate();}),list.firstChild);
   var n=0;[].forEach.call(list.querySelectorAll(".mn-lang,.key.mn-row,.key.mn-app,.mn-h"),function(e){e.style.setProperty("--i",String(n++));});
   var s=UI.sheet({title:T("Menu","Menu","Meni"),body:list});if(s&&s.el)s.el.classList.add("mn-sheet");};
 /* the language: English, Français or Kreyòl, the same choice in the bar, the menu and Display */
 UI.setLang=function(l){LV.set("lang",l);UI.bar();UI.render();};
 UI.langPick=function(cls){var s=h("select.langsel"+(cls?"."+cls:""),{id:"bar-lang","aria-label":T("Language","Langue"),title:T("Language","Langue"),
-  on:{change:function(){UI.setLang(s.value);}}},LV.LANGS.map(function(o){return h("option",{value:o[0],selected:LV.lang()===o[0],text:o[1]});}));return s;};
+  on:{change:function(){UI.setLang(s.value);}}},LV.LANGS.map(function(o){return h("option",{value:o[0],selected:LV.code()===o[0],text:o[1]});}));return s;};
 UI.setMode=function(m){LV.set("mode",m);LV.qsa(".mode .key").forEach(function(k){k.setAttribute("aria-pressed",k.id==="mode-"+m?"true":"false");});
   var r=LV.route();if(r.path==="search"&&r.p.q)LV.go("search",{q:r.p.q,m:m,t:Q().TABS[m][0].id});else LV.go("home");};
 UI.net=function(){var n=$("net");if(!n)return;var on=LV.online();n.setAttribute("data-on",on?"1":"0");n.firstChild.textContent=on?T("Online","En ligne"):T("Offline","Hors ligne");};
@@ -194,10 +227,21 @@ UI.submit=function(q,tab){q=String(q||"").trim();if(!q)return;var mode=LV.S.mode
   if(LV.support)LV.support.searched(q,mode);LV.hist.add({kind:"q",q:q,mode:mode,tab:p.t});LV.go("search",p);};
 
 /* ---------- the door: the first card, as Inkwell's ---------- */
-UI.door=function(force){if(!force&&(!LV.S.door||sessionStorage.getItem("lv_door")))return;try{sessionStorage.setItem("lv_door","1");}catch(e){}
-  var d=h("div.door",{id:"door",role:"dialog","aria-modal":"true","aria-labelledby":"door-title"});
-  function shut(then){d.remove();document.removeEventListener("keydown",esc,true);if(then)then();else{var q=$("q");if(q)q.focus();}}
+UI.door=function(force){if(!force&&(LV.straightIn||!LV.S.door||sessionStorage.getItem("lv_door")))return;try{sessionStorage.setItem("lv_door","1");}catch(e){}
+  var d=h("div.door.door157",{id:"door",role:"dialog","aria-modal":"true","aria-labelledby":"door-title"});
+  /* build 157, her words (29 November 2026): "I also don't love the small size of the introduction door of the app and I think that it should be
+     expanded to fill the entire page the same way that Ingenium's and Phaistos' introduction doors are without having seeing the app's
+     homepage in the background of the introduction door, please redesign the Clavis introduction door and give it its own unique design".
+     The door is a page of its own: Clavis's paper fills the screen, an engraved planisphere (the astrolabe's own plate) lies faint and still
+     behind it, and the three things Clavis does stand side by side as three raised cards. */
+  d.appendChild(h("div.door-plate",{"aria-hidden":"true",html:UI.doorPlate()}));
+  /* build 155: the door goes softly (its veil fades), then is taken away */
+  function shut(then,now){document.removeEventListener("keydown",esc,true);if(d.__leaving)return;d.__leaving=true;UI.doorShut=null;
+    function gone(){d.remove();if(LV.doorScene&&LV.doorScene.gone){try{LV.doorScene.gone();}catch(e){}}if(then)then();else if(!now){var q=$("q");if(q)q.focus();}}
+    if(now||LV.still()){gone();return;}d.classList.add("door-leaving");setTimeout(gone,Math.round(230*(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dur"))||1)));}
   function esc(e){if(e.key==="Escape"){e.preventDefault();shut();}}
+  /* build 173: something handed to Clavis to open takes it straight past the door, at once (src/tabs.js X.straight) */
+  UI.doorShut=function(now){shut(null,!!now);};
   var straight=h("input",{type:"checkbox",checked:!LV.S.door,on:{change:function(){LV.set("door",!straight.checked);}}});
   /* build 134, her words (27 November 2026): "Why are there TWO auto buttons on the Introduction door and why does the original one still add
      the tan shading??? I told you that I wanted it GONE! I also want the black "auto" button removed as well. I want the original button to
@@ -205,21 +249,78 @@ UI.door=function(force){if(!force&&(!LV.S.door||sessionStorage.getItem("lv_door"
      now, and follows this device (Wisteria by day, Aubergine by night); the tan Dusk it used to give is gone from Clavis. */
   var dress=UI.seg([["day","☀"],["auto","◖"],["night","☾"]],LV.S.dressHold||LV.S.dress==="dusk"?"auto":LV.S.dress,function(v){LV.set("dress",v);},T("Day, Auto or Night","Jour, Auto ou Nuit","Jou, Oto oswa Lannwit"));
   dress.classList.add("dress3");LV.qsa(".key",dress).forEach(function(k,i){var l=[T("Day","Jour","Jou"),T("Auto: follows this device’s day and night","Auto : suit le jour et la nuit de cet appareil","Oto: swiv jou ak lannwit aparèy sa a"),T("Night","Nuit","Lannwit")][i];k.setAttribute("aria-label",l);k.setAttribute("data-tip",l);k.classList.add("icon");});
-  var card=h("div.door-card",null,[dress,UI.seal("seal-big"),h("h1",{id:"door-title",tabindex:"-1",text:"Clavis"}),h("div.strap",null,h("span",{text:T("An offline search engine","Un moteur de recherche hors ligne")})),
-    h("p.say",{text:T("Clavis is a key to what you are looking for: the open web and the scholarly record when you are online, and everything you have kept when you are not. No AI writes your answers, no advertiser sees your questions, and what you keep stays on this device.",
-      "Clavis est une clé pour ce que vous cherchez : le web ouvert et les travaux savants quand vous êtes en ligne, et tout ce que vous avez gardé quand vous ne l’êtes pas. Aucune IA n’écrit vos réponses, aucun annonceur ne voit vos questions, et ce que vous gardez reste sur cet appareil.")}),
-    h("p.door-tour",null,[T("New here? ","Nouveau ici ? "),h("a",{href:"#",on:{click:function(e){e.preventDefault();shut(function(){LV.tour&&LV.tour.start();});}},style:{"font-weight":"650"}},T("Take the guided tour","Faire la visite guidée"))]),
-    h("div.acts",null,[UI.key(T("Open the search","Ouvrir la recherche"),function(){LV.set("mode","everyday");UI.bar();shut();if(LV.route().path!=="home")LV.go("home");else UI.render();},"primary",{id:"door-open"}),
-      UI.key(T("Scholarly search","Recherche savante"),function(){LV.set("mode","scholarly");UI.bar();shut();LV.go("home");UI.render();},"",{id:"door-scholar"})]),
-    h("label.switch",null,[straight,h("span.track",{"aria-hidden":"true"}),T("Open straight to the search from now on","Ouvrir directement la recherche désormais")]),
-    h("hr.rule"),h("div.sign",{text:T("Designed and built by ","Conçu et réalisé par ")+LV.AUTHOR}),h("div.copy",{text:"© "+LV.YEAR+" "+LV.AUTHOR+T(". All rights reserved.",". Tous droits réservés.")})]);
+  /* build 148, her words (29 November 2026): "The introduction door should mention the web browser instead of the scholarly search and the
+     entire introduction should be redesigned to be more refined." So the door says what Clavis is in three quiet lines (it searches, it
+     browses, it keeps), each with its small gold mark; its keys open the search or a new tab of Clavis's own browser (in a web browser,
+     Browse); the rest is as she approved it: Day, Auto and Night, the seal, the guided tour, the way straight in, and her name. */
+  var tabs=!!(LV.tabs&&LV.tabs.able&&LV.tabs.able());
+  /* build 159, her words (29 November 2026): "I want you animate the flat cards on Clavis' new introduction door and make them clickable and animated upon
+     hover": each card lifts under the pointer, sinks when pressed, and opens what it names (the search, the browser, the library) */
+  /* build 173, her words (3 December 2026): "I want the small flat circled symbols on the "It searches, It browses, and It keeps" button cards ...
+     to also be redesigned and reworded, it sounds weird as well for the introduction door". Each card's mark is a raised porcelain plate with
+     its own picture (a glass to search, a compass to browse, Clavis's key to keep), and each says plainly what it does. */
+  function line(mark,title,say,go){var li=h("li.dl",{tabindex:"0",role:"button","aria-label":title},[h("span.dl-mark.dl-plate",{"aria-hidden":"true"},h("span.dl-em",{text:mark})),h("div.dl-t",null,[h("b",{text:title}),h("span",{text:say})])]);
+    if(go){li.addEventListener("click",go);li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});}return li;}
+  var M={search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>',
+    browse:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 9h17M7 7h.01M9.5 7h.01"/></svg>',
+    keep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5h10v15l-5-3.4-5 3.4z"/></svg>'};
+  /* build 176: the guided tour is a raised key, as every key on the door is (nothing flat) */
+  var tour=h("p.door-tour",null,[T("New here? ","Nouveau ici ? ","Nouvo isit la? "),UI.key(T("Take the guided tour","Faire la visite guidée","Fè vizit gide a"),function(){shut(function(){LV.tour&&LV.tour.start();});},"small",{id:"door-tour"})]);
+  d.appendChild(dress);
+  /* build 173, her words (3 December 2026): "The language option should be added to Clavis' introduction door to make it more accessible to
+     bilingual users". English, Français or Kreyòl, at the door's top left: the door is drawn again in the language chosen, and so is Clavis */
+  var langs=UI.seg(LV.LANGS,LV.code(),function(v){LV.set("lang",v);try{UI.bar();UI.render();}catch(e){}var keep=d.__leaving;d.__leaving=true;document.removeEventListener("keydown",esc,true);d.remove();if(!keep)UI.door(true);},T("Language","Langue","Lang"));
+  langs.classList.add("door-langs");d.appendChild(langs);
+  /* build 176, her words (4 December 2026): "I choose this design for the introduction door, please commit and push it everywhere" (I, Beside,
+     of three live designs), then "remove the superfluous ... logo that is on top of the Clavis title on the introduction door, it makes no
+     sense there". The logo is the astrolabe itself, at its full size beside the words (src/home175.js LV.doorScene: Home's own astrolabe,
+     under Home's rule for light on the device), so no smaller seal stands above the name (it stands there only if the astrolabe cannot be
+     drawn); the door is laid out as Home is, the three cards as three rows, the signature under both. On a phone the astrolabe stands
+     above the words. */
+  var art=null;try{art=LV.doorScene?LV.doorScene():null;}catch(e){art=null;if(LV.err)LV.err(e,"door astrolabe");}
+  var words=h("div.door-words",null,[art?null:UI.seal("seal-big"),h("h1",{id:"door-title",tabindex:"-1",text:"Clavis"}),
+    h("div.strap",null,h("span",{text:T("Search · Browse · Keep","Chercher · Naviguer · Garder","Chèche · Navige · Kenbe")})),
+    h("p.motto",{text:T("A key to what you are looking for.","Une clé pour ce que vous cherchez.","Yon kle pou sa w ap chèche.")}),
+    /* build 157, her words: "The 'New here? Take the Guided Tour' prompt looks off being placed so low on the introduction door ... it should be
+       moved up to be placed higher on the introduction door, possibly under the A key to what you are looking for." */
+    tour,
+    h("ul.door-lines",null,[
+      line("🔎",T("Search the web","Chercher sur le web","Chèche sou entènèt la"),T("The open web and the scholarly record, every result saying where it came from. No AI writes your answers.","Le web ouvert et les travaux savants, chaque résultat disant d’où il vient. Aucune IA n’écrit vos réponses.","Entènèt ouvè a ak travay akademik yo, chak rezilta di ki kote li soti. Pa gen IA k ap ekri repons ou."),function(){var k=document.getElementById("door-open");if(k)k.click();}),
+      line("🧭",T("Browse in your own tabs","Naviguer dans vos onglets","Navige nan pwòp onglè ou"),T("Every page opens in a tab of Clavis, your notes and side buttons beside you, and nothing of yours is handed to the site.","Chaque page s’ouvre dans un onglet de Clavis, vos notes et vos boutons latéraux à vos côtés, et rien de vous n’est donné au site.","Chak paj louvri nan yon onglè Clavis, nòt ou ak bouton akote ou yo kote w, epi yo pa bay sit la anyen ki pou ou."),function(){var k=document.getElementById("door-browse");if(k)k.click();}),
+      line("🗝️",T("Keep what you find","Garder ce que vous trouvez","Kenbe sa ou jwenn"),T("What you keep stays on this device, sealed when you sign in, and ready with no connection.","Ce que vous gardez reste sur cet appareil, scellé quand vous vous connectez, et prêt sans connexion.","Sa w kenbe rete sou aparèy sa a, sele lè w konekte, epi pare san koneksyon."),function(){shut(function(){LV.go("library");});})]),
+    /* build 176: the door opens onto Home, and Home's astrolabe (or its plate) turns once round, as a key turns in a lock */
+    h("div.acts",null,[UI.key(T("Open the search engine","Ouvrir le moteur de recherche","Louvri motè rechèch la"),function(){LV.set("mode","everyday");UI.bar();
+        shut(function(){var q=$("q");if(q)q.focus();if(LV.homeSpin)LV.homeSpin();});if(LV.route().path!=="home")LV.go("home");else UI.render();},"primary",{id:"door-open"}),
+      tabs?UI.key(T("Open the web browser","Ouvrir le navigateur web","Louvri navigatè entènèt la"),function(){shut(function(){LV.tabs.home();});},"",{id:"door-browse"})
+        :UI.key(T("Browse the web","Naviguer sur le web","Navige sou entènèt la"),function(){
+          /* build 158, her words: "I shouldn't see the search engine page when I click on to go to the web browser page from the introduction door": the
+             door may be drawn before the app has said it has tabs, so the choice is made when it is pressed: the browser's New tab in the computer apps */
+          if(LV.tabs&&LV.tabs.able&&LV.tabs.able()){shut(function(){LV.tabs.home();});return;}   /* build 160: the browser's own Home */
+          LV.set("mode","browse");UI.bar();shut();if(LV.route().path!=="home")LV.go("home");else UI.render();},"",{id:"door-browse"})]),
+    h("label.switch",null,[straight,h("span.track",{"aria-hidden":"true"}),T("Open straight to the search from now on","Ouvrir directement la recherche désormais","Louvri rechèch la tou dwat apati kounye a")])]);
+  var foot=h("div.door-foot",null,[h("hr.rule"),h("div.sign",{text:T("Designed and built by ","Conçu et réalisé par ","Konsepsyon ak fabrikasyon pa ")+LV.AUTHOR}),h("div.copy",{text:"© "+LV.YEAR+" "+LV.AUTHOR+T(". All rights reserved.",". Tous droits réservés.",". Tout dwa rezève.")})]);
+  var card=h("div.door-card.door148.door176",null,art?[art,words,foot]:[words,foot]);
+  if(art)d.classList.add("door-beside");
   d.appendChild(card);document.body.appendChild(d);document.addEventListener("keydown",esc,true);setTimeout(function(){var t=$("door-title");if(t)t.focus({preventScroll:true});},50);};
+
+/* build 157: the door's engraving, the astrolabe's own plate (its almucantars, the hour lines, the tropics and the ecliptic, the rete's star
+   pointers), drawn once in gold lines and laid faint behind the door; still (nothing turns at rest) */
+UI.doorPlate=function(){var c=500,o='<svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="currentColor">';
+  o+='<circle cx="500" cy="500" r="470" stroke-width="2.2"/><circle cx="500" cy="500" r="452" stroke-width=".8"/>';
+  for(var i=0;i<72;i++){var a=i*5*Math.PI/180,r1=i%6===0?420:436;o+='<line x1="'+(c+r1*Math.cos(a)).toFixed(1)+'" y1="'+(c+r1*Math.sin(a)).toFixed(1)+'" x2="'+(c+452*Math.cos(a)).toFixed(1)+'" y2="'+(c+452*Math.sin(a)).toFixed(1)+'" stroke-width="'+(i%6===0?1.4:.7)+'"/>';}
+  [380,300,215].forEach(function(r,i){o+='<circle cx="500" cy="500" r="'+r+'" stroke-width="'+(i===0?1.2:.8)+'"/>';});
+  for(var k=0;k<9;k++){var rr=330-k*34,cy=560-k*30;o+='<circle cx="500" cy="'+cy+'" r="'+rr+'" stroke-width=".7" stroke-dasharray="'+(k%2?"3 7":"none")+'"/>';}
+  o+='<line x1="30" y1="500" x2="970" y2="500" stroke-width=".8"/><line x1="500" y1="30" x2="500" y2="970" stroke-width=".8"/>';
+  o+='<circle cx="500" cy="430" r="262" stroke-width="1.6"/><circle cx="500" cy="430" r="250" stroke-width=".6"/>';
+  [[28,330],[74,300],[121,350],[166,280],[214,342],[259,300],[305,356],[350,312]].forEach(function(s){var a=s[0]*Math.PI/180,x=c+s[1]*Math.cos(a),y=c+s[1]*Math.sin(a);
+    o+='<path d="M'+x.toFixed(1)+' '+y.toFixed(1)+' l-9 -18 l9 6 l9 -6 z" fill="currentColor" stroke="none" transform="rotate('+(s[0]+90)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.4" fill="currentColor" stroke="none"/>';});
+  return o+'</g></svg>';};
 
 /* ---------- the router's rooms ---------- */
 UI.render=function(){var r=LV.route(),m=$("main"),g=++UI.gen;UI.closeSheet(true);
   if(r.p.m&&r.p.m!==LV.S.mode&&(r.p.m==="everyday"||r.p.m==="scholarly"||r.p.m==="browse")){LV.S.mode=r.p.m;LV.save();UI.bar();}
   LV.clear(m);document.title="Clavis";
-  var view={home:UI.home,search:UI.results,read:UI.reader,paper:UI.paper,author:UI.author,library:UI.library,history:UI.history,travel:UI.travel,interpres:UI.interpres,mine:UI.mine}[r.path]||UI.home;
+  var view={home:UI.home,search:UI.results,read:UI.reader,paper:UI.paper,author:UI.author,library:UI.library,history:UI.history,travel:UI.travel,interpres:UI.interpres,mine:UI.mine,vesta:UI.vesta,custodia:UI.custodia,settings:UI.settingsPage}[r.path]||UI.home;
   try{view(m,r.p,g);}catch(e){console.error(e);if(LV.err)LV.err(e,"page "+r.path);m.appendChild(h("div.view",null,UI.oops(e)));}
   if(r.path!=="home")UI.crumbs(m,r);
   LV.emit("rendered",r);};
@@ -234,7 +335,7 @@ UI.back=function(){if((LV.navDepth||0)>0)history.back();else LV.go("home");};
     if(e.key==="["){e.preventDefault();UI.back();}else if(e.key==="]"){e.preventDefault();history.forward();}});})();
 UI.crumbs=function(m,r){var v=m.querySelector(".view");if(!v)return;
   var here={search:T("Results","Résultats","Rezilta"),read:T("Reading","Lecture","Lekti"),paper:T("A paper","Un article","Yon atik"),author:T("An author","Un auteur","Yon otè"),
-    library:T("Your library","Votre bibliothèque","Bibliyotèk ou"),history:T("History","Historique","Istwa"),travel:T("Travel","Voyages","Vwayaj"),interpres:"Interpres",
+    library:T("Your library","Votre bibliothèque","Bibliyotèk ou"),history:T("History","Historique","Istwa"),travel:T("Travel","Voyages","Vwayaj"),interpres:"Interpres",vesta:"Vesta",custodia:"Custodia",settings:T("Settings","Réglages","Reglaj"),
     mine:LV.studio&&LV.studio.pageName?LV.studio.pageName(r.p.p):""}[r.path]||"";
   var nav=h("nav.crumbs",{id:"crumbs","aria-label":T("Where you are","Où vous êtes","Kote ou ye")},[
     UI.key(T("‹ Back","‹ Retour","‹ Retounen"),UI.back,"tiny crumb-back",{id:"crumb-back","data-tip":T("Back to where you were","Retour où vous étiez","Retounen kote ou te ye")}),
@@ -251,7 +352,7 @@ UI.modeTabs=function(mode){return h("div.dtabs",{role:"group","aria-label":T("Ki
     /* build 146, her words (29 November 2026): "The current layout's only change should be an added button next to everyday and scholarly buttons
        for browsing" */
     ["browse",T("Browse","Naviguer","Navige"),"III",T("Browse: the whole web, ten results at a time, or type an address to open the page","Naviguer : tout le web, dix résultats à la fois, ou tapez une adresse pour ouvrir la page","Navige: tout entènèt la, dis rezilta alafwa, oswa tape yon adrès pou louvri paj la")]].map(function(x){
-    return h("button.dtab",{type:"button",id:"dtab-"+x[0],"aria-pressed":mode===x[0]?"true":"false","data-tip":x[3],on:{click:function(){if(LV.S.mode===x[0])return;UI.setMode(x[0]);if(LV.route().path==="home")UI.render();}}},[h("span.ix",{"aria-hidden":"true",text:x[2]}),x[1]]);}));};
+    return h("button.dtab",{type:"button",id:"dtab-"+x[0],"aria-pressed":mode===x[0]?"true":"false","data-tip":x[3],on:{click:function(){/* build 158, her words: "I want clicking on the \u201cBrowse\u201d tab on Clavis\u2019 homepage search text box to actually change and open the new page tab on Clavis\u2019 web browser page" */if(x[0]==="browse"){/* build 175: always the browser's Home (src/home175.js UI.browseHome) */if(UI.browseHome){UI.browseHome();return;}if(LV.tabs&&LV.tabs.able&&LV.tabs.able()){LV.tabs.home();return;}}if(LV.S.mode===x[0])return;UI.setMode(x[0]);if(LV.route().path==="home")UI.render();}}},[h("span.ix",{"aria-hidden":"true",text:x[2]}),x[1]]);}));};
 
 /* ---------- home ---------- */
 /* build 109: her words (22 November 2026), "Clavis does not need to mimick Google and have an oversized logo and Title directly above the
@@ -267,6 +368,8 @@ UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home.h109");m.appendChild(v
     h("p.qhint",{text:LV.online()?T("Press / to search from anywhere. Nothing you keep leaves this device.","Appuyez sur / pour chercher de partout. Rien de ce que vous gardez ne quitte cet appareil.")
       :T("No connection: Clavis searches what this device keeps.","Pas de connexion : Clavis cherche dans ce que cet appareil garde.")})]);
   v.appendChild(h("div.drawer",null,[tabs,front]));
+  /* build 164: in the tablet's app, until Clavis is the tablet's browser or she says not now, the offer to make it so (src/browser.js) */
+  /* build 169: the offer is a popup now (src/browser.js X.askPop), never a card on a Home */
   /* build 111: the catalogue's cards as before, deepened (her words, 22 November 2026: "I prefer the way they looked before but with the 3D
      look deepened and the animations added ... with the buttons worked into the folders in the design"): two more cards stand behind each
      one and fan out under the pointer as the card rises and leans; its keys are brass label plates set into its foot */
@@ -286,8 +389,10 @@ UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home.h109");m.appendChild(v
       return UI.key((l.url?"🔖 ":"🔎 ")+(l.q||l.title||l.url),function(){if(l.q){LV.later.remove(l.id);UI.submit(l.q);}else window.open(l.url,"_blank","noopener");},"small",
         {"data-tip":l.q?T("Search it now","Le chercher maintenant","Chèche l kounye a"):T("Open the page you kept for later","Ouvrir la page gardée pour plus tard","Louvri paj ou te kenbe pou pita")});}))])));
   else cat.appendChild(card(T("On your desk","Sur votre bureau","Sou biwo ou"),[h("p.say",{text:T("Your sources, your notes and the trail of what you have searched.","Vos sources, vos notes et la trace de ce que vous avez cherché.","Sous ou yo, nòt ou yo ak tras sa w te chèche.")}),
-    h("div.acts",null,[(LV.fontes&&LV.fontes.key?LV.fontes.key("",{id:"home-fontes"}):UI.key("Fontes",function(){LV.fontes&&LV.fontes.open();},"small")),
-      UI.key(T("History","Historique"),function(){LV.go("history");},"small",{"data-tip":T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd")}),
+    /* build 173, her words (3 December 2026): "the History button just looks awkward in the middle with no emojis or symbols. It might look
+       better if it was moved to the top of list or gained its own emoji symbols": History heads the desk's lines, with its own mantel clock */
+    h("div.acts",null,[UI.key(T("🕰️ History","🕰️ Historique","🕰️ Istwa"),function(){LV.go("history");},"small",{id:"home-history","data-tip":T("Every search and page, in order","Chaque recherche et chaque page, dans l’ordre","Chak rechèch ak chak paj, nan lòd")}),
+      (LV.fontes&&LV.fontes.key?LV.fontes.key("",{id:"home-fontes"}):UI.key("Fontes",function(){LV.fontes&&LV.fontes.open();},"small")),
       UI.key(T("✈️ Travel","✈️ Voyages","✈️ Vwayaj"),function(){LV.go("travel");},"small",{id:"home-travel","data-tip":T("Flights, trains and fares: compare, book with the airline, and see when fares are lowest","Vols, trains et tarifs : comparer, réserver auprès de la compagnie et voir quand les tarifs sont les plus bas","Vòl, tren ak pri: konpare, rezève ak konpayi a epi wè ki lè pri yo pi ba")}),
       /* build 143, her words (28 November 2026): "The Interpres button is out of format and badly placed on the "Kept on this device"
          folder": it is one of the desk's ruled lines now, after Travel, as Fontes, History and Travel are */
@@ -301,8 +406,22 @@ UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home.h109");m.appendChild(v
   /* each drawing of Home writes onto its own folder only (two drawings close together had both written onto the newer one) */
   LV.hist.all().then(function(hs){var c=lastCard;if(!c||!c.isConnected||LV.qs(".ic-face .acts",c))return;var face=LV.qs(".ic-face",c)||c,qs=[],seen={};hs.forEach(function(e){if(e.kind==="q"&&!seen[e.q]&&qs.length<5){seen[e.q]=1;qs.push(e);}});if(!qs.length)return;
     var say=LV.qs("p.say",face);if(say)say.remove();c.classList.add("ic-list");
-    face.appendChild(h("div.acts",null,qs.map(function(e){return UI.key((e.mode==="scholarly"?"🎓 ":"")+e.q,function(){LV.set("mode",e.mode||"everyday");UI.bar();UI.submit(e.q);},"small",
-      {"data-tip":(e.mode==="scholarly"?T("Search the scholarly record again for this","Chercher à nouveau ceci dans la recherche savante","Chèche sa ankò nan rechèch akademik"):T("Search for this again","Chercher ceci à nouveau","Chèche sa ankò"))});})));});
+    /* build 173, her words (3 December 2026): "I want to be able to select and remove past searches from the 'Pick up where you left off'
+       folder": each search has its own remove key (×) at its end, and Choose lets several be ticked and removed at once. A search removed is
+       forgotten every time it was made, in History too (src/offline.js forgetSearch). */
+    var picked={},rm=null;function count(){var n=Object.keys(picked).length;if(rm){rm.disabled=!n;rm.textContent=n?T("Remove "+n,"Retirer "+n,"Retire "+n):T("Remove","Retirer","Retire");}}
+    function forget(list){Promise.all(list.map(function(q){return LV.hist.forgetSearch(q);})).then(function(){LV.toast(list.length>1?T("Searches removed.","Recherches retirées.","Rechèch yo retire."):T("Search removed.","Recherche retirée.","Rechèch la retire."));UI.render();});}
+    var acts=h("div.acts.pk",null,qs.map(function(e){var k=UI.key((e.mode==="scholarly"?"🎓 ":"")+e.q,function(){if(c.classList.contains("pk-choosing")){cb.checked=!cb.checked;tick();return;}LV.set("mode",e.mode||"everyday");UI.bar();UI.submit(e.q);},"small",
+      {"data-tip":(e.mode==="scholarly"?T("Search the scholarly record again for this","Chercher à nouveau ceci dans la recherche savante","Chèche sa ankò nan rechèch akademik"):T("Search for this again","Chercher ceci à nouveau","Chèche sa ankò"))});
+      var cb=h("input.pk-cb",{type:"checkbox","aria-label":T("Choose: ","Choisir : ","Chwazi: ")+e.q,on:{change:function(){tick();}}});
+      function tick(){if(cb.checked)picked[e.q]=1;else delete picked[e.q];count();}
+      var x=h("button.pk-x",{type:"button","aria-label":T("Remove this search","Retirer cette recherche","Retire rechèch sa a"),title:T("Remove this search","Retirer cette recherche","Retire rechèch sa a"),on:{click:function(ev){ev.stopPropagation();forget([e.q]);}}},"×");
+      return h("div.pk-row",null,[cb,k,x]);}));
+    face.appendChild(acts);
+    var choose=h("button.pk-tool",{type:"button",on:{click:function(){var on=!c.classList.contains("pk-choosing");c.classList.toggle("pk-choosing",on);choose.textContent=on?T("Done","Terminé","Fini"):T("Choose","Choisir","Chwazi");
+        if(!on){picked={};LV.qsa(".pk-cb",c).forEach(function(b){b.checked=false;});count();}}}},T("Choose","Choisir","Chwazi"));
+    rm=h("button.pk-tool.pk-rm",{type:"button",disabled:true,on:{click:function(){var l=Object.keys(picked);if(l.length)forget(l);}}},T("Remove","Retirer","Retire"));
+    face.appendChild(h("div.pk-tools",null,[choose,rm]));});
   LV.qsa(".icard",v).forEach(UI.lean);
   /* build 136: each folder has a name of its own (the Author Studio's Additions, Hidden, can set one aside) */
   LV.qsa(".catalogue > .icard",v).forEach(function(c,i){var n=["recent","desk","kept"][i];if(n)c.setAttribute("data-card",n);});
@@ -452,7 +571,10 @@ UI.imageStrip=function(q,g){var b=h("div.block",null,[h("div.bh",null,[h("h2",{t
   LV.search.imagesFor(q).then(function(items){if(UI.stale(g)||!items.length)return;items.forEach(function(x){s.appendChild(UI.imageTile(x));});b.hidden=false;});return b;};
 /* build 146: Places kept small (her words: "while keeping the size of the places page small"): a shorter map, each place one short line of
    where it is (town, region, country), the first named the best match, and the sources that found it */
-UI.places=function(list,items){var map=h("iframe",{title:T("Map","Carte"),style:{width:"100%",height:"260px",border:"0","border-radius":"var(--r-lg)","box-shadow":"var(--card)",background:"var(--bg-2)"},loading:"lazy",referrerpolicy:"no-referrer"});
+/* build 186, the security review: the map is OpenStreetMap's own page in a frame, held in a sandbox. It runs its own scripts at its own address
+   and may open its links in a new window, but it can never move Clavis's window to another page (no top navigation) */
+UI.places=function(list,items){var map=h("iframe",{title:T("Map","Carte"),style:{width:"100%",height:"260px",border:"0","border-radius":"var(--r-lg)","box-shadow":"var(--card)",background:"var(--bg-2)"},loading:"lazy",referrerpolicy:"no-referrer",
+  sandbox:"allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"});
   function show(x){var bb=x.place.bbox||[],b=bb.length===4?[+bb[2],+bb[0],+bb[3],+bb[1]]:[x.place.lon-.02,x.place.lat-.02,x.place.lon+.02,x.place.lat+.02];
     map.src="https://www.openstreetmap.org/export/embed.html?bbox="+b.map(function(n){return n.toFixed(5);}).join("%2C")+"&layer=mapnik&marker="+x.place.lat.toFixed(5)+"%2C"+x.place.lon.toFixed(5);}
   list.appendChild(h("div.block",null,[map,h("p.small.muted",{style:{margin:".35rem 0 0"}},[T("Map data © ","Données cartographiques © "),h("a",{href:"https://www.openstreetmap.org/copyright",target:"_blank",rel:"noopener noreferrer",text:T("OpenStreetMap contributors","contributeurs d’OpenStreetMap")})])]));
@@ -486,7 +608,14 @@ UI.related=function(q,items){var seen={},out=[];seen[LV.fold(q)]=1;
   if(out.length<2)return null;
   return h("div.block.related",{id:"related"},[h("div.bh",null,h("h2",{text:T("Related searches","Recherches associées","Rechèch ki gen rapò")})),
     h("div.relchips",null,out.map(function(t){return UI.key(t,function(){UI.submit(t);},"small",{"data-tip":T("Search it","Le chercher","Chèche l")});}))]);};
-UI.didYou=function(s){return h("p.didyou",null,[T("Did you mean ","Vouliez-vous dire "),h("button",{type:"button",on:{click:function(){UI.submit(s);}}},s),"?"]);};
+/* build 157, her words (29 November 2026): "The 'Did you mean what i keep?' needs to be written in correct grammar and should have the proper
+   letters capitalised and corrected." The suggestion is written as a sentence would write it (its first letter capital, "I" a capital
+   wherever it stands alone), between quotation marks, with each language's own punctuation. */
+UI.tidyQ=function(s){s=String(s||"").replace(/\s+/g," ").trim();
+  s=s.replace(/(^|[\s"“(])i(?=$|[\s,.;:!?"”)]|['’](?:m|ve|d|ll)\b)/g,function(m,a){return a+"I";});
+  return s.charAt(0).toUpperCase()+s.slice(1);};
+UI.didYou=function(s){var t=UI.tidyQ(s);
+  return h("p.didyou",null,[T("Did you mean ","Vouliez-vous dire ","Èske ou te vle di "),T("“","« ","« "),h("button",{type:"button",on:{click:function(){UI.submit(t);}}},t),T("”?"," » ?"," »?")]);};
 UI.nothing=function(q,mode,st){var errs=st.srcs.filter(function(s){return st.status[s]&&st.status[s].state==="err";});
   return h("div.empty",null,[h("p.big",{text:T("Nothing came back for this.","Rien n’est revenu pour cela.")}),
     h("p",{text:errs.length===st.srcs.length&&errs.length?T("The sources did not answer just now (they may be busy). Try again in a moment, or search elsewhere below.","Les sources n’ont pas répondu (elles sont peut-être occupées). Réessayez dans un instant, ou cherchez ailleurs ci-dessous.")

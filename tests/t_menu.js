@@ -20,13 +20,15 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
   await p.goto(url + (url.includes('?') ? '&' : '?') + 'nosw'); await p.waitForFunction(() => window.__cvReady === true, null, { timeout: 30000 });
 
   // ---- Home: Interpres on the desk's folder, a ruled line after Travel; none on "Kept on this device" ----
+  // build 175: the desk is a bay of the bookcase; each way in is a volume (div.bk), its spine carrying the id
   const home = await p.evaluate(() => { const i = document.getElementById('home-interpres'), t = document.getElementById('home-travel');
-    const cardOf = e => e && e.closest('.icard, .card, section'); return { same: !!(i && t && i.parentElement === t.parentElement), after: !!(t && t.nextElementSibling === i),
-      kept: [...document.querySelectorAll('.icard, .card')].filter(c => /Kept on this device/.test(c.textContent)).some(c => c.contains(i)), cls: i ? i.className : '' }; });
-  ok(home.same && home.after && !home.kept, 'Home: Interpres is one of the desk\'s ruled lines, after Travel, and gone from "Kept on this device"');
+    const bk = e => e && (e.closest('.bk') || e), bay = e => e && e.closest('.bc-bay');
+    return { same: !!(i && t && bay(i) && bay(i) === bay(t) && bay(i).getAttribute('data-card') === 'desk'), after: !!(t && i && bk(t).nextElementSibling === bk(i)),
+      kept: !!(i && bay(i) && bay(i).getAttribute('data-card') === 'kept') }; });
+  ok(home.same && home.after && !home.kept, 'Home: Interpres is one of the desk\'s volumes, after Travel, and not on "Kept on this device"');
   const rows = await p.evaluate(() => { const i = document.getElementById('home-interpres'), t = document.getElementById('home-travel'), a = i.getBoundingClientRect(), c = t.getBoundingClientRect();
     return { w: Math.round(a.width) === Math.round(c.width), h: Math.abs(a.height - c.height) < 2 }; });
-  ok(rows.w && rows.h, 'and it has the same shape as Travel\'s line');
+  ok(rows.w && rows.h, 'and it has the same shape as Travel\'s volume');
 
   // ---- the Menu ----
   await p.click('#bar-menu'); await p.waitForSelector('.sheet.mn-sheet .mn'); await p.waitForTimeout(900);
@@ -39,17 +41,21 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
   const tiles = await p.evaluate(() => [...document.querySelectorAll('.mn-group[data-group="rooms"] .key.mn-row, .mn-group[data-group="clavis"] .key.mn-row')].map(k => {
     const r = k.getBoundingClientRect(), sm = k.querySelector('small'), med = k.querySelector('.mn-medal svg');
     return { id: k.id, w: Math.round(r.width), h: Math.round(r.height), tip: k.getAttribute('data-tip') || '', hidden: !sm || sm.getBoundingClientRect().width <= 1, svg: !!med, emoji: /\p{Extended_Pictographic}/u.test(k.textContent) }; }));
-  ok(tiles.length === 9 && tiles.every(t => t.w <= 130 && t.h <= 96), 'the rooms and Clavis\'s own as small tiles, none bulky: ' + tiles.map(t => t.w + '×' + t.h).join(' '));
+  /* build 173: Fontes is an app among the stones, so five rooms and Clavis's own four; build 179: Vesta joins the rooms after History, so six;
+     build 182: Settings joins them after Vesta, so seven; build 183: Custodia between Vesta and Settings, so eight */
+  ok(tiles.length === 12 && tiles.every(t => t.w <= 130 && t.h <= 96), 'the rooms (build 179: Vesta among them; build 182: Settings; build 183: Custodia) and Clavis\'s own (build 169: What\'s new among them) as small tiles, none bulky: ' + tiles.map(t => t.w + '×' + t.h).join(' '));
   ok(tiles.every(t => t.svg && !t.emoji), 'each with its medallion, drawn, with no emoji');
   ok(tiles.every(t => t.hidden && t.tip.length > 8), 'its name alone; what it holds is its pointer tip');
   const cols = await p.evaluate(() => getComputedStyle(document.querySelector('.mn-group[data-group="rooms"] .mn-grid')).gridTemplateColumns.split(' ').length);
   ok(cols === 3, 'three to a row');
-  const fontes = await p.evaluate(() => getComputedStyle(document.querySelector('#mn-fontes .mn-medal')).color);
-  ok(fontes === 'rgb(20, 86, 113)', 'Fontes keeps the family\'s mark, in its blue: ' + fontes);
+  /* build 173 (her words, 3 December 2026): Fontes among the apps, beside Scriba, with its own mark on its own stone */
+  const fontes = await p.evaluate(() => { const f = document.getElementById('mn-fontes'), w = f && f.querySelector('.cv-well svg'), prev = f && f.previousElementSibling;
+    return { gem: f && f.classList.contains('cv-gem') && f.getAttribute('data-gem'), mark: !!w, after: prev && prev.id, stone: f && /^url\("data:image\/svg/.test(getComputedStyle(f).backgroundImage) }; });
+  ok(fontes.gem === 'fontes' && fontes.mark && fontes.stone && fontes.after === 'mn-scriba', 'Fontes is a stone among the apps, its mark on it, beside Scriba: ' + JSON.stringify(fontes));
   const disp = await p.evaluate(() => { const r = document.getElementById('mn-display').getBoundingClientRect(); return Math.round(r.width) + '×' + Math.round(r.height); });
   ok(+disp.split('×')[0] < 260 && +disp.split('×')[1] < 46, 'Display and settings, one compact key: ' + disp);
   const gems = await p.evaluate(() => [...document.querySelectorAll('.mn-dock .key.cv-gem')].map(k => { const r = k.getBoundingClientRect(); return [k.id, Math.round(r.width), Math.round(r.height)]; }));
-  ok(gems.length === 4 && gems.every(g => g[2] === 26) && gems[0][1] < 67 && gems[1][1] < 69 && gems[2][1] < 64 && gems[3][1] < 82, 'the apps\' stones closer about their names: ' + gems.map(g => g[0].replace('mn-', '') + ' ' + g[1]).join(', '));
+  ok(gems.length === 5 && gems.every(g => g[2] === 26) && gems[0][1] < 67 && gems[1][1] < 69 && gems[2][1] < 64 && gems[3][1] < 82 && gems[4][1] < 82, 'the apps\' stones closer about their names: ' + gems.map(g => g[0].replace('mn-', '') + ' ' + g[1]).join(', '));
   const anim = await p.evaluate(() => { const ks = [...document.querySelectorAll('.sheet.mn-sheet .key.mn-row')]; return ks.map(k => getComputedStyle(k).animationName + '@' + getComputedStyle(k).animationDelay); });
   ok(anim.every(a => /^mnRise@/.test(a)) && parseFloat(anim[anim.length - 1].split('@')[1]) > parseFloat(anim[0].split('@')[1]), 'each part rises into place in its turn as the Menu opens');
   const tb = await (await p.$('#mn-travel')).boundingBox(); await p.mouse.move(tb.x + tb.width / 2, tb.y + tb.height / 2); await p.waitForTimeout(350);

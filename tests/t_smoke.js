@@ -41,11 +41,12 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
   await step('opens with the welcome card', async () => {
     await p.goto(URL0, { waitUntil: 'load' }); await p.waitForSelector('#door');
     ok(await p.isVisible('#door-title'), 'the welcome card shows the name');
-    const box = await p.$eval('.door-card .seal-big', e => e.getBoundingClientRect().height);
-    // build 108: the seal is smaller by her wish (5.5rem, 88 px; 7.5rem before), so its proper size is checked round that
-    ok(box > 70 && box < 130, 'the seal on the welcome card is its proper size (' + Math.round(box) + 'px)');
+    /* build 176: the astrolabe beside the words is the door's one logo (her wish: no smaller seal over the name), so its size is checked */
+    const box = await p.$eval('.door-card .door-art .inst', e => e.getBoundingClientRect().height);
+    ok(box > 300 && box < 400 && !(await p.$('.door-card .seal-big')), 'the astrolabe on the welcome card is its proper size, the one logo there (' + Math.round(box) + 'px)');
     await shot('01-door');
-    await p.click('#door-open'); ok(!(await p.$('#door')), 'Open the search closes the card');
+    /* build 155: the door goes softly (its veil fades for about a quarter of a second), so the check waits for it to be gone */
+    await p.click('#door-open'); await p.waitForSelector('#door', { state: 'detached', timeout: 3000 }).catch(() => {}); ok(!(await p.$('#door')), 'Open the search closes the card');
   });
 
   /* build 109 (approved on her previews, 22 November 2026): Home is Clavis's own (no great seal or name over the search), the keys stand on
@@ -58,7 +59,9 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     ok(/#net:1/.test(vis) && /#bar-menu:1/.test(vis) && /#bar-library:0/.test(vis) && /#bar-travel:0/.test(vis) && /#bar-display:0/.test(vis), 'only Online, the fold key and the Menu stand on it (' + vis + ')');
     await p.click('#bar-menu'); await p.waitForSelector('.sheet .mn');
     const rows = await p.$$eval('.sheet .mn .mn-row b, .sheet .mn .mn-app b', l => l.map(e => e.textContent).join('|'));
-    ok(rows === 'Display and settings|Home|Your library|Fontes|Travel|Interpres|History|Tabula|Abacus|Imago|Scriba|Guided tour|Author Studio|About Clavis', 'the Menu holds Home (build 134), every room, the Desk’s apps and the Author Studio, Display and settings first: ' + rows);
+    /* build 173 (her words, 3 December 2026): Fontes stands among the apps beside Scriba, not among the rooms; the Clavis group runs Guided
+       tour, What's new, Author Studio, About Clavis */
+    ok(rows === 'Display and settings|Home|Your library|Travel|Interpres|History|Vesta|Custodia|Settings|Tabula|Abacus|Imago|Scriba|Fontes|Guided tour|What\'s new|Author Studio|About Clavis', 'the Menu holds Home (build 134), every room, Vesta after History (build 179), Custodia and Settings after Vesta (builds 183 and 182), the Desk’s apps with Fontes beside Scriba, and the Clavis group in her order (build 173): ' + rows);
     await shot('26-menu');
     await p.click('#mn-travel'); await p.waitForSelector('#tv-out', { timeout: 6000 });
     ok(true, 'the Menu’s Travel opens Travel');
@@ -70,15 +73,16 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
   await step('build 109: Home, the keys, the paper, About, and the door from the seal', async () => {
     await p.mouse.move(2, 880);
     ok(!(await p.$('.home .seal3d')) && !(await p.$('.home .title')), 'Home has no great seal and no great name over the search');
-    ok(!(await p.$('.h109 .dateline')) && await p.$eval('.brand small', e => /^[IVXLCDM]+ · [A-Z]+ · MMXXVI/.test(e.textContent)), 'the Latin date is in the header only, not over the search');
+    ok(!(await p.$('.h175 .dateline')) && await p.$eval('.brand small', e => /^[IVXLCDM]+ · [A-Z]+ · MMXXVI/.test(e.textContent)), 'the Latin date is in the header only, not over the search');
     ok(!(await p.$('#bar .mode, #mode-everyday')), 'the header carries no Everyday/Scholarly switch (it stands on the search)');
-    ok(await p.$eval('.h109 .hq', e => e.textContent === 'What are you looking for?'), 'Home asks its one question');
-    ok(await p.$eval('#dtab-everyday', e => e.getAttribute('aria-pressed') === 'true'), 'the drawer’s Everyday tab is the one in use');
-    await p.click('#dtab-scholarly'); await p.waitForFunction(() => LV.S.mode === 'scholarly' && /scholarship/.test((document.querySelector('.h109 .hq') || {}).textContent || ''));
+    /* build 175: the new Home (src/home175.js, .h175) asks the same question over the same search */
+    ok(await p.$eval('.h175 .hq', e => e.textContent === 'What are you looking for?'), 'Home asks its one question');
+    ok(await p.$eval('#dtab-everyday', e => e.getAttribute('aria-pressed') === 'true'), 'the Everyday key is the one in use');
+    await p.click('#dtab-scholarly'); await p.waitForFunction(() => LV.S.mode === 'scholarly' && /scholarship/.test((document.querySelector('.h175 .hq') || {}).textContent || ''));
     ok(true, 'the Scholarly tab turns the desk to scholarly search');
     await p.click('#dtab-everyday'); await p.waitForFunction(() => LV.S.mode === 'everyday' && !!document.querySelector('#dtab-everyday[aria-pressed="true"]'));
-    ok(await p.$$eval('.catalogue .icard', l => l.length) === 3, 'three catalogue cards stand under the drawer');
-    ok(await p.$eval('.catalogue .icard', e => e.id === 'home-last'), '“Pick up where you left off” is the first folder');
+    ok(await p.$$eval('.bcase .bc-bay', l => l.length) === 3, 'the three folders stand as the three bays of the bookcase under the search (build 175)');
+    ok(await p.$eval('.bcase .bc-bay', e => e.id === 'home-last'), '“Pick up where you left off” is the first bay');
     ok(await p.$eval('html', e => e.getAttribute('data-paper') === 'ivory'), 'the day paper is Ivory');
     const k = await p.$eval('#bar-display', e => { const c = getComputedStyle(e); return { sh: c.boxShadow, f: c.filter }; });
     ok(/ 0px 3px 0px 0px/.test(k.sh) || /0px 3px 0px/.test(k.sh), 'a key stands on its solid edge (' + k.sh.slice(0, 40) + ')');
@@ -93,24 +97,33 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await p.keyboard.press('Escape'); await p.waitForTimeout(200);
     await p.click('#bar-seal'); await p.waitForSelector('#door', { timeout: 4000 });
     ok(true, 'pressing the bar’s seal brings the welcome door back');
-    await p.keyboard.press('Escape'); await p.waitForTimeout(200); ok(!(await p.$('#door')), 'Esc closes it again');
+    await p.keyboard.press('Escape'); await p.waitForSelector('#door', { state: 'detached', timeout: 3000 }).catch(() => {}); ok(!(await p.$('#door')), 'Esc closes it again');
   });
 
   /* build 110 (her words, 22 November 2026): the astrolabe is Clavis's logo, the catalogue cabinet its second choice; the Fontes key is a
      Clavis key with Fontes's own symbol; the search card rises on its edge under the pointer */
   await step('build 110: the astrolabe, the Fontes key, the search card', async () => {
-    ok(await p.$eval('#bar-seal', e => e.classList.contains('sopt-instrument') && !!e.querySelector('.so-rete') && !!e.querySelector('.so-rule')), 'the bar wears the astrolabe, its rete and its rule');
+    /* build 153: painted in polished gold, its parts as pictures (src/astro3d.js) */
+    ok(await p.$eval('#bar-seal', e => e.classList.contains('sopt-instrument') && e.classList.contains('sopt-painted') && !!e.querySelector('canvas.ax-rete') && !!e.querySelector('canvas.ax-rule')), 'the bar wears the astrolabe, its rete and its rule, painted');
     ok(await p.$eval('#bar-fontes', e => e.classList.contains('key') && !!e.querySelector('.fontes-mark svg')), 'the Fontes key is a Clavis key carrying Fontes\u2019s symbol');
-    const d = await p.$eval('.drawer', e => e.getBoundingClientRect()); await p.mouse.move(d.x + d.width * .5, d.y + d.height * .8); await p.waitForTimeout(450);
-    ok(await p.$eval('.drawer', e => /matrix\(1, 0, 0, 1, 0, -3\)/.test(getComputedStyle(e).transform)), 'the search card rises on its edge under the pointer');
+    /* build 175: the search stands on its sill (.qform), which rises a little under the pointer */
+    const d = await p.$eval('.h175 .qform', e => e.getBoundingClientRect()); await p.mouse.move(d.x + d.width * .5, d.y + d.height * .8); await p.waitForTimeout(450);
+    ok(await p.$eval('.h175 .qform', e => /matrix\(1, 0, 0, 1, 0, -1\)/.test(getComputedStyle(e).transform)), 'the search rises on its sill under the pointer');
     await p.mouse.move(2, 880);
-    const r0 = await p.$eval('#bar-seal .sd-k', e => e.getAttribute('transform'));
     await p.evaluate(() => { const s = document.getElementById('bar-seal'); s.__noDoor = 1; });
-    await p.click('#bar-seal'); await p.waitForTimeout(2200);
-    ok(await p.$eval('#bar-seal .sd-k', (e, r0) => e.getAttribute('transform') !== r0, r0), 'pressed, the key laid across the astrolabe sweeps to a new hour');
-    if (await p.$('#door')) { await p.keyboard.press('Escape'); await p.waitForTimeout(250); }
+    await p.click('#bar-seal');
+    /* build 153: the key laid across the astrolabe comes to rest on the present hour, painted there */
+    const hour = await p.waitForFunction(() => { const w = document.getElementById('bar-seal'), n = new Date(), a = (((n.getHours() % 12) + n.getMinutes() / 60) * 30) % 360;
+      if (w.__rule == null) return false; const d = Math.abs((((w.__rule - a) % 360) + 540) % 360 - 180); return d < 1 && (w.__axKey || '').split(':')[4] === String(w.__rule) ? d + 1 : false; }, null, { timeout: 6000 }).then(() => true, () => false);
+    ok(hour, 'pressed, the key laid across the astrolabe sweeps round and rests on the present hour');
+    /* build 155: the door opens once the flourish has played (about 1.2 s after the press), so it is waited for, then closed */
+    await p.waitForSelector('#door', { timeout: 3000 }).catch(() => {});
+    if (await p.$('#door')) { await p.keyboard.press('Escape'); await p.waitForSelector('#door', { state: 'detached', timeout: 3000 }).catch(() => {}); }
+    /* build 154, her words (29 November 2026): "Please remove the catalogue cabinet as the second logo option": the astrolabe alone, even
+       where an earlier build kept the cabinet as the choice */
     await p.evaluate(() => { LV.set('seal', 'cabinet'); LV.ui.bar(); });
-    ok(await p.$eval('#bar-seal', e => e.classList.contains('sopt-cabinet') && !!e.querySelector('.cb-d')), 'Display can wear the catalogue cabinet instead');
+    ok(await p.$eval('#bar-seal', e => e.classList.contains('sopt-instrument') && !e.classList.contains('sopt-cabinet') && !e.querySelector('.cb-d')) &&
+       await p.evaluate(() => !LV.sealOpts.cabinet && LV.sealOptOrder.join() === 'instrument'), 'the astrolabe alone, even where the catalogue cabinet was once chosen');
     await p.evaluate(() => { LV.set('seal', 'instrument'); LV.ui.bar(); });
   });
 
@@ -231,8 +244,10 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await p.goto(URL0 + '#/history', { waitUntil: 'load' }); await p.waitForSelector('.trail li');
     ok(await p.$$eval('.trail li', l => l.length) >= 5, 'each search and page is on the trail');
     ok(await p.$eval('.view', e => /You came for/.test(e.textContent)), 'the trail names what you came for');
-    await p.goto(URL0 + '#/home', { waitUntil: 'load' }); await p.waitForSelector('#home-last .ic-face .acts .key', { timeout: 8000 });
-    ok(await p.$$eval('#home-last > .acts', l => l.length) === 0, 'the recent searches are written on “Pick up where you left off” itself, not below it');
+    /* build 175: the recent searches stand as volumes in the first bay of the bookcase, the latest first */
+    await p.goto(URL0 + '#/home', { waitUntil: 'load' }); await p.waitForSelector('#home-last .bk', { timeout: 8000 });
+    const last = await p.evaluate(() => LV.hist.all().then(a => { const q = (a.find(e => e.kind === 'q' && e.q) || {}).q || ''; const f = document.querySelector('#home-last .bk .bk-face'); return { q, t: f ? f.getAttribute('aria-label') || '' : '' }; }));
+    ok(!!last.q && last.t.indexOf(last.q) >= 0, 'the recent searches stand as volumes in “Pick up where you left off”, the latest first (' + last.q + ')');
   });
 
   await step('Display: rooms, a setting found by its words, night', async () => {
@@ -276,10 +291,13 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await shot('13-quiet'); await p.keyboard.press('Escape'); await p.waitForSelector('.qsc-screen[hidden]', { state: 'attached' }); ok(true, 'Esc brings you back');
     await p.click('#fab-clock'); await p.waitForSelector('.sheet'); ok(await p.$eval('.sheet', e => /Clepsydra/.test(e.textContent)), 'the Clepsydra opens'); await p.keyboard.press('Escape');
     await p.click('#bar-guide'); await p.waitForSelector('.tour-card'); for (let i = 0; i < 3; i++) await p.click('#tour-next');
-    ok(await p.$eval('.tour-card', e => /4 \/ 17/.test(e.textContent)), 'the tour moves card by card (17 cards with Interpres\'s)'); await shot('14-tour');
+    ok(await p.$eval('.tour-card', e => /4 \/ 19/.test(e.textContent)), 'the tour moves card by card (19 cards: Interpres\'s, from build 177 the time and the sky, from build 179 Vesta)'); await shot('14-tour');
     await p.keyboard.press('Escape'); ok(!(await p.$('.tour-card')), 'Esc ends the tour');
   });
 
+  /* build 175: the bar folds its wide keys, the language list among them, into the Menu where they would not fit (French and Kreyòl
+     at this width, src/ui.js UI.fitBar); the list itself stays in the page, so a language is set on it from elsewhere, as a script would */
+  const setLangList = (v) => p.$eval('#bar-lang', (s, v) => { s.value = v; s.dispatchEvent(new Event('change', { bubbles: true })); }, v);
   await step('build 104: the side column, Schedae, the right-press menu, Clavis’s own lists, Fontes', async () => {
     await p.goto(URL0 + '#/home', { waitUntil: 'load' }); await p.waitForSelector('#fab-notes');
     /* the side column, as Carpe Diem measures it: crisp glyphs with nothing round them, the lowest 52 px above the foot */
@@ -340,7 +358,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     ok(await p.$$eval('.dd-menu .dd-opt', os => os.map(o => o.textContent.replace('✓', '').trim()).join('|') === 'English|Français|Kreyòl'), 'the language list opens as Clavis’s own menu');
     await p.click('.dd-menu .dd-opt >> nth=1'); await p.waitForTimeout(400);
     ok(await p.evaluate(() => LV.lang() === 'fr' && document.querySelector('#bar-lang').value === 'fr'), 'choosing in it sets the list and the language');
-    await p.selectOption('#bar-lang', 'en'); await p.waitForTimeout(400);
+    await setLangList('en'); await p.waitForTimeout(400);
     ok(await p.$eval('#bar-lang-dd', e => /English/.test(e.textContent)), 'and the key follows the list when it is set from elsewhere');
     /* Fontes */
     await p.evaluate(() => { try { localStorage.removeItem('fontes_sources'); } catch (e) {} });
@@ -354,15 +372,15 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
   });
 
   await step('French and Kreyòl', async () => {
-    await p.selectOption('#bar-lang', 'fr'); await p.waitForFunction(() => document.documentElement.lang === 'fr');
+    await setLangList('fr'); await p.waitForFunction(() => document.documentElement.lang === 'fr');
     ok(await p.$eval('#bar-library', e => /Bibliothèque/.test(e.textContent)), 'the bar speaks French'); await shot('15-french');
-    await p.selectOption('#bar-lang', 'ht'); await p.waitForFunction(() => document.documentElement.lang === 'ht');
+    await setLangList('ht'); await p.waitForFunction(() => document.documentElement.lang === 'ht');
     ok(await p.$eval('#bar-library', e => /Bibliyotèk/.test(e.textContent)), 'the bar speaks Kreyòl'); await shot('15-kreyol');
     ok(await p.evaluate(() => LV.date(new Date(2026, 10, 21), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) === 'samdi 21 novanm 2026'), 'dates are written in Kreyòl (samdi 21 novanm 2026)');
     await p.goto(URL0 + '#/search?q=lantern&m=everyday&t=all', { waitUntil: 'load' }); await p.waitForSelector('#rlist .res');
     await p.waitForSelector('#panel-ht', { timeout: 15000 }).catch(() => {});
     ok(await p.evaluate(() => { const k = document.getElementById('panel-ht'); return !!k && /kreyòl/i.test(k.textContent); }), 'in Kreyòl the encyclopaedia opens in French and offers the Kreyòl article (Li l an kreyòl)');
-    await p.selectOption('#bar-lang', 'en'); await p.waitForFunction(() => document.documentElement.lang === 'en');
+    await setLangList('en'); await p.waitForFunction(() => document.documentElement.lang === 'en');
   });
 
   await step('the weather, as Google shows it', async () => {
@@ -402,14 +420,16 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
       ok(!/203, 180, 134|201, 176, 122/.test(lip), 'no deep tan in the drawn edges');
     } else ok(true, 'the test machine is in ' + v.dress + '; the day check is for the day');
   });
-  await step('build 118: the door and its seal stand at once (no blur, no layer-by-layer entrance)', async () => {
+  await step('build 118: the door and its logo stand at once (no blur, no layer-by-layer entrance)', async () => {
     const c2 = await b.newContext({ viewport: { width: 1000, height: 760 } }); await mock.install(c2); const q = await c2.newPage();
-    await q.goto(URL0, { waitUntil: 'load' }); await q.waitForSelector('#door .seal3d');
-    const v = await q.evaluate(() => { const s = document.querySelector('#door .seal3d'), fx = s.querySelector('.s3-fx'), card = document.querySelector('.door-card'), boot = document.getElementById('cv-boot');
-      return { fx: getComputedStyle(fx).animationName, card: getComputedStyle(card).animationName, boot: boot ? getComputedStyle(boot).transitionDuration : '0s', wait: s.classList.contains('s3-wait'), layers: s.querySelectorAll('.so-l, img.s3-l').length }; });
-    ok(v.fx === 'none' && v.card === 'none', 'the seal does not spring in and the door does not rise in under it (' + v.fx + ', ' + v.card + ')');
+    /* build 176: the door's logo is Clavis's astrolabe beside the words (no seal over the name, at her word); it stands at once as the seal did */
+    await q.goto(URL0, { waitUntil: 'load' }); await q.waitForSelector('#door .door-art .inst canvas');
+    const v = await q.evaluate(() => { const i = document.querySelector('#door .door-art .inst'), card = document.querySelector('.door-card'), boot = document.getElementById('cv-boot');
+      return { inst: getComputedStyle(i).animationName, card: getComputedStyle(card).animationName, boot: boot ? getComputedStyle(boot).transitionDuration : '0s',
+        layers: [...i.querySelectorAll('canvas')].filter(c => c.width > 8).length, seal: !!document.querySelector('#door .seal3d') }; });
+    ok(v.inst === 'none' && v.card === 'none', 'the astrolabe does not spring in and the door does not rise in under it (' + v.inst + ', ' + v.card + ')');
     ok(/^0s(, 0s)*$/.test(v.boot), 'the loading page steps aside in one frame, never fading its logo over the door’s (' + v.boot + ')');
-    ok(!v.wait && v.layers >= 4, 'the seal stands whole, every layer at once (' + v.layers + ' layers)');
+    ok(v.layers >= 5 && !v.seal, 'the astrolabe stands whole, every layer at once, the one logo on the door (' + v.layers + ' layers)');
     await c2.close();
   });
   /* build 126. Her words (27 November 2026): "Clavis' logo still layers on on both the introduction door and the app's header ... also remove
@@ -418,18 +438,20 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
      choice of shade is still to come, so the gold is not tested here yet) */
   await step('build 126: the logo in one sharp piece, and a door with room', async () => {
     const c3 = await b.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'dark' }); await mock.install(c3); const q = await c3.newPage();
-    await q.goto(URL0, { waitUntil: 'load' }); await q.waitForSelector('#door .seal3d'); await q.waitForTimeout(600);
+    /* build 176: the door carries Clavis's astrolabe (Home's own) as its logo, so the logo's one-piece rules are read on the bar's seal */
+    await q.goto(URL0, { waitUntil: 'load' }); await q.waitForSelector('#door .door-art .inst canvas'); await q.waitForTimeout(600);
     const v = await q.evaluate(() => { const out = {};
-      ['#door .seal3d', '#bar-seal'].forEach(sel => { const s = document.querySelector(sel); if (!s) return;
-        const parts = [...s.querySelectorAll('.so-l')], idle = s.querySelector('.s3-idle');
-        out[sel] = { parts: parts.length, flat: parts.every(l => getComputedStyle(l).transform === 'none' && getComputedStyle(l).animationName === 'none'),
-          soft: parts.some(l => { const f = getComputedStyle(l.querySelector('svg')).filter; return f && f !== 'none'; }) || !!s.querySelector('feDropShadow, [filter]'),
+      ['#bar-seal'].forEach(sel => { const s = document.querySelector(sel); if (!s) return;
+        /* build 153: the parts are painted pictures (src/astro3d.js), their shadows painted in them */
+        const parts = [...s.querySelectorAll('.so-l, canvas.ax-l')], idle = s.querySelector('.s3-idle');
+        out[sel] = { parts: parts.length, painted: s.classList.contains('sopt-painted'), flat: parts.every(l => getComputedStyle(l).transform === 'none' && getComputedStyle(l).animationName === 'none'),
+          soft: parts.some(l => { const f = getComputedStyle(l.tagName === 'CANVAS' ? l : l.querySelector('svg')).filter; return f && f !== 'none'; }) || !!s.querySelector('feDropShadow, [filter]'),
           one: getComputedStyle(idle).transformStyle === 'flat', sway: getComputedStyle(idle).animationName, persp: getComputedStyle(s).perspective }; });
       const c = document.querySelector('.door-card').getBoundingClientRect(); out.card = [Math.round(c.width), Math.round(c.height)];
       out.fits = document.getElementById('door').scrollHeight <= document.getElementById('door').clientHeight + 1;
       return out; });
-    ['#door .seal3d', '#bar-seal'].forEach(k => { const x = v[k];
-      ok(x && x.parts === 4 && x.flat && x.one, k + ': its four parts lie in one plane and move only as one (' + JSON.stringify(x) + ')');
+    ['#bar-seal'].forEach(k => { const x = v[k];
+      ok(x && x.painted && x.parts === 8 && x.flat && x.one, k + ': its painted parts lie in one plane at rest (' + JSON.stringify(x) + ')');
       ok(x && !x.soft, k + ': no soft shadow anywhere on the logo');
       ok(x && /^cvSway[MHB]$/.test(x.sway) && x.persp === 'none', k + ': the family sway carries its own depth, so the browser draws it sharp (' + (x && x.sway) + ')'); });
     ok(v.card[0] >= 600 && v.fits, 'the door is wide and holds everything on one screen (' + v.card.join('×') + ')');
@@ -444,9 +466,10 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
       await c4.addInitScript(() => { try { if (!localStorage.getItem('clavis_settings')) localStorage.setItem('clavis_settings', JSON.stringify({ door: false })); } catch (e) {} });
       const q = await c4.newPage(); await q.goto(URL0, { waitUntil: 'load' }); await q.waitForFunction(() => window.__cvReady === true, null, { timeout: 30000 });
       const want = scheme === 'light' ? '190, 156, 92' : '226, 205, 160';
-      const g = await q.evaluate(() => ({ bar: getComputedStyle(document.querySelector('.bar')).backgroundImage, rl: getComputedStyle(document.querySelector('.icard .rl')).backgroundImage,
-        plate: getComputedStyle(document.querySelector('.dfront .plate')).borderTopColor }));
-      ok(g.bar.includes(want) && g.rl.includes(want) && g.plate.includes(want), (scheme === 'light' ? 'by day' : 'by night') + ', the bar’s line, the folders’ rule and the A to Z plate are Champagne (' + want + ')');
+      /* build 175: on the new Home the gilt rules are the fold's and the strap's under the question */
+      const g = await q.evaluate(() => ({ bar: getComputedStyle(document.querySelector('.bar')).backgroundImage, rl: getComputedStyle(document.querySelector('.h175 .fold-line'), '::before').backgroundImage,
+        plate: getComputedStyle(document.querySelector('.h175 .h-strap'), '::before').backgroundColor }));
+      ok(g.bar.includes(want) && g.rl.includes(want) && g.plate.includes(want), (scheme === 'light' ? 'by day' : 'by night') + ', the bar’s line, the fold’s rule and the strap’s rules are Champagne (' + want + ')');
       await q.click('#bar-menu'); await q.waitForSelector('.sheet .mn'); await q.waitForTimeout(700);
       /* build 143: the Menu's parts rise into place as it opens; at rest is once they have */
       await q.waitForFunction(() => !document.getAnimations().some(a => a.animationName === 'mnRise' && a.playState === 'running'), null, { timeout: 4000 }).catch(() => {});

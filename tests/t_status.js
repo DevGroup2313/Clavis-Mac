@@ -33,7 +33,10 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
   ok(S.title === 'Status' && S.w <= 440 && /solid/.test(S.rim), 'a narrow sheet (' + S.w + ' px) with a fine champagne rim, titled Status');
   ok(S.ids.join() === 'cs-t-conn,cs-t-sources,cs-t-privacy,cs-t-protect,cs-t-keep,cs-t-copy' && S.rows === 2 && S.medals === 6, 'six tiles in two rows of three, each with its medallion');
   ok(/Online · Guest · Not sealed/.test(S.motto), 'the state of things in one line: ' + S.motto);
-  ok(S.pressed.join() === 'cs-t-protect' && await p.isVisible('#st-protect'), 'Protection is shown first, its key at hand');
+  /* build 181: the panel opens on At the desk (src/presence.js), as Ingenium's At the desk key does; the six parts follow, Protection one press away */
+  ok(S.pressed.join() === '' && await p.getAttribute('#cs-t-desk', 'aria-pressed') === 'true' && await p.isVisible('#pd-available'), 'At the desk is shown first (build 181), the six parts under it');
+  await part('protect');
+  ok(await p.isVisible('#st-protect'), 'Protection one press away, its key at hand');
   ok(/Guest: no sign-in/.test(await txt('#cs-pane')) && /Protection: off/.test(await txt('#cs-pane')) && /What is sealed, and what is not/.test(await txt('#st-more')), 'Protection: guest, off, and what is sealed and what is not');
   await p.screenshot({ path: path.join(out, 'status-day.png') });
 
@@ -156,7 +159,11 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
 
   // ---- her words (28 November 2026): "make sure that the flat surfaces get the signature animated popped out raised look upon hover" ----
   await p.evaluate(() => LV.ui.closeSheet()); await p.setViewportSize({ width: 1280, height: 900 });
-  ok(await p.evaluate(() => [...document.querySelectorAll('.dfront')].every(d => d.closest('.drawer'))), 'every folder front on Home lifts with its folder');
+  /* build 175: Home's folders are the bays of its bookcase; each volume rises from its shelf under the pointer */
+  await p.evaluate(() => LV.go('home')); await p.waitForSelector('#home-history', { timeout: 8000 }); await p.waitForTimeout(300);
+  { const vol = await p.$('#home-history'); await vol.scrollIntoViewIfNeeded(); const vb = await vol.boundingBox(); await p.mouse.move(vb.x + vb.width / 2, vb.y + vb.height / 2); await p.waitForTimeout(500);
+    const vt = await p.$eval('#home-history', e => new DOMMatrix(getComputedStyle(e).transform).m42); await p.mouse.move(2, 2); await p.waitForTimeout(250);
+    ok(vt <= -10, 'every volume on Home rises from its shelf under the pointer (' + vt.toFixed(1) + ' px)'); }
   const lift = async (sel) => { const el = await p.$(sel); if (!el) return 'missing'; await el.scrollIntoViewIfNeeded(); await p.waitForTimeout(150); const bb = await el.boundingBox(); await p.mouse.move(bb.x + Math.min(40, bb.width / 2), bb.y + Math.min(20, bb.height / 2));
     let t = '', was = null; for (let i = 0; i < 16; i++) { t = await p.$eval(sel, e => getComputedStyle(e).transform + ' | ' + (getComputedStyle(e).boxShadow.match(/rgba?\(/g) || []).length); if (t === was) break; was = t; await p.waitForTimeout(120); }
     await p.mouse.move(2, 2); await p.waitForTimeout(250); return t; };

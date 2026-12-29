@@ -1,4 +1,3 @@
 Clavis
-Pass: 146
-Copyright (c) 2026 Yannie D. Forest. All rights reserved.
-NO LICENCE IS GRANTED.
+Pass: 217
+Copyright (c) 2026 Yannie D. Forest. All rights reserved. See LICENCE.txt.

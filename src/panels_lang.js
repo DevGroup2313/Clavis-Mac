@@ -29,11 +29,12 @@ var RULES=[
   [/^It will come back (.+)$/,function(m,l){return word("It will come back ",l)+when(m[1],l);}],
   [/^(today|tomorrow), (.+)$/,function(m,l){return when(m[0],l);}],
   [/^(\S+) (Academic|Professional|Creative|Personal)$/,function(m,l){var w=word(m[2],l);return w?m[1]+" "+w:null;}]];
-function say(s,l){var k=s.replace(/\s+/g," ").trim();if(!k)return null;var w=word(k,l);
+/* build 216: in English (US) the panels' English lines are shown in American spelling (LV.us), and put back in English (UK) */
+function say(s,l){if(l==="us"){var u=LV.us(s);return u!==s?u:null;}var k=s.replace(/\s+/g," ").trim();if(!k)return null;var w=word(k,l);
   if(w==null)for(var i=0;i<RULES.length&&w==null;i++){var m=RULES[i][0].exec(k);if(m){try{w=RULES[i][1](m,l);}catch(e){w=null;}}}
   return w==null?null:s.replace(k,w);}
 /* which language a panel should be shown in: the quiet screen in French and Kreyòl, the thoughts panel in Kreyòl */
-function lang(root){var l=LV.lang();if(l==="en")return null;return root.id==="lvQuiet"?l:(l==="ht"?"ht":null);}
+function lang(root){var l=LV.lang();if(l==="en")return LV.code()==="en-US"?"us":null;return root.id==="lvQuiet"?l:(l==="ht"?"ht":null);}
 function text(n,l){if(n.__lvOut!=null&&n.nodeValue===n.__lvOut)return;var src=n.nodeValue,o=l?say(src,l):null;
   if(o!=null&&o!==src){n.__lvIn=src;n.__lvOut=o;n.nodeValue=o;}}
 function undo(n){if(n.__lvOut!=null&&n.nodeValue===n.__lvOut)n.nodeValue=n.__lvIn;n.__lvIn=n.__lvOut=null;}

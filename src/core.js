@@ -4,7 +4,7 @@
    browser's own Back key always goes back one step. Nothing here sends anything anywhere by itself. */
 (function(){
 "use strict";
-var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"100",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
+var LV=window.LV={NAME:"Clavis",VERSION:"1.0",BUILD:"100",PORT:"0",AUTHOR:"Yannie D. Forest",YEAR:"2026"};
 LV.SEAL_DAY=(window.LV_SEALS||{}).day||"";LV.SEAL_NIGHT=(window.LV_SEALS||{}).night||"";
 /* build 128: an edition (the Public sample, the Committee demo: tools/editions.py) names itself here; the full Clavis has none. Its
    pictures' keep has a name of its own, as its store has (src/edition.js) */
@@ -17,21 +17,56 @@ LV.PICS=LV.ED&&LV.ED.cache?LV.ED.cache+"-pictures":"clavis-pictures";
    one dictionary keyed by the English line (src/i18n/ht.js), as the family keeps its French, so a native speaker can
    read it all in one place. A line built from numbers carries its Kreyòl as a third word. A line with no Kreyòl yet
    shows its English and is noted in LV.missing, which the language test reads; tools/i18n.py lists any before a build. */
-LV.LANGS=[["en","English"],["fr","Français"],["ht","Kreyòl"]];
+/* build 216 (28 December 2026), at the owner's word: "British English and American English in every app's language chooser". English
+   is now two in the list, English (UK) and English (US). LV.lang() stays "en" for both, so everything that asks which language Clavis
+   speaks is unchanged; LV.code() says which English: "en" (British, as before) or "en-US". In English (US) each English line is
+   written in American spelling as it is shown (LV.us, from src/i18n/en_us.js), and dates and times are written as the United
+   States writes them (December 28, 2026; 7:05 PM). */
+LV.LANGS=[["en","English (UK)"],["en-US","English (US)"],["fr","Français"],["ht","Kreyòl"]];
 LV.lang=function(){var l=LV.S&&LV.S.lang;return l==="fr"||l==="ht"?l:"en";};
+LV.code=function(){var l=LV.S&&LV.S.lang;return l==="fr"||l==="ht"||l==="en-US"?l:"en";};
 LV.HT=window.LV_HT||{};LV.missing={};
-var T=LV.T=function(en,fr,ht){var l=LV.lang();if(l==="en")return en;if(l==="fr")return fr!=null?fr:en;
+(function(){var U=window.LV_US||{},SP=U.spell||{},PH=(U.phrases||[]).map(function(p){return [new RegExp("(^|[^A-Za-z])"+p[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![A-Za-z])","g"),p[1]];}),
+    KEEP=/\u201c[^\u201d]*\u201d|"[^"\n]*"|https?:\/\/\S+|\{[^{}]*\}/g,C={},n=0;
+  function part(s){PH.forEach(function(p){s=s.replace(p[0],function(m,a){return a+p[1];});});
+    return s.replace(/[A-Za-z]+/g,function(w,a,all){var b=a+w.length,bf=a?all.charAt(a-1):"",af=b<all.length?all.charAt(b):"";
+      /* a word of a file's name, an address or code keeps its spelling (colour.css, LICENCE, user_colour, #grey) */
+      if(bf&&"/\\_@#.=".indexOf(bf)>=0||af&&"/\\_@=".indexOf(af)>=0)return w;
+      if(af==="."&&b+1<all.length&&/[A-Za-z]/.test(all.charAt(b+1)))return w;
+      if(w.length>1&&w===w.toUpperCase())return w;
+      var v=SP[w.toLowerCase()];if(v==null)return w;if(w===w.toLowerCase())return v;
+      if(w===w.charAt(0)+w.slice(1).toLowerCase())return v.charAt(0).toUpperCase()+v.slice(1);return w;});}
+  /* a line in American spelling; a quotation, an address and a {placeholder} keep their words as written */
+  LV.us=function(t){if(typeof t!=="string"||!t)return t;var c=C[t];if(c!=null)return c;var out="",last=0,m;KEEP.lastIndex=0;
+    while((m=KEEP.exec(t))){out+=part(t.slice(last,m.index))+m[0];last=m.index+m[0].length;}out+=part(t.slice(last));
+    if(++n>6000){C={};n=0;}C[t]=out;return out;};})();
+var T=LV.T=function(en,fr,ht){var l=LV.lang();if(l==="en")return LV.code()==="en-US"?LV.us(en):en;if(l==="fr")return fr!=null?fr:en;
   if(ht!=null)return ht;var k=LV.HT[en];if(k!=null)return k;LV.missing[en]=1;return en;};
 /* numbers as each language writes them: Haiti writes them as France does (1 234,5) */
-LV.loc=function(){var l=LV.lang();return l==="fr"?"fr-FR":l==="ht"?"fr-HT":"en-GB";};
-/* build 109: a date in Latin capitals, as Inkwell and Carpe Diem write theirs (XXII · NOVEMBRIS · MMXXVI) */
+LV.loc=function(){var l=LV.code();return l==="fr"?"fr-FR":l==="ht"?"fr-HT":l==="en-US"?"en-US":"en-GB";};
+/* build 109: a date in Latin capitals, as Inkwell and Carpe Diem write theirs (XXII · NOVEMBRIS · MMXXVI); build 171: V for U, the family's
+   one spelling (IANVARII, FEBRVARII, IVNII, IVLII, AVGVSTI), as Ingenium, Phaistos, Inkwell, The Forge and Carpe Diem write them (her words,
+   2 December 2026: "yes please change it to my apps' signature V spelling") */
 LV.roman=function(n){var r="",t=[[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];t.forEach(function(x){while(n>=x[0]){r+=x[1];n-=x[0];}});return r;};
-LV.latinDate=function(d){d=d||new Date();var M=["IANUARII","FEBRUARII","MARTII","APRILIS","MAII","IUNII","IULII","AUGUSTI","SEPTEMBRIS","OCTOBRIS","NOVEMBRIS","DECEMBRIS"];
+LV.latinDate=function(d){d=d||new Date();var M=["IANVARII","FEBRVARII","MARTII","APRILIS","MAII","IVNII","IVLII","AVGVSTI","SEPTEMBRIS","OCTOBRIS","NOVEMBRIS","DECEMBRIS"];
   return LV.roman(d.getDate())+" \u00b7 "+M[d.getMonth()]+" \u00b7 "+LV.roman(d.getFullYear());};
+/* build 180: a date that is always the day's (her words, 4 December 2026: "Please make the date live so that it always shows the
+   day's date"). Each element given here shows the day in Latin (or the text its own fn makes from it), set again a moment after
+   local midnight and whenever the app comes back into view, for as long as the element is on the page; one timer for them all,
+   firing once a day, so nothing wakes in between */
+(function(){var live=[],timer=0;
+  function refresh(){live=live.filter(function(x){return x.el.isConnected;});
+    live.forEach(function(x){var t=x.fn();if(x.el.textContent!==t)x.el.textContent=t;});arm();}
+  function arm(){clearTimeout(timer);timer=0;if(!live.length)return;
+    var n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,2);timer=setTimeout(refresh,Math.max(1000,m-n));}
+  document.addEventListener("visibilitychange",function(){if(!document.hidden&&live.length)refresh();});
+  LV.liveDate=function(el,fn){fn=fn||function(){return LV.latinDate();};el.textContent=fn();
+    live=live.filter(function(x){return x.el!==el;});live.push({el:el,fn:fn});if(!timer)arm();return el;};
+  LV.liveDate.refresh=refresh;LV.liveDate.size=function(){return live.length;};})();
 LV.num=function(n){try{return Number(n).toLocaleString(LV.loc());}catch(e){return String(n);}};
 /* a counted word: English and French take a plural; Kreyòl does not (1 rezilta, 5 rezilta) */
 LV.plural=function(n,en1,enN,fr1,frN){var l=LV.lang();
-  return LV.num(n)+" "+(l==="fr"?(n<2?fr1:frN):l==="ht"?T(en1,fr1):(n===1?en1:enN));};
+  return LV.num(n)+" "+(l==="fr"?(n<2?fr1:frN):l==="ht"?T(en1,fr1):LV.code()==="en-US"?LV.us(n===1?en1:enN):(n===1?en1:enN));};
 /* dates: a browser may not know Kreyòl's names for the days and months, so Clavis writes them itself, day first, as
    Haiti does (samdi 21 novanm 2026); English and French are written by the browser. Times are the same in French and
    in Kreyòl (18:05). */
@@ -48,6 +83,16 @@ LV.time=function(d){d=d instanceof Date?d:new Date(d);if(isNaN(d))return "";try{
 var $=LV.$=function(id){return document.getElementById(id);};
 LV.qs=function(sel,root){return (root||document).querySelector(sel);};
 LV.qsa=function(sel,root){return [].slice.call((root||document).querySelectorAll(sel));};
+/* build 187: an address the page draws (a link, a picture, a frame, a form's) is the web's (http, https), the page's own (#, ?, a path),
+   a mail or telephone link, a picture held in the page (data:image, for a picture only) or the page's own blob; never one that runs a
+   script (javascript:, vbscript:, a data: page, file:). Whatever a source, a file brought in or a backup holds, h() draws no other.
+   The browser reads an address with its tabs and line breaks taken out and the spaces before it ignored: so is it read here */
+var REF={href:1,src:1,action:1,formaction:1};
+LV.okRef=function(v,k){var s=String(v==null?"":v).replace(/[\t\n\r]/g,"").replace(/^[\u0000-\u0020]+/,"").toLowerCase(),m=/^([a-z][a-z0-9+.\-]*):/.exec(s);
+  if(!m)return true;var sc=m[1];
+  if(sc==="http"||sc==="https"||sc==="mailto"||sc==="tel"||sc==="blob")return true;
+  if(sc==="data")return k==="src"&&/^data:image\/(png|jpeg|gif|webp|bmp|avif|x-icon|vnd\.microsoft\.icon|svg\+xml)[;,]/.test(s);
+  return s==="about:blank";};
 /* h("div.card#id",{attrs},[children]): text is always text; html only where asked for with {html:...} after sanitising */
 LV.h=function(tag,attrs,kids){var m=/^([a-z0-9]+)((?:[.#][\w-]+)*)$/i.exec(tag)||[0,tag,""],n=document.createElement(m[1]);
   (m[2].match(/[.#][\w-]+/g)||[]).forEach(function(p){if(p[0]===".")n.classList.add(p.slice(1));else n.id=p.slice(1);});
@@ -56,6 +101,7 @@ LV.h=function(tag,attrs,kids){var m=/^([a-z0-9]+)((?:[.#][\w-]+)*)$/i.exec(tag)|
     else if(k==="on"){for(var e in v)n.addEventListener(e,v[e]);}
     else if(k==="style"&&typeof v==="object"){for(var s in v)n.style.setProperty(s,v[s]);}
     else if(k==="data"){for(var d in v)n.setAttribute("data-"+d,v[d]);}
+    else if(REF[k]&&!LV.okRef(v,k))continue;   /* build 187: never an address that runs a script (LV.okRef) */
     else n.setAttribute(k,v===true?"":v);}
   (Array.isArray(kids)?kids:kids==null?[]:[kids]).forEach(function(c){if(c==null||c===false)return;n.appendChild(typeof c==="string"||typeof c==="number"?document.createTextNode(String(c)):c);});
   return n;};
@@ -85,6 +131,20 @@ LV.copy=function(text){var done=function(){LV.toast(T("Copied.","Copié."));};
    (window.pywebview.api.save_file), the iPhone's and iPad's share sheet and the tablet's Save as (window.CarpeNative,
    the family's bridge name); in a browser, by a download */
 LV.shell=function(){try{if(window.pywebview&&window.pywebview.api&&window.pywebview.api.save_file)return "desktop";if(window.CarpeNative&&window.CarpeNative.saveFile)return "mobile";}catch(e){}return "";};
+/* build 186: the desktop apps' own address (127.0.0.1 and the port in app.json, which tools/build.py writes into PORT). The page knows it is
+   there before the app's bridge is ready, which LV.shell() needs. Only the desktop app serves Clavis there: it holds that address alone */
+LV.atAppAddress=function(){return location.protocol==="http:"&&location.hostname==="127.0.0.1"&&location.port===LV.PORT&&LV.PORT!=="0";};
+/* build 186: the website's copy of Clavis, whose page is index.html (or its folder): the only copy the keeper (sw.js) is made for, as it
+   holds index.html and the website's own files. The desktop, tablet and phone apps carry their page inside them and never ask for it */
+LV.websiteCopy=function(){return /^https?:$/.test(location.protocol)&&/(^|\/)(index\.html)?$/.test(location.pathname)&&!LV.atAppAddress();};
+/* build 186, the security review: a file or a link dropped where Clavis takes nothing is refused, so the window never leaves Clavis's page
+   for it (a web view otherwise opens what is dropped in the app's place). Bring in, a sticky note and the text fields take theirs as before:
+   they say first that they take it, and the refusal comes after them. The Desk's apps get the same guard in their own pages */
+LV.guardDrops=function(doc){if(!doc||doc.__cvDrops)return;doc.__cvDrops=1;
+  function free(e){if(e.defaultPrevented)return false;var t=e.target;if(t&&t.nodeType!==1)t=t.parentElement;
+    return !(t&&t.closest&&(t.closest("input,textarea,select")||t.isContentEditable));}
+  doc.addEventListener("dragover",function(e){if(!free(e))return;e.preventDefault();try{e.dataTransfer.dropEffect="none";}catch(x){}});
+  doc.addEventListener("drop",function(e){if(free(e))e.preventDefault();});};
 function b64utf8(text){var bytes=new TextEncoder().encode(String(text)),bin="";for(var i=0;i<bytes.length;i+=32768)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));return btoa(bin);}
 /* build 139, her words (28 November 2026): "I want Clavis to have its own browser, please build one for the app. I don't like being
    redirected to safari to view the results of my searches." Inside the apps a page opens in Clavis's own browser: on the Mac and
@@ -92,17 +152,24 @@ function b64utf8(text){var bytes=new TextEncoder().encode(String(text)),bin="";f
    and tablet a view of its own with its toolbar. Display's "Pages you open" can send them to the device's browser instead. In a web
    browser a page opens in a new tab, as before: the browser is already there. */
 LV.browser=function(){try{if(window.pywebview&&window.pywebview.api&&window.pywebview.api.browse)return "desktop";if(window.CarpeNative&&window.CarpeNative.browse)return "mobile";}catch(e){}return "";};
-LV.browse=function(u){u=LV.safeUrl(u);if(!u)return false;try{
+LV.browse=function(u,o){u=LV.safeUrl(u);if(!u)return false;var priv=!!(o&&o.private)&&LV.privateOk();try{
+    /* build 147: on the Mac and Windows a page opens in a tab of this window, with the offer of a window of its own (src/tabs.js) */
+    if(LV.tabs&&LV.tabs.able()){if(LV.S.pages==="window"){if(priv)LV.tabs.privateWindow(u);else LV.tabs.window(u);}else LV.tabs.open(u,{offer:true,private:priv});return true;}
     if(window.pywebview&&window.pywebview.api&&window.pywebview.api.browse){window.pywebview.api.browse(u,LV.lang());return true;}
-    if(window.CarpeNative&&window.CarpeNative.browse)return window.CarpeNative.browse(u,LV.lang())!==false;}catch(e){}return false;};
-LV.openUrl=function(u){u=LV.safeUrl(u);if(!u)return;if(LV.S.pages!=="outside"&&LV.browse(u))return;
+    if(window.CarpeNative&&window.CarpeNative.browse){if(priv&&window.CarpeNative.browsePrivate(u,LV.lang())!==false)return true;return window.CarpeNative.browse(u,LV.lang())!==false;}}catch(e){}return false;};
+/* build 208: whether a page can be opened here so that nothing of it is kept: a private tab on the Mac and Windows (the Mac's store in
+   memory, Windows's InPrivate), the private view of the iPhone and iPad (a store in memory), and on a Fire tablet a profile of its own,
+   where the tablet's web view keeps profiles apart. Not when pages go to the device's own browser, which Clavis cannot tell to be private. */
+LV.privateOk=function(){try{if(LV.S.pages==="outside")return false;if(LV.tabs&&LV.tabs.able())return !!(LV.tabs.features()||{}).private;
+  var n=window.CarpeNative;if(n&&n.browse&&n.browsePrivate)return n.canPrivate?n.canPrivate()!==false:true;}catch(e){}return false;};
+LV.openUrl=function(u,o){u=LV.safeUrl(u);if(!u)return;if(LV.S.pages!=="outside"&&LV.browse(u,o))return;
   try{if(window.pywebview&&window.pywebview.api&&window.pywebview.api.open_url){window.pywebview.api.open_url(u);return;}
   if(window.CarpeNative&&window.CarpeNative.openUrl){window.CarpeNative.openUrl(u);return;}}catch(e){}window.open(u,"_blank","noopener");};
 /* every link to another site, wherever Clavis draws it (a result, a source, a map, a fare), goes the same way inside the apps; a link
    opened on purpose elsewhere (with a modifier key, or a middle press) is left to the device */
 document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a||!LV.browser())return;var href=a.getAttribute("href")||"";
-  if(!/^https?:\/\//i.test(href)||a.hasAttribute("download"))return;e.preventDefault();LV.openUrl(href);},true);
+  if(!/^https?:\/\//i.test(href)||a.hasAttribute("download"))return;e.preventDefault();LV.openUrl(href,a.getAttribute("data-private")==="1"?{private:true}:null);},true);
 /* the apps' own fallback for a page that leaves without a link (a script's window.open) follows the same choice */
 LV.tellPages=function(){try{if(window.CarpeNative&&window.CarpeNative.pages)window.CarpeNative.pages(LV.S.pages==="outside"?"outside":"clavis");}catch(e){}};
 /* build 130: a file made of bytes (a Word, Excel, PowerPoint or PDF file from Tabula, Abacus, Imago or Scriba) goes out the same way */
@@ -144,19 +211,50 @@ LV.hl=function(text,words,max){text=String(text||"");if(max)text=LV.trunc(text,m
 /* ---------- the settings ---------- */
 var SKEY="clavis_settings";
 LV.DEFAULTS={libLink:"",libLinkUrl:"",libLinkName:"",lang:(function(l){l=(l||"en").slice(0,2);return l==="fr"||l==="ht"?l:"en";})(navigator.language),dress:"auto",depth:"raised",text:"m",gap:"normal",font:"family",motion:"full",
-  links:"plain",snippets:"full",thumbs:true,calmResults:false,perPage:10,ruler:false,
-  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",seal:"instrument",tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",dressHold:0,bar:"simple",
+  links:"underline",snippets:"full",thumbs:true,calmResults:false,perPage:10,ruler:false,
+  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",tabOffer:true,tabDock:"open",pageDark:"auto",cardNight:"aubergine",ntHide:[],favBar:true,ntShow:{},seal:"instrument",gold:"polished",homeLook:"astro",homeClear:false,tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",
+  /* build 208: Travel's fare sites, airlines and trains open in private tabs (src/travel.js) */
+  tvPrivate:true,dressHold:0,dressHoldDark:null,ground:"tint",bar:"simple",bellDesk:false,defBrowserAsk:0,
   wikiLang:"auto",safe:true,seSite:"stackoverflow",marginaliaKey:"",openalexKey:"",mailto:"",
   ipFrom:"auto",ipTo:"",ipRecent:[],suggestWeb:"off",offlineOnly:false,braveKey:"",searxUrl:"",adLinks:"down",
+  /* build 177: the sky and the day (src/sky.js), and the Clepsydra's own settings (src/side.js), which were kept when chosen and dropped at
+     the next start, as any setting not named here is */
+  sky:"",skyPrev:null,skyLook:true,skySeason:"auto",skyCountry:"",skyHemi:"north",skyTz:"",skyOwn:[],skyHidden:[],dayShape:{d:"",v:""},dayLines:{},
+  clepFocus:25,clepShort:5,clepLong:15,clepEvery:4,clepChime:true,clepAuto:true,clepLive:true,clepGuard:true,clepGuardMin:50,
+  /* build 184: autocorrect (src/autocorrect.js): on, in the three languages Clavis speaks; English in British spelling, as Clavis writes it,
+     except on a device set to American English, where a spelling is never changed into the other until one is chosen; the search box left
+     alone; and the words she has kept as she typed them */
+  ac:true,acLangs:["en","fr","ht"],acEn:(function(l){return /^en-us\b/i.test(String(l||""))?"any":"uk";})(navigator.language),acSearch:false,acWords:[],
   tabs:["all","web","images","videos","books","places"],
   src:{marginalia:true,wikipedia:true,ddg:true,wikidata:true,openlibrary:true,archive:true,stackexchange:true,hn:true,github:true,commons:true,openverse:true,osm:true,gdelt:true,wiktionary:true,
     openalex:true,crossref:true,europepmc:true,pubmed:true,doaj:true,s2:true,peertube:true,archivevideo:true,commonsvideo:true,brave:true,searxng:true,photon:true}};
+/* build 174: two more settings named among the defaults, so that they are read back at the start: the bell's notices on the desktop and the
+   browser's "Don't ask again" (each was kept when chosen and dropped at the next start, as a setting not named here is). Her words
+   (3 December 2026): "Clavis does not seem to remember my display settings ... please investigate this issue and fix it at its root".
+   tests/t_kept174.js chooses each and starts again. */
 LV.S=(function(){var s={};try{s=JSON.parse(localStorage.getItem(SKEY)||"{}")||{};}catch(e){}
   var o=JSON.parse(JSON.stringify(LV.DEFAULTS));for(var k in s)if(k in o){if(k==="src"&&s.src&&typeof s.src==="object"){for(var j in s.src)if(j in o.src)o.src[j]=!!s.src[j];}else o[k]=s[k];}
   /* build 143: the Videos tab joins a row of tabs left as it was built */
   if(JSON.stringify(o.tabs)==='["all","web","images","books","places"]')o.tabs=["all","web","images","videos","books","places"];
   return o;})();
-LV.save=function(){try{localStorage.setItem(SKEY,JSON.stringify(LV.S));}catch(e){}};
+/* build 173: her settings kept as she set them, at the root. Her words (3 December 2026): "Clavis does not seem to remember my display settings
+   for the colour themes, they seem to reset on their own, please investigate this issue and fix it at its root". The root: each window of
+   Clavis (a second window, a private one) and each frame of the same page held its own copy of the settings, read when it opened, and wrote
+   that whole copy back whenever it saved anything at all (a tab's dock, the favourites' bar): a window opened before a colour was chosen
+   wrote the old colour back over it. Now a window writes only what it changed, over the settings as they stand, and takes in at once what
+   another window changed (LV.sync, on the store's own event; with the sign-in on, once lock.js has opened the new value). */
+var BASE={};function snapS(){BASE={};for(var k in LV.S)BASE[k]=JSON.stringify(LV.S[k]);}snapS();
+function storedS(){try{var o=JSON.parse(localStorage.getItem(SKEY)||"{}");return o&&typeof o==="object"?o:{};}catch(e){return {};}}
+LV.save=function(){try{var cur=storedS(),k;
+    for(k in LV.S){var j=JSON.stringify(LV.S[k]);if(j!==BASE[k])cur[k]=LV.S[k];}
+    for(k in cur)if((k in LV.S)&&JSON.stringify(LV.S[k])===BASE[k]&&JSON.stringify(cur[k])!==BASE[k])LV.S[k]=cur[k];
+    localStorage.setItem(SKEY,JSON.stringify(cur));snapS();}catch(e){}};
+LV.sync=function(){var cur=storedS(),moved=[];
+  for(var k in cur){if(!(k in LV.S))continue;var j=JSON.stringify(cur[k]);if(j!==BASE[k]&&JSON.stringify(LV.S[k])===BASE[k]){LV.S[k]=cur[k];BASE[k]=j;moved.push(k);}}
+  if(moved.length){try{LV.dress();}catch(e){}moved.forEach(function(k){LV.emit("settings",k);});}
+  return moved;};
+window.addEventListener("storage",function(e){if(e.key===SKEY)LV.sync();});
+window.addEventListener("clavis-store",function(e){if(e.detail&&e.detail.key===SKEY)LV.sync();});
 /* build 120. Her words (27 November 2026): "I want you to use the wisteria lane but I want the colours of the app to be adjusted further
    to best compliment the cooler shade of wisteria". Wisteria is the Day colour, given once to every copy that has not had it yet, so the
    apps already on her devices change too; another can still be chosen in Display, Look, and is kept. */
@@ -168,8 +266,21 @@ LV.save=function(){try{localStorage.setItem(SKEY,JSON.stringify(LV.S));}catch(e)
    please make the fix and add this display look as an option on the app and make it the default look." The simple bar (the status and the
    Menu) is the default, given once to every copy already installed; the full bar is a choice in Display, Look, and is kept. */
 (function(){try{if(!localStorage.getItem("clavis_bar126")){LV.S.bar="simple";localStorage.setItem("clavis_bar126","1");LV.save();}}catch(e){}})();
+/* build 162, her words (30 November 2026): "remove the tan colour options from the Display panel and the top bar option only keeping the simple
+   option ... remove the Onyx and Midnight Night mode colours display options, Aubergine is Clavis' official Night mode colour. Please do the same
+   for the "Satin gilt" choice ... entirely remove the Paper section ... remove the Links section, I want the "Underlined" to be the default".
+   Those choices are gone from Display, and each stays at Clavis's own: Ivory, Aubergine, the polished gold, the simple bar, links underlined;
+   a day once set to Gilt (the tan) is Wisteria. */
+(function(){try{var S=LV.S,ch=false;function pin(k,v){if(S[k]!==v){S[k]=v;ch=true;}}
+  pin("paper","ivory");pin("tintNight","aubergine");pin("gold","polished");pin("bar","simple");pin("links","underline");
+  if(S.tintDay==="gilt"){S.tintDay="wisteria";ch=true;}if(ch)LV.save();}catch(e){}})();
 /* build 134: Dusk (the tan dress) is gone, at her word ("I told you that I wanted it GONE!"): a copy that kept it opens on Auto */
 (function(){try{if(LV.S.dress==="dusk"){LV.S.dress="auto";LV.save();}}catch(e){}})();
+/* build 173: the ground as drawn. White is white throughout. Wisteria's own ground is white with Wisteria's trim, so "Wisteria, white
+   cards" is Wisteria itself; Lapis and Lavender lay their colour on the ground, with their cards in it or in white. Older choices: "White,
+   Wisteria cards" (gone in build 161) and the first white switch open as White. */
+LV.groundOf=function(S){var g=S.ground,wis=(S.tintDay||"wisteria")==="wisteria";
+  return g==="white"?"white":g==="tint-white"?(wis?"tint":"tint-white"):g==="tint"?"tint":((g==="white-tint"||S.whiteGround)?"white":"tint");};
 LV.set=function(k,v){LV.S[k]=v;if(k==="dress")LV.S.dressHold=0;LV.save();LV.dress();LV.emit("settings",k);};
 /* the encyclopaedia follows Clavis, except that a Kreyòl reader is given the French Wikipedia, which holds far more;
    the Kreyòl one is a choice under Search */
@@ -207,9 +318,11 @@ LV.sysDark=null;
    answer kept from an older build is let go. */
 function deviceDark(){return LV.sysDark===true||!!(mqDark&&mqDark.matches);}
 var lastDark=deviceDark();
-/* a hold is for this visit only: Clavis opens again in Auto */
-if(LV.S.dressHold){LV.S.dress="auto";LV.S.dressHold=0;LV.save();}
-function deviceMoved(){var now=deviceDark();if(lastDark!==null&&now!==lastDark&&LV.S&&LV.S.dressHold){LV.S.dressHold=0;LV.S.dress="auto";LV.save();LV.emit("settings","dress");}lastDark=now;}
+/* build 173: a hold (the side column's day-or-night key pressed while Auto was on) is kept until the device itself next turns, even across
+   a restart: it was let go at every start, so Clavis seemed to forget the look she had chosen. It is let go at a start only when the
+   device has turned since it was set (dressHoldDark: whether the device was dark then). */
+if(LV.S.dressHold&&LV.S.dressHoldDark!==undefined&&LV.S.dressHoldDark!==null&&!!LV.S.dressHoldDark!==deviceDark()){LV.S.dress="auto";LV.S.dressHold=0;LV.S.dressHoldDark=null;LV.save();}
+function deviceMoved(){var now=deviceDark();if(lastDark!==null&&now!==lastDark&&LV.S&&LV.S.dressHold){LV.S.dressHold=0;LV.S.dressHoldDark=null;LV.S.dress="auto";LV.save();LV.emit("settings","dress");}lastDark=now;}
 function setSysDark(v){if(v!==true&&v!==false){if(v===null){var had=LV.sysDark!==null;LV.sysDark=null;try{localStorage.removeItem("clavis_sysdark");}catch(e){}if(had){deviceMoved();if(LV.S&&LV.S.dress==="auto")LV.dress();}}return;}
   var was=LV.sysDark;LV.sysDark=v;try{localStorage.setItem("clavis_sysdark",v?"1":"0");}catch(e){}deviceMoved();if(was!==v&&LV.S&&LV.S.dress==="auto")LV.dress();}
 LV.askDevice=function(){try{
@@ -218,27 +331,48 @@ LV.askDevice=function(){try{
 /* the side column's day-or-night key changes the look for now without forgetting Auto: chosen while Auto was on, it holds until the device
    itself next turns from day to night or back, and from then Auto follows the device again. A dress chosen by name (Display, the door) is
    kept as chosen. */
-LV.flipDress=function(){var to=LV.night()?"day":"night",hold=LV.S.dress==="auto"||!!LV.S.dressHold;LV.S.dress=to;LV.S.dressHold=hold?1:0;LV.save();LV.dress();LV.emit("settings","dress");};
+LV.flipDress=function(){var to=LV.night()?"day":"night",hold=LV.S.dress==="auto"||!!LV.S.dressHold;LV.S.dress=to;LV.S.dressHold=hold?1:0;LV.S.dressHoldDark=hold?(deviceDark()?1:0):null;LV.save();LV.dress();LV.emit("settings","dress");};
 window.addEventListener("pywebviewready",LV.askDevice);
 window.addEventListener("focus",LV.askDevice);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)LV.askDevice();});
 setInterval(LV.askDevice,60000);setTimeout(LV.askDevice,0);
 var mqStill=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
 LV.night=function(){return document.documentElement.getAttribute("data-dress")==="night";};
+/* build 157, her words (29 November 2026): "I think that Phaistos or Ingenium might be overheating my devices again, please find the issue and
+   fix it at the root so that it doesn't happen again". Measured at rest, Clavis's page does almost nothing, but four or five of its
+   animations never end (the logo's sway, the hours turning, Home's rosette), and an animation that never ends has the computer draw the
+   window again 60 to 120 times a second, for as long as the app is open. Now the decorative motion plays while she uses Clavis; when she has
+   left it alone for 40 seconds, or another window is in front, or Clavis is hidden, it rests where it stands, and it comes back at her first
+   move. What says Clavis is working (a page loading, a source being asked, a download, a bell that rings) never rests. */
+/* build 175: her rule for every scene, "still when untouched (30 seconds; 12 on a touch screen; at once when hidden)": the rest comes after 30
+   seconds untouched (12 on a touch screen), as Ingenium's does (its source/build/modules/r324.js, the same touch test) */
+(function(){var de=document.documentElement,t=0,last=0,touch=false;
+  try{touch=!!(window.matchMedia&&matchMedia("(pointer: coarse)").matches)||(navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<900);}catch(e){}
+  var IDLE=touch?12000:30000;
+  function rest(on){if(de.classList.contains("cv-rest")!==on)de.classList.toggle("cv-rest",on);}
+  function wake(){var n=Date.now();if(de.classList.contains("cv-rest"))rest(false);if(n-last<1000)return;last=n;clearTimeout(t);t=setTimeout(function(){rest(true);},IDLE);}
+  ["pointermove","pointerdown","keydown","wheel","touchstart","focus"].forEach(function(e){window.addEventListener(e,wake,{passive:true,capture:true});});
+  window.addEventListener("blur",function(){clearTimeout(t);rest(true);});
+  document.addEventListener("visibilitychange",function(){if(document.hidden){clearTimeout(t);rest(true);}else wake();});
+  LV.rest=function(){return de.classList.contains("cv-rest");};LV.restAfter=IDLE;LV.wake=wake;wake();})();
+/* build 179: Vesta's Calm mode (html[data-sc-calm], set by the family's support module): still, the Clepsydra's chime quiet, and results kept
+   short (five to a page, two lines each, no pictures), as Display's Calm results keeps them */
+LV.calmMode=function(){return document.documentElement.hasAttribute("data-sc-calm");};
 LV.still=function(){var m=LV.S.motion;return m==="still"||(m!=="full"&&!!(mqStill&&mqStill.matches))||document.documentElement.hasAttribute("data-sc-calm");};
 LV.dress=function(){var r=document.documentElement,S=LV.S;if(S.dress==="dusk")S.dress="auto";var d=S.dress==="auto"?(deviceDark()?"night":"day"):S.dress;
   r.setAttribute("data-dress",d);r.setAttribute("data-depth",S.depth);r.setAttribute("data-text",S.text);r.setAttribute("data-gap",S.gap);
-  r.setAttribute("data-font",S.font);r.setAttribute("data-motion",S.motion);r.setAttribute("data-links",S.links);r.setAttribute("data-snippets",S.calmResults?"short":S.snippets);
-  r.setAttribute("data-thumbs",S.thumbs&&!S.calmResults?"1":"0");r.setAttribute("data-calm-results",S.calmResults?"1":"0");r.setAttribute("data-ruler",S.ruler?"1":"0");r.setAttribute("data-paper",S.paper==="pearl"?"pearl":"ivory");  /* build 118: Parchment, the tan paper, is retired; a stored Parchment opens as Ivory */
-  r.setAttribute("data-tint-day",S.tintDay||"wisteria");r.setAttribute("data-tint-night",S.tintNight||"aubergine");
+  r.setAttribute("data-font",S.font);r.setAttribute("data-motion",S.motion);r.setAttribute("data-links",S.links);var cr=S.calmResults||LV.calmMode();r.setAttribute("data-snippets",cr?"short":S.snippets);
+  r.setAttribute("data-thumbs",S.thumbs&&!cr?"1":"0");r.setAttribute("data-calm-results",cr?"1":"0");r.setAttribute("data-ruler",S.ruler?"1":"0");r.setAttribute("data-paper",S.paper==="pearl"?"pearl":"ivory");  /* build 118: Parchment, the tan paper, is retired; a stored Parchment opens as Ivory */
+  r.setAttribute("data-tint-day",S.tintDay||"wisteria");r.setAttribute("data-ground",LV.groundOf(S));   /* build 173: Wisteria's ground is white, with Wisteria's trim; "Wisteria, white cards" is Wisteria now; Lapis and Lavender keep their three */   /* build 161: "White, Wisteria cards" gone, at her word: its choice becomes the plain white ground */   /* build 160: the ground and the cards, four ways (build 159: the white ground) */r.setAttribute("data-tint-night",S.tintNight||"aubergine");
   r.setAttribute("data-bar",S.bar==="full"?"full":"simple");
-  r.lang=LV.lang();
+  r.setAttribute("data-card-night",S.cardNight==="plum"?"plum":"aubergine");   /* build 217: the volume card by Night, Aubergine or Plum leather (Display) */
+  r.lang=LV.code();
   var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",d==="night"?({onyx:"#0e0e11",midnight:"#0c111b"}[S.tintNight]||"#110d14"):d==="dusk"?"#e4dfd3":(S.tintDay||"wisteria")==="wisteria"?"#fdf9fa":S.paper==="pearl"?"#f9f9fa":"#fcfcfa");
   /* the tab's icon follows the dress, as the family's do */
   var ic=document.getElementById("lv-icon"),SL=window.LV_SEALS||{};if(ic){var want=/^https?:$/.test(location.protocol)&&!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?(d==="night"?"icons/seal-night-32.png":"icons/seal-32.png"):(d==="night"?SL.iconNight:SL.iconDay);  /* build 111: on the website, the icon file itself, which every browser (Safari too) reads for its tab */if(want&&ic.getAttribute("href")!==want)ic.setAttribute("href",want);}
   LV.emit("dress",d);};
 if(mqDark){var md=function(){LV.askDevice();deviceMoved();if(LV.S.dress==="auto")LV.dress();};if(mqDark.addEventListener)mqDark.addEventListener("change",md);else if(mqDark.addListener)mqDark.addListener(md);}
-LV.perPage=function(){return LV.S.calmResults?Math.min(5,LV.S.perPage):LV.S.perPage;};
+LV.perPage=function(){return LV.S.calmResults||LV.calmMode()?Math.min(5,LV.S.perPage):LV.S.perPage;};
 
 /* ---------- the toast: one short line, then gone ---------- */
 var toastT=0;LV.toast=function(msg,ms){var t=$("lv-toast");if(!t)return;t.textContent=msg;t.classList.add("show");clearTimeout(toastT);

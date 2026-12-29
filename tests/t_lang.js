@@ -22,7 +22,7 @@ const CONTENT = ['.res h3', '.res .snip', '.res .src .host', '.res .thumb', '.to
   '.tile', '.detail h1', '.detail .abs', '.detail .meta', '.detail .authors', '.kv dd', '.item .t', '.item .s', '.srcchip', '.elsewhere .links', '.intent input',
   '.didyou', '.empty .big', 'option', '.tc-text', '.tc-item-text', '.tc-thought', '.stat', '.rstat .q', '.rooms', '#door-title', '.brand b', '.title'].join(',');
 /* names that are the same in every language */
-const SAME = /^(Clavis|Wikipedia|Wikidata|OpenAlex|Crossref|PubMed|PubMed Central|DOAJ|Marginalia|GitHub|Hacker News|Stack Exchange|Openverse|Wikimedia Commons|Open Library|OpenStreetMap|GDELT|Internet Archive|DuckDuckGo|Google|Semantic Scholar|Europe PMC|Wiktionary|Nominatim|Brave Search|SearXNG|Photon|APA|MLA|IEEE|BibTeX|RIS|CSL-JSON|PDF|DOI|Inkwell|Fontes|Hyperlegible|Atkinson Hyperlegible|English|Français|Kreyòl|Auto|Standard|Code|Original ↗|Menu|Nature|Chicago.*|Harvard.*|MHRA|OSCOLA.*|Vancouver|v\d.*|The Offline Project.*|Yannie D\. Forest|© .*|[\d\s.,:·%/–—-]+)$/;
+const SAME = /^(Clavis|Wikipedia|Wikidata|OpenAlex|Crossref|PubMed|PubMed Central|DOAJ|Marginalia|GitHub|Hacker News|Stack Exchange|Openverse|Wikimedia Commons|Open Library|OpenStreetMap|GDELT|Internet Archive|DuckDuckGo|Google|Semantic Scholar|Europe PMC|Wiktionary|Nominatim|Brave Search|SearXNG|Photon|APA|MLA|IEEE|BibTeX|RIS|CSL-JSON|PDF|DOI|Inkwell|Fontes|Hyperlegible|Atkinson Hyperlegible|English|English \((?:UK|US)\)|Français|Kreyòl|Auto|Standard|Code|Original ↗|Menu|Nature|Chicago.*|Harvard.*|MHRA|OSCOLA.*|Vancouver|v\d.*|The Offline Project.*|Yannie D\. Forest|© .*|[\d\s.,:·%/–—-]+)$/;
 const SMALL = /\b(the|and|of|your|you|with|from|this|that|is|are|was|not|to|in|for|it|by|be|has|have|will|what|which|there|here|no|yet|kept|search|found|keep|later|read|results?|settings?|library|history|display|about|online|offline|none|nothing|every|each)\b/i;
 const NAMES = /Brave Search|Open Library|Internet Archive|Hacker News|Stack Exchange|Wikimedia Commons|Semantic Scholar|Europe PMC|PubMed Central|The Offline Project|Citation Style Language|SIL Open Font/g;
 const OURS = /[àâçéèêëîïôûùüÿœæòÀÂÇÉÈÊÎÔÛÙÒ«»]/;   // a line with French or Kreyòl letters in it is not left in English
@@ -91,13 +91,26 @@ const say = (ok, what) => { if (!ok) fails++; console.log((ok ? '  ✓ ' : '  �
     await step('take a topic offline', async () => { await p.click('.tools-take, .card .key.gold').catch(() => {}); await p.waitForSelector('.sheet', { timeout: 4000 }); });
     await p.keyboard.press('Escape');
     await step('history', async () => { await go('#/history'); await p.waitForSelector('.trail li, .empty', { timeout: 5000 }); });
+    /* build 179: Vesta, each of its four parts, and the plain reader with a message set out */
+    await step('Vesta, today', async () => { await go('#/vesta'); await p.waitForSelector('#vesta .vs-tab'); await p.waitForTimeout(500); });
+    for (const k of ['work', 'calm', 'supports']) await step('Vesta, ' + k, async () => { await p.click('#vs-tab-' + k); await p.waitForTimeout(300); });
+    await step('Vesta, a message read plainly', async () => { await p.click('#vs-tab-calm'); await p.click('#vs-plain'); await p.waitForSelector('#vs-plain-text');
+      await p.fill('#vs-plain-text', 'Could you send the chapter by Friday 12 December? Please add the page numbers. The fee is 45 €.'); await p.click('#vs-plain-go'); await p.click('#vs-reply-go'); await p.waitForTimeout(300); });
+    await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+    await step('Vesta, your routines', async () => { await p.click('#vs-tab-today'); await p.click('#vs-routines'); await p.waitForSelector('.sc-sheet'); });
+    await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+    /* build 181: the Status panel opens on At the desk; its Time report; a guest who asks to sign out is told why not */
+    await step('Status, at the desk', async () => { await p.click('#net'); await p.waitForSelector('#pd-available'); await p.waitForTimeout(250); });
+    await step('Status, the Time report', async () => { await p.click('#pd-report'); await p.waitForSelector('#pd-r-today'); await p.waitForTimeout(200); });
+    await step('Status, a guest asks to sign out', async () => { await p.click('#pd-back'); await p.waitForSelector('#pd-out'); await p.click('#pd-out'); await p.waitForSelector('#pd-out-note'); });
+    await p.keyboard.press('Escape'); await p.waitForTimeout(200);
     await step('display, every setting', async () => { await p.evaluate(() => LV.set('bar', 'full')); await p.click('#bar-display'); await p.waitForSelector('.sheet .opt'); await p.click('#set-all'); await p.waitForTimeout(300); });
     await step('display, a setting found', async () => { await p.fill('.findset', 'zzzz'); await p.waitForTimeout(200); });
     await p.keyboard.press('Escape');
     await step('about', async () => { await p.click('#bar-about'); await p.waitForSelector('.sheet'); });
     await p.keyboard.press('Escape');
     await step('the tour', async () => { await p.click('#bar-guide'); await p.waitForSelector('.tour-card'); });
-    for (let i = 0; i < 14; i++) { const nx = await p.$('#tour-next'); if (!nx) break; await nx.click().catch(() => {}); await p.waitForTimeout(250); await harvest('the tour, card ' + (i + 2)); }
+    for (let i = 0; i < 18; i++) { const nx = await p.$('#tour-next'); if (!nx) break; await nx.click().catch(() => {}); await p.waitForTimeout(250); await harvest('the tour, card ' + (i + 2)); }
     await p.keyboard.press('Escape');
     await step('the Clepsydra', async () => { await p.click('#fab-clock'); await p.waitForSelector('.sheet'); });
     await p.keyboard.press('Escape');
@@ -117,8 +130,11 @@ const say = (ok, what) => { if (!ok) fails++; console.log((ok ? '  ✓ ' : '  �
     await step('the right-press menu on a field', async () => { const b = await (await p.$('.sticky-note .sn-body')).boundingBox(); await p.mouse.click(b.x + 20, b.y + 10, { button: 'right' }); await p.waitForSelector('#cd-em-menu'); });
     await p.keyboard.press('Escape');
     await p.evaluate(() => { document.querySelectorAll('.sticky-note').forEach(n => n.remove()); try { localStorage.removeItem('clavis_schedae'); } catch (e) {} });
+    /* build 175: where every key does not fit (French and Kreyòl at 1440 px), the bar folds its wide keys, the language list among them,
+       into the Menu (src/ui.js UI.fitBar); for this one step the window is widened so the bar's own list can be opened, then put back */
+    const folded = !(await p.isVisible('#bar-lang-dd')); if (folded) { await p.setViewportSize({ width: 1920, height: 900 }); await p.waitForTimeout(300); }
     await step('a list of Clavis’s own', async () => { await p.click('#bar-lang-dd'); await p.waitForSelector('.dd-menu'); });
-    await p.keyboard.press('Escape');
+    await p.keyboard.press('Escape'); if (folded) { await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(300); }
     await p.screenshot({ path: path.join(OUT, lang + '-last.png') });
 
     /* back to English: every line the layer changed in the shared panels comes back exactly */

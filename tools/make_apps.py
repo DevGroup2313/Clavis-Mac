@@ -62,7 +62,27 @@ def tpl(rel, tok):
 
 
 def info(a, tok):
-    return (f"{a['name']}\nPass: {a['pass']}\nCopyright (c) 2026 Yannie D. Forest. All rights reserved.\nNO LICENCE IS GRANTED.\n")
+    return (f"{a['name']}\nPass: {a['pass']}\nCopyright (c) 2026 Yannie D. Forest. All rights reserved. See LICENCE.txt.\n")
+
+
+# build 178: Clavis's own licence (LICENCE.txt at the root, made by Ingenium's source/licence/make_licence.py), its terms of use and
+# privacy notice (TERMS.txt and PRIVACY.txt, made from src/terms.js by tools/terms_txt.js) and the notices of the work of others
+# (THIRD_PARTY_NOTICES.txt, made by tools/make_notices.py) go beside the app in every project, as Ingenium's do
+PAPERS = ("LICENCE.txt", "TERMS.txt", "PRIVACY.txt", "THIRD_PARTY_NOTICES.txt")
+
+
+def papers():
+    """Makes the three that are made here, checks the licence against Ingenium's source when it sits beside this repository,
+    and returns the four files' texts."""
+    import subprocess
+    import sys
+    subprocess.run([sys.executable, "-I", os.path.join(HERE, "tools", "make_notices.py")], check=True)
+    subprocess.run(["node", os.path.join(HERE, "tools", "terms_txt.js")], check=True)
+    src = os.path.normpath(os.path.join(HERE, "..", "Ingenium-Mac-Mini", "source", "licence", "LICENCE_clavis.txt"))
+    out = {n: open(os.path.join(HERE, n), encoding="utf-8").read() for n in PAPERS}
+    if os.path.exists(src) and open(src, encoding="utf-8").read() != out["LICENCE.txt"]:
+        raise SystemExit("make_apps: LICENCE.txt differs from " + src + " (make it again there, and copy it here)")
+    return out
 
 
 def ios_icon(big):
@@ -184,7 +204,11 @@ def build():
     ic = icons(seal, tmp, written=None or [], mark=mark)
     page = os.path.join(HERE, a["file_name"] + ".html")
     f = tok["FILE"]
-    lic = tpl("LICENCE.txt", tok)
+    pp = papers()
+
+    def put(base):
+        for n in PAPERS:
+            write(os.path.join(base, n), pp[n], written)
 
     mac = os.path.join(tg["mac"], "Mac project")
     write(os.path.join(mac, f + "_app.py"), tpl("desktop/app.py", tok), written)
@@ -193,7 +217,7 @@ def build():
     copy(ic["512"], os.path.join(mac, f + ".png"), written)
     copy(ic["icns"], os.path.join(mac, f + ".icns"), written)
     write(os.path.join(mac, "BUILD_INFO.txt"), info(a, tok), written)
-    write(os.path.join(mac, "LICENCE.txt"), lic, written)
+    put(mac)
     write(os.path.join(mac, "README.md"), readme_desktop(tok, "mac"), written)
     write(os.path.join(mac, "MACOS_IF_BLOCKED.txt"), fill(MACOS_BLOCKED, tok), written)
     write(os.path.join(mac, "Build Mac App.command"), fill(MAC_COMMAND, tok), written)
@@ -208,7 +232,7 @@ def build():
     copy(ic["512"], os.path.join(win, f + ".png"), written)
     copy(ic["ico"], os.path.join(win, f + ".ico"), written)
     write(os.path.join(win, "BUILD_INFO.txt"), info(a, tok), written)
-    write(os.path.join(win, "LICENCE.txt"), lic, written)
+    put(win)
     write(os.path.join(win, "README.md"), readme_desktop(tok, "win"), written)
     write(os.path.join(win, ".gitattributes"), "# Keep the app file byte for byte as committed (as Carpe Diem's): Git on Windows would rewrite its line endings.\n*.html -text\n*.js -text\n*.json -text\n", written)
     write(os.path.join(win, f"Build {tok['NAME']} (Windows).bat"), fill(WIN_BAT, tok), written)
@@ -219,7 +243,12 @@ def build():
     write(os.path.join(apk, "gradle.properties"), tpl("android/gradle.properties", tok), written)
     write(os.path.join(apk, "gradle", "wrapper", "gradle-wrapper.properties"), tpl("android/gradle-wrapper.properties", tok), written)
     write(os.path.join(apk, "app", "build.gradle"), tpl("android/app.build.gradle", tok), written)
-    copy(os.path.join(T, "android", "app.keystore"), os.path.join(apk, "app", "app.keystore"), written)
+    # build 180: the signing key is never among the project's files (GitHub's build reads it from the repository's history,
+    # .github/workflows/@@FILE@@-apk.yml); a copy left by an older run is taken away, and SIGNING.txt says how it is signed
+    stale = os.path.join(apk, "app", "app.keystore")
+    if os.path.exists(stale):
+        os.remove(stale)
+    write(os.path.join(apk, "SIGNING.txt"), fill(SIGNING_TXT, tok), written)
     main = os.path.join(apk, "app", "src", "main")
     write(os.path.join(main, "AndroidManifest.xml"), tpl("android/AndroidManifest.xml", tok), written)
     write(os.path.join(main, "java", *tok["ANDROID_ID"].split("."), "MainActivity.java"), tpl("android/MainActivity.java", tok), written)
@@ -228,7 +257,7 @@ def build():
         copy(ic[d], os.path.join(main, "res", "mipmap-" + d, "ic_launcher.png"), written)
     write(os.path.join(main, "res", "values", "strings.xml"), tpl("android/strings.xml", tok), written)
     write(os.path.join(apk, "BUILD_INFO.txt"), info(a, tok), written)
-    write(os.path.join(apk, "LICENCE.txt"), lic, written)
+    put(apk)
     write(os.path.join(apk, "README_BUILD.txt"), fill(APK_README, tok), written)
 
     ios = os.path.join(tg["mobile"], "iphone-ipad")
@@ -242,7 +271,7 @@ def build():
           '{\n  "images" : [\n    {\n      "filename" : "icon-1024.png",\n      "idiom" : "universal",\n      "platform" : "ios",\n      "size" : "1024x1024"\n    }\n  ],\n  "info" : {\n    "author" : "xcode",\n    "version" : 1\n  }\n}\n', written)
     copy(ic["ios"], os.path.join(ios, tgt, "Assets.xcassets", "AppIcon.appiconset", "icon-1024.png"), written)
     write(os.path.join(ios, "BUILD_INFO.txt"), info(a, tok), written)
-    write(os.path.join(ios, "LICENCE.txt"), lic, written)
+    put(ios)
     write(os.path.join(ios, "README.txt"), fill(IOS_README, tok), written)
 
     for k, base in (("mac", tg["mac"]), ("windows", tg["windows"]), ("apk", tg["mobile"]), ("ios", tg["mobile"])):
@@ -292,7 +321,7 @@ MAC_COMMAND = """#!/bin/bash
 cd "$(dirname "$0")" || exit 1
 echo "Building @@NAME@@ for this Mac..."
 python3 -m venv .buildenv && . .buildenv/bin/activate || { echo "Python 3 is needed: https://www.python.org/downloads/"; exit 1; }
-python -m pip install --quiet --upgrade pip pyinstaller pywebview || exit 1
+python -m pip install --quiet --upgrade pip pyinstaller pywebview truststore certifi || exit 1
 python -m PyInstaller --noconfirm --clean @@FILE@@.spec > build_log.txt 2>&1 || { tail -n 15 build_log.txt; exit 1; }
 cp -R "dist/@@NAME@@.app" "$HOME/Desktop/" && echo "@@NAME@@.app is on your Desktop. Drag it to Applications."
 """
@@ -301,7 +330,7 @@ WIN_BAT = """@echo off
 rem @@NAME_UPPER@@  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED.
 rem Builds @@NAME@@.exe on this PC (GitHub builds it too, with its installer, and puts both on the Releases page).
 cd /d "%~dp0"
-py -m pip install --quiet --upgrade pip pyinstaller pywebview pythonnet || goto :fail
+py -m pip install --quiet --upgrade pip pyinstaller pywebview pythonnet truststore certifi || goto :fail
 py -m PyInstaller --noconfirm --clean @@FILE@@.spec > build_log.txt 2>&1 || goto :fail
 echo @@NAME@@.exe is in the dist folder.
 pause
@@ -328,8 +357,42 @@ appuyez sur Installer. Pour désinstaller : maintenez le sceau appuyé, puis Dé
 
 HOW IT IS MADE. A web view holds the page the app carries (app/src/main/assets/@@FILE@@.html), served from the app at
 https://appassets.androidplatform.net, so the library persists on the tablet. GitHub builds it with Gradle 8.7
-(.github/workflows/@@FILE@@-apk.yml). The app is signed with app/app.keystore, the same key every time, so updates
-install over each other.
+(.github/workflows/@@FILE@@-apk.yml). The app is signed with the same key every time, so updates install over each
+other; the key is never among this project's files (SIGNING.txt says where it comes from).
+"""
+
+SIGNING_TXT = """@@NAME_UPPER@@  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved.
+See LICENCE.txt.
+
+The signing key
+===============
+
+Android installs an update over an existing app only when the update is
+signed by the same key, or by a new key that the old key has vouched for.
+
+@@NAME@@'s key was kept among this public repository's files, where anyone
+could read it, so it was taken out of them in build 180 (4 December 2026).
+The owner holds a copy. It stays in the repository's history, so it must be
+treated as known to others.
+
+How the app is signed now
+-------------------------
+
+GitHub's build reads the same key from the repository's history (the last
+commit that kept it), checks it against its fingerprint, holds it in a
+folder of its own outside the project for that build alone, and forgets it
+after. So each new build still installs over @@NAME@@ on the tablet, and the
+library stays. A build signed with any other key is never published.
+
+A key nobody else has
+---------------------
+
+The way to a key nobody else has is the one Ingenium and The Forge took: a
+new key, kept out of the repository, which the old key vouches for (a
+signing lineage). The tablet then updates @@NAME@@ as usual, nothing is
+removed, and from then on an app signed with the old key alone no longer
+installs over it. It needs one secret added to this repository on
+github.com, which only the owner can do.
 """
 
 IOS_README = """@@NAME_UPPER@@  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED.

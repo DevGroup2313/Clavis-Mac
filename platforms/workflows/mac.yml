@@ -25,7 +25,8 @@ concurrency:
 
 jobs:
   mac:
-    runs-on: macos-latest
+    # macos-15, as Ingenium's Mac build: on 27 December 2026 GitHub gave macos-latest no runner three times (the owner's word: "Switch to macos-15")
+    runs-on: macos-15
     timeout-minutes: 45
     env:
       PROJ: '@@PREFIX@@Mac project'
@@ -46,7 +47,7 @@ jobs:
       - name: Install the build tools
         run: |
           "$VPY" -m pip install --quiet --upgrade pip
-          "$VPY" -m pip install --quiet pyinstaller pywebview
+          "$VPY" -m pip install --quiet pyinstaller pywebview truststore certifi
           "$VPY" -m pip list | grep -i -E "pyinstaller|pywebview|pyobjc-core" || true
 
       - name: Check every compiled part is universal
@@ -133,6 +134,76 @@ jobs:
           if grep -q "Traceback" "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null; then cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null; echo "a fault was recorded"; exit 1; fi
           rm -f "$LOG"
 
+      - name: An older copy still holding the app's address gives way
+        # Build 186 adds a third case below: another program holds the address and build 137's question is not asked.
+        # Build 137. Her words (28 November 2026): "I keep on downloading Clavis version 111 but it still shows Build 108 in the
+        # About panel and the old logo keeps on showing up on the app no matter what". An older copy left running kept the app's
+        # address (127.0.0.1:@@PORT@@), and the new copy's window showed the old copy's page. Here an older copy (this very app,
+        # its page marked build 99) is opened first and holds the address; then the app is opened beside it
+        # (@@NAME_UPPER@@_TEST_STALE=1 lets the guard run in a test). The older copy must be ended, and the page at the address
+        # must then be the app's own build. A program with another name holding the address must never be ended.
+        run: |
+          cd "$PROJ"
+          APP="dist/@@NAME@@.app/Contents/MacOS/@@NAME@@"
+          LOG="dist/@@NAME@@.app/Contents/MacOS/@@FILE@@_crash.log"
+          OWN=$(grep -m1 '^Pass:' BUILD_INFO.txt | tr -dc '0-9')
+          OLD="$RUNNER_TEMP/old"; rm -rf "$OLD"; mkdir -p "$OLD/page"
+          ditto "dist/@@NAME@@.app" "$OLD/@@NAME@@.app"
+          find "$OLD/@@NAME@@.app" -name "@@FILE@@.html" -type f -exec sed -i '' 's/<meta name="version" content="[0-9]*">/<meta name="version" content="99">/' {} \;
+          codesign --force --deep --sign - --timestamp=none "$OLD/@@NAME@@.app" > /dev/null 2>&1 || true
+          served() { curl -s --max-time 3 "http://127.0.0.1:@@PORT@@/@@FILE@@.html" | grep -o '<meta name="version" content="[0-9]*">' | tr -dc '0-9'; }
+          # 1. an older @@NAME@@ holds the address: it gives way, and the window shows build $OWN
+          @@NAME_UPPER@@_TEST_CLOSE=120 "$OLD/@@NAME@@.app/Contents/MacOS/@@NAME@@" > "$RUNNER_TEMP/old.txt" 2>&1 &
+          SPID=$!
+          for i in $(seq 1 120); do [ "$(served)" = "99" ] && break; sleep 0.5; done
+          [ "$(served)" = "99" ] || { echo "THE OLDER COPY DID NOT OPEN"; cat "$RUNNER_TEMP/old.txt" "$OLD/@@NAME@@.app/Contents/MacOS/@@FILE@@_crash.log" 2>/dev/null; kill -9 $SPID; exit 1; }
+          echo "the older copy (process $SPID, $(ps -o comm= -p $SPID)) serves build $(served)"
+          rm -f "$LOG" "$HOME/@@FILE@@_crash.log"
+          @@NAME_UPPER@@_TEST_CLOSE=25 @@NAME_UPPER@@_TEST_STALE=1 "$APP" > "$RUNNER_TEMP/stale.txt" 2>&1 &
+          PID=$!; T=0
+          while [ $T -lt 80 ] && kill -0 $PID 2>/dev/null; do sleep 1; T=$((T+1)); done
+          if kill -0 $PID 2>/dev/null; then kill -9 $PID; fi
+          cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null | grep -E "address:|test close: the page|start: the page" || true
+          if kill -0 $SPID 2>/dev/null; then kill -9 $SPID; echo "THE OLDER COPY WAS NOT ENDED"; cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null; exit 1; fi
+          cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null | grep -q "test close: the page at the address names build $OWN" || { echo "THE WINDOW DID NOT SHOW BUILD $OWN"; cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null; exit 1; }
+          echo "the older copy gave way, and the window showed build $OWN"
+          # 2. a program with another name holds the address: it is left alone, and the app opens no window over its page
+          printf '<!doctype html><html><head><meta charset="utf-8"><title>another program</title></head><body>another program</body></html>' > "$OLD/page/@@FILE@@.html"
+          python3 -m http.server @@PORT@@ --bind 127.0.0.1 --directory "$OLD/page" > /dev/null 2>&1 &
+          SPID=$!
+          for i in $(seq 1 40); do curl -s -o /dev/null --max-time 2 "http://127.0.0.1:@@PORT@@/@@FILE@@.html" && break; sleep 0.25; done
+          rm -f "$LOG" "$HOME/@@FILE@@_crash.log"
+          @@NAME_UPPER@@_TEST_CLOSE=25 @@NAME_UPPER@@_TEST_STALE=1 "$APP" > "$RUNNER_TEMP/foreign.txt" 2>&1 &
+          PID=$!; T=0
+          while [ $T -lt 40 ] && kill -0 $PID 2>/dev/null; do sleep 1; T=$((T+1)); done
+          if kill -0 $PID 2>/dev/null; then kill -9 $PID; echo "THE APP OPENED OVER ANOTHER PROGRAM'S PAGE"; kill -9 $SPID; exit 1; fi
+          kill -0 $SPID 2>/dev/null || { echo "ANOTHER PROGRAM WAS ENDED"; exit 1; }
+          kill -9 $SPID
+          cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null | grep -E "address:" || true
+          cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null | grep -q "which is not @@NAME@@; nothing was ended" || { echo "THE APP DID NOT SAY ANOTHER PROGRAM HELD ITS ADDRESS"; cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null; exit 1; }
+          echo "another program holding the address was left alone, and the app said so"
+          if grep -q "Traceback" "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null; then cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null; echo "a fault was recorded"; exit 1; fi
+          # 3. build 186: the same program holds the address, and the app is opened as the build's other tests open it (no TEST_STALE,
+          # so build 137's question is not asked). The app takes its address itself before its window exists; here it cannot, so it
+          # opens no window, leaves the other program alone, says so, and ends.
+          sleep 1
+          python3 -m http.server @@PORT@@ --bind 127.0.0.1 --directory "$OLD/page" > /dev/null 2>&1 &
+          SPID=$!
+          for i in $(seq 1 40); do curl -s -o /dev/null --max-time 2 "http://127.0.0.1:@@PORT@@/@@FILE@@.html" && break; sleep 0.25; done
+          rm -f "$LOG" "$HOME/@@FILE@@_crash.log"
+          @@NAME_UPPER@@_TEST_CLOSE=25 "$APP" > "$RUNNER_TEMP/foreign3.txt" 2>&1 &
+          PID=$!; T=0
+          while [ $T -lt 40 ] && kill -0 $PID 2>/dev/null; do sleep 1; T=$((T+1)); done
+          if kill -0 $PID 2>/dev/null; then kill -9 $PID; echo "THE APP DID NOT END"; cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null; kill -9 $SPID; exit 1; fi
+          kill -0 $SPID 2>/dev/null || { echo "ANOTHER PROGRAM WAS ENDED"; exit 1; }
+          kill -9 $SPID
+          cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null | grep -E "address:|window opened" || true
+          if cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null | grep -q "start: window opened"; then echo "THE APP OPENED A WINDOW OVER ANOTHER PROGRAM'S ADDRESS"; exit 1; fi
+          cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null | grep -q "could not be taken .*no window was opened" || { echo "THE APP DID NOT SAY IT COULD NOT TAKE ITS ADDRESS"; cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null; exit 1; }
+          echo "build 186: another program held the address; the app opened no window, left it alone and said so ($T seconds)"
+          if grep -q "Traceback" "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null; then cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null; echo "a fault was recorded"; exit 1; fi
+          rm -rf "$LOG" "$OLD"
+
       - name: Open at the size it was closed at
         # Build 109. Her words (22 November 2026): "I also want for Clavis to remember the last size that its recently closed window
         # was open on the same way that Ingenium does". The app is opened, its window set to 860 by 560 as a person would drag it
@@ -159,6 +230,66 @@ jobs:
           cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null | grep -q "window opened at 860x560" || { echo "THE APP DID NOT OPEN AT THE SIZE IT WAS CLOSED AT"; exit 1; }
           rm -f "$LOG" "$SAVED"
 
+      - name: Open pages in tabs
+        # Build 147. Her words (29 November 2026): "When search results are opened they should open in a tab within the same window with a
+        # request pop-up offering to open in a nwe window instead." The app is opened with @@NAME_UPPER@@_TEST_TABS: it drives its own page as
+        # she would (a page in a tab, its web view where the page leaves its hole; Display over it and the page's still picture; a second
+        # tab; a new window) and writes what it found. The screen is photographed with the page in its tab.
+        run: |
+          cd "$PROJ"
+          APP="dist/@@NAME@@.app/Contents/MacOS/@@NAME@@"
+          LOG="dist/@@NAME@@.app/Contents/MacOS/@@FILE@@_crash.log"
+          T="$RUNNER_TEMP/tabs"; rm -rf "$T"; mkdir -p "$T" "$RUNNER_TEMP/shots"
+          rm -f "$LOG" "$HOME/@@FILE@@_crash.log"
+          @@NAME_UPPER@@_TEST_TABS="$T" "$APP" > "$T/run.txt" 2>&1 &
+          PID=$!; S=0
+          while [ $S -lt 300 ] && kill -0 $PID 2>/dev/null; do
+            sleep 1; S=$((S+1))
+            # build 148: more than one photograph (the page by night, a note floating over the page)
+            for N in "" 2 3 4 5 6 7; do
+              if [ -f "$T/tabs-shot$N" ] && [ ! -f "$T/tabs-shot$N-done" ]; then screencapture -x "$RUNNER_TEMP/shots/mac-tabs$N.png" 2>/dev/null || true; touch "$T/tabs-shot$N-done"; fi
+            done
+          done
+          if kill -0 $PID 2>/dev/null; then kill -9 $PID; echo "the app did not end after its test"; fi
+          cat "$T/tabs-result.txt" 2>/dev/null || echo "(no result was written)"
+          echo "--- what the app recorded ---"; cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null || echo "(nothing)"
+          grep -q "TABS-TEST: PASS" "$T/tabs-result.txt" 2>/dev/null || { echo "THE TABS DID NOT PASS"; tail -n 60 "$T/run.txt"; exit 1; }
+          rm -f "$LOG" "$HOME/@@FILE@@_crash.log"
+
+      - name: A keeper left at the app's address is cleared before the page opens
+        # Build 187. A keeper (a service worker) answers for its address's pages before their server is asked, and the web view keeps
+        # it between openings. 1. A stand-in for a program that held the app's address before build 186 leaves one there, in the
+        # app's own web view store (@@NAME_UPPER@@_TEST_KEEPER_PLANT), with marks standing for the library. 2. The app opened without
+        # the clearing (as before build 187) shows the planted page at its own address. 3. The app opened as it is: the keeper is
+        # cleared before the page opens, the page is the app's own, nothing answers for it, and the marks are kept.
+        run: |
+          cd "$PROJ"
+          APP="dist/@@NAME@@.app/Contents/MacOS/@@NAME@@"
+          LOG="dist/@@NAME@@.app/Contents/MacOS/@@FILE@@_crash.log"
+          K="$RUNNER_TEMP/keeper"; rm -rf "$K"; mkdir -p "$K"
+          runit() { local T=0; "$@" & local PID=$!; while [ $T -lt 120 ] && kill -0 $PID 2>/dev/null; do sleep 1; T=$((T+1)); done; if kill -0 $PID 2>/dev/null; then kill -9 $PID; echo "(it did not end; ended after $T seconds)"; fi; }
+          rm -f "$LOG" "$HOME/@@FILE@@_crash.log"
+          @@NAME_UPPER@@_TEST_KEEPER_PLANT="$K" runit "$APP" > "$K/plant-run.txt" 2>&1
+          cat "$K/keeper-plant.txt" 2>/dev/null || { echo "(the planting wrote nothing)"; cat "$K/plant-run.txt" "$LOG" 2>/dev/null; exit 1; }
+          if grep -q "KEEPER-PLANT: FAIL" "$K/keeper-plant.txt"; then cat "$LOG" 2>/dev/null; exit 1; fi
+          PLANTED=0; grep -q "KEEPER-PLANT: PASS" "$K/keeper-plant.txt" && PLANTED=1
+          if [ $PLANTED = 1 ]; then
+            rm -f "$LOG" "$HOME/@@FILE@@_crash.log"
+            @@NAME_UPPER@@_TEST_KEEPER="$K" @@NAME_UPPER@@_TEST_KEEPER_UNCLEARED=1 runit "$APP" > "$K/uncleared-run.txt" 2>&1
+            cat "$K/keeper-uncleared.txt" 2>/dev/null || echo "(nothing written)"
+            grep -q "KEEPER-UNCLEARED: HOLE SEEN" "$K/keeper-uncleared.txt" || { echo "WITHOUT THE CLEARING THE PLANTED KEEPER DID NOT SHOW: THE TEST PROVES NOTHING"; cat "$LOG" 2>/dev/null; exit 1; }
+          else
+            echo "this Mac's web view keeps no keepers: the clearing is checked all the same"
+          fi
+          rm -f "$LOG" "$HOME/@@FILE@@_crash.log"
+          @@NAME_UPPER@@_TEST_KEEPER="$K" runit "$APP" > "$K/cleared-run.txt" 2>&1
+          cat "$K/keeper-check.txt" 2>/dev/null || echo "(nothing written)"
+          cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null | grep -E "keeper:|bridge: in place" || true
+          grep -q "KEEPER-TEST: PASS" "$K/keeper-check.txt" || { echo "THE KEEPER WAS NOT CLEARED, OR THE LIBRARY WAS NOT KEPT"; cat "$LOG" 2>/dev/null; exit 1; }
+          if grep -q "Traceback" "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null; then cat "$LOG" "$HOME/@@FILE@@_crash.log" 2>/dev/null; echo "a fault was recorded"; exit 1; fi
+          echo "build 187: a keeper left at the app's address is cleared before the page opens, and the library is kept"
+          rm -f "$LOG"
+
       - name: Keep the screenshots with this run
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24
@@ -167,11 +298,29 @@ jobs:
           path: ${{ runner.temp }}/shots
           if-no-files-found: warn
 
+      - name: Take away the icon the test openings left
+        # Build 210. The owner's words (25 December 2026): "The Forge and Clavis's apps logos are still shrunken and have the
+        # white greyish sqaure around them on my mac's desktop and dock, please remove it". GitHub's Mac is macOS 26, so the test
+        # openings above gave this copy of the app its round logo as a custom icon: the file "Icon\r" at the top of the bundle and
+        # a Finder flag on it. The zip kept the file but not the flag, and the app, finding the file on the owner's Mac, never
+        # gave itself its logo there. Both are taken away, and the seal the build gave the app is checked whole; the app gives
+        # itself its logo at its first start on the owner's Mac, and whenever the logo is not really in place.
+        run: |
+          cd "$PROJ/dist"
+          A="@@NAME@@.app"
+          if [ -e "$A/Icon"$'\r' ]; then rm -f "$A/Icon"$'\r'; echo "The icon file the test openings left was taken away."; else echo "No icon file was left."; fi
+          xattr -d com.apple.FinderInfo "$A" 2>/dev/null && echo "The Finder flag was taken away." || true
+          if codesign --verify --deep --strict "$A"; then echo "The app's seal is whole."; else
+            codesign --force --sign - --timestamp=none "$A" && codesign --verify --deep --strict "$A" && echo "The app was sealed again, and its seal is whole."; fi
+
       - name: Pack the app
         run: |
           cd "$PROJ/dist"
           ditto -c -k --sequesterRsrc --keepParent "@@NAME@@.app" "$GITHUB_WORKSPACE/@@NAME_DASH@@-Mac.zip"
           ls -la "$GITHUB_WORKSPACE/@@NAME_DASH@@-Mac.zip"
+          # build 210: the download carries no icon file of a test opening
+          if unzip -l "$GITHUB_WORKSPACE/@@NAME_DASH@@-Mac.zip" | grep -q "@@NAME@@.app/Icon"; then echo "THE ZIP CARRIES AN ICON FILE"; exit 1; fi
+          echo "The zip carries no icon file of a test opening."
 
       - name: Keep the app with this run
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24
@@ -195,4 +344,16 @@ jobs:
           else
             gh release create "$TAG" "@@NAME_DASH@@-Mac.zip" --target "$GITHUB_SHA" --title "@@NAME@@ for Mac" --notes "$NOTES"
           fi
+          # 28 December 2026: the release's name carries the build and the day, and the first build of each day publishes it again (a draft
+          # for a moment), marked the latest, so GitHub shows the newest build and its day on the Releases page and the front page, not the
+          # day it was first made (the owner, of Ingenium's release, which read so: "the Ingenium new builds are still not on GitHub").
+          R="${GH_REPO:-$GITHUB_REPOSITORY}"
+          DAY="$(( 10#$(date -u +%d) )) $(LC_ALL=C date -u +%B) $(date -u +%Y)"
+          gh release edit "$TAG" --title "@@NAME@@ ${PASS} for Mac (${DAY})" || true
+          RID=$(gh api "repos/$R/releases/tags/$TAG" --jq .id)
+          PUB=$(gh api "repos/$R/releases/tags/$TAG" --jq .published_at)
+          if [ "${PUB:0:10}" != "$(date -u +%Y-%m-%d)" ] && gh api -X PATCH "repos/$R/releases/$RID" -F draft=true > /dev/null; then
+            for i in 1 2 3 4 5 6; do gh api -X PATCH "repos/$R/releases/$RID" -F draft=false -f make_latest=true > /dev/null && break; sleep $((i * 5)); done
+          fi
+          gh api "repos/$R/releases/tags/$TAG" --jq '"\(.name), published \(.published_at)"' || { echo "::error::the release $TAG was left as a draft: open it on the Releases page and press Publish release"; exit 1; }
           echo "### Published @@NAME_DASH@@-Mac.zip (build ${PASS})" >> "$GITHUB_STEP_SUMMARY"

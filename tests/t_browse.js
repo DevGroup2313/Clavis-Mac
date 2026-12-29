@@ -66,15 +66,19 @@ const searx = (pageno) => ({ query: 'lantern', number_of_results: 0, suggestions
 
   // ---- the only change to the layout: a third button, Browse ----
   await p.evaluate(() => LV.go('home')); await p.waitForSelector('#dtab-browse');
-  const tabs = await p.$$eval('.home .dtabs .dtab', l => l.map(b => b.id + ':' + b.textContent.replace(/\s+/g, ' ').trim()));
+  // build 175: the kinds of search are raised keys in their tray on the new Home (.h175 .modes); Browse opens the browser's Home
+  const tabs = await p.$$eval('.h175 .modes [data-mode]', l => l.map(b => b.id + ':' + b.textContent.replace(/\s+/g, ' ').trim()));
   ok(tabs.join('|') === 'dtab-everyday:IEveryday|dtab-scholarly:IIScholarly|dtab-browse:IIIBrowse', 'beside Everyday and Scholarly, one more button: ' + tabs.join(', '));
-  await p.click('#dtab-browse'); await p.waitForTimeout(300);
-  ok(await p.evaluate(() => LV.S.mode === 'browse') && /Search the whole web, or type an address/.test(await p.getAttribute('#q', 'placeholder')), 'Browse: the search box says it searches the whole web or opens an address');
+  await p.click('#dtab-browse'); await p.waitForSelector('#cv-webhome', { timeout: 3000 }).catch(() => {});
+  ok(await p.isVisible('#cv-webhome') && await p.isVisible('#wh-addr') && /Type an address, or words to search the whole web/.test(await p.getAttribute('#wh-addr', 'placeholder')),
+    'Browse opens the browser’s Home (here, with no tabs, drawn over the page), its address saying it opens an address or searches the whole web');
   // an address opens the page itself
   await p.evaluate(() => { window.__opened = []; LV.openUrl = u => window.__opened.push(u); });
-  await p.fill('#q', 'example.org/lanterns'); await p.press('#q', 'Enter'); await p.waitForTimeout(300);
-  ok((await p.evaluate(() => window.__opened)).join() === 'https://example.org/lanterns', 'an address typed in Browse opens the page, not a search');
+  await p.fill('#wh-addr', 'example.org/lanterns'); await p.press('#wh-addr', 'Enter'); await p.waitForTimeout(300);
+  ok((await p.evaluate(() => window.__opened)).join() === 'https://example.org/lanterns', 'an address typed there opens the page, not a search');
+  ok(await p.evaluate(() => LV.S.mode === 'everyday' && !document.getElementById('cv-webhome')), 'the browser’s Home steps aside, Home’s own kind of search left as it was');
   ok(await p.evaluate(() => LV.hist.all().then(a => a.some(e => e.kind === 'open' && e.url === 'https://example.org/lanterns'))), 'and History keeps it');
+  ok(await p.evaluate(() => document.getElementById('dtab-everyday').getAttribute('aria-pressed') === 'true' && document.querySelector('.h175 .hq').textContent === 'What are you looking for?'), 'and Home still asks its question, Everyday in use');
   ok(await p.evaluate(() => [LV.ui.asAddress('two words'), LV.ui.asAddress('3.14'), LV.ui.asAddress('https://a.example/x?y=1')].join('|')) === '||https://a.example/x?y=1', 'words, and a number, are searched; only an address is opened');
 
   // ---- not yet connected: Browse says how to reach the whole web ----
@@ -130,19 +134,25 @@ const searx = (pageno) => ({ query: 'lantern', number_of_results: 0, suggestions
   ok(await p.evaluate(() => ['brave', 'searxng', 'orcid', 'dblp', 'photon'].every(id => document.querySelector('.cs-src[data-id="' + id + '"]'))), 'Status, Sources: Brave Search, SearXNG, ORCID, DBLP and Photon among them');
   await p.evaluate(() => LV.ui.closeSheet());
 
-  // ---- the notes follow the pen ----
+  // ---- the notes write as Ingenium's do (build 148, her words: "the sticky notes is still missing the autoscroll function from Ingenium
+  //      that I asked for. I want full and complete parity with Ingenium for this"): near the foot, the line being written rises to a little
+  //      above the middle, with blank room below it; the note keeps its size; no fade ----
   await p.evaluate(() => LV.go('home')); await p.waitForTimeout(300);
-  await p.evaluate(() => LV.schedae.create()); await p.waitForSelector('.sticky-note .sn-body'); await p.waitForTimeout(200);
+  await p.evaluate(() => { LV.schedae.list().slice().forEach(n => LV.schedae.remove(n.id, true)); }); await p.waitForTimeout(700);
+  const motion0 = await p.evaluate(() => { const m = LV.S.motion; LV.S.motion = 'still'; return m; });   // the scroll at once: where the line lands, not how long it glides
+  await p.evaluate(() => LV.schedae.create()); await p.waitForSelector('.sticky-note .sn-body'); await p.waitForTimeout(300);
   await p.evaluate(() => { const el = document.querySelector('.sticky-note'); el.style.height = '210px'; });
+  const h0 = await p.evaluate(() => document.querySelector('.sticky-note').getBoundingClientRect().height);
   await p.click('.sticky-note .sn-body');
   for (let i = 1; i <= 26; i++) { await p.keyboard.type('Line ' + i + ' of a long note'); await p.keyboard.press('Enter'); }
-  await p.keyboard.type('the last line'); await p.waitForTimeout(250);
+  await p.keyboard.type('the last line'); await p.waitForTimeout(1200);
   const N = await p.evaluate(() => { const b = document.querySelector('.sticky-note .sn-body'), r = b.getBoundingClientRect(), s = getSelection().getRangeAt(0).getClientRects(); const c = s[s.length - 1] || { top: 0, bottom: 0 };
-    return { top: b.scrollTop, can: b.scrollHeight - b.clientHeight, cTop: c.top, cBottom: c.bottom, bTop: r.top, bBottom: r.bottom, more: b.getAttribute('data-more') }; });
-  ok(N.can > 50 && N.top > 50 && N.cBottom <= N.bBottom + 1 && N.cTop >= N.bTop - 1, 'writing past its foot, the note follows the pen: the line being written is in sight (scrolled ' + Math.round(N.top) + ' of ' + N.can + ')');
-  ok(N.more === '0', 'at its end, no fade');
-  await p.evaluate(() => { const b = document.querySelector('.sticky-note .sn-body'); b.scrollTop = 0; b.dispatchEvent(new Event('scroll')); }); await p.waitForTimeout(100);
-  ok(await p.evaluate(() => document.querySelector('.sticky-note .sn-body').getAttribute('data-more')) === '1' && /mask|gradient/.test(await p.evaluate(() => getComputedStyle(document.querySelector('.sticky-note .sn-body')).webkitMaskImage || getComputedStyle(document.querySelector('.sticky-note .sn-body')).maskImage)), 'scrolled up, a soft fade at its foot says there is more below');
+    return { top: b.scrollTop, can: b.scrollHeight - b.clientHeight, at: (c.top - r.top) / b.clientHeight, n: document.querySelectorAll('.sticky-note').length, pad: parseFloat(getComputedStyle(b).paddingBottom), h: document.querySelector('.sticky-note').getBoundingClientRect().height,
+      mask: getComputedStyle(b).webkitMaskImage || getComputedStyle(b).maskImage || 'none' }; });
+  ok(N.top > 50 && N.at > 0.2 && N.at < 0.62, 'writing near its foot, the line rises to a little above the middle, as in Ingenium (at ' + Math.round(N.at * 100) + '% of the note)');
+  ok(N.pad > 30, 'blank room is kept below the last line, so it can rise that far (' + Math.round(N.pad) + ' px)');
+  ok(Math.abs(N.h - h0) < 2 && (N.mask === 'none' || !/gradient/.test(N.mask)), 'the note keeps its size, with no fade at its foot');
+  await p.evaluate((m) => { LV.S.motion = m; }, motion0);
   // a note left to grow stops at the foot of the window, and its words then scroll inside it
   await p.evaluate(() => { LV.schedae.list().slice().forEach(n => LV.schedae.remove(n.id, true)); }); await p.waitForTimeout(700); await p.evaluate(() => LV.schedae.create()); await p.waitForTimeout(300);
   await p.click('.sticky-note .sn-body');

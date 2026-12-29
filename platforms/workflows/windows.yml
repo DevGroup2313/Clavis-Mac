@@ -44,7 +44,7 @@ jobs:
       - name: Install the build tools
         run: |
           python -m pip install --quiet --upgrade pip
-          python -m pip install --quiet pyinstaller pywebview pythonnet
+          python -m pip install --quiet pyinstaller pywebview pythonnet truststore certifi
           python -m pip list | Select-String -Pattern "pyinstaller|pywebview|pythonnet"
 
       - name: Build @@NAME@@.exe
@@ -161,6 +161,140 @@ jobs:
           if (-not (Select-String -Path @@FILE@@_crash.log -Pattern "window opened at 860x560" -Quiet)) { Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "The app did not open at the size it was closed at."; exit 1 }
           Remove-Item @@FILE@@_crash.log, $saved -ErrorAction SilentlyContinue
 
+      - name: Open pages in tabs
+        # Build 147. Her words (29 November 2026): "When search results are opened they should open in a tab within the same window with a
+        # request pop-up offering to open in a nwe window instead." The app is opened with @@NAME_UPPER@@_TEST_TABS: it drives its own page as
+        # she would (a page in a tab, its web view where the page leaves its hole; Display over it and the page's still picture; a second
+        # tab; a new window) and writes what it found. The screen is photographed with the page in its tab.
+        run: |
+          Set-Location "$env:PROJ\dist"
+          $T = Join-Path $env:RUNNER_TEMP "tabs"
+          Remove-Item $T -Recurse -Force -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Force -Path $T, "$env:RUNNER_TEMP\shots" | Out-Null
+          Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
+          Get-Process -Name "@@NAME@@" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          for ($i = 0; $i -lt 30 -and (Get-Process -Name "@@NAME@@" -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Milliseconds 500 }
+          $env:@@NAME_UPPER@@_TEST_TABS = $T
+          $p = Start-Process -FilePath ".\@@NAME@@.exe" -PassThru
+          $s = 0
+          while ($s -lt 300 -and -not $p.HasExited) {
+            Start-Sleep -Seconds 1; $s++
+            # build 148: more than one photograph (the page by night)
+            foreach ($N in @("", "2", "3", "4", "5", "6", "7")) {
+              if ((Test-Path "$T\tabs-shot$N") -and -not (Test-Path "$T\tabs-shot$N-done")) {
+                try {
+                  Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+                  $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+                  $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+                  [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+                  $bmp.Save("$env:RUNNER_TEMP\shots\windows-tabs$N.png")
+                } catch { "No screenshot: $($_.Exception.Message)" }
+                New-Item -ItemType File -Path "$T\tabs-shot$N-done" | Out-Null
+              }
+            }
+          }
+          Remove-Item Env:\@@NAME_UPPER@@_TEST_TABS -ErrorAction SilentlyContinue
+          if (-not $p.HasExited) { & taskkill /PID $p.Id /T /F | Out-Null; "the app did not end after its test" }
+          Get-Process -Name "@@NAME@@" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          if (Test-Path "$T\tabs-result.txt") { Get-Content "$T\tabs-result.txt" } else { "(no result was written)" }
+          "--- what the app recorded ---"
+          if (Test-Path @@FILE@@_crash.log) { Get-Content @@FILE@@_crash.log } else { "(nothing)" }
+          if (-not (Select-String -Path "$T\tabs-result.txt" -Pattern "TABS-TEST: PASS" -Quiet -ErrorAction SilentlyContinue)) { Write-Error "The tabs did not pass."; exit 1 }
+          Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
+
+      - name: Open again at once, and another program at the app's address
+        # Build 186. The app takes its own address (127.0.0.1:@@PORT@@) before its window exists and holds it alone: Windows lets no other
+        # program share it. 1. A copy that ended by itself leaves nothing lingering at its address, so a copy opened again at once holds
+        # it alone too. 2. Another program holding the address: the app opens no window over it, leaves it alone, says so, and ends.
+        run: |
+          Set-Location "$env:PROJ\dist"
+          Get-Process -Name "@@NAME@@" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          for ($i = 0; $i -lt 30 -and (Get-Process -Name "@@NAME@@" -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Milliseconds 500 }
+          Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
+          function Run([string]$label) {
+            $env:@@NAME_UPPER@@_TEST_CLOSE = "12"
+            $p = Start-Process -FilePath ".\@@NAME@@.exe" -PassThru
+            Remove-Item Env:\@@NAME_UPPER@@_TEST_CLOSE -ErrorAction SilentlyContinue
+            $t = 0
+            while ($t -lt 45 -and -not $p.HasExited) { Start-Sleep -Seconds 1; $t++ }
+            if (-not $p.HasExited) { & taskkill /PID $p.Id /T /F | Out-Null; Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "$label did not end."; exit 1 }
+            Write-Host "$label ended by itself after $t seconds"
+          }
+          Run "the first copy"
+          Write-Host "--- what is left at the address the moment the first copy ended ---"
+          netstat -ano -p TCP | Select-String -Pattern ":@@PORT@@ "
+          Run "the copy opened again at once"
+          $held = @(Select-String -Path @@FILE@@_crash.log -Pattern "address: 127\.0\.0\.1:@@PORT@@ is this copy's own \(([^)]*)\)" -ErrorAction SilentlyContinue | ForEach-Object { $_.Matches[0].Groups[1].Value })
+          $held | ForEach-Object { Write-Host "held: $_" }
+          if ($held.Count -lt 2) { Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "A COPY DID NOT TAKE ITS ADDRESS"; exit 1 }
+          if ($held[1] -notmatch "held alone") { Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "THE COPY OPENED AGAIN AT ONCE DID NOT HOLD ITS ADDRESS ALONE"; exit 1 }
+          if (Select-String -Path @@FILE@@_crash.log -Pattern "Traceback" -Quiet -ErrorAction SilentlyContinue) { Get-Content @@FILE@@_crash.log; Write-Error "A fault was recorded."; exit 1 }
+          Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
+          # 2. another program holds the address
+          $page = Join-Path $env:RUNNER_TEMP "another"
+          New-Item -ItemType Directory -Force -Path $page | Out-Null
+          Set-Content -Path (Join-Path $page "@@FILE@@.html") -Value '<!doctype html><title>another program</title><p>another program</p>'
+          $srv = Start-Process -FilePath "python" -ArgumentList "-m", "http.server", "@@PORT@@", "--bind", "127.0.0.1", "--directory", $page -PassThru -WindowStyle Hidden
+          $code = 0
+          for ($i = 0; $i -lt 60 -and $code -ne 200; $i++) { Start-Sleep -Milliseconds 250; try { $code = (Invoke-WebRequest -UseBasicParsing -TimeoutSec 2 "http://127.0.0.1:@@PORT@@/@@FILE@@.html").StatusCode } catch { $code = 0 } }
+          if ($code -ne 200) { Stop-Process -Id $srv.Id -Force -ErrorAction SilentlyContinue; Write-Error "THE OTHER PROGRAM DID NOT START"; exit 1 }
+          $env:@@NAME_UPPER@@_TEST_CLOSE = "25"
+          $p = Start-Process -FilePath ".\@@NAME@@.exe" -PassThru
+          Remove-Item Env:\@@NAME_UPPER@@_TEST_CLOSE -ErrorAction SilentlyContinue
+          $t = 0
+          while ($t -lt 40 -and -not $p.HasExited) { Start-Sleep -Seconds 1; $t++ }
+          if (-not $p.HasExited) { & taskkill /PID $p.Id /T /F | Out-Null; Stop-Process -Id $srv.Id -Force -ErrorAction SilentlyContinue; Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "THE APP DID NOT END"; exit 1 }
+          $alive = -not $srv.HasExited
+          Stop-Process -Id $srv.Id -Force -ErrorAction SilentlyContinue
+          Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue | Select-String -Pattern "address:|window opened"
+          if (-not $alive) { Write-Error "ANOTHER PROGRAM WAS ENDED"; exit 1 }
+          if (Select-String -Path @@FILE@@_crash.log -Pattern "start: window opened" -Quiet -ErrorAction SilentlyContinue) { Write-Error "THE APP OPENED A WINDOW OVER ANOTHER PROGRAM'S ADDRESS"; exit 1 }
+          if (-not (Select-String -Path @@FILE@@_crash.log -Pattern "could not be taken .*no window was opened" -Quiet -ErrorAction SilentlyContinue)) { Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "THE APP DID NOT SAY IT COULD NOT TAKE ITS ADDRESS"; exit 1 }
+          Write-Host "build 186: another program held the address; the app opened no window, left it alone and said so ($t seconds)"
+          if (Select-String -Path @@FILE@@_crash.log -Pattern "Traceback" -Quiet -ErrorAction SilentlyContinue) { Get-Content @@FILE@@_crash.log; Write-Error "A fault was recorded."; exit 1 }
+          Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
+
+      - name: A keeper left at the app's address is cleared before the page opens
+        # Build 187. A keeper (a service worker) answers for its address's pages before their server is asked, and the web view keeps
+        # it between openings. 1. A stand-in for a program that held the app's address before build 186 leaves one there, in the
+        # app's own web view store (@@NAME_UPPER@@_TEST_KEEPER_PLANT), with marks standing for the library. 2. The app opened without
+        # the clearing (as before build 187) shows the planted page at its own address. 3. The app opened as it is: the keeper is
+        # cleared before the page opens (Storage.clearDataForOrigin, for the app's address alone), the page is the app's own,
+        # nothing answers for it, and the marks are kept.
+        run: |
+          Set-Location "$env:PROJ\dist"
+          $K = Join-Path $env:RUNNER_TEMP "keeper"
+          Remove-Item $K -Recurse -Force -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Force -Path $K | Out-Null
+          Get-Process -Name "@@NAME@@" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          for ($i = 0; $i -lt 30 -and (Get-Process -Name "@@NAME@@" -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Milliseconds 500 }
+          function RunWith([hashtable]$vars, [string]$label) {
+            foreach ($k in $vars.Keys) { Set-Item -Path "Env:\$k" -Value $vars[$k] }
+            $p = Start-Process -FilePath ".\@@NAME@@.exe" -PassThru
+            foreach ($k in $vars.Keys) { Remove-Item -Path "Env:\$k" -ErrorAction SilentlyContinue }
+            $t = 0
+            while ($t -lt 120 -and -not $p.HasExited) { Start-Sleep -Seconds 1; $t++ }
+            if (-not $p.HasExited) { & taskkill /PID $p.Id /T /F | Out-Null; Write-Host "$label did not end; ended after $t seconds" }
+            Get-Process -Name "@@NAME@@" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+            for ($i = 0; $i -lt 30 -and (Get-Process -Name "@@NAME@@" -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Milliseconds 500 }
+          }
+          Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
+          RunWith @{ "@@NAME_UPPER@@_TEST_KEEPER_PLANT" = $K } "the planting"
+          if (Test-Path "$K\keeper-plant.txt") { Get-Content "$K\keeper-plant.txt" } else { Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "THE PLANTING WROTE NOTHING"; exit 1 }
+          if (-not (Select-String -Path "$K\keeper-plant.txt" -Pattern "KEEPER-PLANT: PASS" -Quiet)) { Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "NO KEEPER WAS PLANTED: THE TEST PROVES NOTHING"; exit 1 }
+          Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
+          RunWith @{ "@@NAME_UPPER@@_TEST_KEEPER" = $K; "@@NAME_UPPER@@_TEST_KEEPER_UNCLEARED" = "1" } "the copy without the clearing"
+          if (Test-Path "$K\keeper-uncleared.txt") { Get-Content "$K\keeper-uncleared.txt" } else { "(nothing written)" }
+          if (-not (Select-String -Path "$K\keeper-uncleared.txt" -Pattern "KEEPER-UNCLEARED: HOLE SEEN" -Quiet -ErrorAction SilentlyContinue)) { Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "WITHOUT THE CLEARING THE PLANTED KEEPER DID NOT SHOW: THE TEST PROVES NOTHING"; exit 1 }
+          Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
+          RunWith @{ "@@NAME_UPPER@@_TEST_KEEPER" = $K } "the copy as it is"
+          if (Test-Path "$K\keeper-check.txt") { Get-Content "$K\keeper-check.txt" } else { "(nothing written)" }
+          Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue | Select-String -Pattern "keeper:|bridge: in place"
+          if (-not (Select-String -Path "$K\keeper-check.txt" -Pattern "KEEPER-TEST: PASS" -Quiet -ErrorAction SilentlyContinue)) { Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "THE KEEPER WAS NOT CLEARED, OR THE LIBRARY WAS NOT KEPT"; exit 1 }
+          if (Select-String -Path @@FILE@@_crash.log -Pattern "Traceback" -Quiet -ErrorAction SilentlyContinue) { Get-Content @@FILE@@_crash.log; Write-Error "A fault was recorded."; exit 1 }
+          Write-Host "build 187: a keeper left at the app's address is cleared before the page opens, and the library is kept"
+          Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
+
       - name: Keep the screenshot with this run
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24
@@ -174,6 +308,49 @@ jobs:
           Set-Location $env:PROJ
           python -m PyInstaller --noconfirm --clean --distpath dist_installed @@FILE@@_onedir.spec 2>&1 | Tee-Object -FilePath "$env:RUNNER_TEMP\build-onedir-log.txt"
           if (-not (Test-Path "dist_installed\@@NAME@@\@@NAME@@.exe")) { Get-Content "$env:RUNNER_TEMP\build-onedir-log.txt" -Tail 60; Write-Error "No folder build was produced."; exit 1 }
+
+      - name: An older copy still holding the app's address gives way
+        # Build 137. Her words (28 November 2026): "I keep on downloading Clavis version 111 but it still shows Build 108 in the
+        # About panel and the old logo keeps on showing up on the app no matter what". An older copy left running kept the app's
+        # address (127.0.0.1:@@PORT@@), and the new copy's window showed the old copy's page. Here an older copy (the folder build
+        # just made, its page marked build 99) is opened first and holds the address; then the single program is opened beside
+        # it (@@NAME_UPPER@@_TEST_STALE=1 lets the guard run in a test). The older copy must be ended, and the page at the
+        # address must then be the app's own build.
+        run: |
+          $own = ((Get-Content "$env:PROJ\BUILD_INFO.txt" | Select-String -Pattern '^Pass:' | Select-Object -First 1).Line -replace '\D', '')
+          $old = Join-Path $env:RUNNER_TEMP "old"
+          Remove-Item -Recurse -Force $old -ErrorAction SilentlyContinue
+          Copy-Item -Recurse "$env:PROJ\dist_installed\@@NAME@@" $old
+          Get-ChildItem -Path $old -Recurse -Filter "@@FILE@@.html" | ForEach-Object {
+            $t = [IO.File]::ReadAllText($_.FullName)
+            [IO.File]::WriteAllText($_.FullName, ($t -replace '<meta name="version" content="\d+">', '<meta name="version" content="99">'))
+          }
+          function Served() { try { $r = Invoke-WebRequest -UseBasicParsing -TimeoutSec 3 "http://127.0.0.1:@@PORT@@/@@FILE@@.html"; if ($r.Content -match '<meta name="version" content="(\d+)">') { return $Matches[1] } } catch { }; return "" }
+          Get-Process -Name "@@NAME@@" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          for ($i = 0; $i -lt 30 -and (Get-Process -Name "@@NAME@@" -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Milliseconds 500 }
+          $env:@@NAME_UPPER@@_TEST_CLOSE = "150"
+          $o = Start-Process -FilePath "$old\@@NAME@@.exe" -PassThru
+          Remove-Item Env:\@@NAME_UPPER@@_TEST_CLOSE -ErrorAction SilentlyContinue
+          for ($i = 0; $i -lt 120 -and (Served) -ne "99"; $i++) { Start-Sleep -Milliseconds 500 }
+          if ((Served) -ne "99") { Write-Host "THE OLDER COPY DID NOT OPEN"; Get-Content "$old\@@FILE@@_crash.log" -ErrorAction SilentlyContinue; & taskkill /PID $o.Id /T /F | Out-Null; exit 1 }
+          Write-Host "the older copy (process $($o.Id)) serves build $(Served)"
+          Set-Location "$env:PROJ\dist"
+          Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
+          $env:@@NAME_UPPER@@_TEST_CLOSE = "25"; $env:@@NAME_UPPER@@_TEST_STALE = "1"
+          $p = Start-Process -FilePath ".\@@NAME@@.exe" -PassThru
+          Remove-Item Env:\@@NAME_UPPER@@_TEST_CLOSE, Env:\@@NAME_UPPER@@_TEST_STALE -ErrorAction SilentlyContinue
+          $t = 0
+          while ($t -lt 90 -and -not $p.HasExited) { Start-Sleep -Seconds 1; $t++ }
+          if (-not $p.HasExited) { & taskkill /PID $p.Id /T /F | Out-Null }
+          Write-Host "--- what the app recorded ---"
+          Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue | Select-String -Pattern "address:|test close: the page|start: the page"
+          $still = Get-Process -Id $o.Id -ErrorAction SilentlyContinue
+          if ($still) { & taskkill /PID $o.Id /T /F | Out-Null; Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "THE OLDER COPY WAS NOT ENDED"; exit 1 }
+          if (-not (Select-String -Path @@FILE@@_crash.log -Pattern "test close: the page at the address names build $own" -Quiet)) { Get-Content @@FILE@@_crash.log -ErrorAction SilentlyContinue; Write-Error "THE WINDOW DID NOT SHOW BUILD $own"; exit 1 }
+          Write-Host "the older copy gave way, and the window showed build $own"
+          if (Select-String -Path @@FILE@@_crash.log -Pattern "Traceback" -Quiet) { Get-Content @@FILE@@_crash.log; Write-Error "A fault was recorded."; exit 1 }
+          Remove-Item @@FILE@@_crash.log -ErrorAction SilentlyContinue
+          Remove-Item -Recurse -Force $old -ErrorAction SilentlyContinue
 
       - name: Make the installer
         run: |
@@ -253,3 +430,18 @@ jobs:
           } else {
             gh release create $tag "out\$env:SETUP_NAME" "@@NAME_DASH@@-Windows.zip" --target $env:GITHUB_SHA --title "@@NAME@@ for Windows" --notes $notes
           }
+          # 28 December 2026: the release's name carries the build and the day, and the first build of each day publishes it again (a draft
+          # for a moment), marked the latest, so GitHub shows the newest build and its day on the Releases page and the front page, not the
+          # day it was first made (the owner, of Ingenium's release, which read so: "the Ingenium new builds are still not on GitHub").
+          $day = (Get-Date).ToUniversalTime().ToString('d MMMM yyyy', [Globalization.CultureInfo]::InvariantCulture)
+          gh release edit $tag --title "@@NAME@@ $pass for Windows ($day)"
+          $rid = gh api "repos/$env:GITHUB_REPOSITORY/releases/tags/$tag" --jq .id
+          $pub = "" + (gh api "repos/$env:GITHUB_REPOSITORY/releases/tags/$tag" --jq .published_at)
+          if ($pub.Length -ge 10 -and $pub.Substring(0, 10) -ne (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd')) {
+            gh api -X PATCH "repos/$env:GITHUB_REPOSITORY/releases/$rid" -F draft=true *> $null
+            if ($LASTEXITCODE -eq 0) {
+              for ($i = 1; $i -le 6; $i++) { gh api -X PATCH "repos/$env:GITHUB_REPOSITORY/releases/$rid" -F draft=false -f make_latest=true *> $null; if ($LASTEXITCODE -eq 0) { break }; Start-Sleep -Seconds (5 * $i) }
+            }
+          }
+          gh api "repos/$env:GITHUB_REPOSITORY/releases/tags/$tag" --jq '"\(.name), published \(.published_at)"'
+          if ($LASTEXITCODE -ne 0) { Write-Output "::error::the release $tag was left as a draft: open it on the Releases page and press Publish release"; exit 1 }

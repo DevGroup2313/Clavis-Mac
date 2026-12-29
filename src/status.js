@@ -18,7 +18,12 @@
      rounds; the file's own description bound in, so it cannot be altered unseen). It can be carried by any road (a stick, mail, a cloud) and
      opened only where the phrase is known: sealed end to end, from this device to the next; then added to, or put in place of, what is there;
    - This copy: its build, where it runs, its offline keep, and anything that went wrong since it opened, with the Author Studio's Troubleshoot
-     one press away. */
+     one press away.
+   Build 181, her words (29 November 2026): "I also want the the full "At the desk" status bar and panel added into the Online-Status panel on
+   Clavis' top bar along with Custodia snd Clepsydra's entire system from both Carpe Diem and Ingenium." and "The sign-in/sign-out settings and
+   function should also be wired into the Online panel on the top bar buttonto match Ingenium's top bar "At the desk" button." So the panel
+   opens on its status bar (src/presence.js): the status, its time today and the Clepsydra's minutes; below it, the five statuses, Sync with
+   Clepsydra, the Time report, the Clepsydra and Custodia, and Who is using Clavis (Lock Clavis, Sign out). The six parts follow as before. */
 (function(){
 "use strict";
 var LV=window.LV,UI=LV.ui,h=LV.h,T=LV.T;
@@ -139,7 +144,9 @@ function checked(){var ok=0,all=0;SOURCES().forEach(function(s){var r=CHK.res[s[
    error log), and its keep's records (the library, the history, the waiting list, the keep's notes; not the result cache, which comes back
    by itself). The file says plainly what it is; what it holds is sealed. */
 var BK={iter:600000,kind:"clavis-sealed-backup",v:1};
-var SKIPK={clavis_lock:1,clavis_look:1,clavis_errors:1,clavis_lastBackup:1,clavis_sysdark:1};
+/* build 183: Custodia's store (clavis_custodia) is never put in a backup: its copies open only with this device's sign-in, and a backup
+   holding a copy of its own phrase would be a lock with its key inside */
+var SKIPK={clavis_lock:1,clavis_look:1,clavis_errors:1,clavis_lastBackup:1,clavis_sysdark:1,clavis_custodia:1};
 function ours(k){return /^(clavis_|fontes_|tabula_|abacus_|scriba_|carpe_|cd_)/.test(k)&&!SKIPK[k]&&!/\.(sealed|broken)-\d+$/.test(k);}
 var STORES=["items","history","later","meta"],TE=new TextEncoder(),TD=new TextDecoder();
 function sub(){try{return window.isSecureContext===false?null:(window.crypto&&window.crypto.subtle)||null;}catch(e){return null;}}
@@ -160,7 +167,7 @@ function sealBackup(phrase){var S=sub();if(!S)return Promise.reject(new Error("n
     var hd={kind:BK.kind,v:BK.v,app:"Clavis",build:LV.BUILD,made:new Date().toISOString(),kdf:{name:"PBKDF2",hash:"SHA-256",iterations:BK.iter,salt:b64e(salt)},
       cipher:{name:"AES-GCM",length:256,iv:b64e(iv)},zip:GZ?"gzip":"none",count:c};
     return (GZ?gz(plain):Promise.resolve(plain)).then(function(body){return keyFrom(phrase,salt,BK.iter).then(function(key){
-      return S.encrypt({name:"AES-GCM",iv:iv,additionalData:aadOf(hd),tagLength:128},key,body);}).then(function(ct){hd.data=b64e(new Uint8Array(ct));return {text:JSON.stringify(hd),count:c};});});});}
+      return S.encrypt({name:"AES-GCM",iv:iv,additionalData:aadOf(hd),tagLength:128},key,body);}).then(function(ct){hd.data=b64e(new Uint8Array(ct));return {text:JSON.stringify(hd),count:c,salt:hd.kdf.salt,made:hd.made};});});});}
 function readHeader(text){var hd;try{hd=JSON.parse(text);}catch(e){return null;}if(!hd||hd.kind!==BK.kind||hd.v!==1||!hd.kdf||!hd.cipher||typeof hd.data!=="string")return null;return hd;}
 function openBackup(hd,phrase){var S=sub();if(!S)return Promise.reject(new Error("no web cryptography"));
   var iter=Math.max(100000,Math.min(10000000,+hd.kdf.iterations||BK.iter));
@@ -185,7 +192,7 @@ var MI={conn:'<path d="M4.4 9.6a11 11 0 0 1 15.2 0"/><path d="M7.3 12.7a7 7 0 0 
 function medal(k){return h("span.cs-medal",{"aria-hidden":"true",html:'<i class="cs-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+MI[k]+'</svg></i>'});}
 function PARTS(){return [["conn",T("Connection","Connexion","Koneksyon")],["sources",T("Sources","Sources","Sous yo")],["privacy",T("Privacy","Confidentialité","Vi prive")],
   ["protect",T("Protection","Protection","Pwoteksyon")],["keep",T("Backups","Sauvegardes","Sovgad")],["copy",T("This copy","Cette copie","Kopi sa a")]];}
-var CUR="protect",box=null,tilesEl=null,paneEl=null,mottoEl=null,form=null;
+var CUR="desk",box=null,tilesEl=null,paneEl=null,mottoEl=null,form=null,deskEl=null;  /* build 181: the status bar first, as Ingenium's At the desk key opens */
 function state(id){var s=st(),on=LV.online();
   if(id==="conn")return LV.S.offlineOnly?T("Staying offline","Reste hors ligne","Rete san entènèt"):on?T("Online","En ligne","Sou entènèt"):T("Offline","Hors ligne","San entènèt");
   if(id==="sources"){if(CHK.busy)return T("Checking…","Contrôle…","N ap tcheke…");var c=checked();return CHK.at?c.ok+" / "+c.all+" "+T("answer","répondent","reponn"):T("Not checked","Non contrôlées","Poko tcheke");}
@@ -193,13 +200,14 @@ function state(id){var s=st(),on=LV.online();
   if(id==="protect")return s.on?T("Sealed","Scellé","Sele"):T("Not sealed","Non scellé","Pa sele");
   if(id==="keep"){var t=+(localStorage.getItem("clavis_lastBackup")||0);return t?T("Sealed ","Scellée ","Sele ")+UI.ago(t):P((LV.lib&&LV.lib.items||[]).length,"kept","kept","gardé","gardés","kenbe");}
   return T("Build ","Version ","Vèsyon ")+LV.BUILD;}
-function motto(){var s=st(),bits=[LV.S.offlineOnly?T("Staying offline","Reste hors ligne","Rete san entènèt"):LV.online()?T("Online","En ligne","Sou entènèt"):T("Offline","Hors ligne","San entènèt"),
-  s.guest?T("Guest","Invité","Envite"):s.user,s.on?T("Sealed","Scellé","Sele"):T("Not sealed","Non scellé","Pa sele")];if(LV.privateSession)bits.push(T("Private session","Session privée","Sesyon prive"));return bits.join(" · ");}
+function motto(){var s=st(),bits=[LV.presence?LV.presence.name():null,LV.S.offlineOnly?T("Staying offline","Reste hors ligne","Rete san entènèt"):LV.online()?T("Online","En ligne","Sou entènèt"):T("Offline","Hors ligne","San entènèt"),
+  s.guest?T("Guest","Invité","Envite"):s.user,s.on?T("Sealed","Scellé","Sele"):T("Not sealed","Non scellé","Pa sele")];if(LV.privateSession)bits.push(T("Private session","Session privée","Sesyon prive"));return bits.filter(Boolean).join(" · ");}
 function tiles(){if(!tilesEl)return;LV.clear(tilesEl);PARTS().forEach(function(p,i){var on=CUR===p[0];
   tilesEl.appendChild(UI.key([medal(p[0]),h("span.cs-tt",null,[h("b",{text:p[1]}),h("small",{text:state(p[0])})])],function(){go(p[0]);},"cs-tile",
     {id:"cs-t-"+p[0],"aria-pressed":on?"true":"false","aria-controls":"cs-pane","data-part":p[0],style:{"--i":String(i)}}));});
+  var bar=document.getElementById("cs-t-desk");if(bar)bar.setAttribute("aria-pressed",CUR==="desk"?"true":"false");
   if(mottoEl)mottoEl.textContent=motto();}
-function go(id){CUR=id;form=null;tiles();paint();if(id==="sources"&&!CHK.at&&!CHK.busy&&LV.online()){/* a check is asked for, never made on its own */}}
+function go(id){CUR=id;form=null;if(LV.presence)LV.presence.reset();tiles();paint();if(id==="sources"&&!CHK.at&&!CHK.busy&&LV.online()){/* a check is asked for, never made on its own */}}
 function head(title,line){return [h("h3.cs-h",{text:title}),line?h("p.cs-l",{text:line}):null];}
 function dl(rows){return h("dl.cs-dl",null,rows.filter(Boolean).map(function(r){return h("div.cs-di",null,[h("dt",{text:r[0]}),h("dd",null,r[1])]);}));}
 function choice(id,label,opts,val,fn,tip){return h("div.cs-choice",{id:id},[h("div.cs-ch-l",{text:label}),UI.seg(opts,val,fn,label),tip?h("p.cs-tip",{text:tip}):null]);}
@@ -251,7 +259,8 @@ function paneProtect(){var s=st(),l=L(),out=[];
   if(s.guest){
     out=out.concat(head(T("Guest: no sign-in","Invité : sans connexion","Envite: san koneksyon"),T("No profile on this device: Clavis opens without a sign-in, and what it keeps here is not sealed.","Aucun profil sur cet appareil : Clavis s’ouvre sans connexion, et ce qu’il garde ici n’est pas scellé.","Pa gen pwofil sou aparèy sa a: Clavis louvri san koneksyon, e sa li kenbe isit la pa sele.")));
     out.push(keys([UI.key(T("Protect this copy with a sign-in…","Protéger cette copie par une connexion…","Pwoteje kopi sa a ak yon koneksyon…"),function(){if(l)l.setup();},"small primary",{id:"st-protect",disabled:!s.can}),
-      UI.key(T("Save a sealed backup…","Enregistrer une sauvegarde scellée…","Anrejistre yon sovgad sele…"),function(){go("keep");openForm("save");},"small",{id:"cs-p-backup"})]));
+      UI.key(T("Save a sealed backup…","Enregistrer une sauvegarde scellée…","Anrejistre yon sovgad sele…"),function(){go("keep");openForm("save");},"small",{id:"cs-p-backup"}),
+      UI.key(T("Custodia: every key and its ways back","Custodia : chaque clé et ses chemins de retour","Custodia: chak kle ak chemen pou tounen li yo"),function(){UI.closeSheet();LV.go("custodia",{key:"signin"});},"small ghost",{id:"st-custodia"})]));
     out.push(h("div.cs-note",null,[h("b",{text:T("Protection: off.","Protection : désactivée.","Pwoteksyon: pa aktive.")}),h("span",{text:" "+T("With a sign-in, your library, history, notes, sources and settings are sealed on this device with AES-256-GCM, opened only by your password or your ten-word recovery phrase, as Ingenium seals its desk.","Avec une connexion, votre bibliothèque, votre historique, vos notes, vos sources et vos réglages sont scellés sur cet appareil avec AES-256-GCM, ouverts seulement par votre mot de passe ou votre phrase de récupération de dix mots, comme Ingenium scelle son bureau.","Avèk yon koneksyon, bibliyotèk, istwa, nòt, sous ak reglaj ou yo sele sou aparèy sa a ak AES-256-GCM, louvri sèlman ak modpas ou oswa fraz rekiperasyon dis mo ou, jan Ingenium sele biwo li.")})]));
   }else{
     out=out.concat(head(T("Signed in as ","Connecté en tant que ","Konekte kòm ")+s.user,(s.since?T("Since ","Depuis ","Depi ")+clock(s.since)+". ":"")+T("Clavis locks itself after the time chosen below with nothing done; it opens again with your password.","Clavis se verrouille après le temps choisi ci-dessous sans activité ; il s’ouvre de nouveau avec votre mot de passe.","Clavis fèmen tèt li apre tan ou chwazi anba a si anyen pa fèt; li louvri ankò ak modpas ou.")));
@@ -263,6 +272,8 @@ function paneProtect(){var s=st(),l=L(),out=[];
     out.push(h("label.st-idle",null,[h("span",{text:T("Lock on its own after","Se verrouiller seul après","Fèmen pou kont li apre")}),sel,h("span",{text:T("away","d’absence","lwen")})]));
     out.push(keys([UI.key(T("Change the password…","Changer le mot de passe…","Chanje modpas la…"),function(){if(l)l.changePassword();},"small",{id:"st-change"}),
       UI.key(T("Show the recovery phrase…","Montrer la phrase de récupération…","Montre fraz rekiperasyon an…"),function(){if(l)l.showRecovery();},"small",{id:"st-phrase"}),
+      /* build 183: every key and its ways back, on a page of its own */
+      UI.key(T("Custodia: every key and its ways back","Custodia : chaque clé et ses chemins de retour","Custodia: chak kle ak chemen pou tounen li yo"),function(){UI.closeSheet();LV.go("custodia",{key:"signin"});},"small ghost",{id:"st-custodia"}),
       UI.key(T("Turn protection off…","Désactiver la protection…","Retire pwoteksyon an…"),function(){if(l)l.disable();},"small ghost",{id:"st-off"})]));}
   /* Ingenium's "What is sealed, and what is not" */
   out.push(h("details.st-more",{id:"st-more"},[h("summary",{text:T("What is sealed, and what is not","Ce qui est scellé, et ce qui ne l’est pas","Sa ki sele, ak sa ki pa sele")}),
@@ -303,11 +314,13 @@ function openForm(kind,hd){var err=h("p.cs-err",{id:"cs-bk-err",role:"alert"});
     var give=UI.key(T("Give me ten words","Donnez-moi dix mots","Ban m dis mo"),function(){var w=tenWords();if(!w)return;f1[1].value=w;f2[1].value=w;f1[1].type="text";f2[1].type="text";words.textContent=T("Write these ten words down and keep them apart from the file: ","Écrivez ces dix mots et gardez-les loin du fichier : ","Ekri dis mo sa yo e kenbe yo lwen fichye a: ")+w;},"small ghost",{id:"cs-bk-ten"});
     var go1=UI.key(T("Seal and save","Sceller et enregistrer","Sele epi anrejistre"),function(){var a=f1[1].value,b=f2[1].value;if(a.length<12)return fail(T("The phrase needs 12 characters or more.","La phrase doit avoir 12 caractères ou plus.","Fraz la bezwen 12 karaktè oswa plis."));
       if(a!==b)return fail(T("The two phrases differ.","Les deux phrases diffèrent.","De fraz yo pa menm."));fail("");go1.disabled=true;go1.textContent=T("Sealing…","Scellement…","N ap sele…");
-      sealBackup(a).then(function(r){LV.download("clavis-sealed-"+new Date().toISOString().slice(0,10)+".clavis",r.text,"application/json");try{localStorage.setItem("clavis_lastBackup",String(Date.now()));}catch(e){}
+      sealBackup(a).then(function(r){var name="clavis-sealed-"+new Date().toISOString().slice(0,10)+".clavis";LV.download(name,r.text,"application/json");try{localStorage.setItem("clavis_lastBackup",String(Date.now()));}catch(e){}
+        /* build 183: Custodia keeps a sealed copy of the phrase, inside the sign-in (src/custodia.js); never in plain, never in the file */
+        if(LV.custodia)LV.custodia.kept(a,{file:name,lib:r.count&&r.count.lib,salt:r.salt,made:r.made});
         form=null;paint();tiles();LV.toast(T("Sealed backup saved: ","Sauvegarde scellée enregistrée : ","Sovgad sele anrejistre: ")+P(r.count.lib,"page or paper","pages and papers","page ou article","pages et articles","paj oswa atik")+", "+P(r.count.keys,"setting or store","settings and stores","réglage ou réserve","réglages et réserves","reglaj oswa rezèv")+".");},
         function(e){go1.disabled=false;go1.textContent=T("Seal and save","Sceller et enregistrer","Sele epi anrejistre");fail(T("It could not be sealed: ","Elle n’a pas pu être scellée : ","Li pa t ka sele: ")+String(e&&e.message||e).slice(0,90));});},"small primary",{id:"cs-bk-go"});
     form=h("div.cs-form",{id:"cs-bk-form","data-kind":"save"},[h("h4.cs-fh",{text:T("A sealed backup","Une sauvegarde scellée","Yon sovgad sele")}),h("p.cs-tip",{text:T("Everything Clavis keeps (your library, history, waiting list, notes, Fontes, the Desk's work and your settings) in one file. Choose a phrase, or take ten words: only they open it.","Tout ce que Clavis garde (votre bibliothèque, l’historique, la liste d’attente, les notes, Fontes, le travail du Bureau et vos réglages) en un seul fichier. Choisissez une phrase, ou prenez dix mots : eux seuls l’ouvrent.","Tout sa Clavis kenbe (bibliyotèk ou, istwa, lis datant, nòt, Fontes, travay Biwo a ak reglaj ou) nan yon sèl fichye. Chwazi yon fraz, oswa pran dis mo: se sèlman yo ki louvri l.")})]
-      .concat(f1,f2,[words,err,keys([give,go1,UI.key(T("Cancel","Annuler","Anile"),function(){form=null;paint();},"small ghost",{id:"cs-bk-cancel"})])]));}
+      .concat(f1,f2,[words,LV.custodia&&LV.custodia.keeps()?h("p.cs-tip",{id:"cs-bk-cu",text:T("Custodia keeps a sealed copy of this phrase inside your sign-in, so a forgotten phrase is not a lost backup. It is shown again only after your password, and can be turned off in Custodia.","Custodia garde une copie scellée de cette phrase dans votre connexion, pour qu’une phrase oubliée ne soit pas une sauvegarde perdue. Elle n’est montrée à nouveau qu’après votre mot de passe, et peut être désactivée dans Custodia.","Custodia kenbe yon kopi sele fraz sa a anndan koneksyon ou, pou yon fraz ou bliye pa vin yon sovgad ki pèdi. Yo montre l ankò sèlman apre modpas ou, epi ou ka retire sa nan Custodia.")}):null,err,keys([give,go1,UI.key(T("Cancel","Annuler","Anile"),function(){form=null;paint();},"small ghost",{id:"cs-bk-cancel"})])]));}
   else if(kind==="open"){var f=field("cs-bk-ph",T("Its phrase","Sa phrase","Fraz li"),"password");
     var go2=UI.key(T("Open it","L’ouvrir","Louvri l"),function(){fail("");go2.disabled=true;go2.textContent=T("Opening…","Ouverture…","N ap louvri…");
       openBackup(hd,f[1].value).then(function(d){var c=counts(d);form=h("div.cs-form",{id:"cs-bk-form","data-kind":"put"},[h("h4.cs-fh",{text:T("Opened: what it holds","Ouverte : ce qu’elle contient","Louvri: sa li genyen")}),
@@ -320,9 +333,15 @@ function openForm(kind,hd){var err=h("p.cs-err",{id:"cs-bk-err",role:"alert"});
             UI.key(T("Cancel","Annuler","Anile"),function(){form=null;paint();},"small ghost",{id:"cs-bk-cancel"})])]);paint();},
         function(){go2.disabled=false;go2.textContent=T("Open it","L’ouvrir","Louvri l");fail(T("That phrase does not open this file, or the file was changed.","Cette phrase n’ouvre pas ce fichier, ou le fichier a été modifié.","Fraz sa a pa louvri fichye sa a, oswa yo chanje fichye a."));});},"small primary",{id:"cs-bk-unseal"});
     f[1].addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();go2.click();}});
+    /* build 183: the phrase Custodia keeps for this very file (known by its salt), after the sign-in's password (src/custodia.js) */
+    var cu=LV.custodia&&LV.custodia.forFile(hd)?UI.key(T("Use the phrase Custodia keeps","Utiliser la phrase que garde Custodia","Sèvi ak fraz Custodia kenbe a"),function(){
+      LV.custodia.phraseFor(hd).then(function(t){if(t==null)return;f[1].value=t;go2.click();});},"small",{id:"cs-bk-custodia"}):null;
     form=h("div.cs-form",{id:"cs-bk-form","data-kind":"open"},[h("h4.cs-fh",{text:T("A sealed backup","Une sauvegarde scellée","Yon sovgad sele")}),
-      dl([[T("Made","Faite","Fèt"),UI.when(hd.made)+(hd.build?" · "+T("build ","version ","vèsyon ")+hd.build:"")],[T("Sealed with","Scellée avec","Sele ak"),"AES-256-GCM · PBKDF2-SHA-256 ("+(+hd.kdf.iterations||0).toLocaleString(LV.loc())+")"]])].concat(f,[err,keys([go2,UI.key(T("Cancel","Annuler","Anile"),function(){form=null;paint();},"small ghost",{id:"cs-bk-cancel"})])]));}
-  CUR="keep";tiles();paint();setTimeout(function(){var i=form&&form.querySelector("input");if(i)try{i.focus({preventScroll:true});}catch(e){}},40);}
+      dl([[T("Made","Faite","Fèt"),UI.when(hd.made)+(hd.build?" · "+T("build ","version ","vèsyon ")+hd.build:"")],[T("Sealed with","Scellée avec","Sele ak"),"AES-256-GCM · PBKDF2-SHA-256 ("+(+hd.kdf.iterations||0).toLocaleString(LV.loc())+")"]])].concat(f,[err,keys([go2,cu,UI.key(T("Cancel","Annuler","Anile"),function(){form=null;paint();},"small ghost",{id:"cs-bk-cancel"})])]));}
+  /* build 186: the caret goes to the first box only when no box of the form is being written in already. A password manager fills
+     both boxes in less than the 40 ms, and the caret taken back to the first one put the second phrase in it */
+  CUR="keep";tiles();paint();setTimeout(function(){var i=form&&form.querySelector("input"),a=document.activeElement;
+    if(i&&!(a&&form.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))try{i.focus({preventScroll:true});}catch(e){}},40);}
 function pick(){var fi=h("input",{type:"file",accept:".clavis,.json,application/json",style:{display:"none"}});document.body.appendChild(fi);
   fi.addEventListener("change",function(){var f=fi.files&&fi.files[0];fi.remove();if(!f)return;f.text().then(function(t){var hd=readHeader(t);
     if(!hd){LV.toast(T("This file is not a sealed backup of Clavis.","Ce fichier n’est pas une sauvegarde scellée de Clavis.","Fichye sa a pa yon sovgad sele Clavis."));return;}openForm("open",hd);});});fi.click();}
@@ -343,18 +362,31 @@ function paneCopy(){var errs=(LV.errs||[]).filter(function(e){return e.at>=BOOT;
     [T("Made by","Conçu par","Fèt pa"),"© 2026 Yannie D. Forest. "+T("All rights reserved.","Tous droits réservés.","Tout dwa rezève.")]]));
   out.push(keys([UI.key(T("Check every part of Clavis…","Contrôler chaque partie de Clavis…","Tcheke chak pati Clavis…"),function(){UI.closeSheet();if(LV.studio&&LV.studio.open)LV.studio.open("trouble");},"small",{id:"cs-trouble"})]));
   return out;}
+/* build 181: At the desk is drawn by src/presence.js with the panel's own parts; a press inside it draws the part again and keeps the focus
+   on the key that was pressed */
+var CTX={head:head,keys:keys,choice:choice,dl:dl,go:go,repaint:function(sel){repaint(sel);}};
+function repaint(sel){if(!paneEl||!paneEl.isConnected)return;var a=document.activeElement,f=sel||(a&&a.id?"#"+a.id:null);paint();tiles();
+  if(f){var n=null;try{n=document.querySelector(f);}catch(e){}if(n)try{n.focus({preventScroll:true});}catch(e){}}}
+function paneDesk(){return LV.presence?LV.presence.pane(CTX):paneProtect();}
 function paint(){if(!paneEl)return;LV.clear(paneEl);paneEl.setAttribute("data-part",CUR);
-  var f={conn:paneConn,sources:paneSources,privacy:panePrivacy,protect:paneProtect,keep:paneKeep,copy:paneCopy}[CUR]||paneProtect;
+  var f={desk:paneDesk,conn:paneConn,sources:paneSources,privacy:panePrivacy,protect:paneProtect,keep:paneKeep,copy:paneCopy}[CUR]||paneDesk;
   f().forEach(function(n){if(n)paneEl.appendChild(n);});}
 function body(){mottoEl=h("p.cs-motto",{id:"cs-motto",text:motto()});tilesEl=h("div.cs-tiles",{id:"cs-tiles",role:"group","aria-label":T("Status","Statut","Estati")});
+  deskEl=LV.presence?h("div.cs-desk",{id:"cs-desk"},LV.presence.bar(CUR==="desk",function(){go("desk");})):null;
   paneEl=h("div.cs-pane",{id:"cs-pane","aria-live":"polite"});tiles();paint();measure();swState().then(function(){if(CUR==="copy")paint();});
-  return [mottoEl,tilesEl,paneEl];}
-function open(part){if(part)CUR=part;form=null;box=h("div.st-panel.cs",{id:"st-panel"},body());UI.sheet({title:T("Status","Statut","Estati"),body:[box],cls:"cs-sheet"});}
-function redraw(){if(box&&box.isConnected){tiles();if(!form)paint();}
-  var n=document.getElementById("net");if(n){var s=st();n.setAttribute("data-lock",s.on?"1":"0");n.setAttribute("data-private",LV.privateSession?"1":"0");n.setAttribute("data-offline",LV.S.offlineOnly?"1":"0");
-    n.setAttribute("data-tip",(s.on?T("Status: signed in as ","Statut : connecté en tant que ","Estati: konekte kòm ")+s.user:T("Status: guest, nothing sealed","Statut : invité, rien de scellé","Estati: envite, anyen pa sele"))+(LV.privateSession?" · "+T("private session","session privée","sesyon prive"):"")+(LV.S.offlineOnly?" · "+T("staying offline","reste hors ligne","rete san entènèt"):""));}}
+  return [mottoEl,deskEl,tilesEl,paneEl];}
+function open(part){if(part)CUR=part;form=null;if(LV.presence)LV.presence.reset();box=h("div.st-panel.cs",{id:"st-panel"},body());UI.sheet({title:T("Status","Statut","Estati"),body:[box],cls:"cs-sheet"});}
+/* build 181: the Online key's words, given when the bar is drawn (src/ui.js) as well as on every change, so a screen reader hears the status
+   from the first moment; the status leads, as on Ingenium's key, after the key's own word (Online or Offline) */
+function keyWords(n){if(!n)return;var s=st();n.setAttribute("data-lock",s.on?"1":"0");n.setAttribute("data-private",LV.privateSession?"1":"0");n.setAttribute("data-offline",LV.S.offlineOnly?"1":"0");
+  var bits=[LV.presence?LV.presence.name():null,s.on?T("signed in as ","connecté en tant que ","konekte kòm ")+s.user:T("guest, nothing sealed","invité, rien de scellé","envite, anyen pa sele"),
+    LV.privateSession?T("private session","session privée","sesyon prive"):null,LV.S.offlineOnly?T("staying offline","reste hors ligne","rete san entènèt"):null].filter(Boolean);
+  n.setAttribute("data-tip",T("Status: ","Statut : ","Estati: ")+bits.join(" · "));
+  n.setAttribute("aria-label",(LV.online()?T("Online","En ligne"):T("Offline","Hors ligne"))+" · "+bits.join(" · "));
+  var pb=n.querySelector(".net-pres");if(LV.presence){if(!pb)n.appendChild(LV.presence.badge());else pb.setAttribute("data-pres",LV.presence.current());}}
+function redraw(){if(box&&box.isConnected){tiles();if(!form)paint();}keyWords(document.getElementById("net"));}
 if(L())L().on(redraw);
 window.addEventListener("online",redraw);window.addEventListener("offline",redraw);
-LV.status={open:open,redraw:redraw,state:st,ledger:ledger,note:note,check:checkSources,checked:function(){return CHK;},sources:SOURCES,
+LV.status={open:open,redraw:redraw,keyWords:keyWords,part:function(){return CUR;},isOpen:function(){return !!(box&&box.isConnected);},state:st,ledger:ledger,note:note,check:checkSources,checked:function(){return CHK;},sources:SOURCES,
   backup:{seal:sealBackup,read:readHeader,open:openBackup,put:putBack,gather:gather,words:tenWords}};
 })();

@@ -152,20 +152,21 @@ const HEAD = 'What are you looking for?', MINE = 'What shall we find today?';
   // Menu (Ingenium's Side bar): the order of the rooms in each group, and which it shows; the bar follows
   await p.evaluate(() => LV.studio.open('menu')); await p.waitForSelector('#st-mm');
   ok(await p.$$eval('#st-mm .st-mm-row', l => ['display', 'home', 'studio'].every(r => { const e = l.find(x => x.dataset.room === r); return e && !!e.querySelector('.st-lockic') && !e.querySelector('.st-switch'); })), 'the Menu in miniature: Display, Home and the Author Studio always stay (locked), so the way back is never hidden');
+  /* build 173: Fontes is among the apps now; the rooms are Home, Your library, Travel, Interpres, History */
   await p.focus('#st-mm .st-mm-row[data-room="travel"] .st-grip'); await p.keyboard.press('ArrowUp'); await p.waitForTimeout(300);
-  ok(await p.$$eval('#st-mm ul[data-group="rooms"] .st-mm-row', l => l.map(e => e.dataset.room).join(',')) === 'home,library,travel,fontes,interpres,history', 'its handle and ↑ move Travel before Fontes');
+  ok(await p.$$eval('#st-mm ul[data-group="rooms"] .st-mm-row', l => l.map(e => e.dataset.room).join(',')) === 'home,travel,library,interpres,history', 'its handle and ↑ move Travel before your library');
   ok(await p.evaluate(() => { const a = document.activeElement, r = a && a.closest && a.closest('.st-mm-row'); return !!r && r.dataset.room === 'travel'; }), 'and the handle keeps the focus, to move it again');
   const hg = await (await p.$('#st-mm .st-mm-row[data-room="history"] .st-grip')).boundingBox(), lg = await (await p.$('#st-mm .st-mm-row[data-room="library"]')).boundingBox();
   await p.mouse.move(hg.x + hg.width / 2, hg.y + hg.height / 2); await p.mouse.down(); await p.mouse.move(hg.x + hg.width / 2, lg.y + 3, { steps: 14 }); await p.mouse.up(); await p.waitForTimeout(400);
-  ok(await p.$$eval('#st-mm ul[data-group="rooms"] .st-mm-row', l => l.map(e => e.dataset.room).join(',')) === 'home,history,library,travel,fontes,interpres', 'dragged by its handle, History goes where it is let go');
+  ok(await p.$$eval('#st-mm ul[data-group="rooms"] .st-mm-row', l => l.map(e => e.dataset.room).join(',')) === 'home,travel,history,library,interpres', 'dragged by its handle, History goes where it is let go');
   await p.click('#st-show-history'); await p.waitForTimeout(250);
   ok(await p.$eval('#st-show-history', e => e.getAttribute('aria-checked') === 'false') && await p.$eval('#st-mm .st-mm-row[data-room="history"]', e => e.classList.contains('off')), 'its switch hides History');
   ok(/rgb\(125, 79, 134\)|rgb\(97, 56, 106\)/.test(await p.$eval('#st-show-library', e => getComputedStyle(e).backgroundImage)), 'a switch that is on is Wisteria, not the faded gold');
   await p.click('#st-close'); await p.click('#bar-menu'); await p.waitForSelector('#mn-travel');
-  const mo = await p.evaluate(() => { const ids = [...document.querySelectorAll('.sheet .mn .mn-row')].map(e => e.id); return { order: ids.indexOf('mn-travel') < ids.indexOf('mn-fontes'), hid: document.getElementById('mn-history').classList.contains('st-hid') && !document.getElementById('mn-history').offsetParent,
-    bar: (() => { const t = document.getElementById('bar-travel'), f = document.getElementById('bar-fontes'), hs = document.getElementById('bar-history'); return !!(t && f && hs && (t.compareDocumentPosition(f) & 4) && hs.classList.contains('st-hid')); })() }; });
-  ok(mo.order && mo.hid, 'the Menu follows: Travel before Fontes, History hidden');
-  ok(mo.bar, 'and the bar too: its Travel key before Fontes, its History key hidden');
+  const mo = await p.evaluate(() => { const ids = [...document.querySelectorAll('.sheet .mn .mn-row')].map(e => e.id); return { order: ids.indexOf('mn-travel') < ids.indexOf('mn-library'), hid: document.getElementById('mn-history').classList.contains('st-hid') && !document.getElementById('mn-history').offsetParent,
+    bar: (() => { const t = document.getElementById('bar-travel'), f = document.getElementById('bar-library'), hs = document.getElementById('bar-history'); return !!(t && f && hs && (t.compareDocumentPosition(f) & 4) && hs.classList.contains('st-hid')); })() }; });
+  ok(mo.order && mo.hid, 'the Menu follows: Travel before your library, History hidden');
+  ok(mo.bar, 'and the bar too: its Travel key before Library, its History key hidden');
   await p.keyboard.press('Escape');
   await p.evaluate(() => LV.studio.open('menu')); await p.click('#st-side-reset'); await p.waitForTimeout(150);
   ok(await p.evaluate(() => !document.querySelector('.st-hid#bar-history') && JSON.stringify(LV.studio.state().side) === '{}'), 'The order it was built with, every room shown: as built again');
@@ -231,7 +232,7 @@ const HEAD = 'What are you looking for?', MINE = 'What shall we find today?';
   await p.evaluate(() => LV.go('home')); await p.waitForTimeout(300);
   await p.evaluate(() => LV.studio.open('adds')); await p.click('#st-lt-sections'); await p.click('#st-add-sections');
   await p.fill('#st-lf-title', 'My reminders'); await p.fill('#st-lf-body', '**Read** the abstract first\n- Keep what I cite'); await p.click('#st-lf-keep'); await p.waitForTimeout(200);
-  ok(await p.evaluate(() => { const c = document.querySelector('main .cv-lyr'); return !!c && c.querySelector('h2').textContent === 'My reminders' && c.querySelector('.cv-lyr-md b').textContent === 'Read' && !!c.querySelector('li') && !!c.previousElementSibling && c.previousElementSibling.classList.contains('drawer'); }),
+  ok(await p.evaluate(() => { const c = document.querySelector('main .cv-lyr'); return !!c && c.querySelector('h2').textContent === 'My reminders' && c.querySelector('.cv-lyr-md b').textContent === 'Read' && !!c.querySelector('li') && !!c.previousElementSibling && c.previousElementSibling.id === 'hero'; }),
     'Add a section: on Home, at the top, under the search, in written text');
   await p.click('#st-lt-styles'); await p.click('#st-add-styles'); await p.fill('#st-lf-name', 'Wide titles'); await p.fill('#st-lf-css', '.hq { letter-spacing: 6px; }'); await p.click('#st-lf-keep'); await p.waitForTimeout(200);
   ok(await p.$eval('main h1.hq', e => getComputedStyle(e).letterSpacing) === '6px', 'Add a style: it wins over Clavis’s own at once');
@@ -242,7 +243,9 @@ const HEAD = 'What are you looking for?', MINE = 'What shall we find today?';
   await p.click('#cv-studio .st-lcards .st-item:last-child [data-act="run"]'); await p.waitForTimeout(300);
   ok(/stopped with an error: studio boom/.test(await p.textContent('#cv-studio .st-lcards')), 'a script that stops says so, with its error');
   await p.click('#st-lt-hide'); await p.waitForSelector('#st-card-kept'); await p.click('#st-card-kept'); await p.waitForTimeout(250);
-  ok(await p.$eval('.catalogue > .icard[data-card="kept"]', e => getComputedStyle(e).display === 'none'), 'Hidden: Home’s folder Kept on this device set aside');
+  await p.waitForTimeout(400);
+  ok(await p.evaluate(() => { const k = document.querySelector('.bcase .bc-bay[data-card="kept"]'); return (!k || getComputedStyle(k).display === 'none') && document.querySelectorAll('.bcase .bc-bay:not([data-card="kept"])').length === 2; }),
+    'Hidden: Home’s folder Kept on this device set aside (its bay of the bookcase, build 175), the other two kept');
   await p.screenshot({ path: out + '/studio-additions.png' });
   // a layer removed, and brought back from the Change log
   await p.click('#st-lt-pages'); await p.click('#cv-studio .st-item [data-act="remove"]'); await p.waitForTimeout(200);

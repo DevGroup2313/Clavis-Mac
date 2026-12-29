@@ -28,9 +28,14 @@ CARRIED = ["wordnet-lex.txt", "scowl-words.txt", "citeproc.js", "pdf.min.js", "p
            # tools/i18n.py's own harvest, so it is never a build behind)
            "words.json",
            # build 132: Carpe Diem's pass 1047 for Fontes (a saved source can be corrected), laid into Fontes as it opens
-           "fontes_edit_1047.js"]
+           "fontes_edit_1047.js",
+           # build 178: Clavis's own licence (LICENCE.txt at the root), read whole in About Clavis
+           "licence.txt",
+           # build 184: autocorrect's lists (made by tools/make_ac.py from their open sources): the US and UK spellings and the short
+           # forms, everyday misspellings, how often English words are written, every French form, and the Kreyòl words
+           "ac-en.txt", "ac-en-fix.txt", "ac-en-freq.txt", "ac-fr.txt", "ac-ht.txt"]
 
-SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "core.js", "answers.js", "weather.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "status.js", "travel.js", "interpres.js", "facts.js", "seal3d.js", "seal_options.js", "support.js", "side.js", "emoji_pics.js", "schedae.js", "edit.js", "tips.js", "dropdown.js", "fontes_core.js", "fontes.js", "desk.js", "studio.js", "panels_lang.js", "edition_app.js", "app.js"]
+SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "i18n/en_us.js", "core.js", "links188.js", "answers.js", "autocorrect.js", "weather.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "status.js", "travel.js", "interpres.js", "facts.js", "seal3d.js", "astro3d.js", "seal_options.js", "support.js", "side.js", "presence.js", "sky.js", "vesta_stones.js", "vesta.js", "settings.js", "pergula.js", "custodia.js", "bringin_read.js", "bringin.js", "emoji_pics.js", "schedae.js", "edit.js", "tips.js", "dropdown.js", "fontes_core.js", "fontes.js", "desk.js", "studio.js", "panels_lang.js", "edition_app.js", "tabs.js", "browser.js", "shelf175.js", "home175.js", "terms.js", "app.js"]
 FACES = [  # family, file, weight, style
     ("Clavis Cormorant", "cormorant-500.woff2", 500, "normal"),
     ("Clavis Cormorant", "cormorant-500i.woff2", 500, "italic"),
@@ -79,6 +84,8 @@ def carried():
     for name in CARRIED:
         if name == "words.json":
             data = words_json()
+        elif name == "licence.txt":
+            data = open(os.path.join(HERE, "LICENCE.txt"), "rb").read()
         elif name == "csl.json":
             d = os.path.join(VENDOR, "csl")
             data = json.dumps({f: read(os.path.join(d, f)) for f in sorted(os.listdir(d)) if f.endswith((".csl", ".xml"))}, ensure_ascii=False).encode("utf-8")
@@ -126,11 +133,44 @@ def build(edition=None):
     css = read(os.path.join(SRC, "clavis.css"))
     thoughts = read(os.path.join(SHARED, "thought_cloud.html"))
     quiet = read(os.path.join(SHARED, "quiet_screen.html"))
+    # build 188: the Quiet Screen of version 3 (Ingenium's own, from Carpe Diem's design branch): a paper lantern on the water, its light
+    # breathing, and across the water a city rendered in 3D in Blender, Velaris first under the starlit night; the others in a list
+    # (shared/quiet_v3/places.py, their pictures in shared/quiet_v3/lands, each read only when it is shown), each by night and, where
+    # rendered, by day; the screen's colours are Clavis's four grounds (shared/quiet_v3/palettes.js) and its words follow Clavis's
+    # language (English, French or Kreyol). Her words (5 December 2026): "Ingenium, Phaistos and Clavis are all missing their new 3D
+    # landscapes cities for their Quiet Screens inside of the app."
+    sys.path.insert(0, os.path.join(SHARED, "quiet_v3"))
+    import places as quiet_places
+    lands = os.path.join(SHARED, "quiet_v3", "lands")
+    if len(quiet_places.ready(lands)) < 7:
+        raise SystemExit("build: shared/quiet_v3/lands: fewer than seven cities are there")
+    if "v:3,rev:3" not in quiet:  # build 190: version 3.3 (each place's own sound; the whole scene answers a press)
+        raise SystemExit("build: shared/quiet_screen.html is not the Quiet Screen of version 3.3")
+    palettes = read(os.path.join(SHARED, "quiet_v3", "palettes.js"))
+    quiet += ('\n<script id="lv-quiet-places">(function(){\n' + palettes + "\n"
+              + quiet_places.js("lv-quiet", "false", lands, "(window.LV&&LV.lang&&LV.lang())")
+              + "  window.CV_QUIET = { places: places, looks: QSC_LOOKS, words: "
+              + json.dumps(quiet_places.screen_words("clavis"), ensure_ascii=False, separators=(",", ":")) + " };\n})();</script>\n"
+              + quiet_places.blocks("lv-quiet", lands))
+    # build 207: La Citadelle up close, the Quiet Screen 4.6's visit, with its pictures at last (shared/quiet_v3/visit: the two pictures
+    # the owner approved on 19 December 2026, by Day and by Night, and their motion map, the same files as Ingenium's 8.67): a block
+    # lv-quiet-visit-ID, read only when the visit is opened. Her words (22 December 2026): "please finally build the new Citadelle
+    # design into the app and commit and push"
+    visits = os.path.join(SHARED, "quiet_v3", "visit")
+    if quiet_places.visit_ready(visits) != list(quiet_places.VISITS):
+        raise SystemExit("build: shared/quiet_v3/visit: the pictures of a visit are missing (%s ready)" % quiet_places.visit_ready(visits))
+    quiet += "\n" + quiet_places.visit_blocks("lv-quiet-visit", visits)
+    support = read(os.path.join(SHARED, "support_core.html"))  # build 179: the family's support module, carried whole, which Vesta draws
     scripts = "\n".join(f"/* ---- {n} ---- */\n" + read(os.path.join(SRC, n)) for n in SCRIPTS)
     lock = read(os.path.join(SRC, "lock.js"))  # build 124: runs before everything; the app waits for it
     # the build number the app shows (About) is the one in app.json, never a number left in the source
     build_no = str(json.load(open(os.path.join(HERE, "app.json"), encoding="utf-8"))["pass"])
     scripts = re.sub(r'BUILD:"\d+"', f'BUILD:"{build_no}"', scripts, count=1)
+    # build 186: the desktop apps' own port (app.json), so the page knows their address before their bridge is ready (LV.atAppAddress)
+    app_port = int(json.load(open(os.path.join(HERE, "app.json"), encoding="utf-8"))["port"])
+    scripts, n_port = re.subn(r'PORT:"\d+"', f'PORT:"{app_port}"', scripts, count=1)
+    if n_port != 1 or not 1024 <= app_port <= 65535:
+        raise SystemExit("build: the desktop port was not written into the page (LV.PORT)")
     # build 105: the page also names its build number in its head (<meta name="version">), where Ingenium's Fabrica and its app
     # library read an app's number, so Fabrica's test says "build 105" and sees each build move forward. Her words (22 November
     # 2026): "I want you to add the build number to Clavis so that there are no issues with Fabrica's tests."
@@ -154,7 +194,7 @@ def build(edition=None):
     boot = boot.replace("CV_BOOT_LOGO_DAY", uri(os.path.join(logo128, "astrolabe-day.png"), "image/png")).replace("CV_BOOT_LOGO_NIGHT", uri(os.path.join(logo128, "astrolabe-night.png"), "image/png"))
     # build 112: the side column's pictures for Windows 10, as Ingenium's (vendor/emoji, Microsoft's Fluent flat emoji, MIT licence)
     emo_dir = os.path.join(HERE, "vendor", "emoji")
-    emo = {"\U0001F514": "bell_flat.svg", "\U0001F33F": "herb_flat.svg", "\U0001F4AD": "thought_balloon_flat.svg", "\U0001F319": "crescent_moon_flat.svg",
+    emo = {"\U0001F514": "bell_flat.svg", "\U0001F33F": "herb_flat.svg", "\U0001F54A": "dove_flat.svg", "\U0001F4AD": "thought_balloon_flat.svg", "\U0001F319": "crescent_moon_flat.svg",
            "\u2600": "sun_flat.svg", "\u23F3": "hourglass_not_done_flat.svg", "\u231B": "hourglass_not_done_flat.svg", "\U0001F5D2": "spiral_notepad_flat.svg"}
     seals += "window.CV_EMOJI=" + json.dumps({k: uri(os.path.join(emo_dir, v), "image/svg+xml") for k, v in emo.items()}) + ";"
     # build 124: when the settings are sealed (a profile on this device), the page dresses itself from the plain look the lock keeps
@@ -167,7 +207,8 @@ r.setAttribute("data-bar",s.bar==="full"?"full":"simple");r.setAttribute("data-p
     # (and in the apps' own folders), so their links are added when the page is served from the web (http or https), where those
     # files are, and not written into the page: a copy of the page alone (Ingenium's app library, Fabrica) names nothing that is not
     # there, and Fabrica's test of it finds every file it names. Chromium finds a manifest linked this way as it finds one written in.
-    webinstall = r"""(function(){try{if(/^https?:$/.test(location.protocol)){var h=document.head;[["manifest","manifest.webmanifest"],["apple-touch-icon","icons/apple-touch-icon.png"]].forEach(function(x){var l=document.createElement("link");l.rel=x[0];l.href=x[1];h.appendChild(l);});}}catch(e){}})();"""
+    # build 186: not at the desktop apps' own address either, where the app serves its page alone and those files are not
+    webinstall = r"""(function(){try{if(/^https?:$/.test(location.protocol)&&!(location.hostname==="127.0.0.1"&&location.port==="__CV_PORT__")){var h=document.head;[["manifest","manifest.webmanifest"],["apple-touch-icon","icons/apple-touch-icon.png"]].forEach(function(x){var l=document.createElement("link");l.rel=x[0];l.href=x[1];h.appendChild(l);});}}catch(e){}})();""".replace("__CV_PORT__", str(app_port))
     # build 128: an edition stores under its own names before anything else runs (src/edition.js), and names itself in its title and head
     ed_head, title, ed_meta = "", "Clavis", ""
     if edition:
@@ -177,10 +218,12 @@ r.setAttribute("data-bar",s.bar==="full"?"full":"simple");r.setAttribute("data-p
         title = "Clavis \u00b7 " + edition["name"]["en"]
         ed_meta = '<meta name="edition" content="' + edition["name"]["en"] + '">\n<meta name="robots" content="' + edition.get("robots", "noai, noimageai") + '">\n<meta name="tdm-reservation" content="1">\n'
     page = f"""<!doctype html>
-<!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. No copying, adaptation,
-     redistribution, reverse engineering or commercial use without the author's written permission. The parts carried
-     inside under their own licences (WordNet, SCOWL, citeproc-js, the CSL styles, PDF.js and the fonts) keep them; see
-     the vendor and fonts folders. Build {{BUILD}}. -->
+<!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED beyond Clavis's own licence
+     (LICENCE.txt, also in About Clavis). No copying, adaptation, redistribution, reverse engineering or commercial use without
+     the owner's written permission. The parts carried inside under their own licences (WordNet, SCOWL, citeproc-js, the CSL
+     styles and locales, PDF.js, the emoji pictures, the airports data, the fonts, and autocorrect's lists from SCOWL's dictionaries,
+     Grammalecte's lexicon, Wiktionary and Wikipedia) keep them; see THIRD_PARTY_NOTICES.txt.
+     Build {{BUILD}}. -->
 <html lang="en" data-dress="day">
 <head>
 <meta charset="utf-8">
@@ -212,6 +255,7 @@ r.setAttribute("data-bar",s.bar==="full"?"full":"simple");r.setAttribute("data-p
 <script>window.__cvBoot&&__cvBoot.mark(1)</script>
 {thoughts}
 {quiet}
+{support}
 <script>window.__cvBoot&&__cvBoot.mark(2)</script>
 <script>{seals}</script>
 {carried()}

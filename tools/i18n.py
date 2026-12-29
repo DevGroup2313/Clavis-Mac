@@ -5,6 +5,7 @@ in one dictionary keyed by the English line (src/i18n/ht.js), as the family keep
 line the app can show from its sources, so that none is left out:
 
   - every T("…", "…") with both lines written out,
+  - every NT("…", "…", "…"), What's new's entries (build 188 draws each as a card, so they are held whole and cut into sentences there),
   - every LV.plural(n, "one", "many", "un", "plusieurs"),
   - every pair ["English", "Français"] in the app's tables (the tour, the sources, the tabs, the facts),
   - every line of the shared panels' dictionary (src/i18n/panels.js), which have no French at their call sites.
@@ -22,10 +23,11 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(HERE, "src")
 OUT = os.path.join(HERE, "i18n")
 FILES = ["core.js", "answers.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "support.js", "side.js", "schedae.js", "edit.js",
-         "dropdown.js", "fontes.js", "app.js", "desk.js", "studio.js", "travel.js", "status.js"]
+         "dropdown.js", "fontes.js", "app.js", "desk.js", "studio.js", "travel.js", "status.js", "tabs.js", "browser.js", "shelf175.js", "home175.js", "sky.js", "terms.js", "vesta.js", "presence.js"]
 LIT = r'"(?:[^"\\]|\\.)*"'
 CAT = LIT + r'(?:\s*\+\s*' + LIT + r')*'          # a line written in pieces: "…"+"…"
 T_CALL = re.compile(r'(?<![\w.])T\(\s*(' + CAT + r')\s*,\s*(' + CAT + r')\s*(?:,\s*(' + CAT + r')\s*)?[,)]')
+NT_CALL = re.compile(r'(?<![\w.])NT\(\s*(' + CAT + r')\s*,\s*(' + CAT + r')\s*(?:,\s*(' + CAT + r')\s*)?[,)]')
 PLURAL = re.compile(r'LV\.plural\([^,]+,\s*(' + LIT + r')\s*,\s*(' + LIT + r')\s*,\s*(' + LIT + r')\s*,\s*(' + LIT + r')\s*\)')
 PAIR = re.compile(r'\[\s*(' + LIT + r')\s*,\s*(' + LIT + r')\s*\]')
 
@@ -44,6 +46,8 @@ def worth(en, fr):
     if en == fr:                              # spelled alike in English and French: a label still to say in Kreyòl
         return bool(re.fullmatch(r"[A-Z][\w&’' -]{0,30}", en))
     if re.fullmatch(r"[a-z0-9-]+", en):      # an id beside its label (a citation style, a tab), not a line to translate
+        return False
+    if re.fullmatch(r"[a-z]{2}(-[A-Z]{2})?", en):   # build 216: a language's code beside its name (en-US, English (US)), not a line
         return False
     return bool(re.search(r"\s|^[A-Z]", en)) or len(en) > 3
 
@@ -76,6 +80,8 @@ def catalogue():
         src = re.sub(r"/\*[\s\S]*?\*/", "", open(os.path.join(SRC, f), encoding="utf-8").read())   # not the comments
         for m in T_CALL.finditer(src):
             add(js(m.group(1)), js(m.group(2)), f, "line", js(m.group(3)) if m.group(3) else None)
+        for m in NT_CALL.finditer(src):
+            add(js(m.group(1)), js(m.group(2)), f, "line", js(m.group(3)) if m.group(3) else None)
         for m in PLURAL.finditer(src):
             a, b, c, d = (js(m.group(i)) for i in range(1, 5))
             add(a, c, f, "word")
@@ -95,7 +101,9 @@ PLACE = {"core.js": "Everywhere", "app.js": "Everywhere", "answers.js": "Answers
          "ui2.js": "Library, history, Display and About", "support.js": "Tour, Clepsydra and side buttons",
          "side.js": "Reminders and the Clepsydra", "schedae.js": "Schedae (sticky notes)", "edit.js": "The right-press menu", "dropdown.js": "Lists",
          "fontes.js": "Fontes", "shared panels": "Thoughts panel and quiet screen", "desk.js": "The Desk", "studio.js": "The Author Studio",
-         "travel.js": "Travel", "status.js": "Online and the sign-in"}
+         "travel.js": "Travel", "status.js": "Online and the sign-in", "tabs.js": "Tabs and windows",
+         "browser.js": "The browser's Home and its pages", "shelf175.js": "Home's bookcase", "home175.js": "Home, the search page",
+         "sky.js": "The sky and the day", "vesta.js": "Vesta", "presence.js": "At the desk (the Status panel)"}
 
 
 def review(lines, ht, panels):

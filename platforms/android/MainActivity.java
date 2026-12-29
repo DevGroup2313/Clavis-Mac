@@ -36,6 +36,12 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.webkit.WebViewAssetLoader;
 import androidx.webkit.WebViewClientCompat;
+import androidx.webkit.Profile;
+import androidx.webkit.ProfileStore;
+import androidx.webkit.WebViewCompat;
+import androidx.webkit.WebViewFeature;
+import android.graphics.drawable.GradientDrawable;
+import android.widget.Toast;
 
 /* @@NAME@@ for Fire tablet and Android, made the way Carpe Diem's tablet app is: one web view holding the page the app
    carries (assets/@@FILE@@.html), served from the app itself at a fixed secure address
@@ -45,7 +51,11 @@ import androidx.webkit.WebViewClientCompat;
    redirected to safari to view the results of my searches." Other sites open in Clavis's own browser, a view of its own over the
    app with its toolbar (close, back, forward, reload, the page's title, share, the tablet's browser); the tablet's Back goes back a
    page in it, then closes it. Display's "Pages you open" sends them to the tablet's browser instead. The page in it is given
-   nothing of the app: no bridge, no files. */
+   nothing of the app: no bridge, no files.
+   Build 208: Travel's fare sites open in a private view where the tablet's web view keeps profiles apart (its MULTI_PROFILE
+   feature): a profile of its own, made new each time, so the view shares no cookies, storage or cache with Clavis or with the
+   ordinary view; when it closes, its cookies and storage are cleared and the profile is deleted (and any left over is deleted at
+   the next start). Where the web view cannot, the page is told so (canPrivate) and the site opens as usual. */
 public class MainActivity extends Activity {
     private static final String HOME = "appassets.androidplatform.net";
     private WebView web;
@@ -62,6 +72,11 @@ public class MainActivity extends Activity {
     private Button browserBack, browserFwd;
     private boolean pagesInside = true;
     private String browserLang = "en";
+    /* build 208: the private view */
+    private static final String PRIVATE_PREFIX = "clavis-private-";
+    private volatile boolean profilesOk = false;
+    private boolean browserPrivate = false;
+    private String browserProfile = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -141,6 +156,88 @@ public class MainActivity extends Activity {
         root = new FrameLayout(this);
         root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
+        try { profilesOk = WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE); } catch (Throwable t) { profilesOk = false; }
+        sweepPrivate();
+        if (savedInstanceState == null) handleLink(getIntent());
+    }
+
+    /* ------------------------------------------------ build 164: Clavis as the tablet's browser
+       Her words (30 November 2026): "I want Clavis to eventually replace Safari, DuckDuckGo and Chrome as my default browser ... I want my
+       devices to recognise it and ask me if I want to make Clavis my main web browser". The tablet knows Clavis as a web browser
+       (AndroidManifest.xml); asked from the page, it puts up its own question (Android 10 and later: the browser role), or opens its
+       Default apps where it has no such question (Fire OS 7); a link any app hands Clavis opens in Clavis's own browser. */
+
+    private static final int ROLE_REQUEST = 4713;
+
+    private boolean isDefaultBrowser() {
+        try {
+            if (Build.VERSION.SDK_INT >= 29) {
+                android.app.role.RoleManager rm = getSystemService(android.app.role.RoleManager.class);
+                if (rm != null && rm.isRoleAvailable(android.app.role.RoleManager.ROLE_BROWSER))
+                    return rm.isRoleHeld(android.app.role.RoleManager.ROLE_BROWSER);
+            }
+            Intent v = new Intent(Intent.ACTION_VIEW, Uri.parse("https://example.org/"));
+            android.content.pm.ResolveInfo ri = getPackageManager().resolveActivity(v, PackageManager.MATCH_DEFAULT_ONLY);
+            return ri != null && ri.activityInfo != null && getPackageName().equals(ri.activityInfo.packageName);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private String askToBeBrowser() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            try {
+                android.app.role.RoleManager rm = getSystemService(android.app.role.RoleManager.class);
+                if (rm != null && rm.isRoleAvailable(android.app.role.RoleManager.ROLE_BROWSER)
+                        && !rm.isRoleHeld(android.app.role.RoleManager.ROLE_BROWSER)) {
+                    startActivityForResult(rm.createRequestRoleIntent(android.app.role.RoleManager.ROLE_BROWSER), ROLE_REQUEST);
+                    return "role";
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        if (Build.VERSION.SDK_INT >= 24) {
+            try {
+                startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS));
+                return "settings";
+            } catch (Exception ignored) {
+            }
+        }
+        try {
+            startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS));
+            return "settings";
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    /* a web link handed to Clavis by another app opens in Clavis's own browser, over the app */
+    private void handleLink(Intent i) {
+        if (i == null || !Intent.ACTION_VIEW.equals(i.getAction())) return;
+        Uri u = i.getData();
+        if (!isWeb(u)) return;
+        openBrowser(u.toString());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleLink(intent);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        /* back from the tablet's Default apps (or its question), the page looks again whether Clavis is the browser */
+        tellPage("window.LV&&LV.emit&&LV.emit('defaultbrowser')");
+    }
+
+    private void tellPage(String js) {
+        try {
+            if (web != null) web.evaluateJavascript(js, null);
+        } catch (Exception ignored) {
+        }
     }
 
     /* ------------------------------------------------ Clavis's own browser (build 139) */
@@ -209,6 +306,7 @@ public class MainActivity extends Activity {
         bar.addView(browserKey("\u21BB", words("Reload", "Actualiser", "Rechaje"), ink, new View.OnClickListener() {
             @Override public void onClick(View v) { if (browserWeb != null) browserWeb.reload(); }
         }));
+        if (browserPrivate) bar.addView(privateMark(n, ink));
         browserTitle = new TextView(this);
         browserTitle.setSingleLine(true);
         browserTitle.setEllipsize(TextUtils.TruncateAt.END);
@@ -239,6 +337,25 @@ public class MainActivity extends Activity {
         View line = new View(this);
         line.setBackgroundColor(rule);
         browserWeb = new WebView(this);
+        if (browserPrivate) {
+            /* build 208: a profile of its own, given before anything else is asked of the view, as the library requires */
+            try {
+                browserProfile = PRIVATE_PREFIX + System.currentTimeMillis();
+                ProfileStore.getInstance().getOrCreateProfile(browserProfile);
+                WebViewCompat.setProfile(browserWeb, browserProfile);
+            } catch (Throwable t) {
+                browserProfile = null;
+                browserPrivate = false;
+                try { browserWeb.destroy(); } catch (Throwable ignored) { }
+                browserWeb = null;
+                browserBox = null;
+                Toast.makeText(this, words("A private view could not be opened; the page opens as usual.",
+                        "Une vue privée n’a pas pu s’ouvrir ; la page s’ouvre comme d’habitude.",
+                        "Yon vi prive pa t ka louvri; paj la louvri kòm dabitid."), Toast.LENGTH_LONG).show();
+                buildBrowser();
+                return;
+            }
+        }
         WebSettings s = browserWeb.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -288,9 +405,39 @@ public class MainActivity extends Activity {
         browserFwd.setAlpha(f ? 1f : 0.35f);
     }
 
-    private void openBrowser(String url) {
+    /* build 208: the mark of a private view, a small capsule before the title: by day wisteria on a pale wisteria, by night lilac on
+       a deep aubergine */
+    private View privateMark(boolean n, int ink) {
+        TextView t = new TextView(this);
+        t.setText(words("Private", "Privé", "Prive"));
+        t.setContentDescription(words("Private: nothing of this page is kept", "Privé : rien de cette page n’est gardé",
+                "Prive: anyen nan paj sa a pa kenbe"));
+        t.setTextColor(ink);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        t.setPadding(dp(10), dp(3), dp(10), dp(3));
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(Color.parseColor(n ? "#3a2c45" : "#f0e4f2"));
+        g.setStroke(Math.max(1, dp(1) / 2), Color.parseColor(n ? "#5a4668" : "#dccbe0"));
+        g.setCornerRadius(dp(11));
+        t.setBackground(g);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(dp(4), 0, dp(2), 0);
+        t.setLayoutParams(lp);
+        return t;
+    }
+
+    private void openBrowser(String url) { openBrowser(url, false); }
+
+    private void openBrowser(String url, boolean priv) {
         if (root == null) return;
-        if (browserBox == null) buildBrowser();
+        if (priv && !profilesOk) priv = false;
+        /* a page asked for the other way (private, or not) takes a view of its own: the one open gives way */
+        if (browserBox != null && browserPrivate != priv) closeBrowser();
+        if (browserBox == null) {
+            browserPrivate = priv;
+            buildBrowser();
+        }
         browserBox.setVisibility(View.VISIBLE);
         browserBox.bringToFront();
         browserWeb.loadUrl(url);
@@ -308,6 +455,38 @@ public class MainActivity extends Activity {
         browserBox = null;
         browserWeb = null;
         browserTitle = null;
+        final String gone = browserProfile;
+        browserProfile = null;
+        browserPrivate = false;
+        if (gone != null) {
+            /* build 208: nothing of the private view is kept: its cookies and storage now, then the profile itself (once the closed
+               view has let it go; whatever is still held is deleted a moment later, or at the next start) */
+            try {
+                Profile p = ProfileStore.getInstance().getProfile(gone);
+                if (p != null) {
+                    p.getCookieManager().removeAllCookies(null);
+                    p.getWebStorage().deleteAllData();
+                }
+            } catch (Throwable ignored) {
+            }
+            root.postDelayed(new Runnable() {
+                @Override public void run() { sweepPrivate(); }
+            }, 1500);
+        }
+    }
+
+    /* build 208: every private profile not in use is deleted */
+    private void sweepPrivate() {
+        if (!profilesOk) return;
+        try {
+            ProfileStore store = ProfileStore.getInstance();
+            for (String name : store.getAllProfileNames()) {
+                if (name.startsWith(PRIVATE_PREFIX) && !name.equals(browserProfile)) {
+                    try { store.deleteProfile(name); } catch (Throwable ignored) { }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     private void openOutside(Uri u) {
@@ -315,7 +494,27 @@ public class MainActivity extends Activity {
         String sc = u.getScheme();
         if (sc == null || !(sc.equals("https") || sc.equals("http") || sc.equals("mailto"))) return;
         try {
-            startActivity(new Intent(Intent.ACTION_VIEW, u));
+            Intent v = new Intent(Intent.ACTION_VIEW, u);
+            if (isWeb(u) && isDefaultBrowser()) {
+                /* build 164: Clavis is the tablet's browser now, so "your browser" is one of the others, chosen there and then; never Clavis
+                   itself, which would only bring the page back here */
+                java.util.List<android.content.pm.ResolveInfo> all = getPackageManager().queryIntentActivities(v,
+                        Build.VERSION.SDK_INT >= 23 ? PackageManager.MATCH_ALL : 0);
+                java.util.ArrayList<android.content.ComponentName> mine = new java.util.ArrayList<>();
+                int others = 0;
+                for (android.content.pm.ResolveInfo ri : all) {
+                    if (ri.activityInfo == null) continue;
+                    if (getPackageName().equals(ri.activityInfo.packageName))
+                        mine.add(new android.content.ComponentName(ri.activityInfo.packageName, ri.activityInfo.name));
+                    else others++;
+                }
+                if (others == 0) return;
+                Intent ch = Intent.createChooser(v, words("Open with", "Ouvrir avec", "Louvri avèk"));
+                if (Build.VERSION.SDK_INT >= 24) ch.putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, mine.toArray(new android.content.ComponentName[0]));
+                startActivity(ch);
+                return;
+            }
+            startActivity(v);
         } catch (Exception ignored) {
         }
     }
@@ -358,6 +557,25 @@ public class MainActivity extends Activity {
                 @Override public void run() {
                     browserLang = "fr".equals(lang) || "ht".equals(lang) ? lang : "en";
                     openBrowser(u.toString());
+                }
+            });
+            return true;
+        }
+
+        /* build 208: Travel's fare sites in the private view, where this tablet's web view can keep one apart */
+        @JavascriptInterface
+        public boolean canPrivate() {
+            return profilesOk;
+        }
+
+        @JavascriptInterface
+        public boolean browsePrivate(final String url, final String lang) {
+            final Uri u = Uri.parse(url == null ? "" : url);
+            if (!isWeb(u) || !profilesOk) return false;
+            runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    browserLang = "fr".equals(lang) || "ht".equals(lang) ? lang : "en";
+                    openBrowser(u.toString(), true);
                 }
             });
             return true;
@@ -439,6 +657,25 @@ public class MainActivity extends Activity {
             return ok[0];
         }
 
+        /* build 164: whether Clavis is the tablet's browser; asked to make it so, the tablet puts up its own question, or its Default apps */
+        @JavascriptInterface
+        public String defaultBrowser(final boolean make) {
+            boolean is = isDefaultBrowser();
+            String via = "";
+            if (make && !is) {
+                final String[] v = { "" };
+                final java.util.concurrent.CountDownLatch done = new java.util.concurrent.CountDownLatch(1);
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        try { v[0] = askToBeBrowser(); } finally { done.countDown(); }
+                    }
+                });
+                try { done.await(2, java.util.concurrent.TimeUnit.SECONDS); } catch (InterruptedException ignored) { }
+                via = v[0];
+            }
+            return "{\"ok\":true,\"is\":" + is + ",\"platform\":\"android\",\"via\":\"" + via + "\"}";
+        }
+
         @JavascriptInterface
         public String appInfo() {
             return "{\"app\":\"@@NAME@@\",\"build\":\"@@PASS@@\",\"shell\":\"android\"}";
@@ -452,6 +689,11 @@ public class MainActivity extends Activity {
                 filePathCallback.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(resultCode, data));
                 filePathCallback = null;
             }
+            return;
+        }
+        if (requestCode == ROLE_REQUEST) {
+            /* the tablet's answer: the page looks again (its Home card goes once Clavis is the browser) */
+            tellPage("window.LV&&LV.emit&&LV.emit('defaultbrowser')");
             return;
         }
         if (requestCode == SAVE_FILE_REQUEST) {
