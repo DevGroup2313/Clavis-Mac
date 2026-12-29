@@ -4578,6 +4578,26 @@ html:not([data-dress=night]) #lib-preview .libp-note{color:#7c5a17}
 html:not([data-dress=night]) #lib-preview::after{background:#fbf6fb;border-color:rgba(176,130,44,.55)}
 html:not([data-dress=night]) #lib-preview.below::after{background:#ffffff}
 #lib-preview .libp-motif svg{width:14px;height:14px;display:block;margin:0 auto}
+
+/* build 217: by Night the volume's card is no longer brown. The owner's words (28 December 2026): "I don't like the brown pointer card,
+   please fix it and change it to a better colour." Of four colours shown, each from a surface Clavis already draws by Night, the owner's
+   choice: B, aubergine (Clavis's own Night panels (#291f30 to #1d1622), with their lilac hairline and words). By Day the card stays the pearl sheet. */
+html[data-dress=night] #lib-preview{background:linear-gradient(180deg,#291f30,#1d1622);border-color:rgba(220,200,232,.26);box-shadow:0 0 0 1px rgba(0,0,0,.45),0 18px 44px rgba(0,0,0,.62)}
+html[data-dress=night] #lib-preview .libp-motif{color:#d4bde2;text-shadow:none}
+html[data-dress=night] #lib-preview .libp-title{color:#f1ebf2}
+html[data-dress=night] #lib-preview .libp-author{color:#d8cadc}
+html[data-dress=night] #lib-preview .libp-note{color:#b2a3b8}
+html[data-dress=night] #lib-preview::after{background:#1d1622;border-color:rgba(220,200,232,.26)}
+html[data-dress=night] #lib-preview.below::after{background:#291f30}
+/* build 217: the second choice, at the owner's word (29 December 2026): "I liked the Plum leather option as well, please add it to the app
+   as a second option to choose from". Display, Volume cards by Night: Plum leather (the leather of Clavis's own volumes (#55304f to #241022), with a fine gilt edge). */
+html[data-dress=night][data-card-night=plum] #lib-preview{background:linear-gradient(180deg,#4f2c4a,#3a1c36);border-color:rgba(224,187,99,.5)}
+html[data-dress=night][data-card-night=plum] #lib-preview .libp-motif{color:#e0bb63}
+html[data-dress=night][data-card-night=plum] #lib-preview .libp-title{color:#f7ecd4}
+html[data-dress=night][data-card-night=plum] #lib-preview .libp-author{color:#e4d0e5}
+html[data-dress=night][data-card-night=plum] #lib-preview .libp-note{color:#c9afca}
+html[data-dress=night][data-card-night=plum] #lib-preview::after{background:#3a1c36;border-color:rgba(224,187,99,.5)}
+html[data-dress=night][data-card-night=plum] #lib-preview.below::after{background:#4f2c4a}
 @media (prefers-reduced-motion:reduce){.book-spine,.book-cover,.bk-x,.bk-slip,.bk.going{transition-duration:.01s}}
 
 /* build 175: a section of hers (the Author Studio) under the search keeps to the page's column, above the plate */
@@ -5542,3 +5562,24 @@ button.cv-pg-name:hover{text-decoration:underline}
 [data-dress="night"] .cv-pg-gone{color:var(--ink-3,#a7a093)}
 @media (prefers-reduced-motion:reduce){.cv-pg-up,.cv-pg-row,.cv-pk{transition:none}}
 html[data-motion="still"] .cv-pg-up,html[data-motion="still"] .cv-pg-row,html[data-motion="still"] .cv-pk{transition:none}
+
+/* ============ build 217: the chosen choice stands out by Day ============
+   The owner's words (29 December 2026), on the Settings page by Day: "These two buttons look the same when one is selected, please fix
+   that." Measured on 216: a row's keys are made as small keys (UI.seg), and the rule that stands small keys on their full edge raised
+   the row's unchosen keys again, which the row lays flat in its track; by Day the chosen key's tint was too faint to tell it from them.
+   So by Day, on the Settings page and in Bring in's Look through: an unchosen key lies flat in its track, with no edge and no shadow,
+   rising under the pointer and sinking when pressed; the chosen key keeps her design (the day's own tint, raised, in a champagne ring,
+   never the dark key: her words of build 179, "I don't like the black selector for the page"), its tint fuller and its ring clearer.
+   Each Day tint (Wisteria, Lapis, Lavender) gives its own shades (--t1, --t2, --t3, --t-ink). Night is unchanged: its chosen key is lilac. */
+html[data-dress="day"] #settings-page .seg .key:not([aria-pressed="true"]):not([aria-selected="true"]),html[data-dress="day"] .bi-look .seg .key:not([aria-pressed="true"]):not([aria-selected="true"]){background:transparent;border-color:transparent;box-shadow:none;color:var(--ink-2);transform:none}
+html[data-dress="day"] #settings-page .seg .key:not([aria-pressed="true"]):not([aria-selected="true"]):hover,html[data-dress="day"] .bi-look .seg .key:not([aria-pressed="true"]):not([aria-selected="true"]):hover{background:#fffefd;border-color:transparent;color:var(--ink);transform:translateY(-1px);
+  box-shadow:0 1.5px 0 var(--key-lip),0 4px 9px -4px rgba(74,44,62,.32),inset 0 1px 0 rgba(255,255,255,.95)}
+html[data-dress="day"] #settings-page .seg .key:not([aria-pressed="true"]):not([aria-selected="true"]):active,html[data-dress="day"] .bi-look .seg .key:not([aria-pressed="true"]):not([aria-selected="true"]):active{transform:translateY(0);box-shadow:inset 0 1px 2px rgba(74,44,62,.18)}
+html[data-dress="day"] #settings-page .sp-room[aria-selected="true"],html[data-dress="day"] #settings-page .sp-sect[aria-selected="true"],html[data-dress="day"] #settings-page .sp-all[aria-pressed="true"],html[data-dress="day"] #settings-page .seg .key[aria-pressed="true"],html[data-dress="day"] .bi-look .seg .key[aria-pressed="true"]{background:linear-gradient(180deg,var(--t1,#f5ecf6) 0%,var(--t2,#e8d6ea) 58%,var(--t2,#e8d6ea) 100%);
+  border-color:var(--t3,#b48cbb);color:var(--t-ink,#61386a);text-shadow:none;
+  box-shadow:0 2px 0 var(--t3,#b48cbb),0 6px 14px -6px rgba(60,30,70,.42),inset 0 0 0 1px rgba(190,156,92,.85),inset 0 1px 0 rgba(255,255,255,.9)}
+html[data-dress="day"] #settings-page .sp-room[aria-selected="true"]:hover,html[data-dress="day"] #settings-page .sp-sect[aria-selected="true"]:hover,html[data-dress="day"] #settings-page .sp-all[aria-pressed="true"]:hover,html[data-dress="day"] #settings-page .seg .key[aria-pressed="true"]:hover,html[data-dress="day"] .bi-look .seg .key[aria-pressed="true"]:hover{filter:none;color:var(--t-ink,#61386a);transform:translateY(-1px);
+  box-shadow:0 3px 0 var(--t3,#b48cbb),0 9px 18px -8px rgba(60,30,70,.45),inset 0 0 0 1px rgba(190,156,92,.85),inset 0 1px 0 rgba(255,255,255,.9)}
+html[data-dress="day"] #settings-page .sp-room[aria-selected="true"]:active,html[data-dress="day"] #settings-page .sp-sect[aria-selected="true"]:active,html[data-dress="day"] #settings-page .sp-all[aria-pressed="true"]:active,html[data-dress="day"] #settings-page .seg .key[aria-pressed="true"]:active,html[data-dress="day"] .bi-look .seg .key[aria-pressed="true"]:active{transform:translateY(1px);box-shadow:0 1px 0 var(--t3,#b48cbb),inset 0 0 0 1px rgba(190,156,92,.85),inset 0 1px 2px rgba(60,30,70,.2)}
+/* Flat: no shadows, the chosen key told by its tint and its ring */
+html[data-depth="flat"][data-dress="day"] #settings-page .sp-room[aria-selected="true"],html[data-depth="flat"][data-dress="day"] #settings-page .sp-sect[aria-selected="true"],html[data-depth="flat"][data-dress="day"] #settings-page .sp-all[aria-pressed="true"],html[data-depth="flat"][data-dress="day"] #settings-page .seg .key[aria-pressed="true"],html[data-depth="flat"][data-dress="day"] .bi-look .seg .key[aria-pressed="true"]{box-shadow:inset 0 0 0 1px rgba(190,156,92,.85)}

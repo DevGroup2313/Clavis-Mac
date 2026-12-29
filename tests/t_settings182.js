@@ -68,8 +68,10 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
   ok(await p.evaluate(() => LV.S.dress === 'day'), 'and Day again');
   const dayKey = await p.evaluate(() => { const k = document.querySelector('#sp-rooms .sp-room[aria-selected="true"]'), cs = getComputedStyle(k), pill = document.querySelector('#sp-card-daynight .seg .key[aria-pressed="true"]'), ps = getComputedStyle(pill);
     return { c: cs.color, bg: cs.backgroundImage, pc: ps.color, pbg: ps.backgroundImage }; });
-  ok(/rgb\(255, 253, 254\)/.test(dayKey.bg) && !/rgb\(61, 61, 71\)/.test(dayKey.bg) && /rgb\(255, 253, 254\)/.test(dayKey.pbg), 'by Day the chosen room and the chosen choice are raised in the day’s tint, never the dark key: ' + dayKey.c + ' / ' + dayKey.pc);
-  ok(!/rgb\(255, 253, 254\)/.test(nightKey.bg) && nightKey.c !== dayKey.c, 'by Night the chosen room keeps the night’s own key: ' + nightKey.c);
+  /* build 217: the chosen key's tint is fuller (Wisteria's --t1 to --t2), so it is told from the others at a glance (the owner's words,
+     29 December 2026: "These two buttons look the same when one is selected, please fix that.") */
+  ok(/rgb\(245, 236, 246\)/.test(dayKey.bg) && /rgb\(232, 214, 234\)/.test(dayKey.bg) && !/rgb\(61, 61, 71\)/.test(dayKey.bg) && /rgb\(232, 214, 234\)/.test(dayKey.pbg), 'by Day the chosen room and the chosen choice are raised in the day’s tint, never the dark key: ' + dayKey.c + ' / ' + dayKey.pc);
+  ok(!/rgb\(232, 214, 234\)/.test(nightKey.bg) && nightKey.c !== dayKey.c, 'by Night the chosen room keeps the night’s own key: ' + nightKey.c);
   await room(p, 'reading');
   ok(await cards(p) === 'text,reader,results', 'Reading: The text, In the reader, The results: ' + await cards(p));
   await p.click('#sp-card-reader label.switch'); await p.waitForTimeout(150);

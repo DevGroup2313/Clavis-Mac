@@ -2704,6 +2704,15 @@
 "ht": "Anlè, anba tit li"
 },
 {
+"en": "Aubergine",
+"fr": "Aubergine",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Berejèn"
+},
+{
 "en": "Author",
 "fr": "Auteur",
 "where": [
@@ -3460,6 +3469,15 @@
 ],
 "kind": "line",
 "ht": "Lis ak pwen"
+},
+{
+"en": "By Night, a volume's card on Home now wears the aubergine of Clavis's own Night panels, with their lilac hairline, in place of the brown. Look, Volume cards by Night, offers a second choice: the plum leather of the volumes themselves. By Day, the Settings page's chosen choices stand out: raised in the day's colour, while the others lie flat in their row.",
+"fr": "La nuit, la carte d’un volume sur l’Accueil porte maintenant l’aubergine des panneaux de nuit de Clavis, avec leur fin trait lilas, au lieu du brun. Apparence, Fiches des volumes la nuit, offre un second choix : le cuir prune des volumes eux-mêmes. Le jour, les choix retenus de la page des réglages se distinguent : en relief dans la couleur du jour, tandis que les autres restent à plat dans leur rangée.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Lannwit, kat yon liv sou Akèy la gen koulè berejèn panno lannwit Clavis yo kounye a, ak ti liy lila yo, olye mawon an. Aparans, Kat liv yo lannwit, bay yon dezyèm chwa: kui prin liv yo menm. Lajounen, chwa ki chwazi yo sou paj reglaj la parèt klè: yo leve nan koulè jounen an, alòske lòt yo rete plat nan ranje yo."
 },
 {
 "en": "By Night, the four new papers now turn to their own dark shades, as Clavis’s other papers do: White becomes a moonstone grey, Light grey a pewter grey, Dark grey a graphite, and Black stays black. By Day and by Dusk each keeps its own shade. White is now a true white and Black a true black, with no tint in the paper or in the writing.",
@@ -13951,6 +13969,15 @@
 "ht": "Tanpri li yo anvan ou kòmanse. Clavis mande sa yon sèl fwa, epi ankò sèlman lè yo chanje."
 },
 {
+"en": "Plum leather",
+"fr": "Cuir prune",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Kui prin"
+},
+{
 "en": "point",
 "fr": "point",
 "where": [
@@ -17990,6 +18017,15 @@
 "ht": "Vèsyon Clavis yo, sa ki pi nouvo yo an premye"
 },
 {
+"en": "The card that opens over a volume on the bookcase, by Night: aubergine, as Clavis’s own Night panels, or the plum leather of the volumes themselves. By Day it stays the pearl sheet.",
+"fr": "La fiche qui s’ouvre au-dessus d’un volume des rayonnages, la nuit : aubergine, comme les panneaux de nuit de Clavis, ou le cuir prune des volumes eux-mêmes. Le jour, elle reste la feuille nacrée.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Kat ki louvri anwo yon liv sou etajè a, lannwit: berejèn, tankou panno lannwit Clavis yo, oswa kui prin liv yo menm. Lajounen, li rete fèy nak la."
+},
+{
 "en": "The chair and the page are waiting",
 "fr": "Le fauteuil et la page vous attendent",
 "where": [
@@ -21322,6 +21358,15 @@
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "Volume cards by Night",
+"fr": "Fiches des volumes la nuit",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Kat liv yo lannwit"
 },
 {
 "en": "vote",

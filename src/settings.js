@@ -63,7 +63,7 @@ function ico(k,size){return '<svg viewBox="0 0 24 24" width="'+(size||16)+'" hei
 function plan(){return {
   look:{cards:[
     {id:"daynight",ic:"look",name:T("Day and night","Jour et nuit","Jou ak lannwit"),has:["🌗","🎨","⬜","🧱"]},
-    {id:"home",ic:"home",name:T("Home","Accueil","Akèy"),has:["🧭","📚"]},
+    {id:"home",ic:"home",name:T("Home","Accueil","Akèy"),has:["🧭","📚","🔖"]},
     {id:"lang",ic:"globe",name:T("Language","Langue","Lang"),has:["🌍"]}]},
   reading:{cards:[
     {id:"text",ic:"letters",name:T("The text","Le texte","Tèks la"),has:["🔠","↕","🔤"]},

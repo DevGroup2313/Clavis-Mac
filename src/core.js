@@ -212,7 +212,7 @@ LV.hl=function(text,words,max){text=String(text||"");if(max)text=LV.trunc(text,m
 var SKEY="clavis_settings";
 LV.DEFAULTS={libLink:"",libLinkUrl:"",libLinkName:"",lang:(function(l){l=(l||"en").slice(0,2);return l==="fr"||l==="ht"?l:"en";})(navigator.language),dress:"auto",depth:"raised",text:"m",gap:"normal",font:"family",motion:"full",
   links:"underline",snippets:"full",thumbs:true,calmResults:false,perPage:10,ruler:false,
-  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",tabOffer:true,tabDock:"open",pageDark:"auto",ntHide:[],favBar:true,ntShow:{},seal:"instrument",gold:"polished",homeLook:"astro",homeClear:false,tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",
+  pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",tabOffer:true,tabDock:"open",pageDark:"auto",cardNight:"aubergine",ntHide:[],favBar:true,ntShow:{},seal:"instrument",gold:"polished",homeLook:"astro",homeClear:false,tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",
   /* build 208: Travel's fare sites, airlines and trains open in private tabs (src/travel.js) */
   tvPrivate:true,dressHold:0,dressHoldDark:null,ground:"tint",bar:"simple",bellDesk:false,defBrowserAsk:0,
   wikiLang:"auto",safe:true,seSite:"stackoverflow",marginaliaKey:"",openalexKey:"",mailto:"",
@@ -365,6 +365,7 @@ LV.dress=function(){var r=document.documentElement,S=LV.S;if(S.dress==="dusk")S.
   r.setAttribute("data-thumbs",S.thumbs&&!cr?"1":"0");r.setAttribute("data-calm-results",cr?"1":"0");r.setAttribute("data-ruler",S.ruler?"1":"0");r.setAttribute("data-paper",S.paper==="pearl"?"pearl":"ivory");  /* build 118: Parchment, the tan paper, is retired; a stored Parchment opens as Ivory */
   r.setAttribute("data-tint-day",S.tintDay||"wisteria");r.setAttribute("data-ground",LV.groundOf(S));   /* build 173: Wisteria's ground is white, with Wisteria's trim; "Wisteria, white cards" is Wisteria now; Lapis and Lavender keep their three */   /* build 161: "White, Wisteria cards" gone, at her word: its choice becomes the plain white ground */   /* build 160: the ground and the cards, four ways (build 159: the white ground) */r.setAttribute("data-tint-night",S.tintNight||"aubergine");
   r.setAttribute("data-bar",S.bar==="full"?"full":"simple");
+  r.setAttribute("data-card-night",S.cardNight==="plum"?"plum":"aubergine");   /* build 217: the volume card by Night, Aubergine or Plum leather (Display) */
   r.lang=LV.code();
   var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",d==="night"?({onyx:"#0e0e11",midnight:"#0c111b"}[S.tintNight]||"#110d14"):d==="dusk"?"#e4dfd3":(S.tintDay||"wisteria")==="wisteria"?"#fdf9fa":S.paper==="pearl"?"#f9f9fa":"#fcfcfa");
   /* the tab's icon follows the dress, as the family's do */
