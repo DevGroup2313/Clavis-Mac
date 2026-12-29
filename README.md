@@ -14,7 +14,7 @@ Each device's newest build is on its repository's Releases page, named "Clavis <
 | Your device | Download | How to install |
 | --- | --- | --- |
 | **Mac** | [Clavis-Mac.zip](https://github.com/DevGroup2313/Clavis-Mac/releases/download/clavis-mac/Clavis-Mac.zip) | Unzip it and drag the app to Applications. The first time, right-click it and choose Open (on macOS 15 and later: System Settings, Privacy and Security, Open Anyway). |
-| **Windows** | Clavis-&lt;build&gt;-Windows-Setup.exe on [the release page](https://github.com/DevGroup2313/Clavis-Window/releases/tag/clavis-windows), or [Clavis-Windows.zip](https://github.com/DevGroup2313/Clavis-Window/releases/download/clavis-windows/Clavis-Windows.zip) (one program, no install) | Double-click it. If SmartScreen warns, choose More info, then Run anyway. It needs no administrator password. |
+| **Windows** | [Clavis-Windows-Setup.exe](https://github.com/DevGroup2313/Clavis-Window/releases/download/clavis-windows/Clavis-Windows-Setup.exe) (the installer), or [Clavis-Windows.zip](https://github.com/DevGroup2313/Clavis-Window/releases/download/clavis-windows/Clavis-Windows.zip) (one program, no install) | Double-click it. If SmartScreen warns, choose More info, then Run anyway. It needs no administrator password. |
 | **iPhone and iPad** | [Clavis.ipa](https://github.com/DevGroup2313/Clavis-IOS-Android/releases/download/clavis-ios/Clavis.ipa) | On a computer (Windows or Mac), open Sideloadly, connect the iPhone or iPad with its cable, drag the file into Sideloadly, type your Apple ID and press Start. With a free Apple ID it must be installed again this way every 7 days; your work stays. |
 | **Fire tablet and Android** | [clavis.apk](https://github.com/DevGroup2313/Clavis-IOS-Android/releases/download/clavis-apk/clavis.apk) | Open it on the tablet and tap Install (allow apps from unknown sources once). A new build installs over the old one and keeps your work. |
 
@@ -61,7 +61,7 @@ and no scroll bar is ever drawn anywhere in it.
 | Device | Repository | What to download from its Releases page |
 | --- | --- | --- |
 | Mac (Intel and Apple silicon) | DevGroup2313/Clavis-Mac (this one) | `Clavis-Mac.zip`: unzip, drag Clavis to Applications. Uninstall: drag it to the Bin. |
-| Windows | DevGroup2313/Clavis-Window | `Clavis-104-Windows-Setup.exe` (the number is the build): installs for you alone, no administrator password; uninstall in Settings, Apps. `Clavis-Windows.zip` runs without installing. |
+| Windows | DevGroup2313/Clavis-Window | `Clavis-Windows-Setup.exe` (always the newest installer): installs for you alone, no administrator password; uninstall in Settings, Apps. `Clavis-Windows.zip` runs without installing. |
 | Fire tablet, Android | DevGroup2313/Clavis-IOS-Android | `clavis.apk`: open it on the tablet and allow the install. Uninstall: hold its icon, Uninstall. |
 | iPhone, iPad | DevGroup2313/Clavis-IOS-Android | `Clavis.ipa`: install with Sideloadly, as the family's apps are. Uninstall: hold its icon, Remove App. |
 | Any browser | DevGroup2313/Offline-project-forest, `clavis/` | the website's copy; installs from the browser and opens with no connection. |
