@@ -347,10 +347,53 @@ def screen_words(app):
             raise SystemExit("places: the Quiet Screen's words in %s lack %s" % (lang, ", ".join(lost)))
     return out
 
+# 5.1 (29 December 2026): the spots of the lake all round, each its eye on the water (metres: x to the right of the first view, y ahead)
+SPOTS = {"lake": [
+    dict(id="a", land="lake", eye=[0, 0], en="The middle of the lake", fr="Le milieu du lac", ht="Mitan lak la", es="El centro del lago",
+         pt="O meio do lago", it="Il centro del lago", nl="Het midden van het meer", de="Die Mitte des Sees"),
+    dict(id="b", land="lake_b", eye=[20, 170], en="By the island", fr="Près de l’île", ht="Bò zile a", es="Junto a la isla",
+         pt="Junto à ilha", it="Vicino all’isola", nl="Bij het eiland", de="Bei der Insel"),
+    dict(id="c", land="lake_c", eye=[-69, 98], en="By the wooded point", fr="Près de la pointe boisée", ht="Bò pwent ki gen bwa a",
+         es="Junto a la punta boscosa", pt="Junto à ponta arborizada", it="Vicino alla punta boscosa", nl="Bij de beboste landtong",
+         de="Bei der bewaldeten Landzunge")]}
+
+
+def _land_there(land_dir, lid):
+    return all(os.path.exists(os.path.join(land_dir, lid + x)) for x in ("_land.jpg", "_lights.jpg", "_mask.png", "_glow.jpg", ".json"))
+
+
+def spots_ready(land_dir):
+    """the spots of each land whose pictures are all there (a land with fewer than two has none)"""
+    out = {}
+    for lid, L in SPOTS.items():
+        have = [x for x in L if land_dir and _land_there(land_dir, x["land"])]
+        if len(have) > 1:
+            out[lid] = have
+    return out
+
+
+def _webp(path):
+    """Ingenium 9.05: a picture of a place as WebP: lossy at quality 85, a mask or the sway (PNG) lossless, a WebP as it is. WebP holds
+    no picture wider or taller than 16383 pixels: a place's pictures are kept within that in lands/."""
+    if path.endswith(".webp"):
+        return open(path, "rb").read()
+    import io
+    from PIL import Image
+    im = Image.open(path)
+    if max(im.size) > 16383:
+        raise SystemExit("places: %s is %d x %d, larger than WebP holds (16383)" % (path, im.size[0], im.size[1]))
+    out = io.BytesIO()
+    if path.endswith(".png"):
+        im.save(out, "WEBP", lossless=True, method=5)
+    else:
+        im.convert("RGB").save(out, "WEBP", quality=85, method=5)
+    return out.getvalue()
+
+
 def land(pre):
     """one city's land for the screen: its four pictures as data: addresses, and its measures"""
     def data(suffix, kind):
-        return "data:%s;base64,%s" % (kind, base64.b64encode(open(pre + suffix, "rb").read()).decode("ascii"))
+        return "data:image/webp;base64,%s" % base64.b64encode(_webp(pre + suffix)).decode("ascii")
     meta = json.load(open(pre + ".json", encoding="utf-8"))
     for k in ("az", "el", "glow", "skyline", "size"):
         if k not in meta:
@@ -391,6 +434,16 @@ def blocks(prefix, land_dir):
         if "</" in js:
             raise SystemExit("places: the block of %s would close itself" % pid)
         out.append('<script type="application/json" id="%s-place-%s">%s</script>' % (prefix, pid, js))
+    # 5.1: the other spots of a land all round, each its own block
+    for lid, L in spots_ready(land_dir).items():
+        for x in L:
+            if x["land"] in done:
+                continue
+            done.add(x["land"])
+            js = json.dumps(land(os.path.join(land_dir, x["land"])), separators=(",", ":"))
+            if "</" in js:
+                raise SystemExit("places: the block of %s would close itself" % x["land"])
+            out.append('<script type="application/json" id="%s-place-%s">%s</script>' % (prefix, x["land"], js))
     return "\n".join(out)
 
 
@@ -459,21 +512,31 @@ def js(prefix, fr_test="fr()", land_dir=None, lang=None, vprefix=None):
                 ks.append("br" + c)
         return "{" + ",".join("%s:%s" % (k, json.dumps(v[k], ensure_ascii=False)) for k in ks) + "}"
     rows = ",\n    ".join(row(p) for p in (ready(land_dir) if land_dir else PLACES))
+    SP = spots_ready(land_dir) if land_dir else {}
+    spots = "{" + ",".join("%s:[%s]" % (json.dumps(lid), ",".join("{" + ",".join("%s:%s" % (k, json.dumps(x[k], ensure_ascii=False))
+                                                                                      for k in ("id", "land", "eye", "en", "fr", "ht", "es", "pt", "it", "nl", "de")) + "}"
+                                                                         for x in L)) for lid, L in SP.items()) + "}"
     if lang:
         pick = ("  function places() { var c = String(" + lang + " || 'en'); if (" + json.dumps(["en", "fr", "ht"] + list(_WM.MORE)) + ".indexOf(c) < 0) c = 'en'; "
                 "return PLACES.map(function (p) { return { id: p.id, world: p.world, name: p[c] || p.en, "
                 "line: p['l' + c] || p.len, dayLine: p['dl' + c] || p.dlen, land: function () { return placeLand(p.of || p.id); }, "
+                "spots: (SPOTS[p.of || p.id] || null) && SPOTS[p.of || p.id].map(function (x) { return { id: x.id, eye: x.eye, name: x[c] || x.en, "
+                "land: function () { return placeLand(x.land); } }; }), "
                 "scene: p.scene, glyph: p.glyph, breathe: p['br' + c] || p.bren, dayBreathe: p.dbr === false ? '' : null, "
                 "visit: placeVisit(p.id, c) }; }); }\n")
     else:
         pick = ("  function places() { var f = " + fr_test + "; return PLACES.map(function (p) { return { id: p.id, world: p.world, name: f ? p.fr : p.en, "
                 "line: f ? p.lfr : p.len, dayLine: f ? p.dlfr : p.dlen, land: function () { return placeLand(p.of || p.id); }, "
+                "spots: (SPOTS[p.of || p.id] || null) && SPOTS[p.of || p.id].map(function (x) { return { id: x.id, eye: x.eye, name: f ? x.fr : x.en, "
+                "land: function () { return placeLand(x.land); } }; }), "
                 "scene: p.scene, glyph: p.glyph, breathe: f ? p.brfr : p.bren, dayBreathe: p.dbr === false ? '' : null, "
                 "visit: placeVisit(p.id, f ? 'fr' : 'en') }; }); }\n")
     return ("  /* the cities for the far shore (Quiet Screen 3.1; by day in the sun, 3.2; in Haitian Creole too, 3.3), each read from its own block\n"
             "     only when it is chosen */\n"
             "  var PLACES = [\n    " + rows + "];\n"
             "  var PLACE_LANDS = {}, PLACE_WAIT = {};\n"
+            "  /* 5.1: the spots of a land all round (the boat goes from one to another) */\n"
+            "  var SPOTS = " + spots + ";\n"
             "  function placeLand(id) { if (!PLACE_LANDS.hasOwnProperty(id)) { PLACE_LANDS[id] = null; try { var n = document.getElementById('" + prefix +
             "-place-' + id); "
             # 5.0: a land kept beside the page (Phaistos keeps its largest so: carried.py) is fetched the first time it is wanted, by the

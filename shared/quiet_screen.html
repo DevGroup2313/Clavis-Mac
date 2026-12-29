@@ -134,6 +134,30 @@
   background:var(--qsc-bg,#0b0916);color:var(--qsc-ink,#ede7f7);
   font-family:var(--qsc-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);-webkit-text-size-adjust:100%}
 .qsc-screen[hidden]{display:none !important}
+/* 5.1: the other spots of a place all round: a small light on the water toward each; its name under the pointer; pressed, the boat
+   goes there. Warm by Night, as the lantern's light; by Day a pale ring with a soft shadow, as light on water in the sun */
+.qsc-spots{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:hidden}
+.qsc-spot{position:absolute;left:0;top:0;pointer-events:auto;border:0;background:transparent;margin:0;padding:12px 14px;cursor:pointer;
+  font:inherit;color:var(--qsc-ink,#ede7f7);display:flex;flex-direction:column;align-items:center;gap:7px;opacity:.82;transition:opacity .25s ease;
+  -webkit-tap-highlight-color:transparent;will-change:transform}
+.qsc-spot[hidden]{display:none}
+.qsc-spot i{display:block;width:24px;height:9px;border-radius:50%;border:1.5px solid rgba(255,226,170,.92);
+  box-shadow:0 0 12px 3px rgba(255,196,118,.42),inset 0 0 6px rgba(255,220,160,.55);animation:qsc-spot-b 3.6s ease-in-out infinite}
+@keyframes qsc-spot-b{0%,100%{transform:scale(1);opacity:.86}50%{transform:scale(1.12);opacity:1}}
+.qsc-spot b{font-weight:500;font-size:12px;letter-spacing:.02em;padding:4px 10px;border-radius:999px;white-space:nowrap;
+  background:rgba(14,11,30,.34);border:1px solid rgba(255,240,222,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  opacity:0;transform:translateY(4px);transition:opacity .2s ease,transform .2s ease}
+.qsc-spot:hover,.qsc-spot:focus-visible{opacity:1}
+.qsc-spot:hover b,.qsc-spot:focus-visible b{opacity:1;transform:none}
+/* as the screen opens, or the boat comes to a spot, the lights say their names for a few seconds */
+.qsc-spots[data-intro="1"] .qsc-spot b{opacity:.78;transform:none}
+.qsc-spot:focus-visible{outline:none}.qsc-spot:focus-visible i{outline:2px solid var(--qsc-focus,#e4d2ee);outline-offset:4px}
+.qsc-screen[data-qsc-night="0"] .qsc-spot{color:#1b2433}
+.qsc-screen[data-qsc-night="0"] .qsc-spot i{border-color:rgba(255,255,255,.96);box-shadow:0 0 9px 2px rgba(255,255,255,.55),0 1px 4px rgba(20,40,60,.35)}
+.qsc-screen[data-qsc-night="0"] .qsc-spot b{background:rgba(255,255,255,.40);border-color:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3)}
+.qsc-screen[data-qsc-still="1"] .qsc-spot i{animation:none}
+@media (prefers-reduced-motion:reduce){.qsc-spot i{animation:none}}
+.qsc-screen.qsc-swap .qsc-spots{opacity:0;transition:opacity .3s ease}
 /* it comes in softly (transitions, which an app's rest never holds) */
 .qsc-screen{transition:opacity .6s ease}
 .qsc-screen .qsc-words,.qsc-screen .qsc-keys{transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
@@ -1407,7 +1431,7 @@ SCF,
 "  vec4 s=shore(az);",
 /* the rendered land's band, when the app has one (uLd: its bearings, and the heights of its picture): there the drawn
    shore gives way to it */
-"  float lu=(az-uLd.x)/(uLd.y-uLd.x),wB=smoothstep(0.0,0.025,lu)*smoothstep(1.0,0.975,lu);",
+"  float lsp=uLd.y-uLd.x,lu=(az-uLd.x)/lsp,wB;if(lsp>6.2){lu=fract(lu);wB=1.0;}else wB=smoothstep(0.0,0.025,lu)*smoothstep(1.0,0.975,lu);",
 "  c=mix(c,cHz,exp(-up*13.0)*mix(0.40,0.34,N));",
 "  c=scr(c,cCt*s.w*exp(-up*24.0)*0.14*(1.0-wB)*(1.0-uC.y));",
 "  if(uSc.x>0.5&&uSc.x<2.5&&uSc.z>0.0)c=fullmoon(c,w,refl);else if(uSc.x>2.5&&uSc.x<3.5)c=dusks(c,az,up)*(1.0-0.10*refl);",
@@ -1647,7 +1671,7 @@ SCF,
 "void main(){vec2 sv=gl_FragCoord.xy/uO.zw;",
 "  vec2 sp=(sv*2.0-1.0)*vec2(uA.x,1.0)*uA.y;vec3 rd=normalize(uCM*vec3(sp,-1.0));",
 "  float az=atan(rd.x,-rd.z),el=asin(clamp(rd.y,-1.0,1.0));",
-"  vec2 t=vec2((az-uLd.x)/(uLd.y-uLd.x),(uLd.z-el)/(uLd.z-uLd.w));",
+"  float lsp=uLd.y-uLd.x;vec2 t=vec2((az-uLd.x)/lsp,(uLd.z-el)/(uLd.z-uLd.w));if(lsp>6.2)t.x=fract(t.x);",
 "  vec4 K=vec4(0.0);if(uCx.y>0.5&&rd.y>0.004){K=cloudz(rd,clW(sv*2.0-1.0));vec2 kq=sv-0.5;",
 "    K.rgb*=mix(0.66,1.0,max(uA.z,0.76*uLs.z))*(1.0-mix(0.20,0.28,uA.z)*pow(dot(kq,kq)*2.0,1.3));}",
 /* 8.89 (the owner's words, 25 December 2026: "the trees and buildings are still waving in Ingenium's Babylon"): the land's
@@ -1655,7 +1679,7 @@ SCF,
    plant, with a shimmer on the leaves; a flat picture cannot move a tree without dragging what stands beside it, so the walls
    and houses by the trees waved too. The land now stands still, and its sway picture is no longer fetched; the water, the
    sky, its clouds and birds, the lights and the lantern move as before. */
-"  float wB=smoothstep(0.0,0.025,t.x)*smoothstep(1.0,0.975,t.x)*step(0.0,t.y)*step(t.y,1.0)*uF.x;",
+"  float wB=(lsp>6.2?1.0:smoothstep(0.0,0.025,t.x)*smoothstep(1.0,0.975,t.x))*step(0.0,t.y)*step(t.y,1.0)*uF.x;",
 "  vec2 mk=texture2D(tM,t).rg;float A=mk.r*wB;",
 "  if(A<0.002){gl_FragColor=K;return;}",
 "  float mt=1.0;if(uSc.x>1.5&&uSc.x<2.5){mt=mistm(mk.rg,az,max(el,0.0));mk.r*=mt;A*=mt;}vec3 ld=grade(dlift(texture2D(tL,t).rgb,uLs.w))*mt;",
@@ -2145,10 +2169,17 @@ function Scene(root,stage,H){
      points), the pointer over it (HV: eased from 0 to 1) and the last press on it */
   var LV=null,LA=null,HV={v:0,to:0,at:0},flareAt=-99;
   function navOn(){return now()<NV.until;}
+  /* 5.1: the other spots of a place all round (the screen gives them: each its bearing and distance, and its key); each frame the key
+     is laid on the water toward its spot, a little below the far shore (nearer spots lower), and hidden when it is out of the view */
+  var SPT={box:null,list:[]};
+  function spotsPaint(){if(!SPT.box||!SPT.list.length||!W0)return;var B=basis(NV.yaw,pitch+NV.pt);
+    for(var i=0;i<SPT.list.length;i++){var o=SPT.list[i],e=-(0.035+0.055*(1-Math.min(1,o.d/400))),P=project(dirOf(o.az,e),B,[0,0,0]),k=o.el;
+      if(!(P[2]>0)||Math.abs(P[0])>1.04||Math.abs(P[1])>1.04){if(!k.hidden)k.hidden=true;continue;}
+      if(k.hidden)k.hidden=false;k.style.transform="translate("+((P[0]+1)*0.5*W0).toFixed(1)+"px,"+((1-P[1])*0.5*H0).toFixed(1)+"px) translate(-50%,-30%)";}}
   function navWake(ms){NV.until=Math.max(NV.until,now()+(ms||600));if(!root||root.hidden||document.hidden)return;if(!run)run=true;kick();}
   /* how far she may look: along the land and no further (past its ends the drawn shore would show), a little up into the sky and
      down over the water, and up to 3.2 times closer */
-  function navHalf(z){var tz=TANYB/z,hx=Math.atan(ASP*tz),M=LD&&LD.meta&&!LD.failed?LD.meta:null;
+  function navHalf(z){var tz=TANYB/z,hx=Math.atan(ASP*tz),M=LD&&LD.meta&&!LD.failed?LD.meta:null;if(M&&landRing())return Infinity;
     return Math.max(0,(M?(M.az[1]-M.az[0])*0.5*DEG:AZR*0.8)-hx-0.01);}
   function navClamp(){NV.tz=Math.max(1,Math.min(3.2,NV.tz||1));var h=navHalf(NV.tz);NV.ty=Math.max(-h,Math.min(h,NV.ty));NV.tp=Math.max(-0.22,Math.min(0.30,NV.tp));}
   function navNow(){NV.yaw=NV.ty;NV.pt=NV.tp;NV.z=NV.tz;TANY=TANYB/NV.z;}
@@ -2228,7 +2259,10 @@ function Scene(root,stage,H){
   function texture(g,data,w,h,wrap,mip){var t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_ALIGNMENT,1);
     g.texImage2D(g.TEXTURE_2D,0,g.RGBA,w,h,0,g.RGBA,g.UNSIGNED_BYTE,data);texParams(g,wrap,mip);return t;}
   /* a picture (or a canvas) as a texture, its values as they are (no colour conversion: the mask is not a colour) */
-  function texImg(g,src,mip){var t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_ALIGNMENT,1);
+  function fitTex(g,src){try{var mx=g.getParameter(g.MAX_TEXTURE_SIZE)||4096,w=src.width||0,h=src.height||0;if(w<=mx&&h<=mx)return src;
+    var k=Math.min(mx/w,mx/h),c=document.createElement("canvas");c.width=Math.max(1,Math.floor(w*k));c.height=Math.max(1,Math.floor(h*k));
+    var x=c.getContext("2d");x.imageSmoothingEnabled=true;try{x.imageSmoothingQuality="high";}catch(e){}x.drawImage(src,0,0,c.width,c.height);return c;}catch(e){return src;}}
+  function texImg(g,src,mip){src=fitTex(g,src);var t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_ALIGNMENT,1);
     g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
     try{g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);}catch(e){}
     g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,src);texParams(g,g.CLAMP_TO_EDGE,mip);return t;}
@@ -2251,14 +2285,17 @@ function Scene(root,stage,H){
     g.texImage2D(g.TEXTURE_2D,0,g.LUMINANCE,g.LUMINANCE,g.UNSIGNED_BYTE,src);texParams(g,g.CLAMP_TO_EDGE,!plain);return t;}
   /* a picture made small for the scene's own drawing (the water's mirror, and the land where the sharp drawing is not):
      1024 by 256, so that it can be smoothed at every size */
-  function small(img){var c=document.createElement("canvas");c.width=1024;c.height=256;var x=c.getContext("2d");
-    x.imageSmoothingEnabled=true;try{x.imageSmoothingQuality="high";}catch(e){}x.drawImage(img,0,0,1024,256);return c;}
+  /* 5.1: a place all round (its band spans 359 degrees or more): its small pictures are four times as wide */
+  function landRing(){var M=LD&&LD.meta;return !!(M&&M.az&&M.az[1]-M.az[0]>=359);}
+  function smallW(){return landRing()?4096:1024;}
+  function small(img){var w=smallW(),c=document.createElement("canvas");c.width=w;c.height=256;var x=c.getContext("2d");
+    x.imageSmoothingEnabled=true;try{x.imageSmoothingQuality="high";}catch(e){}x.drawImage(img,0,0,w,256);return c;}
 
   /* what the water mirrors, made ready once: a small picture (1024 by 256) for the near water, whose ripples are drawn one by one (hardly softened),
      and one for the far water, where a point holds a thousand ripples and each mirrors a little higher than still water would: every row gathers
      what stands over it, so that windows, lamps and walls run into soft upright streaks. One under the other; for the lights (kind 2) the picture
      as it is comes first, for the air. kind 0: a mask; 1 and 2: a picture, whose brightness is gathered as light is. el: its top and foot (degrees) */
-  function mirrorPic(img,el,kind){var w=1024,h=256,n=w*h,W=w*3,p=small(img).getContext("2d").getImageData(0,0,w,h).data,q=(el[0]-el[1])/h,f=kind===2?1:0,
+  function mirrorPic(img,el,kind){var w=smallW(),h=256,n=w*h,W=w*3,p=small(img).getContext("2d").getImageData(0,0,w,h).data,q=(el[0]-el[1])/h,f=kind===2?1:0,
       O=new Uint8Array(n*4*(2+f)),A=new Float32Array(n*3),B=new Float32Array(n*3),T=new Float32Array(W),dn=Math.exp(-q/(f?1.7:1.35)),i,o,k,j,x,y,v,u,a,b,r,t;
     function down(P,Q,r){for(k=0;k<W;k++){for(t=0,y=-r;y<=r;y++)t+=P[(y<0?0:y)*W+k];T[k]=t;}
       for(y=0;y<h;y++)for(o=y*W,a=Math.min(y+r+1,h-1)*W,b=Math.max(y-r,0)*W,k=0;k<W;k++){Q[o+k]=T[k]/(2*r+1);T[k]+=P[a+k]-P[b+k];}}
@@ -2315,7 +2352,7 @@ function Scene(root,stage,H){
   function mirOn(){if(TX.rx||!TX.l||!LD||!LD.meta||!ovOn())return false;
     try{var M=LD.meta,k=!TX.rl?"rl":!TX.rm?"rm":!TX.rg?"rg":"";if(!k)return true;
       TX[k]=texture(gl,k==="rl"?mirrorPic(dayOn()&&dayPic()?LD.img.dstill||dayPic():LD.img.still||LD.img.land,M.el,1):k==="rm"?mirrorPic(LD.img.mask,M.el,0):mirrorPic(LD.img.glow,[M.glow.el[0],M.el[1]],2),
-        1024,k==="rg"?768:512,gl.CLAMP_TO_EDGE,false);dirty=true;return k==="rg";}
+        smallW(),k==="rg"?768:512,gl.CLAMP_TO_EDGE,false);dirty=true;return k==="rg";}
     catch(e){TX.rx=true;return false;}}
   /* the sharp drawing: a second canvas, clear where there is no land, over the band of the screen the land is in */
   function ovMake(){if(OV||!ok||!cv||!LD||!LD.ready||LD.failed)return;
@@ -2340,7 +2377,7 @@ function Scene(root,stage,H){
   /* the rows of the screen the land is in, for this frame's view (4.0: the view moves, so they are found again each frame): its top
      and foot, in the page's points */
   function ovBand(B){var M=LD&&LD.meta;if(!M||!W0)return [0,0];var e0=M.el[0]*DEG,e1=M.el[1]*DEG,a0=M.az[0]*DEG,a1=M.az[1]*DEG,
-      hx=Math.atan(ASP*TANY)+0.03,lo=Math.max(a0,NV.yaw-hx),hi=Math.min(a1,NV.yaw+hx),y0=1e9,y1=-1e9;if(!(hi>lo))return [0,0];
+      hx=Math.atan(ASP*TANY)+0.03,rg=a1-a0>6.2,lo=rg?NV.yaw-hx:Math.max(a0,NV.yaw-hx),hi=rg?NV.yaw+hx:Math.min(a1,NV.yaw+hx),y0=1e9,y1=-1e9;if(!(hi>lo))return [0,0];
     for(var i=0;i<=12;i++){var a=lo+(hi-lo)*i/12;for(var j=0;j<2;j++){var p=project(dirOf(a,j?e1:e0),B,[0,0,0]);
       if(p[2]>0){var y=(1-p[1])*0.5*H0;if(y<y0)y0=y;if(y>y1)y1=y;}}}
     if(!(y1>y0))return [0,0];return [Math.max(0,Math.floor(y0)-4),Math.min(H0,Math.ceil(y1)+4)];}
@@ -3157,7 +3194,7 @@ function Scene(root,stage,H){
     lastDraw=t;
     /* after minutes with nothing touched, the light settles and the scene rests */
     if(!still&&!rest&&t-lastIn>REST_AFTER){rest=true;settleFrom=t;settleB=breathNow();setRest(true);}
-    if(ok)draw();else paintOrb();
+    if(ok)draw();else paintOrb();spotsPaint();
     if(still&&!(burstTo>0)&&!navOn()){run=false;return;}
     if(rest&&t-settleFrom>2800&&!navOn()){run=false;return;}
     later();}
@@ -3177,7 +3214,7 @@ function Scene(root,stage,H){
       bt0=now()-2000;lastPhase=2;try{H.breathChanged&&H.breathChanged();}catch(e){}}
     if(!run&&!still&&!document.hidden&&root&&!root.hidden){run=true;kick();}}
   function vis(){if(!root||root.hidden)return;if(document.hidden)halt();else{input();if(!run&&!still)run=true;kick();if(still)once();}}
-  function once(){if(ok)draw();else paintOrb();}
+  function once(){if(ok)draw();else paintOrb();spotsPaint();}
   var EV=["pointermove","pointerdown","keydown","wheel","touchstart"];
   function onResize(){if(rz)return;rz=setTimeout(function(){rz=0;measure();once();},80);}
   function start(isStill,isNight){clearTimeout(relT);relT=0;still=!!isStill;night=!!isNight;t0=now();bt0=t0;lastIn=t0;dirty=true;rest=false;setRest(false);
@@ -3219,7 +3256,12 @@ function Scene(root,stage,H){
     restNow:function(){if(still)return;rest=true;settleFrom=now()-2700;settleB=breathNow();setRest(true);try{H.breathChanged&&H.breathChanged();}catch(e){}},
     /* another city on the far shore (3.1): the night is made again with it, and its pictures are read */
     reland:function(){WD=null;sprKey="";dirty=true;if(!root||root.hidden)return;setWorld();measure();once();},
-    wake:function(){input();},release:release};}
+    wake:function(){input();},release:release,
+    /* 5.1: the spots (see spotsPaint); the glide toward one (the view turns to it and comes closer, then done()); and the whole view again */
+    spots:function(box,list){SPT.box=box;SPT.list=list||[];spotsPaint();},
+    glide:function(az,done){var d=az-NV.ty;d=Math.atan2(Math.sin(d),Math.cos(d));NV.ty+=d;NV.tz=Math.max(NV.tz,2.1);NV.tp=Math.min(NV.tp,0);
+      if(still){navNow();once();done();return;}navWake(1400);setTimeout(done,640);},
+    unzoom:function(){NV.tz=1;NV.tp=0;if(still){navNow();once();return;}navWake(900);}};}
 
 /* ---------- 4.6: THE VISIT (19 December 2026): a place seen close, over the whole screen (see the note above) ----------
    Visit(root, o) builds it inside the screen once, the first time it is opened. o: words() -> the screen's words; night() and
@@ -3534,7 +3576,29 @@ function create(H){H=H||{};
   function placeStore(v){var k="qsc-place-"+id;try{if(v==null)return localStorage.getItem(k)||"";localStorage.setItem(k,v);}catch(e){}return "";}
   function placeOf(pid){var P=places();if(!P||!pid)return null;for(var i=0;i<P.length;i++)if(P[i]&&P[i].id===pid)return P[i];return null;}
   function placeNow(){var P=places();if(!P)return null;return placeOf(placeStore())||placeOf(hv(H.place))||P[0];}
-  function placeLand(p){try{return typeof p.land==="function"?p.land():(p.land||null);}catch(e){return null;}}
+  /* 5.1: a place all round may have spots (places: spots); the land is the spot's where the boat is, kept for the place */
+  function spotsOf(p){return p&&p.spots&&p.spots.length>1?p.spots:null;}
+  function spotKey(p){return "qsc-spot-"+id+"-"+p.id;}
+  function spotNow(p){var S=spotsOf(p);if(!S)return null;var k="";try{k=localStorage.getItem(spotKey(p))||"";}catch(e){}
+    for(var i=0;i<S.length;i++)if(S[i]&&S[i].id===k)return S[i];return S[0];}
+  function spotStore(p,sid){try{localStorage.setItem(spotKey(p),sid);}catch(e){}}
+  function placeLand(p){try{var sp=spotNow(p);if(sp)return typeof sp.land==="function"?sp.land():(sp.land||null);
+    return typeof p.land==="function"?p.land():(p.land||null);}catch(e){return null;}}
+  var spotsBox=null;
+  function spotsBuild(){if(!root||!scene||!scene.spots)return;if(!spotsBox){spotsBox=el("div","qsc-spots");root.appendChild(spotsBox);}
+    while(spotsBox.firstChild)spotsBox.removeChild(spotsBox.firstChild);var p=placeNow(),S=spotsOf(p),here=spotNow(p),list=[];
+    if(S&&here)S.forEach(function(t){if(!t||t.id===here.id||!t.eye||!here.eye)return;var dx=t.eye[0]-here.eye[0],dy=t.eye[1]-here.eye[1];
+      var k=el("button","qsc-spot",{type:"button","aria-label":t.name||t.id});k.appendChild(el("i",null,{"aria-hidden":"true"}));k.appendChild(el("b",null,{},t.name||t.id));
+      k.addEventListener("pointerdown",function(e){e.stopPropagation();});
+      k.addEventListener("click",function(e){e.stopPropagation();spotGo(p,t,Math.atan2(dx,dy));});
+      k.hidden=true;spotsBox.appendChild(k);list.push({az:Math.atan2(dx,dy),d:Math.sqrt(dx*dx+dy*dy),el:k});});
+    scene.spots(spotsBox,list);
+    if(list.length){spotsBox.setAttribute("data-intro","1");clearTimeout(spotsBox.__t);spotsBox.__t=setTimeout(function(){spotsBox.removeAttribute("data-intro");},5200);}}
+  function spotGo(p,t,az){if(!open||!scene)return;scene.glide(az,function(){spotStore(p,t.id);if(!open)return;
+      if(still()){dress();scene.reland();scene.unzoom();spotsBuild();words2();return;}
+      root.classList.add("qsc-swap");clearTimeout(swapT);
+      swapT=setTimeout(function(){swapT=0;if(!open){root.classList.remove("qsc-swap");return;}dress();scene.reland();scene.unzoom();spotsBuild();words2();
+        swapT=setTimeout(function(){swapT=0;root.classList.remove("qsc-swap");},50);},380);});}
   function placeDay(p){var L=p?placeLand(p):null;return !!(L&&(L.day||L.land));}
   function paintPlace(){paintVisit();if(!placeBox)return;var P=places(),p=placeNow();
     if(!P||P.length<2||!p){placeBox.setAttribute("hidden","");listShow(false);return;}
@@ -3567,10 +3631,10 @@ function create(H){H=H||{};
     try{H.onPlace&&H.onPlace(p.id);}catch(e){}
     if(!open||!scene||!root){if(root)dress();return;}
     clearTimeout(swapT);
-    if(still()){dress();scene.reland();words2();return;}
+    if(still()){dress();scene.reland();spotsBuild();words2();return;}
     /* the scene dips to dark, the new city is made, and the scene comes back */
     root.classList.add("qsc-swap");
-    swapT=setTimeout(function(){swapT=0;if(!open){root.classList.remove("qsc-swap");return;}dress();scene.reland();words2();
+    swapT=setTimeout(function(){swapT=0;if(!open){root.classList.remove("qsc-swap");return;}dress();scene.reland();spotsBuild();words2();
       swapT=setTimeout(function(){swapT=0;root.classList.remove("qsc-swap");},50);},380);}
 
   /* 4.6: the visit (Visit, above): its key beside the place's, shown when the place shown can be visited; while it is open, the
@@ -3962,6 +4026,7 @@ function create(H){H=H||{};
     try{document.documentElement.setAttribute("data-qsc-open","1");}catch(e){}
     watch(true);home();holdOn();
     try{scene.start(still(),night());}catch(e){try{window.__qscErr=String(e&&e.message||e);}catch(x){}}
+    try{spotsBuild();}catch(e){}
     words2();
     soundOn=soundStore();if(soundKey)soundKey.setAttribute("aria-pressed",soundOn?"true":"false");if(soundOn)startSound();
     try{H.onOpen&&H.onOpen();}catch(e){}}
