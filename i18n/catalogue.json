@@ -8088,15 +8088,6 @@
 "kind": "panel"
 },
 {
-"en": "Gently does it today",
-"fr": "Tout en douceur aujourd’hui",
-"where": [
-"sky.js"
-],
-"kind": "line",
-"ht": "Dousman dousman jodi a"
-},
-{
 "en": "Georgia (a serif)",
 "fr": "Georgia (à empattement)",
 "where": [
@@ -8828,6 +8819,15 @@
 "kind": "panel"
 },
 {
+"en": "in bright sunshine",
+"fr": "sous un beau soleil",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "anba yon bèl solèy"
+},
+{
 "en": "In Clavis",
 "fr": "Dans Clavis",
 "where": [
@@ -8890,15 +8890,6 @@
 "ht": "An kout se yon rezime sèlman. Kondisyon itilizasyon yo ak Avi sou vi prive a an antye nan de onglè anlè yo: tanpri li yo anvan ou dakò."
 },
 {
-"en": "in sun and wind",
-"fr": "dans le soleil et le vent",
-"where": [
-"sky.js"
-],
-"kind": "line",
-"ht": "nan solèy ak van"
-},
-{
 "en": "In the bar",
 "fr": "Dans la barre",
 "where": [
@@ -8935,15 +8926,6 @@
 "ht": "Nan aplikasyon biwo a: pa nesesè"
 },
 {
-"en": "in the heat",
-"fr": "dans la chaleur",
-"where": [
-"sky.js"
-],
-"kind": "line",
-"ht": "nan chalè a"
-},
-{
 "en": "in the look",
 "fr": "dans l’apparence",
 "where": [
@@ -8978,6 +8960,15 @@
 ],
 "kind": "line",
 "ht": "nan Meni an, anba Paj ou yo"
+},
+{
+"en": "in the quiet of the night",
+"fr": "dans le calme de la nuit",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "nan kalm lannwit lan"
 },
 {
 "en": "In the reader only. It moves with the pointer.",
@@ -12491,6 +12482,24 @@
 "ht": "Sou "
 },
 {
+"en": "on a grey day",
+"fr": "par un jour gris",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "nan yon jou gri"
+},
+{
+"en": "on a hot day",
+"fr": "par une journée chaude",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "nan yon jou cho"
+},
+{
 "en": "On an iPhone or iPad, Apple lets an app become the browser only once Apple itself has allowed it, which a copy you sign yourself cannot be: links keep opening in Safari, and the pages you find in Clavis open in Clavis’s own browser.",
 "fr": "Sur un iPhone ou un iPad, Apple ne laisse une application devenir le navigateur qu’une fois qu’Apple elle-même l’a permis, ce qu’une copie que vous signez vous-même ne peut pas être : les liens s’ouvrent toujours dans Safari, et les pages trouvées dans Clavis s’ouvrent dans le navigateur de Clavis.",
 "where": [
@@ -12767,15 +12776,6 @@
 ],
 "kind": "line",
 "ht": "Yon etap alafwa, pou jounen rechèch ki long"
-},
-{
-"en": "One thing matters today",
-"fr": "Une seule chose compte aujourd’hui",
-"where": [
-"sky.js"
-],
-"kind": "line",
-"ht": "Yon sèl bagay konte jodi a"
 },
 {
 "en": "One thought is waiting in the Inbox.",
@@ -18026,15 +18026,6 @@
 "ht": "Kat ki louvri anwo yon liv sou etajè a, lannwit: berejèn, tankou panno lannwit Clavis yo, oswa kui prin liv yo menm. Lajounen, li rete fèy nak la."
 },
 {
-"en": "The chair and the page are waiting",
-"fr": "Le fauteuil et la page vous attendent",
-"where": [
-"sky.js"
-],
-"kind": "line",
-"ht": "Fotèy la ak paj la ap tann ou"
-},
-{
 "en": "The cheapest places to fly to from here",
 "fr": "Les destinations les moins chères au départ d’ici",
 "where": [
@@ -18195,15 +18186,6 @@
 "shared panels"
 ],
 "kind": "panel"
-},
-{
-"en": "The day is yours to shape",
-"fr": "La journée est à vous",
-"where": [
-"sky.js"
-],
-"kind": "line",
-"ht": "Jounen an se pou ou"
 },
 {
 "en": "The day you book matters little: the cheapest day to book has on average been only about 1.3 to 1.4% cheaper than the dearest (Sunday).",
@@ -19281,6 +19263,15 @@
 "bare": true
 },
 {
+"en": "The search can wait today",
+"fr": "La recherche peut attendre aujourd’hui",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Rechèch la ka tann jodi a"
+},
+{
 "en": "The search engine",
 "fr": "Le moteur de recherche",
 "where": [
@@ -19288,15 +19279,6 @@
 ],
 "kind": "line",
 "ht": "Motè rechèch la"
-},
-{
-"en": "The search leads today",
-"fr": "La recherche mène aujourd’hui",
-"where": [
-"sky.js"
-],
-"kind": "line",
-"ht": "Rechèch la mennen jodi a"
 },
 {
 "en": "The season",
@@ -19405,6 +19387,15 @@
 ],
 "kind": "line",
 "ht": "Syèl la ak jounen an"
+},
+{
+"en": "The sky and the day now speak in Clavis's own words. The line that greets you, the sky said after it, the shapes of the day and the season's lines are Clavis's own, about searching and finding, in place of Carpe Diem's. Each sky key wears its own colours, by Day and by Night, with Clavis's fine gold hairline; under the pointer it rises and leans toward it, and the chosen key takes a ring in its own colour.",
+"fr": "Le ciel et la journée parlent maintenant avec les mots de Clavis. La ligne qui vous accueille, le ciel dit après elle, les formes de la journée et les lignes de la saison sont ceux de Clavis, qui parlent de chercher et de trouver, au lieu de ceux de Carpe Diem. Chaque touche du ciel porte ses propres couleurs, le jour et la nuit, avec le fin trait doré de Clavis ; sous le pointeur, elle se soulève et se penche vers lui, et la touche choisie prend un anneau de sa propre couleur.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Syèl la ak jounen an pale ak pwòp mo Clavis kounye a. Liy ki akeyi w la, syèl yo di apre l la, fòm jounen an ak liy sezon yo se pa Clavis, yo pale de chèche ak jwenn, olye pa Carpe Diem yo. Chak bouton syèl gen pwòp koulè pa l, lajounen kou lannwit, ak ti liy dore Clavis la; anba kousè a, li leve epi li panche sou bò kote l, epi bouton ou chwazi a pran yon wonn nan pwòp koulè pa l."
 },
 {
 "en": "The sky sets Day or Night and the motion",
@@ -20470,6 +20461,15 @@
 "ht": "Rapò tan (jou ak semèn)"
 },
 {
+"en": "Time to read what you have found",
+"fr": "Le moment de lire ce que vous avez trouvé",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Lè a rive pou li sa ou jwenn"
+},
+{
 "en": "Time you can see",
 "fr": "Le temps visible",
 "where": [
@@ -20575,12 +20575,30 @@
 "kind": "panel"
 },
 {
+"en": "Today one search comes before the rest",
+"fr": "Aujourd’hui, une recherche passe avant les autres",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Jodi a, yon rechèch pase anvan lòt yo"
+},
+{
 "en": "today, ",
 "fr": "aujourd’hui, ",
 "where": [
 "shared panels"
 ],
 "kind": "panel"
+},
+{
+"en": "Today, every question finds its key",
+"fr": "Aujourd’hui, chaque question trouve sa clé",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Jodi a, chak kesyon jwenn kle li"
 },
 {
 "en": "Tomorrow morning",
@@ -21043,33 +21061,6 @@
 ],
 "kind": "line",
 "ht": "nòmal "
-},
-{
-"en": "under a bright sky",
-"fr": "sous un ciel radieux",
-"where": [
-"sky.js"
-],
-"kind": "line",
-"ht": "anba yon syèl klere"
-},
-{
-"en": "under a heavy grey",
-"fr": "sous un gris lourd",
-"where": [
-"sky.js"
-],
-"kind": "line",
-"ht": "anba yon syèl gri e lou"
-},
-{
-"en": "under a night sky",
-"fr": "sous un ciel de nuit",
-"where": [
-"sky.js"
-],
-"kind": "line",
-"ht": "anba yon syèl lannwit"
 },
 {
 "en": "Under the search, the bookcase holds your recent searches, your desk and what you keep. Cleared, Home shows only the search and the astrolabe (or the plate); the key under the search does the same.",
@@ -22122,22 +22113,31 @@
 "ht": "Avèk yon koneksyon, bibliyotèk, istwa, nòt, sous ak reglaj ou yo sele sou aparèy sa a ak AES-256-GCM, louvri sèlman ak modpas ou oswa fraz rekiperasyon dis mo ou, jan Ingenium sele biwo li."
 },
 {
-"en": "with rain at the glass",
-"fr": "avec la pluie à la vitre",
+"en": "with a storm outside",
+"fr": "avec l’orage dehors",
 "where": [
 "sky.js"
 ],
 "kind": "line",
-"ht": "ak lapli sou vitraj la"
+"ht": "ak loraj la deyò a"
 },
 {
-"en": "with the storm overhead",
-"fr": "sous l’orage",
+"en": "with rain outside",
+"fr": "avec la pluie dehors",
 "where": [
 "sky.js"
 ],
 "kind": "line",
-"ht": "ak loraj la anlè tèt ou"
+"ht": "ak lapli deyò a"
+},
+{
+"en": "with the wind outside",
+"fr": "avec le vent dehors",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "ak van an deyò a"
 },
 {
 "en": "Without a sign-in there is nothing to seal, so Clavis cannot sign you out. Protect this copy with a sign-in first; Sign out then seals everything until you sign in again.",
@@ -22696,6 +22696,15 @@
 ],
 "kind": "line",
 "bare": true
+},
+{
+"en": "Your desk is ready",
+"fr": "Votre bureau est prêt",
+"where": [
+"sky.js"
+],
+"kind": "line",
+"ht": "Biwo ou pare"
 },
 {
 "en": "Your display settings stay as you set them, even with two windows of Clavis open; the day or night you choose with the side key holds until your device itself next turns.",

@@ -422,13 +422,16 @@ jobs:
         run: |
           $tag = "@@FILE@@-windows"
           $pass = ((Select-String -Path "$env:PROJ\BUILD_INFO.txt" -Pattern '^Pass:').Line -replace '[^0-9]', '')
-          $notes = "@@NAME@@ for Windows, build $pass. Built $((Get-Date).ToUniversalTime().ToString('dd MMMM yyyy, HH:mm')) UTC from branch $env:GITHUB_REF_NAME.`nInstall: run $env:SETUP_NAME (no administrator password). Uninstall: Settings, Apps, @@NAME@@, Uninstall; your library stays in %LOCALAPPDATA%\@@DATA@@.`nOr unzip @@NAME_DASH@@-Windows.zip for the single program that opens from anywhere."
+          $notes = "Start here: [@@NAME_DASH@@-Windows-Setup.exe](https://github.com/$env:GITHUB_REPOSITORY/releases/download/$tag/@@NAME_DASH@@-Windows-Setup.exe), the newest installer (the same file as $env:SETUP_NAME).`n`n@@NAME@@ for Windows, build $pass. Built $((Get-Date).ToUniversalTime().ToString('dd MMMM yyyy, HH:mm')) UTC from branch $env:GITHUB_REF_NAME.`nInstall: run $env:SETUP_NAME (no administrator password). Uninstall: Settings, Apps, @@NAME@@, Uninstall; your library stays in %LOCALAPPDATA%\@@DATA@@.`nOr unzip @@NAME_DASH@@-Windows.zip for the single program that opens from anywhere."
+          # 29 December 2026 (her rule: "The repository's front page opens with a download link for each device"): the newest installer
+          # also goes up under one fixed name, so the front pages and the notes link straight to it; the numbered one stays beside it.
+          Copy-Item -LiteralPath "out\$env:SETUP_NAME" -Destination "out\@@NAME_DASH@@-Windows-Setup.exe" -Force
           gh release view $tag 2>$null | Out-Null
           if ($LASTEXITCODE -eq 0) {
-            gh release upload $tag "out\$env:SETUP_NAME" "@@NAME_DASH@@-Windows.zip" --clobber
+            gh release upload $tag "out\$env:SETUP_NAME" "out\@@NAME_DASH@@-Windows-Setup.exe" "@@NAME_DASH@@-Windows.zip" --clobber
             gh release edit $tag --notes $notes
           } else {
-            gh release create $tag "out\$env:SETUP_NAME" "@@NAME_DASH@@-Windows.zip" --target $env:GITHUB_SHA --title "@@NAME@@ for Windows" --notes $notes
+            gh release create $tag "out\$env:SETUP_NAME" "out\@@NAME_DASH@@-Windows-Setup.exe" "@@NAME_DASH@@-Windows.zip" --target $env:GITHUB_SHA --title "@@NAME@@ for Windows" --notes $notes
           }
           # 28 December 2026: the release's name carries the build and the day, and the first build of each day publishes it again (a draft
           # for a moment), marked the latest, so GitHub shows the newest build and its day on the Releases page and the front page, not the
@@ -448,6 +451,6 @@ jobs:
           # 29 December 2026 (her rule, "Every app downloads the same way"): the summary of this build gives the direct download
           # link and the link to the Releases page.
           $r = $env:GITHUB_REPOSITORY
-          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Value "### Published $env:SETUP_NAME and @@NAME_DASH@@-Windows.zip (build $pass)"
+          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Value "### Published $env:SETUP_NAME (also as @@NAME_DASH@@-Windows-Setup.exe) and @@NAME_DASH@@-Windows.zip (build $pass)"
           Add-Content -Path $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Value ""
-          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Value "**Download:** [$env:SETUP_NAME](https://github.com/$r/releases/download/$tag/$env:SETUP_NAME) &middot; [@@NAME_DASH@@-Windows.zip](https://github.com/$r/releases/download/$tag/@@NAME_DASH@@-Windows.zip) &middot; [the Releases page](https://github.com/$r/releases) &middot; or **@@FILE@@-windows** under Artifacts on this page"
+          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Value "**Download:** [@@NAME_DASH@@-Windows-Setup.exe](https://github.com/$r/releases/download/$tag/@@NAME_DASH@@-Windows-Setup.exe) (the newest installer) &middot; [$env:SETUP_NAME](https://github.com/$r/releases/download/$tag/$env:SETUP_NAME) &middot; [@@NAME_DASH@@-Windows.zip](https://github.com/$r/releases/download/$tag/@@NAME_DASH@@-Windows.zip) &middot; [the Releases page](https://github.com/$r/releases) &middot; or **@@FILE@@-windows** under Artifacts on this page"

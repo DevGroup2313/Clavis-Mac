@@ -12,9 +12,19 @@
        back when the sky is let go; your own skies, each with its mood (Calm, Bright, Dark, Cosy); a sky removed with its × or a right
        click, and the removed ones restored; the season (Auto, or one chosen), the country (which sets the hemisphere) and the hemisphere;
        the time zone; the shape of today (Carpe Diem's day moods, made Clavis's: Research, Reading, Recovery, Deadline) with your own line
-       for each; and the season's line for the sky, as Carpe Diem's morning door says it.
+       for each; and the season's line for the sky (Carpe Diem's CD_VIBES until build 220, Clavis's own words since).
    - Two rules of Clavis's own, for calm: a sky never stirs a Clavis that Display holds Still, and a look chosen by hand while a sky is
      worn is kept when the sky is let go. The sky's hold on the look can be switched off, and its lines stay. */
+/* Build 220. Her words (29 December 2026), said of the sky panels she approved for Ingenium and Phaistos, and kept here as
+   Clavis's own: "The sky buttons should also be coloured, they look too plain as just white", "I hate flat and motionless surfaces with
+   light purple shading when I hover", and "Please also make sure that the welcome line at the top actually matches the app and is not
+   just using Carpe Diem's greetings."
+   - Each sky key wears its own colours, by Day light and clear, by Night its own deep twin, with Clavis's brass hairline round it and
+     its champagne-rimmed medallion tinted to match; your own skies wear their mood's colours. Under a mouse a key rises and leans toward
+     the pointer, and its light follows the pointer; pressed, it seats. The chosen key takes a ring in its own colour, never a lilac wash.
+     Display's Still keeps every key still, and Flat keeps them without shadows.
+   - The welcome line and the season's line are Clavis's own: "Your desk is ready", the sky said as Clavis says it ("with rain
+     outside"), the four shapes of the day in Clavis's words, and thirty-two season lines about searching and finding. */
 (function(){
 "use strict";
 var LV=window.LV,T=LV.T,h=LV.h,$=LV.$,UI=LV.ui;
@@ -108,55 +118,55 @@ function cname(c){var n=CN[c];return n?T(n[0],n[1],n[2]):"";}
 function countryOf(c){for(var i=0;i<COUNTRIES.length;i++)if(COUNTRIES[i][0]===c)return COUNTRIES[i];return null;}
 function countries(){var loc=LV.loc();return COUNTRIES.map(function(c){return [c[0],cname(c[0])];}).sort(function(a,b){try{return a[1].localeCompare(b[1],loc);}catch(e){return a[1]<b[1]?-1:1;}});}
 
-/* ---------- the lines: the season's line for the sky (Carpe Diem's CD_VIBES), and the line that greets the day ---------- */
+/* ---------- the lines: the season's line for the sky, and the line that greets the day, in Clavis's own words (build 220) ---------- */
 var VIBES={
-  winter:{none:["Deep winter: short days, long lamplight, slow pages.","Plein hiver : jours courts, longues lampes, pages lentes.","Nan fon ivè a: jou kout, limyè lanp ki dire lontan, paj ki vire dousman."],
-    sunny:["A bright winter day. Cold light is good reading light.","Un jour d’hiver lumineux. La lumière froide est une bonne lumière de lecture.","Yon jou ivè ki klere. Limyè frèt la se yon bon limyè pou li."],
-    windy:["Winter sun and a keen wind. Wrap up, walk fast, read warm.","Soleil d’hiver et vent vif. Couvrez-vous, marchez vite, lisez au chaud.","Solèy ivè ak yon van ki mòde. Kouvri w byen, mache vit, li kote ki cho."],
-    gloomy:["A grey winter day. Draw the lamp close and go gently.","Un jour d’hiver gris. Approchez la lampe et allez doucement.","Yon jou ivè gri. Rale lanp lan pre w epi ale dousman."],
-    rainy:["Winter rain on the glass. Stay in; the lamp and the page are enough.","Pluie d’hiver sur la vitre. Restez au chaud ; la lampe et la page suffisent.","Lapli ivè sou vitraj la. Rete anndan; lanp lan ak paj la ase."],
-    stormy:["A winter storm. Let it rattle the windows; you have a lamp and a chair.","Tempête d’hiver. Laissez-la secouer les vitres ; vous avez une lampe et un fauteuil.","Yon tanpèt ivè. Kite l souke fenèt yo; ou gen yon lanp ak yon fotèy."],
-    hot:["Unseasonal warmth in winter. Take the strange gift, and a walk.","Douceur insolite en hiver. Prenez ce cadeau étrange, et une marche.","Yon chalè ki pa nan sezon an nan mitan ivè. Pran kado etranj sa a, ak yon ti mache."],
-    night:["A long winter night. Draw the curtains, light the lamp, and let the dark keep the world out.","Longue nuit d’hiver. Tirez les rideaux, allumez la lampe, et laissez l’obscurité tenir le monde dehors.","Yon long nwit ivè. Rale rido yo, limen lanp lan, epi kite fènwa a kenbe lemonn deyò."]},
-  spring:{none:["Spring: the light returns, and small starts count double.","Le printemps : la lumière revient, et les petits débuts comptent double.","Prentan: limyè a tounen, e ti kòmansman yo konte doub."],
-    sunny:["A bright spring day. Open a window for the first pages.","Un jour de printemps radieux. Ouvrez une fenêtre pour les premières pages.","Yon jou prentan ki klere. Louvri yon fenèt pou premye paj yo."],
-    windy:["Bright spring wind. Good air for a walk between two chapters.","Vent clair de printemps. Bon air pour une marche entre deux chapitres.","Yon van prentan ki klere. Bon lè pou yon ti mache ant de chapit."],
-    gloomy:["A grey, blowy spring day. Keep the lamp lit and go steadily.","Un jour de printemps gris et venteux. Gardez la lampe allumée et allez d’un pas égal.","Yon jou prentan gri ak anpil van. Kenbe lanp lan limen epi ale pa an pa."],
-    rainy:["Slow spring rain on new leaves. A soft day for soft work.","Pluie lente de printemps sur les feuilles neuves. Un jour doux pour un travail doux.","Yon lapli prentan dousman sou fèy nèf yo. Yon jou dous pou yon travay dous."],
-    stormy:["A spring storm. Let it wash the day, and work inside its sound.","Un orage de printemps. Laissez-le laver le jour, et travaillez dans son bruit.","Yon loraj prentan. Kite l lave jounen an, epi travay nan bri li."],
-    hot:["An early hot day. Work in the cool of the morning; rest at the peak.","Une chaleur précoce. Travaillez au frais du matin ; reposez-vous au sommet.","Yon chalè ki vin bonè. Travay nan frechè maten an; repoze w lè chalè a pi fò."],
-    night:["A mild spring night. The house is quiet now, and quiet is the whole point.","Douce nuit de printemps. La maison est calme, et c’est tout l’intérêt.","Yon nwit prentan ki dous. Kay la trankil kounye a, e se sa menm ki enpòtan."]},
-  summer:{none:["High summer: long evenings, slow light, time enough.","Plein été : longues soirées, lumière lente, du temps devant soi.","Nan mitan ete a: aswè ki long, limyè ki dousman, ase tan."],
-    sunny:["A bright summer day. Take a book to the open air.","Un jour d’été radieux. Emportez un livre au grand air.","Yon jou ete ki klere. Pote yon liv deyò nan bon lè."],
-    windy:["Sun and wind together. Read outside and let the pages flap.","Soleil et vent ensemble. Lisez dehors et laissez battre les pages.","Solèy ak van ansanm. Li deyò epi kite paj yo bat."],
-    gloomy:["A grey day in high summer. Soft hours are still good hours.","Un jour gris en plein été. Les heures douces restent de bonnes heures.","Yon jou gri nan mitan ete a. Lè dous yo se toujou bon lè."],
-    rainy:["Summer rain, rare and loud. A good day for the deep chair.","Pluie d’été, rare et sonore. Un bon jour pour le fauteuil profond.","Lapli ete, ra e fò. Yon bon jou pou gwo fotèy la."],
-    stormy:["A summer storm, sudden and theatrical. Watch it end, then begin.","Un orage d’été, soudain et théâtral. Regardez-le finir, puis commencez.","Yon loraj ete, sanzatann e dramatik. Gade l fini, epi kòmanse."],
-    hot:["A hot summer’s day, an event of its own. Shade, water, and the deep work moved to evening.","Un jour de grande chaleur, un événement en soi. L’ombre, l’eau, et le travail profond déplacé au soir.","Yon jou ete ki cho anpil, yon evènman pou kont li. Lonbraj, dlo, epi gwo travay la pou aswè."],
-    night:["A short summer night. Work while it is cool, and sleep when the light returns.","Courte nuit d’été. Travaillez tant qu’il fait frais, et dormez quand la lumière revient.","Yon nwit ete ki kout. Travay pandan l fè fre, epi dòmi lè limyè a tounen."]},
-  autumn:{none:["Autumn: the reading season begins in earnest.","L’automne : la saison de lecture commence pour de bon.","Otòn: sezon lekti a kòmanse tout bon."],
-    sunny:["A bright autumn day. Gold light, good margins.","Un jour d’automne lumineux. Lumière dorée, belles marges.","Yon jou otòn ki klere. Limyè koulè lò, bèl maj."],
-    windy:["Bright wind stripping the trees. Walk in it, then read in the quiet after.","Un vent clair qui effeuille les arbres. Marchez dedans, puis lisez dans le calme d’après.","Yon van klere k ap dezabiye pyebwa yo. Mache ladan l, epi li nan kalm ki vini apre a."],
-    gloomy:["A grey autumn day. Tea, a lamp, one small thing at a time.","Un jour d’automne gris. Du thé, une lampe, une petite chose à la fois.","Yon jou otòn gri. Te, yon lanp, yon ti bagay alafwa."],
-    rainy:["Steady autumn rain. The oldest reading weather there is.","Pluie d’automne régulière. Le plus vieux temps de lecture qui soit.","Yon lapli otòn ki pa kanpe. Pi ansyen tan pou li ki genyen."],
-    stormy:["An autumn storm outside, order within. Tea first, then one small thing.","Tempête d’automne dehors, ordre dedans. Le thé d’abord, puis une petite chose.","Yon tanpèt otòn deyò, lòd anndan. Te a an premye, epi yon ti bagay."],
-    hot:["A late warm day. Open the window and let the season linger.","Une chaleur tardive. Ouvrez la fenêtre et laissez la saison s’attarder.","Yon jou cho ki an reta. Louvri fenèt la epi kite sezon an rete yon ti tan ankò."],
-    night:["An autumn night, early and complete. The best hours for a long chapter.","Nuit d’automne, précoce et entière. Les meilleures heures pour un long chapitre.","Yon nwit otòn ki vin bonè e ki nwa nèt. Pi bon lè pou yon long chapit."]}};
+  winter:{none:["Winter: short days, and long hours for a patient search.","L’hiver : des jours courts, et de longues heures pour une recherche patiente.","Ivè: jou yo kout, e gen anpil lè pou yon rechèch ak pasyans."],
+    sunny:["Clear winter sun. Clear light for clear questions.","Un clair soleil d’hiver. Une lumière claire pour des questions claires.","Yon solèy ivè ki klè. Yon limyè klè pou kesyon ki klè."],
+    windy:["A cold, windy winter day. Search close to home, and keep warm.","Un jour d’hiver froid et venteux. Cherchez près de chez vous, et restez au chaud.","Yon jou ivè frèt ak anpil van. Chèche pre lakay ou, epi rete kote ki cho."],
+    gloomy:["Grey winter skies. One good question, followed slowly, is enough.","Ciel d’hiver gris. Une bonne question, suivie lentement, suffit.","Syèl ivè gri. Yon sèl bon kesyon, ou swiv dousman, ase."],
+    rainy:["Cold winter rain. A good day to search what you have already kept.","Une pluie d’hiver froide. Un bon jour pour chercher dans ce que vous avez déjà gardé.","Yon lapli ivè ki frèt. Yon bon jou pou chèche nan sa ou deja kenbe."],
+    stormy:["A winter storm outside. Your notes and your sources wait safely on your desk.","Tempête d’hiver dehors. Vos notes et vos sources vous attendent en sûreté sur votre bureau.","Yon tanpèt ivè deyò a. Nòt ou yo ak sous ou yo ap tann ou san danje sou biwo ou."],
+    hot:["Strange warmth for winter. If you wonder why, look it up.","Une douceur étrange pour l’hiver. Si vous vous demandez pourquoi, cherchez.","Yon chalè etranj pou ivè. Si ou vle konnen poukisa, chèche l."],
+    night:["Winter nights are long. The quiet hours are made for searching deep.","Les nuits d’hiver sont longues. Les heures calmes sont faites pour chercher en profondeur.","Nwit ivè yo long. Lè trankil yo fèt pou chèche byen fon."]},
+  spring:{none:["Spring: longer days, and new questions with them.","Le printemps : des jours plus longs, et de nouvelles questions avec eux.","Prentan: jou yo vin pi long, e nouvo kesyon vini avè yo."],
+    sunny:["Spring sunshine. A fresh question deserves a fresh search.","Du soleil de printemps. Une question neuve mérite une recherche neuve.","Solèy prentan. Yon kesyon nèf merite yon rechèch nèf."],
+    windy:["A windy spring day. Let the wind carry you from one source to the next.","Un jour de printemps venteux. Laissez le vent vous porter d’une source à l’autre.","Yon jou prentan ak anpil van. Kite van an mennen w soti nan yon sous rive nan yon lòt."],
+    gloomy:["A grey spring day. Keep to one thread and follow it steadily.","Un jour de printemps gris. Tenez un seul fil et suivez-le d’un pas égal.","Yon jou prentan gri. Kenbe yon sèl fil epi swiv li pa an pa."],
+    rainy:["Soft spring rain. A gentle day for sorting what you have found.","Douce pluie de printemps. Un jour tranquille pour trier ce que vous avez trouvé.","Yon lapli prentan dous. Yon jou trankil pou ranje sa ou jwenn."],
+    stormy:["Spring thunder. Let it pass while you gather your sources.","Tonnerre de printemps. Laissez-le passer pendant que vous rassemblez vos sources.","Loraj prentan. Kite l pase pandan w ap rasanble sous ou yo."],
+    hot:["Heat comes early this spring. Search in the cool of the morning, and rest at noon.","La chaleur arrive tôt ce printemps. Cherchez à la fraîcheur du matin, et reposez-vous à midi.","Chalè a rive bonè prentan sa a. Chèche nan frechè maten an, epi repoze w a midi."],
+    night:["Spring nights are mild. Quiet hours suit a slow, careful search.","Les nuits de printemps sont douces. Les heures calmes conviennent à une recherche lente et soignée.","Nwit prentan yo dous. Lè trankil yo bon pou yon rechèch dousman ak atansyon."]},
+  summer:{none:["Summer: long light evenings, and time enough to look things up properly.","L’été : de longues soirées claires, et assez de temps pour bien chercher.","Ete: aswè yo long e klere, e gen ase tan pou chèche byen."],
+    sunny:["Full summer sun. Find what you need, then go out into the light.","Plein soleil d’été. Trouvez ce qu’il vous faut, puis sortez dans la lumière.","Gwo solèy ete. Jwenn sa ou bezwen, epi soti nan limyè a."],
+    windy:["A breezy summer day. Keep the search light and quick today.","Un jour d’été venté. Gardez aujourd’hui une recherche légère et rapide.","Yon jou ete ak bon ti van. Jodi a, kenbe rechèch la lejè e rapid."],
+    gloomy:["A grey summer sky. Quiet hours are still good for finding things.","Un ciel d’été gris. Les heures calmes restent bonnes pour trouver.","Yon syèl ete gri. Lè trankil yo toujou bon pou jwenn bagay."],
+    rainy:["A rare summer rain. A good day for a long search at your desk.","Une rare pluie d’été. Un bon jour pour une longue recherche à votre bureau.","Yon lapli ete ki ra. Yon bon jou pou yon long rechèch sou biwo ou."],
+    stormy:["A sudden summer storm. Let it end, then look again.","Un orage d’été soudain. Laissez-le finir, puis cherchez de nouveau.","Yon loraj ete sanzatann. Kite l fini, epi chèche ankò."],
+    hot:["A very hot summer day. Shade and water first. Keep the long searches for the evening.","Une journée d’été très chaude. L’ombre et l’eau d’abord. Gardez les longues recherches pour le soir.","Yon jou ete ki cho anpil. Lonbraj ak dlo an premye. Kenbe long rechèch yo pou aswè."],
+    night:["Summer nights are short. Search while it is cool, and rest when the light returns.","Les nuits d’été sont courtes. Cherchez tant qu’il fait frais, et reposez-vous quand la lumière revient.","Nwit ete yo kout. Chèche pandan l fè fre, epi repoze w lè limyè a tounen."]},
+  autumn:{none:["Autumn: a fine season for good questions.","L’automne : une belle saison pour les bonnes questions.","Otòn: yon bèl sezon pou bon kesyon."],
+    sunny:["Autumn sunshine. Golden light, and sources worth keeping.","Du soleil d’automne. Une lumière dorée, et des sources à garder.","Solèy otòn. Yon limyè koulè lò, ak sous ki merite kenbe."],
+    windy:["Wind in the autumn trees. Clear what you do not need, and keep what you found.","Du vent dans les arbres d’automne. Écartez ce qui ne sert pas, et gardez ce que vous avez trouvé.","Van nan pyebwa otòn yo. Retire sa ou pa bezwen, epi kenbe sa ou jwenn."],
+    gloomy:["Grey autumn skies. One question at a time, with tea beside it.","Ciel d’automne gris. Une question à la fois, avec du thé à côté.","Syèl otòn gri. Yon kesyon alafwa, ak yon te bò kote w."],
+    rainy:["A rainy autumn day. Fine weather for looking things up at length.","Un jour d’automne pluvieux. Un temps idéal pour chercher longuement.","Yon jou otòn ak lapli. Bon tan pou chèche lontan."],
+    stormy:["Autumn storms outside. Sort what you found, one thing at a time.","Tempêtes d’automne dehors. Triez ce que vous avez trouvé, une chose à la fois.","Tanpèt otòn deyò a. Ranje sa ou jwenn, yon bagay alafwa."],
+    hot:["Warmth returns late in autumn. Open the window, and follow one curious thread while it lasts.","La chaleur revient tard cet automne. Ouvrez la fenêtre, et suivez une piste curieuse tant qu’elle dure.","Chalè a tounen an reta otòn sa a. Louvri fenèt la, epi swiv yon fil ki enteresan pandan l dire."],
+    night:["Autumn dark comes early. The best hours for a long search.","La nuit d’automne tombe tôt. Les meilleures heures pour une longue recherche.","Lannwit otòn rive bonè. Pi bon lè pou yon long rechèch."]}};
 function vibe(){var v=VIBES[season()]||VIBES.summer,id=current(),r=(LOOK[id]&&v[id])||v.none;return T(r[0],r[1],r[2]);}
 /* the shape of today: Carpe Diem's day moods (proposal, reading, recovery, deadline), made Clavis's; chosen for today, gone at midnight */
 var SHAPE_IDS=["research","reading","recovery","deadline"];
 function SHAPES(){return [["research",T("Research","Recherche","Rechèch")],["reading",T("Reading","Lecture","Lekti")],["recovery",T("Recovery","Récupération","Repo")],["deadline",T("Deadline","Échéance","Dat limit")]];}
-function shapeLine(k){return ({research:T("The search leads today","La recherche mène aujourd’hui","Rechèch la mennen jodi a"),
-  reading:T("The chair and the page are waiting","Le fauteuil et la page vous attendent","Fotèy la ak paj la ap tann ou"),
-  recovery:T("Gently does it today","Tout en douceur aujourd’hui","Dousman dousman jodi a"),
-  deadline:T("One thing matters today","Une seule chose compte aujourd’hui","Yon sèl bagay konte jodi a")})[k]||"";}
+function shapeLine(k){return ({research:T("Today, every question finds its key","Aujourd’hui, chaque question trouve sa clé","Jodi a, chak kesyon jwenn kle li"),
+  reading:T("Time to read what you have found","Le moment de lire ce que vous avez trouvé","Lè a rive pou li sa ou jwenn"),
+  recovery:T("The search can wait today","La recherche peut attendre aujourd’hui","Rechèch la ka tann jodi a"),
+  deadline:T("Today one search comes before the rest","Aujourd’hui, une recherche passe avant les autres","Jodi a, yon rechèch pase anvan lòt yo")})[k]||"";}
 function shape(){var s=LV.S.dayShape;return s&&typeof s==="object"&&s.d===dayKey()&&SHAPE_IDS.indexOf(s.v)>=0?s.v:"";}
 function ownLine(k){var o=LV.S.dayLines,v=o&&typeof o==="object"?o[k]:"";return typeof v==="string"?v.replace(/\s+/g," ").trim().slice(0,120):"";}
-function WITH(id){return ({sunny:T("under a bright sky","sous un ciel radieux","anba yon syèl klere"),windy:T("in sun and wind","dans le soleil et le vent","nan solèy ak van"),
-  gloomy:T("under a heavy grey","sous un gris lourd","anba yon syèl gri e lou"),rainy:T("with rain at the glass","avec la pluie à la vitre","ak lapli sou vitraj la"),
-  stormy:T("with the storm overhead","sous l’orage","ak loraj la anlè tèt ou"),hot:T("in the heat","dans la chaleur","nan chalè a"),
-  night:T("under a night sky","sous un ciel de nuit","anba yon syèl lannwit")})[id]||"";}
-function greet(){var k=shape(),base=k?(ownLine(k)||shapeLine(k)):T("The day is yours to shape","La journée est à vous","Jounen an se pou ou");
+function WITH(id){return ({sunny:T("in bright sunshine","sous un beau soleil","anba yon bèl solèy"),windy:T("with the wind outside","avec le vent dehors","ak van an deyò a"),
+  gloomy:T("on a grey day","par un jour gris","nan yon jou gri"),rainy:T("with rain outside","avec la pluie dehors","ak lapli deyò a"),
+  stormy:T("with a storm outside","avec l’orage dehors","ak loraj la deyò a"),hot:T("on a hot day","par une journée chaude","nan yon jou cho"),
+  night:T("in the quiet of the night","dans le calme de la nuit","nan kalm lannwit lan")})[id]||"";}
+function greet(){var k=shape(),base=k?(ownLine(k)||shapeLine(k)):T("Your desk is ready","Votre bureau est prêt","Biwo ou pare");
   var id=current(),w=WITH(id);base=base.replace(/[.\s]+$/,"");return w?base+", "+w:id?base+" · "+nameOf(id):base;}
 
 /* ---------- wearing a sky: the look it sets, and the look given back (Carpe Diem's cdSetWeather and cdWeatherPrev) ---------- */
@@ -209,6 +219,18 @@ schedule();
 
 /* ---------- the sheet: the sky and the day ---------- */
 var box=null;
+/* build 220: under a mouse a sky key leans toward the pointer and its light follows it, once a frame at most */
+var lk=null,lq=null,lf=0;
+function still(){return document.documentElement.getAttribute("data-motion")==="still";}
+function lean(){lf=0;var k=lk,p=lq;if(!k||!p||!k.isConnected)return;var r=k.getBoundingClientRect();if(!r.width||!r.height)return;
+  var x=Math.max(0,Math.min(1,(p.x-r.left)/r.width)),y=Math.max(0,Math.min(1,(p.y-r.top)/r.height));
+  k.style.setProperty("--rx",((0.5-y)*9).toFixed(2)+"deg");k.style.setProperty("--ry",((x-0.5)*9).toFixed(2)+"deg");
+  k.style.setProperty("--mx",(x*100).toFixed(1)+"%");k.style.setProperty("--my",(y*100).toFixed(1)+"%");}
+function unlean(k){if(!k)return;["--rx","--ry","--mx","--my"].forEach(function(v){k.style.removeProperty(v);});}
+function leanOn(el){
+  el.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse"||still())return;var k=e.target.closest?e.target.closest(".sky-tile"):null;
+    if(k!==lk){unlean(lk);lk=k;}if(!k)return;lq={x:e.clientX,y:e.clientY};if(!lf)lf=requestAnimationFrame(lean);});
+  el.addEventListener("pointerleave",function(){unlean(lk);lk=null;});}
 function motto(){return LV.latinDate(clockDate(parts()))+" · "+LATIN[season()];}
 function dateLine(){var d=clockDate(parts()),s="";try{s=LV.date(d,{weekday:"long",day:"numeric",month:"long",year:"numeric"});}catch(e){}
   s=s?s.charAt(0).toUpperCase()+s.slice(1):"";var z=zone()||deviceZone();return s+(z?" · "+zoneCity(z):"");}
@@ -216,18 +238,18 @@ function faceEl(){var id=current();
   return h("div.sky-face",{id:"sky-face"},[medal(glyphOf(id),"sky-big"),h("div.sky-fw",null,[h("div.sky-time",{id:"sky-time",text:hm()}),h("div.sky-date",{id:"sky-date",text:dateLine()})]),
     h("p.sky-greet",{id:"sky-greet",text:greet()}),h("p.sky-vibe",{id:"sky-vibe",text:vibe()})]);}
 function face(){var set=function(i,v){var e=$(i);if(e&&e.textContent!==v)e.textContent=v;};set("sky-time",hm());set("sky-date",dateLine());set("sky-greet",greet());set("sky-vibe",vibe());set("sky-motto",motto());}
-function tile(id,name,line,tip,glyph,on,i,remove){
+function tile(id,name,line,tip,glyph,on,i,remove,sk){
   var k=UI.key([medal(glyph),h("span.cs-tt",null,[h("b",{text:name}),h("small",{text:line})])],function(){setSky(on&&id?"":id);draw(k.id);},"cs-tile sky-tile",
-    {id:"sky-"+(id||"none"),"aria-pressed":on?"true":"false","data-tip":tip,style:{"--i":String(i)}});
+    {id:"sky-"+(id||"none"),"aria-pressed":on?"true":"false","data-tip":tip,"data-sky":sk||id||"none",style:{"--i":String(i)}});
   if(!remove)return h("div.sky-cell",null,[k]);
   k.addEventListener("contextmenu",function(e){e.preventDefault();removeSky(id);draw("sky-tiles");});
   var x=h("button.sky-x",{type:"button","aria-label":remove+": "+name,"data-tip":remove,
     on:{click:function(e){e.stopPropagation();removeSky(id);draw("sky-tiles");}},html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7L7 17"/></svg>'});
   return h("div.sky-cell",null,[k,x]);}
 function skiesEl(){var cur=current(),hd=hidden(),names=NAMES(),i=0,cells=[];
-  cells.push(tile("",T("No sky","Aucun ciel","Pa gen syèl"),T("Your own look","Votre réglage","Pwòp aparans ou"),T("No sky: Clavis keeps the look you set in Display","Aucun ciel : Clavis garde l’apparence réglée dans Affichage","Pa gen syèl: Clavis kenbe aparans ou regle nan Afichaj"),G.clear,!cur,i++,null));
-  IDS.forEach(function(id){if(hd.indexOf(id)>=0)return;cells.push(tile(id,names[id],lookShort(LOOK[id]),names[id]+": "+lookLong(LOOK[id]),G[id],cur===id,i++,T("Remove this sky","Retirer ce ciel","Retire syèl sa a")));});
-  own().forEach(function(o){var lk=MOODS[o.mood]||MOODS.calm;cells.push(tile(o.id,o.label,moodName(o.mood)||moodName("calm"),o.label+": "+lookLong(lk),MG[o.mood]||MG.calm,cur===o.id,i++,T("Delete this sky","Supprimer ce ciel","Efase syèl sa a")));});
+  cells.push(tile("",T("No sky","Aucun ciel","Pa gen syèl"),T("Your own look","Votre réglage","Pwòp aparans ou"),T("No sky: Clavis keeps the look you set in Display","Aucun ciel : Clavis garde l’apparence réglée dans Affichage","Pa gen syèl: Clavis kenbe aparans ou regle nan Afichaj"),G.clear,!cur,i++,null,"none"));
+  IDS.forEach(function(id){if(hd.indexOf(id)>=0)return;cells.push(tile(id,names[id],lookShort(LOOK[id]),names[id]+": "+lookLong(LOOK[id]),G[id],cur===id,i++,T("Remove this sky","Retirer ce ciel","Retire syèl sa a"),id));});
+  own().forEach(function(o){var lk=MOODS[o.mood]||MOODS.calm;cells.push(tile(o.id,o.label,moodName(o.mood)||moodName("calm"),o.label+": "+lookLong(lk),MG[o.mood]||MG.calm,cur===o.id,i++,T("Delete this sky","Supprimer ce ciel","Efase syèl sa a"),MOODS[o.mood]?o.mood:"calm"));});
   var kids=[h("div.cs-gh.sky-gh",null,[h("span",{text:T("The sky","Le ciel","Syèl la")})]),
     h("div.cs-tiles.sky-tiles",{id:"sky-tiles",role:"group","aria-label":T("The sky","Le ciel","Syèl la")},cells),
     h("p.cs-tip",{text:T("Press a sky to wear it, and press it again to let it go. Its × or a right click removes it from the list.","Appuyez sur un ciel pour le porter, et encore pour le quitter. Son × ou un clic droit le retire de la liste.","Peze yon syèl pou mete l, epi peze l ankò pou kite l. × li a oswa yon klik dwat retire l nan lis la.")})];
@@ -288,7 +310,7 @@ function draw(fid){if(!box)return;var sb=box.parentNode,top=sb?sb.scrollTop:0,ac
   if(sb)sb.scrollTop=top;
   if(box.__drawn&&keep){var f=document.getElementById(keep);if(f&&box.contains(f)){try{f.focus({preventScroll:true});}catch(e){}}}
   box.__drawn=true;}
-function open(){box=h("div.st-panel.cs.sky-panel",{id:"sky-panel"});draw();
+function open(){box=h("div.st-panel.cs.sky-panel",{id:"sky-panel"});leanOn(box);draw();
   UI.sheet({title:T("The sky and the day","Le ciel et la journée","Syèl la ak jounen an"),body:[box],cls:"cs-sheet sky-sheet",focus:".sky-tile[aria-pressed=\"true\"]",onClose:function(){box=null;}});}
 
 LV.sky={open:open,set:setSky,current:current,name:nameOf,look:lookOf,season:season,seasonName:seasonName,vibe:vibe,greet:greet,time:hm,zone:zone,parts:parts,

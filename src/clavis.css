@@ -5583,3 +5583,90 @@ html[data-dress="day"] #settings-page .sp-room[aria-selected="true"]:hover,html[
 html[data-dress="day"] #settings-page .sp-room[aria-selected="true"]:active,html[data-dress="day"] #settings-page .sp-sect[aria-selected="true"]:active,html[data-dress="day"] #settings-page .sp-all[aria-pressed="true"]:active,html[data-dress="day"] #settings-page .seg .key[aria-pressed="true"]:active,html[data-dress="day"] .bi-look .seg .key[aria-pressed="true"]:active{transform:translateY(1px);box-shadow:0 1px 0 var(--t3,#b48cbb),inset 0 0 0 1px rgba(190,156,92,.85),inset 0 1px 2px rgba(60,30,70,.2)}
 /* Flat: no shadows, the chosen key told by its tint and its ring */
 html[data-depth="flat"][data-dress="day"] #settings-page .sp-room[aria-selected="true"],html[data-depth="flat"][data-dress="day"] #settings-page .sp-sect[aria-selected="true"],html[data-depth="flat"][data-dress="day"] #settings-page .sp-all[aria-pressed="true"],html[data-depth="flat"][data-dress="day"] #settings-page .seg .key[aria-pressed="true"],html[data-depth="flat"][data-dress="day"] .bi-look .seg .key[aria-pressed="true"]{box-shadow:inset 0 0 0 1px rgba(190,156,92,.85)}
+
+/* ============ build 220: the sky keys in their own colours (src/sky.js) ============
+   Her words (29 December 2026): "The sky buttons should also be coloured, they look too plain as just white", and "I hate flat and
+   motionless surfaces with light purple shading when I hover." Each sky key is raised on its own colours, by Day and by Night its own
+   deep twin, with Clavis's brass hairline and its champagne-rimmed medallion tinted to match; under a mouse it rises and leans toward
+   the pointer, its light following the pointer (sky.js sets --rx, --ry, --mx and --my); pressed, it seats; the chosen key takes a ring
+   in its own colour, never a lilac wash, and rises and leans too. Display's Flat lays the keys flat with only their hairline and ring;
+   Still keeps them from moving; Calm and Still slow or stop their motion through --dur. */
+html body .sky-panel .key.cs-tile.sky-tile[data-sky]{position:relative;isolation:isolate;overflow:visible;
+  background:linear-gradient(180deg,var(--t-top),var(--t-bot));color:var(--t-ink);border:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -2px 0 rgba(var(--t-rgb),.14),0 0 0 1px rgba(190,156,92,.46),
+    0 2px 0 rgba(var(--t-rgb),.24),0 6px 12px -6px rgba(var(--t-rgb),.46);
+  transform:none;transition:transform calc(.3s * var(--dur,1)) cubic-bezier(.34,1.4,.64,1),box-shadow calc(.26s * var(--dur,1)) ease}
+html body .sky-panel .key.cs-tile.sky-tile[data-sky]::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;
+  transition:opacity calc(.25s * var(--dur,1)) ease;background:radial-gradient(85% 70% at var(--mx,50%) var(--my,0%),rgba(255,255,255,.82),rgba(255,255,255,0) 72%)}
+html body .sky-panel .key.cs-tile.sky-tile[data-sky] .cs-tt b{color:var(--t-ink)}
+html body .sky-panel .key.cs-tile.sky-tile[data-sky] .cs-tt small{color:var(--t-sub)}
+html body .sky-panel .key.cs-tile.sky-tile[data-sky] .cs-medal{color:var(--t-glyph);
+  background:radial-gradient(circle at 50% 30%,var(--t-hi) 0%,var(--t-top) 52%,var(--t-bot) 100%)}
+html body .sky-panel .key.cs-tile.sky-tile[data-sky] .cs-medal .cs-acc{color:var(--t-acc)}
+html body .sky-panel .key.cs-tile.sky-tile[data-sky]:hover{transform:perspective(520px) translateY(-3px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(var(--t-rgb),.16),0 0 0 1px rgba(190,156,92,.62),0 4px 0 rgba(var(--t-rgb),.2),0 15px 24px -10px rgba(var(--t-rgb),.58)}
+html body .sky-panel .key.cs-tile.sky-tile[data-sky]:hover::before,html body .sky-panel .key.cs-tile.sky-tile[data-sky]:focus-visible::before{opacity:1}
+html body .sky-panel .key.cs-tile.sky-tile[data-sky]:active{transform:perspective(520px) translateY(1px);transition-duration:calc(.08s * var(--dur,1));
+  box-shadow:inset 0 2px 5px rgba(var(--t-rgb),.3),0 0 0 1px rgba(190,156,92,.5),0 1px 0 rgba(var(--t-rgb),.14)}
+html body .sky-panel .key.cs-tile.sky-tile[data-sky][aria-pressed="true"]{transform:translateY(-1px);
+  background:linear-gradient(180deg,var(--t-hi),var(--t-bot));
+  box-shadow:0 0 0 2px var(--t-glyph),0 0 0 4.5px rgba(var(--t-rgb),.17),inset 0 1px 0 rgba(255,255,255,.95),0 8px 16px -8px rgba(var(--t-rgb),.55)}
+html body .sky-panel .key.cs-tile.sky-tile[data-sky][aria-pressed="true"] .cs-tt b{color:var(--t-ink)}
+html body .sky-panel .key.cs-tile.sky-tile[data-sky][aria-pressed="true"] .cs-medal{
+  box-shadow:0 0 0 1.5px var(--t-glyph),0 0 0 3px rgba(255,255,255,.92),0 0 0 4px rgba(var(--t-rgb),.3),0 3px 7px -2px rgba(var(--t-rgb),.45)}
+
+/* each sky's colours by Day */
+html body .sky-panel [data-sky="none"]{--t-top:#fbf7f0;--t-bot:#eee3d2;--t-hi:#fffdf8;--t-glyph:#6b3f66;--t-acc:#9a7432;--t-ink:#3a2238;--t-sub:#5e4a5c;--t-rgb:120,84,110}
+html body .sky-panel [data-sky="sunny"]{--t-top:#fdf3da;--t-bot:#f4dca3;--t-hi:#fffaf0;--t-glyph:#8d5a0f;--t-acc:#8d5a0f;--t-ink:#432f0c;--t-sub:#67491b;--t-rgb:170,116,30}
+html body .sky-panel [data-sky="windy"]{--t-top:#e9f5f2;--t-bot:#c8e7df;--t-hi:#f6fbf9;--t-glyph:#1d6a5f;--t-acc:#1d6a5f;--t-ink:#10362f;--t-sub:#2b564d;--t-rgb:36,122,108}
+html body .sky-panel [data-sky="gloomy"]{--t-top:#f3f1ef;--t-bot:#dcd7d2;--t-hi:#fbfaf9;--t-glyph:#57514b;--t-acc:#57514b;--t-ink:#2a2622;--t-sub:#514b45;--t-rgb:102,96,88}
+html body .sky-panel [data-sky="rainy"]{--t-top:#e8f0fb;--t-bot:#c9d9f2;--t-hi:#f5f9ff;--t-glyph:#285a98;--t-acc:#285a98;--t-ink:#13294c;--t-sub:#334f77;--t-rgb:46,98,166}
+html body .sky-panel [data-sky="stormy"]{--t-top:#e7e9f1;--t-bot:#c6cbdc;--t-hi:#f3f4f8;--t-glyph:#2f3a58;--t-acc:#a8700a;--t-ink:#19223a;--t-sub:#414c66;--t-rgb:50,62,92}
+html body .sky-panel [data-sky="hot"]{--t-top:#fdeee6;--t-bot:#f6cdb8;--t-hi:#fff7f3;--t-glyph:#a23f1c;--t-acc:#a23f1c;--t-ink:#461c0d;--t-sub:#6f3521;--t-rgb:184,76,40}
+html body .sky-panel [data-sky="night"]{--t-top:#e9ecf8;--t-bot:#ccd3ef;--t-hi:#f6f7fd;--t-glyph:#25336d;--t-acc:#a8700a;--t-ink:#141e45;--t-sub:#36426d;--t-rgb:40,54,114}
+html body .sky-panel [data-sky="calm"]{--t-top:#eef5ef;--t-bot:#d4e6d8;--t-hi:#f8fbf8;--t-glyph:#386848;--t-acc:#386848;--t-ink:#153121;--t-sub:#395843;--t-rgb:72,118,88}
+html body .sky-panel [data-sky="bright"]{--t-top:#fdf6e4;--t-bot:#f5e3b6;--t-hi:#fffbf2;--t-glyph:#86601a;--t-acc:#86601a;--t-ink:#3f2e10;--t-sub:#644c22;--t-rgb:160,118,40}
+html body .sky-panel [data-sky="dark"]{--t-top:#e8eaf3;--t-bot:#cbd0e3;--t-hi:#f5f6fa;--t-glyph:#2a3561;--t-acc:#2a3561;--t-ink:#161d3d;--t-sub:#3a4366;--t-rgb:44,56,104}
+html body .sky-panel [data-sky="cosy"]{--t-top:#fbeff1;--t-bot:#f2d3da;--t-hi:#fef8f9;--t-glyph:#913350;--t-acc:#913350;--t-ink:#421329;--t-sub:#6c384d;--t-rgb:150,54,84}
+
+/* and by Night: each sky's deep twin, its sign in moonlight, the brass rim kept */
+html[data-dress="night"] body .sky-panel .key.cs-tile.sky-tile[data-sky]{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -2px 0 rgba(0,0,0,.28),0 0 0 1px rgba(226,205,160,.34),0 2px 0 rgba(0,0,0,.45),0 7px 14px -7px rgba(0,0,0,.7)}
+html[data-dress="night"] body .sky-panel .key.cs-tile.sky-tile[data-sky]::before{background:radial-gradient(85% 70% at var(--mx,50%) var(--my,0%),rgba(var(--t-glow),.26),rgba(var(--t-glow),0) 72%)}
+html[data-dress="night"] body .sky-panel .key.cs-tile.sky-tile[data-sky]:hover{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -2px 0 rgba(0,0,0,.3),0 0 0 1px rgba(226,205,160,.55),0 4px 0 rgba(0,0,0,.4),0 16px 26px -10px rgba(var(--t-glow),.34)}
+html[data-dress="night"] body .sky-panel .key.cs-tile.sky-tile[data-sky]:active{box-shadow:inset 0 2px 6px rgba(0,0,0,.55),0 0 0 1px rgba(226,205,160,.4)}
+html[data-dress="night"] body .sky-panel .key.cs-tile.sky-tile[data-sky][aria-pressed="true"]{background:linear-gradient(180deg,var(--t-hi),var(--t-bot));
+  box-shadow:0 0 0 2px var(--t-glyph),0 0 0 4.5px rgba(var(--t-glow),.18),inset 0 1px 0 rgba(255,255,255,.12),0 10px 18px -8px rgba(var(--t-glow),.3)}
+html[data-dress="night"] body .sky-panel .key.cs-tile.sky-tile[data-sky][aria-pressed="true"] .cs-medal{
+  box-shadow:0 0 0 1.5px var(--t-glyph),0 0 0 3px rgba(22,15,28,.92),0 0 0 4px rgba(var(--t-glow),.3),0 3px 8px -2px rgba(0,0,0,.6)}
+html[data-dress="night"] body .sky-panel [data-sky="none"]{--t-top:#3b2a3d;--t-bot:#2c1f2e;--t-hi:#46334a;--t-glyph:#e8cf98;--t-acc:#e8cf98;--t-ink:#f5edf3;--t-sub:#d9c6d6;--t-glow:232,207,152}
+html[data-dress="night"] body .sky-panel [data-sky="sunny"]{--t-top:#4a3a1a;--t-bot:#3a2d12;--t-hi:#5a4721;--t-glyph:#f2c25a;--t-acc:#f2c25a;--t-ink:#fbf0d9;--t-sub:#e5d2aa;--t-glow:242,194,90}
+html[data-dress="night"] body .sky-panel [data-sky="windy"]{--t-top:#173f39;--t-bot:#11302b;--t-hi:#1d4b44;--t-glyph:#84d8c4;--t-acc:#84d8c4;--t-ink:#e3f7f1;--t-sub:#b3ded3;--t-glow:132,216,196}
+html[data-dress="night"] body .sky-panel [data-sky="gloomy"]{--t-top:#3a3836;--t-bot:#2d2b29;--t-hi:#45433f;--t-glyph:#d0cac1;--t-acc:#d0cac1;--t-ink:#f2efe9;--t-sub:#d2cdc4;--t-glow:208,202,193}
+html[data-dress="night"] body .sky-panel [data-sky="rainy"]{--t-top:#1c3457;--t-bot:#152945;--t-hi:#234069;--t-glyph:#93c0f2;--t-acc:#93c0f2;--t-ink:#e6f0fd;--t-sub:#b8d0ec;--t-glow:147,192,242}
+html[data-dress="night"] body .sky-panel [data-sky="stormy"]{--t-top:#222d45;--t-bot:#1a2438;--t-hi:#2a3854;--t-glyph:#a9bcda;--t-acc:#ffd36b;--t-ink:#e8eef8;--t-sub:#bcc8dd;--t-glow:169,188,218}
+html[data-dress="night"] body .sky-panel [data-sky="hot"]{--t-top:#4d2619;--t-bot:#3d1d13;--t-hi:#5b2d1f;--t-glyph:#ff9e74;--t-acc:#ff9e74;--t-ink:#fde9e1;--t-sub:#efc2ae;--t-glow:255,158,116}
+html[data-dress="night"] body .sky-panel [data-sky="night"]{--t-top:#161f40;--t-bot:#101731;--t-hi:#1c274f;--t-glyph:#e5eaff;--t-acc:#f2c25a;--t-ink:#eef1ff;--t-sub:#c5cdf0;--t-glow:200,210,255}
+html[data-dress="night"] body .sky-panel [data-sky="calm"]{--t-top:#1f382c;--t-bot:#182c22;--t-hi:#254234;--t-glyph:#a3d6b3;--t-acc:#a3d6b3;--t-ink:#e5f4ea;--t-sub:#b8d8c3;--t-glow:163,214,179}
+html[data-dress="night"] body .sky-panel [data-sky="bright"]{--t-top:#45391d;--t-bot:#362c15;--t-hi:#524424;--t-glyph:#ecc56c;--t-acc:#ecc56c;--t-ink:#faf0dc;--t-sub:#e2d1ad;--t-glow:236,197,108}
+html[data-dress="night"] body .sky-panel [data-sky="dark"]{--t-top:#1b2242;--t-bot:#141a33;--t-hi:#212a50;--t-glyph:#c9d2f2;--t-acc:#c9d2f2;--t-ink:#ecefff;--t-sub:#c2c9e8;--t-glow:190,200,240}
+html[data-dress="night"] body .sky-panel [data-sky="cosy"]{--t-top:#43222d;--t-bot:#351a23;--t-hi:#502936;--t-glyph:#f5a9c0;--t-acc:#f5a9c0;--t-ink:#fbe6ed;--t-sub:#ebc0cf;--t-glow:245,169,192}
+/* the chosen key too rises and leans under the pointer, its ring kept, and seats when pressed to let it go */
+html body .sky-panel .key.cs-tile.sky-tile[data-sky][aria-pressed="true"]:hover{transform:perspective(520px) translateY(-3px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  box-shadow:0 0 0 2px var(--t-glyph),0 0 0 4.5px rgba(var(--t-rgb),.2),inset 0 1px 0 #fff,0 15px 24px -10px rgba(var(--t-rgb),.58)}
+html body .sky-panel .key.cs-tile.sky-tile[data-sky][aria-pressed="true"]:active{transform:perspective(520px) translateY(1px)}
+html[data-dress="night"] body .sky-panel .key.cs-tile.sky-tile[data-sky][aria-pressed="true"]:hover{box-shadow:0 0 0 2px var(--t-glyph),0 0 0 4.5px rgba(var(--t-glow),.22),inset 0 1px 0 rgba(255,255,255,.14),0 16px 26px -10px rgba(var(--t-glow),.34)}
+/* Display's Flat: the keys lie flat, each with only its brass hairline, the chosen one with its ring in its own colour */
+html[data-depth="flat"] body .sky-panel .key.cs-tile.sky-tile[data-sky],html[data-depth="flat"] body .sky-panel .key.cs-tile.sky-tile[data-sky]:hover,
+html[data-depth="flat"] body .sky-panel .key.cs-tile.sky-tile[data-sky]:active{transform:none;box-shadow:0 0 0 1px rgba(190,156,92,.5)}
+html[data-depth="flat"] body .sky-panel .key.cs-tile.sky-tile[data-sky][aria-pressed="true"],html[data-depth="flat"] body .sky-panel .key.cs-tile.sky-tile[data-sky][aria-pressed="true"]:hover,
+html[data-depth="flat"] body .sky-panel .key.cs-tile.sky-tile[data-sky][aria-pressed="true"]:active{transform:none;box-shadow:0 0 0 2px var(--t-glyph)}
+html[data-depth="flat"][data-dress="night"] body .sky-panel .key.cs-tile.sky-tile[data-sky],html[data-depth="flat"][data-dress="night"] body .sky-panel .key.cs-tile.sky-tile[data-sky]:hover,
+html[data-depth="flat"][data-dress="night"] body .sky-panel .key.cs-tile.sky-tile[data-sky]:active{box-shadow:0 0 0 1px rgba(226,205,160,.42)}
+html[data-depth="flat"][data-dress="night"] body .sky-panel .key.cs-tile.sky-tile[data-sky][aria-pressed="true"],html[data-depth="flat"][data-dress="night"] body .sky-panel .key.cs-tile.sky-tile[data-sky][aria-pressed="true"]:hover,
+html[data-depth="flat"][data-dress="night"] body .sky-panel .key.cs-tile.sky-tile[data-sky][aria-pressed="true"]:active{box-shadow:0 0 0 2px var(--t-glyph)}
+/* Display's Still: no key moves */
+html[data-motion="still"] body .sky-panel .key.cs-tile.sky-tile[data-sky],html[data-motion="still"] body .sky-panel .key.cs-tile.sky-tile[data-sky]:hover,
+html[data-motion="still"] body .sky-panel .key.cs-tile.sky-tile[data-sky]:active,html[data-motion="still"] body .sky-panel .key.cs-tile.sky-tile[data-sky][aria-pressed="true"],
+html[data-motion="still"] body .sky-panel .key.cs-tile.sky-tile[data-sky][aria-pressed="true"]:hover,html[data-motion="still"] body .sky-panel .key.cs-tile.sky-tile[data-sky][aria-pressed="true"]:active{transform:none}

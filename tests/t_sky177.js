@@ -4,7 +4,7 @@
    This test checks the key and its place on the bar; the hour it reads (the device's, then a chosen zone's), its turn on the minute and the
    Clepsydra's minutes beside it; the sheet and each of Carpe Diem's parts in it (the seven skies and the look each sets, the look given back,
    your own skies with their moods, removing and restoring, the season, the country and hemisphere, the time zone, the shape of today and
-   your own lines, the season's line for the sky); Clavis's two rules (Still stays still, a look chosen by hand is kept); that every choice,
+   your own lines, the season's line for the sky, in Clavis's own words since build 220, tests/t_sky220.js); Clavis's two rules (Still stays still, a look chosen by hand is kept); that every choice,
    and the Clepsydra's own settings, are kept after a new start; the three languages; Night; and a phone.
    node tests/t_sky177.js URL     (the repository served over http, as the other tests: http://127.0.0.1:8177/clavis.html) */
 const { chromium } = require('playwright');
@@ -63,7 +63,7 @@ const hhmm = (zone, d) => new Intl.DateTimeFormat('en-GB', { timeZone: zone, hou
   ok(sh.title === 'The sky and the day', 'the live time opens the sky and the day (' + sh.title + ')');
   ok(/^[IVXLCDM]+ · [A-Z]+ · [IVXLCDM]+ · (VER|AESTAS|AVTVMNVS|HIEMS)$/.test(sh.motto), 'the day in Latin capitals with the season\'s Latin name (' + sh.motto + ')');
   ok(/^\d\d:\d\d$/.test(sh.time) && /\d{4} · London$/.test(sh.date), 'the face carries the hour and the date in the device\'s zone (' + sh.time + ', ' + sh.date + ')');
-  ok(sh.greet === 'The day is yours to shape' && sh.vibe.length > 20, 'the day\'s line and the season\'s line (' + sh.greet + ' / ' + sh.vibe + ')');
+  ok(sh.greet === 'Your desk is ready' && sh.vibe.length > 20, 'the day\'s line and the season\'s line (' + sh.greet + ' / ' + sh.vibe + ')');
   ok(sh.tiles.join(' ') === 'sky-none sky-sunny sky-windy sky-gloomy sky-rainy sky-stormy sky-hot sky-night', 'No sky and Carpe Diem\'s seven skies, in its order (' + sh.tiles.join(' ') + ')');
   ok(sh.pressed.join() === 'sky-none' && sh.focus === 'sky-none', 'with no sky worn, No sky is pressed and has the focus');
   ok(sh.medals === 8 && sh.xs === 7, 'each sky has its medallion, and each of the seven a key to remove it');
@@ -125,7 +125,7 @@ const hhmm = (zone, d) => new Intl.DateTimeFormat('en-GB', { timeZone: zone, hou
   ok(own.list.length === 1 && own.list[0].label === 'Mist over the fens' && own.list[0].mood === 'dark', 'your own sky is kept, its name tidied, with its mood (' + JSON.stringify(own.list[0]) + ')');
   ok(own.sky === own.list[0].id && own.tile === 'Mist over the fens' && own.small === 'Dark', 'it is worn at once, its tile pressed with its mood beneath');
   ok(own.dress === 'night' && own.motion === 'calm', 'Dark: Night and calm, as Carpe Diem\'s SKY_MOODS');
-  ok(own.greet === 'The day is yours to shape · Mist over the fens', 'the day\'s line names your own sky (' + own.greet + ')');
+  ok(own.greet === 'Your desk is ready · Mist over the fens', 'the day\'s line names your own sky (' + own.greet + ')');
   const long = await p.evaluate(() => LV.sky.add('x'.repeat(60), 'nonsense'));
   ok(long && long.label.length === 24 && long.mood === 'calm', 'a name is held to 24 letters and an unknown mood is Calm');
   await p.evaluate(id => LV.sky.remove(id), long.id);
@@ -174,16 +174,16 @@ const hhmm = (zone, d) => new Intl.DateTimeFormat('en-GB', { timeZone: zone, hou
   await press(p, '#sky-shape [data-v="reading"]');
   await press(p, '#sky-rainy');
   const gr = await p.evaluate(() => ({ g: document.getElementById('sky-greet').textContent, v: document.getElementById('sky-vibe').textContent, s: LV.S.dayShape }));
-  ok(gr.g === 'The chair and the page are waiting, with rain at the glass', 'the shape of today and the sky make the day\'s line (' + gr.g + ')');
+  ok(gr.g === 'Time to read what you have found, with rain outside', 'the shape of today and the sky make the day\'s line (' + gr.g + ')');
   ok(gr.s.v === 'reading' && /^\d{4}-\d\d-\d\d$/.test(gr.s.d), 'the shape is kept for today (' + JSON.stringify(gr.s) + ')');
   const vib = await p.evaluate(() => { const o = {}; LV.S.skySeason = 'winter'; o.w = LV.sky.vibe(); LV.S.skySeason = 'summer'; o.s = LV.sky.vibe(); LV.S.skySeason = 'auto'; return o; });
-  ok(vib.w === 'Winter rain on the glass. Stay in; the lamp and the page are enough.' && vib.s === 'Summer rain, rare and loud. A good day for the deep chair.', 'the season\'s line for the sky is Carpe Diem\'s (' + vib.w + ')');
+  ok(vib.w === 'Cold winter rain. A good day to search what you have already kept.' && vib.s === 'A rare summer rain. A good day for a long search at your desk.', 'the season\'s line for the sky is Clavis\'s own, since build 220 (' + vib.w + ')');
   await p.evaluate(() => { document.getElementById('sky-lines').open = true; });
   await p.fill('#sky-line-reading', 'Chapter three, and tea.');
   const ol = await p.evaluate(() => ({ g: document.getElementById('sky-greet').textContent, kept: LV.S.dayLines }));
-  ok(ol.g === 'Chapter three, and tea, with rain at the glass' && ol.kept.reading === 'Chapter three, and tea.', 'your own line greets the day in place of the original (' + ol.g + ')');
+  ok(ol.g === 'Chapter three, and tea, with rain outside' && ol.kept.reading === 'Chapter three, and tea.', 'your own line greets the day in place of the original (' + ol.g + ')');
   const yest = await p.evaluate(() => { const was = LV.S.dayShape; LV.S.dayShape = { d: '2001-01-01', v: 'reading' }; const g = LV.sky.greet(); LV.S.dayShape = was; return g; });
-  ok(yest === 'The day is yours to shape, with rain at the glass', 'a shape chosen on another day is gone (' + yest + ')');
+  ok(yest === 'Your desk is ready, with rain outside', 'a shape chosen on another day is gone (' + yest + ')');
 
   /* ---- 7. the Clepsydra's minutes beside the hour ---- */
   await p.evaluate(() => { LV.ui.closeSheet(); LV.set('clepFocus', 40); LV.support.clockSheet(); });
@@ -225,7 +225,7 @@ const hhmm = (zone, d) => new Intl.DateTimeFormat('en-GB', { timeZone: zone, hou
     const l = await p.evaluate(() => ({ t: document.getElementById('sheet-title').textContent, k: document.getElementById('bar-time').getAttribute('aria-label'), sunny: document.querySelector('#sky-sunny b').textContent,
       greet: document.getElementById('sky-greet').textContent, date: document.getElementById('sky-date').textContent }));
     ok(l.t === title && key.test(l.k), lang + ': the key and the sheet in its words (' + l.t + ' · ' + l.k + ')');
-    ok(lang === 'fr' ? l.sunny === 'Soleil' && l.greet === 'La journée est à vous' : l.sunny === 'Solèy' && l.greet === 'Jounen an se pou ou' && /^(Dimanch|Lendi|Madi|Mèkredi|Jedi|Vandredi|Samdi) /.test(l.date), lang + ': the skies, the line and the date (' + l.sunny + ' · ' + l.greet + ' · ' + l.date + ')');
+    ok(lang === 'fr' ? l.sunny === 'Soleil' && l.greet === 'Votre bureau est prêt' : l.sunny === 'Solèy' && l.greet === 'Biwo ou pare' && /^(Dimanch|Lendi|Madi|Mèkredi|Jedi|Vandredi|Samdi) /.test(l.date), lang + ': the skies, the line and the date (' + l.sunny + ' · ' + l.greet + ' · ' + l.date + ')');
     ok(errs.length === 0, lang + ': no errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
     await ctx.close();
   }

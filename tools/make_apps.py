@@ -31,6 +31,9 @@ def ident():
         "PORT": str(a["port"]), "PASS": str(a["pass"]), "BG": a.get("background", "#f5f2ea"), "PREFIX": "", "PREFIX_WIN": "",
         "GUID": str(uuid.uuid5(uuid.NAMESPACE_URL, "offline-project/" + a["app_id"])).upper(),
         "HOME_REPO": a.get("repos", {}).get("mac", "DevGroup2313/" + name),
+        # build 220: the front pages' download table links each device's repository
+        "WIN_REPO": a.get("repos", {}).get("windows", "DevGroup2313/" + name + "-Window"),
+        "MOBILE_REPO": a.get("repos", {}).get("mobile", "DevGroup2313/" + name + "-IOS-Android"),
     }
     return a, tok
 
@@ -166,14 +169,14 @@ it once as Apple silicon and as Intel, and publishes it. "Build Mac App.command"
 
 # {n} for Windows
 
-**Install.** Download {tok['NAME_DASH']}-<build>-Windows-Setup.exe from the Releases page ("{f}-windows") and run it.
+**Install.** Download {tok['NAME_DASH']}-Windows-Setup.exe (the newest installer) from the Releases page ("{f}-windows") and run it.
 It installs for you alone, with no administrator password, adds {n} to the Start menu (and to the Desktop if you
 tick it). If Windows SmartScreen says it protected your PC: More info, Run anyway (it is not signed by Microsoft).
 
 **Uninstall.** Settings, Apps, {n}, Uninstall. Your library stays in %LOCALAPPDATA%\\{tok['DATA']} until you delete
 that folder too; a copy of it is made before every install, in %LOCALAPPDATA%\\{tok['DATA']}\\backups.
 
-**Installer en français.** Téléchargez {tok['NAME_DASH']}-<build>-Windows-Setup.exe et lancez-le : l'installation se
+**Installer en français.** Téléchargez {tok['NAME_DASH']}-Windows-Setup.exe et lancez-le : l'installation se
 fait pour vous seul, sans mot de passe administrateur. Pour désinstaller : Paramètres, Applications, {n}, Désinstaller.
 
 **The single program.** {tok['NAME_DASH']}-Windows.zip holds {n}.exe, which opens from anywhere you put it.
