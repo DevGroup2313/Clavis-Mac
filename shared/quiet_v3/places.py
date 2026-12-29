@@ -296,6 +296,13 @@ _WX = dict(
     ht=dict(weatherL="Tan", fair="Bèl tan", showers="Ti lapli", rain="Lapli"))
 
 
+# 5.2: the Day sky (the panel's Sky part): the app's own sky colours, or the photograph's true colours
+_DS = dict(
+    en=dict(skyDayL="Day sky", skyApp="App colours", skyTrue="True colours"),
+    fr=dict(skyDayL="Ciel de jour", skyApp="Couleurs de l’app", skyTrue="Couleurs réelles"),
+    ht=dict(skyDayL="Syèl lajounen", skyApp="Koulè app la", skyTrue="Vrè koulè yo"))
+
+
 _OBW = dict(
     en=dict(placeOwn="The place's own",
             hintThing="Drag to look around. Scroll or pinch to come closer. Press the land, the water, the sky or what floats on it."),
@@ -318,6 +325,7 @@ def words(app):
         out[lang].update(_CTL[lang])
         out[lang].update(_MID[lang])
         out[lang].update(_WX[lang])
+        out[lang].update(_DS[lang])
         out[lang].update(_OBW[lang])
         out[lang].update(_VIS[lang])
     return out
