@@ -5670,3 +5670,26 @@ html[data-depth="flat"][data-dress="night"] body .sky-panel .key.cs-tile.sky-til
 html[data-motion="still"] body .sky-panel .key.cs-tile.sky-tile[data-sky],html[data-motion="still"] body .sky-panel .key.cs-tile.sky-tile[data-sky]:hover,
 html[data-motion="still"] body .sky-panel .key.cs-tile.sky-tile[data-sky]:active,html[data-motion="still"] body .sky-panel .key.cs-tile.sky-tile[data-sky][aria-pressed="true"],
 html[data-motion="still"] body .sky-panel .key.cs-tile.sky-tile[data-sky][aria-pressed="true"]:hover,html[data-motion="still"] body .sky-panel .key.cs-tile.sky-tile[data-sky][aria-pressed="true"]:active{transform:none}
+/* ============ build 221: a choice not picked lies flat in its row and rises a little under the pointer ============
+   Her choice on the preview of the keys that only changed colour (29 December 2026): "A, calm then gentle", with her words "I approve
+   of the preview, please build it into the app". Measured on 220: a row's keys are small keys (UI.seg), so outside the Settings page by
+   Day a choice not picked stood raised at rest (the rule that stands small keys on their full edge) and sank flat under the pointer
+   (the row's hover rule), the reverse of her rule. Now in every row of choices, by Day and by Night, such a key lies flat in its row at
+   rest, with no edge and no shadow; under the pointer it rises 1 pixel on a fine lip, as on the Settings page by Day since build 217;
+   pressed, it settles into the row. By Day it takes the Settings page's own plate, word for word; by Night, Clavis's Night key face on
+   its black lip with a faint gold rim. The chosen key (onyx by Day, lilac by Night; the day's tint on the Settings page by Day) is
+   unchanged. By Night the row loses the white line under it (a Day edge with no Night twin) and takes its own Night edge, made of
+   Clavis's Night row values. Home's kinds of search keep their own keys, which already rise under the pointer. */
+html body .seg:not(.modes) .key:not([aria-pressed="true"]):not([aria-selected="true"]){background:transparent;border-color:transparent;box-shadow:none;color:var(--ink-2);transform:none;filter:none}
+html body .seg:not(.modes) .key:not([aria-pressed="true"]):not([aria-selected="true"]):not(:disabled):hover{background:#fffefd;border-color:transparent;color:var(--ink);transform:translateY(-1px);
+  box-shadow:0 1.5px 0 var(--key-lip),0 4px 9px -4px rgba(74,44,62,.32),inset 0 1px 0 rgba(255,255,255,.95)}
+html body .seg:not(.modes) .key:not([aria-pressed="true"]):not([aria-selected="true"]):not(:disabled):active{transform:translateY(0);box-shadow:inset 0 1px 2px rgba(74,44,62,.18);transition-duration:.06s}
+/* by Night: Clavis's Night key face, its black lip and a faint gold rim; pressed, a deeper seat */
+html[data-dress="night"] body .seg:not(.modes) .key:not([aria-pressed="true"]):not([aria-selected="true"]):not(:disabled):hover{background:var(--key-face);
+  box-shadow:0 1.5px 0 var(--key-lip),0 1.5px 0 1px rgba(226,205,160,.13),0 4px 9px -4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)}
+html[data-dress="night"] body .seg:not(.modes) .key:not([aria-pressed="true"]):not([aria-selected="true"]):not(:disabled):active{box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+/* the row's own Night edge, in place of the Day's white line */
+html[data-dress="night"] .seg:not(.modes){box-shadow:var(--track-in),0 1px 0 var(--track-hover)}
+/* Display's Still: no key moves */
+html[data-motion="still"] body .seg:not(.modes) .key:not([aria-pressed="true"]):not([aria-selected="true"]):not(#c221):hover,
+html[data-motion="still"] body .seg:not(.modes) .key:not([aria-pressed="true"]):not([aria-selected="true"]):not(#c221):active{transform:none}

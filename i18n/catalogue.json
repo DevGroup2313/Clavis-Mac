@@ -8846,6 +8846,15 @@
 "ht": "Nan Clavis, paj yon rezilta louvri nan navigatè Clavis la, ak retou, avanse, rechaje, adrès li, Kopye lyen an ak yon chemen pou ale nan navigatè w. Nan navigatè w, li louvri nan Safari, Edge, Chrome oswa pa aparèy la."
 },
 {
+"en": "In every row of choices, by Day and by Night, the choices you have not picked now lie flat in their row. Under the pointer they rise a little, as on the Settings page by Day, and they settle when pressed. By Night a row no longer has a thin white line under it. The choice you have picked is as it was.",
+"fr": "Dans chaque rangée de choix, le jour comme la nuit, les choix que vous n’avez pas retenus restent maintenant à plat dans leur rangée. Sous le pointeur, ils se soulèvent un peu, comme sur la page des réglages le jour, et ils s’enfoncent quand on appuie dessus. La nuit, une rangée n’a plus de fin trait blanc en dessous. Le choix retenu reste tel qu’il était.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Nan chak ranje chwa, lajounen kou lannwit, chwa ou pa chwazi yo rete plat nan ranje yo kounye a. Anba kousè a, yo leve yon ti kras, tankou sou paj reglaj la lajounen, epi yo desann lè w peze yo. Lannwit, yon ranje pa gen yon ti liy blan anba l ankò. Chwa ou chwazi a rete jan l te ye a."
+},
+{
 "en": "In five minutes: ",
 "fr": "Dans cinq minutes : ",
 "where": [
