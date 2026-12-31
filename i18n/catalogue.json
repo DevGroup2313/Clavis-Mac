@@ -17678,6 +17678,15 @@
 "bare": true
 },
 {
+"en": "Tabula no longer flashes a pale band at the foot of the page while you type: the page and the grey around it keep their height from one key to the next. By Night, Tabula’s status bar, Imago’s ribbon, tabs, boxes and dividers, and Abacus’s formula examples and sheet tab are dark and easy to read; by Day, every label in the three rooms reads clearly.",
+"fr": "Tabula ne fait plus clignoter une bande pâle au pied de la page pendant que vous écrivez : la page et le gris qui l’entoure gardent leur hauteur d’une touche à l’autre. La nuit, la barre d’état de Tabula, le ruban, les onglets, les cases et les séparateurs d’Imago, ainsi que les exemples de formules et l’onglet de feuille d’Abacus, sont sombres et faciles à lire ; le jour, chaque libellé des trois pièces se lit clairement.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Tabula pa fè yon bann pal klere anba paj la ankò pandan w ap tape: paj la ak gri ki antoure l la kenbe menm wotè a de yon touch a lòt. Lannwit, ba estati Tabula a, riban, onglè, bwat ak liy separasyon Imago yo, ansanm ak egzanp fòmil yo ak onglè fèy Abacus la, fonse epi fasil pou li; lajounen, chak etikèt nan twa chanm sa yo li byen klè."
+},
+{
 "en": "Tabula on the Desk now carries every fix that Ingenium’s Tabula has: each part of a document kept when it saves itself, room for a long thesis, paragraphs that run on across pages, footnotes at the foot of each page, and a ribbon that answers at the first press. New as well: the Comments panel and the Header and Footer by Night, comment cards that rise under the pointer, no empty Header or Footer on a file opened from your device, a key that folds away the bar of Write, Documents, Daily and Conversations, and no grey strip at the top.",
 "fr": "Tabula, sur le Bureau, porte désormais toutes les corrections du Tabula d’Ingenium : chaque partie d’un document gardée quand il s’enregistre de lui-même, de la place pour une longue thèse, des paragraphes qui continuent d’une page à l’autre, les notes au pied de chaque page et un ruban qui répond dès la première pression. Nouveau aussi : le panneau des commentaires, l’en-tête et le pied de page de Nuit, des cartes de commentaire qui se soulèvent sous le pointeur, aucun en-tête ni pied de page vide sur un fichier ouvert depuis votre appareil, une touche qui replie la barre Écrire, Documents, Journal et Conversations, et plus de bande grise en haut.",
 "where": [

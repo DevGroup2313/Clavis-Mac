@@ -119,7 +119,7 @@ function wire(){try{
     fold.style.setProperty('background','rgba(127,130,138,.16)','important');
     fold.style.setProperty('border','1px solid rgba(140,144,152,.40)','important');
     fold.style.setProperty('box-shadow','none','important');
-    fold.style.setProperty('color','#8b93a0','important');
+    fold.style.setProperty('color','var(--cd-fold-ink,#8b93a0)','important');
     fold.style.setProperty('min-height','0','important');
     document.body.appendChild(fold);
   }
@@ -368,7 +368,7 @@ var n=0,iv=setInterval(function(){if(wire()||++n>40)clearInterval(iv);},400);
   setInterval(fit, 1200);
 })();
 </script>
-</head>
+<style id="cd-rooms-std-1122">html:not(.cd-dark):not(.cd-sdark){--cd-fold-ink:#5b6370;}html.cd-dark,html.cd-sdark{--cd-fold-ink:#b4bcc8;}html.cd-dark #ribTabs,html.cd-sdark #ribTabs,html.cd-dark .ribbon,html.cd-sdark .ribbon{background:#1f2226 !important;border-bottom-color:#343a41 !important;}html.cd-dark .pn,html.cd-sdark .pn{color:#e8ecf1 !important;}html.cd-dark body,html.cd-sdark body{color:#f2f5f8;}html.cd-dark .tb,html.cd-sdark .tb,html.cd-dark .tb span,html.cd-sdark .tb span,html.cd-dark #btnUndo,html.cd-sdark #btnUndo,html.cd-dark #btnRedo,html.cd-sdark #btnRedo{color:#eef2f7 !important;}html.cd-dark,html.cd-sdark{--line:#343a41;--line-soft:#2a3038;}html.cd-dark select,html.cd-sdark select,html.cd-dark .sel,html.cd-sdark .sel,html.cd-dark #imLineSp,html.cd-sdark #imLineSp{background:#2a2f36 !important;color:#f2f5f8 !important;border-color:#3a424d !important;}html:not(.cd-dark):not(.cd-sdark) .rib-grp-label,html:not(.cd-dark):not(.cd-sdark) .rail-head{color:#5f6672 !important;}</style></head>
 <body>
 
 <div class="pn">Build slides with layouts and themes, insert images, keep speaker notes and present full screen. Tap Guide for help.</div>

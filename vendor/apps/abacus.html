@@ -116,7 +116,7 @@ function wire(){try{
     fold.style.setProperty('background','rgba(127,130,138,.16)','important');
     fold.style.setProperty('border','1px solid rgba(140,144,152,.40)','important');
     fold.style.setProperty('box-shadow','none','important');
-    fold.style.setProperty('color','#8b93a0','important');
+    fold.style.setProperty('color','var(--cd-fold-ink,#8b93a0)','important');
     fold.style.setProperty('min-height','0','important');
     document.body.appendChild(fold);
   }
@@ -249,7 +249,7 @@ var n=0,iv=setInterval(function(){if(wire()||++n>40)clearInterval(iv);},400);
   setInterval(fit, 1200);
 })();
 </script>
-</head>
+<style id="cd-rooms-std-1122">html.cd-dark .pn b,html.cd-sdark .pn b{color:#a3dcb8 !important;}html:not(.cd-dark):not(.cd-sdark){--cd-fold-ink:#5b6370;}html.cd-dark,html.cd-sdark{--cd-fold-ink:#b4bcc8;}html.cd-dark .sheet-tab,html.cd-sdark .sheet-tab{background:#2a2f36 !important;color:#a3dcb8 !important;border-color:#343a41 !important;}</style></head>
 <body>
   <div class="pn">Type formulas like <b>=SUM(A1:A5)</b>, <b>=IF(B2&gt;10,"high","low")</b>, or <b>=VLOOKUP(...)</b>, and tap Guide for help.</div>
   <div class="titlebar">
