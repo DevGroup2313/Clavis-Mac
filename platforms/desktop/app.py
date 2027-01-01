@@ -540,6 +540,46 @@ def open_url(url):
         return False
 
 
+# ---------------------------------------------------------------- Iter, the VPN app, opened from Travel (build 224)
+# The owner's choice (25 December 2026): Travel gains a key that opens the VPN app, and after a change Check shows the new country.
+# Clavis needs Iter for nothing: where it is not on the computer, Travel shows no key. Iter is told the two letters of a country and
+# nothing else, and it connects only when a person presses its globe.
+def iter_here():
+    """Whether a program on this computer answers iter: links (Iter's installer registers them)."""
+    try:
+        if sys.platform == "darwin":
+            from AppKit import NSWorkspace
+            from Foundation import NSURL
+            return NSWorkspace.sharedWorkspace().URLForApplicationToOpenURL_(NSURL.URLWithString_("iter:US")) is not None
+        if sys.platform == "win32":
+            import winreg
+            try:
+                with winreg.OpenKey(winreg.HKEY_CLASSES_ROOT, r"iter\shell\open\command") as key:
+                    return bool(str(winreg.QueryValueEx(key, "")[0] or "").strip())
+            except OSError:
+                return False
+    except Exception:
+        log_problem("iter_here")
+    return False
+
+
+def iter_open(country):
+    """Iter comes forward with that country chosen. True when the computer took the link."""
+    code = str(country or "").upper()
+    if not re.fullmatch(r"[A-Z]{2}", code) or not iter_here():
+        return False
+    try:
+        if sys.platform == "darwin":
+            from AppKit import NSWorkspace
+            from Foundation import NSURL
+            return bool(NSWorkspace.sharedWorkspace().openURL_(NSURL.URLWithString_("iter:" + code)))
+        os.startfile("iter:" + code)  # noqa: only Windows is left here
+        return True
+    except Exception:
+        log_problem("iter_open")
+        return False
+
+
 # ---------------------------------------------------------------- Clavis's own browser (build 139)
 # Her words (28 November 2026): "I want Clavis to have its own browser, please build one for the app. I don't like being redirected
 # to safari to view the results of my searches." A page opened from Clavis (a result, a source, a fare) opens in a window of Clavis's
@@ -4823,6 +4863,14 @@ class Api:
 
     def open_url(self, url):
         return open_url(url)
+
+    def iter_here(self):
+        """build 224: whether Iter, the VPN app, is on this computer (iter_here, above)."""
+        return iter_here()
+
+    def iter_open(self, country):
+        """build 224: Travel's key opens Iter at a country (iter_open, above)."""
+        return iter_open(country)
 
     def browse(self, url, lang="en"):
         """build 139: a page opens in Clavis's own browser window (browse, above)."""

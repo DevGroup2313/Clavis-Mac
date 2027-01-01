@@ -3576,6 +3576,15 @@
 "ht": "Bank ak biwo chanj yo mete pwòp maj pa yo."
 },
 {
+"en": "before Iter opened",
+"fr": "avant l’ouverture d’Iter",
+"where": [
+"travel.js"
+],
+"kind": "line",
+"ht": "anvan Iter te louvri"
+},
+{
 "en": "BEFORE YOU BEGIN",
 "fr": "AVANT DE COMMENCER",
 "where": [
@@ -5617,6 +5626,15 @@
 ],
 "kind": "line",
 "ht": "Clavis montre sa chak sous di ak ki kote li soti. Pa gen IA k ap ekri repons ou yo."
+},
+{
+"en": "Clavis speaks eight languages. Spanish, Portuguese, Italian, Dutch and German join English, French and Kreyòl in every room of Clavis: its searches and answers, the weather, Travel, Vesta’s steps, the thoughts panel and its reminders, the Settings, the guided tour and the terms, and the words of its programs on every device. Ask a question in your own language and Clavis answers in it. Choose yours at the door, in the Menu or under Display, where the nine choices now stand three by three. Tabula, Abacus, Imago, Scriba and Fontes still speak English and French; they come next.",
+"fr": "Clavis parle huit langues. L’espagnol, le portugais, l’italien, le néerlandais et l’allemand rejoignent l’anglais, le français et le kreyòl dans toutes les pièces de Clavis : ses recherches et ses réponses, la météo, Voyages, les étapes de Vesta, le panneau des pensées et ses rappels, les Réglages, la visite guidée et les conditions, ainsi que les mots de ses programmes sur chaque appareil. Posez une question dans votre langue, et Clavis répond dans cette langue. Choisissez la vôtre à la porte, dans le Menu ou sous Affichage, où les neuf choix se tiennent maintenant trois par trois. Tabula, Abacus, Imago, Scriba et Fontes parlent encore anglais et français ; leur tour vient ensuite.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Clavis pale uit lang. Panyòl, pòtigè, italyen, olandè ak alman vin jwenn angle, franse ak kreyòl nan tout chanm Clavis yo: rechèch li yo ak repons li yo, meteyo a, Vwayaj, etap Vesta yo, panno panse yo ak rapèl li yo, Reglaj yo, vizit gide a ak kondisyon yo, ansanm ak mo pwogram li yo sou chak aparèy. Poze yon kesyon nan lang pa w, epi Clavis reponn ou nan menm lang lan. Chwazi pa w la nan pòt la, nan Meni an oswa anba Afichaj, kote nèf chwa yo kanpe twa pa twa kounye a. Tabula, Abacus, Imago, Scriba ak Fontes toujou pale angle ak franse; se tou pa yo ki vini apre."
 },
 {
 "en": "Clavis started without your layers: the last start stopped while your script “",
@@ -11028,6 +11046,15 @@
 "ht": "Nan Vwayaj, sit pri, konpayi ak tren louvri nan onglè prive kounye a, ki pa kenbe ni istorik ni cookie, kidonk yon sit pa ka rekonèt yon rechèch ou refè (sou iPhone ak iPad yon vi prive, epi sou yon tablèt Fire kote vi entènèt li ka kenbe youn apa). Bouton an anba sit pri yo, ak peyi sit pri yo wè a: peze Verifye epi Clavis mande Cloudflare nan ki peyi koneksyon ou sanble ye. Ak yon aplikasyon VPN, chwazi yon lòt peyi ladan l, peze Verifye ankò, epi louvri sit pri yo ankò pou wè pri yo montre nan peyi sa a. Avi sou vi prive a, ki nan Vèsyon 2 kounye a, nonmen tou de, kidonk Clavis mande w dakò ak li ankò."
 },
 {
+"en": "In Travel, under the country the fare sites see, a new key opens Iter, the VPN app, where it is installed on your device, with the country of your trip already chosen there. Clavis hands it the two letters of that country and nothing else, and Iter connects only when you press its globe. Come back, press Check, and Clavis shows the new country.",
+"fr": "Dans Voyages, sous le pays que voient les sites de tarifs, une nouvelle touche ouvre Iter, l’application de VPN, là où elle est installée sur votre appareil, le pays de votre voyage déjà choisi. Clavis lui remet les deux lettres de ce pays et rien d’autre, et Iter ne se connecte que lorsque vous appuyez sur son globe. Revenez, appuyez sur Vérifier, et Clavis affiche le nouveau pays.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Nan Vwayaj, anba peyi sit pri yo wè a, yon nouvo bouton louvri Iter, aplikasyon VPN nan, kote li enstale sou aparèy ou a, ak peyi vwayaj ou a deja chwazi ladan l. Clavis ba li de lèt peyi sa a ak anyen ankò, epi Iter konekte sèlman lè ou peze glòb li a. Tounen, peze Verifye, epi Clavis montre nouvo peyi a."
+},
+{
 "en": "In use",
 "fr": "En cours",
 "where": [
@@ -11357,6 +11384,15 @@
 ],
 "kind": "line",
 "ht": "Italik"
+},
+{
+"en": "Iter did not open. Open it yourself, then press Check.",
+"fr": "Iter ne s’est pas ouvert. Ouvrez-le vous-même, puis appuyez sur Vérifier.",
+"where": [
+"travel.js"
+],
+"kind": "line",
+"ht": "Iter pa louvri. Louvri l ou menm, epi peze Verifye."
 },
 {
 "en": "Its accent, its gold and its fonts",
@@ -13577,6 +13613,15 @@
 ],
 "kind": "line",
 "ht": "Non ak bagay"
+},
+{
+"en": "Names that were cut short are now whole: Brave Search and SearXNG among the sources in Status, the longer names in the Menu, and the line under each of Vesta’s four names on a phone. The guided tour’s Next key stands inside its card, and on a phone the door’s languages have a row of their own above the astrolabe. Words that had stayed in English in the French and the Kreyòl are translated: in the thoughts panel’s messages and reminders, in the Author Studio’s lists and in the Mac’s menus; and dates in Kreyòl put the day first.",
+"fr": "Des noms qui étaient coupés sont maintenant entiers : Brave Search et SearXNG parmi les sources du Statut, les noms les plus longs du Menu, et la ligne sous chacun des quatre noms de Vesta sur un téléphone. La touche Suivante de la visite guidée se tient dans sa carte, et sur un téléphone les langues de la porte ont leur propre rangée au-dessus de l’astrolabe. Des mots restés en anglais en français et en kreyòl sont traduits : dans les messages et les rappels du panneau des pensées, dans les listes de l’Atelier de l’auteur et dans les menus du Mac ; et les dates en kreyòl commencent par le jour.",
+"where": [
+"ui2.js"
+],
+"kind": "line",
+"ht": "Non ki te koupe yo antye kounye a: Brave Search ak SearXNG pami sous yo nan Estati, non ki pi long yo nan Meni an, ak liy ki anba chak nan kat non Vesta yo sou yon telefòn. Bouton Swivan vizit gide a rete anndan kat li a, epi sou yon telefòn lang pòt la gen pwòp ranje pa yo anwo astwolab la. Mo ki te rete an angle nan franse a ak nan kreyòl la tradui: nan mesaj ak rapèl panno panse yo, nan lis Atelye otè a ak nan meni Mac la; epi dat an kreyòl yo mete jou a an premye."
 },
 {
 "en": "Nearest to ",
@@ -16033,6 +16078,15 @@
 ],
 "kind": "line",
 "ht": "Louvri l nan yon nouvo fenèt pito"
+},
+{
+"en": "Open Iter",
+"fr": "Ouvrir Iter",
+"where": [
+"travel.js"
+],
+"kind": "line",
+"ht": "Louvri Iter"
 },
 {
 "en": "Open straight to the search from now on",
@@ -20882,7 +20936,8 @@
 "en": "Skip to the page",
 "fr": "Aller au contenu",
 "where": [
-"ui.js"
+"ui.js",
+"lock.js"
 ],
 "kind": "line",
 "ht": "Ale nan paj la"
@@ -25547,6 +25602,15 @@
 ],
 "kind": "line",
 "ht": "Pou mande yon pèmisyon, ekri mèt la. Di ki moun ou ye, ki aplikasyon ou vle di, ak sa ou ta renmen fè avè l."
+},
+{
+"en": "To compare another country’s fares, change it in Iter, check again and reopen the fare sites.",
+"fr": "Pour comparer les tarifs d’un autre pays, changez-le dans Iter, vérifiez à nouveau et rouvrez les sites de tarifs.",
+"where": [
+"travel.js"
+],
+"kind": "line",
+"ht": "Pou konpare pri yon lòt peyi, chanje l nan Iter, verifye ankò epi louvri sit pri yo ankò."
 },
 {
 "en": "To compare another country’s fares, change it in your VPN app, check again and reopen the fare sites.",

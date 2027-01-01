@@ -38,7 +38,8 @@ function when(s,l){if(F5.is(l))return s.replace(/^(today|tomorrow), /,function(m
   if(l!=="ht")return s;var w=word(s.trim(),l);if(w!=null)return w;
   return s.replace(/\b(today|tomorrow), /g,function(m,d){return word(d+", ",l)||m;})
     .replace(/\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/g,function(d){return DAY[d];})
-    .replace(/\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g,function(m){return MON[m];});}
+    .replace(/\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g,function(m){return MON[m];})
+    .replace(/^(dimanch|lendi|madi|mèkredi|jedi|vandredi|samdi), (?=\d)/,"$1 ");}   /* dimanch 3 janvye, as Haiti writes it */
 var RULES=[
   [/^(\d+) waiting\. Send each one where it belongs, or let it go\.$/,function(m,l){return m[1]+word(" waiting",l)+word(". Send each one where it belongs, or let it go.",l);}],
   [/^(\d+) in the Inbox$/,function(m,l){return m[1]+word(" in the Inbox",l);}],
@@ -54,7 +55,7 @@ var RULES=[
   [/^(One thought is waiting in the Inbox\.|(\d+) thoughts are waiting in the Inbox: (.+)\.) Your oldest (\w+) one has waited (.+):$/,function(m,l){
     return (m[2]?put(l,"{0} thoughts are waiting in the Inbox: {1}.",m[2],parts(m[3],l)):word(m[1],l))+" "+put(l,"The oldest ({0}) has waited {1}:",word(SPH[m[4]],l)||m[4],waited(m[5],l)||m[5]);}],
   [/^(\d+ (?:minute|hour|day|week)s? ago)$/,function(m,l){return ago(m[1],l);}],
-  [/^⏰ (.+)$/,function(m,l){var w=when(m[1],l);return w===m[1]?null:"⏰ "+w;}],
+  [/^⏰ (.+)$/,function(m,l){var w=word(m[1],l)||when(m[1],l);return w===m[1]?null:"⏰ "+w;}],   /* a time, or how often the panel reminds */
   [/^All · (\d+)$/,function(m,l){return word("All · ",l)+m[1];}],
   [/^Suggested: (.+)$/,function(m,l){return word("Suggested: ",l)+(word(m[1],l)||m[1]);}],
   [/^It will come back to you (.+)$/,function(m,l){return word("It will come back to you ",l)+when(m[1],l);}],

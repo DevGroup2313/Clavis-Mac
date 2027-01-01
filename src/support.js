@@ -58,8 +58,9 @@ var QL={day:{bg:"#efe9dc",ink:"#2a2620",orbA:"rgba(248,231,176,.7)",orbB:"rgba(1
 SP.init=function(){
   if(window.ThoughtCloud)try{TC=ThoughtCloud.create({app:"clavis",prefix:"clavis_tc_",lang:function(){return LV.lang();},fab:function(){return $("fab-thought");},
     list:function(){return box;},save:function(){try{localStorage.setItem(TCK,JSON.stringify(box));}catch(e){}},toast:function(m){LV.toast(LV.panelsLang?LV.panelsLang.say(m):m);},night:LV.night,
-    /* build 224: its times and dates in the five as they write them, and the words that place a thought in the language shown */
-    locale:function(){return LV.five()?LV.loc():null;},words:function(){var S=LV.vesta5&&LV.vesta5.spheres;return S&&S[LV.lang()]||null;},
+    /* build 224: its times and dates in the five as they write them, and the words that place a thought in the language shown; for Kreyòl the day
+       comes first and the hours run to 24, and src/panels_lang.js puts the names of the days and months in Kreyòl */
+    locale:function(){return LV.five()?LV.loc():LV.lang()==="ht"?"en-GB":null;},words:function(){var S=LV.vesta5&&LV.vesta5.spheres;return S&&S[LV.lang()]||null;},
     calm:function(){return LV.S.motion!=="full";},quiet:function(){return !!(QS&&QS.isOpen())||!!$("door");},places:PLACES,
     placeholder:function(){return T("A thought, a tangent, something to look up later: let it go","Une pensée, une digression, quelque chose à chercher plus tard : laissez-la aller");},hotkey:true});}catch(e){console.error(e);}
   if(window.QuietScreen)try{var CQ=window.CV_QUIET||null;

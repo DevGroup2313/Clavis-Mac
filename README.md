@@ -136,9 +136,12 @@ Every app keeps its library on the device it runs on (on a Mac in `~/Library/App
 - `shared/` holds the thoughts panel and the quiet screen exactly as Ingenium's `source/build/thoughts/` has them;
   `src/panels_lang.js` shows their English lines in French and Kreyòl without changing them.
 - The words: the English is written at each call site with its French beside it; the Kreyòl is in `src/i18n/ht.js`
-  and the shared panels' words in `src/i18n/panels.js`, both keyed by the English line. `python3 -I tools/i18n.py`
-  lists every line Clavis can show (and any without its Kreyòl), and writes `i18n/review.html`, every line in the three
-  languages side by side, with a column for a native speaker's corrections. `tools/ht_merge.py` adds a batch of Kreyòl.
+  and the shared panels' words in `src/i18n/panels.js`, both keyed by the English line. Spanish, Portuguese, Italian, Dutch
+  and German are in `src/i18n/five.json`, one line for each English line, and `src/i18n/five.js` lays them (build 224).
+  `python3 -I tools/i18n.py` lists every line Clavis can show (and any without one of its languages), and writes two pages
+  for a reader's corrections: `i18n/review.html` (English, French and Kreyòl side by side) and `i18n/review-five.html` (the
+  other five). `tools/ht_merge.py` adds a batch of Kreyòl. `tests/t_lang.js` walks every room in each language and fails on any
+  line left in another.
 
 ## Its test
 

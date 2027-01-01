@@ -13,7 +13,8 @@ const R = {};
   const boot = async () => { await p.goto(URL0, { timeout: 120000 }); await p.waitForSelector('#main .view', { timeout: 60000 }); await p.waitForTimeout(2500); await p.keyboard.press('Escape'); await p.waitForTimeout(700);
     if (await p.getByText('I have read and agree').count()) { try { await p.getByText('I have read and agree').first().click(); await p.waitForTimeout(300); await p.getByRole('button', { name: 'I agree' }).click(); await p.waitForTimeout(900); } catch (e) { R.termsErr = String(e.message).slice(0, 120); } } };
   const center = async sel => { const bx = await p.locator(sel).first().boundingBox(); return { x: bx.x + bx.width / 2, y: bx.y + Math.min(bx.height / 2, 18) }; };
-  const pick = async sel => { const c = await center(sel); await p.mouse.move(c.x, c.y); await p.waitForTimeout(250); const up = await p.evaluate(s => document.querySelector(s).classList.contains('cv-pg-up'), sel); await p.mouse.click(c.x, c.y); await p.waitForTimeout(350); return up; };
+  const settled = async sel => { let a = ''; for (let i = 0; i < 40; i++) { const z = JSON.stringify(await p.locator(sel).first().boundingBox()); if (z === a) return; a = z; await p.waitForTimeout(100); } };   // the page narrows as the studio docks: wait until the part stands still
+  const pick = async sel => { await settled(sel); const c = await center(sel); await p.mouse.move(c.x, c.y); await p.waitForTimeout(250); const up = await p.evaluate(s => document.querySelector(s).classList.contains('cv-pg-up'), sel); await p.mouse.click(c.x, c.y); await p.waitForTimeout(350); return up; };
   const key = async a => { await p.click('#cv-ptools .cv-pk[data-a="' + a + '"]'); await p.waitForTimeout(400); };
   await boot();
   await p.evaluate(() => { LV.studio.open('page'); }); await p.waitForTimeout(900);

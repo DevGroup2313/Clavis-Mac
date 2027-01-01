@@ -598,6 +598,27 @@ public class MainActivity extends Activity {
             return true;
         }
 
+        /* build 224: Iter, the VPN app, where it is on this tablet: Travel's key opens it at a country (two letters, nothing else), and it
+           connects only when a person presses its globe. Without Iter Travel shows no key. */
+        @JavascriptInterface
+        public boolean iterHere() {
+            try { return new Intent(Intent.ACTION_VIEW, Uri.parse("iter:US")).resolveActivity(getPackageManager()) != null; }
+            catch (RuntimeException e) { return false; }
+        }
+
+        @JavascriptInterface
+        public boolean iterOpen(final String country) {
+            final String code = country == null ? "" : country.toUpperCase(java.util.Locale.ROOT);
+            if (!code.matches("[A-Z]{2}") || !iterHere()) return false;
+            runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("iter:" + code)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
+                    catch (RuntimeException e) { /* Iter was removed a moment ago */ }
+                }
+            });
+            return true;
+        }
+
         /* Display's "Pages you open": in Clavis, or in the tablet's browser */
         @JavascriptInterface
         public void pages(final String mode) {

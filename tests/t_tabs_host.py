@@ -166,4 +166,51 @@ ok(not U("file://elsewhere" + u[7:]), "nor a file on another machine")
 ok(m.links_given([os.path.join(d, "page.html"), "https://example.com/", "--flag", os.path.join(d, "notes.txt")]) == [u, "https://example.com/"],
    "a start given a file and a link opens both, and nothing else")
 
+print("9. build 224: Travel's key that opens Iter, the VPN app, where it is on this computer")
+class Work:
+    here = True; opened = []
+    @staticmethod
+    def sharedWorkspace(): return Work
+    @staticmethod
+    def URLForApplicationToOpenURL_(u): return "file:///Applications/Iter.app" if Work.here and u == "iter:US" else None
+    @staticmethod
+    def openURL_(u): Work.opened.append(u); return True
+fakeAK.NSWorkspace = Work
+kept_found, kept_platform = sys.modules.get("Foundation"), sys.platform
+found = types.ModuleType("Foundation"); found.NSURL = types.SimpleNamespace(URLWithString_=lambda t: t); sys.modules["Foundation"] = found
+reg = types.ModuleType("winreg"); reg.HKEY_CLASSES_ROOT = 0; reg.command = None; reg.asked = []
+class Key:
+    def __enter__(self): return self
+    def __exit__(self, *a): return False
+def open_key(root, path):
+    reg.asked.append(path)
+    if reg.command is None: raise FileNotFoundError(2, "no such key")
+    return Key()
+reg.OpenKey = open_key; reg.QueryValueEx = lambda key, name: (reg.command, 1); sys.modules["winreg"] = reg
+started = []; kept_start = getattr(os, "startfile", None); os.startfile = started.append
+api = m.Api.__new__(m.Api)
+try:
+    sys.platform = "darwin"
+    ok(api.iter_here() is True and Work.opened == [], "the Mac: Iter is there when a program answers its links, and asking opens nothing")
+    ok(api.iter_open("fr") is True and Work.opened == ["iter:FR"], "the Mac: its link opens, the country in capitals (%s)" % Work.opened)
+    bad = ["", None, "F", "FRA", "F1", "FR/x", "FR\n", " FR", "FR; open x", "https://example.com", "\u00e9\u00e9", 7, ["FR"]]
+    ok(not any(api.iter_open(x) for x in bad) and Work.opened == ["iter:FR"], "nothing but two letters is ever handed over")
+    Work.here = False
+    ok(api.iter_here() is False and api.iter_open("FR") is False and len(Work.opened) == 1, "the Mac without Iter: no, and nothing opens")
+    sys.platform = "win32"
+    ok(api.iter_here() is False and api.iter_open("US") is False and started == [], "Windows without Iter: no, and nothing opens")
+    reg.command = '"C:\\Program Files\\Iter\\Iter.exe" "%1"'
+    ok(api.iter_here() is True and started == [] and set(reg.asked) == {r"iter\shell\open\command"}, "Windows: Iter is there when its links are registered, and asking opens nothing")
+    ok(api.iter_open("ht") is True and started == ["iter:HT"] and not any(api.iter_open(x) for x in bad) and len(started) == 1, "Windows: its link opens, two letters and nothing else (%s)" % started)
+    reg.command = ""
+    ok(api.iter_here() is False, "Windows: an empty registration is no Iter")
+    sys.platform = "linux"
+    ok(api.iter_here() is False and api.iter_open("FR") is False, "any other computer: no")
+finally:
+    sys.platform = kept_platform
+    if kept_found is None: sys.modules.pop("Foundation", None)
+    else: sys.modules["Foundation"] = kept_found
+    if kept_start is None: del os.startfile
+    else: os.startfile = kept_start
+
 print("%d passed, %d failed" % (passed, failed)); sys.exit(1 if failed else 0)

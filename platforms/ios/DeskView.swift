@@ -109,7 +109,12 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
     override func viewDidLoad() {
         super.viewDidLoad()
         webView.load(URLRequest(url: DeskViewController.entryURL))
+        NotificationCenter.default.addObserver(self, selector: #selector(cameBack),
+                                               name: UIApplication.didBecomeActiveNotification, object: nil)
     }
+
+    /// build 224: Iter may have been installed, or removed, while Clavis was away
+    @objc private func cameBack() { tellIter() }
 
     override var preferredStatusBarStyle: UIStatusBarStyle {
         return lightTop ? .darkContent : .lightContent
@@ -140,7 +145,13 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
       var pages = function (mode) {
         try { window.webkit.messageHandlers.shellBrowse.postMessage({ pages: String(mode || 'clavis') }); } catch (e) {}
       };
-      window.CarpeNative = { saveFile: send, browse: browse, browsePrivate: browsePrivate, canPrivate: canPrivate, pages: pages };
+      var iterHere = function () { return window.__iterHere === true; };
+      var iterOpen = function (cc) {
+        cc = String(cc || '').toUpperCase(); if (!/^[A-Z]{2}$/.test(cc) || !iterHere()) return false;
+        try { window.webkit.messageHandlers.shellBrowse.postMessage({ iter: cc }); return true; } catch (e) { return false; }
+      };
+      window.CarpeNative = { saveFile: send, browse: browse, browsePrivate: browsePrivate, canPrivate: canPrivate, pages: pages,
+        iterHere: iterHere, iterOpen: iterOpen };
       window.InkwellNative = window.InkwellNative || { saveFile: send };
       window.pywebview = window.pywebview || {};
       window.pywebview.api = window.pywebview.api || {};
@@ -239,6 +250,7 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
         case "shellBrowse":
             guard let body = message.body as? [String: Any] else { return }
             if let mode = body["pages"] as? String { pagesInside = mode != "outside" }
+            if let code = body["iter"] as? String { openIter(code) }
             if let lang = body["lang"] as? String, ShellWords.langs.contains(lang) { pageLang = lang }
             if let text = body["url"] as? String, let url = URL(string: text),
                let scheme = url.scheme?.lowercased(), ["http", "https"].contains(scheme) {
@@ -247,6 +259,20 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
         default:
             break
         }
+    }
+
+    /* build 224: Iter, the VPN app, where it is on this device: Travel's key opens it at a country (two letters, nothing else), and it
+       connects only when a person presses its globe. Without Iter Travel shows no key. Info.plist names its links
+       (LSApplicationQueriesSchemes), or the system would always answer no. */
+    private func tellIter() {
+        guard let link = URL(string: "iter:US") else { return }
+        let here = UIApplication.shared.canOpenURL(link)
+        webView.evaluateJavaScript("window.__iterHere = \(here);", completionHandler: nil)
+    }
+
+    private func openIter(_ code: String) {
+        guard code.range(of: "^[A-Z]{2}$", options: .regularExpression) != nil, let link = URL(string: "iter:" + code) else { return }
+        UIApplication.shared.open(link, options: [:], completionHandler: nil)
     }
 
     /// "rgb(r,g,b)" from the page -> a colour; nil if it is not one
@@ -379,6 +405,7 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        tellIter()
         if DeskViewController.pageTest && !pageTestSent {
             pageTestSent = true
             webView.evaluateJavaScript(DeskViewController.pageTestJS, completionHandler: nil)

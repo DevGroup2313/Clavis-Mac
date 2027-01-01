@@ -26,12 +26,15 @@ const go = u => u + (u.includes('?') ? '&' : '?') + 'nosw';
     await p.goto(go(url)); await p.waitForFunction(() => window.__cvReady === true, null, { timeout: 30000 });
     return { ctx, p, errs };
   }
+  /* build 224: nine choices now, English (UK), English (US) and the seven other languages, and they stand three by three */
+  const NINE = 'English (UK)|English (US)|Français|Kreyòl|Español|Português|Italiano|Nederlands|Deutsch';
   const menuLang = async p => p.evaluate(() => {
     const row = document.getElementById('mn-lang'), seg = row && row.querySelector('.seg'), ks = seg ? [...seg.querySelectorAll('.key')] : [];
     const r = seg && seg.getBoundingClientRect(), sh = document.querySelector('.sheet.mn-sheet'), sr = sh && sh.getBoundingClientRect();
     return { names: ks.map(k => k.textContent.trim()), on: ks.filter(k => k.getAttribute('aria-pressed') === 'true').map(k => k.dataset.v),
       inside: !!(r && sr && ks.every(k => { const q = k.getBoundingClientRect(); return q.left >= sr.left - 1 && q.right <= sr.right + 1 && q.width > 0; })),
-      over: seg ? seg.scrollWidth > seg.clientWidth + 1 : true };
+      over: seg ? seg.scrollWidth > seg.clientWidth + 1 || ks.some(k => k.scrollWidth > k.clientWidth + 1) : true,
+      rows: (() => { const n = []; let at = -99; ks.map(k => { const q = k.getBoundingClientRect(); return q.top + q.height / 2; }).forEach(y => { if (Math.abs(y - at) > 9) { n.push(0); at = y; } n[n.length - 1]++; }); return n; })() };
   });
 
   // ---- English (US) ----
@@ -59,9 +62,10 @@ const go = u => u + (u.includes('?') ? '&' : '?') + 'nosw';
   ok(brit.length === 0, 'Home in English (US) shows no British spelling of Clavis\'s own lines' + (brit.length ? ': ' + brit.join(', ') : ''));
   await p.click('#bar-menu'); await p.waitForSelector('.sheet.mn-sheet .mn'); await p.waitForTimeout(500);
   let m = await menuLang(p);
-  ok(m.names.join('|') === 'English (UK)|English (US)|Français|Kreyòl', 'the Menu lists four languages: ' + m.names.join(', '));
+  ok(m.names.join('|') === NINE, 'the Menu lists its nine choices of language: ' + m.names.join(', '));
+  ok(m.rows.join() === '3,3,3', 'three by three, none left alone on a line (' + m.rows.join() + ')');
   ok(m.on.join() === 'en-US', 'English (US) is the one marked (' + m.on.join() + ')');
-  ok(m.inside && !m.over, 'by Day the four keys sit inside the Menu, nothing cut off');
+  ok(m.inside && !m.over, 'by Day the nine keys sit inside the Menu, nothing cut off');
   const mr = await p.evaluate(() => { const r = document.getElementById('mn-lang').getBoundingClientRect(); return { x: Math.max(0, r.left - 12), y: Math.max(0, r.top - 10), width: r.width + 24, height: r.height + 20 }; });
   await p.screenshot({ path: out + '/menu-lang-day.png', clip: mr });
   // English (UK) from the Menu, then English (US) again
@@ -88,7 +92,7 @@ const go = u => u + (u.includes('?') ? '&' : '?') + 'nosw';
   await p.click('#bar-menu'); await p.waitForSelector('.sheet.mn-sheet .mn'); await p.waitForTimeout(500);
   m = await menuLang(p);
   const nt = await p.evaluate(() => ({ dress: document.documentElement.getAttribute('data-dress'), ink: [...document.querySelectorAll('#mn-lang .seg .key')].map(k => getComputedStyle(k).color) }));
-  ok(nt.dress === 'night' && m.inside && !m.over && m.on.join() === 'en-US', 'by Night the same four keys, inside the Menu, English (US) marked');
+  ok(nt.dress === 'night' && m.inside && !m.over && m.on.join() === 'en-US', 'by Night the same nine keys, inside the Menu, English (US) marked');
   const mr2 = await p.evaluate(() => { const r = document.getElementById('mn-lang').getBoundingClientRect(); return { x: Math.max(0, r.left - 12), y: Math.max(0, r.top - 10), width: r.width + 24, height: r.height + 20 }; });
   await p.screenshot({ path: out + '/menu-lang-night.png', clip: mr2 });
   ok(errs.length === 0, 'no errors on the page' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
@@ -99,7 +103,7 @@ const go = u => u + (u.includes('?') ? '&' : '?') + 'nosw';
   ({ ctx, p, errs } = await open({ door: false, lang: 'en-US', motion: 'still' }, { width: 390, height: 844 }));
   await p.click('#bar-menu'); await p.waitForSelector('.sheet.mn-sheet .mn'); await p.waitForTimeout(500);
   m = await menuLang(p);
-  ok(m.names.length === 4 && m.inside && !m.over, 'the four keys fit the Menu on a phone');
+  ok(m.names.length === 9 && m.inside && !m.over && m.rows.join() === '3,3,3', 'the nine keys fit the Menu on a phone, three by three (' + m.rows.join() + ')');
   const pr = await p.evaluate(() => { const r = document.getElementById('mn-lang').getBoundingClientRect(); return { x: Math.max(0, r.left - 6), y: Math.max(0, r.top - 8), width: Math.min(innerWidth, r.width + 12), height: r.height + 16 }; });
   await p.screenshot({ path: out + '/menu-lang-phone.png', clip: pr });
   await ctx.close();
@@ -109,7 +113,7 @@ const go = u => u + (u.includes('?') ? '&' : '?') + 'nosw';
   ({ ctx, p, errs } = await open(null));
   const dr = await p.evaluate(() => { const segs = [...document.querySelectorAll('.seg')].filter(s => [...s.querySelectorAll('.key')].some(k => k.dataset.v === 'en-US'));
     const s = segs[0]; return s ? { names: [...s.querySelectorAll('.key')].map(k => k.textContent.trim()), on: [...s.querySelectorAll('.key')].filter(k => k.getAttribute('aria-pressed') === 'true').map(k => k.dataset.v) } : null; });
-  ok(!!dr && dr.names.length === 4 && dr.on.join() === 'en', 'the door lists the four languages, English (UK) marked at first' + (dr ? ' (' + dr.names.join(', ') + ')' : ''));
+  ok(!!dr && dr.names.join('|') === NINE && dr.on.join() === 'en', 'the door lists the nine choices, English (UK) marked at first' + (dr ? ' (' + dr.names.join(', ') + ')' : ''));
   if (dr) {
     await p.evaluate(() => { const s = [...document.querySelectorAll('.seg')].find(s => [...s.querySelectorAll('.key')].some(k => k.dataset.v === 'en-US')); s.querySelector('.key[data-v="en-US"]').click(); });
     await p.waitForTimeout(500);
@@ -117,6 +121,14 @@ const go = u => u + (u.includes('?') ? '&' : '?') + 'nosw';
     ok(dv.html === 'en-US' && dv.code === 'en-US', 'choosing English (US) at the door sets it');
   }
   await ctx.close();
+  // ---- the door at ten sizes (build 224): nothing of it lies under the languages or under Day, Auto and Night, and no key is cut ----
+  for (const [w, h] of [[360, 780], [390, 844], [600, 900], [720, 900], [721, 900], [834, 1112], [1024, 600], [1280, 640], [1280, 800], [1440, 900]]) {
+    ({ ctx, p, errs } = await open(null, { width: w, height: h })); await p.waitForSelector('.door-langs'); await p.waitForTimeout(500);
+    const z = await p.evaluate(() => { const q = e => e.getBoundingClientRect(), hit = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1, L = document.querySelector('.door-langs'), D = document.querySelector('.dress3'), bad = [];
+      [...document.querySelectorAll('#door h1,#door .strap,#door .motto,#door .door-tour,#door li,#door .acts .key,#door canvas')].filter(e => e.getClientRects().length).forEach(e => { if (hit(q(L), q(e))) bad.push('the languages over ' + (e.id || e.className)); if (hit(q(D), q(e))) bad.push('Day, Auto and Night over ' + (e.id || e.className)); });
+      if (hit(q(L), q(D))) bad.push('the languages over Day, Auto and Night'); [...L.querySelectorAll('.key')].forEach(k => { if (k.scrollWidth > k.clientWidth + 1 || q(k).left < 0 || q(k).right > innerWidth) bad.push(k.textContent + ' cut'); }); return [...new Set(bad)]; });
+    ok(!z.length, 'the door at ' + w + ' by ' + h + ': nothing lies over anything' + (z.length ? ': ' + z.join(', ') : '')); await ctx.close();
+  }
   await b.close();
   console.log((fail ? 'FAILED ' : 'passed ') + pass + ' of ' + (pass + fail));
   process.exit(fail ? 1 : 0);

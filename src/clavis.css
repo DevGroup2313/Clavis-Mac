@@ -331,6 +331,9 @@ html[data-depth="flat"] .qbox:focus-within{box-shadow:0 0 0 3px rgba(216,176,92,
 .rdrawer .dtabs{position:absolute;left:1.4rem;top:-1.82rem;display:flex;gap:.35rem;z-index:2}
 .rdrawer .dtab{padding:.5rem .95rem .7rem;font-size:.76rem}
 @media (max-width:720px){.rdrawer .dtabs{left:.8rem}}
+/* build 224: on a phone the three tabs stay inside the page in every language (“Wetenschappelijk” is a long word) */
+@media (max-width:380px){.rdrawer .dtabs{left:.6rem;gap:.25rem}.rdrawer .dtab{padding-left:.66rem;padding-right:.66rem}}
+@media (max-width:440px){html:lang(nl) .rdrawer .dtabs{left:.6rem;gap:.25rem}html:lang(nl) .rdrawer .dtab{padding-left:.5rem;padding-right:.5rem;font-size:.72rem}html:lang(nl) .rdrawer .dtab .ix{margin-right:.25rem;letter-spacing:.06em}}
 .tabs{display:flex;align-items:center;gap:.3rem;margin-top:.45rem;overflow-x:auto;padding:.45rem .6rem .8rem;margin-left:-.6rem;margin-right:-.6rem;margin-bottom:-.45rem}
 .tab{flex:none;border:1px solid transparent;background:transparent;cursor:pointer;font-size:.85rem;font-weight:600;color:var(--ink-2);padding:.32rem .85rem;min-height:2rem;
   border-radius:999px;display:inline-flex;gap:.35rem;align-items:center;transition:background-color .15s ease,color .15s ease}
@@ -1448,10 +1451,16 @@ html[data-dress="night"] .tv-g{color:var(--ink-2);background:rgba(214,190,140,.0
 .tv-gc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:.6rem}
 .tv-gt{display:grid;gap:.05rem;min-width:0}.tv-gt>b{font-size:.84rem;font-weight:650;line-height:1.3;color:var(--t-ink,var(--ink))}
 .tv-gw{font-size:.74rem;line-height:1.38;color:var(--ink-3)}.tv-gw b{font-weight:650;color:var(--t-ink,var(--ink))}
+.tv-keys{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:flex-end}
 .tv-ic{display:inline-flex;width:1.15rem;height:1.15rem;color:var(--t-ink,var(--accent))}
 .tv-ic svg{width:100%;height:100%}.tv-gp .tv-ic svg{fill:currentColor}
 .tv-sw .track{width:2.3rem;height:1.34rem}.tv-sw .track::after{width:1rem;height:1rem}.tv-sw input:checked + .track::after{transform:translateX(.94rem)}
 .tv-sw input:disabled + .track{opacity:.45;cursor:not-allowed}
+/* build 224: in the five newer languages, whose words run longer, and beside Iter's key, a short window keeps the page on one screen */
+@media (min-width:901px) and (max-height:860px){html:is(:lang(es),:lang(pt),:lang(it),:lang(nl),:lang(de)) .tv-form{margin:.5rem 0 .55rem;padding:.7rem 1rem .65rem}
+  html:is(:lang(es),:lang(pt),:lang(it),:lang(nl),:lang(de)) .tv-pane{gap:.45rem;padding:.7rem 1rem}
+  .travel:has(#tv-iter) .tv-form{margin:.5rem 0 .55rem;padding:.7rem 1rem .65rem}
+  .travel:has(#tv-iter) .tv-pane{gap:.45rem;padding:.7rem 1rem}}
 html[data-dress="night"] .tv-guard{background:linear-gradient(180deg,rgba(205,176,220,.075),rgba(205,176,220,.035));box-shadow:0 0 0 1px var(--hair),inset 0 1px 0 rgba(255,255,255,.04)}
 html[data-dress="night"] .tv-ic{color:var(--accent)}
 html[data-dress="night"] .tv-gt>b,html[data-dress="night"] .tv-gw b{color:var(--ink)}
@@ -2401,6 +2410,7 @@ html[data-dress="night"] #cv-studio .st-depth[data-depth="deep"] .key.st-dkey{--
 #cv-studio .st-folder{position:relative;display:flex;flex-direction:column;padding-top:1.4rem}
 #cv-studio .st-ftab{position:absolute;top:0;left:.6rem;max-width:calc(100% - 1.2rem);padding:.3rem .6rem;border-radius:8px 8px 0 0;background:var(--t1,var(--paper-2));box-shadow:inset 0 0 0 1px var(--st-hair);
   font:600 .52rem/1.2 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:440px){html:lang(de) #cv-studio .st-ftab{font-size:.5rem;letter-spacing:.02em}}   /* build 224: “Auf deinem Schreibtisch (oder Das wartet auf dich)”, whole on a phone */
 #cv-studio .st-fface{display:flex;flex-direction:column;gap:.5rem;height:5.4rem;padding:.85rem;border-radius:4px 12px 12px 12px;background:linear-gradient(var(--st-h1),var(--st-h2));
   box-shadow:var(--st-pop),4px 4px 0 -1px var(--paper-2),4px 4px 0 0 var(--st-hair)}
 #cv-studio .st-fface i{display:block;height:1px;background:rgba(var(--gw),.6)}
@@ -3096,7 +3106,7 @@ html .sheet.mn-sheet .mn .key.mn-row.mn-wide .mn-t b{font-size:.84rem}
 html .sheet.mn-sheet .mn .mn-grid .key.mn-row,html .sheet.mn-sheet .mn .mn-group[data-group="clavis"] .key.mn-row{flex-direction:column;align-items:center;justify-content:center;
   gap:.4rem;min-height:0;width:100%;padding:.68rem .3rem .58rem;border-radius:15px;text-align:center}
 .sheet.mn-sheet .mn .mn-grid .mn-t{align-items:center;max-width:100%}
-.sheet.mn-sheet .mn .mn-grid .mn-t b{font-family:var(--serif);font-weight:600;font-size:.94rem;letter-spacing:.01em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sheet.mn-sheet .mn .mn-grid .mn-t b{font-family:var(--serif);font-weight:600;font-size:.94rem;letter-spacing:.01em;line-height:1.15;max-width:100%;text-align:center;text-wrap:balance}   /* build 224: a long name (“Informazioni su Clavis”, “Estúdio do autor”) takes a second line, never three dots */
 .sheet.mn-sheet .mn .mn-t small{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* the medallion: a champagne rim, a soft lilac face, a line in Wisteria (Fontes in its family's blue) */
 .sheet.mn-sheet .mn .mn-ico{position:relative;display:grid;place-items:center;flex:none;width:2.4rem;height:2.4rem;border-radius:50%;overflow:hidden;font-size:1.05rem;color:#7d4f86;
@@ -3165,8 +3175,8 @@ html[data-dress="night"] .cs-motto{color:#c3a6d6}
 .cs-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
 html .st-panel.cs .key.cs-tile{flex-direction:column;align-items:center;justify-content:center;gap:.35rem;min-height:0;width:100%;padding:.62rem .3rem .5rem;border-radius:15px;text-align:center}
 .cs-tt{display:flex;flex-direction:column;align-items:center;gap:.08rem;max-width:100%;min-width:0}
-.cs-tt b{font-family:var(--serif);font-weight:600;font-size:.92rem;line-height:1.15;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.cs-tt small{font-size:.66rem;line-height:1.2;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cs-tt b{font-family:var(--serif);font-weight:600;font-size:.92rem;line-height:1.15;letter-spacing:.01em;max-width:100%;text-align:center;text-wrap:balance}
+.cs-tt small{font-size:.66rem;line-height:1.2;color:var(--ink-3);max-width:100%;text-align:center;text-wrap:balance}   /* build 224: a second line rather than three dots */
 html .st-panel.cs .key.cs-tile[aria-pressed="true"]{background:linear-gradient(180deg,#fbf6fc,#efe3f3)}
 html .st-panel.cs .key.cs-tile[aria-pressed="true"] .cs-tt b{color:#6a3f73}
 html[data-dress="night"] .st-panel.cs .key.cs-tile[aria-pressed="true"]{background:linear-gradient(180deg,#3d3047,#2c2234)}
@@ -3207,9 +3217,9 @@ html[data-dress="night"] .cs-medal::after{background:linear-gradient(115deg,rgba
 .cs-gh{display:flex;align-items:center;gap:.6rem;font:600 .6rem/1.3 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3)}
 .cs-gh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(190,156,92,.55),rgba(190,156,92,0))}
 .cs-srcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.1rem .9rem}
-.cs-src{display:grid;grid-template-columns:.55rem minmax(0,1fr) auto;align-items:center;gap:.45rem;padding:.16rem 0;font-size:.8rem}
+.cs-src{display:grid;grid-template-columns:.55rem minmax(max-content,1fr) minmax(0,auto);align-items:center;gap:.45rem;padding:.16rem 0;font-size:.8rem}
 .cs-sn{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cs-sv{color:var(--ink-3);font-size:.7rem;white-space:nowrap}
+.cs-sv{color:var(--ink-3);font-size:.7rem;line-height:1.2;text-align:right;text-wrap:balance}   /* build 224: the source’s name stays whole; what is said of it takes a second line where it is long (“Non connectée (Affichage, Recherche)”) */
 .cs-dot{width:.55rem;height:.55rem;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink-3)}
 .cs-src[data-s="ok"] .cs-dot{background:#7d4f86;box-shadow:none}
 .cs-src[data-s="look"] .cs-dot{background:#be9c5c;box-shadow:none}
@@ -4047,13 +4057,25 @@ html[data-dress="night"] .door157 .door148 .acts #door-open.key.primary:not(#sn-
 html[data-dress="night"] .door157 .door148 .acts #door-open.key.primary:not(#sn-new):hover{color:#e6d6ef !important;background:linear-gradient(180deg,#42324d,#302439) !important}
 html[data-motion="still"] .door157 .door148 .acts #door-open.key.primary:not(#sn-new):hover{transform:none}
 /* the language, at the door's top left, facing Day, Auto and Night at its right */
-/* build 216: four languages (English (UK), English (US), Français, Kreyòl). On a narrow screen they sit as two even pairs, so no key is
-   ever left alone on a second line; by Day and by Night alike, since only their places change */
-@media (max-width:440px){.seg.seg-lang{display:grid;grid-template-columns:1fr 1fr;box-sizing:border-box}.seg.seg-lang .key{justify-content:center;text-align:center}
-  .mn .mn-lang .seg.seg-lang{width:100%}}
+/* build 216: four languages; build 224: nine (English (UK), English (US), Français, Kreyòl, Español, Português, Italiano, Nederlands, Deutsch).
+   They stand three by three wherever they are chosen (the Menu, Display, Settings, a narrow window), so no key is ever left alone on a last
+   line; the door keeps them on one line where the window is wide and tall enough to hold it clear of the name. By Day and by Night alike,
+   since only their places change */
+.seg.seg-lang{display:inline-grid;grid-template-columns:repeat(3,auto);box-sizing:border-box;max-width:100%}
+.seg.seg-lang .key{justify-content:center;text-align:center;white-space:nowrap}
+.mn .mn-lang .seg.seg-lang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+@media (max-width:440px){.seg.seg-lang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.seg.seg-lang .key{padding-left:.3rem;padding-right:.3rem}}
+@media (min-width:1100px) and (min-height:700px){.door157 > .door-langs.seg-lang{display:inline-flex;flex-wrap:nowrap}}
 .door157 > .door-langs{position:fixed;top:clamp(.9rem,2.2vh,1.4rem);left:clamp(.9rem,2.2vw,1.6rem);z-index:2}
 .door157 > .door-langs .key{min-height:1.7rem;padding:0 .7rem;font-size:.84rem}
-@media (max-width:600px){.door157 > .door-langs{position:absolute}}
+/* build 224: on a phone or a narrow window the nine languages have a row of their own under Day, Auto and Night, and the astrolabe begins
+   below them, so nothing lies over anything */
+@media (max-width:720px){
+  .door157 > .dress3{position:absolute}
+  .door157 > .door-langs.seg-lang{position:absolute;top:calc(clamp(.9rem,2.2vh,1.4rem) + 2.6rem);left:0;right:0;margin:0 auto;width:min(26rem,calc(100% - 1.8rem))}
+  .door157 .door-card.door148{padding-top:10.2rem}
+}
+@media (min-width:721px) and (max-width:860px){.door157 > .door-langs.seg-lang .key{padding:0 .3rem;font-size:.8rem}}
 
 /* ============ build 173: the search's Home given room. Her words (3 December 2026): "Everything on Clavis' search engine home page looks
    compacted and compressed into one central point on the page. I want you to give it some spacing between ... I mainly want you to place the
@@ -4472,6 +4494,8 @@ html[data-dress=night]{--bc-1:#24171f;--bc-2:#1a1017;--bc-3:#0e080c;--bc-rim:rgb
 .book-cover.cv-panels .cov-pnl-title span{font-family: var(--cd-display); font-size: 12px; font-weight: 700; letter-spacing: 0.05em; line-height: 1.16; background-image: linear-gradient(180deg, #e6cf94 0%, #cdb068 45%, #b89a52 74%, #ddc684 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 1px 1px rgba(0,0,0,0.6);}
 .book-cover.cv-panels .cov-pnl-author span{font-family: var(--cd-display); font-size: 8.5px; letter-spacing: 0.12em; text-transform: uppercase; background-image: linear-gradient(180deg, #e8d6a0, #b8923f); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;}
 .cov-author{position: absolute; bottom: 22px; left: 0; right: 0; box-sizing: border-box; padding: 0 16px; font-family: var(--cd-display); font-size: 9px; font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #cdb074; background-image: linear-gradient(180deg, #e8d6a0, #b8923f); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; z-index: 2;}
+/* build 224: “aufbewahrte Seiten”, “páginas guardadas”: Clavis’s own words under the count, on a second line where the cover is too narrow for them (an author’s list, which is not ours, still ends in three dots) */
+#home-library .cov-author{white-space:normal;text-overflow:clip;line-height:1.2;text-wrap:balance;padding:0 12px;bottom:18px}
 .book-cover .cov-check, .book-spine .spine-check{position: absolute; top: 6px; right: 7px; font-size: 11px; color: #f3e2a8; z-index: 3; text-shadow: 0 1px 2px rgba(0,0,0,0.6);}
 .book-cover.cv-single .cov-frame2{display: none;}
 .book-cover.cv-single .cov-frame{inset: 9px;}
@@ -4838,6 +4862,7 @@ html[data-dress="night"] .cvt-ab-h{color:#cdb0dc}
 .cvt-row{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 13px}
 .cvt-row .cvt-em{width:auto;height:auto;background:none;box-shadow:none;font-size:1.25rem}
 .cvt-row b{display:block;font:600 1.1rem/1.2 var(--serif);color:var(--ink)}
+html:is(:lang(de),:lang(nl)) .cvt-row b{font-size:.96rem;line-height:1.35}   /* “Nutzungsbedingungen”, “Gebruiksvoorwaarden”: one long word, whole in its card */
 .cvt-row span span{display:block;margin-top:3px;font:500 .92rem/1.38 var(--serif);color:var(--ink-2)}
 /* the reader (terms, notice or licence), a sheet of Clavis's own with Back to About at its foot */
 .sheet.cvt-reading{width:min(640px,calc(100vw - 1.5rem))}
@@ -4949,7 +4974,7 @@ html[data-dress="day"] #vesta .vs-tab[aria-selected="true"] .vs-tab-s{color:var(
 @keyframes vsRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 html[data-motion="still"] #vesta .vs-parts .sc-card,html[data-sc-calm] #vesta .vs-parts .sc-card{animation:none !important}
 @media (max-width:860px){#vesta .vs-head{grid-template-columns:1fr;gap:1rem}#vesta .vs-pool{min-height:270px;height:270px}#vesta .vs-title{font-size:2.5rem}}
-@media (max-width:760px){#vesta .vs-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}#vesta .vs-tab{min-height:80px;padding:.7rem .75rem}}
+@media (max-width:760px){#vesta .vs-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}#vesta .vs-tab{min-height:80px;padding:.7rem .75rem}#vesta .vs-tab-s{-webkit-line-clamp:5}}   /* build 224: on a phone the line under each name is read whole */
 /* Calm mode: every movement stopped, as Still does */
 html[data-sc-calm]{--dur:0}
 html[data-sc-calm] *,html[data-sc-calm] *::before,html[data-sc-calm] *::after{animation:none !important;transition:none !important}
@@ -5042,7 +5067,7 @@ html[data-dress="night"] .pd-mk{color:#efe5fa;background:radial-gradient(circle 
 /* the Time report */
 .pd-rsec{display:grid;gap:.32rem}
 .pd-rrow{display:grid;grid-template-columns:.62rem minmax(0,7.2rem) minmax(0,1fr) 5.4rem;align-items:center;gap:.55rem;font-size:.8rem}
-.pd-rn{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd-rn{color:var(--ink-2);line-height:1.2;text-wrap:balance}   /* build 224: a second line rather than three dots */
 .pd-rbar{height:7px;border-radius:4px;background:var(--hair);overflow:hidden}
 .pd-rbar i{display:block;height:100%;border-radius:4px;background:var(--pd)}
 .pd-rv{text-align:right;font-size:.74rem;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
