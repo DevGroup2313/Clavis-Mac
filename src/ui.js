@@ -16,8 +16,8 @@ UI.seg=function(opts,val,on,label){var g=h("div.seg",{role:"group","aria-label":
 UI.when=function(t){if(!t)return "";var d=new Date(t);if(isNaN(d))return "";var days=(Date.now()-d)/864e5;
   if(days<1&&days>=0)return LV.time(d);
   return LV.date(d,{day:"numeric",month:"short",year:days>300?"numeric":undefined});};
-UI.ago=function(t){var m=Math.round((Date.now()-t)/6e4);if(m<1)return T("just now","à l’instant");if(m<60)return T(m+" min ago","il y a "+m+" min","sa gen "+m+" minit");var hh=Math.round(m/60);
-  if(hh<24){var p=LV.plural(hh,"hour","hours","heure","heures");return T(p+" ago","il y a "+p,"sa gen "+p);}return UI.when(t);};
+UI.ago=function(t){var m=Math.round((Date.now()-t)/6e4);if(m<1)return T("just now","à l’instant");if(m<60)return T(m+" min ago","il y a "+m+" min","sa gen "+m+" minit",LV.w("{0} min ago",m));var hh=Math.round(m/60);
+  if(hh<24){var p=LV.plural(hh,"hour","hours","heure","heures");return T(p+" ago","il y a "+p,"sa gen "+p,LV.w("{0} ago",p));}return UI.when(t);};
 
 /* ---------- sheets: one at a time, Esc to close, focus kept inside and given back after ---------- */
 var openSheet=null;
@@ -409,7 +409,7 @@ UI.home=function(m){var mode=LV.S.mode,v=h("div.view.home.h109");m.appendChild(v
     /* build 173, her words (3 December 2026): "I want to be able to select and remove past searches from the 'Pick up where you left off'
        folder": each search has its own remove key (×) at its end, and Choose lets several be ticked and removed at once. A search removed is
        forgotten every time it was made, in History too (src/offline.js forgetSearch). */
-    var picked={},rm=null;function count(){var n=Object.keys(picked).length;if(rm){rm.disabled=!n;rm.textContent=n?T("Remove "+n,"Retirer "+n,"Retire "+n):T("Remove","Retirer","Retire");}}
+    var picked={},rm=null;function count(){var n=Object.keys(picked).length;if(rm){rm.disabled=!n;rm.textContent=n?T("Remove "+n,"Retirer "+n,"Retire "+n,LV.w("Remove {0}",n)):T("Remove","Retirer","Retire");}}
     function forget(list){Promise.all(list.map(function(q){return LV.hist.forgetSearch(q);})).then(function(){LV.toast(list.length>1?T("Searches removed.","Recherches retirées.","Rechèch yo retire."):T("Search removed.","Recherche retirée.","Rechèch la retire."));UI.render();});}
     var acts=h("div.acts.pk",null,qs.map(function(e){var k=UI.key((e.mode==="scholarly"?"🎓 ":"")+e.q,function(){if(c.classList.contains("pk-choosing")){cb.checked=!cb.checked;tick();return;}LV.set("mode",e.mode||"everyday");UI.bar();UI.submit(e.q);},"small",
       {"data-tip":(e.mode==="scholarly"?T("Search the scholarly record again for this","Chercher à nouveau ceci dans la recherche savante","Chèche sa ankò nan rechèch akademik"):T("Search for this again","Chercher ceci à nouveau","Chèche sa ankò"))});

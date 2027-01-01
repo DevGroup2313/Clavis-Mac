@@ -261,7 +261,7 @@ function plainSheet(mode){
     res.appendChild(sec(T("Dates and times","Dates et heures","Dat ak lè"),r.when,true));
     res.appendChild(sec(T("Links and e-mail addresses","Liens et adresses e-mail","Lyen ak adrès imèl"),r.links,false));
     res.appendChild(sec(T("Amounts","Montants","Montan"),r.money,false));
-    res.appendChild(h("p.vs-len",{text:T(r.words+" words, about "+r.min+" min to read",r.words+" mots, environ "+r.min+" min de lecture",r.words+" mo, anviwon "+r.min+" min pou li")}));
+    res.appendChild(h("p.vs-len",{text:T(r.words+" words, about "+r.min+" min to read",r.words+" mots, environ "+r.min+" min de lecture",r.words+" mo, anviwon "+r.min+" min pou li",LV.w("{0} words, about {1} min to read",r.words,r.min))}));
     res.appendChild(h("p.vs-note",{text:T("Clavis does not guess the tone or the meaning. Each line above is quoted as written.","Clavis ne devine ni le ton ni le sens. Chaque ligne ci-dessus est citée telle qu’elle est écrite.","Clavis pa devine ton an ni sans lan. Chak liy anlè a site jan l ekri a.")}));}
   function reply(){var t=ta.value.trim();LV.clear(res);if(!t){ta.focus();return;}
     var out=h("textarea.field.vs-ta.vs-outline",{rows:"10",id:"vs-reply-text","aria-label":T("Your reply","Votre réponse","Repons ou")});out.value=outline(plainRead(t));
@@ -293,7 +293,7 @@ function mmss(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+("0"+s%
 function status(k){
   if(k==="today"){if(SC.lowToday())return T("A low-energy day: only the essentials","Un jour à faible énergie : l’essentiel seulement","Yon jou ki gen ti enèji: sèlman sa ki esansyèl");
     var t=SC.on("tiny")?SC.current():null,i=nextIdx(t);
-    if(t&&i>=0)return T("Step "+(i+1)+" of "+t.steps.length+": ","Étape "+(i+1)+" sur "+t.steps.length+" : ","Etap "+(i+1)+" sou "+t.steps.length+": ")+trunc(t.steps[i].t,70);
+    if(t&&i>=0)return T("Step "+(i+1)+" of "+t.steps.length+": ","Étape "+(i+1)+" sur "+t.steps.length+" : ","Etap "+(i+1)+" sou "+t.steps.length+": ",LV.w("Step {0} of {1}: ",i+1,t.steps.length))+trunc(t.steps[i].t,70);
     var r=SC.on("routines")?SC.suggestedRoutine():null;if(r)return T("A good moment for: ","Un bon moment pour : ","Yon bon moman pou: ")+SC.rName(r).replace(/^\S+\s/,"");
     if(t&&t.steps.length)return T("Every step of ","Toutes les étapes de ","Tout etap ")+Q(t.title,50)+T(" is done"," sont faites"," yo fini");
     var s=LV.session;if(s&&!s.found&&s.intent)return T("You came for: ","Vous cherchiez : ","Ou te vin chèche: ")+Q(s.intent,60);
@@ -302,19 +302,19 @@ function status(k){
     if(m&&m.running)line=(m.phase==="focus"?T("Focus: ","Concentration : ","Konsantrasyon: "):T("Break: ","Pause : ","Poz: "))+mmss(m.remaining)+T(" left"," restantes"," ki rete");
     else if(m&&m.remaining<m.total)line=T("Paused: ","En pause : ","An poz: ")+mmss(m.remaining)+T(" left"," restantes"," ki rete");
     else{var t2=SC.on("tiny")?SC.current():null,i2=nextIdx(t2);line=t2&&i2>=0?T("Next: ","Ensuite : ","Apre sa: ")+trunc(t2.steps[i2].t,60):T("Steps, the Clepsydra and the Inbox","Les étapes, la Clepsydre et la Boîte","Etap yo, Klepsid la ak Bwat la");}
-    if(n)line+=n===1?T(" · 1 thought in the Inbox"," · 1 pensée dans la Boîte"," · 1 panse nan Bwat la"):T(" · "+n+" thoughts in the Inbox"," · "+n+" pensées dans la Boîte"," · "+n+" panse nan Bwat la");
+    if(n)line+=n===1?T(" · 1 thought in the Inbox"," · 1 pensée dans la Boîte"," · 1 panse nan Bwat la"):T(" · "+n+" thoughts in the Inbox"," · "+n+" pensées dans la Boîte"," · "+n+" panse nan Bwat la",LV.w(" · {0} thoughts in the Inbox",n));
     return line;}
   if(k==="calm"){var sz={s:T("Smaller","Plus petit"),m:T("Standard","Standard"),l:T("Larger","Plus grand"),xl:T("Largest","Le plus grand")}[LV.S.text]||T("Standard","Standard");
     return (SC.on("calm")?T("Calm mode on","Mode calme activé","Mòd kalm limen"):T("Calm mode off","Mode calme désactivé","Mòd kalm etenn"))+" · "+T("Text: ","Texte : ","Tèks: ")+sz;}
   var on=SC.rows().filter(function(r){return SC.on(r[0]);}).length,all=SC.rows().length;
-  return T(on+" of "+all+" on",on+" sur "+all+" activées",on+" sou "+all+" limen");}
+  return T(on+" of "+all+" on",on+" sur "+all+" activées",on+" sou "+all+" limen",LV.w("{0} of {1} on",on,all));}
 /* the head's label and its stones: the step in hand, among at most five stones */
 function stepInfo(){var t=SC.on("tiny")?SC.current():null;
   if(!t)return {n:5,c:0,big:T("One step at a time","Une étape à la fois","Yon etap alafwa"),line:""};
   var len=t.steps.length;if(!len)return {n:5,c:0,big:T("Nothing planned yet","Rien de prévu pour l’instant","Anyen poko planifye"),line:t.title};
   var i=nextIdx(t),n=Math.min(5,len);if(i<0)return {n:n,c:n,big:T("Every step done","Toutes les étapes sont faites","Tout etap yo fini"),line:t.title};
   var c=len<=5?i:(i<2?i:(i>len-3?n-(len-i):2));
-  return {n:n,c:c,big:T("Step "+(i+1)+" of "+len,"Étape "+(i+1)+" sur "+len,"Etap "+(i+1)+" sou "+len),line:t.steps[i].t};}
+  return {n:n,c:c,big:T("Step "+(i+1)+" of "+len,"Étape "+(i+1)+" sur "+len,"Etap "+(i+1)+" sou "+len,LV.w("Step {0} of {1}",i+1,len)),line:t.steps[i].t};}
 var lastHead="",IV=0,riseT=0;
 function paint(){var v=$("vesta");if(!v||!v.isConnected)return;
   PARTS.forEach(function(k){var s=v.querySelector('.vs-tab[data-part="'+k+'"] .vs-tab-s');if(s){var x=status(k);if(s.textContent!==x)s.textContent=x;}});

@@ -12,7 +12,7 @@
 (function(){
 "use strict";
 var HOST=window;
-function words(){var L=HOST.LV;return function(en,fr,ht){try{return L&&L.T?L.T(en,fr,ht):en;}catch(e){return en;}};}
+function words(){var L=HOST.LV;return function(en,fr,ht,w){try{return L&&L.T?L.T(en,fr,ht,w):en;}catch(e){return en;}};}
 function night(){try{return !!(HOST.LV&&HOST.LV.night&&HOST.LV.night());}catch(e){return false;}}
 /* build 139, her words (28 November 2026): "Clavis' sticky notes right click copy/paste panel still have the old tan look on both Day and
    Night mode, I want you to change and adjust their colours to match the colour palette of the rest of the app." The menu reads Clavis's
@@ -98,7 +98,9 @@ function clean(html){try{var doc=new DOMParser().parseFromString(String(html||""
   return doc.body.innerHTML;}catch(e){return "";}}
 
 var APPLE=/Mac|iPhone|iPad|iPod/.test(navigator.platform||"")||/Mac OS X|iPhone|iPad/.test(navigator.userAgent||"");
-function key(k,shift){return APPLE?(shift?"⇧":"")+"⌘"+k:"Ctrl+"+(shift?"Shift+":"")+k;}
+/* build 223: the keys as each language's keyboard names them */
+function key(k,shift){if(APPLE)return (shift?"⇧":"")+"⌘"+k;var l="";try{l=HOST.LV&&HOST.LV.lang?HOST.LV.lang():"";}catch(e){}
+  return (l==="de"?"Strg+":"Ctrl+")+(shift?({de:"Umschalt+",es:"Mayús+",it:"Maiusc+"}[l]||"Shift+"):"")+k;}
 
 /* the menu, laid into one window (Clavis's own, or a frame of its own) */
 function install(W){
@@ -152,7 +154,7 @@ function install(W){
       if(!text){note(T("The clipboard is empty.","Le presse-papiers est vide.","Pa gen anyen nan klipbòd la."));return;}
       if(rg&&!plain(t0)){try{t0.focus();var sl=W.getSelection();sl.removeAllRanges();sl.addRange(rg);}catch(e){}}
       insert(t0,text,asPlain?"":r.html);close();},
-    function(){note(T("This device keeps its clipboard private here. Press "+key("V")+" to paste.","Cet appareil garde son presse-papiers privé ici. Appuyez sur "+key("V")+" pour coller.","Aparèy sa a kenbe klipbòd li prive isit la. Peze "+key("V")+" pou kole."));});}
+    function(){note(T("This device keeps its clipboard private here. Press "+key("V")+" to paste.","Cet appareil garde son presse-papiers privé ici. Appuyez sur "+key("V")+" pour coller.","Aparèy sa a kenbe klipbòd li prive isit la. Peze "+key("V")+" pou kole.",HOST.LV&&HOST.LV.w?HOST.LV.w("This device keeps its clipboard private here. Press {0} to paste.",key("V")):null));});}
   function copy(text,cut){if(!text)return;var rg=null;copied(cut);
     if(cut&&target&&!plain(target)){try{var sl=W.getSelection();if(sl&&sl.rangeCount)rg=sl.getRangeAt(0).cloneRange();}catch(e){}}
     CB.write(text,D);

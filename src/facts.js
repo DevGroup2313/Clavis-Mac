@@ -129,8 +129,8 @@ function moneyCard(q){var c=shell("fx-money",T("Currency","Devises","Lajan")),st
     rate(st.from,st.to).then(function(r){if(me!==n)return;line.textContent=fmtNum(a)+" "+st.from+" =";big.textContent=sigNum(a*r.rate)+" "+curName(st.to);
       inv.textContent="1 "+st.from+" = "+sigNum(r.rate)+" "+st.to+" · 1 "+st.to+" = "+sigNum(1/r.rate)+" "+st.from;
       var d=LV.date(r.date+"T12:00:00",{day:"numeric",month:"long",year:"numeric"});LV.clear(from);
-      from.appendChild(document.createTextNode(r.src==="ecb"?T("The European Central Bank's reference rate of "+d+".","Le taux de référence de la Banque centrale européenne du "+d+".","To referans Bank Santral Ewopeyen nan "+d+"."):
-        T("The open rate of "+d+", by ","Le taux ouvert du "+d+", par ","To ouvè "+d+", pa ")));
+      from.appendChild(document.createTextNode(r.src==="ecb"?T("The European Central Bank's reference rate of "+d+".","Le taux de référence de la Banque centrale européenne du "+d+".","To referans Bank Santral Ewopeyen nan "+d+".",LV.w("The European Central Bank's reference rate of {0}.",d)):
+        T("The open rate of "+d+", by ","Le taux ouvert du "+d+", par ","To ouvè "+d+", pa ",LV.w("The open rate of {0}, by ",d))));
       if(r.src!=="ecb"){from.appendChild(h("a",{href:"https://www.exchangerate-api.com",target:"_blank",rel:"noopener noreferrer",text:"Rates By Exchange Rate API"}));from.appendChild(document.createTextNode("."));}
       from.appendChild(document.createTextNode(" "+T("Banks and money changers add their own margin.","Les banques et les bureaux de change ajoutent leur propre marge.","Bank ak biwo chanj yo mete pwòp maj pa yo.")+(r.old?" "+T("Kept on this device; no connection just now.","Gardé sur cet appareil ; pas de connexion pour l’instant.","Kenbe sou aparèy sa a; pa gen koneksyon kounye a."):"")));
     },function(e){if(me!==n)return;big.textContent="—";from.textContent=e&&e.message==="offline"?T("No connection, and no rate kept on this device for these two.","Pas de connexion, et aucun taux gardé sur cet appareil pour ces deux-là.","Pa gen koneksyon, epi pa gen to ki kenbe sou aparèy sa a pou de sa yo."):T("The rate did not come just now; try again in a moment.","Le taux n’est pas venu pour l’instant ; réessayez dans un moment.","To a pa vini kounye a; eseye ankò nan yon ti moman.");});}
@@ -161,7 +161,7 @@ function span(min){var a=Math.abs(min),hh=Math.floor(a/60),mm=a%60;return hh+" h
 function inZone(d,zone,o){try{return new Intl.DateTimeFormat(LV.loc(),Object.assign({timeZone:zone},o)).format(d);}catch(e){return "";}}
 function hm(d,zone){return inZone(d,zone,{hour:"2-digit",minute:"2-digit"});}
 function rel(min){if(!min)return T("The same time as yours","La même heure que la vôtre","Menm lè ak pa w");
-  return min>0?T(span(min)+" ahead of you",span(min)+" d’avance sur vous",span(min)+" devan ou"):T(span(min)+" behind you",span(min)+" de retard sur vous",span(min)+" dèyè ou");}
+  return min>0?T(span(min)+" ahead of you",span(min)+" d’avance sur vous",span(min)+" devan ou",LV.w("{0} ahead of you",span(min))):T(span(min)+" behind you",span(min)+" de retard sur vous",span(min)+" dèyè ou",LV.w("{0} behind you",span(min)));}
 function clockAsk(f,s){var m,P=[/^(?:what(?:'s| is)? the )?(?:current |local )?time (?:is it )?(?:now |right now )?(?:in|at) (.+)$/,/^what time is it (?:now |right now )?(?:in|at) (.+)$/,
     /^quelle heure (?:est[- ]il|il est|fait[- ]il)(?: maintenant)? (?:a|au|aux|en) (.+)$/,/^(?:l')?heure (?:actuelle |locale )?(?:a|au|aux|en) (.+)$/,
     /^ki le(?: li)? ye(?: kounye a)? (?:nan|an|a|o|lan) (.+)$/,/^ki le(?: li)? ye (.+)$/,/^le (?:nan|an|a|o) (.+)$/];
@@ -183,8 +183,8 @@ function diffCard(q){var c=shell("fx-diff",T("Time difference","Décalage horair
     if(!a||!b){c.remove();return;}
     var big=h("div.big.fx-big"),sub=h("div.small.muted");body.appendChild(big);body.appendChild(sub);
     tick(body,function(){var now=new Date(),d=offsetMin(b.zone,now)-offsetMin(a.zone,now);
-      big.textContent=!d?T(a.name+" and "+b.name+" keep the same time",a.name+" et "+b.name+" ont la même heure",a.name+" ak "+b.name+" gen menm lè"):
-        d>0?T(b.name+" is "+span(d)+" ahead of "+a.name,b.name+" a "+span(d)+" d’avance sur "+a.name,b.name+" devan "+a.name+" "+span(d)):T(b.name+" is "+span(d)+" behind "+a.name,b.name+" a "+span(d)+" de retard sur "+a.name,b.name+" dèyè "+a.name+" "+span(d));
+      big.textContent=!d?T(a.name+" and "+b.name+" keep the same time",a.name+" et "+b.name+" ont la même heure",a.name+" ak "+b.name+" gen menm lè",LV.w("{0} and {1} keep the same time",a.name,b.name)):
+        d>0?T(b.name+" is "+span(d)+" ahead of "+a.name,b.name+" a "+span(d)+" d’avance sur "+a.name,b.name+" devan "+a.name+" "+span(d),LV.w("{0} is {1} ahead of {2}",b.name,span(d),a.name)):T(b.name+" is "+span(d)+" behind "+a.name,b.name+" a "+span(d)+" de retard sur "+a.name,b.name+" dèyè "+a.name+" "+span(d),LV.w("{0} is {1} behind {2}",b.name,span(d),a.name));
       sub.textContent=a.name+" "+hm(now,a.zone)+" · "+b.name+" "+hm(now,b.zone);});
     body.appendChild(src(T("Worked out on this device, from its own clock and time zones.","Calculé sur cet appareil, d’après sa propre horloge et ses fuseaux horaires.","Kalkile sou aparèy sa a, dapre pwòp revèy li ak zòn lè li yo."),""));});
   return c;}
@@ -253,7 +253,7 @@ function moonAsk(f){if(/^(?:(?:the|current|today'?s|tonight'?s)\s+)?moon(?:\s+ph
   return null;}
 function moonCard(){var c=shell("fx-moon",T("The moon","La lune","Lalin nan")),now=new Date(),m=moonNow(now),nm=MOON[m.name];
   c.appendChild(h("div.fx-moonrow",null,[moonSvg(m),h("div",null,[h("div.big.fx-big",{text:T(nm[0],nm[1],nm[2])}),
-    h("div.small.muted",{text:T(Math.round(m.lit*100)+"% lit · "+fmtNum(m.age,1)+" days since the new moon",Math.round(m.lit*100)+" % éclairée · "+fmtNum(m.age,1)+" jours depuis la nouvelle lune",Math.round(m.lit*100)+"% klere · "+fmtNum(m.age,1)+" jou depi nouvo lalin")})])]));
+    h("div.small.muted",{text:T(Math.round(m.lit*100)+"% lit · "+fmtNum(m.age,1)+" days since the new moon",Math.round(m.lit*100)+" % éclairée · "+fmtNum(m.age,1)+" jours depuis la nouvelle lune",Math.round(m.lit*100)+"% klere · "+fmtNum(m.age,1)+" jou depi nouvo lalin",LV.w("{0}% lit · {1} days since the new moon",Math.round(m.lit*100),fmtNum(m.age,1)))})])]));
   var nx=[[0,MOON[0]],[0.25,MOON[2]],[0.5,MOON[4]],[0.75,MOON[6]]].map(function(x){return {t:nextPhase(now,x[0]),n:x[1]};}).sort(function(a,b){return a.t-b.t;});
   c.appendChild(h("ul.fx-list",null,nx.map(function(x){return h("li",null,[h("b",{text:T(x.n[0],x.n[1],x.n[2])}),h("span",{text:" · "+cap1(LV.date(x.t,{weekday:"long",day:"numeric",month:"long"}))+", "+LV.time(x.t)})]);})));
   c.appendChild(src(T("Worked out on this device by Jean Meeus's equations (Astronomical Algorithms), within a minute; times are this device's.","Calculé sur cet appareil par les équations de Jean Meeus (Astronomical Algorithms), à la minute près ; heures de cet appareil.","Kalkile sou aparèy sa a ak ekwasyon Jean Meeus yo (Astronomical Algorithms), nan yon minit pre; lè aparèy sa a."),""));
@@ -271,7 +271,7 @@ function holCard(q){var y=q.year||new Date().getFullYear(),c=shell("fx-hol",T("P
     var today=new Date().toISOString().slice(0,10),next=list.filter(function(x){return x.date>=today;})[0],cn;try{cn=new Intl.DisplayNames([LV.loc()],{type:"region"}).of(q.cc);}catch(e){cn=q.cc;}
     body.appendChild(h("div.fx-place",{text:cn+" · "+y}));
     if(next){var dd=Math.round((new Date(next.date+"T12:00:00")-new Date(today+"T12:00:00"))/864e5);
-      body.appendChild(h("div.big.fx-big",{text:next.localName}));body.appendChild(h("div.small.muted",{text:cap1(LV.date(next.date+"T12:00:00",{weekday:"long",day:"numeric",month:"long"}))+" · "+(dd===0?T("today","aujourd’hui","jodi a"):T("in "+dd+" days","dans "+dd+" jours","nan "+dd+" jou"))}));}
+      body.appendChild(h("div.big.fx-big",{text:next.localName}));body.appendChild(h("div.small.muted",{text:cap1(LV.date(next.date+"T12:00:00",{weekday:"long",day:"numeric",month:"long"}))+" · "+(dd===0?T("today","aujourd’hui","jodi a"):T("in "+dd+" days","dans "+dd+" jours","nan "+dd+" jou",dd===1?LV.w("in one day"):LV.w("in {0} days",dd)))}));}
     body.appendChild(h("ul.fx-list.fx-hols",null,list.map(function(x){return h("li"+(x.date<today?".past":"")+(next&&x.date===next.date?".next":""),null,[h("b",{text:cap1(LV.date(x.date+"T12:00:00",{weekday:"short",day:"numeric",month:"short"}))}),
       h("span",{text:" "+x.localName+(LV.lang()==="en"&&x.name&&x.name!==x.localName?" ("+x.name+")":"")})]);})));
     body.appendChild(src(T("From Nager.Date, a public calendar of holidays kept by its contributors.","D’après Nager.Date, un calendrier public des jours fériés tenu par ses contributeurs.","Dapre Nager.Date, yon kalandriye piblik jou ferye kontribitè li yo kenbe."),"https://date.nager.at/"));},
@@ -297,7 +297,7 @@ function luckCard(q){var c=shell("fx-luck",q.type==="coin"?T("A coin","Une pièc
     else if(q.type==="dice"){var vals=[],sum=0;for(var i=0;i<q.n;i++){var v=1+rnd(q.faces);vals.push(v);sum+=v;}
       out.appendChild(h("div.fx-dice",null,vals.map(function(v){return q.faces===6?pips(v):h("span.fx-dnum",{text:String(v)});})));
       out.appendChild(h("div.big.fx-big",{text:q.n>1?T("Total ","Total ","Total ")+sum:String(sum)}));}
-    else{out.appendChild(h("div.big.fx-big",{text:LV.num(q.a+rnd(q.b-q.a+1))}));out.appendChild(h("div.small.muted",{text:T("Between "+LV.num(q.a)+" and "+LV.num(q.b),"Entre "+LV.num(q.a)+" et "+LV.num(q.b),"Ant "+LV.num(q.a)+" ak "+LV.num(q.b))}));}}
+    else{out.appendChild(h("div.big.fx-big",{text:LV.num(q.a+rnd(q.b-q.a+1))}));out.appendChild(h("div.small.muted",{text:T("Between "+LV.num(q.a)+" and "+LV.num(q.b),"Entre "+LV.num(q.a)+" et "+LV.num(q.b),"Ant "+LV.num(q.a)+" ak "+LV.num(q.b),LV.w("Between {0} and {1}",LV.num(q.a),LV.num(q.b)))}));}}
   draw();c.appendChild(h("div.fx-row",null,[key(q.type==="coin"?T("Flip again","Relancer","Voye ankò"):q.type==="dice"?T("Roll again","Relancer","Voye ankò"):T("Again","Encore","Ankò"),draw,"small",{id:"fx-again"})]));
   c.appendChild(src(T("Drawn on this device, by its own source of chance.","Tiré sur cet appareil, par sa propre source de hasard.","Tire sou aparèy sa a, ak pwòp sous chans li."),""));return c;}
 

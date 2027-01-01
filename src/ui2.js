@@ -524,7 +524,7 @@ UI.settingsRooms=function(draw){var S=LV.S;
              current one looks really pink". The day colour's ground is white now, its cards and keys trimmed in the day colour; White is
              white throughout; the pink ground (and "Wisteria, white cards" on it) is gone. */
           var list=[["tint",n],["white",T("White","Blanc","Blan")]];
-          if((S.tintDay||"wisteria")!=="wisteria")list.push(["tint-white",T(n+", white cards",n+", cartes blanches",n+", kat blan")]);
+          if((S.tintDay||"wisteria")!=="wisteria")list.push(["tint-white",T(n+", white cards",n+", cartes blanches",n+", kat blan",LV.w("{0}, white cards",n))]);
           var e=UI.seg(list,LV.groundOf(S),function(v){LV.set("ground",v);},"");e.id="set-ground";return e;},
         T("Wisteria's day is a white ground with Wisteria's trim on its cards, keys and tabs. Lapis and Lavender lay their colour on the ground, with their cards in it or in white. White is white throughout. The lettering and the gold stay Clavis's own.",
           "Le jour de Glycine est un fond blanc avec la touche de glycine sur ses cartes, ses touches et ses onglets. Lapis et Lavande posent leur couleur sur le fond, avec leurs cartes dans cette couleur ou en blanc. Blanc est blanc partout. Les lettres et l’or restent ceux de Clavis.",

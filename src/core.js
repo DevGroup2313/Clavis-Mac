@@ -1,4 +1,4 @@
-/* CLAVIS · CORE. The parts every room leans on: words in English, French and Haitian Creole, the settings and how they dress the page,
+/* CLAVIS · CORE. The parts every room leans on: words in eight languages, the settings and how they dress the page,
    the keep on this device (IndexedDB, with a memory keep when the browser refuses one), fetching with a time limit, the
    result cache that lets a search come back with no connection, small helpers for safe text, and the router, so the
    browser's own Back key always goes back one step. Nothing here sends anything anywhere by itself. */
@@ -12,7 +12,7 @@ LV.ED=window.CV_EDITION||null;
 LV.edName=function(){var E=LV.ED;return E&&E.name?LV.T(E.name.en,E.name.fr,E.name.ht):"";};
 LV.PICS=LV.ED&&LV.ED.cache?LV.ED.cache+"-pictures":"clavis-pictures";
 
-/* ---------- words: English, French and Haitian Creole ----------
+/* ---------- words: English, French, Haitian Creole, and five more ----------
    The English is written at the call site with its French beside it, T("English","Français"); the Kreyòl is kept in
    one dictionary keyed by the English line (src/i18n/ht.js), as the family keeps its French, so a native speaker can
    read it all in one place. A line built from numbers carries its Kreyòl as a third word. A line with no Kreyòl yet
@@ -22,9 +22,23 @@ LV.PICS=LV.ED&&LV.ED.cache?LV.ED.cache+"-pictures":"clavis-pictures";
    speaks is unchanged; LV.code() says which English: "en" (British, as before) or "en-US". In English (US) each English line is
    written in American spelling as it is shown (LV.us, from src/i18n/en_us.js), and dates and times are written as the United
    States writes them (December 28, 2026; 7:05 PM). */
-LV.LANGS=[["en","English (UK)"],["en-US","English (US)"],["fr","Français"],["ht","Kreyòl"]];
-LV.lang=function(){var l=LV.S&&LV.S.lang;return l==="fr"||l==="ht"?l:"en";};
-LV.code=function(){var l=LV.S&&LV.S.lang;return l==="fr"||l==="ht"||l==="en-US"?l:"en";};
+/* build 223: Spanish, Portuguese, Italian, Dutch and German, each line kept under its English in src/i18n/five.json (src/i18n/five.js reads
+   it). T() finds the line by its English, so a call site needs nothing more; a line built from a number, a name or a date gives its words
+   as a fourth argument, LV.w("In {0} days", n), since each language puts the value in its own place. */
+var FIVE=window.LV_FIVE||{names:[],is:function(){return false;},of:function(){return "";},loc:function(){return "";},word:function(){return null;},fill:function(s){return s;}};
+LV.LANGS=[["en","English (UK)"],["en-US","English (US)"],["fr","Français"],["ht","Kreyòl"]].concat(FIVE.names);
+LV.lang=function(){var l=LV.S&&LV.S.lang;return l==="fr"||l==="ht"||FIVE.is(l)?l:"en";};
+LV.code=function(){var l=LV.S&&LV.S.lang;return l==="fr"||l==="ht"||l==="en-US"||FIVE.is(l)?l:"en";};
+/* is Clavis in one of the five? */
+LV.five=function(){return FIVE.is(LV.S&&LV.S.lang);};
+/* the words of a line in the one of the five that is chosen, its values in their places; null in every other language, so it can stand as
+   T's fourth argument. A line with no words is noted in LV.missing */
+LV.w=function(en){var l=LV.lang();if(!FIVE.is(l))return null;var s=FIVE.word(l,en);if(s==null){LV.missing[en]=1;return null;}
+  return arguments.length>1?FIVE.fill(s,[].slice.call(arguments,1)):s;};
+/* a counted word in the five: the number before it, or where {n} stands; one for 1, many for every other number */
+LV.w1=function(n,en1,enN){var s=LV.w(n===1?en1:enN);if(s==null)return null;var k=LV.num(n);return s.indexOf("{n}")>=0?s.replace("{n}",k):k+" "+s;};
+/* the language as a page names it to the browser and to a screen reader: the Portuguese is Brazil's */
+LV.tag=function(){var c=LV.code();return FIVE.is(c)&&c==="pt"?"pt-BR":c;};
 LV.HT=window.LV_HT||{};LV.missing={};
 (function(){var U=window.LV_US||{},SP=U.spell||{},PH=(U.phrases||[]).map(function(p){return [new RegExp("(^|[^A-Za-z])"+p[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![A-Za-z])","g"),p[1]];}),
     KEEP=/\u201c[^\u201d]*\u201d|"[^"\n]*"|https?:\/\/\S+|\{[^{}]*\}/g,C={},n=0;
@@ -40,10 +54,11 @@ LV.HT=window.LV_HT||{};LV.missing={};
   LV.us=function(t){if(typeof t!=="string"||!t)return t;var c=C[t];if(c!=null)return c;var out="",last=0,m;KEEP.lastIndex=0;
     while((m=KEEP.exec(t))){out+=part(t.slice(last,m.index))+m[0];last=m.index+m[0].length;}out+=part(t.slice(last));
     if(++n>6000){C={};n=0;}C[t]=out;return out;};})();
-var T=LV.T=function(en,fr,ht){var l=LV.lang();if(l==="en")return LV.code()==="en-US"?LV.us(en):en;if(l==="fr")return fr!=null?fr:en;
+var T=LV.T=function(en,fr,ht,w){var l=LV.lang();if(l==="en")return LV.code()==="en-US"?LV.us(en):en;if(l==="fr")return fr!=null?fr:en;
+  if(l!=="ht"){if(w!=null)return w;var f=FIVE.word(l,en);if(f!=null)return f;LV.missing[en]=1;return en;}
   if(ht!=null)return ht;var k=LV.HT[en];if(k!=null)return k;LV.missing[en]=1;return en;};
 /* numbers as each language writes them: Haiti writes them as France does (1 234,5) */
-LV.loc=function(){var l=LV.code();return l==="fr"?"fr-FR":l==="ht"?"fr-HT":l==="en-US"?"en-US":"en-GB";};
+LV.loc=function(){var l=LV.code();return l==="fr"?"fr-FR":l==="ht"?"fr-HT":l==="en-US"?"en-US":FIVE.loc(l)||"en-GB";};
 /* build 109: a date in Latin capitals, as Inkwell and Carpe Diem write theirs (XXII · NOVEMBRIS · MMXXVI); build 171: V for U, the family's
    one spelling (IANVARII, FEBRVARII, IVNII, IVLII, AVGVSTI), as Ingenium, Phaistos, Inkwell, The Forge and Carpe Diem write them (her words,
    2 December 2026: "yes please change it to my apps' signature V spelling") */
@@ -64,8 +79,8 @@ LV.latinDate=function(d){d=d||new Date();var M=["IANVARII","FEBRVARII","MARTII",
     live=live.filter(function(x){return x.el!==el;});live.push({el:el,fn:fn});if(!timer)arm();return el;};
   LV.liveDate.refresh=refresh;LV.liveDate.size=function(){return live.length;};})();
 LV.num=function(n){try{return Number(n).toLocaleString(LV.loc());}catch(e){return String(n);}};
-/* a counted word: English and French take a plural; Kreyòl does not (1 rezilta, 5 rezilta) */
-LV.plural=function(n,en1,enN,fr1,frN){var l=LV.lang();
+/* a counted word: English and French take a plural, and so do the five; Kreyòl does not (1 rezilta, 5 rezilta) */
+LV.plural=function(n,en1,enN,fr1,frN){var l=LV.lang(),f=LV.w1(n,en1,enN);if(f!=null)return f;
   return LV.num(n)+" "+(l==="fr"?(n<2?fr1:frN):l==="ht"?T(en1,fr1):LV.code()==="en-US"?LV.us(n===1?en1:enN):(n===1?en1:enN));};
 /* dates: a browser may not know Kreyòl's names for the days and months, so Clavis writes them itself, day first, as
    Haiti does (samdi 21 novanm 2026); English and French are written by the browser. Times are the same in French and
@@ -210,7 +225,7 @@ LV.hl=function(text,words,max){text=String(text||"");if(max)text=LV.trunc(text,m
 
 /* ---------- the settings ---------- */
 var SKEY="clavis_settings";
-LV.DEFAULTS={libLink:"",libLinkUrl:"",libLinkName:"",lang:(function(l){l=(l||"en").slice(0,2);return l==="fr"||l==="ht"?l:"en";})(navigator.language),dress:"auto",depth:"raised",text:"m",gap:"normal",font:"family",motion:"full",
+LV.DEFAULTS={libLink:"",libLinkUrl:"",libLinkName:"",lang:(function(t){var l=(t||"en").slice(0,2);return l==="fr"||l==="ht"?l:FIVE.of(t)||"en";})(navigator.language),dress:"auto",depth:"raised",text:"m",gap:"normal",font:"family",motion:"full",
   links:"underline",snippets:"full",thumbs:true,calmResults:false,perPage:10,ruler:false,
   pinQuestion:true,timeCheck:25,history:true,door:true,mode:"everyday",paper:"ivory",pages:"clavis",tabOffer:true,tabDock:"open",pageDark:"auto",cardNight:"aubergine",ntHide:[],favBar:true,ntShow:{},seal:"instrument",gold:"polished",homeLook:"astro",homeClear:false,tintDay:"wisteria",tintNight:"aubergine",tempUnit:"auto",
   /* build 208: Travel's fare sites, airlines and trains open in private tabs (src/travel.js) */
@@ -366,7 +381,7 @@ LV.dress=function(){var r=document.documentElement,S=LV.S;if(S.dress==="dusk")S.
   r.setAttribute("data-tint-day",S.tintDay||"wisteria");r.setAttribute("data-ground",LV.groundOf(S));   /* build 173: Wisteria's ground is white, with Wisteria's trim; "Wisteria, white cards" is Wisteria now; Lapis and Lavender keep their three */   /* build 161: "White, Wisteria cards" gone, at her word: its choice becomes the plain white ground */   /* build 160: the ground and the cards, four ways (build 159: the white ground) */r.setAttribute("data-tint-night",S.tintNight||"aubergine");
   r.setAttribute("data-bar",S.bar==="full"?"full":"simple");
   r.setAttribute("data-card-night",S.cardNight==="plum"?"plum":"aubergine");   /* build 217: the volume card by Night, Aubergine or Plum leather (Display) */
-  r.lang=LV.code();
+  r.lang=LV.tag();
   var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",d==="night"?({onyx:"#0e0e11",midnight:"#0c111b"}[S.tintNight]||"#110d14"):d==="dusk"?"#e4dfd3":(S.tintDay||"wisteria")==="wisteria"?"#fdf9fa":S.paper==="pearl"?"#f9f9fa":"#fcfcfa");
   /* the tab's icon follows the dress, as the family's do */
   var ic=document.getElementById("lv-icon"),SL=window.LV_SEALS||{};if(ic){var want=/^https?:$/.test(location.protocol)&&!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?(d==="night"?"icons/seal-night-32.png":"icons/seal-32.png"):(d==="night"?SL.iconNight:SL.iconDay);  /* build 111: on the website, the icon file itself, which every browser (Safari too) reads for its tab */if(want&&ic.getAttribute("href")!==want)ic.setAttribute("href",want);}

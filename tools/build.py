@@ -77,6 +77,29 @@ def words_json():
     return json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
 
+FIVE = ("es", "pt", "it", "nl", "de")
+
+
+def five():
+    """build 223: the lines of Spanish, Portuguese, Italian, Dutch and German (src/i18n/five.json) as six plain lists, the English first, all in
+    the same order; src/i18n/five.js reads the English and one other, the first time a language of the five is chosen. 0 stands for a line
+    written as in English. They are not zipped, so a line is there the moment it is asked for (the door, the first painting of the page)."""
+    with open(os.path.join(SRC, "i18n", "five.json"), encoding="utf-8") as f:
+        pairs = json.load(f, object_pairs_hook=list)
+    seen, lists = set(), [[] for _ in FIVE]
+    if pairs[0] != ("", list(FIVE)):
+        raise SystemExit("build: src/i18n/five.json does not open with its languages in their order")
+    for en, v in pairs[1:]:
+        if en in seen or len(v) != len(FIVE) or not all(isinstance(w, str) and w.strip() for w in v):
+            raise SystemExit("build: src/i18n/five.json: this line is there twice, or a language of it is missing: " + en[:120])
+        seen.add(en)
+        for a, w in zip(lists, v):
+            a.append(0 if w == en else w)
+    def block(name, a):
+        return f'<script type="application/json" id="lv-five-{name}">' + json.dumps(a, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + "</script>"
+    return "\n".join([block("en", [en for en, _ in pairs[1:]])] + [block(l, a) for l, a in zip(FIVE, lists)])
+
+
 def carried():
     """The vendor files the page carries inside it, each gzipped and written as base64 in a script element the browser
     never runs (type text/plain). core.js (LV.res) unpacks one the first time it is needed."""
@@ -163,6 +186,7 @@ def build(edition=None):
     support = read(os.path.join(SHARED, "support_core.html"))  # build 179: the family's support module, carried whole, which Vesta draws
     scripts = "\n".join(f"/* ---- {n} ---- */\n" + read(os.path.join(SRC, n)) for n in SCRIPTS)
     lock = read(os.path.join(SRC, "lock.js"))  # build 124: runs before everything; the app waits for it
+    five_js = read(os.path.join(SRC, "i18n", "five.js"))  # build 223: the five languages, before the door, which speaks them too
     # the build number the app shows (About) is the one in app.json, never a number left in the source
     build_no = str(json.load(open(os.path.join(HERE, "app.json"), encoding="utf-8"))["pass"])
     scripts = re.sub(r'BUILD:"\d+"', f'BUILD:"{build_no}"', scripts, count=1)
@@ -202,7 +226,7 @@ def build(edition=None):
 var r=document.documentElement,d=s.dressHold?"auto":(s.dress||"auto");if(d==="dusk")d="auto";
 if(d==="auto"){var sd=ls.getItem("clavis_sysdark");d=sd==="1"||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"night":"day";}r.setAttribute("data-dress",d);
 ["depth","text","gap","font","motion"].forEach(function(k){if(s[k])r.setAttribute("data-"+k,s[k]);});
-r.setAttribute("data-bar",s.bar==="full"?"full":"simple");r.setAttribute("data-paper",s.paper==="pearl"?"pearl":"ivory");r.setAttribute("data-tint-day",s.tintDay||"wisteria");r.setAttribute("data-tint-night",s.tintNight||"aubergine");if(s.lang)r.lang=s.lang;}catch(e){}})();"""
+r.setAttribute("data-bar",s.bar==="full"?"full":"simple");r.setAttribute("data-paper",s.paper==="pearl"?"pearl":"ivory");r.setAttribute("data-tint-day",s.tintDay||"wisteria");r.setAttribute("data-tint-night",s.tintNight||"aubergine");if(s.lang)r.lang=s.lang==="pt"?"pt-BR":s.lang;}catch(e){}})();"""
     # build 106: the page names no file it does not carry. Its web manifest and its home-screen icon live beside it only on the website
     # (and in the apps' own folders), so their links are added when the page is served from the web (http or https), where those
     # files are, and not written into the page: a copy of the page alone (Ingenium's app library, Fabrica) names nothing that is not
@@ -240,6 +264,7 @@ r.setAttribute("data-bar",s.bar==="full"?"full":"simple");r.setAttribute("data-p
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Clavis">
 <script>{early}</script>
+<script id="lv-five">{no_close(five_js)}</script>
 <script id="cv-lock">{no_close(lock)}</script>
 <style id="lv-fonts">{fonts_css()}</style>
 <style id="lv-css">{css}</style>
@@ -259,6 +284,7 @@ r.setAttribute("data-bar",s.bar==="full"?"full":"simple");r.setAttribute("data-p
 <script>window.__cvBoot&&__cvBoot.mark(2)</script>
 <script>{seals}</script>
 {carried()}
+{five()}
 <script>window.__cvBoot&&__cvBoot.mark(3)</script>
 <script type="text/plain" id="lv-js">
 {no_close(scripts)}

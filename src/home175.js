@@ -280,7 +280,7 @@ function shelves(me,bcase){
       setTimeout(()=>{if(me.view.isConnected)me.shelves();},STILL()?0:340);});}
   function tools(){if(!recent.length)return null;const box=h("div.bc-tools");
     const ch=UI.key(choosing?T("Done","Terminé","Fini"):T("Choose","Choisir","Chwazi"),null,"small",{id:"home-choose"}),rm=UI.key(T("Remove","Retirer","Retire"),null,"small",{id:"home-remove"});
-    const count=()=>{rm.disabled=!picked.size;rm.textContent=picked.size?T("Remove "+picked.size,"Retirer "+picked.size,"Retire "+picked.size):T("Remove","Retirer","Retire");};count();
+    const count=()=>{rm.disabled=!picked.size;rm.textContent=picked.size?T("Remove "+picked.size,"Retirer "+picked.size,"Retire "+picked.size,LV.w("Remove {0}",picked.size)):T("Remove","Retirer","Retire");};count();
     ch.addEventListener("click",()=>{choosing=!choosing;if(!choosing)picked.clear();const bay=bcase.querySelector('[data-card="recent"]');if(bay)bay.classList.toggle("choosing",choosing);
       if(bay)bay.querySelectorAll(".bk").forEach(b=>LV.shelf.picked(b,!!(choosing&&b._o&&picked.has(b._o.title))));ch.textContent=choosing?T("Done","Terminé","Fini"):T("Choose","Choisir","Chwazi");count();});
     rm.addEventListener("click",()=>{if(picked.size)forget([...picked]);});

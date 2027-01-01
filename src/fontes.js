@@ -181,7 +181,7 @@ F.add=function(works){works=Array.isArray(works)?works:[works];var a=list(),adde
   try{window.dispatchEvent(new StorageEvent("storage",{key:KEY}));}catch(e){}
   if(frame){try{var w=frame.contentWindow;w.dispatchEvent(new w.StorageEvent("storage",{key:KEY}));}catch(e){}}
   F.count();
-  LV.toast(added?(added===1?T("Added to Fontes, the well of sources.","Ajoutée à Fontes, le puits des sources.","Ajoute nan Fontes, pi sous yo."):T(added+" sources added to Fontes.",added+" sources ajoutées à Fontes.",added+" sous ajoute nan Fontes.")):
+  LV.toast(added?(added===1?T("Added to Fontes, the well of sources.","Ajoutée à Fontes, le puits des sources.","Ajoute nan Fontes, pi sous yo."):T(added+" sources added to Fontes.",added+" sources ajoutées à Fontes.",added+" sous ajoute nan Fontes.",LV.w("{0} sources added to Fontes.",added))):
     T("Fontes already holds it.","Fontes l’a déjà.","Fontes gen li deja."));
   return added;};
 })();

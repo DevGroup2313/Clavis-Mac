@@ -89,7 +89,7 @@ function open(which){if(which==="fontes"){if(LV.fontes&&LV.fontes.open)LV.fontes
   var f=deskFrame(which);
   var p=f?Promise.resolve(f):(busy[which]||(busy[which]=frameFor(which,{close:true}).then(function(ifr){busy[which]=null;desk.appendChild(ifr);return ifr;},function(e){busy[which]=null;throw e;})));
   return p.then(function(){if(openL.indexOf(which)<0)openL.push(which);active=which;show(true);return true;},
-    function(){LV.toast(T("The whole "+NAMES[which]+" is not inside this copy of Clavis.","Le "+NAMES[which]+" complet n’est pas dans cette copie de Clavis.",NAMES[which]+" konplè a pa nan kopi Clavis sa a."));return false;});}
+    function(){LV.toast(T("The whole "+NAMES[which]+" is not inside this copy of Clavis.","Le "+NAMES[which]+" complet n’est pas dans cette copie de Clavis.",NAMES[which]+" konplè a pa nan kopi Clavis sa a.",LV.w("The whole {0} is not inside this copy of Clavis.",NAMES[which])));return false;});}
 function show(on){ensure();shown=!!on&&!!active;desk.classList.toggle("on",shown);document.documentElement.classList.toggle("cv-desk-on",shown);
   [].forEach.call(desk.querySelectorAll("iframe"),function(f){f.classList.toggle("on",shown&&f.getAttribute("data-app")===active);});syncFloat();paint();
   if(shown){var f=deskFrame(active);setTimeout(function(){try{if(f)f.focus();}catch(e){}},60);}}

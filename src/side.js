@@ -25,11 +25,11 @@ function inApp(){try{return !!(window.pywebview||window.CarpeNative||(window.web
 function thoughts(){var a=get("clavis_thoughts",[]);return Array.isArray(a)?a.filter(function(t){return t&&!t.done;}).length:0;}
 function all(){var out=[],n;
   n=(LV.later.list||[]).length;
-  if(n)out.push({id:"later",sig:n,title:T(n===1?"One search waits for later":n+" searches wait for later",n===1?"Une recherche attend pour plus tard":n+" recherches attendent pour plus tard",n===1?"Yon rechèch ap tann pou pita":n+" rechèch ap tann pou pita"),
+  if(n)out.push({id:"later",sig:n,title:T(n===1?"One search waits for later":n+" searches wait for later",n===1?"Une recherche attend pour plus tard":n+" recherches attendent pour plus tard",n===1?"Yon rechèch ap tann pou pita":n+" rechèch ap tann pou pita",n===1?LV.w("One search waits for later"):LV.w("{0} searches wait for later",n)),
     body:T("They wait on the home page. Search them now, or let them go.","Elles attendent sur la page d’accueil. Cherchez-les maintenant, ou laissez-les partir."),
     go:[T("Show them","Les voir"),function(){LV.go("home");}]});
   n=thoughts();
-  if(n)out.push({id:"thoughts",sig:n,title:T(n===1?"One thought waits in the Inbox":n+" thoughts wait in the Inbox",n===1?"Une pensée attend dans la Boîte":n+" pensées attendent dans la Boîte",n===1?"Yon panse ap tann nan Bwat la":n+" panse ap tann nan Bwat la"),
+  if(n)out.push({id:"thoughts",sig:n,title:T(n===1?"One thought waits in the Inbox":n+" thoughts wait in the Inbox",n===1?"Une pensée attend dans la Boîte":n+" pensées attendent dans la Boîte",n===1?"Yon panse ap tann nan Bwat la":n+" panse ap tann nan Bwat la",n===1?LV.w("One thought waits in the Inbox"):LV.w("{0} thoughts wait in the Inbox",n)),
     body:T("Send each one where it belongs, or let it go.","Envoyez chacune à sa place, ou laissez-la partir."),
     go:[T("Open the Inbox","Ouvrir la Boîte"),function(){try{LV.tc&&LV.tc.open();}catch(e){}}]});
   n=(LV.lib.items||[]).length;
@@ -37,7 +37,7 @@ function all(){var out=[],n;
     body:T("Ask it to keep Clavis’s library safe. Installing Clavis as an app also helps.","Demandez-lui de protéger la bibliothèque de Clavis. Installer Clavis comme app aide aussi."),
     go:[T("Ask to keep it safe","Demander de le protéger"),function(){try{navigator.storage.persist().then(function(p){persisted=!!p;LV.toast(p?T("This browser will keep Clavis’s library even when space runs low.","Ce navigateur gardera la bibliothèque de Clavis même quand l’espace manque."):T("This browser decides for itself; installing Clavis as an app usually helps.","Ce navigateur décide lui-même ; installer Clavis comme app aide en général."));SP.bell(true);});}catch(e){}}]});
   var last=get("clavis_lastExport",0);
-  if(n>=10&&Date.now()-last>30*DAY&&(!LV.edAllows||LV.edAllows("backup")))out.push({id:"backup",sig:Math.floor(n/10),title:T("Your library holds "+n+" things and no recent copy","Votre bibliothèque garde "+n+" éléments et aucune copie récente","Bibliyotèk ou kenbe "+n+" bagay e pa gen yon kopi resan"),
+  if(n>=10&&Date.now()-last>30*DAY&&(!LV.edAllows||LV.edAllows("backup")))out.push({id:"backup",sig:Math.floor(n/10),title:T("Your library holds "+n+" things and no recent copy","Votre bibliothèque garde "+n+" éléments et aucune copie récente","Bibliyotèk ou kenbe "+n+" bagay e pa gen yon kopi resan",LV.w("Your library holds {0} things and no recent copy",n)),
     body:T("Export it to one file, to keep safe or to carry to another device.","Exportez-la en un fichier, pour la garder ou l’emporter sur un autre appareil."),
     go:[T("Export the library","Exporter la bibliothèque"),function(){LV.download("clavis-library-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify({clavis:1,items:LV.lib.items},null,1),"application/json");SP.bell(true);}]});
   var st=get(BK,{});
@@ -58,12 +58,12 @@ SP.bell=function(reopen){var list=all(),body=h("div.bell");
   var desk=!!LV.S.bellDesk;
   body.appendChild(h("div.bell-desk",null,[h("div",null,[h("b",{text:T("Desktop alerts","Alertes du bureau")}),h("p",{text:T("A one-off summary when reminders wait, shown while the app is open.","Un résumé unique quand des rappels attendent, montré tant que l’app est ouverte.")})]),
     UI.key(desk?T("On","Oui"):T("Off","Non"),function(){var on=!LV.S.bellDesk;LV.set("bellDesk",on);if(on&&window.Notification&&Notification.permission==="default")try{Notification.requestPermission();}catch(e){}SP.bell(true);},"small"+(desk?" primary":""),{"aria-pressed":desk?"true":"false",id:"bell-desk"})]));
-  UI.sheet({title:T("Notifications & reminders","Notifications et rappels"),center:true,body:[h("p.bell-n",{text:T(list.length+" active",list.length+" actif"+(list.length>1?"s":""),list.length+" aktif")}),body]});
+  UI.sheet({title:T("Notifications & reminders","Notifications et rappels"),center:true,body:[h("p.bell-n",{text:T(list.length+" active",list.length+" actif"+(list.length>1?"s":""),list.length+" aktif",list.length===1?LV.w("one active"):LV.w("{0} active",list.length))}),body]});
   SP.bellBadge();};
 /* Desktop alerts: one summary, once a session, when something waits */
 setTimeout(function(){try{SP.bellBadge();var n=SP.bellCount();if(!n||!LV.S.bellDesk||!window.Notification||Notification.permission!=="granted")return;
   if(sessionStorage.getItem("clavis_bell_told"))return;sessionStorage.setItem("clavis_bell_told","1");
-  new Notification("Clavis",{body:T(n===1?"One reminder waits.":n+" reminders wait.",n===1?"Un rappel attend.":n+" rappels attendent.",n===1?"Yon rapèl ap tann.":n+" rapèl ap tann.")});}catch(e){}},6000);
+  new Notification("Clavis",{body:T(n===1?"One reminder waits.":n+" reminders wait.",n===1?"Un rappel attend.":n+" rappels attendent.",n===1?"Yon rapèl ap tann.":n+" rapèl ap tann.",n===1?LV.w("One reminder waits."):LV.w("{0} reminders wait.",n))});}catch(e){}},6000);
 ["later","library"].forEach(function(ev){LV.on(ev,function(){SP.bellBadge();});});
 window.addEventListener("storage",function(e){if(e.key==="clavis_thoughts")SP.bellBadge();});
 
@@ -97,7 +97,7 @@ var pomo={running:false,phase:"focus",remaining:phaseLen("focus"),done:0,timer:n
 /* today's sprints, kept on the device */
 var TK="clavis_clep_today";
 function today(){var t=new Date().toDateString(),o=get(TK,null);if(!o||o.d!==t){o={d:t,n:0};put(TK,o);}return o;}
-function todayText(){var n=today().n;if(!n)return T("No focus session yet today","Aucune séance de concentration pour l’instant aujourd’hui","Poko gen seyans konsantrasyon jodi a");return T(n+" focus session"+(n===1?"":"s")+" today",n+" séance"+(n>1?"s":"")+" de concentration aujourd’hui",n+" seyans konsantrasyon jodi a");}
+function todayText(){var n=today().n;if(!n)return T("No focus session yet today","Aucune séance de concentration pour l’instant aujourd’hui","Poko gen seyans konsantrasyon jodi a");return T(n+" focus session"+(n===1?"":"s")+" today",n+" séance"+(n>1?"s":"")+" de concentration aujourd’hui",n+" seyans konsantrasyon jodi a",n===1?LV.w("one focus session today"):LV.w("{0} focus sessions today",n));}
 /* the chime: two soft notes, as Ingenium's */
 var AC=null;function ac(){if(AC)return AC;try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();}catch(e){return null;}return AC;}
 try{["pointerdown","keydown","touchstart"].forEach(function(ev){window.addEventListener(ev,function(){var a=AC;if(a&&a.state==="suspended"){try{a.resume();}catch(e){}}},{passive:true});});}catch(e){}
@@ -116,7 +116,7 @@ function render(){
   var td=$("clep-today");if(td)td.textContent=todayText();}
 /* the hourglass at the foot of the side keys */
 SP.clepPill=function(){var fab=$("fab-clock");if(!fab)return;
-  var title=pomo.running?T("Clepsydra: "+fmt(pomo.remaining)+" left. Tap to still the water.","Clepsydre : "+fmt(pomo.remaining)+" restantes. Touchez pour arrêter l’eau.","Klepsid: "+fmt(pomo.remaining)+" ki rete. Peze pou kanpe dlo a.")
+  var title=pomo.running?T("Clepsydra: "+fmt(pomo.remaining)+" left. Tap to still the water.","Clepsydre : "+fmt(pomo.remaining)+" restantes. Touchez pour arrêter l’eau.","Klepsid: "+fmt(pomo.remaining)+" ki rete. Peze pou kanpe dlo a.",LV.w("Clepsydra: {0} left. Tap to still the water.",fmt(pomo.remaining)))
     :T("Clepsydra: the focus clock","Clepsydre : le minuteur de concentration","Klepsid: revèy konsantrasyon an");
   fab.title=title;fab.setAttribute("aria-label",title);
   var mode=pomo.running?(cfg().fabLive?"live":"dot"):"idle";
@@ -131,8 +131,8 @@ SP.clepPill=function(){var fab=$("fab-clock");if(!fab)return;
 /* build 177: the minutes left, for the live time on the top bar, as Ingenium's clock carries them (" · 12 min left", " · break, 4 min");
    short, for a narrow window ("12 min") */
 SP.timerText=function(short){if(!pomo.running)return "";if(LV.vesta&&!LV.vesta.on("time"))return "";   /* build 179: Vesta's Time you can see, switched off */var m=Math.max(1,Math.ceil(pomo.remaining/60));if(short)return m+" min";
-  if(pomo.phase==="focus")return T(m+" min left",m+" min "+(m===1?"restante":"restantes"),m+" min ki rete");
-  return T("break, "+m+" min","pause, "+m+" min","poz, "+m+" min");};
+  if(pomo.phase==="focus")return T(m+" min left",m+" min "+(m===1?"restante":"restantes"),m+" min ki rete",m===1?LV.w("one min left"):LV.w("{0} min left",m));
+  return T("break, "+m+" min","pause, "+m+" min","poz, "+m+" min",LV.w("break, {0} min",m));};
 SP.clepPhase=function(){return pomo.phase;};
 /* the water's run */
 function advance(auto){chime();

@@ -89,11 +89,15 @@ function normPhrase(s){return String(s||"").normalize("NFC").toLowerCase().repla
 function sameName(a,b){function n(x){return String(x||"").normalize("NFC").trim().replace(/\s+/g," ").toLowerCase();}return n(a)===n(b);}
 function makePhrase(){var w=[],seen={};while(w.length<N_WORDS){var u=new Uint16Array(8);(W_.crypto||W_.msCrypto).getRandomValues(u);for(var i=0;i<u.length&&w.length<N_WORDS;i++){var x=WORDS[u[i]&511];if(!seen[x]){seen[x]=1;w.push(x);}}}return w;}
 
-/* ---------- the words of the door, in the page's own three languages (the app's are not running yet) ---------- */
+/* ---------- the words of the door, in the page's own languages (the app's are not running yet) ----------
+   build 223: and in Spanish, Portuguese, Italian, Dutch and German, whose lines are found by their English (src/i18n/five.js); a line that
+   holds a number or a name gives its words as a fourth argument, w5("Welcome back, {0}.", name) */
 var LOOK={};try{LOOK=JSON.parse(Storage.prototype.getItem.call(localStorage,LOOKK)||"null")||{};}catch(e){LOOK={};}
 if(!LOOK.lang){try{var s0_=JSON.parse(Storage.prototype.getItem.call(localStorage,"clavis_settings")||"{}");if(s0_&&s0_.lang)LOOK.lang=s0_.lang;}catch(e){}}
-function lang(){var l=(W_.LV&&W_.LV.lang&&W_.LV.lang())||LOOK.lang||String(navigator.language||"en").slice(0,2);return l==="fr"||l==="ht"?l:"en";}
-function T(en,fr,ht){var l=lang();return l==="fr"?fr:l==="ht"?ht:en;}
+var F5=W_.LV_FIVE||null;
+function lang(){var l=(W_.LV&&W_.LV.lang&&W_.LV.lang())||LOOK.lang||String(navigator.language||"en").slice(0,2);return l==="fr"||l==="ht"||(F5&&F5.is(l))?l:"en";}
+function w5(en){var l=lang();if(!F5||!F5.is(l))return null;var s=F5.word(l,en);return s==null?null:F5.fill(s,[].slice.call(arguments,1));}
+function T(en,fr,ht,w){var l=lang();if(l==="fr")return fr;if(l==="ht")return ht;if(l==="en")return en;if(w==null)w=F5.word(l,en);return w==null?en:w;}
 var CANT=null;function cant(){return T("This browser cannot seal: it gives no web cryptography here. Open Clavis in its app, or in a current browser, to use the sign-in.","Ce navigateur ne peut pas sceller : il n’offre pas ici la cryptographie du web. Ouvrez Clavis dans son application, ou dans un navigateur récent, pour vous connecter.","Navigatè sa a pa ka sele: li pa bay kriptografi entènèt la isit la. Louvri Clavis nan aplikasyon li, oswa nan yon navigatè resan, pou w konekte.");}
 
 /* ---------- the store: Clavis's own values, sealed when a profile exists ---------- */
@@ -253,10 +257,11 @@ function checkWords(raw){var ws=normPhrase(raw).split(" ").filter(Boolean),out=[
   return {words:out,bad:bad};}
 function countSay(n){return n===0?T("Type the words: the phrase has ten.","Tapez les mots : la phrase en a dix.","Tape mo yo: fraz la gen dis mo.")
   :n===1?T("That is one word: the phrase has ten.","Cela fait un mot : la phrase en a dix.","Sa se yon sèl mo: fraz la gen dis mo.")
-  :T("That is "+n+" words: the phrase has ten.","Cela fait "+n+" mots : la phrase en a dix.","Sa se "+n+" mo: fraz la gen dis mo.");}
+  :T("That is "+n+" words: the phrase has ten.","Cela fait "+n+" mots : la phrase en a dix.","Sa se "+n+" mo: fraz la gen dis mo.",w5("That is {0} words: the phrase has ten.",n));}
 function badSay(bad){return bad.map(function(b){return T("Word "+b.n+", “"+b.w+"”, is not one of the words Clavis gives"+(b.near?" (did you mean “"+b.near+"”?)":"")+".",
     "Le mot "+b.n+", « "+b.w+" », n’est pas l’un des mots que donne Clavis"+(b.near?" (vouliez-vous dire « "+b.near+" » ?)":"")+".",
-    "Mo nimewo "+b.n+": “"+b.w+"” pa youn nan mo Clavis bay yo"+(b.near?" (petèt se “"+b.near+"”?)":"")+".");}).join(" ");}
+    "Mo nimewo "+b.n+": “"+b.w+"” pa youn nan mo Clavis bay yo"+(b.near?" (petèt se “"+b.near+"”?)":"")+".",
+    b.near?w5("Word {0}, “{1}”, is not one of the words Clavis gives (did you mean “{2}”?).",b.n,b.w,b.near):w5("Word {0}, “{1}”, is not one of the words Clavis gives.",b.n,b.w));}).join(" ");}
 function capsWatch(c){var ins=c.querySelectorAll('input[type="password"]');if(!ins.length)return;var note=c.querySelector(".cvl-caps");
   if(!note){note=D.createElement("p");note.className="cvl-caps";note.hidden=true;note.setAttribute("role","status");
     note.textContent=T("Caps Lock is on. A password is told apart by its capital letters.","La touche Verr. Maj est activée. Un mot de passe distingue les majuscules des minuscules.","Caps Lock limen. Yon modpas fè diferans ant lèt majiskil ak lèt miniskil.");
@@ -265,7 +270,7 @@ function capsWatch(c){var ins=c.querySelectorAll('input[type="password"]');if(!i
   [].forEach.call(ins,function(i){i.addEventListener("keydown",f);i.addEventListener("keyup",f);i.addEventListener("pointerdown",f);});}
 
 function signIn(msg){var name=REC&&REC.user?REC.user:"",note=why();
-  var c=view(first(name?T("Welcome back, "+name+".","Bon retour, "+name+".","Byenveni ankò, "+name+"."):T("Welcome back.","Bon retour.","Byenveni ankò."))
+  var c=view(first(name?T("Welcome back, "+name+".","Bon retour, "+name+".","Byenveni ankò, "+name+".",w5("Welcome back, {0}.",name)):T("Welcome back.","Bon retour.","Byenveni ankò."))
     +(note?'<p class="cvl-why" role="status">'+esc(note)+'</p>':'')
     +'<form id="cvlSign" autocomplete="on">'+field("cvlName",T("Your user name","Votre nom d’utilisateur","Non itilizatè ou"),"text","username",name)
     +pwField("cvlPw",T("Your password","Votre mot de passe","Modpas ou"),"current-password")
@@ -336,7 +341,7 @@ function showPhrase(user,pw,w){w=w||makePhrase();
   c.querySelector("#cvlBack").onclick=function(){setup();};c.querySelector("#cvlWrote").onclick=function(){confirmPhrase(user,pw,w);};}
 function confirmPhrase(user,pw,w){var i1=Math.floor(Math.random()*N_WORDS),i2=(i1+1+Math.floor(Math.random()*(N_WORDS-1)))%N_WORDS;if(i2<i1){var t=i1;i1=i2;i2=t;}
   var c=view(h2(T("Two of the words, to be sure","Deux des mots, pour être sûr","De nan mo yo, pou asire"))
-    +p(T("From what you wrote down, type word "+(i1+1)+" and word "+(i2+1)+" of your phrase.","D’après ce que vous avez écrit, tapez le mot "+(i1+1)+" et le mot "+(i2+1)+" de votre phrase.","Daprè sa ou ekri a, tape mo "+(i1+1)+" ak mo "+(i2+1)+" nan fraz ou."))
+    +p(T("From what you wrote down, type word "+(i1+1)+" and word "+(i2+1)+" of your phrase.","D’après ce que vous avez écrit, tapez le mot "+(i1+1)+" et le mot "+(i2+1)+" de votre phrase.","Daprè sa ou ekri a, tape mo "+(i1+1)+" ak mo "+(i2+1)+" nan fraz ou.",w5("From what you wrote down, type word {0} and word {1} of your phrase.",i1+1,i2+1)))
     +'<form id="cvlCf" autocomplete="off"><div class="cvl-pair">'+field("cvlW1",T("Word ","Mot ","Mo ")+(i1+1),"text","off")+field("cvlW2",T("Word ","Mot ","Mo ")+(i2+1),"text","off")+'</div>'
     +keys(key("cvlAgain",T("Show the phrase again","Revoir la phrase","Montre fraz la ankò"),"cvl-ghost")+submit(T("Turn protection on","Activer la protection","Aktive pwoteksyon an")))+'</form>');
   c.querySelector("#cvlCf").setAttribute("data-asked",(i1)+","+(i2));
@@ -380,7 +385,7 @@ function disable(){askPassword(T("Turn protection off","Désactiver la protectio
     K.raw=null;K.key=null;K.js=null;K.idk=null;prog(c,"",1);closeDoor();
     toast(T("Protection is off. Clavis opens without a sign-in, as a guest.","La protection est désactivée. Clavis s’ouvre sans connexion, comme invité.","Pwoteksyon an retire. Clavis ap louvri san koneksyon, tankou yon envite."));emit();});});}
 function setIdle(min){patchRec(function(r){r.idle=min;});ACT=Date.now();
-  toast(min?T("Clavis will lock after "+idleWords(min)+" away.","Clavis se verrouillera après "+idleWords(min)+" d’absence.","Clavis ap fèmen apre "+idleWords(min)+" lwen."):T("Clavis will lock only when you press Lock now.","Clavis ne se verrouillera que lorsque vous appuierez sur Verrouiller maintenant.","Clavis ap fèmen sèlman lè w peze Fèmen kounye a."));emit();}
+  toast(min?T("Clavis will lock after "+idleWords(min)+" away.","Clavis se verrouillera après "+idleWords(min)+" d’absence.","Clavis ap fèmen apre "+idleWords(min)+" lwen.",w5("Clavis will lock after {0} away.",idleWords(min))):T("Clavis will lock only when you press Lock now.","Clavis ne se verrouillera que lorsque vous appuierez sur Verrouiller maintenant.","Clavis ap fèmen sèlman lè w peze Fèmen kounye a."));emit();}
 
 /* ---------- the app runs only once the store can be read ---------- */
 function runApp(){if(RAN)return;RAN=true;var n=D.getElementById("lv-js");if(!n)return;var s=D.createElement("script");
