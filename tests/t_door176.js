@@ -72,13 +72,16 @@ let pass = 0, fail = 0; function ok(c, m) { if (c) { pass++; console.log('  ok  
   ok(await p.evaluate(() => document.documentElement.getAttribute('data-dress') === 'night' && !!document.querySelector('#door .door-art .inst')), 'by night the door keeps its astrolabe, painted again');
   await p.screenshot({ path: path.join(out, 'door176_night.png') });
   await p.evaluate(() => LV.set('dress', 'day')); await p.waitForTimeout(300);
-  await p.click('.door-langs .key:has-text("Français")'); await p.waitForTimeout(700);
+  // build 224: the door's language is one flag key that opens the language list (src/langlist.js)
+  await p.click('#door-lang'); await p.waitForSelector('#cvLangPop:not([hidden])'); await p.waitForTimeout(200);
+  await p.click('#cvLangPop .cv-lp-row[data-lang="fr"]'); await p.waitForTimeout(1100);
   ok(await p.evaluate(() => /Ouvrir le moteur de recherche/.test(document.getElementById('door').innerText) && !document.querySelector('#door .seal-big') && !!document.querySelector('#door .door-art .inst canvas')
     && /astrolabe de Clavis/.test(document.querySelector('#door .door-art .inst').getAttribute('aria-label') || '')),
     'in French the door is drawn again, with its astrolabe named in French and no second logo');
   await nudge(p); s = await scene(p);
   ok(s.running && s.scene === 'door', 'and the new door\'s astrolabe is the one that moves (' + s.scene + ')');
-  await p.click('.door-langs .key:has-text("English")'); await p.waitForTimeout(700);
+  await p.click('#door-lang'); await p.waitForSelector('#cvLangPop:not([hidden])'); await p.waitForTimeout(200);
+  await p.click('#cvLangPop .cv-lp-row[data-lang="en"]'); await p.waitForTimeout(1100);
 
   console.log('4. the door opens onto Home, whose astrolabe turns once round');
   await p.click('#door-open'); await p.waitForSelector('#door', { state: 'detached', timeout: 3000 }).catch(() => {});

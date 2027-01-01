@@ -26,7 +26,7 @@ const OBS = ['place', 'lantern', 'none', 'lily', 'float', 'boat'];
     const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(URL0, { waitUntil: 'load' }); await p.waitForFunction(() => window.LV && LV.qs_, null, { timeout: 30000 });
     const q = await p.evaluate(() => { const C = window.CV_QUIET; return { ids: C.places().map(x => x.id), w: C.words, v: QuietScreen.v + '.' + QuietScreen.rev }; });
-    ok(q.ids.length === 10, 'ten places (' + q.ids.join(', ') + ')');
+    ok(q.ids.length === 14 && ['moonlake', 'mistlake', 'dusklake', 'lanternlake'].every((k, i) => q.ids.indexOf(k) === 10 + i), 'the ten places, then the four quiet scenes (' + q.ids.join(', ') + ')');
     // the dove key opens the screen as she does (its words set first in Clavis's language); Velaris is the place it opens on
     await p.evaluate(() => document.getElementById('fab-quiet').click()); await wait(1500);
     const first = await p.evaluate(() => ({ open: LV.qs_.isOpen(), place: LV.qs_.place() }));
@@ -36,8 +36,8 @@ const OBS = ['place', 'lantern', 'none', 'lily', 'float', 'boat'];
       fr: ['Eau', 'Au milieu', 'Lanterne', 'Rien', 'Nénuphar', 'Flotteur en verre', 'Bateau en papier'],
       ht: ['Dlo', 'Nan mitan', 'Lantèn', 'Anyen', 'Flè sou dlo', 'Boul vè', 'Batò papye'] };
     const things = await p.evaluate(() => { const e = document.getElementById('ing-scene-qsc-flowers'); try { return Object.keys(JSON.parse(e.textContent)); } catch (x) { return []; } });
-    ok(things.length === 9 && ['lotus4', 'wl_blue4', 'wl_white4', 'hibiscus4', 'dahlia4', 'mlily4', 'moonflower4', 'cereus4', 'pomegranate4'].every(k => things.indexOf(k) >= 0),
-      'the nine flowers are carried (' + things.join(', ') + ')');
+    ok(things.length >= 9 && ['lotus4', 'wl_blue4', 'wl_white4', 'hibiscus4', 'dahlia4', 'mlily4', 'moonflower4', 'cereus4', 'pomegranate4'].every(k => things.indexOf(k) >= 0),
+      'the nine flowers of 205 are carried, with what came since (' + things.join(', ') + ')');
     const names = { en: ['Red hibiscus', 'Moonflower', 'Night-blooming cereus'], fr: ['Hibiscus rouge', 'Fleur de lune', 'Reine de la nuit'],
       ht: ['Choublak wouj', 'Flè lalin', 'Rèn lannwit'] };
     for (const l of ['en', 'fr', 'ht']) {

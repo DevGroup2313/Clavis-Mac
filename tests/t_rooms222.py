@@ -35,6 +35,8 @@ for name, marks in (("tabula.html", ["--cd-real-min", 'id="cd-rooms-std-1122"', 
     if name == "tabula.html":
         a = text.find('id="cd-rooms-std-1122"'); b = text.find("<body")
         check(0 < a < b, "Tabula's style block is in its own head, not in an export template")
-check('<meta name="version" content="222"' in page, "the page is build 222")
+import json
+BUILD = json.load(open(os.path.join(HERE, "app.json"), encoding="utf-8"))["pass"]   # 222 or any build after it
+check(BUILD >= 222 and ('<meta name="version" content="%d"' % BUILD) in page, "the page is build %d (222 or later)" % BUILD)
 print("%d passed, %d failed" % (ok, fail))
 sys.exit(1 if fail else 0)

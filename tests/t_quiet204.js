@@ -20,7 +20,7 @@ const OBS = ['lantern', 'none', 'lily', 'float', 'boat'];
     const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(URL0, { waitUntil: 'load' }); await p.waitForFunction(() => window.LV && LV.qs_, null, { timeout: 30000 });
     const q = await p.evaluate(() => { const C = window.CV_QUIET; return { ids: C.places().map(x => x.id), w: C.words, v: QuietScreen.v + '.' + QuietScreen.rev }; });
-    ok(q.ids.length === 10, 'ten places (' + q.ids.join(', ') + ')');
+    ok(q.ids.length === 14 && ['moonlake', 'mistlake', 'dusklake', 'lanternlake'].every((k, i) => q.ids.indexOf(k) === 10 + i), 'the ten places, then the four quiet scenes (' + q.ids.join(', ') + ')');
     // the dove key opens the screen as she does (its words set first in Clavis's language); Velaris is the place it opens on
     await p.evaluate(() => document.getElementById('fab-quiet').click()); await wait(1500);
     const first = await p.evaluate(() => ({ open: LV.qs_.isOpen(), place: LV.qs_.place() }));
@@ -45,13 +45,14 @@ const OBS = ['lantern', 'none', 'lily', 'float', 'boat'];
     const p = await ctx.newPage(); const errs = [];
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_FILE_NOT_FOUND|net::/.test(m.text())) errs.push(m.text()); });
     await p.goto(URL0, { waitUntil: 'load' }); await p.waitForFunction(() => window.LV && LV.qs_, null, { timeout: 30000 });
-    await p.evaluate(ob => { const Q = LV.qs_; Q.set('ob', ob); document.getElementById('fab-quiet').click(); Q.choose('citadelle'); }, ob);
+    await p.evaluate(ob => { const Q = LV.qs_; Q.set('obp', ob);   // since the Quiet Screen 5 the choice is kept as obp, each place's own thing when none is chosen
+      document.getElementById('fab-quiet').click(); Q.choose('citadelle'); }, ob);
     let s; const t0 = Date.now();
     do { await wait(300); s = await p.evaluate(() => { const Q = LV.qs_, c = Q.scene(); return { open: Q.isOpen(), place: Q.place(), ready: !!(c.land && c.land.ready) }; }); }
     while (!(s.ready && s.place === 'citadelle') && Date.now() - t0 < 20000);
     await wait(2500);
     const st = await p.evaluate(() => { const r = document.getElementById('lvQuiet'); return { ob: r && r.getAttribute('data-qsc-ob'), small: (r && r.querySelector('.qsc-small') || {}).textContent || '',
-      night: document.documentElement.getAttribute('data-dress'), set: LV.qs_.settings().ob, lamp: ((r && r.querySelector('.qsc-lamp')) || { style: {} }).style.visibility || '' }; });
+      night: document.documentElement.getAttribute('data-dress'), set: LV.qs_.settings().obp, lamp: ((r && r.querySelector('.qsc-lamp')) || { style: {} }).style.visibility || '' }; });
     ok(s.open && s.ready && s.place === 'citadelle', look + ', ' + ob + ': the screen is open on the Citadelle, its land drawn');
     ok(st.set === ob && (st.ob === ob || (ob === 'lantern' && !st.ob)), look + ', ' + ob + ': the choice is kept and shown (' + st.ob + ')');
     ok(st.night === look, look + ', ' + ob + ': Clavis is dressed for ' + look);

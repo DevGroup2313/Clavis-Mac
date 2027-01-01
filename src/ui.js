@@ -76,7 +76,7 @@ UI.bar=function(){var b=$("bar");LV.clear(b);var mode=LV.S.mode,sk=LV.qs(".skip"
     UI.key(T("Guide","Guide"),function(){LV.tour&&LV.tour.start();},"small wide",{id:"bar-guide"}),
     LV.studio&&LV.studio.allowed()?LV.studio.barKey():null,
     UI.key(T("About","À propos"),function(){UI.about();},"small wide",{id:"bar-about"}),
-    UI.langPick("wide"),
+    UI.langKey("bar-lang",null,"wide"),   /* build 224: in the select's place, the flag that opens the language list (the full bar only, as before) */
     UI.key("☰ "+T("Menu","Menu"),function(){UI.menu();},"small menu-key",{id:"bar-menu"})])]);
   var sm=UI.seal("seal-mini");sm.id="bar-seal";sm.setAttribute("aria-label",T("Clavis: open the welcome door","Clavis : ouvrir la porte d’accueil","Clavis: louvri pòt akèy la"));
   sm.title=T("Open the welcome door","Ouvrir la porte d’accueil","Louvri pòt akèy la");
@@ -141,7 +141,7 @@ UI.menu=function(){var go=function(f){return function(){UI.closeSheet();f();};};
     {id:id,"data-gem":k==="slides"?"imago":k,"data-tip":line,"aria-label":name+": "+line});}
   function group(id,title,kids,cls){return h("div.mn-group",{"data-group":id},[h("div.eyebrow.mn-h",{text:title}),h("div."+(cls||"mn-grid"),null,kids.filter(Boolean))]);}
   var lang=h("div.mn-lang",{id:"mn-lang"},[h("span.mn-lang-l",null,[h("span.mn-globe",{"aria-hidden":"true",html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/></svg>'}),
-    h("span",{text:T("Language","Langue","Lang")})]),UI.seg(LV.LANGS,LV.code(),function(v){UI.closeSheet();UI.setLang(v);},T("Language","Langue","Lang"))]);
+    h("span",{text:T("Language","Langue","Lang")})]),UI.langKey("mn-lang-key",function(v){UI.closeSheet();UI.setLang(v);},"",true)]);   /* build 224: the key opens the language list (src/langlist.js) */
   var list=h("div.mn",null,[lang,
     row("🎛",T("Display and settings","Affichage et réglages","Afichaj ak reglaj"),T("Day and night, the bar, the text, every setting","Jour et nuit, la barre, le texte, chaque réglage","Jou ak lannwit, ba a, tèks la, chak reglaj"),function(){UI.settings();},"mn-display","mn-wide"),
     group("rooms",T("Rooms","Salles","Sal yo"),[
@@ -269,8 +269,10 @@ UI.door=function(force){if(!force&&(LV.straightIn||!LV.S.door||sessionStorage.ge
   d.appendChild(dress);
   /* build 173, her words (3 December 2026): "The language option should be added to Clavis' introduction door to make it more accessible to
      bilingual users". English, Français or Kreyòl, at the door's top left: the door is drawn again in the language chosen, and so is Clavis */
-  var langs=UI.seg(LV.LANGS,LV.code(),function(v){LV.set("lang",v);try{UI.bar();UI.render();}catch(e){}var keep=d.__leaving;d.__leaving=true;document.removeEventListener("keydown",esc,true);d.remove();if(!keep)UI.door(true);},T("Language","Langue","Lang"));
-  langs.classList.add("door-langs");d.appendChild(langs);
+  /* build 224, her words (1 January 2027): "Clavis's language list should be a drop down list panel that is like the other apps": one key
+     in the same corner, which opens the list of the nine (src/langlist.js) */
+  var langs=h("div.door-langs",null,UI.langKey("door-lang",function(v){LV.set("lang",v);try{UI.bar();UI.render();}catch(e){}var keep=d.__leaving;d.__leaving=true;document.removeEventListener("keydown",esc,true);d.remove();if(!keep)UI.door(true);}));
+  d.appendChild(langs);
   /* build 176, her words (4 December 2026): "I choose this design for the introduction door, please commit and push it everywhere" (I, Beside,
      of three live designs), then "remove the superfluous ... logo that is on top of the Clavis title on the introduction door, it makes no
      sense there". The logo is the astrolabe itself, at its full size beside the words (src/home175.js LV.doorScene: Home's own astrolabe,

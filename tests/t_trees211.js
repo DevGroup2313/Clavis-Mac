@@ -47,7 +47,7 @@ async function moving(p, shots, boxes) {
     const src = await p.evaluate(async () => (await fetch(location.href, { cache: 'no-store' })).text());
     ok(src.indexOf('float swl=') < 0 && src.indexOf('(1.0+swl)') < 0 && src.indexOf('uSw.x*sw*gu') < 0, 'the land\'s picture is no longer bent (no sway, no shimmer on the leaves)');
     ok(src.indexOf('L.sway?["sway"]') < 0, 'the sway picture is no longer fetched');
-    ok(src.indexOf('vec3 ld=grade(dlift(texture2D(tL,t).rgb,uLs.w));') >= 0, 'the land is read where it stands');
+    ok(src.indexOf('vec3 ld=grade(dlift(texture2D(tL,t).rgb,uLs.w))') >= 0, 'the land is read where it stands');
     ok(src.indexOf('var B=basis(NV.yaw,pitch+NV.pt),cp=[0,CAMH,0]') >= 0, 'the view stays still as in 209');
     await ctx.close();
   }

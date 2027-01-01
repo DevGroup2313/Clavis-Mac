@@ -1,8 +1,8 @@
 // Clavis 216: English (UK) and English (US) in the language list (the owner's words, 28 December 2026: "British English and
 // American English in every app's language chooser").
 //     node tests/t_us216.js http://127.0.0.1:8151/clavis.html [OUT_DIR]
-// It checks, by Day and by Night, on a computer and on a phone: the four languages in the Menu and at the door, each English
-// marked when chosen; English (US) writes Clavis's own lines in American spelling and keeps a quotation as written; its dates
+// It checks, by Day and by Night, on a computer and on a phone: the language key in the Menu and at the door, and the list of the nine
+// languages it opens (build 224), each English marked when chosen; English (US) writes Clavis's own lines in American spelling and keeps a quotation as written; its dates
 // and times are written as the United States writes them; English (UK) is as before; and the choice is kept.
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
@@ -26,16 +26,27 @@ const go = u => u + (u.includes('?') ? '&' : '?') + 'nosw';
     await p.goto(go(url)); await p.waitForFunction(() => window.__cvReady === true, null, { timeout: 30000 });
     return { ctx, p, errs };
   }
-  /* build 224: nine choices now, English (UK), English (US) and the seven other languages, and they stand three by three */
+  /* build 224: nine choices now, English (UK), English (US) and the seven other languages, in the language list that every app of the
+     family has (the owner's words, 1 January 2027: "Clavis's language list should be a drop down list panel that is like the other apps"):
+     one key with the flag and the name of the language in use, and the list opens beside it */
   const NINE = 'English (UK)|English (US)|Français|Kreyòl|Español|Português|Italiano|Nederlands|Deutsch';
-  const menuLang = async p => p.evaluate(() => {
-    const row = document.getElementById('mn-lang'), seg = row && row.querySelector('.seg'), ks = seg ? [...seg.querySelectorAll('.key')] : [];
-    const r = seg && seg.getBoundingClientRect(), sh = document.querySelector('.sheet.mn-sheet'), sr = sh && sh.getBoundingClientRect();
-    return { names: ks.map(k => k.textContent.trim()), on: ks.filter(k => k.getAttribute('aria-pressed') === 'true').map(k => k.dataset.v),
-      inside: !!(r && sr && ks.every(k => { const q = k.getBoundingClientRect(); return q.left >= sr.left - 1 && q.right <= sr.right + 1 && q.width > 0; })),
-      over: seg ? seg.scrollWidth > seg.clientWidth + 1 || ks.some(k => k.scrollWidth > k.clientWidth + 1) : true,
-      rows: (() => { const n = []; let at = -99; ks.map(k => { const q = k.getBoundingClientRect(); return q.top + q.height / 2; }).forEach(y => { if (Math.abs(y - at) > 9) { n.push(0); at = y; } n[n.length - 1]++; }); return n; })() };
-  });
+  const keyOf = async (p, id) => p.evaluate(id => { const k = document.getElementById(id); if (!k || !k.getClientRects().length) return null; const r = k.getBoundingClientRect(), n = k.querySelector('.cv-lk-n');
+    return { name: n ? n.textContent : '', flag: !!k.querySelector('.cv-flag img'), label: k.getAttribute('aria-label'), pop: k.getAttribute('aria-haspopup'), exp: k.getAttribute('aria-expanded'),
+      cut: k.scrollWidth > k.clientWidth + 1 || (n && n.scrollWidth > n.clientWidth + 1), inside: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight }; }, id);
+  const listOf = async p => p.evaluate(() => { const pop = document.getElementById('cvLangPop'); if (!pop || pop.hidden) return null;
+    const r = pop.getBoundingClientRect(), rows = [...pop.querySelectorAll('.cv-lp-row')], cs = getComputedStyle(pop), seat = pop.querySelector('.cv-lp-seat');
+    return { names: rows.map(x => x.querySelector('.cv-lp-n').textContent), subs: rows.map(x => x.querySelector('.cv-lp-e').textContent),
+      on: rows.filter(x => x.getAttribute('aria-selected') === 'true').map(x => x.dataset.lang), flags: rows.filter(x => x.querySelector('.cv-flag img')).length,
+      inside: r.left >= 0 && r.top >= 0 && r.right <= innerWidth + 0.5 && r.bottom <= innerHeight + 0.5 && r.width > 200,
+      cut: rows.some(x => { const n = x.querySelector('.cv-lp-n'), e = x.querySelector('.cv-lp-e'); return n.scrollWidth > n.clientWidth + 1 || e.scrollWidth > e.clientWidth + 1; }),
+      bg: cs.backgroundImage, ink: getComputedStyle(rows[0]).color, seat: getComputedStyle(seat).backgroundImage, seatOn: (() => { const on = pop.querySelector('.cv-lp-row[aria-selected="true"]'); if (!on) return false; const a = seat.getBoundingClientRect(), b = on.getBoundingClientRect(); return Math.abs(a.top - b.top) < 2 && Math.abs(a.left - b.left) < 2; })(),
+      focus: document.activeElement && document.activeElement.closest && document.activeElement.closest('#cvLangPop') ? document.activeElement.dataset.lang : null,
+      say: getComputedStyle(pop.querySelector('.cv-lp-say')).display, title: pop.querySelector('.cv-lp-title').textContent, role: pop.getAttribute('role'), grid: pop.querySelector('.cv-lp-grid').getAttribute('role') }; });
+  const choose = async (p, id, c) => { await p.click('#' + id); await p.waitForSelector('#cvLangPop:not([hidden])'); await p.waitForTimeout(120);
+    await p.click('#cvLangPop .cv-lp-row[data-lang="' + c + '"]'); await p.waitForFunction(() => { const x = document.getElementById('cvLangPop'); return !x || x.hidden; }, null, { timeout: 4000 }); await p.waitForTimeout(250); };
+  const shot = async (p, file) => { const r = await p.evaluate(() => { const a = document.getElementById('cvLangPop').getBoundingClientRect(), k = document.querySelector('[aria-expanded="true"].cv-lk'), b = k ? k.getBoundingClientRect() : a;
+    const x = Math.max(0, Math.min(a.left, b.left) - 14), y = Math.max(0, Math.min(a.top, b.top) - 14); return { x, y, width: Math.min(innerWidth - x, Math.max(a.right, b.right) + 14 - x), height: Math.min(innerHeight - y, Math.max(a.bottom, b.bottom) + 14 - y) }; });
+    await p.screenshot({ path: out + '/' + file, clip: r }); };
 
   // ---- English (US) ----
   console.log('• English (US)');
@@ -61,24 +72,39 @@ const go = u => u + (u.includes('?') ? '&' : '?') + 'nosw';
   }, US.spell);
   ok(brit.length === 0, 'Home in English (US) shows no British spelling of Clavis\'s own lines' + (brit.length ? ': ' + brit.join(', ') : ''));
   await p.click('#bar-menu'); await p.waitForSelector('.sheet.mn-sheet .mn'); await p.waitForTimeout(500);
-  let m = await menuLang(p);
-  ok(m.names.join('|') === NINE, 'the Menu lists its nine choices of language: ' + m.names.join(', '));
-  ok(m.rows.join() === '3,3,3', 'three by three, none left alone on a line (' + m.rows.join() + ')');
-  ok(m.on.join() === 'en-US', 'English (US) is the one marked (' + m.on.join() + ')');
-  ok(m.inside && !m.over, 'by Day the nine keys sit inside the Menu, nothing cut off');
-  const mr = await p.evaluate(() => { const r = document.getElementById('mn-lang').getBoundingClientRect(); return { x: Math.max(0, r.left - 12), y: Math.max(0, r.top - 10), width: r.width + 24, height: r.height + 20 }; });
-  await p.screenshot({ path: out + '/menu-lang-day.png', clip: mr });
-  // English (UK) from the Menu, then English (US) again
-  await p.click('#mn-lang .seg .key[data-v="en"]'); await p.waitForTimeout(600);
+  let k = await keyOf(p, 'mn-lang-key');
+  ok(!!k && k.name === 'English (US)' && k.flag && k.pop === 'dialog' && k.exp === 'false' && !k.cut && k.inside, 'the Menu holds one key with the flag and the language in use: ' + (k ? k.name + ', "' + k.label + '"' : 'none'));
+  ok(await p.evaluate(() => !document.querySelector('#mn-lang .seg')), 'the nine keys no longer stand in the Menu');
+  await p.click('#mn-lang-key'); await p.waitForSelector('#cvLangPop:not([hidden])'); await p.waitForTimeout(150);
+  let m = await listOf(p);
+  ok(!!m && m.names.join('|') === NINE, 'pressed, the list opens with the nine languages: ' + (m ? m.names.join(', ') : 'none'));
+  ok(!!m && m.on.join() === 'en-US' && m.seatOn && m.flags === 9 && m.role === 'dialog' && m.grid === 'listbox', 'English (US) sits on the seat, each row has its flag');
+  ok(!!m && m.subs.join('|') === 'British English||French|Haitian Creole|Spanish|Portuguese|Italian|Dutch|German', 'under each name its English name, none under the chosen one: ' + (m ? m.subs.join(', ') : ''));
+  ok(!!m && m.inside && !m.cut && m.say !== 'none' && m.title === 'Language', 'by Day the list stands inside the window, nothing cut, its title and line shown');
+  ok(!!m && m.focus === 'en-US', 'the chosen row has the focus (' + (m && m.focus) + ')');
+  await shot(p, 'menu-list-day.png');
+  // the keyboard: the arrows move, a letter finds a language, Escape closes the list and not the Menu
+  await p.keyboard.press('ArrowDown'); let f = await listOf(p); ok(f && f.focus === 'fr', 'ArrowDown goes on to Français (' + (f && f.focus) + ')');
+  await p.keyboard.press('d'); f = await listOf(p); ok(f && f.focus === 'de', 'the letter D finds Deutsch (' + (f && f.focus) + ')');
+  await p.keyboard.press('Home'); f = await listOf(p); ok(f && f.focus === 'en', 'Home goes to the first (' + (f && f.focus) + ')');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+  const esc = await p.evaluate(() => ({ list: !document.getElementById('cvLangPop') || document.getElementById('cvLangPop').hidden, sheet: !!document.querySelector('.sheet.mn-sheet'), focus: document.activeElement && document.activeElement.id }));
+  ok(esc.list && esc.sheet && esc.focus === 'mn-lang-key', 'Escape closes the list alone, and the focus goes back to its key (' + JSON.stringify(esc) + ')');
+  await p.click('#mn-lang-key'); await p.waitForSelector('#cvLangPop:not([hidden])'); await p.mouse.click(5, 300); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => document.getElementById('cvLangPop').hidden), 'a press outside the list closes it');
+  // English (UK) from the list, then English (US) again
+  if (!(await p.$('.sheet.mn-sheet'))) { await p.click('#bar-menu'); await p.waitForSelector('.sheet.mn-sheet .mn'); await p.waitForTimeout(400); }
+  await choose(p, 'mn-lang-key', 'en');
   const u = await p.evaluate(() => ({ html: document.documentElement.lang, code: LV.code(), t: LV.T('The colour of the favourite centre', 'x'),
-    d: LV.date(new Date(2026, 11, 28), { day: 'numeric', month: 'long', year: 'numeric' }), tm: LV.time(new Date(2026, 11, 28, 19, 5)), kept: JSON.parse(localStorage.getItem('clavis_settings') || '{}').lang }));
-  ok(u.html === 'en' && u.code === 'en' && u.t === 'The colour of the favourite centre', 'English (UK) is as before: lang="en", "' + u.t + '"');
+    d: LV.date(new Date(2026, 11, 28), { day: 'numeric', month: 'long', year: 'numeric' }), tm: LV.time(new Date(2026, 11, 28, 19, 5)), kept: JSON.parse(localStorage.getItem('clavis_settings') || '{}').lang,
+    sheet: !!document.querySelector('.sheet.mn-sheet') }));
+  ok(u.html === 'en' && u.code === 'en' && u.t === 'The colour of the favourite centre' && !u.sheet, 'English (UK) chosen in the list: the Menu closes and Clavis is as before: lang="en", "' + u.t + '"');
   ok(u.d === '28 December 2026' && sp(u.tm) === '19:05' && u.kept === 'en', 'and its dates and times as before: ' + u.d + ', ' + sp(u.tm));
   await p.click('#bar-menu'); await p.waitForSelector('.sheet.mn-sheet .mn'); await p.waitForTimeout(400);
-  m = await menuLang(p); ok(m.on.join() === 'en', 'English (UK) is then the one marked');
-  await p.click('#mn-lang .seg .key[data-v="en-US"]'); await p.waitForTimeout(600);
+  k = await keyOf(p, 'mn-lang-key'); ok(k && k.name === 'English (UK)', 'the Menu\'s key then shows English (UK)');
+  await choose(p, 'mn-lang-key', 'en-US');
   const v = await p.evaluate(() => ({ html: document.documentElement.lang, kept: JSON.parse(localStorage.getItem('clavis_settings') || '{}').lang }));
-  ok(v.html === 'en-US' && v.kept === 'en-US', 'English (US) chosen again from the Menu, and kept');
+  ok(v.html === 'en-US' && v.kept === 'en-US', 'English (US) chosen again from the list, and kept');
   // What's new names it
   const wn = await p.evaluate(() => { try { return (typeof NEWS !== 'undefined'); } catch (e) { return false; } });
   void wn;
@@ -90,11 +116,14 @@ const go = u => u + (u.includes('?') ? '&' : '?') + 'nosw';
   // ---- by Night ----
   await p.evaluate(() => LV.set('dress', 'night')); await p.waitForTimeout(300);
   await p.click('#bar-menu'); await p.waitForSelector('.sheet.mn-sheet .mn'); await p.waitForTimeout(500);
-  m = await menuLang(p);
-  const nt = await p.evaluate(() => ({ dress: document.documentElement.getAttribute('data-dress'), ink: [...document.querySelectorAll('#mn-lang .seg .key')].map(k => getComputedStyle(k).color) }));
-  ok(nt.dress === 'night' && m.inside && !m.over && m.on.join() === 'en-US', 'by Night the same nine keys, inside the Menu, English (US) marked');
-  const mr2 = await p.evaluate(() => { const r = document.getElementById('mn-lang').getBoundingClientRect(); return { x: Math.max(0, r.left - 12), y: Math.max(0, r.top - 10), width: r.width + 24, height: r.height + 20 }; });
-  await p.screenshot({ path: out + '/menu-lang-night.png', clip: mr2 });
+  const dayLook = m;
+  await p.click('#mn-lang-key'); await p.waitForSelector('#cvLangPop:not([hidden])'); await p.waitForTimeout(150);
+  m = await listOf(p);
+  const nt = await p.evaluate(() => document.documentElement.getAttribute('data-dress'));
+  ok(nt === 'night' && !!m && m.inside && !m.cut && m.on.join() === 'en-US' && m.names.join('|') === NINE, 'by Night the same list, inside the window, English (US) on its seat');
+  ok(!!m && !!dayLook && m.bg !== dayLook.bg && m.seat !== dayLook.seat && m.ink !== dayLook.ink, 'by Night the list has its own paper, seat and ink, not the Day ones');
+  await shot(p, 'menu-list-night.png');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(200);
   ok(errs.length === 0, 'no errors on the page' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
   await ctx.close();
 
@@ -102,32 +131,69 @@ const go = u => u + (u.includes('?') ? '&' : '?') + 'nosw';
   console.log('• On a phone');
   ({ ctx, p, errs } = await open({ door: false, lang: 'en-US', motion: 'still' }, { width: 390, height: 844 }));
   await p.click('#bar-menu'); await p.waitForSelector('.sheet.mn-sheet .mn'); await p.waitForTimeout(500);
-  m = await menuLang(p);
-  ok(m.names.length === 9 && m.inside && !m.over && m.rows.join() === '3,3,3', 'the nine keys fit the Menu on a phone, three by three (' + m.rows.join() + ')');
-  const pr = await p.evaluate(() => { const r = document.getElementById('mn-lang').getBoundingClientRect(); return { x: Math.max(0, r.left - 6), y: Math.max(0, r.top - 8), width: Math.min(innerWidth, r.width + 12), height: r.height + 16 }; });
-  await p.screenshot({ path: out + '/menu-lang-phone.png', clip: pr });
+  k = await keyOf(p, 'mn-lang-key');
+  ok(!!k && !k.cut && k.inside, 'on a phone the Menu\'s key is whole');
+  await p.click('#mn-lang-key'); await p.waitForSelector('#cvLangPop:not([hidden])'); await p.waitForTimeout(150);
+  m = await listOf(p);
+  ok(!!m && m.names.length === 9 && m.inside && !m.cut, 'on a phone the list of nine stands inside the screen, nothing cut');
+  await shot(p, 'menu-list-phone.png');
   await ctx.close();
 
   // ---- the door ----
   console.log('• The door');
   ({ ctx, p, errs } = await open(null));
-  const dr = await p.evaluate(() => { const segs = [...document.querySelectorAll('.seg')].filter(s => [...s.querySelectorAll('.key')].some(k => k.dataset.v === 'en-US'));
-    const s = segs[0]; return s ? { names: [...s.querySelectorAll('.key')].map(k => k.textContent.trim()), on: [...s.querySelectorAll('.key')].filter(k => k.getAttribute('aria-pressed') === 'true').map(k => k.dataset.v) } : null; });
-  ok(!!dr && dr.names.join('|') === NINE && dr.on.join() === 'en', 'the door lists the nine choices, English (UK) marked at first' + (dr ? ' (' + dr.names.join(', ') + ')' : ''));
-  if (dr) {
-    await p.evaluate(() => { const s = [...document.querySelectorAll('.seg')].find(s => [...s.querySelectorAll('.key')].some(k => k.dataset.v === 'en-US')); s.querySelector('.key[data-v="en-US"]').click(); });
-    await p.waitForTimeout(500);
-    const dv = await p.evaluate(() => ({ html: document.documentElement.lang, code: LV.code() }));
-    ok(dv.html === 'en-US' && dv.code === 'en-US', 'choosing English (US) at the door sets it');
-  }
+  k = await keyOf(p, 'door-lang');
+  ok(!!k && k.name === '' && k.flag && k.label === 'Language: English (UK)' && !k.cut && k.inside, 'the door holds one key, the flag of English (UK) at first, as the family\'s doors have it' + (k ? ' ("' + k.label + '")' : ''));
+  await p.click('#door-lang'); await p.waitForSelector('#cvLangPop:not([hidden])'); await p.waitForTimeout(150);
+  const dl = await listOf(p);
+  ok(!!dl && dl.names.join('|') === NINE && dl.on.join() === 'en' && dl.say === 'none', 'at the door the list opens with the nine, English (UK) on its seat, without the lines of the Menu');
+  await shot(p, 'door-list-day.png');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => !!document.getElementById('door') && document.getElementById('cvLangPop').hidden), 'Escape closes the list and leaves the door open');
+  await choose(p, 'door-lang', 'en-US');
+  const dv = await p.evaluate(() => ({ html: document.documentElement.lang, code: LV.code(), door: !!document.getElementById('door'), key: (document.getElementById('door-lang') || { getAttribute: () => '' }).getAttribute('aria-label'), focus: document.activeElement && document.activeElement.id }));
+  ok(dv.html === 'en-US' && dv.code === 'en-US' && dv.door && dv.key === 'Language: English (US)', 'choosing English (US) at the door sets it, and the door stays with its key showing it (' + JSON.stringify(dv) + ')');
+  ok(dv.focus === 'door-lang', 'the focus comes back to the door\'s key (' + dv.focus + ')');
+  await choose(p, 'door-lang', 'de');
+  const dd = await p.evaluate(() => ({ code: LV.code(), key: (document.getElementById('door-lang') || { getAttribute: () => '' }).getAttribute('aria-label'), lang: document.documentElement.lang }));
+  ok(dd.code === 'de' && dd.key === 'Sprache: Deutsch', 'Deutsch at the door: the door speaks German and its key names Deutsch ('  + JSON.stringify(dd) + ')');
+  await p.click('#door-lang'); await p.waitForSelector('#cvLangPop:not([hidden])'); await p.waitForTimeout(150);
+  const dg = await listOf(p);
+  ok(!!dg && dg.title === 'Sprache' && dg.subs[0] === 'Britisches Englisch' && dg.subs[8] === '' && dg.subs[2] === 'Französisch', 'the list then speaks German: "' + (dg && dg.title) + '", ' + (dg ? dg.subs.join(', ') : ''));
+  await p.evaluate(() => LV.set('dress', 'night')); await p.waitForTimeout(250);
+  await shot(p, 'door-list-night.png');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+  ok(errs.length === 0, 'no errors on the page at the door' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
   await ctx.close();
-  // ---- the door at ten sizes (build 224): nothing of it lies under the languages or under Day, Auto and Night, and no key is cut ----
+  // ---- the full top bar: the flag last among its keys, as the select stood there; every key still fits at 1440 ----
+  console.log('• The full top bar');
+  ({ ctx, p, errs } = await open({ door: false, lang: 'en', motion: 'still' }, { width: 1440, height: 900 }));
+  await p.evaluate(() => LV.set('bar', 'full')); await p.waitForTimeout(500);
+  const fb = await p.evaluate(() => ({ tight: document.documentElement.classList.contains('cv-bar-tight'), shown: !!(document.getElementById('bar-lang') || {}).offsetParent }));
+  ok(!fb.tight && fb.shown, 'the full bar at 1440 holds every key, the flag among them (' + JSON.stringify(fb) + ')');
+  k = await keyOf(p, 'bar-lang'); ok(!!k && k.flag && k.name === '' && !k.cut, 'the bar\'s key is the flag alone');
+  await p.click('#bar-lang'); await p.waitForSelector('#cvLangPop:not([hidden])'); await p.waitForTimeout(150);
+  m = await listOf(p); ok(!!m && m.names.join('|') === NINE && m.inside, 'pressed, the same list opens beside it, inside the window');
+  await p.keyboard.press('Escape'); await ctx.close();
+  // ---- Display: the flag and the name, and the list ----
+  console.log('• Display');
+  ({ ctx, p, errs } = await open({ door: false, lang: 'es', motion: 'still' }, { width: 1280, height: 860 }));
+  await p.evaluate(() => LV.ui.settings()); await p.waitForSelector('#set-lang'); await p.evaluate(() => document.getElementById('set-lang').scrollIntoView({ block: 'center' })); await p.waitForTimeout(300);
+  k = await keyOf(p, 'set-lang'); ok(!!k && k.name === 'Español' && k.flag && k.label === 'Idioma: Español' && !k.cut, 'Display holds the key with the flag and Español ("' + (k && k.label) + '")');
+  await choose(p, 'set-lang', 'it');
+  const di = await p.evaluate(() => ({ code: LV.code(), key: (document.querySelector('#set-lang .cv-lk-n') || {}).textContent, sheet: !!document.getElementById('set-lang') }));
+  ok(di.code === 'it' && !di.sheet && (await p.evaluate(() => document.documentElement.lang)) === 'it', 'Italiano chosen under Display: Clavis speaks Italian, and Display closes as it did on 223 when the page is drawn again (' + JSON.stringify(di) + ')');
+  ok(errs.length === 0, 'no errors on the page' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
+  await ctx.close();
+  // ---- the door at ten sizes (build 224): nothing of it lies under the language key or under Day, Auto and Night, no key is cut, and the list stands inside the window ----
   for (const [w, h] of [[360, 780], [390, 844], [600, 900], [720, 900], [721, 900], [834, 1112], [1024, 600], [1280, 640], [1280, 800], [1440, 900]]) {
     ({ ctx, p, errs } = await open(null, { width: w, height: h })); await p.waitForSelector('.door-langs'); await p.waitForTimeout(500);
     const z = await p.evaluate(() => { const q = e => e.getBoundingClientRect(), hit = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1, L = document.querySelector('.door-langs'), D = document.querySelector('.dress3'), bad = [];
-      [...document.querySelectorAll('#door h1,#door .strap,#door .motto,#door .door-tour,#door li,#door .acts .key,#door canvas')].filter(e => e.getClientRects().length).forEach(e => { if (hit(q(L), q(e))) bad.push('the languages over ' + (e.id || e.className)); if (hit(q(D), q(e))) bad.push('Day, Auto and Night over ' + (e.id || e.className)); });
-      if (hit(q(L), q(D))) bad.push('the languages over Day, Auto and Night'); [...L.querySelectorAll('.key')].forEach(k => { if (k.scrollWidth > k.clientWidth + 1 || q(k).left < 0 || q(k).right > innerWidth) bad.push(k.textContent + ' cut'); }); return [...new Set(bad)]; });
-    ok(!z.length, 'the door at ' + w + ' by ' + h + ': nothing lies over anything' + (z.length ? ': ' + z.join(', ') : '')); await ctx.close();
+      [...document.querySelectorAll('#door h1,#door .strap,#door .motto,#door .door-tour,#door li,#door .acts .key,#door canvas')].filter(e => e.getClientRects().length).forEach(e => { if (hit(q(L), q(e))) bad.push('the language key over ' + (e.id || e.className)); if (hit(q(D), q(e))) bad.push('Day, Auto and Night over ' + (e.id || e.className)); });
+      if (hit(q(L), q(D))) bad.push('the language key over Day, Auto and Night'); [...L.querySelectorAll('.key')].forEach(k => { if (k.scrollWidth > k.clientWidth + 1 || q(k).left < 0 || q(k).right > innerWidth) bad.push(k.textContent + ' cut'); }); return [...new Set(bad)]; });
+    await p.click('#door-lang'); await p.waitForSelector('#cvLangPop:not([hidden])'); await p.waitForTimeout(150); const zl = await listOf(p);
+    if (!zl || !zl.inside || zl.cut || zl.names.length !== 9) z.push('the list ' + (zl ? (zl.inside ? '' : 'outside the window ') + (zl.cut ? 'cut' : '') : 'not open'));
+    ok(!z.length, 'the door at ' + w + ' by ' + h + ': nothing lies over anything, the list inside the window' + (z.length ? ': ' + z.join(', ') : '')); await ctx.close();
   }
   await b.close();
   console.log((fail ? 'FAILED ' : 'passed ') + pass + ' of ' + (pass + fail));
