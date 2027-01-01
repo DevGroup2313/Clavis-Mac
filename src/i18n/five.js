@@ -1,4 +1,4 @@
-/* CLAVIS · FIVE MORE LANGUAGES: Spanish, Portuguese, Italian, Dutch and German (build 223), at the owner's word (25 December 2026):
+/* CLAVIS · FIVE MORE LANGUAGES: Spanish, Portuguese, Italian, Dutch and German (build 224), at the owner's word (25 December 2026):
    "Clavis needs to also be translated into the 8 languages of Ingenium, Phaistos and Lakay as well."
    Every line Clavis says is kept with its five translations in one file, src/i18n/five.json, keyed by the English line, so each can be
    read and put right in one place; English, French and Kreyòl stay where they are. tools/build.py writes the lines into the page as six

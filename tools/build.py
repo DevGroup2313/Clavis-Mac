@@ -35,7 +35,7 @@ CARRIED = ["wordnet-lex.txt", "scowl-words.txt", "citeproc.js", "pdf.min.js", "p
            # forms, everyday misspellings, how often English words are written, every French form, and the Kreyòl words
            "ac-en.txt", "ac-en-fix.txt", "ac-en-freq.txt", "ac-fr.txt", "ac-ht.txt"]
 
-SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "i18n/en_us.js", "core.js", "links188.js", "answers.js", "autocorrect.js", "weather.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "status.js", "travel.js", "interpres.js", "facts.js", "seal3d.js", "astro3d.js", "seal_options.js", "support.js", "side.js", "presence.js", "sky.js", "vesta_stones.js", "vesta.js", "settings.js", "pergula.js", "custodia.js", "bringin_read.js", "bringin.js", "emoji_pics.js", "schedae.js", "edit.js", "tips.js", "dropdown.js", "fontes_core.js", "fontes.js", "desk.js", "studio.js", "panels_lang.js", "edition_app.js", "tabs.js", "browser.js", "shelf175.js", "home175.js", "terms.js", "app.js"]
+SCRIPTS = ["i18n/ht.js", "i18n/panels.js", "i18n/en_us.js", "core.js", "i18n/ask5.js", "i18n/vesta5.js", "links188.js", "answers.js", "autocorrect.js", "weather.js", "web.js", "scholar.js", "offline.js", "search.js", "ui.js", "ui2.js", "status.js", "travel.js", "interpres.js", "facts.js", "seal3d.js", "astro3d.js", "seal_options.js", "support.js", "side.js", "presence.js", "sky.js", "vesta_stones.js", "vesta.js", "settings.js", "pergula.js", "custodia.js", "bringin_read.js", "bringin.js", "emoji_pics.js", "schedae.js", "edit.js", "tips.js", "dropdown.js", "fontes_core.js", "fontes.js", "desk.js", "studio.js", "panels_lang.js", "edition_app.js", "tabs.js", "browser.js", "shelf175.js", "home175.js", "terms.js", "app.js"]
 FACES = [  # family, file, weight, style
     ("Clavis Cormorant", "cormorant-500.woff2", 500, "normal"),
     ("Clavis Cormorant", "cormorant-500i.woff2", 500, "italic"),
@@ -81,7 +81,7 @@ FIVE = ("es", "pt", "it", "nl", "de")
 
 
 def five():
-    """build 223: the lines of Spanish, Portuguese, Italian, Dutch and German (src/i18n/five.json) as six plain lists, the English first, all in
+    """build 224: the lines of Spanish, Portuguese, Italian, Dutch and German (src/i18n/five.json) as six plain lists, the English first, all in
     the same order; src/i18n/five.js reads the English and one other, the first time a language of the five is chosen. 0 stands for a line
     written as in English. They are not zipped, so a line is there the moment it is asked for (the door, the first painting of the page)."""
     with open(os.path.join(SRC, "i18n", "five.json"), encoding="utf-8") as f:
@@ -186,7 +186,7 @@ def build(edition=None):
     support = read(os.path.join(SHARED, "support_core.html"))  # build 179: the family's support module, carried whole, which Vesta draws
     scripts = "\n".join(f"/* ---- {n} ---- */\n" + read(os.path.join(SRC, n)) for n in SCRIPTS)
     lock = read(os.path.join(SRC, "lock.js"))  # build 124: runs before everything; the app waits for it
-    five_js = read(os.path.join(SRC, "i18n", "five.js"))  # build 223: the five languages, before the door, which speaks them too
+    five_js = read(os.path.join(SRC, "i18n", "five.js"))  # build 224: the five languages, before the door, which speaks them too
     # the build number the app shows (About) is the one in app.json, never a number left in the source
     build_no = str(json.load(open(os.path.join(HERE, "app.json"), encoding="utf-8"))["pass"])
     scripts = re.sub(r'BUILD:"\d+"', f'BUILD:"{build_no}"', scripts, count=1)

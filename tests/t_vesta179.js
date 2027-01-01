@@ -222,7 +222,7 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
   ok(/with no AI/.test(words) && /never kept/.test(words) && /never leaves this device/.test(words), 'the reading aids say they use no AI and keep nothing');
   await press(p, '#vs-aloud'); await p.waitForSelector('#vs-aloud-text');
   const al = await p.evaluate(() => ({ langs: [...document.querySelectorAll('#vs-aloud-lang option')].map(o => o.value).join(','), keys: ['vs-aloud-go', 'vs-aloud-pause', 'vs-aloud-stop'].map(i => !!document.getElementById(i)) }));
-  ok(al.langs === 'en-GB,en-US,fr-FR,ht' && al.keys.every(Boolean), 'Read aloud: British and American English, French and Kreyòl, with Read, Pause and Stop (' + al.langs + ')');
+  ok(al.langs === 'en-GB,en-US,fr-FR,ht,es-ES,pt-BR,it-IT,nl-NL,de-DE' && al.keys.every(Boolean), 'Read aloud: British and American English, French, Kreyòl and, since build 224, Spanish, Portuguese, Italian, Dutch and German, with Read, Pause and Stop (' + al.langs + ')');
   await p.keyboard.press('Escape'); await p.waitForTimeout(300);
   await press(p, '#vs-plain'); await p.waitForSelector('#vs-plain-text');
   const msg = 'Dear Ana, thank you for the draft. Could you send the second chapter by Friday 12 December? Please add the page numbers to the quotations. The fee is £120. The form is at https://example.org/form and my address is ana@example.org. Can we meet at 14:30 next week?';

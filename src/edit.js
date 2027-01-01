@@ -98,7 +98,7 @@ function clean(html){try{var doc=new DOMParser().parseFromString(String(html||""
   return doc.body.innerHTML;}catch(e){return "";}}
 
 var APPLE=/Mac|iPhone|iPad|iPod/.test(navigator.platform||"")||/Mac OS X|iPhone|iPad/.test(navigator.userAgent||"");
-/* build 223: the keys as each language's keyboard names them */
+/* build 224: the keys as each language's keyboard names them */
 function key(k,shift){if(APPLE)return (shift?"⇧":"")+"⌘"+k;var l="";try{l=HOST.LV&&HOST.LV.lang?HOST.LV.lang():"";}catch(e){}
   return (l==="de"?"Strg+":"Ctrl+")+(shift?({de:"Umschalt+",es:"Mayús+",it:"Maiusc+"}[l]||"Shift+"):"")+k;}
 

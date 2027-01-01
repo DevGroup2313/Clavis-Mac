@@ -159,12 +159,15 @@
    that gives none of them and can go back to the family's source as it is: a third language (H.lang() may be "ht"; H.T(en,fr) gives a
    line in it, or null for the module's own), the host's own locale for times and dates (H.locale()), a routine or a step kept in the
    language it was written in (r.ht, st.ht), step kinds of the host's own, met first (H.kinds), and the day's date in the host's own
-   words (H.dateLine(date)), for a language the system's dates lack. Marked "Clavis 179" below. */
+   words (H.dateLine(date)), for a language the system's dates lack. Marked "Clavis 179" below.
+   CLAVIS (build 224): five languages more, when the host gives their words (H.T): Spanish, Portuguese, Italian, Dutch and German, and the
+   signs for hours and minutes in them. Marked "Clavis 224" below. */
 (function(){
 "use strict";
 if(window.SupportCore)return;
 var LANGF=null,TF=null,LOCF=null,KINDS=[];   /* Clavis 179: TF, LOCF and KINDS, the host's words, locale and step kinds */
-function lang(){try{var l=LANGF?LANGF():"en";return l==="fr"||l==="ht"?l:"en";}catch(e){return "en";}}
+function five(l){return !!TF&&/^(?:es|pt|it|nl|de)$/.test(l);}   /* Clavis 224 */
+function lang(){try{var l=LANGF?LANGF():"en";return l==="fr"||l==="ht"||five(l)?l:"en";}catch(e){return "en";}}
 function isFr(){return lang()==="fr";}
 function T(en,fr){if(TF&&lang()!=="en"){try{var x=TF(en,fr);if(x!=null)return x;}catch(e){}}return isFr()?fr:en;}
 function loc(){try{if(LOCF){var l=LOCF();if(l)return l;}}catch(e){}return isFr()?"fr-FR":undefined;}
@@ -175,7 +178,8 @@ function el(tag,cls,attrs,kids){var n=document.createElement(tag);if(cls)n.class
 function pad(n){return ("0"+n).slice(-2);}
 function dayStr(d){d=d||new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
 function hhmm(d){d=d||new Date();try{return d.toLocaleTimeString(loc(),{hour:"numeric",minute:"2-digit"});}catch(e){return pad(d.getHours())+":"+pad(d.getMinutes());}}
-function mins(n){n=Math.max(0,Math.round(n));var h=Math.floor(n/60),m=n%60;return h?(h+" h"+(m?" "+m+" min":"")):(m+" min");}
+function mins(n){n=Math.max(0,Math.round(n));var h=Math.floor(n/60),m=n%60,hs=" h",ms=" min";if(five(lang())){hs=T(hs,hs);ms=T(ms,ms);}   /* Clavis 224 */
+  return h?(h+hs+(m?" "+m+ms:"")):(m+ms);}
 function span(ms){var m=Math.round(ms/6e4);if(m<1)return T("less than a minute","moins d’une minute");return mins(m);}
 function hm(s){var m=/(\d{1,2})[:h](\d{2})/.exec(String(s||""));return m?(+m[1])*60+(+m[2]):null;}
 function nowMin(){var d=new Date();return d.getHours()*60+d.getMinutes()+d.getSeconds()/60;}

@@ -96,7 +96,7 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
   // ---- holidays ----
   await ask('holidays in Haiti', '#fx-hol .fx-hols', 'Noël'); t = await txt('#fx-hol');
   ok(/Haiti/.test(t) && /Jour des Aïeux/.test(t) && /Nager\.Date/.test(t), 'holidays in Haiti, from Nager.Date: ' + t.slice(0, 90));
-  ok(await p.evaluate(() => { const n = document.querySelectorAll('#fx-hol li.next'); return n.length === 1; }), 'the next one marked');
+  ok(await p.evaluate(() => { const n = document.querySelectorAll('#fx-hol li.next'), d = new Date(); return n.length === (d.getMonth() === 11 && d.getDate() > 28 ? 0 : 1); }), 'the next one marked (none is left in the last three days of the year)');
   t = await ask('jou ferye an Ayiti', '#fx-hol .fx-hols', 'Noël');
   ok(/Noël/.test(t), 'in Kreyòl: jou ferye an Ayiti');
 

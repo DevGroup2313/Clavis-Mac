@@ -90,7 +90,7 @@ function sameName(a,b){function n(x){return String(x||"").normalize("NFC").trim(
 function makePhrase(){var w=[],seen={};while(w.length<N_WORDS){var u=new Uint16Array(8);(W_.crypto||W_.msCrypto).getRandomValues(u);for(var i=0;i<u.length&&w.length<N_WORDS;i++){var x=WORDS[u[i]&511];if(!seen[x]){seen[x]=1;w.push(x);}}}return w;}
 
 /* ---------- the words of the door, in the page's own languages (the app's are not running yet) ----------
-   build 223: and in Spanish, Portuguese, Italian, Dutch and German, whose lines are found by their English (src/i18n/five.js); a line that
+   build 224: and in Spanish, Portuguese, Italian, Dutch and German, whose lines are found by their English (src/i18n/five.js); a line that
    holds a number or a name gives its words as a fourth argument, w5("Welcome back, {0}.", name) */
 var LOOK={};try{LOOK=JSON.parse(Storage.prototype.getItem.call(localStorage,LOOKK)||"null")||{};}catch(e){LOOK={};}
 if(!LOOK.lang){try{var s0_=JSON.parse(Storage.prototype.getItem.call(localStorage,"clavis_settings")||"{}");if(s0_&&s0_.lang)LOOK.lang=s0_.lang;}catch(e){}}

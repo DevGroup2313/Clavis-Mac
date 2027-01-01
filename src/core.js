@@ -22,7 +22,7 @@ LV.PICS=LV.ED&&LV.ED.cache?LV.ED.cache+"-pictures":"clavis-pictures";
    speaks is unchanged; LV.code() says which English: "en" (British, as before) or "en-US". In English (US) each English line is
    written in American spelling as it is shown (LV.us, from src/i18n/en_us.js), and dates and times are written as the United
    States writes them (December 28, 2026; 7:05 PM). */
-/* build 223: Spanish, Portuguese, Italian, Dutch and German, each line kept under its English in src/i18n/five.json (src/i18n/five.js reads
+/* build 224: Spanish, Portuguese, Italian, Dutch and German, each line kept under its English in src/i18n/five.json (src/i18n/five.js reads
    it). T() finds the line by its English, so a call site needs nothing more; a line built from a number, a name or a date gives its words
    as a fourth argument, LV.w("In {0} days", n), since each language puts the value in its own place. */
 var FIVE=window.LV_FIVE||{names:[],is:function(){return false;},of:function(){return "";},loc:function(){return "";},word:function(){return null;},fill:function(s){return s;}};

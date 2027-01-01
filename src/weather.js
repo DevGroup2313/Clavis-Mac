@@ -31,7 +31,9 @@ function hhmm(iso){var m=/T(\d\d):(\d\d)/.exec(iso||"");return m?m[1]+":"+m[2]:"
 /* °C or °F: as chosen in the card, else the device's own habit (the United States and a few others count in °F) */
 function units(){var u=LV.S.tempUnit;if(u==="c"||u==="f")return u;var l=String(navigator.language||"").toLowerCase();return /-(us|lr|mm|bs|bz|ky|pw|fm|mh)$/.test(l)?"f":"c";}
 var DIRS=["N","NE","E","SE","S","SW","W","NW"],DIRS_FR=["N","NE","E","SE","S","SO","O","NO"];
-function compass(deg){if(deg==null||isNaN(deg))return "";var i=Math.round(((deg%360)+360)%360/45)%8;return (LV.lang()==="en"?DIRS:DIRS_FR)[i];}
+/* build 224: each language's own letters: O is west in Spanish and Italian as in French, and east in Dutch and German */
+var DIRS5={es:DIRS_FR,it:DIRS_FR,pt:["N","NE","L","SE","S","SO","O","NO"],nl:["N","NO","O","ZO","Z","ZW","W","NW"],de:["N","NO","O","SO","S","SW","W","NW"]};
+function compass(deg){if(deg==null||isNaN(deg))return "";var i=Math.round(((deg%360)+360)%360/45)%8,l=LV.lang();return (l==="en"?DIRS:DIRS5[l]||DIRS_FR)[i];}
 
 /* which searches ask for the weather, and of where */
 var PAT=[/^(?:what(?:'s| is) the )?(?:weather|forecast|temperature)(?: like)?(?:\s+(?:in|for|at|of))?\s+(.+?)\??$/i,/^(.+?)\s+(?:weather|forecast|temperature)\??$/i,
@@ -39,6 +41,8 @@ var PAT=[/^(?:what(?:'s| is) the )?(?:weather|forecast|temperature)(?: like)?(?:
   /^(?:tan(?:\s+ki\s+fè)?|meteyo|tanperati)(?:\s+(?:nan|an|pou|lan|la|o|nan zòn))?\s+(.+?)\??$/i];
 var BARE=/^(?:the\s+)?(?:weather|forecast|météo|meteo|la météo|tan|meteyo|weather today|today's weather)\??$/i;
 function intent(q){var s=String(q||"").trim();if(!s||s.length>90)return null;if(BARE.test(s))return {place:null};
+  /* build 224: asked in Spanish, Portuguese, Italian, Dutch or German (src/i18n/ask5.js) */
+  var five=LV.ask5&&LV.ask5.weather(s);if(five)return five;
   for(var i=0;i<PAT.length;i++){var m=PAT[i].exec(s);if(m){var p=m[1].replace(/^(?:the|la|le|les)\s+/i,"").replace(/\s+(?:today|tomorrow|this week|now|aujourd'hui|demain|jodi a|demen)$/i,"").trim();
     if(p&&p.length<=60&&!/^(?:report|forecast|app|apps|api|radar)$/i.test(p))return {place:p};}}
   return null;}
@@ -52,7 +56,7 @@ function remember(pl,data){var c=store("clavis_wx_cache")||{};c[pl.id]={pl:pl,da
   ids.slice(8).forEach(function(i){delete c[i];});store("clavis_wx_cache",c);store("clavis_wx_last",pl);}
 function cached(pl){var c=store("clavis_wx_cache")||{};var e=pl&&c[pl.id];return e&&e.u===units()?e:null;}
 
-function geocode(name){var lang=LV.lang()==="en"?"en":"fr";
+function geocode(name){var lang=LV.lang()==="ht"?"fr":LV.lang();
   return LV.fetch(GEO+"?name="+encodeURIComponent(name)+"&count=6&language="+lang+"&format=json",{name:"Open-Meteo"}).then(function(j){
     return ((j&&j.results)||[]).map(function(r){return {id:String(r.id),name:r.name,admin:r.admin1||"",country:r.country||r.country_code||"",cc:r.country_code||"",lat:r.latitude,lon:r.longitude,tz:r.timezone||"",pop:r.population||0};});});}
 function forecast(pl){var u=units();

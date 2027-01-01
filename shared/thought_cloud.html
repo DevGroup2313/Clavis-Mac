@@ -286,10 +286,14 @@ var SPH={academic:{icon:"🎓",label:"Academic",word:"academic",fr:"Académique"
   creative:{icon:"🎨",label:"Creative",word:"creative",fr:"Créatif",frw:"créative"},personal:{icon:"🌱",label:"Personal",word:"personal",fr:"Personnel",frw:"personnelle"}};
 /* the language: each app says which it speaks (Carpe Diem is fully bilingual); English unless told otherwise */
 var LANGF=null;function isFr(){try{return !!(LANGF&&LANGF()==="fr");}catch(e){return false;}}
+/* CLAVIS (build 224): two things a host may give, each optional: its own locale for times and dates (H.locale()), and more words that tell
+   which part of a life a thought belongs to, in the language shown (H.words() = {academic:"a|b",work:"…",creative:"…"}) */
+var LOCF=null,MOREF=null,MRX={};
+function more(k){var w=null;try{w=MOREF&&MOREF();}catch(e){}if(!w||!w[k])return null;return MRX[w[k]]||(MRX[w[k]]=new RegExp("(?:^|[^\\p{L}])(?:"+w[k]+")(?=$|[^\\p{L}])","giu"));}
 function T(en,fr){return isFr()?fr:en;}
 function sLabel(k){return isFr()?SPH[k].fr:SPH[k].label;}
 function sWord(k){return isFr()?SPH[k].frw:SPH[k].word;}
-function loc(){return isFr()?"fr-FR":undefined;}
+function loc(){try{if(LOCF){var l=LOCF();if(l)return l;}}catch(e){}return isFr()?"fr-FR":undefined;}
 var SK=["academic","work","creative","personal"];
 var WORDS={
   academic:"thèses?|mémoires?|chapitres?|séminaires?|cours|examens?|bibliographie|recherches?|colloques?|université|professeurs?|devoirs?|thesis|dissertation|chapters?|supervisors?|seminars?|lectures?|essays?|reading list|readings?|journals?|citations?|cite|references?|bibliograph\\w*|exams?|modules?|courses?|tutors?|tutorials?|professors?|dphil|phd|research\\w*|archives?|library|librarian|conferences?|abstracts?|literature|fieldwork|ethics|viva|footnotes?|lector|fontes|grants?|scholarships?|programmes?|university|college|faculty|marking|grades?|syllabus|curriculum|ascensus",
@@ -297,7 +301,7 @@ var WORDS={
   creative:"peinture|peindre|dessin\\w*|chansons?|musique|poèmes?|poésie|roman\\w*|tricot\\w*|couture|toiles?|mélodies?|personnages?|scènes?|aquarelles?|paint\\w*|draw\\w*|sketch\\w*|songs?|music|lyrics?|poems?|poetry|story|stories|novels?|design\\w*|art|artwork|photo\\w*|films?|craft\\w*|knit\\w*|sew\\w*|colou?rs?|canvas|illustrat\\w*|melod\\w*|chords?|characters?|plots?|scenes?|sculpt\\w*|pottery|danc\\w*|inkwell|calligraph\\w*|watercolou?rs?|zines?|comics?|animation|idea for|verse|stanza|imago"
 };
 var WRX={};Object.keys(WORDS).forEach(function(k){WRX[k]=new RegExp("(?:^|[^\\p{L}])(?:"+WORDS[k]+")(?=$|[^\\p{L}])","giu");});
-function guess(t){var best="personal",n=0;["academic","work","creative"].forEach(function(k){var m=(String(t||"").match(WRX[k])||[]).length;if(m>n){n=m;best=k;}});return best;}
+function guess(t){var best="personal",n=0;["academic","work","creative"].forEach(function(k){var s=String(t||""),x=more(k),m=(s.match(WRX[k])||[]).length+(x?(s.match(x)||[]).length:0);if(m>n){n=m;best=k;}});return best;}
 
 function el(tag,cls,attrs,kids){var n=document.createElement(tag);if(cls)n.className=cls;
   if(attrs)for(var k in attrs){var v=attrs[k];if(v==null||v===false)continue;
@@ -319,7 +323,7 @@ var REMIND=[[["In an hour","Dans une heure"],function(){return Date.now()+36e5;}
   [["Tomorrow morning","Demain matin"],function(){return at9(1);}],[["In three days","Dans trois jours"],function(){return at9(3);}],[["Next week","La semaine prochaine"],function(){return at9(7);}]];
 
 function create(host){
-  var H=host||{},P=H.prefix||"tc_",app=H.app||"ingenium";if(H.lang)LANGF=H.lang;
+  var H=host||{},P=H.prefix||"tc_",app=H.app||"ingenium";if(H.lang)LANGF=H.lang;if(H.locale)LOCF=H.locale;if(H.words)MOREF=H.words;
   function hv(v){return typeof v==="function"?v():v;}
   function ls(k,v){try{if(arguments.length>1){if(v==null)localStorage.removeItem(P+k);else localStorage.setItem(P+k,JSON.stringify(v));return v;}
     var s=localStorage.getItem(P+k);return s==null?null:JSON.parse(s);}catch(e){return null;}}

@@ -19,8 +19,9 @@
      nothing pasted is kept, and nothing leaves the device.
    - Calm mode stops every movement (as Still does), stills the Clepsydra's chime and the water's drop, and keeps results short (five to
      a page, two lines each, no pictures). The raised look stays.
-   - Three languages: English and French as the module writes them; Kreyòl from src/i18n/panels.js ("in": "support") and the rules
-     below for lines built from a number, a time or a title. A line with no Kreyòl is noted in LV.missing, as LV.T notes it. */
+   - Every language of Clavis: English and French as the module writes them; Kreyòl from src/i18n/panels.js ("in": "support") and the rules
+     below for lines built from a number, a time or a title; Spanish, Portuguese, Italian, Dutch and German from src/i18n/five.json and
+     src/i18n/vesta5.js (build 224). A line with no words in the language shown is noted in LV.missing, as LV.T notes it. */
 (function(){
 "use strict";
 var LV=window.LV;if(!LV||!window.SupportCore)return;
@@ -38,7 +39,7 @@ W.addEventListener("storage",function(e){if(e.key===K)reread();});
 function trunc(t,n){t=String(t||"").replace(/\s+/g," ").trim();return t.length>n?t.slice(0,n-1).replace(/\s+$/,"")+"…":t;}
 function Q(t,n){return T("“","« ","« ")+trunc(t,n||90)+T("”"," »"," »");}
 
-/* ================= THE MODULE'S WORDS IN KREYÒL ================= */
+/* ================= THE MODULE'S WORDS IN KREYÒL, AND IN THE FIVE (build 224) ================= */
 var RULES=[
   [/^Write in one line what done looks like for (« [\s\S]* »)\|Put what you need for it in front of you\|Do the first small part, for five minutes\|Look at what is left, and choose the next small part\|Stop, and write down where you are$/,
     function(m){return "Ekri nan yon liy kijan "+m[1]+" ap ye lè l fini|Mete devan ou sa ou bezwen pou li|Fè premye ti pati a, pandan senk minit|Gade sa ki rete, epi chwazi pwochen ti pati a|Kanpe, epi ekri kote ou rive";}],
@@ -52,7 +53,19 @@ var RULES=[
   [/^Step (\d+) done$/,function(m){return "Etap "+m[1]+" fini";}],
   [/^(.+) open for (.+)$/,function(m){return m[1]+" louvri depi "+m[2];}],
   [/^And (\d+) more\.$/,function(m){return "Ak "+m[1]+" lòt ankò.";}]];
-function mT(en){if(LV.lang()!=="ht")return null;var e=PN[en];if(e&&e.ht!=null)return e.ht;
+/* build 224: in Spanish, Portuguese, Italian, Dutch and German a whole line comes from src/i18n/five.json, and a line built from a number, a time
+   or a title from its pattern there */
+var RULES5=[
+  [/^Write in one line what done looks like for [“„]([\s\S]*)[”“]\|Put what you need for it in front of you\|Do the first small part, for five minutes\|Look at what is left, and choose the next small part\|Stop, and write down where you are$/,
+    "Write in one line what done looks like for “{0}”|Put what you need for it in front of you|Do the first small part, for five minutes|Look at what is left, and choose the next small part|Stop, and write down where you are"],
+  [/^Step (\d+) of (\d+) in “([\s\S]*)”: $/,"Step {0} of {1} in “{2}”: "],[/^All steps of “([\s\S]*)” are done\.$/,"All steps of “{0}” are done."],
+  [/^(\d+) thoughts wait in the Inbox\.$/,"{0} thoughts wait in the Inbox."],[/^You opened (.+?) at ([^,]+), (.+) ago\.$/,"You opened {0} at {1}, {2} ago."],
+  [/^Step (\d+) of (\d+)$/,"Step {0} of {1}"],[/^ · (\d+) done$/," · {0} done"],[/^All (\d+) steps are done\.$/,"All {0} steps are done."],
+  [/^Step (\d+) done$/,"Step {0} done"],[/^(.+) open for (.+)$/,"{0} open for {1}"],[/^And (\d+) more\.$/,"And {0} more."]];
+function mT5(en){var w=W.LV_FIVE.word(LV.lang(),en);if(w!=null)return w;
+  for(var i=0;i<RULES5.length;i++){var m=RULES5[i][0].exec(en);if(m)return LV.w.apply(LV,[RULES5[i][1]].concat(m.slice(1)));}
+  LV.missing[en]=1;return null;}
+function mT(en){if(LV.five())return mT5(en);if(LV.lang()!=="ht")return null;var e=PN[en];if(e&&e.ht!=null)return e.ht;
   for(var i=0;i<RULES.length;i++){var m=RULES[i][0].exec(en);if(m)return RULES[i][1](m);}
   var k=LV.HT&&LV.HT[en];if(k!=null)return k;LV.missing[en]=1;return null;}
 
@@ -120,7 +133,10 @@ var H={
   breakNote:function(){return T("Break it down reads the task: each part, its doing word and what it is about, and offers 3 to 6 small steps that name it, made on this device with no AI. Each is yours to rewrite. The first is meant to take less than five minutes.",
     "Découper lit la tâche : chaque partie, son verbe et ce qu’elle concerne, et propose 3 à 6 petites étapes qui la nomment, faites sur cet appareil, sans IA. Chacune est à réécrire. La première doit prendre moins de cinq minutes.",
     "Koupe l li travay la: chak pati, vèb li ak sou kisa li ye, epi li pwopoze 3 a 6 ti etap ki nonmen l, ki fèt sou aparèy sa a, san IA. Ou ka reekri chak youn. Premye a dwe pran mwens pase senk minit.");},
-  breakDown:function(title){var t=String(title||"");if(LV.lang()==="ht")t=htClean(t);return SupportCore.steps(t);},
+  breakDown:function(title){var t=String(title||"");if(LV.lang()==="ht")t=htClean(t);
+    /* build 224: in the five, its own doing words first (src/i18n/vesta5.js); with none of them, the module reads it, and its steps come in the language shown */
+    if(LV.five()){var s=LV.vesta5.steps(t,KINDS);if(s)return s;t=LV.vesta5.plain(t);}
+    return SupportCore.steps(t);},
   /* the seven switches, in Clavis's words where Clavis does something of its own */
   rows:function(r){var Wd={
       calm:[T("Calm mode","Mode calme","Mòd kalm"),T("No motion and no chime from the Clepsydra, and results kept short: five to a page, two lines each, no pictures. The raised look stays.",
@@ -202,8 +218,8 @@ function voiceFor(code){var vs=voices(),c=code.toLowerCase(),v=null;
   if(!v&&c.length>2)vs.some(function(x){if(String(x.lang||"").toLowerCase().indexOf(c.slice(0,2))===0){v=x;return true;}return false;});return v;}
 function readAloud(){var st=store(),can=!!(W.speechSynthesis&&W.SpeechSynthesisUtterance);
   var ta=h("textarea.field.vs-ta",{rows:"7",id:"vs-aloud-text","aria-label":T("The words to read aloud","Les mots à lire à voix haute","Mo pou li fò yo"),placeholder:T("Paste or type what you want to hear","Collez ou tapez ce que vous voulez entendre","Kole oswa tape sa ou vle tande")});
-  var def=LV.lang()==="fr"?"fr-FR":LV.lang()==="ht"?"ht":"en-GB",langSel=h("select.field.vs-sel",{id:"vs-aloud-lang","aria-label":T("The voice’s language","La langue de la voix","Lang vwa a")});
-  [{v:"en-GB",n:T("English (UK)","Anglais (Royaume-Uni)","Anglè (Wayòm Ini)")},{v:"en-US",n:T("English (US)","Anglais (États-Unis)","Anglè (Etazini)")},{v:"fr-FR",n:"Français"},{v:"ht",n:"Kreyòl"}].forEach(function(o){var op=h("option",{value:o.v,text:o.n});if(o.v===(st.wordsLang||def))op.selected=true;langSel.appendChild(op);});
+  var def=LV.five()?LV.loc():LV.lang()==="fr"?"fr-FR":LV.lang()==="ht"?"ht":"en-GB",langSel=h("select.field.vs-sel",{id:"vs-aloud-lang","aria-label":T("The voice’s language","La langue de la voix","Lang vwa a")});
+  [{v:"en-GB",n:T("English (UK)","Anglais (Royaume-Uni)","Anglè (Wayòm Ini)")},{v:"en-US",n:T("English (US)","Anglais (États-Unis)","Anglè (Etazini)")},{v:"fr-FR",n:"Français"},{v:"ht",n:"Kreyòl"}].concat((W.LV_FIVE?W.LV_FIVE.names:[]).map(function(x){return {v:W.LV_FIVE.loc(x[0]),n:x[1]};})).forEach(function(o){var op=h("option",{value:o.v,text:o.n});if(o.v===(st.wordsLang||def))op.selected=true;langSel.appendChild(op);});
   var note=h("p.vs-note",{id:"vs-aloud-note","aria-live":"polite"});
   function says(){var code=langSel.value,v=can?voiceFor(code==="ht"?"ht":code):null;
     if(!can){note.textContent=T("This device offers no voice to read aloud.","Cet appareil n’offre aucune voix pour lire à voix haute.","Aparèy sa a pa gen okenn vwa pou li fò.");return null;}
@@ -225,7 +241,9 @@ function readAloud(){var st=store(),can=!!(W.speechSynthesis&&W.SpeechSynthesisU
   says();setTimeout(function(){try{ta.focus();}catch(e){}},60);}
 
 /* the reader: each sentence as written, sorted by what it holds; nothing is guessed, and the tone and the meaning are left to you */
-function sentences(t){return String(t||"").replace(/\r/g,"").replace(/([.!?…])(["'”»)\]]*)[ \t]+/g,"$1$2\n").split(/\n+/).map(function(s){return s.replace(/\s+/g," ").trim();}).filter(Boolean);}
+/* build 224: "am 3. Oktober", "z. B.", "Sra." and the like stay in one sentence */
+var DOT=/(?:(?:^|[\s(])\d{1,2}\.(?=[ \t]+(?:Januar|Jänner|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b)|(?:^|[\s(])(?:z\.[ \t]?B\.|d\.[ \t]?h\.|u\.[ \t]?a\.|o\.[ \t]?a\.|p\.[ \t]?ej\.|bzw\.|ca\.|Nr\.|Dr\.|Prof\.|Sr\.|Sra\.|Srta\.|Dra\.|Ud\.|Uds\.|Sig\.|Dott\.|dhr\.|mevr\.|bijv\.|nr\.|art\.|pág\.|núm\.))(?=[ \t])/g;
+function sentences(t){return String(t||"").replace(/\r/g,"").replace(DOT,function(m){return m.replace(/\./g,"\u0001");}).replace(/([.!?…])(["'”“»)\]]*)[ \t]+/g,"$1$2\n").replace(/\u0001/g,".").split(/\n+/).map(function(s){return s.replace(/\s+/g," ").trim();}).filter(Boolean);}
 var ASK_EN=/\b(?:please|kindly|could you|can you|would you|will you|i need you to|i'd like you to|i would like you to|make sure|be sure to|remember to|don't forget|do not forget|let me know|you need to|you must|you should|is due|are due|deadline)\b/i;
 var ASK_FR=/(?:^|[\s(«"'’])(?:merci de|veuillez|pourriez-vous|pouvez-vous|pourrais-tu|peux-tu|n['’]oubliez pas|n['’]oublie pas|il faut que vous|vous devez|je vous prie|prière de|pensez à|faites-moi savoir|tenez-moi au courant|date limite)(?=[\s,.;:!?)»"']|$)/i;
 var ASK_HT=/(?:^|[\s(«"'])(?:tanpri|silvouplè|souple|eske ou ka|èske ou ka|ou ta ka|ou kapab|fòk ou|fò ou|ou dwe|pa bliye|sonje pou|fè m konnen|voye ban m(?:wen)?|rele m|reponn mwen|konfime|dat limit)(?=[\s,.;:!?)»"']|$)/i;
@@ -238,15 +256,15 @@ var WHEN=[/\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|today|t
 var LINK=/\bhttps?:\/\/[^\s<>"'”»)]+|\bwww\.[^\s<>"'”»)]+|[^\s@<>()"'«»]+@[^\s@<>()"'«»]+\.[a-z]{2,}/gi;
 var MONEY=/(?:[$€£]\s?\d[\d,.  ]*\d|[$€£]\s?\d|\b\d[\d,.  ]*\s?(?:\$|€|£|usd|eur|gbp|htg|gourdes?|goud|dollars?|dola|euros?|pounds?|%))/gi;
 function plainRead(text){var ss=sentences(text),out={q:[],ask:[],when:[],links:[],money:[],words:0,min:1};
-  ss.forEach(function(s){var isQ=/\?["'”»)\]]*$/.test(s);if(isQ)out.q.push(s);
-    else if(ASK_EN.test(s)||ASK_FR.test(s)||ASK_HT.test(s))out.ask.push(s);
-    if(WHEN.some(function(re){return re.test(s);}))out.when.push(s);});
+  ss.forEach(function(s){var isQ=/\?["'”“»)\]]*$/.test(s);if(isQ)out.q.push(s);
+    else if(ASK_EN.test(s)||ASK_FR.test(s)||ASK_HT.test(s)||(LV.vesta5&&LV.vesta5.asks(s)))out.ask.push(s);
+    if(WHEN.some(function(re){return re.test(s);})||(LV.vesta5&&LV.vesta5.when(s)))out.when.push(s);});
   var seen={};(String(text||"").match(LINK)||[]).forEach(function(x){x=x.replace(/[.,;:!?]+$/,"");if(!seen[x]){seen[x]=1;out.links.push(x);}});
   seen={};(String(text||"").match(MONEY)||[]).forEach(function(x){x=x.trim().replace(/[.,]+$/,"");if(x&&!seen[x]){seen[x]=1;out.money.push(x);}});
   out.words=String(text||"").split(/\s+/).filter(Boolean).length;out.min=Math.max(1,Math.round(out.words/200));return out;}
 function outline(r){var L=[T("Hello,","Bonjour,","Bonjou,"),""];
   r.q.forEach(function(s){L.push(T("On your question ","Sur votre question ","Sou kesyon ou ")+Q(s,80)+T(": "," : ",": "));});
-  r.ask.forEach(function(s){L.push(T("About ","À propos de ","Konsènan ")+Q(s,80)+T(": "," : ",": "));});
+  r.ask.forEach(function(s){L.push(LV.w("About {0}: ",Q(s,80))||T("About ","À propos de ","Konsènan ")+Q(s,80)+T(": "," : ",": "));});
   r.when.forEach(function(s){if(r.q.indexOf(s)<0&&r.ask.indexOf(s)<0)L.push(T("For the date in ","Pour la date dans ","Pou dat ki nan ")+Q(s,80)+T(": "," : ",": "));});
   L.push(T("Anything else you want to say: ","Ce que vous voulez ajouter : ","Lòt bagay ou vle di: "),"",T("Your name","Votre nom","Non ou"));return L.join("\n");}
 function plainSheet(mode){

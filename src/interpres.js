@@ -21,16 +21,17 @@ var UA={"Api-User-Agent":"Clavis/"+LV.VERSION+" (The Offline Project; offline se
 var WEEK=7*864e5,enc=encodeURIComponent;
 var REST="https://en.wiktionary.org/api/rest_v1/page/definition/";
 
-/* ---------- the languages: their names in Clavis's three, and their codes at each source ---------- */
+/* ---------- the languages: their names in Clavis's own, and their codes at each source (Dutch: build 224) ---------- */
 var L={en:{n:["English","anglais","angle"],t3:"eng",ap:"eng",w:"English"},
   fr:{n:["French","français","franse"],t3:"fra",ap:"fra",w:"French"},
   ht:{n:["Haitian Creole","créole haïtien","kreyòl ayisyen"],t3:"hat",w:"Haitian Creole"},
   es:{n:["Spanish","espagnol","panyòl"],t3:"spa",ap:"spa",w:"Spanish"},
   pt:{n:["Portuguese","portugais","pòtigè"],t3:"por",ap:"por",w:"Portuguese"},
   it:{n:["Italian","italien","italyen"],t3:"ita",ap:"ita",w:"Italian"},
+  nl:{n:["Dutch","néerlandais","olandè"],t3:"nld",w:"Dutch"},
   de:{n:["German","allemand","alman"],t3:"deu",w:"German"},
   la:{n:["Latin","latin","laten"],t3:"lat",w:"Latin"}};
-var ORDER=["en","fr","ht","es","pt","it","de","la"];
+var ORDER=["en","fr","ht","es","pt","it","nl","de","la"];
 function lname(c,cap){var n=L[c]&&L[c].n,s=n?T(n[0],n[1],n[2]):String(c||"");return cap?s.charAt(0).toUpperCase()+s.slice(1):s;}
 function other(to){var u=LV.lang();return u!==to?u:to==="en"?"fr":"en";}
 /* the article French puts before a language's name: l’anglais, le français */
@@ -48,13 +49,15 @@ function fold(s){s=nfc(s);var out="";for(var i=0;i<s.length;i++){var c=s.charAt(
 var NAMES={en:["english","anglais","angle","ingles","inglese","englisch"],fr:["french","francais","franse","frances","francese","franzosisch"],
   ht:["haitian creole","haitian kreyol","haitian","creole haitien","creole","kreyol ayisyen","kreyol","ayisyen"],
   es:["spanish","espagnol","panyol","espanol","castellano","spagnolo","spanisch"],pt:["portuguese","portugais","potige","portugues","portoghese","portugiesisch"],
-  it:["italian","italien","italyen","italiano","italienisch"],de:["german","allemand","alman","deutsch","aleman","tedesco","alemao"],la:["latin","laten","latino","latein","latim"]};
+  it:["italian","italien","italyen","italiano","italienisch"],de:["german","allemand","alman","deutsch","aleman","tedesco","alemao"],la:["latin","laten","latino","latein","latim"],nl:[]};
+/* build 224: and as Spanish, Portuguese, Italian, Dutch and German name them (src/i18n/ask5.js) */
+if(LV.ask5)Object.keys(LV.ask5.LANGN).forEach(function(c){NAMES[c]=NAMES[c].concat(LV.ask5.LANGN[c]);});
 var NM={};Object.keys(NAMES).forEach(function(c){NAMES[c].forEach(function(n){NM[n]=c;});});
 var NX="("+Object.keys(NM).sort(function(a,b){return b.length-a.length;}).map(function(n){return n.replace(/ /g,"\\s+");}).join("|")+")";
 function codeOf(n){return NM[String(n||"").replace(/\s+/g," ").trim()]||null;}
 var TR="(?:traduction\\s+des|traduction\\s+du|traduction\\s+de|traduction|traduisez|traduire|traduis)\\s+(?:le\\s+mot\\s+|la\\s+phrase\\s+|l'expression\\s+)?";
 /* [the pattern, where the words stand, where the language they are in stands (0: not said), where the language wanted stands, at most so many words] */
-var PATS=[
+var PATS=(LV.ask5?LV.ask5.PATS(NX):[]).concat([
   ["^(?:please\\s+)?translate\\s+(.+?)\\s+from\\s+"+NX+"\\s+(?:to|into|in)\\s+"+NX+"$",1,2,3],
   ["^(?:please\\s+)?translate\\s+(.+?)\\s+(?:to|into|in)\\s+"+NX+"$",1,0,2],
   ["^how\\s+(?:do\\s+(?:you|i|we|they|people)|does\\s+one|to|would\\s+you|can\\s+i|should\\s+i)\\s+say\\s+(.+?)\\s+in\\s+"+NX+"$",1,0,2],
@@ -67,7 +70,7 @@ var PATS=[
   ["^(?:kijan|kouman|koman)\\s+(?:yo|pou|ou|nou|w)\\s+(?:di|ekri)\\s+(.+?)\\s+(?:an|nan)\\s+"+NX+"$",1,0,2],
   ["^(.+?)\\s+(?:in|to|into)\\s+"+NX+"$",1,0,2,6],
   ["^(.+?)\\s+en\\s+"+NX+"$",1,0,2,6],
-  ["^(.+?)\\s+(?:an|nan)\\s+"+NX+"$",1,0,2,6]].map(function(p){return {re:new RegExp(p[0]),w:p[1],f:p[2],t:p[3],max:p[4]||0};});
+  ["^(.+?)\\s+(?:an|nan)\\s+"+NX+"$",1,0,2,6]]).map(function(p){return {re:new RegExp(p[0]),w:p[1],f:p[2],t:p[3],max:p[4]||0};});
 var QUOTES=/^[\s"'«»“”‘’`]+|[\s"'«»“”‘’`]+$/g;
 function ask(q){var s=nfc(q).trim().replace(/[\s?!.¿¡]+$/,""),f=fold(s);if(!s||s.length>600)return null;
   for(var i=0;i<PATS.length;i++){var p=PATS[i],m=p.re.exec(f);if(!m)continue;
@@ -84,6 +87,7 @@ var STOP={en:"the and is are of to you i it my your what how this that with for 
   pt:"os as um uma do dos das nao eu voce obrigado obrigada ola bom com em muito onde sao estou tem",
   it:"il lo gli di che non io lui lei grazie ciao buongiorno sono sei per dove molto anche questo questa",
   de:"der das und ist ich er sie nicht ein eine mit fur danke hallo guten morgen wie wo sehr ja nein auf zu dem",
+  nl:"het een en van ik je jij niet dat die zijn maar ook naar bedankt hallo goede morgen hoe waar wat wie geen nog voor met zij wij jullie deze dit heb heeft ben dank goedemorgen",
   la:"sum sunt quod cum atque sed enim ergo esse deus vita omnia carpe diem veritas lux mea meus tuus nostra"};
 var SW={};Object.keys(STOP).forEach(function(c){SW[c]={};STOP[c].split(" ").forEach(function(w){SW[c][w]=1;});});
 function words(s){return fold(s).match(/[a-zß-ɏ']+/g)||[];}
@@ -335,14 +339,14 @@ function senseRows(r,max){var box=h("div.ip-senses");(r.senses||[]).slice(0,max|
       h("span.ip-gloss",{text:g.lang==="fr"?T("Its meanings, in French","Ses sens, en français","Sans li, an franse"):T("Its meanings, in English","Ses sens, en anglais","Sans li, an angle")})]),
     h("ol.ip-defs",{lang:g.lang},g.defs.map(function(d){return h("li",{text:d});}))]));});
   return box;}
-function dictNote(r){var bits=[];if(r.formOf)bits.push(T("“"+r.formOf+"” is a form of “"+r.lemma+"”.","« "+r.formOf+" » est une forme de « "+r.lemma+" ».","« "+r.formOf+" » se yon fòm « "+r.lemma+" »."));
-  if(r.via)bits.push(T("No entry joins these two languages directly: the words were found through "+lname(r.via)+".","Aucune entrée ne relie directement ces deux langues : les mots ont été trouvés en passant par "+frArt(r.via)+lname(r.via)+".","Pa gen antre ki mare de lang sa yo dirèkteman: mo yo jwenn pa mwayen "+lname(r.via)+"."));
+function dictNote(r){var bits=[];if(r.formOf)bits.push(T("“"+r.formOf+"” is a form of “"+r.lemma+"”.","« "+r.formOf+" » est une forme de « "+r.lemma+" ».","« "+r.formOf+" » se yon fòm « "+r.lemma+" ».",LV.w("“{0}” is a form of “{1}”.",r.formOf,r.lemma)));
+  if(r.via)bits.push(T("No entry joins these two languages directly: the words were found through "+lname(r.via)+".","Aucune entrée ne relie directement ces deux langues : les mots ont été trouvés en passant par "+frArt(r.via)+lname(r.via)+".","Pa gen antre ki mare de lang sa yo dirèkteman: mo yo jwenn pa mwayen "+lname(r.via)+".",LV.w("No entry joins these two languages directly: the words were found through {0}.",lname(r.via))));
   return bits.length?h("p.small.muted.ip-note",{text:bits.join(" ")}):null;}
 function source(text,url){return h("p.small.muted.ip-from",null,[text,url?" · ":"",url?h("a",{href:url,target:"_blank",rel:"noopener noreferrer",text:LV.host(url)+" ↗"}):null]);}
 function errText(e,who){if(e&&e.message==="offline")return T("No connection just now.","Pas de connexion pour l’instant.","Pa gen koneksyon kounye a.");
-  if(e&&e.status===429)return who==="MyMemory"?T("MyMemory's free share for today is used up on this connection; it comes back within a day.","La part gratuite de MyMemory pour aujourd’hui est épuisée sur cette connexion ; elle revient d’ici un jour.","Pati gratis MyMemory pou jodi a fini sou koneksyon sa a; l ap tounen nan yon jou."):T(who+" is busy just now; try again in a moment.",who+" est occupé pour l’instant ; réessayez dans un moment.",who+" okipe kounye a; eseye ankò nan yon ti moman.");
+  if(e&&e.status===429)return who==="MyMemory"?T("MyMemory's free share for today is used up on this connection; it comes back within a day.","La part gratuite de MyMemory pour aujourd’hui est épuisée sur cette connexion ; elle revient d’ici un jour.","Pati gratis MyMemory pou jodi a fini sou koneksyon sa a; l ap tounen nan yon jou."):T(who+" is busy just now; try again in a moment.",who+" est occupé pour l’instant ; réessayez dans un moment.",who+" okipe kounye a; eseye ankò nan yon ti moman.",LV.w("{0} is busy just now; try again in a moment.",who));
   if(e&&e.long)return T("Too long for the translation memory, which takes up to about 480 letters.","Trop long pour la mémoire de traduction, qui en prend jusqu’à environ 480 lettres.","Twò long pou memwa tradiksyon an, ki pran jiska anviwon 480 lèt.");
-  return T(who+" did not answer just now.",who+" n’a pas répondu pour l’instant.",who+" pa reponn kounye a.");}
+  return T(who+" did not answer just now.",who+" n’a pas répondu pour l’instant.",who+" pa reponn kounye a.",LV.w("{0} did not answer just now.",who));}
 
 /* the room's sections: each appears when its source has something to say */
 function section(id,title,src){var body=h("div.ip-body");var s=h("section.card.ip-sec",{id:id},[h("header.ip-h",null,[h("h2.ip-t",{text:title}),h("span.ip-src",{text:src})]),body]);s.body=body;return s;}
@@ -383,14 +387,15 @@ function look(out,q,from,to,opt){opt=opt||{};LV.clear(out);var n=count(q),alive=
       s.body.appendChild(source(T("Each sentence written by a person and translated by a person, under the CC BY 2.0 FR licence.","Chaque phrase écrite par une personne et traduite par une personne, sous licence CC BY 2.0 FR.","Chak fraz yon moun ekri epi yon moun tradui, anba lisans CC BY 2.0 FR."),"https://tatoeba.org/"));return s;},"Tatoeba");
   one(function(){return memory(q,from,to);},function(list){if(!list||!list.length)return null;var top=list[0];if(top.match>=97)setBest(RANK.memory,top.tr,T("Translated by people · MyMemory","Traduit par des gens · MyMemory","Moun tradui l · MyMemory"));
       var s=section("ip-mem",T("Translation memory","Mémoire de traduction","Memwa tradiksyon"),"MyMemory");s.dataset.o=top.match>=97?1:5;
-      list.forEach(function(m){s.body.appendChild(h("div.ip-pair",null,[h("p.ip-a",{lang:from,text:m.seg}),h("div.ip-b",null,h("p",{lang:to},[h("span",{text:m.tr}),h("span.small.muted",{text:" · "+T(m.match+"% alike",m.match+" % semblable",m.match+"% sanble")+(m.by?" · "+m.by:"")})]))]));});
+      list.forEach(function(m){s.body.appendChild(h("div.ip-pair",null,[h("p.ip-a",{lang:from,text:m.seg}),h("div.ip-b",null,h("p",{lang:to},[h("span",{text:m.tr}),h("span.small.muted",{text:" · "+T(m.match+"% alike",m.match+" % semblable",m.match+"% sanble",LV.w("{0}% alike",m.match))+(m.by?" · "+m.by:"")})]))]));});
       s.body.appendChild(source(T("Translations people made, kept by MyMemory; the machine translations it also holds are left out.","Des traductions faites par des gens, gardées par MyMemory ; les traductions automatiques qu’il garde aussi sont écartées.","Tradiksyon moun fè, MyMemory kenbe yo; tradiksyon machin li kenbe tou yo retire."),"https://mymemory.translated.net/"));return s;},"MyMemory");
   if(n>=2)one(function(){return rules(q,from,to);},function(r){if(!r||!r.text)return null;setBest(RANK.rules,r.text,T("A draft by rules · Apertium","Un brouillon par règles · Apertium","Yon bouyon dapre règ · Apertium"));
       var s=section("ip-rules",T("A draft by rules","Un brouillon par règles","Yon bouyon dapre règ"),"Apertium");s.dataset.o=6;
       s.body.appendChild(h("p.ip-draft",{lang:to,text:r.text}));s.body.appendChild(h("div.ip-row",null,[copyKey(r.text)]));
       s.body.appendChild(source(T("Apertium translates by the dictionaries and grammar rules linguists write by hand, with no model: a rough draft, to check."+(r.via?" Through "+lname(r.via)+", for want of direct rules.":""),
         "Apertium traduit d’après les dictionnaires et les règles de grammaire que des linguistes écrivent à la main, sans modèle : un brouillon, à vérifier."+(r.via?" En passant par "+frArt(r.via)+lname(r.via)+", faute de règles directes.":""),
-        "Apertium tradui dapre diksyonè ak règ gramè lengwis ekri alamen, san modèl: yon bouyon, pou verifye."+(r.via?" Pa mwayen "+lname(r.via)+", paske pa gen règ dirèk.":"")),"https://www.apertium.org/"));return s;},"Apertium");
+        "Apertium tradui dapre diksyonè ak règ gramè lengwis ekri alamen, san modèl: yon bouyon, pou verifye."+(r.via?" Pa mwayen "+lname(r.via)+", paske pa gen règ dirèk.":""),
+        LV.five()?LV.w("Apertium translates by the dictionaries and grammar rules linguists write by hand, with no model: a rough draft, to check.")+(r.via?LV.w(" Through {0}, for want of direct rules.",lname(r.via)):""):null),"https://www.apertium.org/"));return s;},"Apertium");
   if(n>=2){var ws=[];(nfc(q).match(/[A-Za-z\u00c0-\u024f\u1e00-\u1eff'’-]+/g)||[]).forEach(function(x){x=x.replace(/^['’-]+|['’-]+$/g,"");if(x&&ws.indexOf(x)<0&&ws.length<24)ws.push(x);});
     if(ws.length>=2){var s=section("ip-words",T("Word by word","Mot à mot","Mo pa mo"),"Wiktionary");s.dataset.o=7;var spot=h("div.ip-spot",{id:"ip-spot"});
       s.body.appendChild(h("p.small.muted",{text:T("Press a word to look it up on its own.","Appuyez sur un mot pour le chercher seul.","Peze yon mo pou chèche l poukont li.")}));
@@ -455,10 +460,10 @@ LV.ui.interpres=function(m,p){var UI=LV.ui,v=h("div.view.interpres");m.appendChi
       return UI.key(x.q+" · "+(x.from==="auto"?"…":x.from.toUpperCase())+"→"+x.to.toUpperCase(),function(){text.value=x.q;if(L[x.from])fromS.value=x.from;toS.value=x.to;go();},"small",{"data-tip":lname(x.from,true)+" → "+lname(x.to,true)});}))));}
   function go(){acMark();var q=nfc(text.value).trim();if(!q){text.focus();return;}LV.clear(rec);var to=toS.value;
     (fromS.value==="auto"?guessAll(q,to):Promise.resolve({code:fromS.value,alts:[]})).then(function(g){var from=g.code;if(!v.isConnected)return;fromS.__found=from;found.hidden=true;LV.clear(found);
-      if(fromS.value==="auto"){var note=T("Found: "+lname(from,true)+".","Langue trouvée : "+lname(from)+".","Lang ki jwenn: "+lname(from)+".");
-        if(from===to){to=other(from);toS.value=to;note+=" "+T("It is already in "+lname(from)+", so into "+lname(to)+".","C’est déjà en "+lname(from)+", donc vers "+frArt(to)+lname(to)+".","Li deja an "+lname(from)+", kidonk nan "+lname(to)+".");}
+      if(fromS.value==="auto"){var note=T("Found: "+lname(from,true)+".","Langue trouvée : "+lname(from)+".","Lang ki jwenn: "+lname(from)+".",LV.w("Found: {0}.",lname(from)));
+        if(from===to){to=other(from);toS.value=to;note+=" "+T("It is already in "+lname(from)+", so into "+lname(to)+".","C’est déjà en "+lname(from)+", donc vers "+frArt(to)+lname(to)+".","Li deja an "+lname(from)+", kidonk nan "+lname(to)+".",LV.w("It is already in {0}, so into {1}.",lname(from),lname(to)));}
         found.appendChild(document.createTextNode(note));
-        if(g.alts.length){found.appendChild(document.createTextNode(" "+T("Or:","Ou :","Oswa:")+" "));g.alts.forEach(function(c){found.appendChild(UI.key(lname(c,true),function(){fromS.value=c;keep();go();},"tiny ip-alt",{"data-lang":c,"data-tip":T("Translate it from "+lname(c,true)+" instead","Le traduire plutôt depuis "+frArt(c)+lname(c),"Tradui l pito soti nan "+lname(c))}));});}
+        if(g.alts.length){found.appendChild(document.createTextNode(" "+T("Or:","Ou :","Oswa:")+" "));g.alts.forEach(function(c){found.appendChild(UI.key(lname(c,true),function(){fromS.value=c;keep();go();},"tiny ip-alt",{"data-lang":c,"data-tip":T("Translate it from "+lname(c,true)+" instead","Le traduire plutôt depuis "+frArt(c)+lname(c),"Tradui l pito soti nan "+lname(c),LV.w("Translate it from {0} instead",lname(c)))}));});}
         found.hidden=false;}
       else if(from===to){LV.toast(T("Choose two different languages.","Choisissez deux langues différentes.","Chwazi de lang diferan."));return;}
       text.setAttribute("lang",from);setAddr({q:q,from:fromS.value==="auto"?"":from,to:to});

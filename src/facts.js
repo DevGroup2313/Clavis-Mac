@@ -83,29 +83,33 @@ var CUR={USD:[["US dollars","dollars américains","dola ameriken"],"usd|$|us$|us
   PHP:[["Philippine pesos","pesos philippins","peso filipen"],"php|₱|philippine peso|philippine pesos|peso philippin|pesos philippins"],
   IDR:[["Indonesian rupiah","roupies indonésiennes","woupi endonezyen"],"idr|rupiah|indonesian rupiah"],
   MYR:[["Malaysian ringgit","ringgits malaisiens","ringgit malezyen"],"myr|ringgit|ringgits|malaysian ringgit"]};
-var CURN={};Object.keys(CUR).forEach(function(c){CUR[c][1].split("|").forEach(function(n){CURN[n]=c;});});
+var CURN={},A5=LV.ask5||null;Object.keys(CUR).forEach(function(c){CUR[c][1].split("|").forEach(function(n){CURN[n]=c;});});
+/* build 224: and in Spanish, Portuguese, Italian, Dutch and German (src/i18n/ask5.js); a word the first three use already keeps its meaning */
+if(A5)Object.keys(A5.cur).forEach(function(c){A5.cur[c].split("|").forEach(function(n){if(!CURN[n])CURN[n]=c;});});
 var ECB={AUD:1,BGN:1,BRL:1,CAD:1,CHF:1,CNY:1,CZK:1,DKK:1,EUR:1,GBP:1,HKD:1,HUF:1,IDR:1,ILS:1,INR:1,ISK:1,JPY:1,KRW:1,MXN:1,MYR:1,NOK:1,NZD:1,PHP:1,PLN:1,RON:1,SEK:1,SGD:1,THB:1,TRY:1,USD:1,ZAR:1};
 var FIRST=["USD","EUR","HTG","GBP","CAD","DOP","JMD","CHF","JPY","CNY","MXN","BRL"];
 function curName(c){var n=CUR[c]&&CUR[c][0];return n?T(n[0],n[1],n[2]):c;}
-function curOf(s){s=fold(s).replace(/^(?:the|les?|la|des|du|de|en|in)\s+/,"").replace(/\s+/g," ").trim();if(!s)return null;
+function curOf(s){s=fold(s).replace(/^(?:the|les?|la|des|du|de|en|in|el|los|las|il|lo|gli|os?|as?|der|die|das|den|het)\s+/,"").replace(/\s+/g," ").trim();if(!s)return null;
   if(CURN[s])return CURN[s];if(/s$/.test(s)&&CURN[s.slice(0,-1)])return CURN[s.slice(0,-1)];
   var w=s.replace(/(\w)s\b/g,"$1");return CURN[w]||null;}
 /* an amount as people write it: 1,000.50 or 1 000,50 or 1.000,50 */
-function amount(s){s=String(s||"").replace(/[\s  ']/g,"");if(!s)return null;var dot=s.lastIndexOf("."),com=s.lastIndexOf(",");
+function amount(s){s=String(s||"").replace(/[\s  ']/g,"");if(A5)s=A5.thousands(s);if(!s)return null;var dot=s.lastIndexOf("."),com=s.lastIndexOf(",");
   if(dot>=0&&com>=0){var dec=dot>com?".":",";s=s.split(dec==="."?",":".").join("").replace(dec,".");}
   else if(com>=0){var p=s.split(",");s=(p.length>2||p[p.length-1].length===3)?p.join(""):s.replace(",",".");}
   else if(dot>=0){var q=s.split(".");if(q.length>2)s=q.join("");}
   var v=parseFloat(s);return isFinite(v)&&v>=0?v:null;}
-var CONN="(?:in|to|into|en|an|nan|vers|=|->|→)";
 function side(s){/* "$100", "100 dollars", "usd 100", "dollars" */s=String(s).trim();var m=/^([^\d\s]*)\s*(\d[\d\s.,'  ]*)\s*(.*)$/.exec(s),a,c;
   if(m){a=amount(m[2]);c=curOf(m[1]||m[3]);if(m[1]&&m[3])c=curOf(m[1])||curOf(m[3]);return a!=null&&c?{a:a,c:c}:null;}
   m=/^(.*?)\s+(\d[\d\s.,]*)$/.exec(s);if(m){a=amount(m[2]);c=curOf(m[1]);return a!=null&&c?{a:a,c:c}:null;}
   c=curOf(s);return c?{a:null,c:c}:null;}
-function moneyAsk(f){var s=f.replace(/^(?:please\s+)?(?:convert|convertir|konveti|change|changer|chanje)\s+/,"").replace(/^(?:how much is|how much are|combien (?:font|fait|valent|vaut)|konbyen)\s+/,"").trim(),rate=false,m;
+function moneyAsk(f){var five=A5?A5.money(f):null;if(five&&five.turned){var tl=side(five.turned[0]),tr=curOf(five.turned[1]);return tl&&tr&&tl.a!=null&&tl.c!==tr?{type:"money",amount:tl.a,from:tl.c,to:tr}:null;}
+  var s=(five?five.s:f).replace(/^(?:please\s+)?(?:convert|convertir|konveti|change|changer|chanje)\s+/,"").replace(/^(?:how much is|how much are|combien (?:font|fait|valent|vaut)|konbyen)\s+/,"").trim(),rate=!!(five&&five.rate),m;
   if((m=/^(?:the\s+)?(?:exchange rate|rate|taux de change|taux|to chanj|to echanj|to)\s+(?:(?:of|for|du|de la|de l'|des|de|pou)\s+)?(.+)$/.exec(s))){rate=true;s=m[1];}
-  var re=new RegExp("^(.+?)\\s*"+CONN+"\\s*(.+)$"),parts=null;m=re.exec(s);
-  if(m&&!/^\d/.test(m[2]))parts=[m[1],m[2]];
-  if(!parts&&rate){var w=s.split(/\s*(?:\/|\bet\b|\band\b|\bak\b|\bvs\b|-)\s*|\s+/).filter(Boolean);for(var i=1;i<w.length;i++){var a=curOf(w.slice(0,i).join(" ")),b=curOf(w.slice(i).join(" "));if(a&&b){parts=[w.slice(0,i).join(" "),w.slice(i).join(" ")];break;}}}
+  /* build 224: every joining word is tried in turn, as a whole word, so "100 Canadian dollars in euros" is no longer cut inside "Canadian" */
+  var JOIN=A5?A5.JOIN:/\s+(?:in|to|into|en|an|nan|vers)\s+|\s*(?:=|->|→)\s*/g,parts=null;JOIN.lastIndex=0;
+  while(!parts&&(m=JOIN.exec(s))){var lhs=s.slice(0,m.index),rhs=s.slice(m.index+m[0].length);if(lhs&&rhs&&!/^\d/.test(rhs)&&side(lhs)&&curOf(rhs))parts=[lhs,rhs];}
+  if(!parts&&rate){var w=s.split(A5?A5.AND:/\s*(?:\/|\bet\b|\band\b|\bak\b|\bvs\b|-)\s*|\s+/).filter(Boolean);for(var i=1;i<w.length;i++){var a=curOf(w.slice(0,i).join(" ")),b=curOf(w.slice(i).join(" "));if(a&&b){parts=[w.slice(0,i).join(" "),w.slice(i).join(" ")];break;}}}
+  if(!parts&&five&&five.home){var one=curOf(s);return one&&one!==five.home?{type:"money",amount:1,from:one,to:five.home}:null;}
   if(!parts)return null;var L=side(parts[0]),Rr=curOf(parts[1]);if(!L||!Rr||L.c===Rr)return null;
   if(L.a==null&&!rate&&!/^[^\d]+$/.test(parts[0]))return null;
   return {type:"money",amount:L.a==null?1:L.a,from:L.c,to:Rr};}
@@ -141,14 +145,18 @@ var ZONES=(function(){try{return Intl.supportedValuesOf("timeZone");}catch(e){re
 var ZN={};ZONES.forEach(function(z){var p=z.split("/"),c=p[p.length-1].replace(/_/g," ").replace(/-/g," ");ZN[fold(c)]=z;});
 /* places the device's list does not name (countries, cities, and Haiti's in Kreyòl): folded name -> zone */
 var AL={};"haiti|ayiti|haiti|potoprens|port au prince|okap|cap haitien|kap ayisyen|jakmel|jacmel|okay|les cayes|gonayiv|gonaives|leogan|leogane|jeremi|jeremie|sen mak|saint marc|petyonvil|petion ville:America/Port-au-Prince;france|lafrans|lyon|marseille|nice|bordeaux|toulouse|lille|nantes|strasbourg:Europe/Paris;england|angleterre|uk|united kingdom|royaume uni|britain|great britain|grande bretagne|oxford|cambridge|manchester|birmingham|liverpool|edinburgh|edimbourg|scotland|ecosse|wales|angletè|wayom ini:Europe/London;ireland|irlande:Europe/Dublin;japan|japon|kyoto|osaka:Asia/Tokyo;china|chine|lachin|beijing|pekin|guangzhou:Asia/Shanghai;india|inde|mumbai|bombay|delhi|new delhi|bangalore|chennai:Asia/Kolkata;germany|allemagne|almay|munich|frankfurt|francfort|hamburg|cologne:Europe/Berlin;spain|espagne|espay|barcelona|barcelone|seville|valencia:Europe/Madrid;italy|italie|itali|milan|venice|venise|florence|naples:Europe/Rome;portugal|potigal|porto:Europe/Lisbon;belgium|belgique|beljik|bruxelles:Europe/Brussels;switzerland|suisse|swis|geneva|geneve|bern|berne:Europe/Zurich;netherlands|pays bas|holland|hollande|peyiba:Europe/Amsterdam;dominican republic|republique dominicaine|repiblik dominiken|dominikani:America/Santo_Domingo;jamaica|jamaique|jamayik:America/Jamaica;cuba|kiba|la havane|havana:America/Havana;bahamas|bayamas:America/Nassau;puerto rico|porto rico|potoriko:America/Puerto_Rico;washington|boston|miami|atlanta|philadelphia|philadelphie|orlando|baltimore|newark|brooklyn:America/New_York;san francisco|seattle|las vegas|san diego|portland|hollywood:America/Los_Angeles;houston|dallas|austin|new orleans|la nouvelle orleans|minneapolis:America/Chicago;montreal|quebec|ottawa|laval:America/Toronto;calgary:America/Edmonton;mexico|mexique|meksik|mexico city|cancun:America/Mexico_City;brazil|bresil|brezil|rio|rio de janeiro|brasilia:America/Sao_Paulo;argentina|argentine:America/Argentina/Buenos_Aires;colombia|colombie|kolonbi:America/Bogota;peru|perou:America/Lima;chile|chili:America/Santiago;venezuela:America/Caracas;guatemala:America/Guatemala;panama:America/Panama;costa rica:America/Costa_Rica;trinidad|trinite:America/Port_of_Spain;barbados|barbade:America/Barbados;guadeloupe|gwadloup:America/Guadeloupe;martinique|matinik:America/Martinique;french guiana|guyane:America/Cayenne;senegal:Africa/Dakar;nigeria:Africa/Lagos;kenya:Africa/Nairobi;south africa|afrique du sud|cape town|le cap:Africa/Johannesburg;egypt|egypte:Africa/Cairo;morocco|maroc|marrakech:Africa/Casablanca;algeria|algerie|alger:Africa/Algiers;tunisia|tunisie:Africa/Tunis;ivory coast|cote d'ivoire|cote divoire:Africa/Abidjan;ghana:Africa/Accra;cameroon|cameroun:Africa/Douala;congo|rdc:Africa/Kinshasa;ethiopia|ethiopie:Africa/Addis_Ababa;israel|tel aviv|jerusalem:Asia/Jerusalem;dubai|uae|emirates|emirats|abu dhabi:Asia/Dubai;south korea|korea|coree|coree du sud:Asia/Seoul;singapore|singapour:Asia/Singapore;thailand|thailande:Asia/Bangkok;vietnam|viet nam|hanoi:Asia/Ho_Chi_Minh;philippines:Asia/Manila;indonesia|indonesie:Asia/Jakarta;pakistan:Asia/Karachi;bangladesh:Asia/Dhaka;iran:Asia/Tehran;saudi arabia|arabie saoudite|mecca|la mecque:Asia/Riyadh;qatar|doha:Asia/Qatar;lebanon|liban:Asia/Beirut;turkey|turquie|istanbul|ankara:Europe/Istanbul;greece|grece|athenes:Europe/Athens;russia|russie|moscou:Europe/Moscow;poland|pologne|varsovie:Europe/Warsaw;sweden|suede:Europe/Stockholm;norway|norvege:Europe/Oslo;denmark|danemark:Europe/Copenhagen;finland|finlande:Europe/Helsinki;austria|autriche|vienne:Europe/Vienna;hungary|hongrie:Europe/Budapest;czech republic|czechia|republique tcheque:Europe/Prague;romania|roumanie:Europe/Bucharest;ukraine|kyiv|kiev:Europe/Kyiv;iceland|islande:Atlantic/Reykjavik;new zealand|nouvelle zelande:Pacific/Auckland;hawaii:Pacific/Honolulu;alaska:America/Anchorage".split(";").forEach(function(g){var p=g.split(":");p[0].split("|").forEach(function(n){AL[n]=p[1];});});
+if(A5)A5.ZONES.split(";").forEach(function(g){var p=g.split(":");p[0].split("|").forEach(function(n){if(!AL[n])AL[n]=p[1];});});
 /* the countries that keep several clocks */
 var MULTI={"united states|usa|us|america|etats unis|etazini|amerique":[["New York","America/New_York"],["Chicago","America/Chicago"],["Denver","America/Denver"],["Los Angeles","America/Los_Angeles"],["Anchorage","America/Anchorage"],["Honolulu","Pacific/Honolulu"]],
   "canada|kanada":[["Halifax","America/Halifax"],["Toronto","America/Toronto"],["Winnipeg","America/Winnipeg"],["Edmonton","America/Edmonton"],["Vancouver","America/Vancouver"],["St. John's","America/St_Johns"]],
   "australia|australie|ostrali":[["Sydney","Australia/Sydney"],["Brisbane","Australia/Brisbane"],["Adelaide","Australia/Adelaide"],["Darwin","Australia/Darwin"],["Perth","Australia/Perth"]]};
 var MU={};Object.keys(MULTI).forEach(function(k){k.split("|").forEach(function(n){MU[n]=MULTI[k];});});
+if(A5)Object.keys(A5.MULTI).forEach(function(k){A5.MULTI[k].split("|").forEach(function(n){MU[n]=MU[k];});});
 function zoneOk(z){try{new Intl.DateTimeFormat("en",{timeZone:z});return true;}catch(e){return false;}}
 function placeName(s){return String(s||"").replace(/^(?:the|la|le|les|l'|a|au|aux|en|in|at|nan|an|o)\s+/i,"").replace(/[?.!]+$/,"").trim();}
 function findPlace(raw){var name=placeName(raw),f=fold(name).replace(/[-‐]/g," ").replace(/\s+/g," ").trim();if(!f)return Promise.resolve(null);
+  /* build 224: the five languages' names, with their hyphens ("Nieuw-Zeeland"), and without the article before them ("los Estados Unidos") */
+  if(A5&&!MU[f]&&!AL[f]&&!ZN[f]){var hy=fold(name).replace(/\s+/g," ").trim(),no=A5.noArticle(hy),nn=no.replace(/-/g," "),hit=[hy,no,nn].filter(function(x){return MU[x]||AL[x]||ZN[x];})[0];if(hit)f=hit;}
   if(MU[f])return Promise.resolve({name:title(name),multi:MU[f].filter(function(x){return zoneOk(x[1]);})});
   var z=AL[f]||ZN[f];if(z&&zoneOk(z))return Promise.resolve({name:ZN[f]===z?z.split("/").pop().replace(/_/g," "):title(name),zone:z});
   if(!LV.weather||!LV.weather.geocode)return Promise.resolve(null);
@@ -319,7 +327,7 @@ function colourCard(q){var c=shell("fx-colour",T("A colour","Une couleur","Yon k
   c.appendChild(src(T("Worked out on this device.","Calculé sur cet appareil.","Kalkile sou aparèy sa a."),""));return c;}
 
 /* =================== A TIMER AND A STOPWATCH =================== */
-var UNITS={s:1,sec:1,secs:1,second:1,seconds:1,seconde:1,secondes:1,segonn:1,m:60,min:60,mins:60,minute:60,minutes:60,minit:60,h:3600,hr:3600,hrs:3600,hour:3600,hours:3600,heure:3600,heures:3600,edtan:3600};
+var UNITS={s:1,sec:1,secs:1,second:1,seconds:1,seconde:1,secondes:1,segonn:1,seconden:1,sekunden:1,segundos:1,secondi:1,m:60,min:60,mins:60,minute:60,minutes:60,minit:60,minuten:60,minutos:60,minuti:60,h:3600,hr:3600,hrs:3600,hour:3600,hours:3600,heure:3600,heures:3600,edtan:3600};
 function timeAsk(f){var m;if(/^(?:stopwatch|stop watch|chronometre|chrono|kwonomet|kronomet)$/.test(f))return {type:"stopwatch"};
   if((m=/^(?:set (?:a )?|start (?:a )?)?timer(?: for)?(?: (\d+(?:[.,]\d+)?) ?([a-z]+))?$|^(\d+(?:[.,]\d+)?) ?([a-z]+) timer$|^(?:minuteur|minuterie)(?: de)?(?: (\d+(?:[.,]\d+)?) ?([a-z]+))?$|^(?:mete )?(?:yon )?minite(?: pou)?(?: (\d+(?:[.,]\d+)?) ?([a-z]+))?$/.exec(f))){
     var n=m[1]||m[3]||m[5]||m[7],u=m[2]||m[4]||m[6]||m[8],sec=n?parseFloat(String(n).replace(",","."))*(UNITS[u]||0):300;if(!sec||sec>86400*2)return null;return {type:"timer",sec:Math.round(sec)};}
@@ -409,7 +417,9 @@ function breatheCard(){var c=shell("fx-breathe",T("Breathe","Respirer","Respire"
 
 /* =================== the search box =================== */
 function ask(q){var s=nfc(q).trim().replace(/\s+/g," "),f=fold(s);if(!s||s.length>200)return null;var g=f.replace(/[?!]+$/,"").trim(),gs=s.replace(/[?!]+$/,"").trim();
-  return moneyAsk(g)||clockAsk(g,gs)||sunAsk(g,gs)||moonAsk(g)||holAsk(g)||dirAsk(g,gs)||calcAsk(g)||breatheAsk(g)||luckAsk(g)||colourAsk(g)||timeAsk(g)||graphAsk(g,gs);}
+  g=g.replace(/^[¿¡\s]+/,"");gs=gs.replace(/^[¿¡\s]+/,"");if(A5)g=A5.colour(g);
+  return moneyAsk(g)||clockAsk(g,gs)||sunAsk(g,gs)||moonAsk(g)||holAsk(g)||dirAsk(g,gs)||calcAsk(g)||breatheAsk(g)||luckAsk(g)||colourAsk(g)||timeAsk(g)||graphAsk(g,gs)||(A5?A5.fact(g,gs,CCS):null);}
+var CCS=Object.keys(CC).map(function(n){return CC[n];}).filter(function(c,i,a){return a.indexOf(c)===i;});
 function card(a){var q=a.f;return ({money:moneyCard,clock:clockCard,diff:diffCard,sun:sunCard,moon:moonCard,holidays:holCard,coin:luckCard,dice:luckCard,random:luckCard,colour:colourCard,timer:timeCard,stopwatch:timeCard,graph:graphCard,dir:dirCard,calcpad:calcCard,breathe:breatheCard}[q.type]||function(){return h("div");})(q);}
 LV.facts={ask:ask,card:card,_:{amount:amount,curOf:curOf,moonPhase:moonPhase,moonNow:moonNow,sunDay:sunDay,offsetMin:offsetMin,findPlace:findPlace,nextPhase:nextPhase}};
 })();
