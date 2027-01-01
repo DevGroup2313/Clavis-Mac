@@ -1671,7 +1671,7 @@ var OBFS=[
 "  gl_FragColor=vec4(min(col,vec3(a))*f,a*f);}"].join("\n");
 var OFS=[
 "varying vec2 v;",
-"uniform vec4 uO,uA,uLd,uLs,uF,uOg,uOrb,uFa[4],uFb[4],uFd[4],uFe[4],uFf[4],uFc,uFg,uSw,uGr,uGs,uPk,uOb,uW;uniform vec3 uCam;uniform mat3 uCM;",
+"uniform vec4 uO,uA,uLd,uLs,uF,uOg,uOrb,uFa[6],uFb[6],uFd[6],uFe[6],uFf[6],uFc,uFg,uSw,uGr,uGs,uPk,uOb,uW;uniform vec3 uCam;uniform mat3 uCM;",
 "uniform vec3 cLo,cHz,cMs,cRm,cLt;uniform sampler2D tL,tG,tM,tN,tW,tF;",
 "float h21(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}",
 "vec3 dlift(vec3 c,float k){if(k<=0.0)return c;c=pow(max(c*k,vec3(0.0)),vec3(0.90))*vec3(1.05,1.0,0.92);return c/(1.0+0.10*c);}",
@@ -1688,10 +1688,10 @@ var OFS=[
    row, which moment it is, how many frames; uFe: how far the water moves in a frame at its lip and at its foot; uFf: the light on it at the lip,
    and how much of that there is at the foot; uFg: half a point of the picture */
 "float cell(vec4 b,float n,float k,vec2 q,vec2 h){float c=mod(k,n);return texture2D(tF,b.xy+(vec2(c,floor(k/n+0.001))+clamp(q,h,1.0-h))*b.zw).r;}",
-"vec3 falls(vec3 ld,float az,float el,out float cv){cv=0.0;",
-"  for(int i=0;i<4;i++){if(float(i)>=uFc.x)break;vec4 r=uFa[i];vec2 q=vec2(az-r.x,r.y-el)*r.zw;if(q.x<0.0||q.y<0.0||q.x>1.0||q.y>1.0)continue;",
+"vec3 falls(vec3 ld,float az,float el,float oc,out float cv){cv=0.0;",
+"  for(int i=0;i<6;i++){if(float(i)>=uFc.x)break;vec4 r=uFa[i];vec2 q=vec2((az-r.x)*abs(r.z),(r.y-el)*r.w);if(q.x<0.0||q.y<0.0||q.x>1.0||q.y>1.0)continue;if(r.z<0.0)q.x=1.0-q.x;",
 "    vec4 b=uFb[i],d=uFd[i],m=uFe[i],l=uFf[i];float k=floor(d.y),f=d.y-k;vec2 v=mix(m.xy,m.zw,q.y),h=uFg.xy/b.zw;",
-"    float w=mix(cell(b,d.x,k,q-v*f,h),cell(b,d.x,mod(k+1.0,d.z),q+v*(1.0-f),h),f);w*=w;",
+"    float w=mix(cell(b,d.x,k,q-v*f,h),cell(b,d.x,mod(k+1.0,d.z),q+v*(1.0-f),h),f);w*=w;if(d.w>0.0)w*=1.0-smoothstep(1.0-d.w,1.0,q.y);w*=1.0-oc;",
 "    vec3 c=l.rgb*mix(1.0,l.a,q.y);c=mix(c*vec3(0.80,0.87,0.96),(c*0.55+0.45*dot(c,vec3(0.30,0.50,0.20)))*1.16,smoothstep(0.30,1.0,w));c=grade(dlift(min(c,1.0),uLs.w));",
 "    ld=sqrt(mix(ld*ld,c*c,w));cv=max(cv,w);}",
 "  return ld;}",
@@ -1709,10 +1709,10 @@ SCF,
    and houses by the trees waved too. The land now stands still, and its sway picture is no longer fetched; the water, the
    sky, its clouds and birds, the lights and the lantern move as before. */
 "  float wB=(lsp>6.2?1.0:smoothstep(0.0,0.025,t.x)*smoothstep(1.0,0.975,t.x))*step(0.0,t.y)*step(t.y,1.0)*uF.x;",
-"  vec2 mk=texture2D(tM,t).rg;float A=mk.r*wB;",
+"  vec3 mk3=texture2D(tM,t).rgb;vec2 mk=mk3.rg;float A=mk.r*wB;",
 "  if(A<0.002){gl_FragColor=K;return;}",
 "  float mt=1.0;if(uSc.x>1.5&&uSc.x<2.5){mt=mistm(mk.rg,az,max(el,0.0));mk.r*=mt;A*=mt;}vec3 ld=grade(dlift(texture2D(tL,t).rgb,uLs.w))*mt;",
-"  float fcv=0.0;if(uFc.x>0.0)ld=falls(ld,az,el,fcv);",
+"  float fcv=0.0;if(uFc.x>0.0)ld=falls(ld,az,el,mk3.b,fcv);",
 "  if(uLs.z>0.5)ld*=1.0-smoothstep(0.55,0.76,texture2D(tN,vec2(az*0.9+uFc.z,el*6.0+0.23)).g)*vec3(0.26,0.25,0.22)*(1.0-uWx.x);",
 "  vec3 col=mix(ld,hcl(az,el)*mk.r,hza(mk.g,az,max(el,0.0)))*wB;",
 "  if(uWx.x>0.0)col=mix(col*mix(1.0,0.80,uWx.x)*mix(1.0,0.82,uWx.y),cCh*0.80*mk.r*wB,clamp(uWx.y*(0.08+0.45*mk.g)+uWx.x*(0.04+0.12*mk.g),0.0,0.75));",
@@ -1750,9 +1750,9 @@ function landWorld(W,M){var key=W.name+"|"+M.az.join(",")+"|"+M.skyline.length;i
   LWORLDS[key]=o;return o;}
 
 /* the filmed waterfalls of a land, from its note (cuts, sheet), for the sharp drawing: in radians, and in parts of their picture; four at most */
-function cutsOf(M){if(M._cut)return M._cut;var A=function(){return new Float32Array(16);},a=A(),b=A(),d=A(),e=A(),f=[A(),A()],n=0,S=M.sheet||[1,1],c=(M.cuts||[]).slice(0,4);
-  c.forEach(function(q){var r=q.r,t=q.t,v=q.v,i=n*4;a.set([r[0]*DEG,r[1]*DEG,1/(r[2]*DEG),1/(r[3]*DEG)],i);b.set([t[0]/S[0],t[1]/S[1],t[2]/S[0],t[3]/S[1]],i);
-    d.set([t[4],0,q.n,0],i);e.set([v[0]/t[2],v[1]/t[3],v[2]/t[2],v[3]/t[3]],i);
+function cutsOf(M){if(M._cut)return M._cut;var A=function(){return new Float32Array(24);},a=A(),b=A(),d=A(),e=A(),f=[A(),A()],n=0,S=M.sheet||[1,1],c=(M.cuts||[]).slice(0,6);
+  c.forEach(function(q){var r=q.r,t=q.t,v=q.v,i=n*4;a.set([r[0]*DEG,r[1]*DEG,(q.m?-1:1)/(r[2]*DEG),1/(r[3]*DEG)],i);b.set([t[0]/S[0],t[1]/S[1],t[2]/S[0],t[3]/S[1]],i);
+    d.set([t[4],0,q.n,q.fade||0],i);e.set([v[0]/t[2],v[1]/t[3],v[2]/t[2],v[3]/t[3]],i);
     [q.night,q.day].forEach(function(l,j){var u=l[0],w=l[1];f[j].set([u[0],u[1],u[2],(w[0]+w[1]+w[2])/(u[0]+u[1]+u[2])],i);});n++;});
   M._cut={a:a,b:b,d:d,e:e,f:f,n:n,g:[0.5/S[0],0.5/S[1]],c:c};return M._cut;}
 /* 4.7: the photographed clouds (quiet_v3/clouds: embed_clouds.py puts them in this file's block "qsc-clouds-data"): the strip and
