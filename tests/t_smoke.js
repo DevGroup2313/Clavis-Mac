@@ -55,7 +55,7 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
      it the default look"): the bar holds Online and the Menu, and the Menu holds every room */
   await step('build 126: the simple bar by default, and its Menu holds every room', async () => {
     ok(await p.evaluate(() => document.documentElement.getAttribute('data-bar')) === 'simple', 'the bar is the simple one by default');
-    const vis = await p.evaluate(() => ['#net', '#bar-menu', '#bar-fold', '#bar-library', '#bar-travel', '#bar-display', '#bar-lang-dd'].map(s => { const e = document.querySelector(s); return s + ':' + (e && e.offsetParent !== null ? 1 : 0); }).join(' '));
+    const vis = await p.evaluate(() => ['#net', '#bar-menu', '#bar-fold', '#bar-library', '#bar-travel', '#bar-display', '#bar-lang'].map(s => { const e = document.querySelector(s); return s + ':' + (e && e.offsetParent !== null ? 1 : 0); }).join(' '));
     ok(/#net:1/.test(vis) && /#bar-menu:1/.test(vis) && /#bar-library:0/.test(vis) && /#bar-travel:0/.test(vis) && /#bar-display:0/.test(vis), 'only Online, the fold key and the Menu stand on it (' + vis + ')');
     await p.click('#bar-menu'); await p.waitForSelector('.sheet .mn');
     const rows = await p.$$eval('.sheet .mn .mn-row b, .sheet .mn .mn-app b', l => l.map(e => e.textContent).join('|'));
@@ -295,9 +295,10 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await p.keyboard.press('Escape'); ok(!(await p.$('.tour-card')), 'Esc ends the tour');
   });
 
-  /* build 175: the bar folds its wide keys, the language list among them, into the Menu where they would not fit (French and Kreyòl
-     at this width, src/ui.js UI.fitBar); the list itself stays in the page, so a language is set on it from elsewhere, as a script would */
-  const setLangList = (v) => p.$eval('#bar-lang', (s, v) => { s.value = v; s.dispatchEvent(new Event('change', { bubbles: true })); }, v);
+  /* build 175: the bar folds its wide keys, the language key among them, into the Menu where they would not fit (French and Kreyòl
+     at this width, src/ui.js UI.fitBar); so a language is set from elsewhere, as a script would (build 224: through LV.ui.setLang,
+     as the family's language list does, src/langlist.js) */
+  const setLangList = (v) => p.evaluate(v => LV.ui.setLang(v), v);
   await step('build 104: the side column, Schedae, the right-press menu, Clavis’s own lists, Fontes', async () => {
     await p.goto(URL0 + '#/home', { waitUntil: 'load' }); await p.waitForSelector('#fab-notes');
     /* the side column, as Carpe Diem measures it: crisp glyphs with nothing round them, the lowest 52 px above the foot */
@@ -354,12 +355,13 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await p.click('.sticky-note .sn-iconbtn >> nth=4'); await p.waitForTimeout(200); ok(!(await p.$('.sticky-note')), '✕ unpins the note');
     await p.click('#fab-notes'); await p.waitForSelector('.sn-row'); ok(await p.$eval('.sn-row', e => /Schultz/.test(e.textContent)), 'the notes list still holds it'); await p.keyboard.press('Escape');
     /* Clavis's own lists */
-    await p.click('#bar-lang-dd'); await p.waitForSelector('.dd-menu'); await shot('18-list');
-    ok(await p.$$eval('.dd-menu .dd-opt', os => os.map(o => o.textContent.replace('✓', '').trim()).join('|') === 'English (UK)|English (US)|Français|Kreyòl|Español|Português|Italiano|Nederlands|Deutsch'), 'the language list opens as Clavis’s own menu, with its nine choices (build 216: English (UK) and (US); build 224: the five)');
-    await p.click('.dd-menu .dd-opt >> nth=2'); await p.waitForTimeout(400);
-    ok(await p.evaluate(() => LV.lang() === 'fr' && document.querySelector('#bar-lang').value === 'fr'), 'choosing in it sets the list and the language');
+    /* build 224: the language list is the family's (src/langlist.js), opened from the bar's flag key */
+    await p.click('#bar-lang'); await p.waitForSelector('#cvLangPop:not([hidden])'); await p.waitForTimeout(500); await shot('18-list');
+    ok(await p.$$eval('#cvLangPop .cv-lp-row .cv-lp-n', os => os.map(o => o.textContent.trim()).join('|') === 'English (UK)|English (US)|Français|Kreyòl|Español|Português|Italiano|Nederlands|Deutsch'), 'the language list opens as the family’s list, with its nine choices (build 216: English (UK) and (US); build 224: the five)');
+    await p.click('#cvLangPop .cv-lp-row[data-lang="fr"]'); await p.waitForTimeout(1100);
+    ok(await p.evaluate(() => LV.lang() === 'fr' && document.getElementById('cvLangPop').hidden && /Français/.test(document.getElementById('bar-lang').getAttribute('aria-label') || '')), 'choosing in it sets the language, closes the list, and the key shows the choice');
     await setLangList('en'); await p.waitForTimeout(400);
-    ok(await p.$eval('#bar-lang-dd', e => /English/.test(e.textContent)), 'and the key follows the list when it is set from elsewhere');
+    ok(await p.$eval('#bar-lang', e => /English/.test(e.getAttribute('aria-label') || '')), 'and the key follows the language when it is set from elsewhere');
     /* Fontes */
     await p.evaluate(() => { try { localStorage.removeItem('fontes_sources'); } catch (e) {} });
     const n = await p.evaluate(() => LV.fontes.add([{ kind: 'paper', type: 'article', title: 'A Neural Substrate of Prediction and Reward', authors: [{ family: 'Schultz', given: 'W.' }], year: 1997, venue: 'Science', volume: 275, issue: 5306, pages: '1593-1599', doi: '10.1126/science.275.5306.1593' }]));

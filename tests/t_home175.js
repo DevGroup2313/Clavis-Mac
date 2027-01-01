@@ -168,8 +168,9 @@ const BRIDGE = () => { let next = 1; const r = (v) => () => Promise.resolve(v);
     const r = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, W: innerWidth, tight: document.documentElement.classList.contains('cv-bar-tight'), menu: !!document.getElementById('bar-menu').offsetParent }));
     ok(r.sw <= r.W && (!r.tight || r.menu), 'at ' + w + ' px every key fits, or the wide ones fold into the Menu (' + JSON.stringify(r) + ')');
   }
-  await p.click('#bar-lang-dd'); await p.waitForTimeout(300);
-  ok(await p.evaluate(() => !!document.querySelector('.dd-menu') && scrollX === 0), 'the language list opens on the first press, and the page does not slide sideways');
+  /* build 224: the bar's flag key opens the family's language list (src/langlist.js), in the place of Clavis's drop-down */
+  await p.click('#bar-lang'); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => { const l = document.getElementById('cvLangPop'); return !!l && !l.hidden && scrollX === 0; }), 'the language list opens on the first press, and the page does not slide sideways');
   await p.keyboard.press('Escape'); await ctx.close();
 
   ok(errs.length === 0, 'no script errors' + (errs.length ? ': ' + errs.slice(0, 4).join(' | ') : ''));

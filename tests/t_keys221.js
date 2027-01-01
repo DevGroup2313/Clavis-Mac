@@ -24,7 +24,8 @@ const NIGHT = { hov: '0 1.5px 0 var(--key-lip),0 1.5px 0 1px rgba(226,205,160,.1
 const PLACES = [
   ['the Settings page', 'settings', '#settings-page .seg'],
   ['the sky panel', 'sky', '#sky-season, #sky-hemi'],
-  ['the Menu', 'menu', '.mn .seg'],
+  /* build 224: the Menu's one segmented row was the language row (223: English (UK), English (US), Français, Kreyòl); the family's
+     language list took its place (src/langlist.js; its rows, flat at rest and raised under the pointer, are tried in t_us216.js) */
 ];
 
 async function open(b, u, dress, extra) {

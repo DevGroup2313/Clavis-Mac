@@ -160,8 +160,9 @@ const say = (ok, what) => { if (!ok) fails++; console.log((ok ? '  ✓ ' : '  �
     await p.evaluate(() => { document.querySelectorAll('.sticky-note').forEach(n => n.remove()); try { localStorage.removeItem('clavis_schedae'); } catch (e) {} });
     /* build 175: where every key does not fit (French and Kreyòl at 1440 px), the bar folds its wide keys, the language list among them,
        into the Menu (src/ui.js UI.fitBar); for this one step the window is widened so the bar's own list can be opened, then put back */
-    const folded = !(await p.isVisible('#bar-lang-dd')); if (folded) { await p.setViewportSize({ width: 1920, height: 900 }); await p.waitForTimeout(300); }
-    await step('a list of Clavis’s own', async () => { await p.click('#bar-lang-dd'); await p.waitForSelector('.dd-menu'); });
+    /* build 224: the bar's flag key opens the family's language list (src/langlist.js), whose words are walked here */
+    const folded = !(await p.isVisible('#bar-lang')); if (folded) { await p.setViewportSize({ width: 1920, height: 900 }); await p.waitForTimeout(300); }
+    await step('the language list', async () => { await p.click('#bar-lang'); await p.waitForSelector('#cvLangPop:not([hidden])'); await p.waitForTimeout(500); });
     await p.keyboard.press('Escape'); if (folded) { await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(300); }
     await p.screenshot({ path: path.join(OUT, lang + '-last.png') });
 

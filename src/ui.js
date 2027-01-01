@@ -269,7 +269,7 @@ UI.door=function(force){if(!force&&(LV.straightIn||!LV.S.door||sessionStorage.ge
   d.appendChild(dress);
   /* build 173, her words (3 December 2026): "The language option should be added to Clavis' introduction door to make it more accessible to
      bilingual users". English, Français or Kreyòl, at the door's top left: the door is drawn again in the language chosen, and so is Clavis */
-  /* build 224, her words (1 January 2027): "Clavis's language list should be a drop down list panel that is like the other apps": one key
+  /* build 224, the owner's words (1 January 2027): "Clavis's language list should be a drop down list panel that is like the other apps": one key
      in the same corner, which opens the list of the nine (src/langlist.js) */
   var langs=h("div.door-langs",null,UI.langKey("door-lang",function(v){LV.set("lang",v);try{UI.bar();UI.render();}catch(e){}var keep=d.__leaving;d.__leaving=true;document.removeEventListener("keydown",esc,true);d.remove();if(!keep)UI.door(true);}));
   d.appendChild(langs);

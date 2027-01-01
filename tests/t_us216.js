@@ -15,6 +15,16 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  ' + m); } else { fail++;
 const sp = s => String(s || '').replace(/[\u202f\u00a0]/g, ' ');
 const US = (() => { const s = fs.readFileSync(path.join(__dirname, '..', 'src', 'i18n', 'en_us.js'), 'utf8'); const j = s.slice(s.indexOf('window.LV_US=') + 13); return JSON.parse(j.slice(0, j.lastIndexOf('}') + 1)); })();
 const go = u => u + (u.includes('?') ? '&' : '?') + 'nosw';
+// a row of the list at rest and under the pointer (transform, shadow, plate)
+async function rowLook(p, lang) {
+  const sel = '#cvLangPop .cv-lp-row[data-lang="' + lang + '"]';
+  const read = () => p.$eval(sel, e => { const c = getComputedStyle(e); return { t: c.transform, s: c.boxShadow, bg: c.backgroundColor + ' ' + c.backgroundImage }; });
+  await p.mouse.move(2, 2); await p.waitForTimeout(600); const rest = await read();
+  await p.hover(sel); await p.waitForTimeout(450); const hover = await read();
+  await p.mouse.move(2, 2); await p.waitForTimeout(300);
+  return { rest, hover };
+}
+
 (async () => {
   const b = await chromium.launch();
   async function open(settings, vp) {
@@ -82,6 +92,13 @@ const go = u => u + (u.includes('?') ? '&' : '?') + 'nosw';
   ok(!!m && m.subs.join('|') === 'British English||French|Haitian Creole|Spanish|Portuguese|Italian|Dutch|German', 'under each name its English name, none under the chosen one: ' + (m ? m.subs.join(', ') : ''));
   ok(!!m && m.inside && !m.cut && m.say !== 'none' && m.title === 'Language', 'by Day the list stands inside the window, nothing cut, its title and line shown');
   ok(!!m && m.focus === 'en-US', 'the chosen row has the focus (' + (m && m.focus) + ')');
+  // a row not chosen lies flat at rest and rises under the pointer, as the family's rows do (223's Menu keys did the same, t_keys221.js);
+  // under Display's Still (this test's setting) it takes its plate and does not move, as every key of Clavis does
+  let rl = await rowLook(p, 'fr');
+  ok(rl.rest.t === 'none' && rl.rest.s === 'none', 'by Day a row not chosen lies flat at rest (' + rl.rest.t + ' | ' + rl.rest.s.slice(0, 30) + ')');
+  ok(rl.hover.t === 'none' && rl.hover.s !== 'none' && rl.hover.bg !== rl.rest.bg, 'under Still it takes its plate under the pointer and does not move (' + rl.hover.t + ')');
+  await p.evaluate(() => LV.set('motion', 'full')); rl = await rowLook(p, 'fr'); await p.evaluate(() => LV.set('motion', 'still'));
+  ok(rl.rest.t === 'none' && rl.hover.t === 'matrix(1, 0, 0, 1, 0, -2)' && rl.hover.s !== 'none', 'with full motion it rises 2 pixels under the pointer, on its plate (' + rl.hover.t + ')');
   await shot(p, 'menu-list-day.png');
   // the keyboard: the arrows move, a letter finds a language, Escape closes the list and not the Menu
   await p.keyboard.press('ArrowDown'); let f = await listOf(p); ok(f && f.focus === 'fr', 'ArrowDown goes on to Français (' + (f && f.focus) + ')');
@@ -122,6 +139,8 @@ const go = u => u + (u.includes('?') ? '&' : '?') + 'nosw';
   const nt = await p.evaluate(() => document.documentElement.getAttribute('data-dress'));
   ok(nt === 'night' && !!m && m.inside && !m.cut && m.on.join() === 'en-US' && m.names.join('|') === NINE, 'by Night the same list, inside the window, English (US) on its seat');
   ok(!!m && !!dayLook && m.bg !== dayLook.bg && m.seat !== dayLook.seat && m.ink !== dayLook.ink, 'by Night the list has its own paper, seat and ink, not the Day ones');
+  await p.evaluate(() => LV.set('motion', 'full')); rl = await rowLook(p, 'fr'); await p.evaluate(() => LV.set('motion', 'still'));
+  ok(rl.rest.t === 'none' && rl.rest.s === 'none' && rl.hover.t === 'matrix(1, 0, 0, 1, 0, -2)' && rl.hover.s !== 'none' && rl.hover.bg !== rl.rest.bg, 'by Night too a row lies flat at rest and rises under the pointer, on its plate (' + rl.hover.t + ')');
   await shot(p, 'menu-list-night.png');
   await p.keyboard.press('Escape'); await p.waitForTimeout(200);
   ok(errs.length === 0, 'no errors on the page' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
