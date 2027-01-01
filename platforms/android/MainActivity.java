@@ -257,8 +257,17 @@ public class MainActivity extends Activity {
         return m == Configuration.UI_MODE_NIGHT_YES;
     }
 
-    private String words(String en, String fr, String ht) {
-        return "fr".equals(browserLang) ? fr : "ht".equals(browserLang) ? ht : en;
+    /* build 224: the browser's own words in the language the page is shown in, in this order; a line a language lacks is said in English */
+    private static final String[] LANGS = { "en", "fr", "ht", "es", "pt", "it", "nl", "de" };
+
+    private String words(String... w) {
+        for (int i = 1; i < LANGS.length && i < w.length; i++) if (LANGS[i].equals(browserLang)) return w[i];
+        return w[0];
+    }
+
+    private static String knownLang(String lang) {
+        for (String l : LANGS) if (l.equals(lang)) return l;
+        return "en";
     }
 
     private Button browserKey(String glyph, String label, int ink, View.OnClickListener l) {
@@ -292,18 +301,18 @@ public class MainActivity extends Activity {
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(dp(4), dp(2), dp(4), dp(2));
         bar.setBackgroundColor(face);
-        bar.addView(browserKey("\u2715", words("Close", "Fermer", "Fèmen"), ink, new View.OnClickListener() {
+        bar.addView(browserKey("\u2715", words("Close", "Fermer", "Fèmen", "Cerrar", "Fechar", "Chiudi", "Sluiten", "Schließen"), ink, new View.OnClickListener() {
             @Override public void onClick(View v) { closeBrowser(); }
         }));
-        browserBack = browserKey("\u2039", words("Back", "Retour", "Retou"), ink, new View.OnClickListener() {
+        browserBack = browserKey("\u2039", words("Back", "Retour", "Retou", "Atrás", "Voltar", "Indietro", "Terug", "Zurück"), ink, new View.OnClickListener() {
             @Override public void onClick(View v) { if (browserWeb != null && browserWeb.canGoBack()) browserWeb.goBack(); }
         });
-        browserFwd = browserKey("\u203A", words("Forward", "Avancer", "Avanse"), ink, new View.OnClickListener() {
+        browserFwd = browserKey("\u203A", words("Forward", "Avancer", "Avanse", "Adelante", "Avançar", "Avanti", "Vooruit", "Vorwärts"), ink, new View.OnClickListener() {
             @Override public void onClick(View v) { if (browserWeb != null && browserWeb.canGoForward()) browserWeb.goForward(); }
         });
         bar.addView(browserBack);
         bar.addView(browserFwd);
-        bar.addView(browserKey("\u21BB", words("Reload", "Actualiser", "Rechaje"), ink, new View.OnClickListener() {
+        bar.addView(browserKey("\u21BB", words("Reload", "Actualiser", "Rechaje", "Volver a cargar", "Recarregar", "Ricarica", "Opnieuw laden", "Neu laden"), ink, new View.OnClickListener() {
             @Override public void onClick(View v) { if (browserWeb != null) browserWeb.reload(); }
         }));
         if (browserPrivate) bar.addView(privateMark(n, ink));
@@ -316,19 +325,20 @@ public class MainActivity extends Activity {
         browserTitle.setGravity(Gravity.CENTER);
         browserTitle.setPadding(dp(6), 0, dp(6), 0);
         bar.addView(browserTitle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        bar.addView(browserKey("\u2934", words("Share", "Partager", "Pataje"), ink, new View.OnClickListener() {
+        bar.addView(browserKey("\u2934", words("Share", "Partager", "Pataje", "Compartir", "Compartilhar", "Condividi", "Delen", "Teilen"), ink, new View.OnClickListener() {
             @Override public void onClick(View v) {
                 if (browserWeb == null || browserWeb.getUrl() == null) return;
                 try {
                     Intent send = new Intent(Intent.ACTION_SEND);
                     send.setType("text/plain");
                     send.putExtra(Intent.EXTRA_TEXT, browserWeb.getUrl());
-                    startActivity(Intent.createChooser(send, words("Share", "Partager", "Pataje")));
+                    startActivity(Intent.createChooser(send, words("Share", "Partager", "Pataje", "Compartir", "Compartilhar", "Condividi", "Delen", "Teilen")));
                 } catch (Exception ignored) {
                 }
             }
         }));
-        bar.addView(browserKey("\u2197", words("Open in your browser", "Ouvrir dans votre navigateur", "Louvri l nan navigatè w"), ink,
+        bar.addView(browserKey("\u2197", words("Open in your browser", "Ouvrir dans votre navigateur", "Louvri l nan navigatè w",
+                "Abrir en tu navegador", "Abrir no seu navegador", "Apri nel tuo browser", "In je browser openen", "In deinem Browser öffnen"), ink,
                 new View.OnClickListener() {
             @Override public void onClick(View v) {
                 if (browserWeb != null && browserWeb.getUrl() != null) openOutside(Uri.parse(browserWeb.getUrl()));
@@ -351,7 +361,12 @@ public class MainActivity extends Activity {
                 browserBox = null;
                 Toast.makeText(this, words("A private view could not be opened; the page opens as usual.",
                         "Une vue privée n’a pas pu s’ouvrir ; la page s’ouvre comme d’habitude.",
-                        "Yon vi prive pa t ka louvri; paj la louvri kòm dabitid."), Toast.LENGTH_LONG).show();
+                        "Yon vi prive pa t ka louvri; paj la louvri kòm dabitid.",
+                        "No se ha podido abrir una vista privada; la página se abre como siempre.",
+                        "Não foi possível abrir uma visualização privada; a página abre como de costume.",
+                        "Non è stato possibile aprire una vista privata; la pagina si apre come al solito.",
+                        "Er kon geen privéweergave worden geopend; de pagina opent zoals gewoonlijk.",
+                        "Eine private Ansicht ließ sich nicht öffnen; die Seite öffnet sich wie gewohnt."), Toast.LENGTH_LONG).show();
                 buildBrowser();
                 return;
             }
@@ -409,9 +424,11 @@ public class MainActivity extends Activity {
        a deep aubergine */
     private View privateMark(boolean n, int ink) {
         TextView t = new TextView(this);
-        t.setText(words("Private", "Privé", "Prive"));
+        t.setText(words("Private", "Privé", "Prive", "Privada", "Privada", "Privata", "Privé", "Privat"));
         t.setContentDescription(words("Private: nothing of this page is kept", "Privé : rien de cette page n’est gardé",
-                "Prive: anyen nan paj sa a pa kenbe"));
+                "Prive: anyen nan paj sa a pa kenbe", "Privada: no se guarda nada de esta página", "Privada: nada desta página é guardado",
+                "Privata: di questa pagina non si conserva nulla", "Privé: van deze pagina wordt niets bewaard",
+                "Privat: Von dieser Seite wird nichts aufbewahrt"));
         t.setTextColor(ink);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
@@ -509,7 +526,7 @@ public class MainActivity extends Activity {
                     else others++;
                 }
                 if (others == 0) return;
-                Intent ch = Intent.createChooser(v, words("Open with", "Ouvrir avec", "Louvri avèk"));
+                Intent ch = Intent.createChooser(v, words("Open with", "Ouvrir avec", "Louvri avèk", "Abrir con", "Abrir com", "Apri con", "Openen met", "Öffnen mit"));
                 if (Build.VERSION.SDK_INT >= 24) ch.putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, mine.toArray(new android.content.ComponentName[0]));
                 startActivity(ch);
                 return;
@@ -555,7 +572,7 @@ public class MainActivity extends Activity {
             if (!isWeb(u)) return false;
             runOnUiThread(new Runnable() {
                 @Override public void run() {
-                    browserLang = "fr".equals(lang) || "ht".equals(lang) ? lang : "en";
+                    browserLang = knownLang(lang);
                     openBrowser(u.toString());
                 }
             });
@@ -574,7 +591,7 @@ public class MainActivity extends Activity {
             if (!isWeb(u) || !profilesOk) return false;
             runOnUiThread(new Runnable() {
                 @Override public void run() {
-                    browserLang = "fr".equals(lang) || "ht".equals(lang) ? lang : "en";
+                    browserLang = knownLang(lang);
                     openBrowser(u.toString(), true);
                 }
             });

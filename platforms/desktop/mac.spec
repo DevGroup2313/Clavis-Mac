@@ -16,6 +16,10 @@ try:
 except Exception:
     _pass = '1'
 
+# build 224: the languages @@NAME@@ speaks. The Mac then says its own parts (the Open and Save windows, what the Edit menu adds) in the
+# first of them among the computer's languages; without this list it takes the app for one that speaks English only
+_langs = ('en', 'fr', 'ht', 'es', 'pt-BR', 'it', 'nl', 'de')
+
 # On GitHub the app is built for Intel and Apple silicon at once (APP_TARGET_ARCH=universal2).
 _target_arch = os.environ.get('APP_TARGET_ARCH') or None
 
@@ -36,7 +40,9 @@ a = Analysis(
     binaries=extra_binaries,
     datas=extra_datas + [('@@FILE@@.html', '.'), ('@@FILE@@.icns', '.'), ('@@FILE@@.png', '.')]
         # build 178: the licence, the terms of use, the privacy notice and the notices of the work of others travel inside the app, as Ingenium's
-        + [(_p, '.') for _p in ('LICENCE.txt', 'TERMS.txt', 'PRIVACY.txt', 'THIRD_PARTY_NOTICES.txt') if __import__('os').path.isfile(__import__('os').path.join(SPECPATH, _p))],
+        + [(_p, '.') for _p in ('LICENCE.txt', 'TERMS.txt', 'PRIVACY.txt', 'THIRD_PARTY_NOTICES.txt') if __import__('os').path.isfile(__import__('os').path.join(SPECPATH, _p))]
+        # build 224: the question before the microphone is used, in each of @@NAME@@'s eight languages
+        + [(os.path.join('lproj', _l + '.lproj', 'InfoPlist.strings'), _l + '.lproj') for _l in _langs],
     # pywebview chooses its backend while running, so nothing imports these by name: named here, or no window
     hiddenimports=['webview.platforms.cocoa', 'objc', 'Foundation', 'AppKit', 'WebKit', 'truststore', 'certifi'] + extra_hidden,
     hookspath=[],
@@ -78,6 +84,8 @@ if sys.platform == 'darwin':
         info_plist={
             'CFBundleName': '@@NAME@@',
             'CFBundleDisplayName': '@@NAME@@',
+            'CFBundleDevelopmentRegion': 'en',
+            'CFBundleLocalizations': list(_langs),
             'CFBundleShortVersionString': _pass,
             'CFBundleVersion': _pass,
             'NSHighResolutionCapable': True,

@@ -35,7 +35,7 @@ const HEAD = 'What are you looking for?', MINE = 'What shall we find today?';
   ok(rows.indexOf('mn-studio') >= 0 && rows.indexOf('mn-studio') === rows.indexOf('mn-about') - 1, 'the Menu holds the Author Studio, just before About (' + rows.slice(-3).join(', ') + ')');
   await p.click('#mn-studio'); await p.waitForSelector('#cv-studio');
   const rail = await p.$$eval('#cv-studio .st-room', l => l.map(e => e.id.slice(5) + (e.getAttribute('aria-selected') === 'true' ? '*' : '')));
-  ok(rail.join(',') === 'trouble*,editor,words,names,menu,look,adds,log', 'its rail, as Ingenium’s: Troubleshoot first and open, the Editor, Words, Names, Menu (its Side bar), Look, Additions, the Change log (' + rail.join(',') + ')');
+  ok(rail.join(',') === 'trouble*,editor,page,words,names,menu,look,adds,log', 'its rail, as Ingenium’s: Troubleshoot first and open, the Editor, The page (build 220), Words, Names, Menu (its Side bar), Look, Additions, the Change log (' + rail.join(',') + ')');
   ok(/New/.test(await p.textContent('#st-r-trouble .st-new')), 'Troubleshoot carries its New, as in Ingenium');
   // Ingenium's measures, read from its page (r236, r353), in Clavis's own keys
   const m = await p.evaluate(() => { const g = s => document.querySelector(s), cs = s => getComputedStyle(g(s)); return {

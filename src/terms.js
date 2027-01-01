@@ -174,8 +174,8 @@ function fill(s){return esc(s).replace(/\{NAME\}/g,function(){return '<b class="
   .replace(/\{AGE\}/g,function(){return blank(T("the age the lawyer sets","l’âge que fixera l’avocat","laj avoka a va fikse a"));});}
 function block(b){return typeof b==="string"?"<p>"+fill(b)+"</p>":"<ul>"+b.ul.map(function(x){return "<li>"+fill(x)+"</li>";}).join("")+"</ul>";}
 function doc(list){return list.map(function(x,i){return '<div class="cvt-sec" data-i="'+i+'"><h3>'+fill(x[0])+'</h3>'+x[1].map(block).join("")+'</div>';}).join("");}
-/* in French and Kreyòl, a line to say which text applies */
-function tr(){return LV.lang()==="en"?"":'<p class="cvt-tr">'+esc(T("","Ce texte est une traduction : là où il diffère de l’anglais, c’est l’anglais qui s’applique.","Tèks sa a se yon tradiksyon: kote li pa menm ak tèks angle a, se tèks angle a ki aplike."))+'</p>';}
+/* in every language but English, a line to say which text applies */
+function tr(){return LV.lang()==="en"?"":'<p class="cvt-tr">'+esc(T("","Ce texte est une traduction : là où il diffère de l’anglais, c’est l’anglais qui s’applique.","Tèks sa a se yon tradiksyon: kote li pa menm ak tèks angle a, se tèks angle a ki aplike.",LV.w("This text is a translation: where it differs from the English, the English applies.")))+'</p>';}
 var RF='<i class="cvt-rf"><u>'+"@RF@"+'</u><span class="cvt-ar" aria-hidden="true">→</span></i>';
 function shorts(X){return '<div class="cvt-shorts">'+X.short.map(function(x,i){return '<button class="cvt-sc" type="button" data-sc="'+i+'"><span class="cvt-em" aria-hidden="true">'+x[0]+'</span><span><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span>'+
   RF.replace("@RF@",esc(T("Read it in full","Lire en entier","Li tout tèks la")))+'</span></button>';}).join("")+'</div>'+
@@ -204,7 +204,7 @@ function licenceHtml(txt){var out=[],para=[],item=null,rule=/^={8,}$/;
   flush();if(inList)out.push("</ul>");return '<div class="cvt-lic">'+out.join("")+'</div>';}
 function licence(into){var X=LV.termsText(),fr=LV.lang()!=="en";
   var top=fr?'<div class="cvt-sec" data-i="0"><h3>'+esc(T("In plain words","En termes simples","An mo senp"))+'</h3><ul>'+X.plain.map(function(s){return "<li>"+fill(s)+"</li>";}).join("")+'</ul>'+
-    '<p class="cvt-tr">'+esc(T("","Ce résumé vous aide à lire la licence. La licence elle-même suit, en anglais, la langue dans laquelle elle s’applique.","Rezime sa a ede ou li lisans lan. Lisans lan li menm vini apre, an angle, lang kote li aplike a."))+'</p></div>':"";
+    '<p class="cvt-tr">'+esc(T("","Ce résumé vous aide à lire la licence. La licence elle-même suit, en anglais, la langue dans laquelle elle s’applique.","Rezime sa a ede ou li lisans lan. Lisans lan li menm vini apre, an angle, lang kote li aplike a.",LV.w("This summary helps you read the licence. The licence itself follows, in English, the language in which it applies.")))+'</p></div>':"";
   into.innerHTML=top+'<div class="cvt-sec cvt-whole" data-i="1"><h3>'+esc(T("The whole notice","La licence en entier","Lisans lan an antye"))+'</h3><p class="cvt-wait">'+esc(T("Opening the licence…","Ouverture de la licence…","N ap louvri lisans lan…"))+'</p></div>';
   var w=into.querySelector(".cvt-whole");
   LV.res("licence.txt").then(function(txt){if(!w.isConnected)return;var p=w.querySelector(".cvt-wait");if(p)p.remove();w.insertAdjacentHTML("beforeend",licenceHtml(txt));},

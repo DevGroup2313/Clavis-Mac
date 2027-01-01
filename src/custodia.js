@@ -34,7 +34,7 @@ function save(c){try{localStorage.setItem(CK,JSON.stringify(c));}catch(e){}}
 function still(){try{return !!(LV.still&&LV.still());}catch(e){return false;}}
 function day(t){try{return t?new Date(t).toLocaleDateString(LV.loc(),{day:"numeric",month:"long",year:"numeric"}):"";}catch(e){return "";}}
 function when(t){try{return t?new Date(t).toLocaleString(LV.loc(),{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}):"";}catch(e){return "";}}
-function P(n,en1,enN,fr1,frN,ht){var l=LV.lang();return LV.num(n)+" "+(l==="fr"?(n<2?fr1:frN):l==="ht"?ht:(n===1?en1:enN));}
+function P(n,en1,enN,fr1,frN,ht){var l=LV.lang(),f=LV.w1(n,en1,enN);if(f!=null)return f;return LV.num(n)+" "+(l==="fr"?(n<2?fr1:frN):l==="ht"?ht:(n===1?en1:enN));}
 function PWT(){return T("Your sign-in’s password first: what Custodia keeps is shown to no one without it.","D’abord le mot de passe de votre connexion : ce que garde Custodia n’est montré à personne sans lui.","Anvan, modpas koneksyon ou: yo pa montre pèsonn sa Custodia kenbe san li.");}
 function protect(){if(LV.status)LV.status.open("protect");}
 
@@ -189,7 +189,7 @@ function waysOwn(ul){var s=st(),list=h("ul.cu-own",{id:"cu-own"});
   ul.appendChild(way("refresh",T("A new one from its maker","Une nouvelle chez son fabricant","Yon nouvo kote moun ki fè l"),
     T("A key forgotten or lost is never a door shut: Brave gives a new Search key from your account with them, OpenAlex gives its key again at openalex.org and Marginalia by e-mail, and your SearXNG is wherever you set it up.","Une clé oubliée ou perdue n’est jamais une porte fermée : Brave donne une nouvelle clé Search depuis votre compte chez eux, OpenAlex redonne la sienne sur openalex.org et Marginalia par e-mail, et votre SearXNG est là où vous l’avez installé.","Yon kle ou bliye oswa pèdi pa janm yon pòt fèmen: Brave bay yon nouvo kle Search nan kont ou genyen kote yo, OpenAlex bay pa l ankò sou openalex.org ak Marginalia pa imèl, epi SearXNG ou a la kote ou te enstale l la."),
     true,[UI.link(T("Brave Search keys","Clés Brave Search","Kle Brave Search"),"https://brave.com/search/api/","small ghost")],"cu-w-again"));
-  ul.appendChild(way("lock",T("Sealed with your settings","Scellées avec vos réglages","Sele ak reglaj ou yo"),
+  ul.appendChild(way("lock",T("Sealed with your settings","Scellées avec vos réglages","Sele ak reglaj ou yo",LV.w("Sealed with your settings, all of them")),
     s.guest?T("As a guest, Clavis keeps them in plain on this device. Protect Clavis and they are sealed with everything else.","En invité, Clavis les garde en clair sur cet appareil. Protégez Clavis et elles sont scellées avec tout le reste.","Kòm envite, Clavis kenbe yo san sele sou aparèy sa a. Pwoteje Clavis epi yo sele ak tout lòt bagay."):
       T("Your sign-in seals them with the rest of Clavis’s settings (AES-256-GCM).","Votre connexion les scelle avec le reste des réglages de Clavis (AES-256-GCM).","Koneksyon ou sele yo ak rès reglaj Clavis yo (AES-256-GCM)."),
     !s.guest,s.guest?[key(T("Protect Clavis","Protéger Clavis","Pwoteje Clavis"),protect,"","cu-protect3","signin")]:null,"cu-w-sealed"));}

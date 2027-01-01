@@ -355,8 +355,8 @@ async function step(name, fn) { console.log('• ' + name); try { await fn(); } 
     await p.click('#fab-notes'); await p.waitForSelector('.sn-row'); ok(await p.$eval('.sn-row', e => /Schultz/.test(e.textContent)), 'the notes list still holds it'); await p.keyboard.press('Escape');
     /* Clavis's own lists */
     await p.click('#bar-lang-dd'); await p.waitForSelector('.dd-menu'); await shot('18-list');
-    ok(await p.$$eval('.dd-menu .dd-opt', os => os.map(o => o.textContent.replace('✓', '').trim()).join('|') === 'English|Français|Kreyòl'), 'the language list opens as Clavis’s own menu');
-    await p.click('.dd-menu .dd-opt >> nth=1'); await p.waitForTimeout(400);
+    ok(await p.$$eval('.dd-menu .dd-opt', os => os.map(o => o.textContent.replace('✓', '').trim()).join('|') === 'English (UK)|English (US)|Français|Kreyòl|Español|Português|Italiano|Nederlands|Deutsch'), 'the language list opens as Clavis’s own menu, with its nine choices (build 216: English (UK) and (US); build 224: the five)');
+    await p.click('.dd-menu .dd-opt >> nth=2'); await p.waitForTimeout(400);
     ok(await p.evaluate(() => LV.lang() === 'fr' && document.querySelector('#bar-lang').value === 'fr'), 'choosing in it sets the list and the language');
     await setLangList('en'); await p.waitForTimeout(400);
     ok(await p.$eval('#bar-lang-dd', e => /English/.test(e.textContent)), 'and the key follows the list when it is set from elsewhere');

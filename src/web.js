@@ -129,7 +129,7 @@ def("brave",{name:"Brave Search",about:["An independent index of the whole web, 
 def("searxng",{name:"SearXNG",about:["Your own SearXNG (Display, Search): it asks Google, Bing, DuckDuckGo and others for you and joins their answers. Ten or so at a time.","Votre propre SearXNG (Affichage, Recherche) : il interroge Google, Bing, DuckDuckGo et d’autres pour vous et réunit leurs réponses. Environ dix à la fois."],
   tabs:["all","web"],ready:function(){return !!W.searxBase();},
   run:function(q,o){var page=o.page||1;
-    return W.webGet(W.searxBase()+"/search?q="+encodeURIComponent(q)+"&format=json&pageno="+page+"&language="+(LV.lang()==="en"?"en":"fr")+"&safesearch="+(LV.S.safe?1:0),{"Accept":"application/json"},"SearXNG")
+    return W.webGet(W.searxBase()+"/search?q="+encodeURIComponent(q)+"&format=json&pageno="+page+"&language="+(LV.five()?LV.tag():LV.lang()==="en"?"en":"fr")+"&safesearch="+(LV.S.safe?1:0),{"Accept":"application/json"},"SearXNG")
       .then(function(d){var rs=((d&&d.results)||[]).filter(function(r){return r&&r.url&&/^https?:/i.test(r.url);});
         return {items:rs.map(function(r){return res({src:"searxng",title:r.title,url:r.url,snippet:r.content,date:r.publishedDate||"",thumb:r.thumbnail||r.img_src||"",via:(r.engines||[]).join(", ")});}),
           total:rs.length?undefined:(page-1)*10,suggestion:((d&&d.suggestions)||[])[0]||"",gap:false};});}});
@@ -148,7 +148,7 @@ def("osm",{name:"OpenStreetMap",about:["The free map of the world, drawn by the 
 W.where=function(a,full){a=a||{};var town=a.city||a.town||a.village||a.hamlet||a.municipality||a.suburb||a.county||"",parts=[a.road&&a.house_number?a.house_number+" "+a.road:a.road,town,a.state||a.region||a.province,a.country].filter(Boolean);
   var seen={},out=[];parts.forEach(function(x){var k=LV.fold(x);if(!seen[k]){seen[k]=1;out.push(x);}});return out.length?out.join(", "):String(full||"");};
 def("photon",{name:"Photon",about:["OpenStreetMap searched by Photon (Komoot): it forgives a misspelt name and ranks places by how known they are; it stands beside Nominatim on Places.","OpenStreetMap cherché par Photon (Komoot) : il pardonne un nom mal écrit et classe les lieux selon leur notoriété ; il se tient près de Nominatim dans Lieux."],
-  tabs:["places"],run:function(q,o){var lg=LV.lang()==="en"?"en":"fr";
+  tabs:["places"],run:function(q,o){var l=LV.lang(),lg=l==="fr"||l==="ht"?"fr":l==="de"?"de":"en";  /* Photon keeps names in English, German and French */
     return LV.fetch("https://photon.komoot.io/api/?q="+encodeURIComponent(q)+"&limit=8&lang="+lg,{name:"Photon"}).then(function(d){var T_={N:"node",W:"way",R:"relation"};
       return {items:((d&&d.features)||[]).filter(function(f){return f&&f.properties&&f.geometry&&T_[f.properties.osm_type];}).map(function(f){var p=f.properties,c=f.geometry.coordinates,e=p.extent;
         return res({src:"photon",kind:"place",title:p.name||p.street||p.city||"",url:"https://www.openstreetmap.org/"+T_[p.osm_type]+"/"+p.osm_id,
@@ -189,7 +189,7 @@ def("wiktionary",{name:"Wiktionary",about:["The free dictionary, with every sens
   tabs:["dictionary"],run:function(q){var w=String(q).trim().replace(/^(define|definition of|définir|définition de)\s+/i,"").trim();
     return LV.fetch("https://en.wiktionary.org/api/rest_v1/page/definition/"+encodeURIComponent(w.replace(/ /g,"_")),{name:"Wiktionary",headers:UA}).then(function(d){
       var out=[];Object.keys(d||{}).forEach(function(lang){(d[lang]||[]).forEach(function(e){out.push({lang:e.language,pos:e.partOfSpeech,defs:(e.definitions||[]).map(function(x){return LV.text(x.definition);}).filter(Boolean).slice(0,6)});});});
-      var mine=LV.lang()==="en"?"English":"French";out.sort(function(a,b){return (b.lang===mine)-(a.lang===mine)||(b.lang==="English")-(a.lang==="English");});
+      var mine={fr:"French",ht:"French",es:"Spanish",pt:"Portuguese",it:"Italian",nl:"Dutch",de:"German"}[LV.lang()]||"English";out.sort(function(a,b){return (b.lang===mine)-(a.lang===mine)||(b.lang==="English")-(a.lang==="English");});
       return {dict:{word:w,url:"https://en.wiktionary.org/wiki/"+encodeURIComponent(w.replace(/ /g,"_")),entries:out.slice(0,8)},items:[]};});}});
 
 /* ---------- the panel at the side: Wikipedia's summary, with a few facts from Wikidata ---------- */

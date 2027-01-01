@@ -63,7 +63,8 @@ def fonts_css():
 
 
 def words_json():
-    """Every sentence Clavis says (tools/i18n.py's harvest of src), as [English, French, Kreyòl, where], for the Author Studio."""
+    """Every sentence Clavis says (tools/i18n.py's harvest of src), as [English, French, Kreyòl, where], for the Author Studio,
+    which says where in the language in use (src/studio.js's PLACES; a bar stands between two)."""
     import importlib.util
     spec = importlib.util.spec_from_file_location("clavis_i18n", os.path.join(HERE, "tools", "i18n.py"))
     mod = importlib.util.module_from_spec(spec)
@@ -73,7 +74,7 @@ def words_json():
     for e in sorted(lines.values(), key=lambda e: e["en"].lower()):
         if e["kind"] not in ("line", "table"):
             continue
-        out.append([e["en"], e.get("fr") or "", e.get("ht") or ht.get(e["en"], ""), ", ".join(mod.PLACE.get(w, w) for w in e["where"])])
+        out.append([e["en"], e.get("fr") or "", e.get("ht") or ht.get(e["en"], ""), "|".join(dict.fromkeys(mod.PLACE.get(w, w) for w in e["where"]))])
     return json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
 

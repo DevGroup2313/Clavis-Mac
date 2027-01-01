@@ -32,7 +32,7 @@ function st(){var l=L();return l?l.state():{guest:true,on:false,user:"",idle:0,i
 var IDLES=[[5,T("5 minutes","5 minutes","5 minit")],[15,T("15 minutes","15 minutes","15 minit")],[60,T("an hour","une heure","inèdtan")],[0,T("never","jamais","janm")]];  /* Ingenium's four */
 function clock(ms){if(!ms)return "";try{return new Date(ms).toLocaleTimeString(LV.loc(),{hour:"2-digit",minute:"2-digit"});}catch(e){return "";}}
 /* a count with its word, in the three languages (Kreyòl does not change the word for more than one) */
-function P(n,en1,enN,fr1,frN,ht){var l=LV.lang();return LV.num(n)+" "+(l==="fr"?(n<2?fr1:frN):l==="ht"?ht:(n===1?en1:enN));}
+function P(n,en1,enN,fr1,frN,ht){var l=LV.lang(),f=LV.w1(n,en1,enN);if(f!=null)return f;return LV.num(n)+" "+(l==="fr"?(n<2?fr1:frN):l==="ht"?ht:(n===1?en1:enN));}
 function size(b){if(!(b>=0))return "";var u=[T("bytes","octets","okte"),"KB","MB","GB"],i=0;while(b>=1024&&i<3){b/=1024;i++;}return (i?b.toFixed(b<10?1:0):String(Math.round(b)))+" "+u[i];}
 var BOOT=Date.now();
 
@@ -243,7 +243,7 @@ function panePrivacy(){var g=ledger(),out=head(T("What leaves this device","Ce q
   if(g.asks.length||g.pics.length){var NA=LEDALL?g.asks.length:10,NP=LEDALL?g.pics.length:6,rows=g.asks.slice(0,NA).map(function(a){return h("li.cs-led",{"data-host":a.host},[h("b",{text:a.name}),h("span.cs-lh",{text:a.name!==a.host?a.host:""}),h("span.cs-ln",{text:P(a.n,"question","questions","question","questions","kesyon")+(a.fail?" · "+P(a.fail,"unanswered","unanswered","sans réponse","sans réponse","san repons"):"")}),h("span.cs-lt",{text:UI.ago(a.last)})]);});
     g.pics.slice(0,NP).forEach(function(a){rows.push(h("li.cs-led.cs-pic",{"data-host":a.host},[h("b",{text:a.host}),h("span.cs-lh",{text:""}),h("span.cs-ln",{text:P(a.n,"picture or map","pictures or maps","image ou carte","images ou cartes","foto oswa kat")}),h("span.cs-lt",{text:UI.ago(a.last)})]));});
     var more=Math.max(0,g.asks.length-NA)+Math.max(0,g.pics.length-NP);out.push(h("ul.cs-ledger",{id:"cs-ledger","aria-label":T("What has left this device","Ce qui a quitté cet appareil","Sa ki kite aparèy sa a")},rows));
-    if(more)out.push(keys([h("span.cs-sum",{text:T("And ","Et ","Ak ")+P(more,"other","others","autre","autres","lòt")+"."}),UI.key(T("Show every one","Les montrer toutes","Montre yo tout"),function(){LEDALL=true;paint();},"small ghost",{id:"cs-led-all"})]));}
+    if(more)out.push(keys([h("span.cs-sum",{text:LV.w("And {0} others.",LV.num(more))||T("And ","Et ","Ak ")+P(more,"other","others","autre","autres","lòt")+"."}),UI.key(T("Show every one","Les montrer toutes","Montre yo tout"),function(){LEDALL=true;paint();},"small ghost",{id:"cs-led-all"})]));}
   out.push(h("ul.cs-promise",null,[
     h("li",{text:T("No account, no advertising, no tracking: Clavis has no server of its own and keeps nothing of yours anywhere but here.","Aucun compte, aucune publicité, aucun pistage : Clavis n’a pas de serveur à lui et ne garde rien de vous ailleurs qu’ici.","Pa gen kont, pa gen piblisite, pa gen swivi: Clavis pa gen sèvè pa l e li pa kenbe anyen pou ou okenn lòt kote ke isit la.")}),
     h("li",{text:T("No cookies go out with its questions, and the address of this page is cut to its origin before a source sees it.","Aucun cookie ne part avec ses questions, et l’adresse de cette page est réduite à son origine avant qu’une source la voie.","Pa gen kouki ki soti ak kesyon li yo, e yo koupe adrès paj sa a jis orijin li anvan yon sous wè l.")}),

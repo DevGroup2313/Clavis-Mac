@@ -152,13 +152,13 @@ function setWord(r,old){var before=null,rec;
   if(!old)for(var i=0;i<S.words.length;i++){var w=S.words[i];if(w.lang===r.lang&&w.from===r.from&&w.scope===r.scope&&(w.key||"")===(r.key||"")){old=w;break;}}
   if(old){before=clone(old);unapply(old.id);old.to=r.to;old.scope=r.scope;old.place=r.place||old.place||"";old.at=Date.now();rec=old;}
   else{rec={id:LV.uid("w"),kind:r.kind||"words",key:r.key||"",lang:r.lang,from:r.from,to:r.to,scope:r.scope,place:r.place||"",at:Date.now()};S.words.push(rec);}
-  log({k:"word",id:rec.id,what:(rec.kind==="name"?T("Named: ","Nommé : ","Non: "):T("Rewritten: ","Réécrit : ","Reekri: "))+"“"+short(rec.from,40)+"” → “"+short(rec.to,40)+"” ("+placeLabel(rec.scope)+")",before:before,after:clone(rec)});
+  log({k:"word",id:rec.id,what:(rec.kind==="name"?T("Named: ","Nommé : ","Non: "):T("Rewritten: ","Réécrit : ","Reekri: "))+LV.q(short(rec.from,40))+" → "+LV.q(short(rec.to,40))+" ("+placeLabel(rec.scope)+")",before:before,after:clone(rec)});
   save();applyAll();return rec;}
 function removeWord(id,quiet){var w=findWord(id);if(!w)return;var before=clone(w);unapply(id);S.words.splice(S.words.indexOf(w),1);
-  if(!quiet)log({k:"word",id:id,what:T("Restored: ","Rétabli : ","Retabli: ")+"“"+short(before.from,50)+"” ("+placeLabel(before.scope)+")",before:before,after:null});save();applyAll();}
+  if(!quiet)log({k:"word",id:id,what:T("Restored: ","Rétabli : ","Retabli: ")+LV.q(short(before.from,50))+" ("+placeLabel(before.scope)+")",before:before,after:null});save();applyAll();}
 function setLook(key,val){var before=S.look[key]==null?null:S.look[key];if(val==null||val===""){delete S.look[key];}else S.look[key]=val;
   var after=S.look[key]==null?null:S.look[key];if(before===after)return;
-  log({k:"look",key:key,what:(after==null?T("Gave back ","Rendu ","Remete "):T("Set ","Choisi ","Chwazi "))+lookName(key).toLowerCase()+(after==null?"":": "+lookVal(key,after)),before:before,after:after});save();applyLook();}
+  log({k:"look",key:key,what:(after==null?T("Gave back ","Rendu ","Remete "):T("Set ","Choisi ","Chwazi "))+(LV.lang()==="de"?lookName(key):lookName(key).toLowerCase())+(after==null?"":": "+lookVal(key,after)),before:before,after:after});save();applyLook();}
 function lookAll(next,label){var before=clone(S.look);S.look=okLook(next);if(JSON.stringify(before)===JSON.stringify(S.look))return;
   log({k:"lookall",what:label,before:before,after:clone(S.look)});save();applyLook();}
 function sideSet(next,label){var before=clone(S.side);S.side=okSide(next);if(JSON.stringify(before)===JSON.stringify(S.side))return;
@@ -208,9 +208,9 @@ function goldVars(hex,night){var c=rgb(hex);if(!c)return "";var s=c.join(","),a=
     ";--act-a:"+a(night?.14:.15)+";--act-b:"+a(.05)+";--act-press:"+a(night?.2:.22)+";--sep:"+a(night?.36:.4);
   if(night)v+=";--n-rim:"+a(.16)+";--n-rim2:"+a(.15)+";--n-rim3:"+a(.12);return v;}
 /* the ready looks: each made of Clavis's own shades (its papers' names), never red, peach, green or tan; Clavis's own is the look as built */
-function PRESETS(){return [[T("Clavis’s own","Celui de Clavis","Pa Clavis la"),{}],["Bluebell",{accent:"#3b5278"}],["Amethyst",{accent:"#5b2a6e",head:"cinzel"}],
-  ["Pewter",{accent:"#4f4b5a",goldDay:"#9a96a6",goldNight:"#c9c5d4"}],[T("Ink","Encre","Lank"),{accent:"#26262e",head:"baskerville",depth:"soft"}],
-  ["Wisteria",{accent:"#61386a",head:"garamond",depth:"deep"}]];}
+function PRESETS(){return [[T("Clavis’s own","Celui de Clavis","Pa Clavis la"),{}],[T("Bluebell","Jacinthe","Jasent"),{accent:"#3b5278"}],[T("Amethyst","Améthyste","Ametis"),{accent:"#5b2a6e",head:"cinzel"}],
+  [T("Pewter","Étain","Plon"),{accent:"#4f4b5a",goldDay:"#9a96a6",goldNight:"#c9c5d4"}],[T("Ink","Encre","Lank"),{accent:"#26262e",head:"baskerville",depth:"soft"}],
+  [T("Wisteria","Glycine","Glisin"),{accent:"#61386a",head:"garamond",depth:"deep"}]];}
 function lookCss(){var L=S.look,css="";
   if(L.accent){var c=rgb(L.accent),deep=hexOf(c.map(function(x){return x+(255-x)*.14;})),nA=lighten(L.accent,.7),nG=lighten(L.accent,.76);
     css+='html:root[data-dress][data-dress]{--t-ink:'+L.accent+';--gold-ink:'+deep+';--st-acc:'+L.accent+'}\n'+
@@ -493,7 +493,7 @@ function paneEditor(b){var g=h("div.st-tiles",{id:"st-tiles"});
 
 /* ---------- Words ---------- */
 var FINDQ="",WORDS=null;
-function langName(l){return {en:"English",fr:"Français",ht:"Kreyòl"}[l]||l;}
+function langName(l){return {en:"English",fr:"Français",ht:"Kreyòl"}[l]||(window.LV_FIVE&&window.LV_FIVE.name(l))||l;}
 function fold(s){return LV.fold?LV.fold(String(s)):String(s).toLowerCase();}
 function paneWords(b){
   var steps=h("ol.st-steps",null,[[T("Press Pick words","Appuyez sur Choisir des mots","Peze Chwazi mo")],[T("Press any words in Clavis","Appuyez sur des mots de Clavis","Peze nenpòt mo nan Clavis")],[T("Write yours, and keep them","Écrivez les vôtres, et gardez-les","Ekri pa w, epi kenbe yo")]].map(function(s,i){return h("li",null,[h("span.st-stepn",{"aria-hidden":"true",text:String(i+1)}),s[0]]);}));
@@ -513,13 +513,32 @@ function paneWords(b){
     ibtn("pen",T("Rewrite","Réécrire","Reekri"),function(){popFor(w.from,w.scope,null,w);},{"data-act":"rewrite"}),
     ibtn("undo",T("Restore","Rétablir","Retabli"),function(){removeWord(w.id);toast(T("Restored as built.","Rétabli d’origine.","Retabli jan li te fèt la."));paintRoom();},{"data-act":"restore"})]));});
   b.appendChild(cols([find],[y]));}
+/* where a sentence is said, in the language in use: the names tools/i18n.py gives the source files (its PLACE), which the page's list of
+   sentences carries in English, a bar between two */
+function SAIDIN(){return {"Everywhere":T("Everywhere","Partout","Toupatou"),"Answers worked out on the device":T("Answers worked out on the device","Réponses calculées sur l’appareil","Repons aparèy la jwenn li menm"),
+  "Sources, labels and facts":T("Sources, labels and facts","Sources, étiquettes et faits","Sous, etikèt ak enfòmasyon"),"Scholarly":T("Scholarly","Savant"),"Offline":T("Offline","Hors ligne","San entènèt"),"Tabs":T("Tabs","Onglets","Onglè"),
+  "Welcome card, search and results":T("Welcome card, search and results","Carte de bienvenue, recherche et résultats","Kat byenveni, rechèch ak rezilta"),
+  "Library, history, Display and About":T("Library, history, Display and About","Bibliothèque, historique, Affichage et À propos","Bibliyotèk, istwa, Afichaj ak Apropo"),
+  "Tour, Clepsydra and side buttons":T("Tour, Clepsydra and side buttons","Visite guidée, Clepsydre et touches du côté","Vizit gide, Klepsid ak bouton sou kote yo"),
+  "Reminders and the Clepsydra":T("Reminders and the Clepsydra","Rappels et Clepsydre","Rapèl ak Klepsid"),"Schedae (sticky notes)":T("Schedae (sticky notes)","Schedae (notes autocollantes)","Schedae (ti nòt)"),
+  "The right-press menu":T("The right-press menu","Le menu du clic droit","Meni klike adwat la"),"Lists":T("Lists","Listes","Lis"),
+  "Thoughts panel and quiet screen":T("Thoughts panel and quiet screen","Panneau des pensées et écran calme","Panno panse yo ak ekran trankil"),
+  "The Desk":T("The Desk","Le Bureau","Biwo a"),"The Author Studio":T("The Author Studio","L’Atelier de l’auteur","Atelye otè a"),"Travel":T("Travel","Voyages","Vwayaj"),
+  "Online and the sign-in":T("Online and the sign-in","En ligne et la connexion","Sou entènèt ak koneksyon an"),"Tabs and windows":T("Tabs and windows","Onglets et fenêtres","Onglè ak fenèt"),
+  "The browser's Home and its pages":T("The browser's Home and its pages","L’Accueil du navigateur et ses pages","Akèy navigatè a ak paj li yo"),"Home's bookcase":T("Home's bookcase","Les rayonnages de l’Accueil","Etajè liv Akèy la"),
+  "Home, the search page":T("Home, the search page","L’Accueil, la page de recherche","Akèy, paj rechèch la"),"The sky and the day":T("The sky and the day","Le ciel et la journée","Syèl la ak jounen an"),
+  "At the desk (the Status panel)":T("At the desk (the Status panel)","À mon bureau (le panneau Statut)","Sou biwo a (panno Estati a)"),"The door and the sign-in":T("The door and the sign-in","La porte et la connexion","Pòt la ak koneksyon an"),
+  "Bring in":T("Bring in","Importer","Pote antre"),"Settings":T("Settings","Réglages","Reglaj"),"The weather":T("The weather","La météo","Meteyo a"),"Autocorrect":T("Autocorrect","Correction automatique","Koreksyon otomatik"),
+  "The keys' tips":T("The keys' tips","Les bulles des touches","Ti mo bouton yo"),"The seal":T("The seal","Le sceau","Sele a"),"Links":T("Links","Liens","Lyen"),"Editions":T("Editions","Éditions","Edisyon"),
+  "The astrolabe":T("The astrolabe","L’astrolabe","Astwolab la"),"The terms and the licence":T("The terms and the licence","Les conditions et la licence","Kondisyon yo ak lisans lan")};}
+function placesOf(s){var N=SAIDIN();return String(s).split("|").map(function(x){return N[x]||x;}).join(", ");}
 function found(out){LV.clear(out);var q=fold(FINDQ.trim());if(q.length<2){out.appendChild(h("p.st-note",{text:T("Type a few words, and every place Clavis says them appears here.","Tapez quelques mots, et chaque endroit où Clavis les dit apparaît ici.","Tape kèk mo, e chak kote Clavis di yo ap parèt isit la.")}));return;}
   out.appendChild(h("p.st-note",{text:T("Looking…","Recherche…","Ap chèche…")}));
   sentences().then(function(all){LV.clear(out);var L=LV.lang(),hits=[];
-    for(var i=0;i<all.length&&hits.length<80;i++){var s=all[i][L==="fr"?1:L==="ht"?2:0]||"";if(!s||s.length<2||s!==s.trim()||/[:(]$/.test(s))continue;if(fold(s).indexOf(q)>=0)hits.push([s,all[i][3]]);}
+    for(var i=0;i<all.length&&hits.length<80;i++){var s=(LV.five()?window.LV_FIVE.word(L,all[i][0])||all[i][0]:all[i][L==="fr"?1:L==="ht"?2:0])||"";if(!s||s.length<2||s!==s.trim()||/[:(]$/.test(s))continue;if(fold(s).indexOf(q)>=0)hits.push([s,all[i][3]]);}
     if(!hits.length){out.appendChild(empty("search",T("Nothing Clavis says has those words.","Rien de ce que dit Clavis n’a ces mots.","Anyen Clavis di pa gen mo sa yo.")));return;}
     hits.forEach(function(x){var s=x[0],w=null;for(var j=0;j<S.words.length;j++){var r=S.words[j];if(r.lang===L&&r.from===s&&r.scope==="*"){w=r;break;}}
-      out.appendChild(h("div.st-row.st-hit",null,[h("div.w",null,[x[1]?h("span.where",{text:x[1]}):null,h("span.st-said",{text:w?w.to:s}),w?h("span.st-asbuilt",{text:" · "+T("as built: ","d’origine : ","jan li te fèt la: ")+s}):null]),
+      out.appendChild(h("div.st-row.st-hit",null,[h("div.w",null,[x[1]?h("span.where",{text:placesOf(x[1])}):null,h("span.st-said",{text:w?w.to:s}),w?h("span.st-asbuilt",{text:" · "+T("as built: ","d’origine : ","jan li te fèt la: ")+s}):null]),
         ibtn("pen",T("Rewrite everywhere","Réécrire partout","Reekri toupatou"),function(){popFor(s,"*",null,w);},{"data-act":"rewrite"})]));});},
     function(){LV.clear(out);out.appendChild(h("p.st-note",{text:T("The list of Clavis’s sentences could not be opened here.","La liste des phrases de Clavis n’a pas pu s’ouvrir ici.","Lis fraz Clavis yo pa t ka louvri isit la.")}));});}
 function sentences(){if(WORDS)return Promise.resolve(WORDS);
@@ -640,9 +659,9 @@ function dragEnd(){if(!DRAG)return;var d=DRAG;DRAG=null;["pointermove","pointeru
   sideSet(next,T("Moved ","Déplacé ","Deplase ")+sideName(d.row.getAttribute("data-room"))+T(" in the Menu"," dans le Menu"," nan Meni an"));paintRoom();}
 
 /* ---------- Look: ready looks, swatches, letters shown in themselves, real keys, and Clavis in miniature ---------- */
-function ACCENTS(){return [["#61386a","Wisteria"],["#3b5278","Bluebell"],["#5b2a6e","Amethyst"],["#4f4b5a","Pewter"],["#26262e",T("Ink","Encre","Lank")],["#7a416f",T("Heather","Bruyère","Bri")]];}
-function GOLDS(night){return night?[["#e2cda0","Champagne"],["#c8a45e",T("Old gold","Vieil or","Vye lò")],["#c9c5d4",T("Silver","Argent","Ajan")]]
-  :[["#be9c5c","Champagne"],["#a07a3c",T("Old gold","Vieil or","Vye lò")],["#9a96a6",T("Silver","Argent","Ajan")]];}
+function ACCENTS(){return [["#61386a",T("Wisteria","Glycine","Glisin")],["#3b5278",T("Bluebell","Jacinthe","Jasent")],["#5b2a6e",T("Amethyst","Améthyste","Ametis")],["#4f4b5a",T("Pewter","Étain","Plon")],["#26262e",T("Ink","Encre","Lank")],["#7a416f",T("Heather","Bruyère","Bri")]];}
+function GOLDS(night){return night?[["#e2cda0",T("Champagne","Champagne","Chanpay")],["#c8a45e",T("Old gold","Vieil or","Vye lò")],["#c9c5d4",T("Silver","Argent","Ajan")]]
+  :[["#be9c5c",T("Champagne","Champagne","Chanpay")],["#a07a3c",T("Old gold","Vieil or","Vye lò")],["#9a96a6",T("Silver","Argent","Ajan")]];}
 var FACE={head:{cormorant:"'Clavis Cormorant','Cormorant Garamond',Cormorant,Garamond,Georgia,serif"},text:{inter:"'Clavis Inter',Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"}};
 function faceOf(k,o){var m=k==="head"?HEAD:TEXT;return m[o]||FACE[k][o]||"inherit";}
 function swatches(k,list,built){var cur=(S.look[k]||built).toLowerCase(),row=h("div.st-swatches",{role:"radiogroup","aria-label":lookName(k)});
@@ -750,7 +769,7 @@ function paintLayer(pn){var F=LF&&LF.k===LT?LF:null,fresh=function(p){return p+D
        ibtn("pen",T("Edit","Modifier","Modifye"),function(){LF={k:"scripts",id:s.id};paintRoom();},{"data-act":"edit"}),ibtn("bin",T("Remove","Retirer","Retire"),function(){layerSet("scripts",s,T("Removed the script “","Retiré le script « ","Retire script “")+s.name+T("”"," »","”"),true);paintRoom();},{"data-act":"remove"},"st-danger")],
       function(v){var x=clone(s);x.on=v;layerSet("scripts",x,(v?T("Turned on the script “","Activé le script « ","Limen script “"):T("Turned off the script “","Désactivé le script « ","Etenn script “"))+s.name+T("”"," »","”"));paintRoom();}));});
     if(F){var c0=F.id?Y.scripts.filter(function(x){return x.id===F.id;})[0]||{}:{};pn.appendChild(form(c0.id?T("The script “","Le script « ","Script “")+c0.name+T("”"," »","”"):T("A new script","Un nouveau script","Yon nouvo script"),[{k:"name",label:T("Its name","Son nom","Non li"),value:c0.name||"",ph:T("A quieter Home","Un Accueil plus calme","Yon Akèy pi kalm")},
-        {k:"code",label:T("Its code (JavaScript, run in Clavis as it starts, once every room is drawn)","Son code (JavaScript, lancé dans Clavis au démarrage, une fois chaque salle dessinée)","Kòd li (JavaScript, ki mache nan Clavis lè l demare, yon fwa chak sal fin parèt)"),type:"area",value:c0.code||"",ph:"// for example\ndocument.title = 'Clavis · my studio';"}],function(v){
+        {k:"code",label:T("Its code (JavaScript, run in Clavis as it starts, once every room is drawn)","Son code (JavaScript, lancé dans Clavis au démarrage, une fois chaque salle dessinée)","Kòd li (JavaScript, ki mache nan Clavis lè l demare, yon fwa chak sal fin parèt)"),type:"area",value:c0.code||"",ph:"// "+T("for example","par exemple","pa egzanp")+"\ndocument.title = 'Clavis · "+T("my studio","mon atelier","atelye mwen")+"';"}],function(v){
         if(!String(v.code||"").trim()){toast(T("Write the script.","Écrivez le script.","Ekri script la."));return false;}
         try{new Function(String(v.code));}catch(e){toast(T("It cannot run as written: ","Il ne peut pas tourner tel qu’il est écrit : ","Li pa ka mache jan l ekri a: ")+(e&&e.message||e),5200);return false;}
         var rec={id:c0.id||fresh("c"),name:(v.name.replace(/\s+/g," ").trim()||T("A script","Un script","Yon script")).slice(0,60),code:String(v.code),on:c0.on!==false,err:"",ranAt:0};
@@ -1124,7 +1143,7 @@ function pgKind(el){if(!el)return T("part","partie","pati");var t=el.tagName.toL
   if(/^h[1-6]$/.test(t))return T("heading","titre","tit");if(t==="p")return T("paragraph","paragraphe","paragraf");if(t==="li")return T("line","ligne","liy");
   if(t==="button")return T("key","touche","bouton");if(/card/.test(c))return T("card","carte","kat");if(/tile/.test(c))return T("tile","tuile","mozayik");
   if(/cv-pg-add/.test(c))return T("addition","ajout","ajou");if(t==="figure")return T("picture","image","imaj");return T("section","section","seksyon");}
-function pgName(el){var s=String(el&&(el.innerText||el.textContent)||"").replace(/\s+/g," ").trim();return cap(pgKind(el))+(s?": “"+short(s,44)+"”":"");}
+function pgName(el){var s=String(el&&(el.innerText||el.textContent)||"").replace(/\s+/g," ").trim();return cap(pgKind(el))+(s?": "+LV.q(short(s,44)):"");}
 function pgClean(html){var tp=document.createElement("template");tp.innerHTML=String(html||"");
   LV.qsa("script,iframe,object,embed,link,meta,style,base,form",tp.content).forEach(function(x){x.remove();});
   LV.qsa("*",tp.content).forEach(function(x){[].slice.call(x.attributes).forEach(function(a){var n=a.name.toLowerCase();
@@ -1193,7 +1212,7 @@ function pgEdit(el){if(el.children.length){toast(T("Choose the words themselves 
   var done=function(keep){if(!PG.edit||PG.edit.el!==el)return;var E=PG.edit;PG.edit=null;el.removeAttribute("contenteditable");el.classList.remove("cv-pg-editing");
     el.removeEventListener("keydown",kd,true);el.removeEventListener("blur",bl,true);var now=el.textContent.replace(/\s+/g," ").trim();
     if(!keep||!now||now===E.sig){el.textContent=E.was;return;}el.textContent=E.was;
-    pgDo({t:"text",path:E.path,sig:E.sig,to:now,lang:LV.lang()},T("Rewritten on the page: ","Réécrit sur la page : ","Reekri sou paj la: ")+"“"+short(E.sig,30)+"” → “"+short(now,30)+"”");};
+    pgDo({t:"text",path:E.path,sig:E.sig,to:now,lang:LV.lang()},T("Rewritten on the page: ","Réécrit sur la page : ","Reekri sou paj la: ")+LV.q(short(E.sig,30))+" → "+LV.q(short(now,30)));};
   var kd=function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();e.stopPropagation();done(true);}else if(e.key==="Escape"){e.preventDefault();e.stopPropagation();done(false);}};
   var bl=function(){setTimeout(function(){done(true);},0);};el.addEventListener("keydown",kd,true);el.addEventListener("blur",bl,true);}
 /* its look: four choices; its colours are fixed ones of its own, each with a Day and a Night value (gold, slate, soft ink: never a purple,
@@ -1231,7 +1250,7 @@ function vKeep(name){var l=vList();l.unshift({id:LV.uid("v"),name:String(name||"
   if(vSave(l))toast(T("Kept as a version.","Gardé comme version.","Kenbe kòm yon vèsyon."));}
 function vBack(id){var v=null;vList().forEach(function(x){if(x.id===id)v=x;});if(!v)return;var before=snap();unapplyAll();
   S.words=clone(v.words)||[];S.look=okLook(v.look);S.side=okSide(v.side);S.page=(clone(v.page)||[]).filter(okPage);
-  log({k:"snap",what:T("Came back to the version ","Revenu à la version ","Retounen nan vèsyon ")+"“"+v.name+"”",before:before});save();applyAll();applyLook();applySide();pgRedraw();paintRoom();
+  log({k:"snap",what:T("Came back to the version ","Revenu à la version ","Retounen nan vèsyon ")+LV.q(v.name),before:before});save();applyAll();applyLook();applySide();pgRedraw();paintRoom();
   toast(T("Back to “","Retour à « ","Retounen nan “")+v.name+T("”.","».","”."));}
 function vDrop(id){vSave(vList().filter(function(x){return x.id!==id;}));paintRoom();}
 /* the room in the studio: the page itself, its parts (the Outline, flat at rest, each lifting under the pointer), its changes, its versions */
@@ -1267,7 +1286,7 @@ function panePage(b){var v=pgView(),r=pgRoom(v),rn=pageName?pageName(r):r;
     var a1=h("button.cv-pk",{type:"button"},[T("Come back to it","Y revenir","Retounen ladan l")]);a1.addEventListener("click",function(){vBack(x.id);});ks.appendChild(a1);
     var a2=h("button.cv-pk",{type:"button"},[T("Remove","Retirer","Retire")]);a2.addEventListener("click",function(){vDrop(x.id);});ks.appendChild(a2);it.appendChild(ks);c4.appendChild(it);});
   b.appendChild(c4);}
-function pgWhat(o){var w={text:T("Rewritten","Réécrit","Reekri"),hide:T("Set aside","Mis de côté","Mete sou kote"),move:o.dir<0?T("Moved up","Monté","Monte"):T("Moved down","Descendu","Desann"),
+function pgWhat(o){var w={text:T("Rewritten","Réécrit","Reekri"),hide:T("Set aside","Mis de côté","Mete sou kote",LV.w("Set aside (done)")),move:o.dir<0?T("Moved up","Monté","Monte"):T("Moved down","Descendu","Desann"),
   add:T("Added","Ajouté","Ajoute"),look:T("Look","Apparence","Aparans")}[o.t]||o.t;return w+": “"+short(o.t==="text"?o.to:(o.sig||""),46)+"” · "+hhmm(o.at||Date.now());}
 
 pgWatch();

@@ -35,8 +35,12 @@ LV.five=function(){return FIVE.is(LV.S&&LV.S.lang);};
    T's fourth argument. A line with no words is noted in LV.missing */
 LV.w=function(en){var l=LV.lang();if(!FIVE.is(l))return null;var s=FIVE.word(l,en);if(s==null){LV.missing[en]=1;return null;}
   return arguments.length>1?FIVE.fill(s,[].slice.call(arguments,1)):s;};
-/* a counted word in the five: the number before it, or where {n} stands; one for 1, many for every other number */
-LV.w1=function(n,en1,enN){var s=LV.w(n===1?en1:enN);if(s==null)return null;var k=LV.num(n);return s.indexOf("{n}")>=0?s.replace("{n}",k):k+" "+s;};
+/* a counted word in the five: the number before it, or where {n} stands; one for 1, many for every other number. "{n} key" is looked for
+   before "key", so that a word with two meanings is counted in its own; where English has one form for both, the two stand as one|many */
+LV.w1=function(n,en1,enN){var l=LV.lang(),en=n===1?en1:enN;if(!FIVE.is(l))return null;var s=FIVE.word(l,"{n} "+en);if(s==null)s=LV.w(en);if(s==null)return null;
+  var b=s.indexOf("|"),k=LV.num(n);if(b>0)s=n===1?s.slice(0,b):s.slice(b+1);return s.indexOf("{n}")>=0?s.replace("{n}",k):k+" "+s;};
+/* words quoted inside a line put together from values: German „so“, every other language as the line always had it, “so” */
+LV.q=function(s){return LV.lang()==="de"?"\u201e"+s+"\u201c":"\u201c"+s+"\u201d";};
 /* the language as a page names it to the browser and to a screen reader: the Portuguese is Brazil's */
 LV.tag=function(){var c=LV.code();return FIVE.is(c)&&c==="pt"?"pt-BR":c;};
 LV.HT=window.LV_HT||{};LV.missing={};

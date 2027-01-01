@@ -202,7 +202,8 @@ var EYE='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focu
 var EYE_OFF='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 20L20 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 function logo(){var i=D.querySelector("#cv-boot .cb-logo img");if(!i)return "";var n=D.documentElement.getAttribute("data-dress")==="night";
   var src=n?(i.getAttribute("data-night")||i.getAttribute("src")):(i.getAttribute("data-day")||i.getAttribute("src"));return src?'<img class="cvl-logo" alt="" src="'+esc(src)+'">':"";}
-function door(){if(!DOOR){DOOR=D.createElement("div");DOOR.id="cvLockDoor";DOOR.setAttribute("role","dialog");DOOR.setAttribute("aria-modal","true");
+function door(){if(!DOOR){var sk=D.querySelector(".skip");if(sk)sk.textContent=T("Skip to the page","Aller au contenu","Ale nan paj la");   /* the page's first link, before Clavis itself has drawn */
+  DOOR=D.createElement("div");DOOR.id="cvLockDoor";DOOR.setAttribute("role","dialog");DOOR.setAttribute("aria-modal","true");
     DOOR.setAttribute("aria-label",T("Clavis's sign-in","La connexion de Clavis","Koneksyon Clavis"));CARD=D.createElement("div");CARD.className="cvl-card";DOOR.appendChild(CARD);(D.body||D.documentElement).appendChild(DOOR);
     DOOR.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest(".cvl-eye"):null;if(!b)return;e.preventDefault();
       var i=D.getElementById(b.getAttribute("data-for"));if(!i)return;var show=i.type==="password";i.type=show?"text":"password";b.setAttribute("aria-pressed",show?"true":"false");

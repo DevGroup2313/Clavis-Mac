@@ -52,6 +52,289 @@ def tell_user(text, title="@@NAME@@"):
             pass
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# build 224: the words the program itself says, in @@NAME@@'s eight languages: its notes before a window opens, a page's questions,
+# the Mac's own menus and the bar of the browser window. The page's words are the page's own; the program learns the language from
+# it (tabs_theme, browse), keeps it beside the library (language.txt) for its next start, and starts in the computer's language when
+# none is kept. A line that a language lacks is said in English.
+LANGS = ("en", "fr", "ht", "es", "pt", "it", "nl", "de")
+_LANG = {"now": None}
+SAYS = {
+    "opening": ("@@NAME@@ is still opening.\n\nIts window will appear in a moment.",
+                "@@NAME@@ est encore en train de s’ouvrir.\n\nSa fenêtre va apparaître dans un instant.",
+                "@@NAME@@ ap louvri toujou.\n\nFenèt li ap parèt talè.",
+                "@@NAME@@ todavía se está abriendo.\n\nSu ventana aparecerá en un momento.",
+                "O @@NAME@@ ainda está abrindo.\n\nA janela dele vai aparecer em um momento.",
+                "@@NAME@@ si sta ancora aprendo.\n\nLa sua finestra apparirà tra un momento.",
+                "@@NAME@@ is nog aan het openen.\n\nHet venster verschijnt zo.",
+                "@@NAME@@ öffnet sich noch.\n\nDas Fenster erscheint gleich."),
+    "held": ("@@NAME@@ cannot open, because another program is using its address on this computer (127.0.0.1:%d): %s.\n\n"
+             "Quit that program, or restart the computer, then open @@NAME@@ again. Your library is safe: it stays where it is.",
+             "@@NAME@@ ne peut pas s’ouvrir, parce qu’un autre programme utilise son adresse sur cet ordinateur (127.0.0.1:%d) : %s.\n\n"
+             "Quittez ce programme, ou redémarrez l’ordinateur, puis rouvrez @@NAME@@. Votre bibliothèque est en sûreté : elle reste où elle est.",
+             "@@NAME@@ pa ka louvri, paske yon lòt pwogram ap sèvi ak adrès li sou òdinatè sa a (127.0.0.1:%d): %s.\n\n"
+             "Fèmen pwogram sa a, oswa relanse òdinatè a, epi louvri @@NAME@@ ankò. Bibliyotèk ou an sekirite: li rete kote li ye a.",
+             "@@NAME@@ no puede abrirse porque otro programa está usando su dirección en este ordenador (127.0.0.1:%d): %s.\n\n"
+             "Cierra ese programa, o reinicia el ordenador, y vuelve a abrir @@NAME@@. Tu biblioteca está a salvo: se queda donde está.",
+             "O @@NAME@@ não pode abrir, porque outro programa está usando o endereço dele neste computador (127.0.0.1:%d): %s.\n\n"
+             "Feche esse programa, ou reinicie o computador, e abra o @@NAME@@ de novo. Sua biblioteca está a salvo: fica onde está.",
+             "@@NAME@@ non può aprirsi, perché un altro programma sta usando il suo indirizzo su questo computer (127.0.0.1:%d): %s.\n\n"
+             "Chiudi quel programma, o riavvia il computer, poi apri di nuovo @@NAME@@. La tua biblioteca è al sicuro: resta dov’è.",
+             "@@NAME@@ kan niet openen, omdat een ander programma zijn adres op deze computer gebruikt (127.0.0.1:%d): %s.\n\n"
+             "Sluit dat programma, of start de computer opnieuw op, en open daarna @@NAME@@ opnieuw. Je bibliotheek is veilig: die blijft waar ze is.",
+             "@@NAME@@ kann sich nicht öffnen, weil ein anderes Programm seine Adresse auf diesem Computer benutzt (127.0.0.1:%d): %s.\n\n"
+             "Beende dieses Programm oder starte den Computer neu und öffne dann @@NAME@@ noch einmal. Deine Bibliothek ist sicher: Sie bleibt, wo sie ist."),
+    "process": ("%s (process %d)", "%s (processus %d)", "%s (pwosesis %d)", "%s (proceso %d)", "%s (processo %d)", "%s (processo %d)",
+                "%s (proces %d)", "%s (Prozess %d)"),
+    "a program": ("a program", "un programme", "yon pwogram", "un programa", "um programa", "un programma", "een programma", "ein Programm"),
+    "unnamed": ("a program the system did not name", "un programme que le système n’a pas nommé", "yon pwogram sistèm nan pa bay non li",
+                "un programa que el sistema no ha nombrado", "um programa que o sistema não nomeou", "un programma che il sistema non ha nominato",
+                "een programma dat het systeem niet noemde", "ein Programm, das das System nicht genannt hat"),
+    "older": ("An older copy of @@NAME@@ is still running and would not close, so this copy cannot show its own page.\n\nQuit it from "
+              "the Dock or the Task Manager (or restart the computer), then open @@NAME@@ again. Your library is safe: it stays where it is.",
+              "Une copie plus ancienne de @@NAME@@ tourne encore et n’a pas voulu se fermer ; cette copie ne peut donc pas montrer sa propre "
+              "page.\n\nQuittez-la depuis le Dock ou le Gestionnaire des tâches (ou redémarrez l’ordinateur), puis rouvrez @@NAME@@. Votre "
+              "bibliothèque est en sûreté : elle reste où elle est.",
+              "Yon kopi @@NAME@@ ki pi ansyen ap mache toujou epi li pa vle fèmen, kidonk kopi sa a pa ka montre pwòp paj pa l.\n\nFèmen li "
+              "nan Dock la oswa nan Jesyonè travay la (oswa relanse òdinatè a), epi louvri @@NAME@@ ankò. Bibliyotèk ou an sekirite: li rete kote li ye a.",
+              "Una copia más antigua de @@NAME@@ sigue abierta y no ha querido cerrarse, así que esta copia no puede mostrar su propia "
+              "página.\n\nCiérrala desde el Dock o el Administrador de tareas (o reinicia el ordenador) y vuelve a abrir @@NAME@@. Tu biblioteca "
+              "está a salvo: se queda donde está.",
+              "Uma cópia mais antiga do @@NAME@@ ainda está aberta e não quis fechar, então esta cópia não pode mostrar a própria "
+              "página.\n\nFeche-a pelo Dock ou pelo Gerenciador de Tarefas (ou reinicie o computador) e abra o @@NAME@@ de novo. Sua biblioteca "
+              "está a salvo: fica onde está.",
+              "Una copia più vecchia di @@NAME@@ è ancora aperta e non si è voluta chiudere, quindi questa copia non può mostrare la propria "
+              "pagina.\n\nChiudila dal Dock o da Gestione attività (o riavvia il computer), poi apri di nuovo @@NAME@@. La tua biblioteca è al "
+              "sicuro: resta dov’è.",
+              "Een oudere kopie van @@NAME@@ draait nog en wilde niet sluiten, dus deze kopie kan haar eigen pagina niet tonen.\n\nSluit die "
+              "via het Dock of Taakbeheer (of start de computer opnieuw op) en open daarna @@NAME@@ opnieuw. Je bibliotheek is veilig: die blijft "
+              "waar ze is.",
+              "Eine ältere Kopie von @@NAME@@ läuft noch und ließ sich nicht schließen, deshalb kann diese Kopie ihre eigene Seite nicht "
+              "zeigen.\n\nBeende sie über das Dock oder den Task-Manager (oder starte den Computer neu) und öffne dann @@NAME@@ noch einmal. Deine "
+              "Bibliothek ist sicher: Sie bleibt, wo sie ist."),
+    "not own": ("@@NAME@@ is showing a page that is not its own (%s instead of build %s), because another program took its address "
+                "first.\n\nClose @@NAME@@ and open it again.",
+                "@@NAME@@ montre une page qui n’est pas la sienne (%s au lieu de la version %s), parce qu’un autre programme a pris son adresse "
+                "avant lui.\n\nFermez @@NAME@@ et rouvrez-le.",
+                "@@NAME@@ ap montre yon paj ki pa pou li (%s olye de vèsyon %s), paske yon lòt pwogram pran adrès li anvan li.\n\nFèmen "
+                "@@NAME@@ epi louvri li ankò.",
+                "@@NAME@@ muestra una página que no es la suya (%s en lugar de la versión %s), porque otro programa ocupó antes su "
+                "dirección.\n\nCierra @@NAME@@ y vuelve a abrirlo.",
+                "O @@NAME@@ está mostrando uma página que não é a dele (%s em vez da versão %s), porque outro programa ocupou o endereço "
+                "antes.\n\nFeche o @@NAME@@ e abra de novo.",
+                "@@NAME@@ mostra una pagina che non è la sua (%s invece della versione %s), perché un altro programma ha preso prima il suo "
+                "indirizzo.\n\nChiudi @@NAME@@ e riaprilo.",
+                "@@NAME@@ toont een pagina die niet de zijne is (%s in plaats van versie %s), omdat een ander programma zijn adres eerder "
+                "nam.\n\nSluit @@NAME@@ en open het opnieuw.",
+                "@@NAME@@ zeigt eine Seite, die nicht seine eigene ist (%s statt Version %s), weil ein anderes Programm seine Adresse zuerst "
+                "belegt hat.\n\nSchließe @@NAME@@ und öffne es noch einmal."),
+    "a build": ("build %s", "version %s", "vèsyon %s", "versión %s", "versão %s", "versione %s", "versie %s", "Version %s"),
+    "another page": ("another page", "une autre page", "yon lòt paj", "otra página", "outra página", "un’altra pagina", "een andere pagina",
+                     "eine andere Seite"),
+    "no page": ("Could not find @@FILE@@.html, the page that is the whole app.\n\nKeep @@FILE@@.html beside this program, or open it on "
+                "its own: it is the whole app.",
+                "@@FILE@@.html, la page qui est toute l’application, est introuvable.\n\nGardez @@FILE@@.html à côté de ce programme, ou "
+                "ouvrez-la seule : elle est toute l’application.",
+                "Nou pa jwenn @@FILE@@.html, paj ki se tout aplikasyon an.\n\nKite @@FILE@@.html bò kote pwogram sa a, oswa louvri li pou "
+                "kont li: se li ki tout aplikasyon an.",
+                "No se ha encontrado @@FILE@@.html, la página que es toda la aplicación.\n\nDeja @@FILE@@.html junto a este programa, o "
+                "ábrela sola: es toda la aplicación.",
+                "Não foi possível encontrar @@FILE@@.html, a página que é o aplicativo inteiro.\n\nDeixe @@FILE@@.html ao lado deste "
+                "programa, ou abra-a sozinha: ela é o aplicativo inteiro.",
+                "@@FILE@@.html, la pagina che è tutta l’app, non è stata trovata.\n\nTieni @@FILE@@.html accanto a questo programma, o "
+                "aprila da sola: è tutta l’app.",
+                "@@FILE@@.html, de pagina die de hele app is, is niet gevonden.\n\nHoud @@FILE@@.html naast dit programma, of open die los: "
+                "het is de hele app.",
+                "@@FILE@@.html, die Seite, die die ganze App ist, wurde nicht gefunden.\n\nLass @@FILE@@.html neben diesem Programm, oder "
+                "öffne sie für sich: Sie ist die ganze App."),
+    "no part": ("@@NAME@@ has opened in your browser, because the part that draws its own window is missing.\n\nEverything works the same there.",
+                "@@NAME@@ s’est ouvert dans votre navigateur, parce que la partie qui dessine sa propre fenêtre manque.\n\nTout y fonctionne de "
+                "la même façon.",
+                "@@NAME@@ louvri nan navigatè w la, paske pati ki desine pwòp fenèt li a manke.\n\nTout bagay mache menm jan an la.",
+                "@@NAME@@ se ha abierto en tu navegador porque falta la parte que dibuja su propia ventana.\n\nAllí todo funciona igual.",
+                "O @@NAME@@ abriu no seu navegador, porque falta a parte que desenha a janela dele.\n\nTudo funciona do mesmo jeito lá.",
+                "@@NAME@@ si è aperto nel tuo browser, perché manca la parte che disegna la sua finestra.\n\nLì funziona tutto allo stesso modo.",
+                "@@NAME@@ is in je browser geopend, omdat het deel dat zijn eigen venster tekent ontbreekt.\n\nDaar werkt alles hetzelfde.",
+                "@@NAME@@ hat sich in deinem Browser geöffnet, weil der Teil fehlt, der sein eigenes Fenster zeichnet.\n\nDort funktioniert "
+                "alles genauso."),
+    "no window": ("@@NAME@@ could not open its own window on this computer, so it has opened in your browser.\n\n",
+                  "@@NAME@@ n’a pas pu ouvrir sa propre fenêtre sur cet ordinateur ; il s’est donc ouvert dans votre navigateur.\n\n",
+                  "@@NAME@@ pa t ka louvri pwòp fenèt li sou òdinatè sa a, kidonk li louvri nan navigatè w la.\n\n",
+                  "@@NAME@@ no ha podido abrir su propia ventana en este ordenador, así que se ha abierto en tu navegador.\n\n",
+                  "O @@NAME@@ não conseguiu abrir a própria janela neste computador, então abriu no seu navegador.\n\n",
+                  "@@NAME@@ non è riuscito ad aprire la sua finestra su questo computer, quindi si è aperto nel tuo browser.\n\n",
+                  "@@NAME@@ kon zijn eigen venster op deze computer niet openen en is daarom in je browser geopend.\n\n",
+                  "@@NAME@@ konnte sein eigenes Fenster auf diesem Computer nicht öffnen und hat sich deshalb in deinem Browser geöffnet.\n\n"),
+    "webview2": ("On Windows that usually means a missing Edge WebView2 runtime.\n",
+                 "Sous Windows, cela veut dire le plus souvent que le composant Edge WebView2 manque.\n",
+                 "Sou Windows, sa vle di pi souvan Edge WebView2 manke.\n",
+                 "En Windows eso suele significar que falta el componente Edge WebView2.\n",
+                 "No Windows, isso costuma significar que falta o componente Edge WebView2.\n",
+                 "Su Windows di solito significa che manca il componente Edge WebView2.\n",
+                 "Op Windows betekent dat meestal dat het onderdeel Edge WebView2 ontbreekt.\n",
+                 "Unter Windows heißt das meist, dass die Komponente Edge WebView2 fehlt.\n"),
+    "details": ("Details were written to:\n  %s", "Les détails ont été écrits dans :\n  %s", "Detay yo ekri nan:\n  %s",
+                "Los detalles se han escrito en:\n  %s", "Os detalhes foram escritos em:\n  %s", "I dettagli sono stati scritti in:\n  %s",
+                "De details zijn opgeschreven in:\n  %s", "Die Einzelheiten stehen in:\n  %s"),
+    "stopped": ("@@NAME@@ stopped unexpectedly.\n\n", "@@NAME@@ s’est arrêté de façon inattendue.\n\n", "@@NAME@@ kanpe san atann.\n\n",
+                "@@NAME@@ se ha detenido de forma inesperada.\n\n", "O @@NAME@@ parou inesperadamente.\n\n",
+                "@@NAME@@ si è fermato all’improvviso.\n\n", "@@NAME@@ is onverwacht gestopt.\n\n", "@@NAME@@ wurde unerwartet beendet.\n\n"),
+    "still whole": ("\n\n@@FILE@@.html still opens the whole app.", "\n\n@@FILE@@.html ouvre toujours toute l’application.",
+                    "\n\n@@FILE@@.html louvri tout aplikasyon an toujou.", "\n\n@@FILE@@.html sigue abriendo toda la aplicación.",
+                    "\n\n@@FILE@@.html ainda abre o aplicativo inteiro.", "\n\n@@FILE@@.html apre ancora tutta l’app.",
+                    "\n\n@@FILE@@.html opent nog steeds de hele app.", "\n\n@@FILE@@.html öffnet weiterhin die ganze App."),
+    # a page's questions, in the tabs of the Mac
+    "this page": ("This page", "Cette page", "Paj sa a", "Esta página", "Esta página", "Questa pagina", "Deze pagina", "Diese Seite"),
+    "ok": ("OK", "OK", "OK", "Aceptar", "OK", "OK", "OK", "OK"),
+    "cancel": ("Cancel", "Annuler", "Anile", "Cancelar", "Cancelar", "Annulla", "Annuleren", "Abbrechen"),
+    "asks": ("This page asks to use %s. Allow it this time?", "Cette page demande à utiliser %s. L’autoriser cette fois ?",
+             "Paj sa a mande pou l sèvi ak %s. Èske w pèmèt li fwa sa a?", "Esta página pide usar %s. ¿Permitirlo esta vez?",
+             "Esta página pede para usar %s. Permitir desta vez?", "Questa pagina chiede di usare %s. Consentirlo questa volta?",
+             "Deze pagina vraagt om %s te gebruiken. Deze keer toestaan?", "Diese Seite möchte %s benutzen. Dieses Mal erlauben?"),
+    "camera": ("your camera", "votre caméra", "kamera w", "tu cámara", "sua câmera", "la tua fotocamera", "je camera", "deine Kamera"),
+    "microphone": ("your microphone", "votre micro", "mikwofòn ou", "tu micrófono", "seu microfone", "il tuo microfono", "je microfoon",
+                   "dein Mikrofon"),
+    "both": ("your camera and microphone", "votre caméra et votre micro", "kamera w ak mikwofòn ou", "tu cámara y tu micrófono",
+             "sua câmera e seu microfone", "la tua fotocamera e il tuo microfono", "je camera en je microfoon", "deine Kamera und dein Mikrofon"),
+    "either": ("your camera or microphone", "votre caméra ou votre micro", "kamera w oswa mikwofòn ou", "tu cámara o tu micrófono",
+               "sua câmera ou seu microfone", "la tua fotocamera o il tuo microfono", "je camera of je microfoon", "deine Kamera oder dein Mikrofon"),
+    # the Mac's own menus
+    "about": ("About @@NAME@@", "À propos de @@NAME@@", "Konsènan @@NAME@@", "Acerca de @@NAME@@", "Sobre o @@NAME@@", "Informazioni su @@NAME@@",
+              "Over @@NAME@@", "Über @@NAME@@"),
+    "services": ("Services", "Services", "Sèvis", "Servicios", "Serviços", "Servizi", "Voorzieningen", "Dienste"),
+    "hide": ("Hide @@NAME@@", "Masquer @@NAME@@", "Kache @@NAME@@", "Ocultar @@NAME@@", "Ocultar o @@NAME@@", "Nascondi @@NAME@@", "Verberg @@NAME@@",
+             "@@NAME@@ ausblenden"),
+    "hide others": ("Hide Others", "Masquer les autres", "Kache lòt yo", "Ocultar otros", "Ocultar Outros", "Nascondi altre", "Verberg andere",
+                    "Andere ausblenden"),
+    "show all": ("Show All", "Tout afficher", "Montre tout", "Mostrar todo", "Mostrar Tudo", "Mostra tutte", "Toon alles", "Alle einblenden"),
+    "quit": ("Quit @@NAME@@", "Quitter @@NAME@@", "Kite @@NAME@@", "Salir de @@NAME@@", "Encerrar o @@NAME@@", "Esci da @@NAME@@", "Stop @@NAME@@",
+             "@@NAME@@ beenden"),
+    "view": ("View", "Présentation", "Afichaj", "Visualización", "Visualizar", "Vista", "Weergave", "Darstellung"),
+    "full screen": ("Enter Full Screen", "Activer le mode plein écran", "Antre nan plen ekran", "Usar pantalla completa", "Entrar em Tela Cheia",
+                    "Attiva modalità a tutto schermo", "Volledig scherm", "Vollbildmodus"),
+    "edit": ("Edit", "Édition", "Modifye", "Edición", "Editar", "Modifica", "Wijzig", "Bearbeiten"),
+    "cut": ("Cut", "Couper", "Koupe", "Cortar", "Cortar", "Taglia", "Knip", "Ausschneiden"),
+    "copy": ("Copy", "Copier", "Kopye", "Copiar", "Copiar", "Copia", "Kopieer", "Kopieren"),
+    "paste": ("Paste", "Coller", "Kole", "Pegar", "Colar", "Incolla", "Plak", "Einsetzen"),
+    "select all": ("Select All", "Tout sélectionner", "Chwazi tout", "Seleccionar todo", "Selecionar Tudo", "Seleziona tutto", "Selecteer alles",
+                   "Alles auswählen"),
+    "all files": ("All files", "Tous les fichiers", "Tout fichye yo", "Todos los archivos", "Todos os arquivos", "Tutti i file", "Alle bestanden",
+                  "Alle Dateien"),
+    "save file": ("Save file", "Enregistrer le fichier", "Anrejistre fichye a", "Guardar archivo", "Salvar arquivo", "Salva file",
+                  "Bestand opslaan", "Datei speichern"),
+}
+
+
+def _lang_file():
+    store = storage_dir()
+    return os.path.join(os.path.dirname(store), "language.txt") if store else None
+
+
+def _computer_lang():
+    """The computer's own language, when it is one of @@NAME@@'s."""
+    tag = ""
+    try:
+        if sys.platform == "darwin":
+            from Foundation import NSLocale
+            tag = str((NSLocale.preferredLanguages() or [""])[0])
+        elif sys.platform.startswith("win"):
+            import ctypes
+            import locale
+            tag = locale.windows_locale.get(ctypes.windll.kernel32.GetUserDefaultUILanguage(), "")
+        else:
+            tag = os.environ.get("LC_ALL") or os.environ.get("LC_MESSAGES") or os.environ.get("LANG") or ""
+    except Exception:
+        pass
+    tag = tag[:2].lower()
+    return tag if tag in LANGS else "en"
+
+
+def lang_now():
+    """The language the program speaks: the one the page was last shown in, else the computer's own."""
+    if _LANG["now"] is None:
+        kept = ""
+        try:
+            with open(_lang_file(), "r", encoding="utf-8") as f:
+                kept = f.read(8).strip()
+        except Exception:
+            pass
+        _LANG["now"] = kept if kept in LANGS else _computer_lang()
+    return _LANG["now"]
+
+
+def set_lang(lang):
+    """The page says which language it is shown in: kept for the next start, and the Mac's menus follow."""
+    lang = str(lang or "")
+    if lang not in LANGS or lang == _LANG["now"]:
+        return
+    _LANG["now"] = lang
+    try:
+        path = _lang_file()
+        if path:
+            with open(path + ".tmp", "w", encoding="utf-8") as f:
+                f.write(lang)
+            os.replace(path + ".tmp", path)
+    except Exception:
+        log_problem("language: it could not be kept")
+    mac_menu_words()
+
+
+def say(key):
+    w = SAYS[key]
+    i = LANGS.index(lang_now())
+    return (w[i] if i < len(w) else "") or w[0]
+
+
+def window_words():
+    """The words pywebview itself draws (a page's alert, a file dialog, the Mac's menus as they are first made)."""
+    def bare(key):   # pywebview writes the app's name after these three itself
+        return say(key).replace("@@NAME@@", "").strip()
+    return {"global.ok": say("ok"), "global.cancel": say("cancel"), "global.saveFile": say("save file"), "global.quit": bare("quit"),
+            "cocoa.menu.about": bare("about"), "cocoa.menu.services": say("services"), "cocoa.menu.view": say("view"), "cocoa.menu.edit": say("edit"),
+            "cocoa.menu.hide": bare("hide"), "cocoa.menu.hideOthers": say("hide others"), "cocoa.menu.showAll": say("show all"),
+            "cocoa.menu.quit": bare("quit"), "cocoa.menu.fullscreen": say("full screen"), "cocoa.menu.cut": say("cut"), "cocoa.menu.copy": say("copy"),
+            "cocoa.menu.paste": say("paste"), "cocoa.menu.selectAll": say("select all"), "windows.fileFilter.allFiles": say("all files")}
+
+
+MAC_ACTIONS = {"orderFrontStandardAboutPanel:": "about", "hide:": "hide", "hideOtherApplications:": "hide others", "unhideAllApplications:": "show all",
+               "terminate:": "quit", "toggleFullScreen:": "full screen", "cut:": "cut", "copy:": "copy", "paste:": "paste", "selectAll:": "select all"}
+
+
+def mac_menu_words():
+    """The Mac's menus in the language chosen in Display, each item known by what it does (its words differ from one language to the next)."""
+    if sys.platform != "darwin":
+        return
+
+    def go():
+        try:
+            import AppKit
+            app = AppKit.NSApplication.sharedApplication()
+            bar = app.mainMenu()
+            for i in range(int(bar.numberOfItems()) if bar is not None else 0):
+                menu = bar.itemAtIndex_(i).submenu()
+                if menu is None:
+                    continue
+                for j in range(int(menu.numberOfItems())):
+                    item = menu.itemAtIndex_(j)
+                    if item.submenu() is not None and item.submenu() == app.servicesMenu():
+                        item.setTitle_(say("services"))
+                        continue
+                    act = item.action()
+                    act = act.decode("ascii", "ignore") if isinstance(act, bytes) else str(act or "")
+                    key = MAC_ACTIONS.get(act)
+                    if key:
+                        item.setTitle_(say(key))
+                        if key in ("full screen", "cut"):
+                            menu.setTitle_(say("view" if key == "full screen" else "edit"))
+        except Exception:
+            log_problem("the Mac's menus: their words could not be changed", sys.exc_info())
+    try:
+        from PyObjCTools import AppHelper
+        AppHelper.callAfter(go)
+    except Exception:
+        log_problem("the Mac's menus: no way to the window's own thread", sys.exc_info())
+
+
 def open_in_browser(app_html):
     """Last resort: the page itself is the whole application, so the browser can run it."""
     try:
@@ -264,7 +547,7 @@ def open_url(url):
 # Copy link, and the computer's browser for when it is wanted). One window serves every page; it comes forward with each one.
 # The page in it is given nothing of the app: no bridge, no files, no clipboard, no library. It is a window on the web, nothing more.
 # Display's "Pages you open" sends them to the computer's browser instead (open_url, above).
-BROWSER = {"window": None, "lang": "en"}
+BROWSER = {"window": None}
 
 # Clavis's bar, drawn into each page the window shows once it has loaded. Every part is made with the page's own DOM calls and its
 # styles set one by one, so a site's Content Security Policy and Trusted Types (which refuse inline styles and markup in strings)
@@ -281,7 +564,17 @@ BAR_JS = r"""
     fr: { back: "Retour", fwd: "Avancer", reload: "Actualiser", addr: "L’adresse de cette page : tapez-en une autre, ou des mots à chercher, puis Entrée",
           copy: "Copier le lien", copied: "Lien copié", out: "Ouvrir dans votre navigateur", fold: "Replier la barre de Clavis", open: "La barre de Clavis" },
     ht: { back: "Retou", fwd: "Avanse", reload: "Rechaje", addr: "Adrès paj sa a: tape yon lòt, oswa mo pou chèche, epi peze Antre",
-          copy: "Kopye lyen an", copied: "Lyen an kopye", out: "Louvri l nan navigatè w", fold: "Pliye ba Clavis la", open: "Ba Clavis la" }
+          copy: "Kopye lyen an", copied: "Lyen an kopye", out: "Louvri l nan navigatè w", fold: "Pliye ba Clavis la", open: "Ba Clavis la" },
+    es: { back: "Atrás", fwd: "Adelante", reload: "Volver a cargar", addr: "La dirección de esta página: escribe otra, o palabras para buscar, y pulsa Intro",
+          copy: "Copiar enlace", copied: "Enlace copiado", out: "Abrir en tu navegador", fold: "Plegar la barra de Clavis", open: "La barra de Clavis" },
+    pt: { back: "Voltar", fwd: "Avançar", reload: "Recarregar", addr: "O endereço desta página: digite outro, ou palavras para buscar, e aperte Enter",
+          copy: "Copiar link", copied: "Link copiado", out: "Abrir no seu navegador", fold: "Recolher a barra do Clavis", open: "A barra do Clavis" },
+    it: { back: "Indietro", fwd: "Avanti", reload: "Ricarica", addr: "L’indirizzo di questa pagina: scrivine un altro, o delle parole da cercare, e premi Invio",
+          copy: "Copia link", copied: "Link copiato", out: "Apri nel tuo browser", fold: "Ripiega la barra di Clavis", open: "La barra di Clavis" },
+    nl: { back: "Terug", fwd: "Vooruit", reload: "Opnieuw laden", addr: "Het adres van deze pagina: typ een ander, of woorden om te zoeken, en druk op Enter",
+          copy: "Link kopiëren", copied: "Link gekopieerd", out: "In je browser openen", fold: "De balk van Clavis opvouwen", open: "De balk van Clavis" },
+    de: { back: "Zurück", fwd: "Vorwärts", reload: "Neu laden", addr: "Die Adresse dieser Seite: Gib eine andere ein, oder Wörter zum Suchen, und drücke die Eingabetaste",
+          copy: "Link kopieren", copied: "Link kopiert", out: "In deinem Browser öffnen", fold: "Die Leiste von Clavis einklappen", open: "Die Leiste von Clavis" }
   };
   var W = WORDS[LANG] || WORDS.en;
   var NS = "http://www.w3.org/2000/svg";
@@ -427,7 +720,7 @@ def browse(url, lang="en"):
     url = str(url or "")
     if not (url.startswith("https://") or url.startswith("http://")) or len(url) > 8192:
         return False
-    BROWSER["lang"] = lang if lang in ("en", "fr", "ht") else "en"
+    set_lang(lang)
     try:
         import webview
     except Exception:
@@ -457,7 +750,7 @@ def browse(url, lang="en"):
 
     def loaded():
         try:
-            w.evaluate_js(BAR_JS.replace("__CLAVIS_LANG__", BROWSER.get("lang", "en")))
+            w.evaluate_js(BAR_JS.replace("__CLAVIS_LANG__", lang_now()))
         except Exception:
             log_problem("browse: the bar was not drawn on this page")
         try:
@@ -1448,6 +1741,8 @@ class TabHost:
             pages = str((o or {}).get("pages") or "auto")
             if pages not in ("auto", "site", "off"):
                 pages = "auto"
+            if (o or {}).get("lang"):   # build 224: and the language, for the program's own words
+                set_lang(o["lang"])
         except Exception:
             return False
         self.theme = {"night": night, "pages": pages}
@@ -1785,8 +2080,8 @@ def _mac_classes():
         def webView_requestMediaCapturePermissionForOrigin_initiatedByFrame_type_decisionHandler_(self, wv, origin, frame, kind, handler):
             ok = False
             try:
-                what = {0: "your camera", 1: "your microphone", 2: "your camera and microphone"}.get(int(kind), "your camera or microphone")
-                ok = _mac_alert(str(origin.host() or "This page"), "This page asks to use %s. Allow it this time?" % what, "confirm") is True
+                what = say({0: "camera", 1: "microphone", 2: "both"}.get(int(kind), "either"))
+                ok = _mac_alert(str(origin.host() or say("this page")), say("asks") % what, "confirm") is True
             except Exception:
                 _tab_note("a page's question about the camera", True)
             handler(1 if ok else 2)  # WKPermissionDecisionGrant, WKPermissionDecisionDeny
@@ -2113,9 +2408,9 @@ def _mac_store():
 def _mac_who(frame):
     try:
         o = frame.securityOrigin()
-        return str(o.host()) or "This page"
+        return str(o.host()) or say("this page")
     except Exception:
-        return "This page"
+        return say("this page")
 
 
 def _mac_alert(title, text, kind, default=""):
@@ -2123,10 +2418,10 @@ def _mac_alert(title, text, kind, default=""):
     a = AppKit.NSAlert.alloc().init()
     a.setMessageText_(str(title)[:120])
     a.setInformativeText_(str(text)[:4000])
-    a.addButtonWithTitle_("OK")
+    a.addButtonWithTitle_(say("ok"))
     field = None
     if kind in ("confirm", "prompt"):
-        a.addButtonWithTitle_("Cancel")
+        a.addButtonWithTitle_(say("cancel"))
     if kind == "prompt":
         field = AppKit.NSTextField.alloc().initWithFrame_(AppKit.NSMakeRect(0, 0, 320, 24))
         field.setStringValue_(default)
@@ -4757,7 +5052,7 @@ def another_copy_is_open():
             log_problem("start: already open; brought its window forward")
         else:
             log_problem("start: already open, but its window has not appeared yet")
-            tell_user("@@NAME@@ is still opening.\n\nIts window will appear in a moment.")
+            tell_user(say("opening"))
     except Exception as exc:
         log_problem("start: already open; its window could not be brought forward (%s)" % (exc,))
     return True
@@ -5066,21 +5361,17 @@ def settle_the_address(app_html):
         log_problem("address: this build answers but shows no window; ending it so this copy can open")
     others = [(p, n) for p, n in holders if not is_this_app(n)]
     if others or not holders:
-        who = ", ".join("%s (process %d)" % (n or "a program", p) for p, n in others) or "a program the system did not name"
+        who = ", ".join(say("process") % (n or say("a program"), p) for p, n in others) or say("unnamed")
         log_problem("address: held by %s, which is not @@NAME@@; nothing was ended" % who)
         if not quiet:
-            tell_user("@@NAME@@ cannot open, because another program is using its address on this computer "
-                      "(127.0.0.1:%d): %s.\n\nQuit that program, or restart the computer, then open @@NAME@@ again. "
-                      "Your library is safe: it stays where it is." % (APP_PORT, who))
+            tell_user(say("held") % (APP_PORT, who))
         return "stop"
     for pid, name in ours:
         log_problem("address: an older @@NAME@@ (%s, build %s, process %d) still held it; ending it" % (name, theirs or "unknown", pid))
         if not end_program(pid):
             log_problem("address: the older @@NAME@@ (process %d) would not end" % pid)
             if not quiet:
-                tell_user("An older copy of @@NAME@@ is still running and would not close, so this copy cannot show its own "
-                          "page.\n\nQuit it from the Dock or the Task Manager (or restart the computer), then open @@NAME@@ "
-                          "again. Your library is safe: it stays where it is.")
+                tell_user(say("older"))
             return "stop"
     for _ in range(40):
         if port_is_free(APP_PORT):
@@ -5108,8 +5399,7 @@ def check_own_page_later(mine, wait_s=25.0):
             return
         log_problem("start: the page at the address is %s, not this copy's build %s" % (("build " + theirs) if theirs else "not @@NAME@@'s", mine))
         if not (testing() or stale_test()):
-            tell_user("@@NAME@@ is showing a page that is not its own (%s instead of build %s), because another program took its "
-                      "address first.\n\nClose @@NAME@@ and open it again." % (("build " + theirs) if theirs else "another page", mine))
+            tell_user(say("not own") % ((say("a build") % theirs) if theirs else say("another page"), mine))
 
     if mine:
         threading.Thread(target=go, daemon=True).start()
@@ -5314,12 +5604,10 @@ def own_the_address(app_html):
         holders = holders_of(APP_PORT)
     except Exception:
         holders = []
-    who = ", ".join("%s (process %d)" % (n or "a program", p) for p, n in holders) or "a program the system did not name"
+    who = ", ".join(say("process") % (n or say("a program"), p) for p, n in holders) or say("unnamed")
     log_problem("address: 127.0.0.1:%d could not be taken (%s); held by %s; no window was opened" % (APP_PORT, last, who))
     if not (testing() or stale_test()):
-        tell_user("@@NAME@@ cannot open, because another program is using its address on this computer (127.0.0.1:%d): %s.\n\n"
-                  "Quit that program, or restart the computer, then open @@NAME@@ again. Your library is safe: it stays where it "
-                  "is." % (APP_PORT, who))
+        tell_user(say("held") % (APP_PORT, who))
     return False
 
 
@@ -6005,16 +6293,14 @@ def main():
     if not unfixed_for_test():
         let_go_of_idle_connections()
     if not app_html:
-        tell_user("Could not find @@FILE@@.html, the page that is the whole app.\n\n"
-                  "Keep @@FILE@@.html beside this program, or open it on its own: it is the whole app.")
+        tell_user(say("no page"))
         sys.exit(1)
     try:
         import webview
     except BaseException:
         log_problem("import webview failed", sys.exc_info())
         if open_in_browser(app_html):
-            tell_user("@@NAME@@ has opened in your browser, because the part that draws its own window is missing.\n\n"
-                      "Everything works the same there.")
+            tell_user(say("no part"))
             return
         tell_user("@@NAME@@ needs pywebview to open its window:  pip install pywebview")
         sys.exit(1)
@@ -6059,12 +6345,15 @@ def main():
         watch_the_page(window, APP_URL)   # build 186
         open_after_clearing(window, APP_URL)   # build 187
         remember_window_size(window)
+        try:
+            window.events.shown += mac_menu_words   # build 224: the Mac's menus, each in the order its language puts the words
+        except Exception:
+            log_problem("the Mac's menus: this pywebview has no shown event", sys.exc_info())
         check_own_page_later(own_build(app_html))   # build 137
     except BaseException:
         log_problem("create_window failed", sys.exc_info())
         if open_in_browser(app_html):
-            tell_user("@@NAME@@ could not open its own window on this computer, so it has opened in your browser.\n\n"
-                      "Details were written to:\n  %s" % crash_log_path())
+            tell_user(say("no window") + say("details") % crash_log_path())
             return
         sys.exit(1)
 
@@ -6092,18 +6381,22 @@ def main():
     try:
         # private_mode=False and storage_path are what keep your library between openings. Build 186: no http_port, because
         # the app serves its own page itself (own_the_address), and pywebview starts no page server of its own.
+        words = {}
+        try:
+            words = window_words()   # build 224
+        except Exception:
+            log_problem("the window's own words: English", sys.exc_info())
         if store:
-            webview.start(gui=None, debug=False, private_mode=False, storage_path=store)
+            webview.start(gui=None, debug=False, private_mode=False, storage_path=store, localization=words)
         else:
-            webview.start(gui=None, debug=False, private_mode=False)
+            webview.start(gui=None, debug=False, private_mode=False, localization=words)
     except TypeError:
         log_problem("webview.start refused private_mode or storage_path: this pywebview is too old and the library will not persist")
         webview.start(gui=None, debug=False)
     except Exception:
         log_problem("webview.start failed", sys.exc_info())
         if open_in_browser(app_html):
-            tell_user("@@NAME@@ could not open its own window on this computer, so it has opened in your browser.\n\n"
-                      "On Windows that usually means a missing Edge WebView2 runtime.\nDetails were written to:\n  %s" % crash_log_path())
+            tell_user(say("no window") + (say("webview2") if sys.platform.startswith("win") else "") + say("details") % crash_log_path())
         return
     if not testing():
         end_session()  # the window was closed: this run finished
@@ -6116,7 +6409,7 @@ if __name__ == "__main__":
         raise
     except Exception:
         log_problem("fatal")
-        tell_user("@@NAME@@ stopped unexpectedly.\n\nDetails were written to:\n  %s\n\n@@FILE@@.html still opens the whole app." % crash_log_path())
+        tell_user(say("stopped") + say("details") % crash_log_path() + say("still whole"))
         sys.exit(1)
     if not unfixed_for_test():
         end_now(0)  # build 107: the window is closed; nothing left waiting may keep the app open

@@ -93,6 +93,15 @@ const Q = {
   ht: [
     ['100 dola an goud', 'money USD>HTG 100'], ['ki lè li ye Pòtoprens', 'clock Pòtoprens'], ['solèy leve nan Pòtoprens', /^sun .*Pòtoprens/], ['faz lalin', 'moon'], ['jou ferye an Ayiti', /^holidays HT/], ['nimewo o aza ant 5 ak 9', 'random 5 9'],
     ['tan nan Okap', /^weather|^null/], ['kay an angle', /^translate .*kay.*en/], ['kijan yo di kay an angle', /^translate .*kay.*en/], ['kounye a', null], ['liv istwa', null]] };
+/* trips, as Travel reads them: [the words, the airport it leaves from ('' where none is said), the airport it goes to] */
+const TRIPS = {
+  es: [['vuelos de Madrid a Roma', 'MAD', 'FCO'], ['vuelos baratos a Londres', '', 'LHR'], ['billetes de avión de Sevilla a París', 'SVQ', 'CDG'], ['tren de Madrid a Barcelona', 'MAD', 'BCN'], ['vuelos Madrid Roma', 'MAD', 'FCO'], ['vuelos Madrid - Nueva York', 'MAD', 'JFK']],
+  pt: [['voos de Lisboa para Paris', 'LIS', 'CDG'], ['voos baratos para Roma', '', 'FCO'], ['passagens aéreas de São Paulo para Nova York', 'GRU', 'JFK'], ['trem de Milão para Roma', 'MXP', 'FCO'], ['voos Lisboa Londres', 'LIS', 'LHR']],
+  it: [['voli da Roma a Parigi', 'FCO', 'CDG'], ['voli per Londra', '', 'LHR'], ['biglietti aerei da Milano a New York', 'MXP', 'JFK'], ['treno da Torino a Milano', 'TRN', 'MXP'], ['voli Roma Parigi', 'FCO', 'CDG']],
+  nl: [['vluchten van Amsterdam naar Parijs', 'AMS', 'CDG'], ['goedkope vluchten naar Rome', '', 'FCO'], ['trein van Brussel naar Parijs', 'BRU', 'CDG'], ['vliegtickets Amsterdam Londen', 'AMS', 'LHR']],
+  de: [['Flüge von Berlin nach Rom', 'BER', 'FCO'], ['günstige Flüge nach London', '', 'LHR'], ['Zug von München nach Wien', 'MUC', 'VIE'], ['Flug Berlin Rom', 'BER', 'FCO'], ['Bahntickets von Köln nach Paris', 'CGN', 'CDG'], ['Zug von Straßburg nach Paris', 'SXB', 'CDG']],
+  en: [['flights from London to Rome', 'LHR', 'FCO'], ['cheap flights to Paris', '', 'CDG'], ['flights London Rome', 'LHR', 'FCO']],
+  fr: [['vols de Paris à Rome', 'CDG', 'FCO'], ['vol pour Londres', '', 'LHR']], ht: [['vòl soti Pòtoprens rive Miami', 'PAP', 'MIA']] };
 (async () => {
   const b = await chromium.launch(); let bad = 0, good = 0;
   for (const lang of Object.keys(Q).filter(l => !only || l === only)) {
@@ -116,6 +125,8 @@ const Q = {
     Q[lang].forEach(([q, want], i) => { const g = got[i], s = g == null ? 'null' : g.trim(), ok = want === null ? g === null : typeof want === 'string' ? s === want.trim() : want.test(s);
       if (ok) good++; else { bad++; wrong.push('      ' + q + '\n          understood: ' + String(g).slice(0, 220) + '\n          wanted:     ' + want); }
       if (process.env.SHOW) console.log('    ' + q + '  =>  ' + String(g).slice(0, 260)); });
+    const trips = await p.evaluate(async T => { const V = LV.travel; await V.airports(); return T.map(([q]) => { const x = V.tripIntent(q); if (!x) return null; const at = n => n ? ((V.find(n, 1)[0] || {}).iata || '?') : ''; return at(x.from) + ' > ' + at(x.to); }); }, TRIPS[lang]);
+    TRIPS[lang].forEach(([q, a, z], i) => { const want = a + ' > ' + z; if (trips[i] === want) good++; else { bad++; console.log('  FAIL ' + lang + ': the trip "' + q + '" was read as ' + trips[i] + ', wanted ' + want); } if (process.env.SHOW) console.log('    ' + q + '  =>  ' + trips[i]); });
     console.log((wrong.length ? '  FAIL ' : '  ok  ') + lang + ': ' + (Q[lang].length - wrong.length) + ' of ' + Q[lang].length + ' questions understood as meant'); wrong.forEach(w => console.log(w));
     if (errs.length) { bad++; console.log('  FAIL ' + lang + ': errors on the page: ' + errs.slice(0, 3).join(' | ')); }
     await ctx.close();

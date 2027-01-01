@@ -64,6 +64,25 @@ def tpl(rel, tok):
     return fill(open(os.path.join(T, rel), encoding="utf-8").read(), tok)
 
 
+# build 224: what the system asks before the microphone is used, in Clavis's eight languages. The iPhone, the iPad and the Mac read it
+# from <language>.lproj/InfoPlist.strings; Info.plist keeps the English.
+MICROPHONE = {
+    "en": "Scriba writes what you say. What it hears stays on this device.",
+    "fr": "Scriba écrit ce que vous dites. Ce qu’il entend reste sur cet appareil.",
+    "ht": "Scriba ekri sa w di. Sa li tande rete sou aparèy sa a.",
+    "es": "Scriba escribe lo que dices. Lo que oye se queda en este dispositivo.",
+    "pt-BR": "O Scriba escreve o que você diz. O que ele ouve fica neste aparelho.",
+    "it": "Scriba scrive ciò che dici. Quello che sente resta su questo dispositivo.",
+    "nl": "Scriba schrijft op wat je zegt. Wat het hoort, blijft op dit apparaat.",
+    "de": "Scriba schreibt, was du sagst. Was es hört, bleibt auf diesem Gerät.",
+}
+
+
+def info_strings(text, tok):
+    return (f"/* {tok['NAME_UPPER']} | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. */\n"
+            f"\"NSMicrophoneUsageDescription\" = \"{text}\";\n")
+
+
 def info(a, tok):
     return (f"{a['name']}\nPass: {a['pass']}\nCopyright (c) 2026 Yannie D. Forest. All rights reserved. See LICENCE.txt.\n")
 
@@ -219,6 +238,8 @@ def build():
     copy(page, os.path.join(mac, f + ".html"), written)
     copy(ic["512"], os.path.join(mac, f + ".png"), written)
     copy(ic["icns"], os.path.join(mac, f + ".icns"), written)
+    for lang, text in MICROPHONE.items():
+        write(os.path.join(mac, "lproj", lang + ".lproj", "InfoPlist.strings"), info_strings(text, tok), written)
     write(os.path.join(mac, "BUILD_INFO.txt"), info(a, tok), written)
     put(mac)
     write(os.path.join(mac, "README.md"), readme_desktop(tok, "mac"), written)
@@ -231,6 +252,7 @@ def build():
     write(os.path.join(win, f + ".spec"), tpl("desktop/win.spec", tok), written)
     write(os.path.join(win, f + "_onedir.spec"), tpl("desktop/win_onedir.spec", tok), written)
     write(os.path.join(win, "build", f + ".iss"), tpl("desktop/setup.iss", tok), written)
+    write(os.path.join(win, "build", "Kreyol.isl"), tpl("desktop/Kreyol.isl", tok), written)
     copy(page, os.path.join(win, f + ".html"), written)
     copy(ic["512"], os.path.join(win, f + ".png"), written)
     copy(ic["ico"], os.path.join(win, f + ".ico"), written)
@@ -268,6 +290,8 @@ def build():
     write(os.path.join(ios, tgt + ".xcodeproj", "project.pbxproj"), tpl("ios/project.pbxproj", tok), written)
     for sw in ("ShellApp.swift", "ShellSchemeHandler.swift", "SaveSheet.swift", "DeskView.swift", "Info.plist"):
         write(os.path.join(ios, tgt, sw), tpl("ios/" + sw, tok), written)
+    for lang, text in MICROPHONE.items():
+        write(os.path.join(ios, tgt, lang + ".lproj", "InfoPlist.strings"), info_strings(text, tok), written)
     copy(page, os.path.join(ios, tgt, "www", f + ".html"), written)
     write(os.path.join(ios, tgt, "Assets.xcassets", "Contents.json"), '{\n  "info" : {\n    "author" : "xcode",\n    "version" : 1\n  }\n}\n', written)
     write(os.path.join(ios, tgt, "Assets.xcassets", "AppIcon.appiconset", "Contents.json"),

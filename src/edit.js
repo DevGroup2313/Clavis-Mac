@@ -188,7 +188,7 @@ function install(W){
      'Saved' notifications that I get when I copy a selection inside of Ingenium and Phaistos to be added to Clavis as well ... and be made
      standard"): from the right press's Copy and Cut, and from the keyboard's own copy (never twice for one copy) */
   var lastCopied=0;
-  function copied(cut){var now=Date.now();if(now-lastCopied<700)return;lastCopied=now;try{var T=words(),L=HOST.LV;if(L&&L.toast)L.toast(cut?T("Cut","Coupé","Koupe"):T("Copied","Copié","Kopye"));}catch(e){}}
+  function copied(cut){var now=Date.now();if(now-lastCopied<700)return;lastCopied=now;try{var T=words(),L=HOST.LV;if(L&&L.toast)L.toast(cut?T("Cut","Coupé","Koupe",L.w?L.w("Cut, done"):null):T("Copied","Copié","Kopye"));}catch(e){}}
   D.addEventListener("copy",function(){var s="";try{s=String(W.getSelection()||"");}catch(e){}var a=D.activeElement;
     try{if(!s&&a&&(a.tagName==="TEXTAREA"||a.tagName==="INPUT")&&typeof a.selectionStart==="number")s=a.value.substring(a.selectionStart,a.selectionEnd);}catch(e){}
     if(s&&s.trim())copied(false);},true);

@@ -335,7 +335,7 @@ function siteRow(){var bar=document.getElementById("bar");if(!bar)return;
 /* the ⋯ key: find, print, zoom, history, clearing */
 X.moreMenu=function(x,y){var t=cur();if(!t)return;closeMenu();
   var item=function(text,fn,off,kbd){var b=h("button.cv-tm-i",{type:"button",role:"menuitem"},[h("span",{text:text}),kbd?h("kbd",{text:kbd}):null]);if(off)b.disabled=true;b.addEventListener("click",function(){closeMenu();fn();});return b;};
-  var mac=X.platform==="darwin",m=mac?"⌘":"Ctrl ";
+  var mac=X.platform==="darwin",m=mac?"⌘":LV.lang()==="de"?"Strg ":"Ctrl ";
   menuEl=h("div.cv-tabmenu.cv-more-menu",{role:"menu","aria-label":W("more")},[
     item(W("find"),function(){X.find();},false,m+"F"),
     item(T("Print…","Imprimer…","Enprime…"),function(){X.print();},!FEAT.print,m+"P"),
@@ -344,10 +344,10 @@ X.moreMenu=function(x,y){var t=cur();if(!t)return;closeMenu();
     item(W("zoomOut"),function(){X.zoom("zoomout");},!FEAT.zoom,m+"−"),
     item(T("Actual size","Taille réelle","Gwosè nòmal"),function(){X.zoom("zoom0");},!FEAT.zoom,m+"0"),
     h("hr.cv-tm-sep"),
-    item(T("New private window","Nouvelle fenêtre privée","Nouvo fenèt prive"),function(){X.privateWindow("");},!FEAT.private,mac?"⇧⌘N":"Ctrl Shift N"),
+    item(T("New private window","Nouvelle fenêtre privée","Nouvo fenèt prive"),function(){X.privateWindow("");},!FEAT.private,mac?"⇧⌘N":LV.w("Ctrl Shift N")||"Ctrl Shift N"),
     h("hr.cv-tm-sep"),
-    item(W("history"),function(){X.show(0);LV.go("history");},false,mac?"⌘Y":"Ctrl H"),
-    item(W("clear"),function(){if(X.clearSheet)X.clearSheet();},!X.clearSheet,mac?"⇧⌘⌫":"Ctrl Shift Del")]);
+    item(W("history"),function(){X.show(0);LV.go("history");},false,m+(mac?"Y":"H")),
+    item(W("clear"),function(){if(X.clearSheet)X.clearSheet();},!X.clearSheet,mac?"⇧⌘⌫":LV.w("Ctrl Shift Del")||"Ctrl Shift Del")]);
   document.body.appendChild(menuEl);var r=menuEl.getBoundingClientRect();menuEl.style.left=Math.max(6,Math.min(x-r.width,innerWidth-r.width-6))+"px";menuEl.style.top=Math.max(6,Math.min(y,innerHeight-r.height-6))+"px";
   setTimeout(function(){document.addEventListener("pointerdown",menuOutside,true);document.addEventListener("keydown",menuKeys,true);var f=menuEl&&menuEl.querySelector("button:not([disabled])");if(f)f.focus();},0);};
 
@@ -619,7 +619,7 @@ X.reopenLast=function(){var s=X.lastSession;if(!s)return;var open={};list.forEac
 /* ---------- night is the page's too: the app is told, each time it changes ---------- */
 function night(){return document.documentElement.getAttribute("data-dress")==="night";}
 var lastTheme="";
-X.theme=function(){if(!ready)return;var o={night:night(),pages:LV.S.pageDark||"auto"},k=JSON.stringify(o);if(k===lastTheme)return;lastTheme=k;call("tabs_theme",o);};
+X.theme=function(){if(!ready)return;var o={night:night(),pages:LV.S.pageDark||"auto",lang:LV.lang()},k=JSON.stringify(o);if(k===lastTheme)return;lastTheme=k;call("tabs_theme",o);};
 X.clearSite=function(o){return call("tabs_clear",o||{});};
 
 /* ---------- what the app tells ---------- */
@@ -683,7 +683,7 @@ if(document.readyState==="complete")setTimeout(hello,0);else window.addEventList
 /* the bar is drawn afresh at each change of language or settings: the page's row goes back into it */
 var bar0=UI.bar;UI.bar=function(){var r=bar0.apply(this,arguments);row=null;if(ready){siteRow();layout();webKey();}return r;};
 /* a pinned note added, folded or removed changes what stands over or beside the page */
-LV.on("settings",function(k){if(!ready)return;if(k==="tabDock"||k==="lang"||k==="dress")mode();if(k==="dress"||k==="pageDark")setTimeout(X.theme,60);});
+LV.on("settings",function(k){if(!ready)return;if(k==="tabDock"||k==="lang"||k==="dress")mode();if(k==="dress"||k==="pageDark"||k==="lang")setTimeout(X.theme,60);});
 try{new MutationObserver(function(){if(ready){setTimeout(cloth,40);setTimeout(X.theme,60);}swapFaces();}).observe(document.documentElement,{attributes:true,attributeFilter:["data-dress","data-tint-day","data-tint-night"]});}catch(e){}
 var pinsSeen=0;setInterval(function(){if(!ready)return;if(frame()&&(!row||!row.isConnected)){row=null;siteRow();layout();}
   var n=document.querySelectorAll("#sticky-pins .sticky-note").length;if(n!==pinsSeen){pinsSeen=n;mode();}},700);

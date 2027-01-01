@@ -36,11 +36,16 @@ function country(cc){return (AIR&&AIR.countries[cc])||cc;}
 function cityOf(a){return (a.city||a.name).replace(/\s*\(.*\)\s*$/,"");}
 /* the finder: a code first; then places whose words begin with every word asked (so "port" finds Port-au-Prince, never every "Airport");
    the city's own name before the airport's, and the larger airport first */
-function find(q,n){var words=tok(q);if(!words.length||!AIR)return [];var out=[],up=fold(q).trim().toUpperCase();if(up.length===3&&AIR.by[up])out.push({a:AIR.by[up],r:-100});
+function find(q,n,own){var byOther=!own,words=tok(q);if(!words.length||!AIR)return [];var out=[],up=fold(q).trim().toUpperCase();if(up.length===3&&AIR.by[up])out.push({a:AIR.by[up],r:-100});
   var phrase=words.join(" ");
   AIR.list.forEach(function(a){if(out.length&&out[0].a===a)return;if(!words.every(function(w){return a.toks.some(function(t){return t.indexOf(w)===0;});}))return;
     var c=a.ctoks.join(" "),r=(c===phrase?0:c.indexOf(phrase)===0?1:words.every(function(w){return a.ctoks.some(function(t){return t.indexOf(w)===0;});})?2:3)*10-a.size-(MAIN[a.iata]?.5:0);out.push({a:a,r:r});});
-  return out.sort(function(x,y){return x.r-y.r;}).slice(0,n||8).map(function(x){return x.a;});}
+  var found=out.sort(function(x,y){return x.r-y.r;}).slice(0,n||8).map(function(x){return x.a;});
+  return byOther&&LV.ask5&&LV.ask5.cities?also(found,phrase,n||8):found;}
+/* build 224: a city known by another name in the language it is asked in (Londres, Londra, Mailand, Le Caire): src/i18n/ask5.js keeps them.
+   The whole name puts that city first; its beginning adds it after what the list itself found */
+function also(found,phrase,n){var c=LV.ask5.cities(phrase);if(!c.length)return found;var more=[];c.forEach(function(x){find(x.name,n,true).forEach(function(a){if(more.indexOf(a)<0)more.push(a);});});
+  var a=c[0].whole?more:found,b=c[0].whole?found:more;return a.concat(b.filter(function(x){return a.indexOf(x)<0;})).slice(0,n);}
 /* where a city has several airports, its main one first */
 var MAIN={LHR:1,JFK:1,CDG:1,HND:1,ORD:1,IAD:1,MXP:1,FCO:1,ARN:1,PEK:1,GRU:1,EZE:1,YYZ:1,YUL:1,KIX:1,ICN:1,GIG:1,DXB:1,IST:1,BER:1,MAD:1,BCN:1,LAX:1,SFO:1,MIA:1,BOS:1,DFW:1,ATL:1,SYD:1,MEL:1}
 /* a town with no airport of its own (Oxford): its nearest airports with a scheduled service, by its place in the world */
@@ -58,7 +63,7 @@ function engines(t){var F=t.from.iata,Tt=t.to?t.to.iata:null,n=t.adults||1,c=t.c
   var words="Flights from "+F+" to "+(Tt||"anywhere")+(dep?" on "+dep:"")+(ret?" through "+ret:dep?" one way":"")+(c!=="economy"?" "+CABIN[c][0].toLowerCase()+" class":"")+(n>1?" for "+n+" adults":"")+(t.nonstop?" nonstop":"");
   var sky={economy:"economy",premium:"premiumeconomy",business:"business",first:"first"}[c],flex=t.flex?"-flexible-3days":"";
   var kay=function(host){return "https://www."+host+(host==="kayak.com"?"/flights/":"/flight-search/")+F+"-"+Tt+"/"+dep+flex+(ret?"/"+ret+flex:"")+(c!=="economy"?"/"+(c==="premium"?"premium":c):"")+(n>1?"/"+n+"adults":"")+"?sort=price_a"+(t.nonstop?"&fs=stops=0":"");};
-  var list=[["Google Flights","https://www.google.com/travel/flights?q="+encodeURIComponent(words)+"&hl="+(LV.lang()==="en"?"en":"fr"),
+  var list=[["Google Flights","https://www.google.com/travel/flights?q="+encodeURIComponent(words)+"&hl="+(LV.five()?LV.tag():LV.lang()==="en"?"en":"fr"),
       T("Every airline's fares, the date grid and the price graph, the “cheapest time to book” for this trip, and price tracking","Les tarifs de toutes les compagnies, la grille des dates et le graphique des prix, le « meilleur moment pour réserver » ce voyage, et le suivi des prix","Pri tout konpayi, tablo dat yo ak grafik pri yo, « pi bon moman pou rezève » vwayaj sa a, ak swivi pri"),T("Date grid, price graph, tracking","Grille des dates, graphique, suivi","Tablo dat, grafik, swivi")]];
   if(Tt){list.push(["Skyscanner","https://www.skyscanner.net/transport/flights/"+F.toLowerCase()+"/"+Tt.toLowerCase()+"/"+yymmdd(dep)+"/"+(ret?yymmdd(ret)+"/":"")+"?adultsv2="+n+"&cabinclass="+sky+"&rtn="+(ret?1:0)+(t.nonstop?"&preferdirects=true":""),
       T("Compares airlines and agents; choose “book with the airline” where it is offered","Compare compagnies et agences ; choisissez « réserver auprès de la compagnie » quand c’est proposé","Konpare konpayi ak ajans; chwazi « rezève ak konpayi a » lè sa ofri"),T("Airlines and agents","Compagnies et agences","Konpayi ak ajans")],
@@ -102,7 +107,7 @@ function trainsFor(t){var a=t.from.cc,b=t.to?t.to.cc:a,out=[],seen={};function a
   if((a==="GB"&&["FR","BE","NL"].indexOf(b)>=0)||(b==="GB"&&["FR","BE","NL"].indexOf(a)>=0))add(["Eurostar","https://www.eurostar.com"]);
   if(cross){add(["Trainline","https://www.thetrainline.com"]);add(["FlixBus (coach)","https://global.flixbus.com"]);}
   if(a==="US"||b==="US"||a==="CA"||b==="CA")add(["FlixBus (coach)","https://global.flixbus.com"]);
-  if(t.to)add(["Rome2rio (every way there)","https://www.rome2rio.com/s/"+encodeURIComponent(cityOf(t.from))+"/"+encodeURIComponent(cityOf(t.to))]);
+  if(t.to)add([T("Rome2rio (every way there)","Rome2rio (toutes les façons d’y aller)","Rome2rio (tout jan pou ale la)"),"https://www.rome2rio.com/s/"+encodeURIComponent(cityOf(t.from))+"/"+encodeURIComponent(cityOf(t.to))]);
   return out;}
 
 /* when to book and when to fly: Google's published averages, applied to the dates asked about */
@@ -166,7 +171,7 @@ var SEEN=null;
 function seenAsk(){return LV.fetch("https://www.cloudflare.com/cdn-cgi/trace",{as:"text",cache:"no-store",timeout:9000,name:"Cloudflare"}).then(function(txt){
   var m=/^loc=([A-Z0-9]{2})$/m.exec(String(txt||""));if(!m)throw new Error("Cloudflare gave no country");SEEN={cc:m[1],at:Date.now()};return SEEN;});}
 function countryName(cc){if(cc==="T1")return "Tor";if(cc==="XX")return "";
-  try{if(LV.lang()==="fr"&&window.Intl&&Intl.DisplayNames){var n=new Intl.DisplayNames(["fr"],{type:"region"}).of(cc);if(n&&n!==cc)return n;}}catch(e){}
+  try{if((LV.lang()==="fr"||LV.five())&&window.Intl&&Intl.DisplayNames){var n=new Intl.DisplayNames([LV.five()?LV.loc():"fr"],{type:"region"}).of(cc);if(n&&n!==cc)return n;}}catch(e){}
   return country(cc);}
 function guard(root){var UI=LV.ui,box=h("div.tv-guard",{id:"tv-guard"});
   function cell(icon,cls,title,line,ctl){return h("div.tv-gc."+cls,null,[h("span.tv-ic",{html:icon}),h("span.tv-gt",null,[h("b",{text:title}),typeof line==="string"?h("span.tv-gw",{text:line}):line]),ctl]);}
@@ -197,7 +202,7 @@ function picker(id,ph,val,onPick){var inp=h("input.field",{id:id,type:"text",aut
   var box=h("ul.tv-sug",{role:"listbox",hidden:true}),wrap=h("div.tv-pick",null,[inp,box]),pick=val||null;
   function close(){box.hidden=true;LV.clear(box);}
   var gen=0;
-  function opt(a,extra){return h("li",{role:"option",tabindex:"-1",on:{mousedown:function(e){e.preventDefault();pick=a;inp.value=label(a);onPick(a);close();}}},[h("b",{text:a.iata}),h("span",{text:" "+cityOf(a)+" · "+a.name+" · "+country(a.cc)+(extra||"")})]);}
+  function opt(a,extra){return h("li",{role:"option",tabindex:"-1",on:{mousedown:function(e){e.preventDefault();pick=a;inp.value=label(a);onPick(a);close();}}},[h("b",{text:a.iata}),h("span",{text:" "+cityOf(a)+" · "+a.name+" · "+countryName(a.cc)+(extra||"")})]);}
   inp.addEventListener("input",function(){pick=null;onPick(null);var q=inp.value.trim(),my=++gen;if(q.length<2){close();return;}airports().then(function(){LV.clear(box);var found=find(q,8);found.forEach(function(a){box.appendChild(opt(a));});
       box.hidden=!box.childNodes.length;
       /* no airport goes by this name: where the place is, and the airports nearest it (online, from Open-Meteo's gazetteer) */
@@ -271,7 +276,7 @@ function draw(out,t){var UI=LV.ui;
   P.fares.appendChild(h("p.small.muted.tv-fine",{text:T("Each opens your trip with every airline's fares on it. Live prices inside Clavis need a fare data source, so Clavis shows none it has not seen.","Chacun ouvre votre voyage avec les tarifs de toutes les compagnies. Les prix en direct dans Clavis demandent une source de données ; Clavis n’en montre aucun qu’il n’a pas vu.","Chak louvri vwayaj ou ak pri tout konpayi yo. Pri an dirèk nan Clavis bezwen yon sous done; Clavis pa montre okenn li pa wè.")}));
   P.fares.appendChild(guard(out));
   if(P.airlines){P.airlines.appendChild(h("p.small.muted.tv-fine",{text:T("The airlines that call either end of your trip home. Booking with the airline itself keeps changes, refunds and help in one place.","Les compagnies basées à l’un ou l’autre bout de votre voyage. Réserver auprès de la compagnie garde modifications, remboursements et aide au même endroit.","Konpayi ki baze nan youn oswa lòt bout vwayaj ou. Rezève ak konpayi a menm kenbe chanjman, ranbousman ak èd nan yon sèl kote.")}));
-    P.airlines.appendChild(h("div.tv-chips",null,al.map(function(a){return tlink("a.key.small",{href:a[2],"data-tip":T("Open ","Ouvrir ","Louvri ")+a[1]+" ("+country(a[0])+")"},a[1]+" ↗");})));}
+    P.airlines.appendChild(h("div.tv-chips",null,al.map(function(a){return tlink("a.key.small",{href:a[2],"data-tip":T("Open ","Ouvrir ","Louvri ")+a[1]+" ("+countryName(a[0])+")"},a[1]+" ↗");})));}
   if(P.trains){P.trains.appendChild(h("p.small.muted.tv-fine",{text:T("Trains and coaches, booked with the operators themselves.","Trains et cars, réservés auprès des transporteurs eux-mêmes.","Tren ak bis, rezève ak konpayi yo menm.")}));
     P.trains.appendChild(h("div.tv-chips",null,tr.map(function(x){return tlink("a.key.small",{href:x[1]},x[0]+" ↗");})));}
   P.when.appendChild(h("ul.tv-adv",null,advice(t).map(function(s){return h("li",{text:s});})));
@@ -308,7 +313,7 @@ var TRIP=[/^(?:cheap(?:est)?\s+)?(?:flights?|fares?|plane tickets?|trains?|vols?
   /^(?:cheap(?:est)?\s+)?(?:flights?|fares?|plane tickets?|trains?|vols?|billets? d['’]avion|vòl)\s+(?:to|à|a|pour|vers|pou|nan)\s+(.+?)\??$/i,
   /^(?:cheap(?:est)?\s+)?(?:flights?|vols?|trains?)\s+([A-Za-zÀ-ÿ' .-]+?)\s+(?:to\s+|-\s*|→\s*)?([A-Za-zÀ-ÿ' .-]+)$/i];
 function tripIntent(q){var s=String(q||"").trim();if(s.length>90)return null;var m=TRIP[0].exec(s);if(m)return {from:m[1],to:m[2]};m=TRIP[1].exec(s);if(m)return {from:null,to:m[1]};
-  m=TRIP[2].exec(s);if(m&&!/\s(from|to|de|à)\s/i.test(s))return {from:m[1],to:m[2]};return null;}
+  m=TRIP[2].exec(s);if(m&&!/\s(from|to|de|à)\s/i.test(s))return {from:m[1],to:m[2]};return LV.ask5&&LV.ask5.trip?LV.ask5.trip(s):null;}
 LV.travel={nearest:nearest,find:find,airports:airports,engines:engines,advice:advice,verdict:verdict,patterns:patterns,tripIntent:tripIntent,trainsFor:trainsFor,airlinesFor:airlinesFor,
   /* a card above a search's results that offers the Travel room with the trip filled in */
   card:function(q){var it=tripIntent(q);if(!it)return null;var UI=LV.ui,par={};if(it.from)par.from=it.from;if(it.to)par.to=it.to;

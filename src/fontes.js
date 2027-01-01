@@ -46,7 +46,7 @@ var NIGHT=[
 function rule(pre,r){return r[2]?":root{"+r[1]+"}":r[0].split(/\s*,\s*/).map(function(x){return pre+" "+x;}).join(",")+"{"+r[1]+"}";}
 var LOOK=RULES.map(function(r){return rule("html[data-dress]",r);}).join("\n")+"\n"+NIGHT.map(function(r){return rule('html[data-dress="night"]',r);}).join("\n");
 var room=null,frame=null;
-function lang(){return LV.lang()==="en"?"en":"fr";}
+function lang(){var l=LV.lang();return l==="fr"||l==="ht"?"fr":"en";}
 function dress(){var r=document.documentElement;return {dress:r.getAttribute("data-dress")||"day",motion:r.getAttribute("data-motion")||"full",depth:r.getAttribute("data-depth")||"raised"};}
 function paint(){if(!frame)return;var d=null;try{d=frame.contentDocument;}catch(e){d=null;}if(!d||!d.documentElement)return;var x=dress(),r=d.documentElement;
   r.setAttribute("data-dress",x.dress);r.setAttribute("data-motion",x.motion);r.setAttribute("data-depth",x.depth);r.classList.toggle("cd-dark",LV.night());

@@ -370,6 +370,9 @@ html[data-snippets="short"] .res .snip{display:-webkit-box;-webkit-line-clamp:2;
 .res .thumb{float:right;width:84px;height:84px;object-fit:cover;border-radius:var(--r-sm);margin:0 0 .4rem .9rem;background:var(--bg-2)}
 html[data-thumbs="0"] .res .thumb{display:none}
 .res.kept::after{content:"⌂ kept";position:absolute;top:.7rem;right:.9rem;font-size:.66rem;font-weight:700;letter-spacing:.06em;color:var(--gold-ink);background:var(--gold-soft);padding:.1rem .45rem;border-radius:999px}
+/* build 224: the same mark in the language Clavis is shown in */
+html[lang|="fr"] .res.kept::after{content:"⌂ gardé"}html[lang|="ht"] .res.kept::after{content:"⌂ kenbe"}html[lang|="es"] .res.kept::after,html[lang|="pt"] .res.kept::after{content:"⌂ guardado"}
+html[lang|="it"] .res.kept::after{content:"⌂ conservato"}html[lang|="nl"] .res.kept::after{content:"⌂ bewaard"}html[lang|="de"] .res.kept::after{content:"⌂ aufbewahrt"}
 .res .thumb + * {}
 /* build 112: a long label wraps inside its card ("Journal article; peer review confirmed (journal listed in DOAJ)" ran past the card on a
    narrow window; her words, "I want that cleaned up and fixed so that it all displays properly and within the bounds of the search result card") */
@@ -583,7 +586,10 @@ html[data-dress="night"] .tour-ring{box-shadow:0 0 0 3px var(--gold),0 0 0 9999p
 .tour-card .eyebrow{display:flex;justify-content:space-between;align-items:center}
 .tour-card h3{font-family:var(--serif);font-weight:600;font-size:1.35rem;margin:.3rem 0 .35rem}
 .tour-card p{margin:0 0 .8rem;font-size:.92rem;color:var(--ink-2)}
-.tour-card .acts{display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+.tour-card .acts{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.7rem .5rem;align-items:center}
+/* build 224: the dots, one for each of its nineteen cards, stand in a row of their own above the keys: beside them they had pushed the
+   key for the next card out of the card, and in the longer languages out of the window */
+.tour-card .dots{order:-1;flex:1 0 100%;justify-content:center}
 .dots{display:flex;gap:.3rem}
 .dots i{width:.45rem;height:.45rem;border-radius:50%;background:var(--hair-2)}
 .dots i.on{background:var(--accent)}

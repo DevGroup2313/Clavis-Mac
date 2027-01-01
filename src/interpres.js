@@ -32,7 +32,7 @@ var L={en:{n:["English","anglais","angle"],t3:"eng",ap:"eng",w:"English"},
   de:{n:["German","allemand","alman"],t3:"deu",w:"German"},
   la:{n:["Latin","latin","laten"],t3:"lat",w:"Latin"}};
 var ORDER=["en","fr","ht","es","pt","it","nl","de","la"];
-function lname(c,cap){var n=L[c]&&L[c].n,s=n?T(n[0],n[1],n[2]):String(c||"");return cap?s.charAt(0).toUpperCase()+s.slice(1):s;}
+function lname(c,cap){var n=L[c]&&L[c].n,s=n?T(n[0],n[1],n[2]):String(c||""),u=LV.lang();if(!cap&&n&&(u==="es"||u==="pt"||u==="it"))s=s.charAt(0).toLowerCase()+s.slice(1);return cap?s.charAt(0).toUpperCase()+s.slice(1):s;}
 function other(to){var u=LV.lang();return u!==to?u:to==="en"?"fr":"en";}
 /* the article French puts before a language's name: l’anglais, le français */
 function frArt(c){return /^[aeiouéèh]/i.test(L[c]?L[c].n[1]:"")?"l’":"le ";}

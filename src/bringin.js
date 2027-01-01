@@ -20,7 +20,7 @@ var T=LV.T,h=LV.h,UI=LV.ui,B=LV.bring={},IDX="bi:index",PART=1000;
 function sealed(){var k=window.__cvLock;try{return !!(k&&k.state&&k.state().on);}catch(e){return false;}}
 function guest(){var k=window.__cvLock;try{return !k||!k.state||k.state().guest;}catch(e){return true;}}
 /* a count with its noun in the language she reads (Kreyòl takes no plural) */
-function cnt(n,en1,enN,fr1,frN,ht){var l=LV.lang();return LV.num(n)+" "+(l==="fr"?(n<2?fr1:frN):l==="ht"?ht:(n===1?en1:enN));}
+function cnt(n,en1,enN,fr1,frN,ht){var l=LV.lang(),f=LV.w1(n,en1,enN);if(f!=null)return f;return LV.num(n)+" "+(l==="fr"?(n<2?fr1:frN):l==="ht"?ht:(n===1?en1:enN));}
 /* one step after another, never all at once */
 function loop(n,fn){var i=0;function next(){if(i>=n)return Promise.resolve();var k=i++;return Promise.resolve(fn(k)).then(next);}return next();}
 /* a few writes side by side, then the next few */
@@ -202,7 +202,9 @@ B.open=function(src){
       n.visits?cnt(n.visits,"page visited","pages visited","page visitée","pages visitées","paj vizite"):"",n.searches?cnt(n.searches,"search","searches","recherche","recherches","rechèch"):""].filter(Boolean);
     body.appendChild(h("p.bi-done",{id:"bi-done",text:(err?T("Stopped before the end","Arrêté avant la fin","Li kanpe anvan lafen")+(err.message==="locked"?T(": Clavis locked. ",": Clavis s’est verrouillé. ",": Clavis fèmen. "):". ")+(parts.length?T("Kept and sealed so far: ","Gardé et scellé jusqu’ici : ","Sa ki kenbe epi sele jiskaprezan: ")+parts.join(", ")+".":"")
       :(parts.length?T("Brought in and sealed: ","Importé et scellé : ","Antre epi sele: ")+parts.join(", ")+".":T("Nothing new to bring in.","Rien de nouveau à importer.","Pa gen anyen nouvo pou pote.")))}));
-    if(n.had)body.appendChild(h("p.small.muted",{text:cnt(n.had,"bookmark was","bookmarks were","favori était","favoris étaient","favori te")+T(" already in your library, and left as you had them."," déjà dans votre bibliothèque, et laissés tels quels."," deja nan bibliyotèk ou, epi yo rete jan ou te genyen yo.")}));
+    if(n.had)body.appendChild(h("p.small.muted",{text:T(LV.num(n.had)+(n.had===1?" bookmark was":" bookmarks were")+" already in your library, and left as you had them.",
+      LV.num(n.had)+(n.had===1?" favori était":" favoris étaient")+" déjà dans votre bibliothèque, et laissés tels quels.",LV.num(n.had)+" favori te deja nan bibliyotèk ou, epi yo rete jan ou te genyen yo.",
+      n.had===1?LV.w("{0} bookmark was already in your library, and left as you had it.",1):LV.w("{0} bookmarks were already in your library, and left as you had them.",LV.num(n.had)))}));
     body.appendChild(h("p.bi-warn.small",{id:"bi-delete",text:T("The files you exported are still on this device, and they are not sealed. Delete them once you are sure everything is here.","Les fichiers exportés sont toujours sur cet appareil, et ils ne sont pas scellés. Supprimez-les dès que vous êtes sûr que tout est ici.","Fichye ou te ekspòte yo toujou sou aparèy sa a, epi yo pa sele. Efase yo depi ou sèten tout bagay isit la.")}));
     body.appendChild(h("div.bi-keys",null,[
       UI.key(T("Make a sealed backup","Faire une sauvegarde scellée","Fè yon sovgad sele"),function(){UI.closeSheet();if(LV.status)LV.status.open("keep");},"small gold",{id:"bi-backup"}),

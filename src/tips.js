@@ -45,7 +45,7 @@ var TIPS=[
   [["Open the library","Ouvrir la bibliothèque"],["Everything kept on this device","Tout ce qui est gardé sur cet appareil","Tout sa ki kenbe sou aparèy sa a"]]];
 var BY={};
 function key(s){return String(s||"").replace(/[←-⇿⌀-⟿⬀-⯿️]|[\uD83C-\uDBFF][\uDC00-\uDFFF]/g,"").replace(/\s+/g," ").trim().toLowerCase();}
-TIPS.forEach(function(t){var en=t[0][0],fr=t[0][1],ht=LV.HT&&LV.HT[en];[en,fr,ht].forEach(function(n){if(n)BY[key(n)]=t[1];});});
+TIPS.forEach(function(t){var en=t[0][0],fr=t[0][1],ht=LV.HT&&LV.HT[en];var F=window.LV_FIVE;[en,fr,ht].concat(F&&F.ids?F.ids.map(function(l){return F.word(l,en);}):[]).forEach(function(n){if(n)BY[key(n)]=t[1];});});
 function tipFor(el){
   var own=el.getAttribute("data-tip");if(own)return own;
   var ti=el.getAttribute("title");if(ti){el.setAttribute("data-tip",ti);el.removeAttribute("title");return ti;}

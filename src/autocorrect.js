@@ -97,11 +97,14 @@ AC.known=function(w,lang){return KNOWN[lang]?KNOWN[lang](w):false;};
 
 /* ---------- which language is she writing in here? ---------- */
 var WORDS=/[\p{L}\p{M}][\p{L}\p{M}'’-]*/gu;
-function langOf(text,on){var sc={};on.forEach(function(l){sc[l]=0;});
-  (String(text||"").slice(-600).match(WORDS)||[]).slice(-40).forEach(function(w){if(w.length<2)return;
-    var k=on.filter(function(l){return AC.ready(l)&&KNOWN[l](w);});if(!k.length)return;k.forEach(function(l){sc[l]+=1/k.length;});});
+function langOf(text,on){var sc={},n=0,kn={};on.forEach(function(l){sc[l]=0;kn[l]=0;});
+  (String(text||"").slice(-600).match(WORDS)||[]).slice(-40).forEach(function(w){if(w.length<2)return;n++;
+    var k=on.filter(function(l){return AC.ready(l)&&KNOWN[l](w);});if(!k.length)return;k.forEach(function(l){sc[l]+=1/k.length;kn[l]++;});});
   var app=LV.lang();if(sc[app]!=null)sc[app]+=0.75;
   var order=on.slice().sort(function(a,b){return sc[b]-sc[a];}),best=order[0],second=order[1];
+  /* build 224: Clavis in Spanish, Portuguese, Italian, Dutch or German, whose words autocorrect does not hold: nothing is changed unless four
+     words in five before this one are words of one language it does hold */
+  if(LV.five()&&(n<3||sc[best]<1.5||kn[best]<0.8*n))return {lang:null,thin:false};
   if(sc[best]<1.5)return {lang:on.indexOf(app)>=0?app:on[0],thin:true};
   if(second&&sc[second]>=2&&sc[second]>=0.8*sc[best])return {lang:null,thin:false};
   return {lang:best,thin:false};}
@@ -339,7 +342,7 @@ function note(el,c,undone){var n=document.getElementById("cv-ac");
   if(!n){n=h("div",{id:"cv-ac",role:"status","aria-live":"polite"});document.body.appendChild(n);
     n.addEventListener("mousedown",function(e){e.preventDefault();});}
   n.textContent="";
-  if(undone){n.appendChild(h("span.cv-ac-now",{text:"“"+c.was+"”"}));n.appendChild(h("span.cv-ac-say",{text:T(" kept as you typed it."," gardé tel que vous l’avez écrit."," kenbe jan ou te tape l la.")}));
+  if(undone){n.appendChild(h("span.cv-ac-now",{text:LV.q(c.was)}));n.appendChild(h("span.cv-ac-say",{text:T(" kept as you typed it."," gardé tel que vous l’avez écrit."," kenbe jan ou te tape l la.")}));
     n.appendChild(h("button.key.tiny.cv-ac-key",{type:"button",text:T("Forget it","L’oublier","Bliye l"),on:{click:function(){AC.forget(c.was);hide();}}}));}
   else{n.appendChild(h("s.cv-ac-was",{text:c.was}));n.appendChild(h("span.cv-ac-to",{"aria-hidden":"true",text:"→"}));n.appendChild(h("b.cv-ac-now",{text:c.now}));
     n.appendChild(h("span.cv-sr",{text:T(" written for "," écrit à la place de "," ekri olye de ")+c.was+T(". Backspace puts it back.",". Retour arrière le remet.",". Bouton efase a remete l.")}));
